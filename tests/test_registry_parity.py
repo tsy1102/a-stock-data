@@ -1,4 +1,6 @@
 import copy
+import gzip
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -507,6 +509,204 @@ def test_scope_manifest_rejects_duplicate_pairs_and_invalid_runtime_contract():
     assert any("必须声明 capture_path" in problem for problem in problems)
 
 
+def test_baseline_e3_addendum_can_supply_a_matrix_projection(monkeypatch):
+    source = "TDX(双命名源)"
+    code = "rise_speed"
+    record = {
+        "source": source,
+        "code": code,
+        "canonical": "rise_speed",
+        "meaning": "涨速百分比指标",
+        "unit": "%",
+        "status": "verified",
+    }
+    declaration = {
+        "source": source,
+        "code": code,
+        "canonical": "rise_speed",
+        "meaning": "涨速百分比指标",
+        "unit": "%",
+        "evidence_level": "E3",
+        "evidence_file": "docs/field_verification/example.md",
+        "matrix_field": "rise_speed",
+        "matrix_source": source,
+    }
+    monkeypatch.setattr(registry_parity, "_repo_file_exists", lambda _path: True)
+
+    pairs, matrix, problems = registry_parity._validated_addenda(
+        {"sources": [{"name": source}], "source_field_addenda": [declaration]},
+        [record],
+        {(source, code)},
+    )
+
+    assert problems == []
+    assert pairs == set()
+    assert matrix == {"rise_speed": {source}}
+
+
+def test_manual_adjudication_addendum_projects_baseline_and_declares_new_path(monkeypatch):
+    source = "TDX(双命名源)"
+    row = {
+        "source": source,
+        "code": "guding_zichan",
+        "canonical": "gudingzichan",
+        "status": "verified",
+        "status_resolution": "manual_collision_adjudication",
+    }
+    monkeypatch.setattr(registry_parity, "_validate_adjudicated_row", lambda *_args: True)
+
+    pairs, matrix, problems = registry_parity._validated_adjudication_addenda(
+        {}, [row], {(source, "guding_zichan")}, set()
+    )
+
+    assert problems == []
+    assert pairs == set()
+    assert matrix == {"gudingzichan": {source}}
+
+    new_row = dict(row, code="new_native_path", canonical="new_canonical")
+    pairs, matrix, problems = registry_parity._validated_adjudication_addenda(
+        {}, [new_row], set(), set()
+    )
+
+    assert problems == []
+    assert pairs == {(source, "new_native_path")}
+    assert matrix == {"new_canonical": {source}}
+
+
+def test_legacy_field_semantics_decision_validates_exact_paths_and_report_hash(tmp_path):
+    report_relative = "20261106/report.json.gz"
+    report_path = tmp_path / report_relative
+    report_path.parent.mkdir(parents=True)
+    report_bytes = b'{"schema_version":3,"candidate":"stored evidence"}'
+    report_path.write_bytes(gzip.compress(report_bytes))
+    report_digest = hashlib.sha256(report_bytes).hexdigest()
+    source = "TDX(双命名源)"
+    code = "price"
+    identity = f"{source}::{code}"
+    runtime_path = "tdx.quote_raw.price"
+    days = ["T:20261102", "T:20261103"]
+    evidence = {
+        "n_days": 2,
+        "n_pairs_per_independent_anchor": 2,
+        "overall_hit_per_independent_anchor": 1.0,
+        "distinct_days": days,
+        "candidate_ids": ["sina-candidate", "tencent-candidate"],
+        "duplicate_candidate_ids": [],
+        "evidence_sources": ["tdx", "sina", "tencent"],
+        "tdx_source_date_status": "date_unconfirmed",
+        "same_day_mapping_adjudicated": False,
+    }
+    supporting_pairs = [
+        {"left": runtime_path, "right": "sina[3]"},
+        {"left": runtime_path, "right": "tencent[3]"},
+    ]
+    adjudication = {
+        "id": "legacy-price-decision",
+        "status": "verified",
+        "level": "E3",
+        "reviewed_on": "2026-11-06",
+        "report": report_relative,
+        "candidate": {
+            "left": runtime_path,
+            "right": "sina[3]",
+            "supporting_pairs": supporting_pairs,
+        },
+        "evidence": evidence,
+        "external_evidence": ["https://example.com/tdx", "https://example.com/quote"],
+    }
+    plan = {
+        "schema_version": 1,
+        "review_date": "2026-11-06",
+        "source": source,
+        "scope": {"tdx_source_date_status": "date_unconfirmed"},
+        "candidate_report": {"path": report_relative, "uncompressed_sha256": report_digest},
+        "findings": [
+            {
+                "identity": identity,
+                "runtime_path": runtime_path,
+                "canonical": "price",
+                "meaning": "现价",
+                "unit": "元",
+                "candidate_evidence": [
+                    {
+                        "candidate_id": "sina-candidate",
+                        "left": runtime_path,
+                        "right": "sina[3]",
+                        "n_pairs": 2,
+                        "n_days": 2,
+                        "overall_hit": 1.0,
+                        "distinct_days": days,
+                        "anchor_basis": "independent_source",
+                        "source_independence_confirmed": True,
+                        "left_date_status": "date_unconfirmed",
+                        "right_date_status": "source_date_confirmed",
+                        "disposition": "accepted_for_adjudication",
+                    },
+                    {
+                        "candidate_id": "tencent-candidate",
+                        "left": runtime_path,
+                        "right": "tencent[3]",
+                        "n_pairs": 2,
+                        "n_days": 2,
+                        "overall_hit": 1.0,
+                        "distinct_days": days,
+                        "anchor_basis": "independent_source",
+                        "source_independence_confirmed": True,
+                        "left_date_status": "date_unconfirmed",
+                        "right_date_status": "source_date_confirmed",
+                        "disposition": "accepted_for_adjudication",
+                    },
+                ],
+                "evidence_summary": {
+                    "independent_anchor_sources": ["新浪(hq.sinajs)", "腾讯(qt.gtimg)"],
+                    "each_source_pairs": 2,
+                    "distinct_dates": 2,
+                    "exact_pairs_per_anchor": 2,
+                    "temporal_alignment": "date_unconfirmed",
+                    "decision_scope": "source field semantics only; no cross-source mapping row",
+                },
+            }
+        ],
+        "public_documentation": [
+            {"url": "https://example.com/tdx"},
+            {"url": "https://example.com/quote"},
+        ],
+        "adjudication": {
+            "source_semantics": "verified",
+            "cross_source_same_day_mapping": "not_adjudicated",
+            "mapping_rows_added": 0,
+        },
+    }
+    row = {"canonical": "price", "meaning": "现价", "unit": "元"}
+    problems = []
+
+    assert registry_parity._validate_legacy_field_semantics_adjudication(
+        (source, code),
+        row,
+        adjudication,
+        "legacy-price-decision",
+        report_relative,
+        plan,
+        tmp_path,
+        problems,
+    )
+    assert problems == []
+
+    plan["adjudication"]["mapping_rows_added"] = 1
+    problems = []
+    assert not registry_parity._validate_legacy_field_semantics_adjudication(
+        (source, code),
+        row,
+        adjudication,
+        "legacy-price-decision",
+        report_relative,
+        plan,
+        tmp_path,
+        problems,
+    )
+    assert any("越过日期/映射边界" in problem for problem in problems)
+
+
 def test_repository_scope_manifest_contains_only_current_baseline_pairs():
     entries, problems = registry_parity._load_scope_manifest(registry_parity.SCOPE_MANIFEST)
 
@@ -514,6 +714,35 @@ def test_repository_scope_manifest_contains_only_current_baseline_pairs():
     assert entries is not None
     expected = {
         ("同花顺-fuyao", "tags"),
+        *{
+            ("TDX(双命名源)", code)
+            for code in {
+                "active1",
+                "active2",
+                "ask_vol1",
+                "ask_vol2",
+                "ask_vol3",
+                "ask_vol4",
+                "ask_vol5",
+                "bid_vol1",
+                "bid_vol2",
+                "bid_vol3",
+                "bid_vol4",
+                "bid_vol5",
+                "cur_vol",
+                "decimal_point",
+                "open_amount",
+                "server_time",
+                "trading_status",
+                "unknown_2",
+                "unknown_3",
+                "unknown_5",
+                "unknown_6",
+                "unknown_7",
+                "unknown_8",
+                "vol",
+            }
+        },
     }
     assert set(entries) == expected
 
@@ -532,6 +761,16 @@ def test_repository_scope_manifest_contains_only_current_baseline_pairs():
     assert entries[("同花顺-fuyao", "tags")]["capture_path"] == (
         "raw_fuyao.json:market.short_term_benchmark[*].tags"
     )
+    archive_only = {
+        pair for pair, entry in entries.items() if entry["disposition"] == "archive_only"
+    }
+    assert archive_only == expected - {("同花顺-fuyao", "tags")}
+    for pair in archive_only:
+        assert entries[pair]["capture_path"] is None
+        assert any(
+            path.endswith("20261126_tdx_legacy_path_scope.md")
+            for path in entries[pair]["evidence_files"]
+        )
 
 
 def test_repository_parity_classifies_all_nonbaseline_paths(capsys):
@@ -1168,6 +1407,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_02"),
         ("市场源(market_sources)", "col_03"),
         ("市场源(market_sources)", "col_05"),
+        ("市场源(market_sources)", "col_06"),
         ("市场源(market_sources)", "strength"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
@@ -1247,7 +1487,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     kpl_strength_fields = {
         row["code"]: row for row in verified if row["source"] == "市场源(market_sources)"
     }
-    assert set(kpl_strength_fields) == {"strength", "col_02", "col_03", "col_05"}
+    assert set(kpl_strength_fields) == {"strength", "col_02", "col_03", "col_05", "col_06"}
     expected_kpl_paths = {
         "strength": "kpl_plate_strength.[*].strength",
         "col_02": "kpl_plate_strength.[*].raw_columns.col_02",
@@ -1268,9 +1508,20 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "path": path,
             }
         ]
+    raw_net_alias = kpl_strength_fields["col_06"]
+    assert raw_net_alias["canonical"] == "kpl_sector_main_net"
+    assert raw_net_alias["status_resolution"] == "verified_by_empirical_addendum"
+    assert raw_net_alias["status_evidence"]["sample"]["comparison_count"] == 460
+    assert raw_net_alias["status_evidence"]["sample"]["matched_count"] == 460
+    assert raw_net_alias["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261016/raw_market_sources.json",
+            "path": "kpl_plate_strength.[*].raw_columns.col_06",
+        }
+    ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 30
+    assert len(unverified) == 29
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

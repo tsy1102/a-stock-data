@@ -18,12 +18,15 @@ from __future__ import annotations
 
 import argparse
 import copy
+import gzip
+import hashlib
 import io
 import json
 import os
 import re
 import sys
 from datetime import date, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -110,7 +113,7 @@ def main(argv=None):
     )
     declared_pairs |= source_contract_pairs
     adjudication_pairs, adjudication_matrix, adjudication_problems = (
-        _validated_adjudication_addenda(reg, source_records, base_pairs | declared_pairs)
+        _validated_adjudication_addenda(reg, source_records, base_pairs, declared_pairs)
     )
     capture_path_pairs, capture_path_problems = _validated_capture_path_addenda(
         reg,
@@ -602,6 +605,7 @@ def _validated_addenda(
     declared = set()
     matrix_addenda: dict[str, set[str]] = {}
     problems = []
+    seen_pairs: set[tuple[str, str]] = set()
     for item in declarations:
         if not isinstance(item, dict):
             problems.append("source_field_addenda 包含非对象记录")
@@ -611,36 +615,42 @@ def _validated_addenda(
             problems.append("source_field_addenda 需要非空 source/code")
             continue
         pair = (source, code)
-        if pair in base_pairs:
-            problems.append(f"source_field_addenda 不能重复声明历史基线字段: {source}::{code}")
+        if pair in seen_pairs:
+            problems.append(f"source_field_addenda 身份重复: {source}::{code}")
             continue
-        if pair in declared or pair not in rows or source not in source_names:
+        seen_pairs.add(pair)
+        if pair not in rows or source not in source_names:
             problems.append(
                 f"source_field_addenda 身份重复或 registry 无对应源字段: {source}::{code}"
             )
             continue
-        declared.add(pair)
         row = rows[pair]
+        entry_problems: list[str] = []
         if item.get("evidence_level") != "E3":
-            problems.append(f"{source}::{code} 补录必须具备 E3 证据等级")
+            entry_problems.append(f"{source}::{code} 补录必须具备 E3 证据等级")
         evidence_file = item.get("evidence_file")
         if (
             not isinstance(evidence_file, str)
             or not evidence_file
             or not _repo_file_exists(evidence_file)
         ):
-            problems.append(f"{source}::{code} 证据文件不存在或位于仓库外: {evidence_file}")
+            entry_problems.append(f"{source}::{code} 证据文件不存在或位于仓库外: {evidence_file}")
         for key in ("canonical", "meaning", "unit"):
             if row.get(key, "") != item.get(key, ""):
-                problems.append(f"{source}::{code} 补录的 {key} 与 source_fields 不一致")
+                entry_problems.append(f"{source}::{code} 补录的 {key} 与 source_fields 不一致")
         if row.get("status") != "verified":
-            problems.append(f"{source}::{code} E3 补录必须为 verified")
+            entry_problems.append(f"{source}::{code} E3 补录必须为 verified")
         matrix_field, matrix_source = item.get("matrix_field"), item.get("matrix_source")
         if not isinstance(matrix_field, str) or not matrix_field:
-            problems.append(f"{source}::{code} 缺少 matrix_field")
+            entry_problems.append(f"{source}::{code} 缺少 matrix_field")
         elif not isinstance(matrix_source, str) or not matrix_source:
-            problems.append(f"{source}::{code} 缺少 matrix_source")
-        else:
+            entry_problems.append(f"{source}::{code} 缺少 matrix_source")
+        if entry_problems:
+            problems.extend(entry_problems)
+            continue
+        if pair not in base_pairs:
+            declared.add(pair)
+        if isinstance(matrix_field, str) and isinstance(matrix_source, str):
             matrix_addenda.setdefault(matrix_field, set()).add(matrix_source)
     return declared, matrix_addenda, problems
 
@@ -871,6 +881,7 @@ def _validated_observation_addenda(
 def _validated_adjudication_addenda(
     reg: dict,
     source_records: list[dict],
+    base_pairs: set[tuple[str, str]],
     declared_pairs: set[tuple[str, str]],
 ) -> tuple[set[tuple[str, str]], dict[str, set[str]], list[str]]:
     """Validate verified source paths admitted by persisted collision decisions."""
@@ -892,7 +903,8 @@ def _validated_adjudication_addenda(
             pair, row, verification_root, decision_cache, seen_ids, problems
         )
         if row_valid:
-            declared.add(pair)
+            if pair not in base_pairs:
+                declared.add(pair)
             canonical = row.get("canonical")
             if isinstance(canonical, str) and canonical:
                 matrix_addenda.setdefault(canonical, set()).add(pair[0])
@@ -1317,6 +1329,17 @@ def _validate_adjudication_record(
     plan = _load_adjudication_plan(pair, decision_id, decision_path, decision_cache, problems)
     if plan is None:
         return False
+    if isinstance(plan.get("findings"), list) and not isinstance(plan.get("decisions"), list):
+        return _validate_legacy_field_semantics_adjudication(
+            pair,
+            row,
+            adjudication,
+            decision_id,
+            report_file,
+            plan,
+            verification_root,
+            problems,
+        )
     candidate = _match_adjudication_plan(
         pair, adjudication, decision_id, report_file, plan, problems
     )
@@ -1325,6 +1348,231 @@ def _validate_adjudication_record(
     return _validate_adjudication_evidence(
         pair, row, adjudication, decision_id, candidate, problems
     )
+
+
+def _validate_legacy_field_semantics_adjudication(
+    pair: tuple[str, str],
+    row: dict,
+    adjudication: dict,
+    decision_id: str,
+    report_file: str,
+    plan: dict[str, Any],
+    verification_root: Path,
+    problems: list[str],
+) -> bool:
+    """Validate the retained 2026-11-06 TDX semantic-evidence document format."""
+    evidence = adjudication.get("evidence")
+    candidate = adjudication.get("candidate")
+    if (
+        plan.get("schema_version") != 1
+        or plan.get("source") != pair[0]
+        or plan.get("review_date") != adjudication.get("reviewed_on")
+        or adjudication.get("id") != decision_id
+        or adjudication.get("status") != "verified"
+        or adjudication.get("level") != "E3"
+        or not isinstance(evidence, dict)
+        or not isinstance(candidate, dict)
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式字段语义裁决元数据不一致: {decision_id}")
+        return False
+
+    root_adjudication = plan.get("adjudication")
+    scope = plan.get("scope")
+    candidate_report = plan.get("candidate_report")
+    if (
+        not isinstance(root_adjudication, dict)
+        or root_adjudication.get("source_semantics") != "verified"
+        or root_adjudication.get("cross_source_same_day_mapping") != "not_adjudicated"
+        or root_adjudication.get("mapping_rows_added") != 0
+        or not isinstance(scope, dict)
+        or scope.get("tdx_source_date_status") != "date_unconfirmed"
+        or evidence.get("tdx_source_date_status") != "date_unconfirmed"
+        or evidence.get("same_day_mapping_adjudicated") is not False
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式字段语义裁决越过日期/映射边界: {decision_id}")
+        return False
+
+    findings = [
+        item
+        for item in plan["findings"]
+        if isinstance(item, dict) and item.get("identity") == f"{pair[0]}::{pair[1]}"
+    ]
+    if len(findings) != 1:
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式字段证据未唯一匹配身份: {decision_id}")
+        return False
+    finding = findings[0]
+    runtime_path = finding.get("runtime_path")
+    if (
+        not isinstance(runtime_path, str)
+        or runtime_path.rsplit(".", 1)[-1] != pair[1]
+        or candidate.get("left") != runtime_path
+        or any(row.get(key, "") != finding.get(key, "") for key in ("canonical", "meaning", "unit"))
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式路径或语义与注册表不一致: {decision_id}")
+        return False
+
+    n_days = evidence.get("n_days")
+    n_pairs = evidence.get("n_pairs_per_independent_anchor")
+    hit = evidence.get("overall_hit_per_independent_anchor")
+    distinct_days = evidence.get("distinct_days")
+    accepted_ids = evidence.get("candidate_ids")
+    duplicate_ids = evidence.get("duplicate_candidate_ids")
+    candidate_evidence = finding.get("candidate_evidence")
+    summary = finding.get("evidence_summary")
+    if (
+        type(n_days) is not int
+        or n_days < 1
+        or type(n_pairs) is not int
+        or n_pairs < 1
+        or hit != 1.0
+        or not isinstance(distinct_days, list)
+        or len(distinct_days) != n_days
+        or not isinstance(accepted_ids, list)
+        or not accepted_ids
+        or not all(isinstance(item, str) and item for item in accepted_ids)
+        or not isinstance(duplicate_ids, list)
+        or not all(isinstance(item, str) and item for item in duplicate_ids)
+        or not isinstance(candidate_evidence, list)
+        or not isinstance(summary, dict)
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式逐日样本统计不完整: {decision_id}")
+        return False
+
+    accepted = [
+        item
+        for item in candidate_evidence
+        if isinstance(item, dict) and item.get("disposition") == "accepted_for_adjudication"
+    ]
+    duplicates = [
+        item
+        for item in candidate_evidence
+        if isinstance(item, dict) and item.get("disposition") == "duplicate_grouped"
+    ]
+    accepted_by_id = {item.get("candidate_id"): item for item in accepted}
+    duplicate_by_id = {item.get("candidate_id"): item for item in duplicates}
+    supporting_pairs_raw = candidate.get("supporting_pairs")
+    if (
+        len(accepted_by_id) != len(accepted)
+        or len(duplicate_by_id) != len(duplicates)
+        or len(accepted_ids) != len(set(accepted_ids))
+        or len(duplicate_ids) != len(set(duplicate_ids))
+        or set(accepted_ids) != set(accepted_by_id)
+        or set(duplicate_ids) != set(duplicate_by_id)
+        or not isinstance(supporting_pairs_raw, list)
+        or len(supporting_pairs_raw) != len(accepted)
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式候选 ID/重复锚清单不一致: {decision_id}")
+        return False
+
+    supporting_pairs = {
+        (item.get("left"), item.get("right"))
+        for item in supporting_pairs_raw
+        if isinstance(item, dict)
+    }
+    accepted_pairs = set()
+    for item in accepted:
+        candidate_id = item.get("candidate_id")
+        anchor = item.get("right")
+        candidate_days = item.get("distinct_days")
+        if (
+            item.get("left") != runtime_path
+            or not isinstance(anchor, str)
+            or item.get("anchor_basis") != "independent_source"
+            or item.get("source_independence_confirmed") is not True
+            or item.get("left_date_status") != "date_unconfirmed"
+            or item.get("right_date_status") != "source_date_confirmed"
+            or item.get("n_pairs") != n_pairs
+            or item.get("n_days") != n_days
+            or item.get("overall_hit") != hit
+            or candidate_days != distinct_days
+        ):
+            problems.append(
+                f"{pair[0]}::{pair[1]} 旧格式独立锚样本与裁定统计不一致: {candidate_id}"
+            )
+            return False
+        accepted_pairs.add((item.get("left"), anchor))
+    if accepted_pairs != supporting_pairs:
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式支持候选与独立锚证据不一致: {decision_id}")
+        return False
+
+    anchor_sources = summary.get("independent_anchor_sources")
+    anchor_source_aliases = {"sina": "新浪(hq.sinajs)", "tencent": "腾讯(qt.gtimg)"}
+    accepted_anchor_sources: set[str] = set()
+    for _, anchor in accepted_pairs:
+        prefix = anchor.split("[", 1)[0] if isinstance(anchor, str) else ""
+        normalized = anchor_source_aliases.get(prefix)
+        if normalized is None:
+            accepted_anchor_sources.clear()
+            break
+        accepted_anchor_sources.add(normalized)
+    if (
+        not isinstance(anchor_sources, list)
+        or not all(isinstance(item, str) and item for item in anchor_sources)
+        or len(set(anchor_sources)) != len(accepted)
+        or accepted_anchor_sources != set(anchor_sources)
+        or summary.get("each_source_pairs") != n_pairs
+        or summary.get("distinct_dates") != n_days
+        or summary.get("exact_pairs_per_anchor") != n_pairs
+        or summary.get("temporal_alignment") != "date_unconfirmed"
+        or summary.get("decision_scope")
+        != "source field semantics only; no cross-source mapping row"
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式独立来源摘要不一致: {decision_id}")
+        return False
+
+    if (
+        not isinstance(candidate_report, dict)
+        or candidate_report.get("path") != report_file
+        or not isinstance(candidate_report.get("uncompressed_sha256"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", candidate_report["uncompressed_sha256"])
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式碰撞报告路径或 SHA-256 无效: {decision_id}")
+        return False
+    report_path = _safe_repo_path(verification_root, report_file)
+    if report_path is None or not report_path.is_file():
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式碰撞报告不存在或越界: {report_file}")
+        return False
+    try:
+        stat = report_path.stat()
+        report_digest = _uncompressed_report_sha256(report_path, stat.st_mtime_ns, stat.st_size)
+    except (OSError, EOFError, gzip.BadGzipFile) as exc:
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式碰撞报告无法校验: {exc}")
+        return False
+    if report_digest != candidate_report["uncompressed_sha256"]:
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式碰撞报告 SHA-256 不一致: {report_file}")
+        return False
+
+    external = adjudication.get("external_evidence")
+    public_docs = plan.get("public_documentation")
+    public_urls = (
+        {
+            item.get("url")
+            for item in public_docs
+            if isinstance(item, dict) and isinstance(item.get("url"), str)
+        }
+        if isinstance(public_docs, list)
+        else set()
+    )
+    if (
+        not isinstance(external, list)
+        or not external
+        or not all(isinstance(item, str) and item for item in external)
+        or not set(external) <= public_urls
+    ):
+        problems.append(f"{pair[0]}::{pair[1]} 旧格式公开证据引用与文档不一致: {decision_id}")
+        return False
+    return True
+
+
+@lru_cache(maxsize=16)
+def _uncompressed_report_sha256(path: Path, mtime_ns: int, size: int) -> str:
+    del mtime_ns, size  # Included in the cache key to invalidate changed report files.
+    digest = hashlib.sha256()
+    opener = gzip.open if path.suffix.lower() == ".gz" else open
+    with opener(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _resolve_adjudication_files(

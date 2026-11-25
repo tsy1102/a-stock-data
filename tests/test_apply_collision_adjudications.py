@@ -217,6 +217,7 @@ def test_verify_adjudication_updates_source_record_aggregate_and_mapping(collisi
     assert aggregate["status"] == "verified"
     assert aggregate["source_statuses"] == {"target-source": "verified"}
     assert updated["mappings"][0]["relation"] == "same_number_same_meaning"
+    assert updated["field_matrix"]["market.metric"] == ["target-source"]
     assert stats == {
         "verified": 1,
         "metadata_enriched": 0,
@@ -226,6 +227,21 @@ def test_verify_adjudication_updates_source_record_aggregate_and_mapping(collisi
         "mappings_added": 1,
     }
     assert registry["source_fields"][0]["status"] == "unverified"
+
+
+def test_reapplying_manual_decision_repairs_missing_field_matrix_projection():
+    registry, lineage, document, report = _inputs()
+    applied, _ = apply_adjudications(
+        registry, lineage, document, report, "sample_report.json", "adjudications/review.json"
+    )
+    applied["field_matrix"].pop("market.metric")
+
+    repaired, stats = apply_adjudications(
+        applied, lineage, document, report, "sample_report.json", "adjudications/review.json"
+    )
+
+    assert repaired["field_matrix"]["market.metric"] == ["target-source"]
+    assert stats["already_applied"] == 1
 
 
 def _prepare_schema5_report(report, review_disposition=None):

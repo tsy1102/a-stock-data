@@ -7,10 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 依据保留期 23 个 KPL 板块响应、460 条记录的原始行审计，将 `market_sources::main_inflow` 定案为精选板块主力净额，并将 `col_06` 限定为该接口的原始同值列；452 条非零记录满足净额等于买入额加卖出额，8 条全零占位不参与算式。金额单位及买卖列算法继续待核，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_net_semantics.md)。
 
 ### Changed
 
 ### Fixed
+- 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；历史基线中 24 个当前 TDX 采集路径未观察到的旧 token 现按逐项证据登记为 `archive_only`。人工定案应用与重放都会补齐 field_matrix 投影。
 
 ## [17.7.0] - 2026-11-25
 

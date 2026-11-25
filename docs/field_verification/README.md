@@ -16,6 +16,8 @@
 
 ## 近期裁决与研究记录
 
+- [KPL 选定板块主力净额路径裁决](adjudications/20261126_kpl_sector_net_semantics.md)、[460 条逐行审计](research/20261126_kpl_sector_net_audit.csv)与[输入哈希清单](research/20261126_kpl_sector_net_manifest.csv)：保留期 23 个响应、460 条板块记录中，452 条非零记录满足 `col_06 = col_04 + col_05 = main_inflow`；8 条全零占位不用于推断。仅定案 `main_inflow` 和同响应原始列 `col_06`，不推断买卖列算法或金额单位，也不建跨源映射。
+- [TDX 历史基线路径范围审计](research/20261126_tdx_legacy_path_scope.md)：对 24 个 TDX 双命名源旧基线路径逐项复核；保留期内当前 20 条 TDX 样本均未出现这些精确路径，故仅在 parity 范围中标为 `archive_only`，不删除历史身份、不外推上游协议结论。
 - [未知字段轮动收尾（2026-11-24）](research/20261124_unknown_field_rotation_round01.md)：逐条登记主字典 822 个未知来源路径在 25 日窗口的日期资格；76 条同时有来源/候选日期、13 条仅有候选日期、733 条均无日期。完成 10 个优先目标、122 个低信息字段及 184 条候选审阅；详见[全量身份清单](research/20261124_unknown_field_rotation_identity_inventory.csv)和[日期可用样本值明细](research/20261124_unknown_field_rotation_coverage.csv)。本轮没有新增未知字段定案；KPH `sjzt/sjdt` 与 Levistock 历史复盘 `limit_tag/limit_count` 仍保持未知。
 - [KPH `HisDaBanList` `limit_tag` / `limit_count` 路径复核](research/20261124_kph_his_daban_list_tag_count_audit.md)、[补充证据裁决](adjudications/20261124_kph_his_daban_list_followup.json)、[逐行审计](research/20261124_kph_history_limit_count_audit.csv)与[输入清单](research/20261124_kph_history_limit_count_manifest.csv)：21 个非空保留批次、723 个唯一来源日-证券样本（551 只证券）中，标签板数与 `limit_count` 全部吻合。该样本仅补强当前项目 `开盘红` 适配路径的既有定义；不用于定案 Levistock `GetPlateInfo_w38/HisLimitResumption` 路径，也不并入 KPL。
 - [巨潮公告日期、标题及旧 URL 路径核验](adjudications/20261124_cninfo_announcement_paths.md)与[来源契约裁决](adjudications/20261124_cninfo_announcement_source_contract.json)：按项目实际 `get_strategic_announcements()` 路径及巨潮官方公告响应定案 `date/title`，补登 `announcement_id/adjunct_url` 当前输出；将旧参考表误用的 `url` 标为退役路径。`type` 对应的 `announcementTypeName` 在 30 条官方响应中均为空，继续保持未知。报告采集没有保存该 helper 的历史原始输出，未把互动易问答归档当作该公告接口的缺值证据。

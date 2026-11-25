@@ -1,7 +1,367 @@
 {
   "schema_version": 1,
-  "purpose": "明确只读历史来源档案中不属于当前未知字段注册范围的配对，区分运行时原始采集路径与仍在采集的上下文数据。",
+  "purpose": "区分历史基线配对、当前运行时采集路径和保留的上下文数据；archive_only 仅移出当前运行时 parity，不删除历史身份。",
   "entries": [
+    {
+      "source": "TDX(双命名源)",
+      "code": "active1",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "active2",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol1",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol2",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol3",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol4",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol5",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol1",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol2",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol3",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol4",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol5",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "cur_vol",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "decimal_point",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "open_amount",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "server_time",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "trading_status",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_2",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_3",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_5",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_6",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_7",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_8",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "vol",
+      "disposition": "archive_only",
+      "reason": "历史基线中的精确路径；保留期内当前 TDX 采集路径未观察到该 code path。此范围裁定不外推为上游协议永远不提供该字段，详见研究记录。",
+      "evidence_files": [
+        "scripts/audit_field_completeness.py",
+        "docs/field_source_reference.md",
+        "scripts/capture_tcp_collectors.py",
+        "core/tdx_client.py",
+        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md",
+        "docs/field_verification/research/20261126_tdx_legacy_scope_audit.csv"
+      ],
+      "capture_path": null
+    },
     {
       "source": "同花顺-fuyao",
       "code": "tags",

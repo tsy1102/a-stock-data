@@ -423,6 +423,7 @@ def apply_adjudications(
 
     if affected_codes:
         _refresh_aggregate_projection(updated, affected_codes)
+    _sync_manual_collision_matrix_projections(updated)
     return updated, stats
 
 
@@ -1071,7 +1072,7 @@ def _validate_empirical_sample(value: Any, label: str = "sample") -> dict[str, A
 def _sync_empirical_field_matrix(
     registry: dict[str, Any], source: str, old_canonical: str, new_canonical: str
 ) -> None:
-    matrix_source = "TDX-eltdx" if source == "TDX-eltdx(适配层)" else source
+    matrix_source = _matrix_display_source(source)
     field_matrix = registry.get("field_matrix")
     if field_matrix is None:
         field_matrix = {}
@@ -1468,7 +1469,8 @@ def apply_empirical_source_semantics_adjudications(
 def _add_source_contract_matrix_source(
     registry: dict[str, Any], source: str, canonical: str
 ) -> None:
-    """Keep the registry field-matrix projection in sync with newly verified fields."""
+    """Keep the field-matrix projection in sync with a verified source field."""
+    source = _matrix_display_source(source)
     field_matrix = registry.get("field_matrix")
     if field_matrix is None:
         field_matrix = {}
@@ -1481,6 +1483,27 @@ def _add_source_contract_matrix_source(
     if source not in sources:
         sources.append(source)
         sources.sort()
+
+
+def _matrix_display_source(source: str) -> str:
+    """Normalize a registry source identity to the display label used by field_matrix."""
+    if source == "TDX-eltdx(适配层)":
+        return "TDX-eltdx"
+    return source
+
+
+def _sync_manual_collision_matrix_projections(registry: dict[str, Any]) -> None:
+    """Repair projections for all persisted manual collision decisions, idempotently."""
+    for row in fra.source_field_records(registry):
+        canonical = row.get("canonical")
+        if (
+            row.get("status") == "verified"
+            and row.get("status_resolution") == "manual_collision_adjudication"
+            and isinstance(row.get("source"), str)
+            and isinstance(canonical, str)
+            and canonical
+        ):
+            _add_source_contract_matrix_source(registry, row["source"], canonical)
 
 
 def _prepare_derived_relation_decision(

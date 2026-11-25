@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-26",
+  "evidence_file": "docs/field_verification/adjudications/20261126_kpl_sector_net_semantics.md",
+  "evidence_sha256": "eebcecb3314a5f413280a149a56ce5b6aed61327bf2c02c96cf51cefe7aa2e6e",
+  "decisions": [
+    {
+      "id": "20261126-market-sources-kpl-sector-main-inflow",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "main_inflow"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_main_net",
+      "meaning": "开盘啦精选板块实时排名主力净额；正值表示净流入，负值表示净流出。底层金额单位未确认。",
+      "unit": "",
+      "section": "2026-11-26 开盘啦精选板块主力净额来源内核验",
+      "rationale": "官方开盘啦产品文章说明精选板块的资金净额/净流入指标；项目适配器对 RealRankingInfo ZSType=7 的 row[6] 原样映射至 kpl_plate_strength.main_inflow，且保留 raw_columns.col_06 和 __raw_row__[6]。第三方接口逆向文档仅定位该行索引，不作为官方契约。保留边界内完整可比样本中，所有信息行均满足 row[6]=main_inflow=main_buy+main_sell，所有原始别名均逐值相等且无反例；正值 296 行、负值 156 行、全零占位 8 行已单独计数，且全零行不参与语义算术样本。结论仅覆盖此精确子接口路径；不据此定义 main_buy/main_sell、单位、算法或跨源等价。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 之后；market_sources.kpl_plate_strength；452 条非零信息样本，逐行核对 row[6]、main_inflow 与 main_buy+main_sell；另有 8 条全零占位行单独报告。目录日不作为来源数据日。",
+        "comparison_count": 452,
+        "matched_count": 452,
+        "counterexample_count": 0,
+        "excluded_count": 8,
+        "observation_count": 460,
+        "board_count": 126,
+        "positive_net_rows": 296,
+        "negative_net_rows": 156,
+        "zero_net_rows": 8
+      }
+    },
+    {
+      "id": "20261126-market-sources-kpl-sector-col06-alias",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_06"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_main_net",
+      "meaning": "开盘啦精选板块主力净额的原始列别名；在该接口中为响应数组 row[6]，并逐值映射到同记录 main_inflow。底层金额单位未确认。",
+      "unit": "",
+      "section": "2026-11-26 开盘啦精选板块主力净额来源内核验",
+      "rationale": "精确 capture_evidence 路径唯一定位至 kpl_plate_strength.[*].raw_columns.col_06。项目适配器将响应 row[6] 写入 main_inflow，并同时保存完整 raw row；保留边界内所有 460 行均与 raw_columns.col_06、__raw_row__[6] 和同记录 main_inflow 逐值一致。main_inflow 的来源内语义由同批裁决限定；此项只确认原始列别名，不产生跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 之后；market_sources.kpl_plate_strength.[*].raw_columns.col_06；460 行、126 个板块代码，与同记录 main_inflow 和原始 __raw_row__[6] 逐值比较。",
+        "comparison_count": 460,
+        "matched_count": 460,
+        "counterexample_count": 0,
+        "excluded_count": 0,
+        "observation_count": 460,
+        "board_count": 126,
+        "positive_net_rows": 296,
+        "negative_net_rows": 156,
+        "zero_net_rows": 8
+      }
+    }
+  ]
+}

@@ -55,6 +55,11 @@ import apply_collision_adjudications as aca
 import capture_retention
 
 
+def _normalize_matrix_source(source: str) -> str:
+    """Return the display-family name used by the field-matrix projection."""
+    return "TDX-eltdx" if source == "TDX-eltdx(适配层)" else source
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="校验逐源字段与历史来源基线 parity")
     parser.add_argument("--registry", default=REGISTRY, help="待核对的 registry JSON")
@@ -1224,12 +1229,24 @@ def _validated_source_contract_adjudications(
         registry_sources = (
             registry_matrix.get(canonical, []) if isinstance(registry_matrix, dict) else []
         )
+        matrix_source = _normalize_matrix_source(pair[0])
+        registry_matrix_sources = (
+            {
+                _normalize_matrix_source(source)
+                for source in registry_sources
+                if isinstance(source, str)
+            }
+            if isinstance(registry_sources, list)
+            else set()
+        )
+        baseline_matrix_sources = {
+            _normalize_matrix_source(source) for source in baseline_matrix.get(canonical, set())
+        }
         if (
             isinstance(canonical, str)
             and canonical
-            and isinstance(registry_sources, list)
-            and pair[0] in registry_sources
-            and pair[0] not in baseline_matrix.get(canonical, set())
+            and matrix_source in registry_matrix_sources
+            and matrix_source not in baseline_matrix_sources
         ):
             matrix_addenda.setdefault(canonical, set()).add(pair[0])
 
@@ -2252,11 +2269,8 @@ def check_field_matrix(
         base_sets.setdefault(field, set()).update(sources)
     problems = []
 
-    def normalize_source(source: str) -> str:
-        return "TDX-eltdx" if source == "TDX-eltdx(适配层)" else source
-
     active_pairs = {
-        (row.get("canonical"), normalize_source(row.get("source", "")))
+        (row.get("canonical"), _normalize_matrix_source(row.get("source", "")))
         for row in (source_records or [])
         if isinstance(row, dict)
     }
@@ -2271,7 +2285,7 @@ def check_field_matrix(
             if source not in historical_sets.get(field, set()):
                 problems.append(f"field_matrix 裁决删除项不在历史基线: {field} <- {source}")
                 continue
-            if (field, normalize_source(source)) in active_pairs:
+            if (field, _normalize_matrix_source(source)) in active_pairs:
                 problems.append(f"field_matrix 裁决删除项仍有活动源字段支持: {field} <- {source}")
                 continue
             current_sources = base_sets.get(field)
@@ -2286,9 +2300,7 @@ def check_field_matrix(
     def normalize_sources(sources: list[str] | set[str]) -> list[str]:
         # ELTDX adapter paths and the ELTDX source are one source family in
         # the field matrix; keep exact adapter identities in source_fields.
-        normalized = {
-            "TDX-eltdx" if source == "TDX-eltdx(适配层)" else source for source in sources
-        }
+        normalized = {_normalize_matrix_source(source) for source in sources}
         return sorted(normalized)
 
     if set(fm) != set(base):

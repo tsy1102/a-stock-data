@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 - 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；历史基线中 24 个当前 TDX 采集路径未观察到的旧 token 现按逐项证据登记为 `archive_only`。人工定案应用与重放都会补齐 field_matrix 投影。
+- 修复 source-contract parity 为 ELTDX 适配层生成 `field_matrix` 增补时未规范化展示源别名的问题；新定案路径仍保留精确适配器身份，矩阵按 `TDX-eltdx` 来源族对齐。
 
 ## [17.7.0] - 2026-11-25
 

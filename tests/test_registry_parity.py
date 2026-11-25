@@ -823,10 +823,11 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # ErrorId sample-key decision, and eight API-scoped Date contracts. This
     # count is the validator's active source-contract projection. The
     # CNINFO announcement date/title plus ID/attachment paths add four entries.
+    # The 2026-11-26 ELTDX realtime_rank batch adds five raw CategoryQuoteRecord paths.
     # The active projection counts only additions outside the historical
     # baseline. Contract actions on baseline rows are still validated below,
     # but are not counted as addenda.
-    assert len(pairs) == 250
+    assert len(pairs) == 255
     assert {
         code
         for source, code in pairs
@@ -1038,6 +1039,10 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
         "finance_batch[].ying_ye_li_run_raw_float",
         "finance_batch[].zong_xian_jin_liu_raw_float",
     ):
+        assert registry["field_matrix"][path] == ["TDX-eltdx"]
+    for path in ("active1", "active2", "server_time_raw", "amount_raw", "open_amount_raw"):
+        assert ("TDX-eltdx(适配层)", path) in pairs
+        assert matrix[path] == {"TDX-eltdx(适配层)"}
         assert registry["field_matrix"][path] == ["TDX-eltdx"]
     assert matrix["growth.total_assets_growth_ratio"] == {"同花顺-fuyao"}
     assert matrix["profitability.total_assets_net_ratio"] == {"同花顺-fuyao"}

@@ -16,6 +16,8 @@
 
 ## 近期裁决与研究记录
 
+- [ELTDX `realtime_rank` 五个原始字段来源契约裁决](adjudications/20261126_eltdx_realtime_rank_raw_contract.md)、[结构化裁决](adjudications/20261126_eltdx_realtime_rank_raw_contract.json)与[24 个归档日覆盖审计](research/20261126_eltdx_realtime_rank_raw_contract_audit.csv)：基于项目固定 ELTDX v3.3.2 Helper/模型契约及采集器路径，定案 `active1`、`active2`、`server_time_raw`、`amount_raw`、`open_amount_raw` 的来源内角色；每字段在 1,920/1,920 条保留榜单记录中非空。取值规则、时间编码和原始金额解码等未公开内容继续留空；不声称为通达信原生协议字段，不建立跨源映射。
+- [五字段定案后的全历史碰撞回归](20261126/crack_round05_post_eltdx_contract/20261126_collision_report.md)：报告完整，覆盖保留期 27 个有效交易日、1,394 个字段和 1,619,752 条样本值；主攻数值目标 31，L1/L1-C 为 0，L4 为 14，没有新候选对。该数字目标集合不等于注册表的全部未知字段数。
 - [东方财富 `stock/get` 十个盘口字段来源契约裁决](adjudications/20261126_eastmoney_stock_get_orderbook_fields.md)及[结构化裁决](adjudications/20261126_eastmoney_stock_get_orderbook_fields.json)：依据官网个股页和官方前端字段映射，确认 `f12/f13/f15/f17/f18/f19/f37/f38/f39/f40` 的买卖五档标签。保留期 22 个 `raw_push2.json` 均未包含这些键，因此单位、刷新时点和实际覆盖情况仍未核实；不建立跨源映射。
 - [2026-11-26 全历史碰撞前后回归](collision_research_20261126/exploratory/20261126/crack_round03_full_history/20261126_collision_report.md)：使用 27 个保留交易日、1,394 个字段路径、1,619,752 条样本值；裁决前后主攻数值目标均为 31，L1/L1-C 为 0，L4 为 14，无新候选对。十个新定案盘口字段没有进入数值主攻池，原因是保留期响应缺少这些键；定案后队列由注册表重算，详见[回归报告](collision_research_20261126/exploratory/20261126/crack_round03_post_adjudication/20261126_collision_report.md)。
 - [2026-11-25 七日常规碰撞报告](20261125/20261125_collision_report.md)：覆盖 7 个交易日、1,387 个字段路径、356,792 条样本值；主攻目标 35，无新候选对。保留该次常规窗口结果，与 11 月 26 日全历史复核区分。

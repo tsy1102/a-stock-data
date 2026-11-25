@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-26",
+  "decisions": [
+    {
+      "id": "20261126-eltdx-realtime-rank-active1-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "active1"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "active1",
+      "meaning": "分类行情记录中的活跃序号（原样保留；具体取值规则未公开）",
+      "unit": "协议原始整数",
+      "rationale": "ELTDX v3.3.2 的 7709 分类行情输出契约将 CategoryQuoteRecord.active1 与 active2 分别定义为活跃序号、状态序号并注明原样保留。项目调用 client.helpers.realtime_rank()；该 Helper 以 RealtimeRankRow.raw 保存 CategoryQuoteRecord，scripts/capture_tcp_collectors.py 再通过 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.active1。保留期 2026-10-15 至 2026-11-25 的 24 个归档日各有 80 条榜单记录，active1 在 1,920/1,920 条记录中非空；逐日 raw SHA-256 与覆盖统计见 docs/field_verification/research/20261126_eltdx_realtime_rank_raw_contract_audit.csv（规范 LF SHA-256: 6702065234f94ea9fe721474a06293ecc4899227cbfb4c325004cfc3dcd2bbdf）。该样本只核实精确归档路径和字段存在性，语义来自项目固定的上游 Helper/模型契约；取值规则仍未公开。本裁决只确认 ELTDX 适配层字段，不声称其为通达信原生线协议字段，不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
+        "path": "client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).active1 -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.active1",
+        "locator": "docs/methods/7709-分类行情.md §作用/解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-eltdx-realtime-rank-active2-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "active2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "active2",
+      "meaning": "分类行情记录中的状态序号（原样保留；具体取值规则未公开）",
+      "unit": "协议原始整数",
+      "rationale": "ELTDX v3.3.2 的 7709 分类行情输出契约将 CategoryQuoteRecord.active1 与 active2 分别定义为活跃序号、状态序号并注明原样保留。项目调用 client.helpers.realtime_rank()；该 Helper 以 RealtimeRankRow.raw 保存 CategoryQuoteRecord，scripts/capture_tcp_collectors.py 再通过 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.active2。保留期 2026-10-15 至 2026-11-25 的 24 个归档日各有 80 条榜单记录，active2 在 1,920/1,920 条记录中非空；逐日 raw SHA-256 与覆盖统计见 docs/field_verification/research/20261126_eltdx_realtime_rank_raw_contract_audit.csv（规范 LF SHA-256: 6702065234f94ea9fe721474a06293ecc4899227cbfb4c325004cfc3dcd2bbdf）。该样本只核实精确归档路径和字段存在性，语义来自项目固定的上游 Helper/模型契约；取值规则仍未公开。本裁决只确认 ELTDX 适配层字段，不声称其为通达信原生线协议字段，不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
+        "path": "client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).active2 -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.active2",
+        "locator": "docs/methods/7709-分类行情.md §作用/解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-eltdx-realtime-rank-server-time-raw-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "server_time_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "server_time_raw",
+      "meaning": "分类行情记录的服务器行情时间原始值；编码格式、时区和日期口径未公开",
+      "unit": "",
+      "rationale": "ELTDX v3.3.2 的 7709 分类行情输出契约明确将 CategoryQuoteRecord.server_time_raw 定义为行情时间原始值；模型类型为整数，但契约未给出编码、时区或日期口径。项目调用 client.helpers.realtime_rank()；该 Helper 以 RealtimeRankRow.raw 保存 CategoryQuoteRecord，scripts/capture_tcp_collectors.py 再通过 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.server_time_raw。保留期 2026-10-15 至 2026-11-25 的 24 个归档日各有 80 条榜单记录，该字段在 1,920/1,920 条记录中非空；逐日 raw SHA-256 与覆盖统计见 docs/field_verification/research/20261126_eltdx_realtime_rank_raw_contract_audit.csv（规范 LF SHA-256: 6702065234f94ea9fe721474a06293ecc4899227cbfb4c325004cfc3dcd2bbdf）。样本不用于推断时区、时间编码或来源 as_of_date。本裁决只确认 ELTDX 适配层字段，不声称其为通达信原生线协议字段，不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
+        "path": "client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).server_time_raw -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.server_time_raw",
+        "locator": "docs/methods/7709-分类行情.md §解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-eltdx-realtime-rank-amount-raw-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "amount_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "amount_raw",
+      "meaning": "分类行情成交额的 compact-float 原始编码；不同于解析后的 amount，原始值不直接表示元金额",
+      "unit": "",
+      "rationale": "ELTDX v3.3.2 的 7709 分类行情输出契约将 CategoryQuoteRecord.amount_raw 明确列为成交额 compact-float 原始值，并与解析后的 amount 分列；契约未将 amount_raw 定义为可直接读取的元金额。项目调用 client.helpers.realtime_rank()；该 Helper 以 RealtimeRankRow.raw 保存 CategoryQuoteRecord，scripts/capture_tcp_collectors.py 再通过 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.amount_raw。保留期 2026-10-15 至 2026-11-25 的 24 个归档日各有 80 条榜单记录，该字段在 1,920/1,920 条记录中非空；逐日 raw SHA-256 与覆盖统计见 docs/field_verification/research/20261126_eltdx_realtime_rank_raw_contract_audit.csv（规范 LF SHA-256: 6702065234f94ea9fe721474a06293ecc4899227cbfb4c325004cfc3dcd2bbdf）。具体 compact-float 解码公式未在本裁决中复原，单位留空。本裁决只确认 ELTDX 适配层字段，不声称其为通达信原生线协议字段，不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
+        "path": "client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).amount_raw -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.amount_raw",
+        "locator": "docs/methods/7709-分类行情.md §解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-eltdx-realtime-rank-open-amount-raw-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "open_amount_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "open_amount_raw",
+      "meaning": "分类行情开盘金额原始值；编码转换方式与金额单位未公开",
+      "unit": "",
+      "rationale": "ELTDX v3.3.2 的 7709 分类行情输出契约将 CategoryQuoteRecord.open_amount_raw 定义为开盘金额原始值，并将 open_amount 单独列为开盘金额（单位元）；契约没有说明 raw 值的转换公式或单位。项目调用 client.helpers.realtime_rank()；该 Helper 以 RealtimeRankRow.raw 保存 CategoryQuoteRecord，scripts/capture_tcp_collectors.py 再通过 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.open_amount_raw。保留期 2026-10-15 至 2026-11-25 的 24 个归档日各有 80 条榜单记录，该字段在 1,920/1,920 条记录中非空；逐日 raw SHA-256 与覆盖统计见 docs/field_verification/research/20261126_eltdx_realtime_rank_raw_contract_audit.csv（规范 LF SHA-256: 6702065234f94ea9fe721474a06293ecc4899227cbfb4c325004cfc3dcd2bbdf）。本裁决不把 raw 值换算为元，也不推断与 open_amount 的公式。本裁决只确认 ELTDX 适配层字段，不声称其为通达信原生线协议字段，不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
+        "path": "client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).open_amount_raw -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.open_amount_raw",
+        "locator": "docs/methods/7709-分类行情.md §解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    }
+  ]
+}

@@ -1408,6 +1408,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_03"),
         ("市场源(market_sources)", "col_05"),
         ("市场源(market_sources)", "col_06"),
+        ("市场源(market_sources)", "col_07"),
+        ("市场源(market_sources)", "col_08"),
         ("市场源(market_sources)", "strength"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
@@ -1487,7 +1489,15 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     kpl_strength_fields = {
         row["code"]: row for row in verified if row["source"] == "市场源(market_sources)"
     }
-    assert set(kpl_strength_fields) == {"strength", "col_02", "col_03", "col_05", "col_06"}
+    assert set(kpl_strength_fields) == {
+        "strength",
+        "col_02",
+        "col_03",
+        "col_05",
+        "col_06",
+        "col_07",
+        "col_08",
+    }
     expected_kpl_paths = {
         "strength": "kpl_plate_strength.[*].strength",
         "col_02": "kpl_plate_strength.[*].raw_columns.col_02",
@@ -1519,9 +1529,23 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "path": "kpl_plate_strength.[*].raw_columns.col_06",
         }
     ]
+    for code in ("col_07", "col_08"):
+        row = kpl_strength_fields[code]
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_file"] == (
+            "adjudications/20261126_kpl_sector_buy_sell_semantics.md"
+        )
+        assert row["status_evidence"]["sample"]["comparison_count"] == 460
+        assert row["status_evidence"]["sample"]["matched_count"] == 460
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261016/raw_market_sources.json",
+                "path": f"kpl_plate_strength.[*].raw_columns.{code}",
+            }
+        ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 29
+    assert len(unverified) == 27
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

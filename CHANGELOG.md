@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 - 依据保留期 23 个 KPL 板块响应、460 条记录的原始行审计，将 `market_sources::main_inflow` 定案为精选板块主力净额，并将 `col_06` 限定为该接口的原始同值列；452 条非零记录满足净额等于买入额加卖出额，8 条全零占位不参与算式。金额单位及买卖列算法继续待核，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_net_semantics.md)。
+- 以相同接口 460 条原始行、开盘啦产品资料和次级接口逆向资料交叉核验 `main_buy/main_sell` 及其 `col_07/col_08` 原始别名；452 条信息行净额算式全部成立，原始卖出值为负。单位和算法仍未确认，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_buy_sell_semantics.md)。
 
 ### Changed
 

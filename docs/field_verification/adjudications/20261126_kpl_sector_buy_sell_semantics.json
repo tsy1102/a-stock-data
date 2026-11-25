@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-26",
+  "evidence_file": "docs/field_verification/adjudications/20261126_kpl_sector_buy_sell_semantics.md",
+  "evidence_sha256": "575e80b418f438ba35df3d0099c141a039672b6718452e201dad900ad752f0b0",
+  "decisions": [
+    {
+      "id": "20261126-market-sources-kpl-sector-main-buy",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "main_buy"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_main_buy",
+      "meaning": "开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。",
+      "unit": "",
+      "section": "2026-11-26 开盘啦精选板块主力买卖字段来源内核验",
+      "rationale": "项目适配器将精确 RealRankingInfo/ZhiShuRanking/ZSType=7 响应的 row[7] 原样映射为 main_buy，并保留 raw_columns.col_07 与 __raw_row__[7]。开盘啦官方产品资料确认精选板块资金流向/净额分析语境；其未公开该接口列号和单位。第三方逆向资料对同一请求将 row[7] 标为主买，仅作次级列定位。保留期 460 行中该值与两种原始列副本 460/460 完全一致；452 条非零信息行中 main_inflow = main_buy + main_sell 均成立，main_buy 全为正、main_sell 全为负；8 条全零占位行不参与算术定案。只确认此精确接口内语义，不推断单位或算法，不建立跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 之后；market_sources.kpl_plate_strength；460 行、126 个板块代码。逐行比对 main_buy、raw_columns.col_07 与 __raw_row__[7]；452 条非零信息行参与符号与净额算术校验，另 8 条全零占位行不参与语义算术判断。目录日不作为来源实际数据日。",
+        "comparison_count": 452,
+        "matched_count": 452,
+        "counterexample_count": 0,
+        "excluded_count": 8,
+        "observation_count": 460,
+        "board_count": 126
+      }
+    },
+    {
+      "id": "20261126-market-sources-kpl-sector-main-sell",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "main_sell"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_main_sell",
+      "meaning": "开盘啦精选板块实时榜中的主力卖出金额，对应响应数组 row[8]；保留样本的原始响应值均为负。底层金额单位未确认。",
+      "unit": "",
+      "section": "2026-11-26 开盘啦精选板块主力买卖字段来源内核验",
+      "rationale": "项目适配器将精确 RealRankingInfo/ZhiShuRanking/ZSType=7 响应的 row[8] 原样映射为 main_sell，并保留 raw_columns.col_08 与 __raw_row__[8]。开盘啦官方产品资料确认精选板块资金流向/净额分析语境；其未公开该接口列号和单位。第三方逆向资料对同一请求将 row[8] 标为主卖，仅作次级列定位。保留期 460 行中该值与两种原始列副本 460/460 完全一致；452 条非零信息行中 main_inflow = main_buy + main_sell 均成立，main_buy 全为正、main_sell 全为负；8 条全零占位行不参与算术定案。只确认此精确接口内语义，不推断单位或算法，不建立跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 之后；market_sources.kpl_plate_strength；460 行、126 个板块代码。逐行比对 main_sell、raw_columns.col_08 与 __raw_row__[8]；452 条非零信息行参与符号与净额算术校验，另 8 条全零占位行不参与语义算术判断。目录日不作为来源实际数据日。",
+        "comparison_count": 452,
+        "matched_count": 452,
+        "counterexample_count": 0,
+        "excluded_count": 8,
+        "observation_count": 460,
+        "board_count": 126
+      }
+    },
+    {
+      "id": "20261126-market-sources-kpl-sector-col07-alias",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_07"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_main_buy",
+      "meaning": "开盘啦精选板块主力买入项的原始列别名；在该接口中为响应数组 row[7]，逐值映射到同记录 main_buy。单位未确认。",
+      "unit": "",
+      "section": "2026-11-26 开盘啦精选板块主力买卖字段来源内核验",
+      "rationale": "精确 capture_evidence 路径唯一定位到 kpl_plate_strength.[*].raw_columns.col_07。项目适配器将同一响应 row[7] 映射为 main_buy 并保留完整原始行；保留期 460 行中 raw_columns.col_07、__raw_row__[7] 和 main_buy 逐值完全一致。main_buy 的来源内语义由同批裁决限定。本别名不是独立观测，不创建跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 之后；market_sources.kpl_plate_strength.[*].raw_columns.col_07；460 行、126 个板块代码，与同记录 main_buy 和原始 __raw_row__[7] 逐值比较。",
+        "comparison_count": 460,
+        "matched_count": 460,
+        "counterexample_count": 0,
+        "excluded_count": 0,
+        "observation_count": 460,
+        "board_count": 126
+      }
+    },
+    {
+      "id": "20261126-market-sources-kpl-sector-col08-alias",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_08"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_main_sell",
+      "meaning": "开盘啦精选板块主力卖出项的原始列别名；在该接口中为响应数组 row[8]，逐值映射到同记录 main_sell。单位未确认。",
+      "unit": "",
+      "section": "2026-11-26 开盘啦精选板块主力买卖字段来源内核验",
+      "rationale": "精确 capture_evidence 路径唯一定位到 kpl_plate_strength.[*].raw_columns.col_08。项目适配器将同一响应 row[8] 映射为 main_sell 并保留完整原始行；保留期 460 行中 raw_columns.col_08、__raw_row__[8] 和 main_sell 逐值完全一致。main_sell 的来源内语义由同批裁决限定。本别名不是独立观测，不创建跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 之后；market_sources.kpl_plate_strength.[*].raw_columns.col_08；460 行、126 个板块代码，与同记录 main_sell 和原始 __raw_row__[8] 逐值比较。",
+        "comparison_count": 460,
+        "matched_count": 460,
+        "counterexample_count": 0,
+        "excluded_count": 0,
+        "observation_count": 460,
+        "board_count": 126
+      }
+    }
+  ]
+}

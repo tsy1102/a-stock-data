@@ -823,11 +823,12 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # ErrorId sample-key decision, and eight API-scoped Date contracts. This
     # count is the validator's active source-contract projection. The
     # CNINFO announcement date/title plus ID/attachment paths add four entries.
-    # The 2026-11-26 ELTDX realtime_rank batch adds five raw CategoryQuoteRecord paths.
+    # The 2026-11-26 ELTDX realtime_rank batches add five state/time/amount paths
+    # and three scaled raw metric paths from CategoryQuoteRecord.
     # The active projection counts only additions outside the historical
     # baseline. Contract actions on baseline rows are still validated below,
     # but are not counted as addenda.
-    assert len(pairs) == 255
+    assert len(pairs) == 258
     assert {
         code
         for source, code in pairs

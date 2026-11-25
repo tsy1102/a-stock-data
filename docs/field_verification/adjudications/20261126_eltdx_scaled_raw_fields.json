@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-26",
+  "decisions": [
+    {
+      "id": "20261126-eltdx-opening-rush-raw-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "opening_rush_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "opening_rush_raw",
+      "meaning": "分类行情开盘抢筹指标的原始整数编码；raw/100 为解析后的百分比值；算法和方向含义未公开",
+      "unit": "0.01%",
+      "rationale": "项目固定 ELTDX v3.3.2 的 7709 分类行情契约将 CategoryQuoteRecord.opening_rush_raw 与 opening_rush 列为同一指标的原始值和解析值；FIELD_REFERENCE 将解析值定义为开盘抢筹值，单位 %。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.helpers.realtime_rank()，Helper 行的 raw 保存 CategoryQuoteRecord，项目 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.opening_rush_raw。保留边界 2026-10-15 之后的 24 个归档批次各有 80 行；1,920/1,920 个原始值与同记录解析值非空，且 raw/100 与解析值精确相等，0 个反例。逐行值及 24 组 raw/meta SHA-256 见 docs/field_verification/research/20261126_eltdx_scaled_raw_fields_audit.csv（规范 LF SHA-256: 96c7a460777221e3c5f4d9de2541bf46b071f76294040fbea255bb2c71eee1c6）。这确认 ELTDX 适配层 raw 字段的编码比例，不确认开盘抢筹算法或正负值业务解释；不是通达信原生协议字段定义，不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+        "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw",
+        "locator": "7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-eltdx-short-turnover-raw-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "short_turnover_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "short_turnover_raw",
+      "meaning": "分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开",
+      "unit": "协议原始整数编码",
+      "rationale": "项目固定 ELTDX v3.3.2 的 7709 分类行情契约将 CategoryQuoteRecord.short_turnover_raw 与 short_turnover 配对定义为短周期换手原始值和解析值。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.helpers.realtime_rank()，Helper 行的 raw 保存 CategoryQuoteRecord，项目 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.short_turnover_raw。保留边界 2026-10-15 之后的 24 个归档批次各有 80 行；1,920/1,920 个原始值与同记录解析值非空，且 raw/100 与解析值精确相等，0 个反例。逐行值及 24 组 raw/meta SHA-256 见 docs/field_verification/research/20261126_eltdx_scaled_raw_fields_audit.csv（规范 LF SHA-256: 96c7a460777221e3c5f4d9de2541bf46b071f76294040fbea255bb2c71eee1c6）。这仅确认 ELTDX 适配层 raw 字段及其解析比例，不推断指标时长、基数或单位，不声称通达信原生协议定义，也不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+        "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw",
+        "locator": "7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-eltdx-rise-speed-raw-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "rise_speed_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "rise_speed_raw",
+      "meaning": "分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开",
+      "unit": "协议原始整数编码",
+      "rationale": "项目固定 ELTDX v3.3.2 的 7709 分类行情契约将 CategoryQuoteRecord.rise_speed_raw 与 rise_speed 配对定义为涨速原始值和解析值。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.helpers.realtime_rank()，Helper 行的 raw 保存 CategoryQuoteRecord，项目 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.rise_speed_raw。保留边界 2026-10-15 之后的 24 个归档批次各有 80 行；1,920/1,920 个原始值与同记录解析值非空，且 raw/100 与解析值精确相等，0 个反例。逐行值及 24 组 raw/meta SHA-256 见 docs/field_verification/research/20261126_eltdx_scaled_raw_fields_audit.csv（规范 LF SHA-256: 96c7a460777221e3c5f4d9de2541bf46b071f76294040fbea255bb2c71eee1c6）。这仅确认 ELTDX 适配层 raw 字段及其解析比例，不推断涨速窗口或单位，不声称通达信原生协议定义，也不创建跨源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+        "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw",
+        "locator": "7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+      }
+    }
+  ]
+}

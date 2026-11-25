@@ -25,18 +25,18 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 30,
-      "registry_status_only_single_source": 411,
+      "registry_status_only_single_source": 408,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 801,
-      "verified": 1843,
+      "unverified": 798,
+      "verified": 1846,
       "verified_by_empirical_addendum": 281,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 657
+      "verified_by_source_contract": 660
     },
     "updated_at": "2026-11-19"
   },
@@ -30851,20 +30851,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw#7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+      "canonical": "opening_rush_raw",
+      "meaning": "分类行情开盘抢筹指标的原始整数编码；raw/100 为解析后的百分比值；算法和方向含义未公开",
+      "unit": "0.01%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "operating_cash_flow_net_divide_income",
@@ -35218,20 +35215,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+      "canonical": "rise_speed_raw",
+      "meaning": "分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开",
+      "unit": "协议原始整数编码",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "roa",
@@ -36372,20 +36366,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+      "canonical": "short_turnover_raw",
+      "meaning": "分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开",
+      "unit": "协议原始整数编码",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "shortline.alignment_status",
@@ -49817,6 +49808,15 @@
       "TDX-eltdx"
     ],
     "open_amount_raw": [
+      "TDX-eltdx"
+    ],
+    "opening_rush_raw": [
+      "TDX-eltdx"
+    ],
+    "short_turnover_raw": [
+      "TDX-eltdx"
+    ],
+    "rise_speed_raw": [
       "TDX-eltdx"
     ]
   },
@@ -123158,13 +123158,15 @@
       "code": "opening_rush_raw",
       "identity": "TDX-eltdx(适配层)::opening_rush_raw",
       "path": "opening_rush_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "opening_rush_raw",
+      "meaning": "分类行情开盘抢筹指标的原始整数编码；raw/100 为解析后的百分比值；算法和方向含义未公开",
+      "unit": "0.01%",
+      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw#7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+      "sections": [
+        "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw#7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -123174,9 +123176,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261126-eltdx-opening-rush-raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-eltdx-opening-rush-raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw#7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+          "canonical": "opening_rush_raw",
+          "meaning": "分类行情开盘抢筹指标的原始整数编码；raw/100 为解析后的百分比值；算法和方向含义未公开",
+          "unit": "0.01%",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-eltdx-opening-rush-raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-eltdx-opening-rush-raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+            "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw",
+            "locator": "7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "opening_rush_raw",
+              "meaning": "分类行情开盘抢筹指标的原始整数编码；raw/100 为解析后的百分比值；算法和方向含义未公开",
+              "unit": "0.01%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "opening_rush_raw",
@@ -123189,7 +123227,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261126-eltdx-opening-rush-raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_eltdx_scaled_raw_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "opening_rush_raw",
+              "meaning": "分类行情开盘抢筹指标的原始整数编码；raw/100 为解析后的百分比值；算法和方向含义未公开",
+              "unit": "0.01%"
+            }
+          },
+          "rationale": "项目固定 ELTDX v3.3.2 的 7709 分类行情契约将 CategoryQuoteRecord.opening_rush_raw 与 opening_rush 列为同一指标的原始值和解析值；FIELD_REFERENCE 将解析值定义为开盘抢筹值，单位 %。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.helpers.realtime_rank()，Helper 行的 raw 保存 CategoryQuoteRecord，项目 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.opening_rush_raw。保留边界 2026-10-15 之后的 24 个归档批次各有 80 行；1,920/1,920 个原始值与同记录解析值非空，且 raw/100 与解析值精确相等，0 个反例。逐行值及 24 组 raw/meta SHA-256 见 docs/field_verification/research/20261126_eltdx_scaled_raw_fields_audit.csv（规范 LF SHA-256: 96c7a460777221e3c5f4d9de2541bf46b071f76294040fbea255bb2c71eee1c6）。这确认 ELTDX 适配层 raw 字段的编码比例，不确认开盘抢筹算法或正负值业务解释；不是通达信原生协议字段定义，不创建跨源映射。",
+          "source_contract": {
+            "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+            "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).opening_rush_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.opening_rush_raw",
+            "locator": "7709-分类行情 §作用/解析字段；FIELD_REFERENCE.md §CategoryQuoteRecord 与 §ShortlineIndicator；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",
@@ -127356,13 +127430,15 @@
       "code": "rise_speed_raw",
       "identity": "TDX-eltdx(适配层)::rise_speed_raw",
       "path": "rise_speed_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "rise_speed_raw",
+      "meaning": "分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开",
+      "unit": "协议原始整数编码",
+      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+      "sections": [
+        "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -127372,9 +127448,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261126-eltdx-rise-speed-raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-eltdx-rise-speed-raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+          "canonical": "rise_speed_raw",
+          "meaning": "分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开",
+          "unit": "协议原始整数编码",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-eltdx-rise-speed-raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-eltdx-rise-speed-raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+            "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw",
+            "locator": "7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "rise_speed_raw",
+              "meaning": "分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开",
+              "unit": "协议原始整数编码"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "rise_speed_raw",
@@ -127387,7 +127499,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261126-eltdx-rise-speed-raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_eltdx_scaled_raw_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "rise_speed_raw",
+              "meaning": "分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开",
+              "unit": "协议原始整数编码"
+            }
+          },
+          "rationale": "项目固定 ELTDX v3.3.2 的 7709 分类行情契约将 CategoryQuoteRecord.rise_speed_raw 与 rise_speed 配对定义为涨速原始值和解析值。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.helpers.realtime_rank()，Helper 行的 raw 保存 CategoryQuoteRecord，项目 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.rise_speed_raw。保留边界 2026-10-15 之后的 24 个归档批次各有 80 行；1,920/1,920 个原始值与同记录解析值非空，且 raw/100 与解析值精确相等，0 个反例。逐行值及 24 组 raw/meta SHA-256 见 docs/field_verification/research/20261126_eltdx_scaled_raw_fields_audit.csv（规范 LF SHA-256: 96c7a460777221e3c5f4d9de2541bf46b071f76294040fbea255bb2c71eee1c6）。这仅确认 ELTDX 适配层 raw 字段及其解析比例，不推断涨速窗口或单位，不声称通达信原生协议定义，也不创建跨源映射。",
+          "source_contract": {
+            "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+            "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).rise_speed_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.rise_speed_raw",
+            "locator": "7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",
@@ -128212,13 +128360,15 @@
       "code": "short_turnover_raw",
       "identity": "TDX-eltdx(适配层)::short_turnover_raw",
       "path": "short_turnover_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "short_turnover_raw",
+      "meaning": "分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开",
+      "unit": "协议原始整数编码",
+      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+      "sections": [
+        "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -128228,9 +128378,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261126-eltdx-short-turnover-raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-eltdx-short-turnover-raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义） · client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw#7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy @ eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+          "canonical": "short_turnover_raw",
+          "meaning": "分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开",
+          "unit": "协议原始整数编码",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-eltdx-short-turnover-raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-eltdx-short-turnover-raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+            "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw",
+            "locator": "7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "short_turnover_raw",
+              "meaning": "分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开",
+              "unit": "协议原始整数编码"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "short_turnover_raw",
@@ -128243,7 +128429,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261126-eltdx-short-turnover-raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_eltdx_scaled_raw_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "short_turnover_raw",
+              "meaning": "分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开",
+              "unit": "协议原始整数编码"
+            }
+          },
+          "rationale": "项目固定 ELTDX v3.3.2 的 7709 分类行情契约将 CategoryQuoteRecord.short_turnover_raw 与 short_turnover 配对定义为短周期换手原始值和解析值。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.helpers.realtime_rank()，Helper 行的 raw 保存 CategoryQuoteRecord，项目 dataclass 序列化将其写入 raw_eltdx.json 的 global_helpers.realtime_rank.rows[*].raw.short_turnover_raw。保留边界 2026-10-15 之后的 24 个归档批次各有 80 行；1,920/1,920 个原始值与同记录解析值非空，且 raw/100 与解析值精确相等，0 个反例。逐行值及 24 组 raw/meta SHA-256 见 docs/field_verification/research/20261126_eltdx_scaled_raw_fields_audit.csv（规范 LF SHA-256: 96c7a460777221e3c5f4d9de2541bf46b071f76294040fbea255bb2c71eee1c6）。这仅确认 ELTDX 适配层 raw 字段及其解析比例，不推断指标时长、基数或单位，不声称通达信原生协议定义，也不创建跨源映射。",
+          "source_contract": {
+            "authority": "项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信官方线协议定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；核对 v3.3.2 Git tag 文档）",
+            "path": "client.helpers.realtime_rank().rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).short_turnover_raw -> scripts/capture_tcp_collectors.py::collect_eltdx -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.short_turnover_raw",
+            "locator": "7709-分类行情 §作用/解析字段；项目 scripts/capture_tcp_collectors.py::collect_eltdx / _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",

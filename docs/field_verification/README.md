@@ -16,6 +16,9 @@
 
 ## 近期裁决与研究记录
 
+- [东方财富 `stock/get` 十个盘口字段来源契约裁决](adjudications/20261126_eastmoney_stock_get_orderbook_fields.md)及[结构化裁决](adjudications/20261126_eastmoney_stock_get_orderbook_fields.json)：依据官网个股页和官方前端字段映射，确认 `f12/f13/f15/f17/f18/f19/f37/f38/f39/f40` 的买卖五档标签。保留期 22 个 `raw_push2.json` 均未包含这些键，因此单位、刷新时点和实际覆盖情况仍未核实；不建立跨源映射。
+- [2026-11-26 全历史碰撞前后回归](collision_research_20261126/exploratory/20261126/crack_round03_full_history/20261126_collision_report.md)：使用 27 个保留交易日、1,394 个字段路径、1,619,752 条样本值；裁决前后主攻数值目标均为 31，L1/L1-C 为 0，L4 为 14，无新候选对。十个新定案盘口字段没有进入数值主攻池，原因是保留期响应缺少这些键；定案后队列由注册表重算，详见[回归报告](collision_research_20261126/exploratory/20261126/crack_round03_post_adjudication/20261126_collision_report.md)。
+- [2026-11-25 七日常规碰撞报告](20261125/20261125_collision_report.md)：覆盖 7 个交易日、1,387 个字段路径、356,792 条样本值；主攻目标 35，无新候选对。保留该次常规窗口结果，与 11 月 26 日全历史复核区分。
 - [KPL 选定板块主力净额路径裁决](adjudications/20261126_kpl_sector_net_semantics.md)、[460 条逐行审计](research/20261126_kpl_sector_net_audit.csv)与[输入哈希清单](research/20261126_kpl_sector_net_manifest.csv)：保留期 23 个响应、460 条板块记录中，452 条非零记录满足 `col_06 = col_04 + col_05 = main_inflow`；8 条全零占位不用于推断。仅定案 `main_inflow` 和同响应原始列 `col_06`，不推断买卖列算法或金额单位，也不建跨源映射。
 - [KPL 选定板块主力买卖字段裁决](adjudications/20261126_kpl_sector_buy_sell_semantics.md)：沿用上述 460 条同接口原始行，核验 `main_buy/main_sell` 与 `col_07/col_08` 的精确列映射；452 条信息行均满足主力净额等于买入加卖出，8 条全零占位不参与语义算术判断。金额单位和分类算法未确认，不建跨源映射。
 - [TDX 历史基线路径范围审计](research/20261126_tdx_legacy_path_scope.md)：对 24 个 TDX 双命名源旧基线路径逐项复核；保留期内当前 20 条 TDX 样本均未出现这些精确路径，故仅在 parity 范围中标为 `archive_only`，不删除历史身份、不外推上游协议结论。

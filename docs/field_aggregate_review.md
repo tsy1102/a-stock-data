@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 158 个 code；疑似合并文本 766 条逐源记录。
+> 聚合歧义 188 个 code；聚合定义不完整 153 个 code；疑似合并文本 768 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1090,12 +1090,12 @@
 
 ### `f12` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f12` | f12 | 板块代码 | — | `verified` |
-| 东财-push2(stock/get) · `f12` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f12` | f12 | 买五量 | — | `verified` |
 | 东财-slist · `f12` | f12 | BK 板块代码 | — | `verified` |
 | 东财-ulist239(np/get) · `f12` | f12 | 股票代码 | - | `verified` |
 
@@ -1191,14 +1191,14 @@
 | 东财-push2(stock/get) · `f129` | eastmoney_quote_concept_theme_labels | 逗号分隔的个股概念 / 题材标签列表；是 `stock/get` 路径含义，不套用 `ulist239::f129` 的净利率释义。 | 逗号分隔文本（解析后为字符串数组） | `verified` |
 | 东财-ulist239(np/get) · `f129` | f129 | 净利率 | — | `verified` |
 
-### `f13` — incomplete
+### `f13` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f13` | — | — | — | `unverified` |
-| 东财-push2(stock/get) · `f13` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f13` | f13 | 买四价 | — | `verified` |
 | 东财-ulist239(np/get) · `f13` | f13 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；保留期样本与 f27 同值。 | — | `verified` |
 
 ### `f130` — incomplete
@@ -1410,13 +1410,13 @@
 | 东财-ulist239(np/get) · `f149` | ulist239_change_6_intervals_pct | 相对前第六个交易日收盘价的累计涨跌幅（六个交易间隔）；观测值以百分数表示。 | % | `verified` |
 | 东财-资金流(em_fund_flow) · `f149` | fund_small_today | 小单类别资金净流入金额，等于流入金额减流出金额。 | 元 | `verified` |
 
-### `f15` — incomplete
+### `f15` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f15` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f15` | f15 | 买三价 | — | `verified` |
 | 东财-ulist239(np/get) · `f15` | f15 | 最高价 | 元 | `verified` |
 
 ### `f152` — ambiguous
@@ -1541,13 +1541,13 @@
 | 东财-push2(stock/get) · `f169` | f169 | 涨跌额 | 元 | `verified` |
 | 东财-ulist239(np/get) · `f169` | f169 | — | — | `verified` |
 
-### `f17` — incomplete
+### `f17` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f17` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f17` | f17 | 买二价 | — | `verified` |
 | 东财-ulist239(np/get) · `f17` | f17 | 开盘价 | 元 | `verified` |
 
 ### `f170` — incomplete
@@ -1642,13 +1642,13 @@
 | 东财-push2(stock/get) · `f179` | f179 | 现价 | 元 | `verified` |
 | 东财-ulist239(np/get) · `f179` | f179 | — | — | `verified` |
 
-### `f18` — incomplete
+### `f18` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f18` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f18` | f18 | 买二量 | — | `verified` |
 | 东财-ulist239(np/get) · `f18` | f18 | 昨收盘 | 元 | `verified` |
 
 ### `f180` — incomplete
@@ -1744,11 +1744,11 @@
 
 ### `f19` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f19` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f19` | f19 | 买入价或买一价 | — | `verified` |
 | 东财-ulist239(np/get) · `f19` | f19 | — | — | `verified` |
 
 ### `f190` — ambiguous
@@ -1954,29 +1954,29 @@
 
 ### `f37` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f37` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f37` | f37 | 卖二价 | — | `verified` |
 | 东财-ulist239(np/get) · `f37` | f37 | — | — | `verified` |
 
 ### `f38` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f38` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f38` | f38 | 卖二量 | — | `verified` |
 | 东财-ulist239(np/get) · `f38` | f38 | — | — | `verified` |
 
-### `f39` — incomplete
+### `f39` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f39` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f39` | f39 | 卖出价或卖一价 | — | `verified` |
 | 东财-ulist239(np/get) · `f39` | liutongguben | 流通股本 | 股 | `verified` |
 
 ### `f4` — ambiguous
@@ -1991,11 +1991,11 @@
 
 ### `f40` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f40` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f40` | f40 | 卖一量 | — | `verified` |
 | 东财-ulist239(np/get) · `f40` | f40 | — | — | `verified` |
 
 ### `f41` — incomplete
@@ -3770,7 +3770,9 @@
 | 东财-push2(stock/get) | `f163` | f163 | 静态市盈率（总市值/上年度净利润） | `verified` |
 | 东财-push2(stock/get) | `f176` | f176 | 按最新报告期年初至期末累计营收年化的市销率；在已观察到的季度中，按 f116 总市值 ÷ (f183 × 4 / q) 计算，q 为最新报告期季度序号。当前实证覆盖 Q2、Q3，不等同市销率 TTM，也不外推 Q1、Q4。发行人报告样本确认了 f183 对应的报告期累计营收，但本定义不统一各行业财报中的具体行项目名称。 | `verified` |
 | 东财-push2(stock/get) | `f178` | fund_main_flow_daily_history_5d | Push2 stock/get 返回的 5 条带日期主力资金净流入日记录数组；每项 date（YYYY-MM-DD）为该项数据日期，mainNetAmt 为对应日期的主力资金净流入金额（元）。数组日期按新到旧排列。保留样本中最新日期均早于同记录 f86 响应日期；576 条可与同证券同日期 Push2 f137 对照的记录全部精确相等（214 个去重证券-日期对，0 反例）。 | `verified` |
+| 东财-push2(stock/get) | `f19` | f19 | 买入价或买一价 | `verified` |
 | 东财-push2(stock/get) | `f250` | H 股上一香港交易日收盘价 | 该 A 股记录关联 H 股证券的上一香港交易日正式收盘价。此字段所指价格日期早于同一记录行的行情观测日期；同一行的已验证 Push2 f86 只确认观测日期。 | `verified` |
+| 东财-push2(stock/get) | `f39` | f39 | 卖出价或卖一价 | `verified` |
 | 东财-push2(stock/get) | `f55` | f55 | 基本每股收益计算值（最新报告期归母净利润/最新总股本） | `verified` |
 | 东财-push2(stock/get) | `f59` | quote_price_precision_digits | 该证券实时行情报价的显示小数位数；在 fltt=1 响应中用于将价格整数还原为 fltt=2 报价。 | `verified` |
 | 东财-push2(stock/get) | `f62` | f62 | 最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份） | `verified` |

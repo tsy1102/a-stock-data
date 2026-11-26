@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 依据 KPH 官方复盘啦说明与 `GetPlateInfo_w38/HisLimitResumption` 完整响应，将 `开盘红(Levistock适配)::themes` 定案为个股涨停记录关联的题材/概念标签文本；68 条记录全部非空、60 种文本。槽位定位使用固定 Levistock 0.1.8 包装源码，结论不外推至其他端点或 KPL，不建立跨源映射。详见[来源内实证](docs/field_verification/research/20261127_kph_his_limit_resumption_themes_semantics.md)及[逐行审计](docs/field_verification/research/20261127_kph_his_limit_resumption_themes_samples.csv)。
 - 依据 KPH `GetPlateInfo_w38/HisLimitResumption` 2026-11-26 完整接口响应，将开盘红 `limit_tag` 定案为涨停标签文本、`limit_count` 定案为其板数分量；68 条记录全部对应、0 反例。结论限于该 KPH 端点，不推断 `N天M板` 窗口算法，不与 KPL 或其他 KPH 端点建映射。详见[来源内实证](docs/field_verification/research/20261127_kph_his_limit_resumption_semantics.md)及[逐行审计](docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_samples.csv)。
 - 依据深交所基金列表官方响应元数据和 2026-11-26 采集的 782 条 ETF 记录，将 `沪深交易所::etf_sz.fund_category` 定案为上游 `tzlb`“投资类别”，与 `jjlb`“基金类别”及上交所 `ETF_TYPE` 保持区分；仅确认该来源路径，不推断类别生效日、刷新频率或跨所映射。详见[裁决](docs/field_verification/adjudications/20261126_szse_etf_investment_category.md)及[逐行审计](docs/field_verification/research/20261126_szse_etf_category_sample_audit.csv)。
 - 根据同花顺当前官方接口目录与保留期 25 个 Fuyao 成功批次的完整 JSON 树审计，将 5 个基金 API 路由名从 Fuyao 未知字段队列中移除；未采集这些端点响应，也不推断其业务字段。详见[路径裁决](docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md)。

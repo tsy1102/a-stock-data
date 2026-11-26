@@ -25,15 +25,15 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 389,
+      "registry_status_only_single_source": 388,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 774,
-      "verified": 1883,
-      "verified_by_empirical_addendum": 292,
+      "unverified": 773,
+      "verified": 1884,
+      "verified_by_empirical_addendum": 293,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
       "verified_by_source_contract": 686
@@ -40212,12 +40212,11 @@
       "status": "conflict",
       "source_statuses": {
         "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "meaning_differs",
-        "source_statuses_differ"
+        "meaning_differs"
       ]
     },
     {
@@ -46598,7 +46597,8 @@
       "开盘红"
     ],
     "themes": [
-      "开盘红"
+      "开盘红",
+      "开盘红(Levistock适配)"
     ],
     "industry_id": [
       "开盘红",
@@ -289181,14 +289181,15 @@
       "identity": "开盘红(Levistock适配)::themes",
       "path": "themes",
       "canonical": "themes",
-      "meaning": "题材",
+      "meaning": "开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
-        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "2026-11-27 KPH HisLimitResumption themes 来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -289197,8 +289198,24 @@
           "开盘红(Levistock适配)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-kph-his-limit-themes-semantics"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261127_kph_his_limit_resumption_themes_semantics.md",
+        "evidence_sha256": "a6968ef32b3c69fa20f24b85062c91e10eeff5fcadd9ff36fe9eb4666da57bb5",
+        "sample": {
+          "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；68 条唯一股票记录，按顶层 date 与每行 [6] Unix 秒时间戳确认日期，审计 [11] 题材文本槽位。",
+          "comparison_count": 68,
+          "matched_count": 68,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 68
+        }
       },
       "reference_evidence": [
         {
@@ -289208,6 +289225,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-27 KPH HisLimitResumption themes 来源内实证",
+          "canonical": "themes",
+          "meaning": "开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-kph-his-limit-themes-semantics",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261127_kph_his_limit_resumption_themes_semantics.md",
+          "evidence_sha256": "a6968ef32b3c69fa20f24b85062c91e10eeff5fcadd9ff36fe9eb4666da57bb5",
+          "metadata_change": {
+            "before": {
+              "canonical": "themes",
+              "meaning": "题材",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "themes",
+              "meaning": "开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；68 条唯一股票记录，按顶层 date 与每行 [6] Unix 秒时间戳确认日期，审计 [11] 题材文本槽位。",
+            "comparison_count": 68,
+            "matched_count": 68,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 68
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -289222,7 +289273,51 @@
         "meaning": "题材",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-kph-his-limit-themes-semantics",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_kph_his_limit_resumption_themes.json",
+          "evidence_file": "research/20261127_kph_his_limit_resumption_themes_semantics.md",
+          "evidence_sha256": "a6968ef32b3c69fa20f24b85062c91e10eeff5fcadd9ff36fe9eb4666da57bb5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "themes",
+            "meaning": "题材",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "themes",
+              "meaning": "题材",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "themes",
+              "meaning": "开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "KPH 官方复盘啦介绍说明涨停原因模块用于查看涨停背后的题材与利好，但未发布 API 键级 schema。固定 Levistock 0.1.8 源码仅作为槽位定位材料，将 StockList[*][11] 标作所属概念；同一次 KPH 官方端点完整响应中 68/68 行均为非空题材/概念标签文本，响应日期及逐行时间戳均为 2026-11-26。结论限于开盘红 KPH GetPlateInfo_w38/HisLimitResumption，不外推其他端点或 KPL。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；68 条唯一股票记录，按顶层 date 与每行 [6] Unix 秒时间戳确认日期，审计 [11] 题材文本槽位。",
+            "comparison_count": 68,
+            "matched_count": 68,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 68
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "targeted_public_source_field_semantics_audit",
+  "reviewed_on": "2026-11-27",
+  "data_date": "2026-11-26",
+  "request_reused_from": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_manifest.json",
+  "request_count_this_round": 0,
+  "response": {
+    "date": "2026-11-26",
+    "errcode": "0",
+    "nums_zt": 68,
+    "plate_count": 14,
+    "stock_rows": 68,
+    "unique_codes": 68,
+    "themes_nonempty": 68,
+    "unique_theme_texts": 60,
+    "row_timestamp_matches_response_date": 68,
+    "malformed_rows": 0,
+    "duplicates": 0,
+    "excluded": 0
+  },
+  "client": {
+    "requirement": "levistock==0.1.8",
+    "installed_distribution_version": "0.1.8",
+    "module_version_attribute": "0.1.0",
+    "installed_wrapper_file_sha256": "1fe70359a89b22b47074c21f31f50dfc0056f21ae84897499c1984b9834f96f1",
+    "pinned_research_wrapper_file_sha256": "1fe70359a89b22b47074c21f31f50dfc0056f21ae84897499c1984b9834f96f1",
+    "installed_matches_pinned_file": true,
+    "slot_map_usage": "third-party locator only; official semantic evidence is KPH product text plus the full endpoint response"
+  },
+  "files": {
+    "20261127_kph_his_limit_resumption_20261126_response.json": {
+      "sha256": "4c93597d6dd88249c618c62e0ac5841d11f8844523e13a81607a1e10d2266041",
+      "meaning": "reused parsed JSON response, not wire-byte capture"
+    },
+    "20261127_kph_his_limit_resumption_themes_samples.csv": {
+      "canonical_lf_sha256": "4da9b1a5286bce0b218dc02a19f73e7800e19a806b8ba1d3267933494db84e21"
+    },
+    "20261127_kph_his_limit_resumption_themes_semantics.md": {
+      "canonical_lf_sha256": "a6968ef32b3c69fa20f24b85062c91e10eeff5fcadd9ff36fe9eb4666da57bb5"
+    }
+  },
+  "official_source": {
+    "provider": "开盘红 KPH",
+    "feature_description": "https://www.kaipanhong.com/article/40387",
+    "note": "Official feature page supplies product context, not an API field-level schema."
+  },
+  "non_use": [
+    "开盘啦 KPL data",
+    "KPH other endpoint field mappings",
+    "cross-source field mapping"
+  ]
+}

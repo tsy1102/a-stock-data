@@ -25,18 +25,18 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 388,
+      "registry_status_only_single_source": 387,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 773,
-      "verified": 1884,
+      "unverified": 772,
+      "verified": 1885,
       "verified_by_empirical_addendum": 293,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 686
+      "verified_by_source_contract": 687
     },
     "updated_at": "2026-11-19"
   },
@@ -41613,20 +41613,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 同花顺 Fuyao 官方 API（Financial-API） · docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md#GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct @ official llms-full.txt retrieved online on 2026-11-27; unversioned live contract",
+      "canonical": "turnover_ratio_pct",
+      "meaning": "换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "turnover_real",
@@ -50225,6 +50222,9 @@
     ],
     "sse_e_interaction_company_reply_text": [
       "沪深交易所"
+    ],
+    "turnover_ratio_pct": [
+      "同花顺-fuyao"
     ]
   },
   "mappings": [
@@ -264710,13 +264710,15 @@
       "code": "turnover_ratio_pct",
       "identity": "同花顺-fuyao::turnover_ratio_pct",
       "path": "turnover_ratio_pct",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "turnover_ratio_pct",
+      "meaning": "换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。",
+      "unit": "%",
+      "section": "source contract: 同花顺 Fuyao 官方 API（Financial-API） · docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md#GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct @ official llms-full.txt retrieved online on 2026-11-27; unversioned live contract",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方 API（Financial-API） · docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md#GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct @ official llms-full.txt retrieved online on 2026-11-27; unversioned live contract"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -264726,9 +264728,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-turnover-ratio-pct-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-turnover-ratio-pct-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方 API（Financial-API） · docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md#GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct @ official llms-full.txt retrieved online on 2026-11-27; unversioned live contract",
+          "canonical": "turnover_ratio_pct",
+          "meaning": "换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-turnover-ratio-pct-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-turnover-ratio-pct-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方 API（Financial-API）",
+            "revision": "official llms-full.txt retrieved online on 2026-11-27; unversioned live contract",
+            "path": "docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md",
+            "locator": "GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "turnover_ratio_pct",
+              "meaning": "换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "turnover_ratio_pct",
@@ -264741,7 +264779,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-turnover-ratio-pct-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_turnover_ratio_pct.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "turnover_ratio_pct",
+              "meaning": "换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。",
+              "unit": "%"
+            }
+          },
+          "rationale": "同花顺 Fuyao 官方完整契约于 2026-11-27 在线核验，明确列出 GET /api/a-share/special-data/limit-down-pool、GET /api/a-share/special-data/limit-break-pool 与 GET /api/fund/market/snapshot 的 data.item[].turnover_ratio_pct，含义均为换手率且按百分数原值表达。项目适配器将前两个精确端点的 item[] 原键保存在 raw_fuyao.json 的 market.limit_down_pool.item[] 与 market.limit_break_pool.item[]。保留边界内 25 个目录共有 21 个非空跌停池批次（509/509 个返回值为数值）和 24 个非空炸板池批次（740/740 个返回值为数值）；其余为空列表，不视为字段缺失。采集元数据未确认这两个接口的 source_as_of_date，故样本只作运行路径和结构佐证，不作日期碰撞或跨源映射证据。此决定不将相似字段名或其他来源并入该身份。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方 API（Financial-API）",
+            "revision": "official llms-full.txt retrieved online on 2026-11-27; unversioned live contract",
+            "path": "docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md",
+            "locator": "GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",

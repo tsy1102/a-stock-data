@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-27",
+  "decisions": [
+    {
+      "id": "20261127-fuyao-turnover-ratio-pct-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "同花顺-fuyao",
+        "code": "turnover_ratio_pct"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "turnover_ratio_pct",
+      "meaning": "换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。",
+      "unit": "%",
+      "rationale": "同花顺 Fuyao 官方完整契约于 2026-11-27 在线核验，明确列出 GET /api/a-share/special-data/limit-down-pool、GET /api/a-share/special-data/limit-break-pool 与 GET /api/fund/market/snapshot 的 data.item[].turnover_ratio_pct，含义均为换手率且按百分数原值表达。项目适配器将前两个精确端点的 item[] 原键保存在 raw_fuyao.json 的 market.limit_down_pool.item[] 与 market.limit_break_pool.item[]。保留边界内 25 个目录共有 21 个非空跌停池批次（509/509 个返回值为数值）和 24 个非空炸板池批次（740/740 个返回值为数值）；其余为空列表，不视为字段缺失。采集元数据未确认这两个接口的 source_as_of_date，故样本只作运行路径和结构佐证，不作日期碰撞或跨源映射证据。此决定不将相似字段名或其他来源并入该身份。",
+      "source_contract": {
+        "authority": "同花顺 Fuyao 官方 API（Financial-API）",
+        "revision": "official llms-full.txt retrieved online on 2026-11-27; unversioned live contract",
+        "path": "docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md",
+        "locator": "GET /api/a-share/special-data/limit-down-pool, GET /api/a-share/special-data/limit-break-pool, and GET /api/fund/market/snapshot response field data.item[].turnover_ratio_pct",
+        "url": "https://fuyao.aicubes.cn/llms-full.txt"
+      }
+    }
+  ]
+}

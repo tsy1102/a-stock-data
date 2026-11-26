@@ -227,8 +227,8 @@ def main(argv=None):
     )
     print(
         f"parity[adjudicated-non-fields]: {'PASS' if not non_field_problems else 'FAIL'} "
-        f"{len(non_field_pairs)} 条类型/格式标记、基线外采集器输出容器或已审计退役路径已排除；"
-        "历史基线中的容器路径仍计入 parity；YYYYMMDD 保留为日期值格式元数据，对应字段见裁决文档"
+        f"{len(non_field_pairs)} 条基线外非字段路径已排除；"
+        "带完整审计证据的基线内非字段身份仍计入历史 parity；YYYYMMDD 保留为日期值格式元数据，对应字段见裁决文档"
     )
     print(
         f"parity[source-contract-adjudications]: "
@@ -346,7 +346,7 @@ def _validated_non_field_schema_pairs(
             "collector_output_container",
             "project_derived_capture_output",
             "mixed_source_capture_passthrough",
-        }:
+        } or (resolution == "not_field_schema_token" and pair in expected_pairs):
             evidence = row.get("adjudication_evidence")
             evidence_files = evidence.get("evidence_files") if isinstance(evidence, dict) else None
             if (
@@ -374,7 +374,11 @@ def _validated_non_field_schema_pairs(
                         else (
                             "混合来源回退路径"
                             if resolution == "mixed_source_capture_passthrough"
-                            else "基线外退役路径"
+                            else (
+                                "基线内非字段 token"
+                                if resolution == "not_field_schema_token"
+                                else "基线外退役路径"
+                            )
                         )
                     )
                 )
@@ -383,6 +387,7 @@ def _validated_non_field_schema_pairs(
         if (
             resolution
             in {
+                "not_field_schema_token",
                 "collector_output_container",
                 "retired_legacy_path",
                 "project_derived_capture_output",

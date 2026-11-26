@@ -168,6 +168,65 @@ def test_retired_path_in_baseline_remains_in_historical_parity():
     assert problems == []
 
 
+def test_non_field_token_in_baseline_stays_in_historical_parity_with_audit(monkeypatch):
+    evidence_paths = {
+        "docs/field_verification/non_field_token.md",
+        "scripts/capture_reports.py",
+    }
+    monkeypatch.setattr(
+        registry_parity,
+        "_repo_file_exists",
+        lambda path: path in evidence_paths,
+    )
+    row = {
+        "source": "source-a",
+        "code": "market-enum-value",
+        "status": "disproved",
+        "status_resolution": "not_field_schema_token",
+        "adjudication_evidence": {
+            "decision": "disproved",
+            "decision_note": "docs/field_verification/non_field_token.md",
+            "reason": "The token appears only as a scalar value, not an object key.",
+            "evidence_files": [
+                "docs/field_verification/non_field_token.md",
+                "scripts/capture_reports.py",
+            ],
+        },
+        "superseded_status_evidence": {"status": "unverified"},
+    }
+
+    excluded_pairs, problems = registry_parity._validated_non_field_schema_pairs(
+        [row], {("source-a", "market-enum-value")}
+    )
+
+    assert excluded_pairs == set()
+    assert problems == []
+
+
+def test_non_field_token_in_baseline_requires_auditable_decision(monkeypatch):
+    monkeypatch.setattr(registry_parity, "_repo_file_exists", lambda _: False)
+    row = {
+        "source": "source-a",
+        "code": "market-enum-value",
+        "status": "disproved",
+        "status_resolution": "not_field_schema_token",
+        "adjudication_evidence": {
+            "decision": "disproved",
+            "decision_note": "docs/field_verification/missing.md",
+            "reason": "The token is only a scalar value.",
+            "evidence_files": ["scripts/capture_reports.py"],
+        },
+        "superseded_status_evidence": {"status": "unverified"},
+    }
+
+    excluded_pairs, problems = registry_parity._validated_non_field_schema_pairs(
+        [row], {("source-a", "market-enum-value")}
+    )
+
+    assert excluded_pairs == set()
+    assert any("非字段 token" in problem for problem in problems)
+
+
 def test_collector_output_container_requires_auditable_decision(monkeypatch):
     evidence_paths = {
         "docs/field_verification/collector_container.md",

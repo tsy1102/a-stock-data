@@ -441,14 +441,14 @@
       "sources": [
         "reports"
       ],
-      "section": "",
+      "section": "2026-11-26 reports response-value path adjudication",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "reports": "unverified"
+        "reports": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -591,14 +591,14 @@
       "sources": [
         "reports"
       ],
-      "section": "",
+      "section": "2026-11-26 reports response-value path adjudication",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "reports": "unverified"
+        "reports": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -4363,14 +4363,14 @@
       "sources": [
         "reports"
       ],
-      "section": "",
+      "section": "2026-11-26 reports response-value path adjudication",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "reports": "unverified"
+        "reports": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -4384,14 +4384,14 @@
       "sources": [
         "reports"
       ],
-      "section": "",
+      "section": "2026-11-26 reports response-value path adjudication",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "reports": "unverified"
+        "reports": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -42724,14 +42724,14 @@
       "sources": [
         "reports"
       ],
-      "section": "",
+      "section": "2026-11-26 reports response-value path adjudication",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "reports": "unverified"
+        "reports": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -157755,19 +157755,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 reports response-value path adjudication",
+      "sections": [
+        "2026-11-26 reports response-value path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-response-value-nonfield-20261126:reports::AP202608211828244348",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -157783,6 +157786,53 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "AP202608211828244348",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-response-value-nonfield-20261126:reports::AP202608211828244348",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.json",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py"
+        ],
+        "reason": "保留期内 24 个合格 reports 批次、9,451 条适配器记录的完整对象树扫描中，该字符串未作为对象键出现，仅作为 infoCode 的标量值出现 21 次；采集链路直接透传 get_reports 记录。故它不是独立来源字段路径；本决定不解释父字段的业务语义。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -157793,19 +157843,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 reports response-value path adjudication",
+      "sections": [
+        "2026-11-26 reports response-value path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-response-value-nonfield-20261126:reports::BEIJING",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -157821,6 +157874,53 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "BEIJING",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-response-value-nonfield-20261126:reports::BEIJING",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.json",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py"
+        ],
+        "reason": "保留期内 24 个合格 reports 批次、9,451 条适配器记录的完整对象树扫描中，该字符串未作为对象键出现，仅作为 market 的标量值出现 331 次；采集链路直接透传 get_reports 记录。故它不是独立来源字段路径；本决定不解释父字段的业务语义。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -158861,19 +158961,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 reports response-value path adjudication",
+      "sections": [
+        "2026-11-26 reports response-value path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-response-value-nonfield-20261126:reports::SHANGHAI",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -158889,6 +158992,53 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "SHANGHAI",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-response-value-nonfield-20261126:reports::SHANGHAI",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.json",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py"
+        ],
+        "reason": "保留期内 24 个合格 reports 批次、9,451 条适配器记录的完整对象树扫描中，该字符串未作为对象键出现，仅作为 market 的标量值出现 4,076 次；采集链路直接透传 get_reports 记录。故它不是独立来源字段路径；本决定不解释父字段的业务语义。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -158899,19 +159049,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 reports response-value path adjudication",
+      "sections": [
+        "2026-11-26 reports response-value path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-response-value-nonfield-20261126:reports::SHENZHEN",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -158927,6 +159080,53 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "SHENZHEN",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-response-value-nonfield-20261126:reports::SHENZHEN",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.json",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py"
+        ],
+        "reason": "保留期内 24 个合格 reports 批次、9,451 条适配器记录的完整对象树扫描中，该字符串未作为对象键出现，仅作为 market 的标量值出现 4,998 次；采集链路直接透传 get_reports 记录。故它不是独立来源字段路径；本决定不解释父字段的业务语义。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -165887,19 +166087,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 reports response-value path adjudication",
+      "sections": [
+        "2026-11-26 reports response-value path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-response-value-nonfield-20261126:reports::white",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -165915,6 +166118,53 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "white",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-response-value-nonfield-20261126:reports::white",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.json",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py"
+        ],
+        "reason": "保留期内 24 个合格 reports 批次、9,451 条适配器记录的完整对象树扫描中，该字符串未作为对象键出现，仅作为 orgType 的标量值出现 9,451 次；采集链路直接透传 get_reports 记录。故它不是独立来源字段路径；本决定不解释父字段的业务语义。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

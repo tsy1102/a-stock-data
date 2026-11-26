@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2861；日常来源路径 2717：unverified 671、candidate 1、conflict 5、disproved 193；历史来源路径 144。
+> 注册字段路径 2861；日常来源路径 2717：unverified 666、candidate 1、conflict 5、disproved 198；历史来源路径 144。
 > 另有 139 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 545 |
+| 含义栏为空/占位 | 540 |
 | 含义栏有文本（仍未验证） | 126 |
 
 ### 历史状态证据的解析结果
@@ -25,7 +25,7 @@
 | `aggregate_status_scope_unresolved` | 223 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 28 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 322 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 317 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 41 | 缺少可用的历史状态记录 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（5）
@@ -44,7 +44,7 @@
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) | `f152` | f152 | — | — | 含义栏为空/占位 | status_missing | 12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）；2026-11-14 Eastmoney 报价精度关系撤回 |
 
-## 三、待破解字段（671）
+## 三、待破解字段（666）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -101,8 +101,6 @@
 | ZHB-tipinfo | `[17]` | [17] | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行) |
 | ZHB-tipinfo | `[18]` | [18] | 恒空占位符 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行) |
 | reports | `ACCUM_AMOUNT` | ACCUM_AMOUNT | 累计成交额 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
-| reports | `AP202608211828244348` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| reports | `BEIJING` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | reports | `BUY_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `BUY_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `CHANGE_TYPE` | CHANGE_TYPE | 异动类型代码 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
@@ -121,8 +119,6 @@
 | reports | `SELL_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `SELL_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `SH600519` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| reports | `SHANGHAI` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| reports | `SHENZHEN` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | reports | `TRADE_MARKET` | TRADE_MARKET | 待破解 | — | 含义栏为空/占位 | matched | 12.9.2 其他接口实测发现 |
 | reports | `adjunctSize` | adjunctSize / adjunctType | 附件大小/类型 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `adjunctType` | adjunctSize / adjunctType | 附件大小/类型 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
@@ -145,7 +141,6 @@
 | reports | `subject_name` | subjects / subject_name | 主题分类 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `subjects` | subjects / subject_name | 主题分类 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
 | reports | `topic` | topic | 话题 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |
-| reports | `white` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 东财-clist | `f13` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 东财-push2(stock/get) | `f1` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 东财-push2(stock/get) | `f10` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
@@ -720,7 +715,7 @@
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（193）
+## 四、已证伪（默认不重复破解）（198）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -796,7 +791,12 @@
 | ZHB-tipinfo | `div_date` | shareholder_change_date | 股东持股变动记录关联日期；可为交易日、区间截止日或权益变动协议签署日 | YYYYMMDD | 已证伪记录（退出默认破解） | manual_semantic_retraction | 2026-11-08 ZHB tipinfo shareholder change adjudication |
 | ZHB-tipinfo | `tipinfo.div_amount` | tipinfo.shareholder_change_shares_wan | 股东持股变动数量；正值为增持/转入，负值为减持/转出 | 万股 | 已证伪记录（退出默认破解） | manual_semantic_retraction | 2026-11-08 ZHB tipinfo shareholder change adjudication |
 | ZHB-tipinfo | `tipinfo.div_date` | tipinfo.shareholder_change_date | 股东持股变动记录关联日期；可为交易日、区间截止日或权益变动协议签署日 | YYYYMMDD | 已证伪记录（退出默认破解） | manual_semantic_retraction | 2026-11-08 ZHB tipinfo shareholder change adjudication |
+| reports | `AP202608211828244348` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-26 reports response-value path adjudication |
+| reports | `BEIJING` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-26 reports response-value path adjudication |
+| reports | `SHANGHAI` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-26 reports response-value path adjudication |
+| reports | `SHENZHEN` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-26 reports response-value path adjudication |
 | reports | `actualLastTwoYearEps` | actualLastYearEps | 保留期内全部非空样本与同条 actualLastYearEps 完全重复；不能作为独立的前两年实际 EPS 字段（当前接口响应行为） | 元/股 | 已证伪记录（退出默认破解） | empirical_duplicate_alias | 12.8.4.1 东财 reportapi 全量 51 字段表（V17.1.x 全量登记）；2026-11-13 reports actualLastTwoYearEps 重复输出裁定 |
+| reports | `white` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-26 reports response-value path adjudication |
 | 东财-datacenter(英文键) | `HOLDER_NUM` | HOLDER_NUM | 股东户数 | 户 | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.8.3 东财 datacenter-web（龙虎榜/两融/大宗/股东/分红/解禁）✅ |
 | 东财-datacenter(英文键) | `HOLDER_NUM_CHANGE` | HOLDER_NUM_CHANGE | 户数变化 | 户 | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.8.3 东财 datacenter-web（龙虎榜/两融/大宗/股东/分红/解禁）✅ |
 | 东财-datacenter(英文键) | `HOLDER_NUM_RATIO` | HOLDER_NUM_RATIO | 环比变化率 | % | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.8.3 东财 datacenter-web（龙虎榜/两融/大宗/股东/分红/解禁）✅ |

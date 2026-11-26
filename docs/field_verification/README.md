@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [东方财富研报响应值误登记路径审计](adjudications/20261126_reports_nonfield_value_paths.md)：保留期内 24 个 reports 采集批次、9,451 条适配器记录中，5 个注册路径只作为 `infoCode`、`market`、`orgType` 的值出现、从未作为对象键；仅将这 5 个精确路径移出未知字段队列，不推断父字段语义。`SH600519` 在保留期内无键/值证据，继续待核。逐批 raw/meta 哈希见[审计清单](research/20261126_reports_nonfield_tokens_manifest.csv)。
 - [东方财富 Push2 限流与冷却策略审查](research/20261126_eastmoney_push2_cooldown_review.md)：公开维护资料未给出通用安全 RPS；确认旧策略把 DNS/TLS/普通连接故障混记为 IP 封禁并对单次失败使用 20 小时冷却。现保留本地速率，分开处理共享 Push2 限流、端点级 403 与本地网络故障；429 优先遵循 `Retry-After`，缺少该字段时才使用本地退避。
 - [补采时点与历史碰撞偏差审计](research/20261126_capture_timing_audit.md)：检查保留期 27 个数据日、842 条来源记录；识别 432 个缺逐源精确时间的 raw、8 组同来源数据日重复样本及字段映射版本差异。碰撞器现不再把目录级运行时间当作来源精确采集时间。
 - [ELTDX `realtime_rank` 五个原始字段来源契约裁决](adjudications/20261126_eltdx_realtime_rank_raw_contract.md)、[结构化裁决](adjudications/20261126_eltdx_realtime_rank_raw_contract.json)与[24 个归档日覆盖审计](research/20261126_eltdx_realtime_rank_raw_contract_audit.csv)：基于项目固定 ELTDX v3.3.2 Helper/模型契约及采集器路径，定案 `active1`、`active2`、`server_time_raw`、`amount_raw`、`open_amount_raw` 的来源内角色；每字段在 1,920/1,920 条保留榜单记录中非空。取值规则、时间编码和原始金额解码等未公开内容继续留空；不声称为通达信原生协议字段，不建立跨源映射。

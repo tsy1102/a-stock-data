@@ -1,0 +1,217 @@
+{
+  "audit_date": "2026-11-26",
+  "retention_floor": "2026-10-15",
+  "source": "reports",
+  "capture_files_found": 24,
+  "qualified_batches": 24,
+  "excluded_batches": [],
+  "records_scanned": 9451,
+  "field_identity_snapshots": [
+    {
+      "source": "reports",
+      "code_path": "AP202608211828244348",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "reports"
+        ],
+        "values": [
+          "unverified"
+        ]
+      }
+    },
+    {
+      "source": "reports",
+      "code_path": "BEIJING",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "reports"
+        ],
+        "values": [
+          "unverified"
+        ]
+      }
+    },
+    {
+      "source": "reports",
+      "code_path": "SHANGHAI",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "reports"
+        ],
+        "values": [
+          "unverified"
+        ]
+      }
+    },
+    {
+      "source": "reports",
+      "code_path": "SHENZHEN",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "reports"
+        ],
+        "values": [
+          "unverified"
+        ]
+      }
+    },
+    {
+      "source": "reports",
+      "code_path": "white",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "reports"
+        ],
+        "values": [
+          "unverified"
+        ]
+      }
+    },
+    {
+      "source": "reports",
+      "code_path": "SH600519",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "reports"
+        ],
+        "values": [
+          "unverified"
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "source": "reports",
+      "code_path": "AP202608211828244348",
+      "pre_status": "unverified",
+      "pre_status_resolution": "registry_status_only_single_source",
+      "raw_batches_included": 24,
+      "report_records_scanned": 9451,
+      "object_key_occurrences": 0,
+      "scalar_value_occurrences": 21,
+      "value_parent_key": "infoCode",
+      "value_path_counts_json": "{\"infoCode\": 21}",
+      "conclusion": "response_value_or_code_symbol_not_data_path"
+    },
+    {
+      "source": "reports",
+      "code_path": "BEIJING",
+      "pre_status": "unverified",
+      "pre_status_resolution": "registry_status_only_single_source",
+      "raw_batches_included": 24,
+      "report_records_scanned": 9451,
+      "object_key_occurrences": 0,
+      "scalar_value_occurrences": 331,
+      "value_parent_key": "market",
+      "value_path_counts_json": "{\"market\": 331}",
+      "conclusion": "response_value_or_code_symbol_not_data_path"
+    },
+    {
+      "source": "reports",
+      "code_path": "SHANGHAI",
+      "pre_status": "unverified",
+      "pre_status_resolution": "registry_status_only_single_source",
+      "raw_batches_included": 24,
+      "report_records_scanned": 9451,
+      "object_key_occurrences": 0,
+      "scalar_value_occurrences": 4076,
+      "value_parent_key": "market",
+      "value_path_counts_json": "{\"market\": 4076}",
+      "conclusion": "response_value_or_code_symbol_not_data_path"
+    },
+    {
+      "source": "reports",
+      "code_path": "SHENZHEN",
+      "pre_status": "unverified",
+      "pre_status_resolution": "registry_status_only_single_source",
+      "raw_batches_included": 24,
+      "report_records_scanned": 9451,
+      "object_key_occurrences": 0,
+      "scalar_value_occurrences": 4998,
+      "value_parent_key": "market",
+      "value_path_counts_json": "{\"market\": 4998}",
+      "conclusion": "response_value_or_code_symbol_not_data_path"
+    },
+    {
+      "source": "reports",
+      "code_path": "white",
+      "pre_status": "unverified",
+      "pre_status_resolution": "registry_status_only_single_source",
+      "raw_batches_included": 24,
+      "report_records_scanned": 9451,
+      "object_key_occurrences": 0,
+      "scalar_value_occurrences": 9451,
+      "value_parent_key": "orgType",
+      "value_path_counts_json": "{\"orgType\": 9451}",
+      "conclusion": "response_value_or_code_symbol_not_data_path"
+    },
+    {
+      "source": "reports",
+      "code_path": "SH600519",
+      "pre_status": "unverified",
+      "pre_status_resolution": "registry_status_only_single_source",
+      "raw_batches_included": 24,
+      "report_records_scanned": 9451,
+      "object_key_occurrences": 0,
+      "scalar_value_occurrences": 0,
+      "value_parent_key": "",
+      "value_path_counts_json": "{}",
+      "conclusion": "no_retained_evidence_remain_unverified"
+    }
+  ],
+  "inputs": {
+    "manifest": "docs/field_verification/research/20261126_reports_nonfield_tokens_manifest.csv",
+    "audit_csv": "docs/field_verification/research/20261126_reports_nonfield_tokens_audit.csv",
+    "capture_collector": "scripts/capture_context_collectors.py::collect_reports",
+    "adapter": "stock_common/sc_datasource/_financials.py::get_reports"
+  }
+}

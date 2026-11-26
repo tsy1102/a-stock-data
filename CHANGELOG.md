@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 按保留期内 24 个 reports 采集批次、9,451 条适配器记录的 raw/meta 哈希审计，将 5 个仅作为 `infoCode`、`market`、`orgType` 响应值出现的误登记字符串路径标为非字段并移出未知队列；不推断父字段语义。`SH600519` 无保留期证据，继续待核。详见[路径裁决](docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md)。
 - 依据开盘啦官方产品说明、项目适配器及保留期 460 条原始行复核，将 `market_sources::institution_add` 定案为精选板块按季度报告更新的机构持仓增减金额，并将 `col_14` 限定为同响应原始列别名。来源响应未含报告期或端点日期，原始单位、机构范围和统计算法仍未确认；已将两字段标记为 `periodic_or_event`，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_institution_add_semantics.md)。
 - 依据保留期 23 个 KPL 板块响应、460 条记录的原始行审计，将 `market_sources::main_inflow` 定案为精选板块主力净额，并将 `col_06` 限定为该接口的原始同值列；452 条非零记录满足净额等于买入额加卖出额，8 条全零占位不参与算式。金额单位及买卖列算法继续待核，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_net_semantics.md)。
 - 以相同接口 460 条原始行、开盘啦产品资料和次级接口逆向资料交叉核验 `main_buy/main_sell` 及其 `col_07/col_08` 原始别名；452 条信息行净额算式全部成立，原始卖出值为负。单位和算法仍未确认，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_buy_sell_semantics.md)。
@@ -19,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - 明确日频行情补采的时段口径：盘前/休市按上一已完成交易日预期，盘后按当日收盘数据预期；盘中快照不得默认进入盘后碰撞，缺口优先等盘后补采，并逐源核实实际日期与时刻。详见[每日运行规约](docs/field_verification/DAILY_RUNBOOK.md)。
 
 ### Fixed
+- 修复 registry parity 对历史基线内 `not_field_schema_token` 路径的处理：有完整裁决、证据文件和原状态快照时，保留该身份参与历史原生路径 parity，同时由字段状态将其移出未知队列；缺少证据时仍阻止通过。
 - 将东财 Push2 的本地请求节奏与上游 IP 冷却分开：429 有 `Retry-After` 时遵循服务端提示、缺失时使用本地递增冷却；明确远端断连采用全 Push2 家族共享冷却，连续 403 仅冷却对应端点组；DNS、TLS、普通超时不再误标 IP 封禁。冷却期间不跨 Push2 子域重试，旧版 20 小时状态迁移为最多 5 分钟的兼容宽限；Push2 HTTP fallback 改用 HTTPS，并修复测试写入业务日志的问题。
 - 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；TDX 基线审计现区分已注册的 fallback 字段、已采集但未决的 `captured_runtime` 路径及真正未观测路径。人工定案应用与重放都会补齐 field_matrix 投影。
 - 修复 source-contract parity 为 ELTDX 适配层生成 `field_matrix` 增补时未规范化展示源别名的问题；新定案路径仍保留精确适配器身份，矩阵按 `TDX-eltdx` 来源族对齐。

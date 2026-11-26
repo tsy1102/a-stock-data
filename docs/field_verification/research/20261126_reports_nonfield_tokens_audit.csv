@@ -1,0 +1,7 @@
+﻿source,code_path,pre_status,pre_status_resolution,raw_batches_included,report_records_scanned,object_key_occurrences,scalar_value_occurrences,value_parent_key,value_path_counts_json,conclusion
+reports,AP202608211828244348,unverified,registry_status_only_single_source,24,9451,0,21,infoCode,"{""infoCode"": 21}",response_value_or_code_symbol_not_data_path
+reports,BEIJING,unverified,registry_status_only_single_source,24,9451,0,331,market,"{""market"": 331}",response_value_or_code_symbol_not_data_path
+reports,SHANGHAI,unverified,registry_status_only_single_source,24,9451,0,4076,market,"{""market"": 4076}",response_value_or_code_symbol_not_data_path
+reports,SHENZHEN,unverified,registry_status_only_single_source,24,9451,0,4998,market,"{""market"": 4998}",response_value_or_code_symbol_not_data_path
+reports,white,unverified,registry_status_only_single_source,24,9451,0,9451,orgType,"{""orgType"": 9451}",response_value_or_code_symbol_not_data_path
+reports,SH600519,unverified,registry_status_only_single_source,24,9451,0,0,,{},no_retained_evidence_remain_unverified

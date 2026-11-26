@@ -6008,7 +6008,7 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 
 | 接口 | 域名 | 关键字段 | 价值 |
 |:---|:---|:---|:---|
-| RiseFallAnalysis | apphwshhq | info=[涨停/跌停/自然涨停/曾跌停/破板率/炸板/日期] | 市场情绪（历史 st=250）|
+| RiseFallAnalysis | apphwshhq | info=[涨停/跌停/自然涨停/曾跌停/破板率/炸板/日期] | 市场情绪（历史 st=250）；`zt`、`dt`、`broken_num` 最新来源内裁决见[证据](field_verification/adjudications/20261127_kpl_rise_fall_counts.md)；`zt_natural`/`dt_ever` 待名单级核验，`broken_ratio` 待路径拆分；`date` 日期标签见[2026-11-24 裁决](field_verification/adjudications/20261124_kpl_market_sentiment_fields.md) |
 | MoodNumCount | apphwshhq | SZJS/XDJS/ZTJS/DTJS/qscln/q_zrcs/bl/color | 涨跌家数+全市场量能 |
 | ChangeStatistics | apphq | ztjs/df_num/strong/lbgd + tip 提示 | 字段语义、样本范围和未决算法见[2026-11-24 来源内实证裁决](field_verification/adjudications/20261124_kpl_market_sentiment_fields.md) |
 | GetPlate_Info_QJ | apphwshhq | PlateID=801900 昨涨停今表现 / 801902 昨连板 / 801903 昨破板——List=[--/家数/成交额/净额/涨跌幅] | 昨日梯队表现 |

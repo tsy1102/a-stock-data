@@ -355,8 +355,11 @@ def get_kpl_limit_up_detail(
 def get_kpl_broken_ratio(capture_raw: bool = False) -> Dict[str, Any]:
     """KPL RiseFallAnalysis 原始计数字段。
 
-    目前仅 info[0] 与日期槽位有部分来源内核验；dt、zt_natural、dt_ever、
-    broken_ratio 和 broken_num 仍未定案。保留给显式研究/采集，不用于正式报告计数。
+    zt、dt、broken_num 的来源内语义已定案；broken_ratio 在 24 个保留批次中符合
+    broken_num / (zt + broken_num) × 100，但 market_sources 下还存在另一条同名响应路径，
+    裸字段身份未拆分前不登记其含义。zt_natural、dt_ever 仍待名单级证据。字段证据见
+    docs/field_verification/adjudications/20261127_kpl_rise_fall_counts.md。
+    本适配器当前保留用于采集和研究，未接入正式报告的计数口径。
     """
     p = _base()
     p.update({"a": "RiseFallAnalysis", "c": "HomeDingPan"})

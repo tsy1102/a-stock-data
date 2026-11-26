@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-27",
+  "evidence_file": "docs/field_verification/adjudications/20261127_kpl_rise_fall_counts.md",
+  "evidence_sha256": "fd6828d78f0f2365668448f0ab55722a146485c329550497161b13f033aa9dfe",
+  "decisions": [
+    {
+      "id": "20261127-market-sources-kpl-rise-fall-limit-up-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "zt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "zt / dt",
+        "meaning": "涨停 / 跌停总数",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_limit_up_stock_count",
+      "meaning": "KPL RiseFallAnalysis 的市场当日涨停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][0]。与同批 MoodNumCount 计数及项目涨停明细行数 24/24 相同。",
+      "unit": "只",
+      "section": "2026-11-27 KPL RiseFallAnalysis 计数字段来源内定案",
+      "rationale": "RiseFallAnalysis.info[0][0] 的 24 个成功保留批次均逐值对应归一化 zt；与 MoodNumCount.ZTJS 对应的 kpl_up_down.zt_num 和 raw_kpl.row_count 均 24/24 相同；ChangeStatistics.ztjs 在 23/24 成功批次相同，单次端点失败按缺失排除。官方产品说明将涨停数列为市场情绪股票类别的统计数。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后 25 个归档目录；24 批 RiseFallAnalysis 有成功 raw response 与完整 info[0]，日期标签 24 个互异。2026-10-15 旧格式缺 raw response，排除。只比较单个响应字段与同批 KPL 采集输出，不据目录名推断其他来源日期。",
+        "comparison_count": 24,
+        "matched_count": 24,
+        "counterexample_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25
+      }
+    },
+    {
+      "id": "20261127-market-sources-kpl-rise-fall-limit-down-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "zt / dt",
+        "meaning": "涨停 / 跌停总数",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_limit_down_stock_count",
+      "meaning": "KPL RiseFallAnalysis 的市场当日跌停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][1]。与同批 MoodNumCount.DTJS 对应的 dt_num 24/24 相同。",
+      "unit": "只",
+      "section": "2026-11-27 KPL RiseFallAnalysis 计数字段来源内定案",
+      "rationale": "RiseFallAnalysis.info[0][1] 的 24 个成功保留批次均逐值对应归一化 dt，并与同批 MoodNumCount.DTJS 对应的 kpl_up_down.dt_num 24/24 相同。官方产品说明将跌停数列为市场情绪股票类别的统计数。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后 25 个归档目录；24 批 RiseFallAnalysis 有成功 raw response 与完整 info[0]，日期标签 24 个互异。2026-10-15 旧格式缺 raw response，排除。只比较单个响应字段与同批 KPL 采集输出，不据目录名推断其他来源日期。",
+        "comparison_count": 24,
+        "matched_count": 24,
+        "counterexample_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25
+      }
+    },
+    {
+      "id": "20261127-market-sources-kpl-rise-fall-broken-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "broken_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_broken_board_stock_count",
+      "meaning": "KPL RiseFallAnalysis 市场情绪中“炸板”类别的股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][5]。官方说明支持类别名称和计数角色，但未公开类别筛选阈值。",
+      "unit": "只",
+      "section": "2026-11-27 KPL RiseFallAnalysis 计数字段来源内定案",
+      "rationale": "RiseFallAnalysis.info[0][5] 的 24 个成功保留批次均逐值对应归一化 broken_num。开盘啦官方市场情绪说明明确展示“炸板”列表类别及其股票数。该数还作为同一响应炸板率 24 个样本的分子；不据此推断上游具体筛选阈值或逐股名单。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后 25 个归档目录；24 批 RiseFallAnalysis 有成功 raw response 与完整 info[0]，日期标签 24 个互异。2026-10-15 旧格式缺 raw response，排除。只比较单个响应字段与同批 KPL 采集输出，不据目录名推断其他来源日期。",
+        "comparison_count": 24,
+        "matched_count": 24,
+        "counterexample_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25
+      }
+    }
+  ]
+}

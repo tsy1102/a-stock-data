@@ -1926,7 +1926,7 @@ ulist 批量侧 `main_net_inflow_wan = (f62+f66)/1e4` 是**同一个 bug**（f62
 | f60 | ✅ | 资本公积 |
 | f61 | ✅ | 每股公积金 |
 | f62 | ✅ | 主力净流入 |
-| f63 | ⚠️ | 含义与单位仍未知。按已验证行日期锚核准的 2026-11-02 至 11-18 留存样本为 9日×20股、180/180 非空且变动，值域 5,306–696,866,000；`f63/f6` 为 0.0485%–24.4165%（中位 2.0629%），不能据此认定为标准净流入占比。东财官方静态资源未给出 `ulist.np/get::f63` 精确定义；与 Fuyao 官方竞价成交额的 9日×20股样本不支持直接等值或固定倍率关系。仍待新的可区分证据；不以其他端点的 `f63` 代替本路径。详见 [`20261123 f63 审计`](field_verification/research/20261123_ulist239_f63_fuyao_auction_contract_audit.md) 与[候选裁决](field_verification/adjudications/20261123_ulist239_f63_fuyao_amount_relation_review.json) |
+| f63 | ⚠️ | 含义与单位仍未知。按已验证行日期锚核准的 2026-11-02 至 11-18 留存样本为 9日×20股、180/180 非空且变动，值域 5,306–696,866,000；`f63/f6` 为 0.0485%–24.4165%（中位 2.0629%），不能据此认定为标准净流入占比。东财官方资金流页脚本将 `f62` 映射到主力净流入、`f184` 映射到主力净占比，但其调用 `clist/get`，没有定义 `ulist.np/get::f63`；与 Fuyao 官方竞价成交额的 9日×20股样本也不支持直接等值或固定倍率关系。仍待新的可区分证据；不以其他端点的 `f63` 代替本路径。详见[2026-11-26 轮动复核](field_verification/research/20261126_unknown_field_rotation_round02.md)、[`20261123 f63 审计`](field_verification/research/20261123_ulist239_f63_fuyao_auction_contract_audit.md)与[候选裁决](field_verification/adjudications/20261123_ulist239_f63_fuyao_amount_relation_review.json) |
 | f64 | ✅ | 超大单流入 |
 | f65 | ✅ | 超大单流出 |
 | f66 | ✅ | 超大单净流入 |

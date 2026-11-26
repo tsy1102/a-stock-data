@@ -804,7 +804,7 @@ class CanonicalStockData:
     eltdx_seal_to_float_ratio: float = 0.0  # 当前买一金额/流通市值Z(%)；仅已封板时解释为封板强度
     eltdx_open_volume_ratio: float = 0.0  # 开盘成交量比(open_volume_ratio)
     eltdx_seal_amount: float = 0.0  # 当前买一金额(元)；仅已封板时才是涨停封单额
-    eltdx_opening_rush: float = 0.0  # 开盘抢筹指标(%; 算法和正负方向的业务解释未确认)
+    eltdx_opening_rush: float = 0.0  # 通达信开盘抢筹幅度(%); 具体算法及正负值业务解释未公开
     eltdx_auction_prev_volume_ratio: float = 0.0  # 竞价量比(auction_prev_volume_ratio)
     eltdx_open_prev_amount_ratio: float = 0.0  # 开盘额/昨额比(open_prev_amount_ratio)
     eltdx_open_change_pct: float = 0.0  # 开盘涨跌幅%(open_change_pct)

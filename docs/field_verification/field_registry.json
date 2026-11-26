@@ -25,18 +25,18 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 30,
-      "registry_status_only_single_source": 407,
+      "registry_status_only_single_source": 406,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 797,
-      "verified": 1847,
+      "unverified": 796,
+      "verified": 1848,
       "verified_by_empirical_addendum": 281,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 661
+      "verified_by_source_contract": 662
     },
     "updated_at": "2026-11-19"
   },
@@ -32931,17 +32931,15 @@
       ],
       "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
       "canonical": "price_delta_raw",
-      "meaning": "",
-      "unit": "",
+      "meaning": "ELTDX QuoteLevel 中盘口档位价格相对最新价的差分原始值。本项目已审计的普通 A 股盘口样本显示，100 个原始计数对应 1 元档位价差。本结论只限定于当前采集的 QuoteLevel 盘口路径，其他接口的同名字段尚未审定。",
+      "unit": "0.01 元/原始计数（限已审计普通 A 股盘口）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "price_milli",
@@ -125307,14 +125305,15 @@
       "identity": "TDX-eltdx(适配层)::price_delta_raw",
       "path": "price_delta_raw",
       "canonical": "price_delta_raw",
-      "meaning": "",
-      "unit": "",
+      "meaning": "ELTDX QuoteLevel 中盘口档位价格相对最新价的差分原始值。本项目已审计的普通 A 股盘口样本显示，100 个原始计数对应 1 元档位价差。本结论只限定于当前采集的 QuoteLevel 盘口路径，其他接口的同名字段尚未审定。",
+      "unit": "0.01 元/原始计数（限已审计普通 A 股盘口）",
       "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
       "sections": [
-        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+        "source contract: 项目固定版本 ELTDX v3.3.2 的 7709 批量快照 / QuoteLevel 客户端字段契约 · client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels/sell_levels[*].price_delta_raw#7709-批量快照.md §解析字段：QuoteLevel.price_delta_raw 为相对现价的价格差分原始值；§真实返回 JSON：last_price=11.11、buy price=11.10、price_delta_raw=-1 @ eltdx==3.3.2（requirements.txt 固定版本；tag commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03）"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -125324,6 +125323,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-eltdx-price-delta-raw"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-eltdx-price-delta-raw"
         ]
       },
       "reference_evidence": [
@@ -125334,6 +125339,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 项目固定版本 ELTDX v3.3.2 的 7709 批量快照 / QuoteLevel 客户端字段契约 · client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels/sell_levels[*].price_delta_raw#7709-批量快照.md §解析字段：QuoteLevel.price_delta_raw 为相对现价的价格差分原始值；§真实返回 JSON：last_price=11.11、buy price=11.10、price_delta_raw=-1 @ eltdx==3.3.2（requirements.txt 固定版本；tag commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03）",
+          "canonical": "price_delta_raw",
+          "meaning": "ELTDX QuoteLevel 中盘口档位价格相对最新价的差分原始值。本项目已审计的普通 A 股盘口样本显示，100 个原始计数对应 1 元档位价差。本结论只限定于当前采集的 QuoteLevel 盘口路径，其他接口的同名字段尚未审定。",
+          "unit": "0.01 元/原始计数（限已审计普通 A 股盘口）",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-eltdx-price-delta-raw",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-eltdx-price-delta-raw",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定版本 ELTDX v3.3.2 的 7709 批量快照 / QuoteLevel 客户端字段契约",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；tag commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03）",
+            "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels/sell_levels[*].price_delta_raw",
+            "locator": "7709-批量快照.md §解析字段：QuoteLevel.price_delta_raw 为相对现价的价格差分原始值；§真实返回 JSON：last_price=11.11、buy price=11.10、price_delta_raw=-1",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "price_delta_raw",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "price_delta_raw",
+              "meaning": "ELTDX QuoteLevel 中盘口档位价格相对最新价的差分原始值。本项目已审计的普通 A 股盘口样本显示，100 个原始计数对应 1 元档位价差。本结论只限定于当前采集的 QuoteLevel 盘口路径，其他接口的同名字段尚未审定。",
+              "unit": "0.01 元/原始计数（限已审计普通 A 股盘口）"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -125348,7 +125382,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261126-tdx-eltdx-price-delta-raw",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_eltdx_price_delta_raw_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "price_delta_raw",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "price_delta_raw",
+              "meaning": "ELTDX QuoteLevel 中盘口档位价格相对最新价的差分原始值。本项目已审计的普通 A 股盘口样本显示，100 个原始计数对应 1 元档位价差。本结论只限定于当前采集的 QuoteLevel 盘口路径，其他接口的同名字段尚未审定。",
+              "unit": "0.01 元/原始计数（限已审计普通 A 股盘口）"
+            }
+          },
+          "rationale": "项目 requirements.txt 固定 eltdx==3.3.2。该版本 7709 批量快照文档明确将 QuoteLevel.price_delta_raw 定义为相对现价的价格差分原始值，并给出买一价 11.10、现价 11.11、price_delta_raw=-1 的样本。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.quotes.get_snapshots，并通过 dataclass/asdict 序列化 quote_snapshot；price_delta_raw 位于同一 QuoteSnapshot 的 buy_levels/sell_levels QuoteLevel 中，与 last_price 同记录，采集层不转换其数值。对 scripts/capture_retention.py::MIN_CAPTURE_DATE（2026-10-15）起的保留归档逐批核验，共 24 个采集数据日、20 只证券、960 个盘口档位；使用 Decimal 复算每行 (level_price - last_price) * 100，960/960 与原始整数精确一致，0 个反例。审计明细 docs/field_verification/research/20261126_eltdx_price_delta_raw_audit.csv 的 SHA-256 为 0d21c30c9267fa66ad8377c619aea85e3d1ede43b1e573ee1a1936dc3e9ec27e，逐行包含对应 raw_eltdx.json 哈希。确认该注册身份在项目当前采集路径中的含义与已观测普通 A 股缩放；不把结果推广到未采集的交易/分时接口同名字段，不建立跨来源映射。",
+          "source_contract": {
+            "authority": "项目固定版本 ELTDX v3.3.2 的 7709 批量快照 / QuoteLevel 客户端字段契约",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；tag commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03）",
+            "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels/sell_levels[*].price_delta_raw",
+            "locator": "7709-批量快照.md §解析字段：QuoteLevel.price_delta_raw 为相对现价的价格差分原始值；§真实返回 JSON：last_price=11.11、buy price=11.10、price_delta_raw=-1",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",

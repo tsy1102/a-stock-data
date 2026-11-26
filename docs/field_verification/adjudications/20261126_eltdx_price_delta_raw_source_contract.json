@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-26",
+  "decisions": [
+    {
+      "id": "20261126-tdx-eltdx-price-delta-raw",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "price_delta_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "price_delta_raw",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "price_delta_raw",
+      "meaning": "ELTDX QuoteLevel 中盘口档位价格相对最新价的差分原始值。本项目已审计的普通 A 股盘口样本显示，100 个原始计数对应 1 元档位价差。本结论只限定于当前采集的 QuoteLevel 盘口路径，其他接口的同名字段尚未审定。",
+      "unit": "0.01 元/原始计数（限已审计普通 A 股盘口）",
+      "rationale": "项目 requirements.txt 固定 eltdx==3.3.2。该版本 7709 批量快照文档明确将 QuoteLevel.price_delta_raw 定义为相对现价的价格差分原始值，并给出买一价 11.10、现价 11.11、price_delta_raw=-1 的样本。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.quotes.get_snapshots，并通过 dataclass/asdict 序列化 quote_snapshot；price_delta_raw 位于同一 QuoteSnapshot 的 buy_levels/sell_levels QuoteLevel 中，与 last_price 同记录，采集层不转换其数值。对 scripts/capture_retention.py::MIN_CAPTURE_DATE（2026-10-15）起的保留归档逐批核验，共 24 个采集数据日、20 只证券、960 个盘口档位；使用 Decimal 复算每行 (level_price - last_price) * 100，960/960 与原始整数精确一致，0 个反例。审计明细 docs/field_verification/research/20261126_eltdx_price_delta_raw_audit.csv 的 SHA-256 为 0d21c30c9267fa66ad8377c619aea85e3d1ede43b1e573ee1a1936dc3e9ec27e，逐行包含对应 raw_eltdx.json 哈希。确认该注册身份在项目当前采集路径中的含义与已观测普通 A 股缩放；不把结果推广到未采集的交易/分时接口同名字段，不建立跨来源映射。",
+      "source_contract": {
+        "authority": "项目固定版本 ELTDX v3.3.2 的 7709 批量快照 / QuoteLevel 客户端字段契约",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；tag commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03）",
+        "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels/sell_levels[*].price_delta_raw",
+        "locator": "7709-批量快照.md §解析字段：QuoteLevel.price_delta_raw 为相对现价的价格差分原始值；§真实返回 JSON：last_price=11.11、buy price=11.10、price_delta_raw=-1",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+      }
+    }
+  ]
+}

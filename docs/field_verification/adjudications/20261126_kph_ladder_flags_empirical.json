@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-26",
+  "evidence_file": "docs/field_verification/research/20261126_kph_ladder_flags_empirical.md",
+  "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+  "decisions": [
+    {
+      "id": "20261126-market-sources-one-word",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "one_word"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "one_word",
+        "meaning": "一句话点评",
+        "unit": ""
+      },
+      "canonical": "one_word",
+      "meaning": "开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。",
+      "unit": "布尔标记（0/1）",
+      "section": "2026-11-26 KPH 涨停天梯 one_word / popular 来源内实证",
+      "rationale": "精确项目路径为 market_sources.kph_limit_ladder[*].one_word。requirements 固定 levistock 0.1.8；该客户端把 get_zttt 的槽位 [6] 标为“是否大单一字 (1=是, 0=否)”，项目适配器按原值映射到 one_word。Levistock 属第三方客户端而非开盘红官方 API schema，故仅用于定位槽位；开盘红官网产品页确认涨停天梯及一字标签的产品语境。保留期 24 个归档目录中，按逐行 limit_time Unix 秒与 meta.data_date 对齐后有 1,299 条合格记录，覆盖 22 个来源事件日和 795 个代码；所有值均为整数 0/1，无缺失、异常编码或同日同股重复，且 0/1 均实际出现。73 条事件日与目录目标日不一致的行已排除。结论只确认 KPH 平台标签和编码，不推断大单金额门槛、算法或跨源映射。",
+      "sample": {
+        "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].one_word 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+        "comparison_count": 1299,
+        "matched_count": 1299,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 73,
+        "stock_count": 795
+      }
+    },
+    {
+      "id": "20261126-market-sources-popular",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "popular"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "popular",
+        "meaning": "人气值",
+        "unit": ""
+      },
+      "canonical": "popular",
+      "meaning": "开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。",
+      "unit": "布尔标记（0/1）",
+      "section": "2026-11-26 KPH 涨停天梯 one_word / popular 来源内实证",
+      "rationale": "精确项目路径为 market_sources.kph_limit_ladder[*].popular。requirements 固定 levistock 0.1.8；该客户端把 get_zttt 的槽位 [7] 标为“是否有人气 (1=是, 0=否)”，项目适配器按原值映射到 popular。Levistock 属第三方客户端而非开盘红官方 API schema，故仅用于定位槽位；开盘红官网产品页确认涨停天梯和人气相关盘面标签的产品语境。保留期 24 个归档目录中，按逐行 limit_time Unix 秒与 meta.data_date 对齐后有 1,299 条合格记录，覆盖 22 个来源事件日和 795 个代码；所有值均为整数 0/1，无缺失、异常编码或同日同股重复，且 0/1 均实际出现。73 条事件日与目录目标日不一致的行已排除。结论只确认 KPH 平台标记和编码，不推断人气分数、排名、计算规则或跨源映射。",
+      "sample": {
+        "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].popular 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+        "comparison_count": 1299,
+        "matched_count": 1299,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 73,
+        "stock_count": 795
+      }
+    }
+  ]
+}

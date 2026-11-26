@@ -25,15 +25,15 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 30,
-      "registry_status_only_single_source": 405,
+      "registry_status_only_single_source": 403,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 795,
-      "verified": 1849,
-      "verified_by_empirical_addendum": 281,
+      "unverified": 793,
+      "verified": 1851,
+      "verified_by_empirical_addendum": 283,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
       "verified_by_source_contract": 663
@@ -30456,12 +30456,12 @@
       ],
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
       "canonical": "one_word",
-      "meaning": "一句话点评",
-      "unit": "",
+      "meaning": "开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。",
+      "unit": "布尔标记（0/1）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -32316,12 +32316,12 @@
       ],
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
       "canonical": "popular",
-      "meaning": "人气值",
-      "unit": "",
+      "meaning": "开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。",
+      "unit": "布尔标记（0/1）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46347,10 +46347,12 @@
       "TDX-0x0010/F10"
     ],
     "popular": [
-      "TDX-0x0010/F10"
+      "TDX-0x0010/F10",
+      "市场源(market_sources)"
     ],
     "one_word": [
-      "TDX-0x0010/F10"
+      "TDX-0x0010/F10",
+      "市场源(market_sources)"
     ],
     "change_pct": [
       "AxData",
@@ -270397,14 +270399,15 @@
       "identity": "市场源(market_sources)::one_word",
       "path": "one_word",
       "canonical": "one_word",
-      "meaning": "一句话点评",
-      "unit": "",
+      "meaning": "开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。",
+      "unit": "布尔标记（0/1）",
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "2026-11-26 KPH 涨停天梯 one_word / popular 来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -270413,8 +270416,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261126-market-sources-one-word"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261126_kph_ladder_flags_empirical.md",
+        "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+        "sample": {
+          "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].one_word 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+          "comparison_count": 1299,
+          "matched_count": 1299,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 73,
+          "stock_count": 795
+        }
       },
       "reference_evidence": [
         {
@@ -270424,6 +270443,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-26 KPH 涨停天梯 one_word / popular 来源内实证",
+          "canonical": "one_word",
+          "meaning": "开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。",
+          "unit": "布尔标记（0/1）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-26",
+          "status": "verified",
+          "adjudication_id": "20261126-market-sources-one-word",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261126_kph_ladder_flags_empirical.md",
+          "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+          "metadata_change": {
+            "before": {
+              "canonical": "one_word",
+              "meaning": "一句话点评",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "one_word",
+              "meaning": "开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。",
+              "unit": "布尔标记（0/1）"
+            }
+          },
+          "sample": {
+            "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].one_word 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+            "comparison_count": 1299,
+            "matched_count": 1299,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 73,
+            "stock_count": 795
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -270438,7 +270491,51 @@
         "meaning": "一句话点评",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261126-market-sources-one-word",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_kph_ladder_flags_empirical.json",
+          "evidence_file": "research/20261126_kph_ladder_flags_empirical.md",
+          "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "one_word",
+            "meaning": "一句话点评",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "one_word",
+              "meaning": "一句话点评",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "one_word",
+              "meaning": "开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。",
+              "unit": "布尔标记（0/1）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确项目路径为 market_sources.kph_limit_ladder[*].one_word。requirements 固定 levistock 0.1.8；该客户端把 get_zttt 的槽位 [6] 标为“是否大单一字 (1=是, 0=否)”，项目适配器按原值映射到 one_word。Levistock 属第三方客户端而非开盘红官方 API schema，故仅用于定位槽位；开盘红官网产品页确认涨停天梯及一字标签的产品语境。保留期 24 个归档目录中，按逐行 limit_time Unix 秒与 meta.data_date 对齐后有 1,299 条合格记录，覆盖 22 个来源事件日和 795 个代码；所有值均为整数 0/1，无缺失、异常编码或同日同股重复，且 0/1 均实际出现。73 条事件日与目录目标日不一致的行已排除。结论只确认 KPH 平台标签和编码，不推断大单金额门槛、算法或跨源映射。",
+          "sample": {
+            "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].one_word 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+            "comparison_count": 1299,
+            "matched_count": 1299,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 73,
+            "stock_count": 795
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -270864,14 +270961,15 @@
       "identity": "市场源(market_sources)::popular",
       "path": "popular",
       "canonical": "popular",
-      "meaning": "人气值",
-      "unit": "",
+      "meaning": "开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。",
+      "unit": "布尔标记（0/1）",
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "2026-11-26 KPH 涨停天梯 one_word / popular 来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -270880,8 +270978,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261126-market-sources-popular"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261126_kph_ladder_flags_empirical.md",
+        "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+        "sample": {
+          "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].popular 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+          "comparison_count": 1299,
+          "matched_count": 1299,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 73,
+          "stock_count": 795
+        }
       },
       "reference_evidence": [
         {
@@ -270891,6 +271005,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-26 KPH 涨停天梯 one_word / popular 来源内实证",
+          "canonical": "popular",
+          "meaning": "开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。",
+          "unit": "布尔标记（0/1）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-26",
+          "status": "verified",
+          "adjudication_id": "20261126-market-sources-popular",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261126_kph_ladder_flags_empirical.md",
+          "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+          "metadata_change": {
+            "before": {
+              "canonical": "popular",
+              "meaning": "人气值",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "popular",
+              "meaning": "开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。",
+              "unit": "布尔标记（0/1）"
+            }
+          },
+          "sample": {
+            "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].popular 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+            "comparison_count": 1299,
+            "matched_count": 1299,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 73,
+            "stock_count": 795
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -270905,7 +271053,51 @@
         "meaning": "人气值",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261126-market-sources-popular",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_kph_ladder_flags_empirical.json",
+          "evidence_file": "research/20261126_kph_ladder_flags_empirical.md",
+          "evidence_sha256": "989f1031f77b772eea11f905ac650eea1c11650731404dd7f5513c2e676b7769",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "popular",
+            "meaning": "人气值",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "popular",
+              "meaning": "人气值",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "popular",
+              "meaning": "开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。",
+              "unit": "布尔标记（0/1）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确项目路径为 market_sources.kph_limit_ladder[*].popular。requirements 固定 levistock 0.1.8；该客户端把 get_zttt 的槽位 [7] 标为“是否有人气 (1=是, 0=否)”，项目适配器按原值映射到 popular。Levistock 属第三方客户端而非开盘红官方 API schema，故仅用于定位槽位；开盘红官网产品页确认涨停天梯和人气相关盘面标签的产品语境。保留期 24 个归档目录中，按逐行 limit_time Unix 秒与 meta.data_date 对齐后有 1,299 条合格记录，覆盖 22 个来源事件日和 795 个代码；所有值均为整数 0/1，无缺失、异常编码或同日同股重复，且 0/1 均实际出现。73 条事件日与目录目标日不一致的行已排除。结论只确认 KPH 平台标记和编码，不推断人气分数、排名、计算规则或跨源映射。",
+          "sample": {
+            "scope": "保留期 2026-10-15 至 2026-11-25 的全部 market_sources.kph_limit_ladder[*].popular 归档记录；按 limit_time Unix 秒确认事件日，并只纳入与 meta.data_date 一致的记录。",
+            "comparison_count": 1299,
+            "matched_count": 1299,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 73,
+            "stock_count": 795
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

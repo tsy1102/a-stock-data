@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [2026-11-26 未知字段轮动第 3 轮](research/20261126_unknown_field_rotation_round03.md)：对当前字典的 11 个主攻目标进行全历史碰撞与来源契约核验；按固定 Easy-TDX 1.20.8 输出契约定案 `TDX(双命名源)::unknown_2`，个股为约零舍入残差、指数为集合竞价成交金额/100。该定义不代表通达信官方原生协议释义，不建立跨源映射。主攻目标由 11 降为 10；字段注册数增至 2,863，主字典未知数保持 661。
 - [2026-11-26 未知字段轮动第 2 轮](research/20261126_unknown_field_rotation_round02.md)：单次核对 Sina 北交所两条行情记录及 Eastmoney 官方资金流页脚本；`sina[36]` 未与命名行情字段建立映射，`ulist239.f63` 仍缺精确端点定义，主字典未知数保持 661。
 - [深交所 ETF 投资类别字段定案](adjudications/20261126_szse_etf_investment_category.md)、[结构化裁决](adjudications/20261126_szse_etf_investment_category.json)、[官方响应摘录](research/20261126_szse_etf_category_official_response.json)及[782 条样本逐行审计](research/20261126_szse_etf_category_sample_audit.csv)：官方响应将 `tzlb` 标为“投资类别”、`jjlb` 标为“基金类别”；项目采集器将 `tzlb` 原值写入 `etf_sz[].fund_category`，当日 782/782 非空。仅定案深交所精确路径，不推断类别生效日/更新频率，不与上交所 `ETF_TYPE` 建映射。
 - [Fuyao API 路由名误登记路径审计](adjudications/20261126_fuyao_endpoint_routes_not_fields.md)、[逐批 raw/meta 哈希清单](research/20261126_fuyao_endpoint_tokens_manifest.csv)、[路由键/值审计表](research/20261126_fuyao_endpoint_tokens_audit.csv)与[机器可读摘要](research/20261126_fuyao_endpoint_tokens_audit.json)：按当前同花顺官方 API 目录确认 5 个未验证身份实际是基金 API 路由名，不是响应字段；保留期内 25 个 Fuyao 成功批次、500 条个股记录的完整 JSON 树均未出现这些字符串。仅移出这 5 个伪字段，不推断基金端点响应字段。

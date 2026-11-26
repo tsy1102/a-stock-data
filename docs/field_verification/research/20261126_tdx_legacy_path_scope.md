@@ -7,7 +7,7 @@
 - `bid_vol1..bid_vol5`、`ask_vol1..ask_vol5` 已通过固定 Easy-TDX 解码路径、官方五档概念和逐股样本定案，现已登记，不再列入 parity 范围例外。
 - `vol`、`cur_vol`、`unknown_3`、`open_amount`、`server_time`、`trading_status`、`active1` 已按精确 TDX adapter 输出契约登记为来源内已验证字段。其结构化决定见[来源契约裁决](../adjudications/20261126_tdx_fallback_quote_source_contract.json)，逐股样本见[审计 JSON](20261126_tdx_fallback_quote_semantics.json)和[样本 CSV](20261126_tdx_fallback_quote_semantics_samples.csv)。这些决定不建立跨源映射。
 - `active2` 在该批 20/20 证券中与 `active1` 逐值完全相等，且 `active1` 有 20 个不同值；现登记为同源尾部镜像别名，用于退出重复破解目标。ELTDX 仅把它列为可选旧版尾字段，没有独立语义说明；此结论只覆盖一个完整批次，不定义状态码或多日协议行为。逐股值和 raw/meta 哈希见[镜像审计 JSON](20261126_tdx_active2_header_mirror_audit.json)及[CSV](20261126_tdx_active2_header_mirror_audit.csv)。未来若出现反例须复核别名。
-- `decimal_point`、`unknown_2`、`unknown_5..unknown_8` 在 2026-11-24 保留 raw 中实际出现，但语义仍未决或低信息；现以 `captured_runtime` 保留在 parity 范围清单，避免误报“保留期未观察到”。后续若路径或值变化再研究。
+- 本记录首次形成时，`decimal_point`、`unknown_2`、`unknown_5..unknown_8` 在 2026-11-24 保留 raw 中实际出现，均以 `captured_runtime` 保留在 parity 范围清单；当时的语义状态是未决或低信息。后续裁决状态见本文末尾更新。
 
 ## Adapter 与样本证据
 
@@ -21,8 +21,12 @@
 
 ## 注册表范围清单
 
-[`registry_parity_scope.json`](../registry_parity_scope.json) 现仅保留六个已采集但语义未决/低信息的旧路径为 `captured_runtime`，并保留原有 Fuyao 上下文标签。逐路径、逐批计数见[范围审计 CSV](20261126_tdx_legacy_scope_audit.csv)。该清单不删除历史身份，也不声称当前 ELTDX 主 adapter 输出这些字段。
+本记录首次形成时，[`registry_parity_scope.json`](../registry_parity_scope.json) 保留六个已采集但语义未决/低信息的旧路径为 `captured_runtime`，并保留原有 Fuyao 上下文标签。逐路径、逐批计数见[范围审计 CSV](20261126_tdx_legacy_scope_audit.csv)。该清单不删除历史身份，也不声称当前 ELTDX 主 adapter 输出这些字段；当前数量见下方后续更新。
 
 ## 后续采集边界
 
 从下一次采集起，每只证券的 `stocks.<code>.__source_meta__.tdx_adapter` 会保存 `adapter_id`、adapter 类、distribution 和可用版本号。该元数据只记录实际调用 backend，不是行情字段，不参与碰撞，也不推断来源日期。旧批次缺少此信息时继续明确标为 adapter 归属推断，不回写伪造的运行事实。
+
+## 后续裁决更新（2026-11-26）
+
+[TDX unknown_2 来源契约裁决](../adjudications/20261126_tdx_unknown2_source_contract.md) 已确认 TDX(双命名源)::unknown_2 的固定 Easy-TDX 输出含义。原审计中列出的 6 条未决/低信息路径减少为 5 条：decimal_point、unknown_5 至 unknown_8；本字段从 registry_parity_scope.json 移除并进入逐源字段注册表。历史样本中 19/20 为 0、唯一非零 -2；当前 ELTDX 主 adapter 仍不输出该旧路径。

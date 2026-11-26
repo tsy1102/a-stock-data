@@ -777,7 +777,6 @@ def test_repository_scope_manifest_contains_only_current_baseline_pairs():
             ("TDX(双命名源)", code)
             for code in {
                 "decimal_point",
-                "unknown_2",
                 "unknown_5",
                 "unknown_6",
                 "unknown_7",
@@ -793,6 +792,20 @@ def test_repository_scope_manifest_contains_only_current_baseline_pairs():
 
     with open(registry_parity.REGISTRY, encoding="utf-8") as handle:
         registry = registry_parity.json.load(handle)
+    tdx_unknown2_records = [
+        record
+        for record in registry_parity.fra.source_field_records(registry)
+        if record["source"] == "TDX(双命名源)" and record["code"] == "unknown_2"
+    ]
+    assert len(tdx_unknown2_records) == 1
+    tdx_unknown2 = tdx_unknown2_records[0]
+    assert tdx_unknown2["status"] == "verified"
+    assert tdx_unknown2["status_resolution"] == "verified_by_source_contract"
+    assert any(
+        item.get("id") == "20261126-tdx-unknown-2-fallback-contract"
+        and item.get("evidence_basis") == "authoritative_source_contract"
+        for item in tdx_unknown2.get("adjudications", [])
+    )
     current_pairs = {
         (record["source"], record["code"])
         for record in registry_parity.fra.source_field_records(registry)

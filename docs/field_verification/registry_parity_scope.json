@@ -6,7 +6,7 @@
       "source": "TDX(双命名源)",
       "code": "decimal_point",
       "disposition": "captured_runtime",
-      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_2、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
+      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
       "evidence_files": [
         "docs/field_verification/20261124/raw_tdx.json",
         "docs/field_verification/20261124/meta.json",
@@ -21,26 +21,9 @@
     },
     {
       "source": "TDX(双命名源)",
-      "code": "unknown_2",
-      "disposition": "captured_runtime",
-      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_2、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
-      "evidence_files": [
-        "docs/field_verification/20261124/raw_tdx.json",
-        "docs/field_verification/20261124/meta.json",
-        "docs/field_verification/20261126/raw_tdx.json",
-        "core/tdx_client.py",
-        "core/eltdx_adapter.py",
-        "vendor/easy_tdx-1.20.8-py3-none-any.whl",
-        "docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json",
-        "docs/field_verification/research/20261126_tdx_legacy_path_scope.md"
-      ],
-      "capture_path": "raw_tdx.json:stocks.*.quote_raw.unknown_2"
-    },
-    {
-      "source": "TDX(双命名源)",
       "code": "unknown_5",
       "disposition": "captured_runtime",
-      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_2、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
+      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
       "evidence_files": [
         "docs/field_verification/20261124/raw_tdx.json",
         "docs/field_verification/20261124/meta.json",
@@ -57,7 +40,7 @@
       "source": "TDX(双命名源)",
       "code": "unknown_6",
       "disposition": "captured_runtime",
-      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_2、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
+      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
       "evidence_files": [
         "docs/field_verification/20261124/raw_tdx.json",
         "docs/field_verification/20261124/meta.json",
@@ -74,7 +57,7 @@
       "source": "TDX(双命名源)",
       "code": "unknown_7",
       "disposition": "captured_runtime",
-      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_2、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
+      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
       "evidence_files": [
         "docs/field_verification/20261124/raw_tdx.json",
         "docs/field_verification/20261124/meta.json",
@@ -91,7 +74,7 @@
       "source": "TDX(双命名源)",
       "code": "unknown_8",
       "disposition": "captured_runtime",
-      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_2、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
+      "reason": "2026-11-24 保留期 raw_tdx.json 的 quote_raw 行中确有该精确路径；历史 meta 未记录实际 adapter，Easy-TDX fallback 归属由行结构和固定 decoder 代码推断。2026-11-26 当前 ELTDX 主 adapter 未输出这些旧路径；其中 decimal_point、unknown_5..unknown_8 的语义仍未定案，故保留为已观察运行字段而非归档缺失字段。",
       "evidence_files": [
         "docs/field_verification/20261124/raw_tdx.json",
         "docs/field_verification/20261124/meta.json",

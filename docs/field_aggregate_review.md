@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 194 个 code；聚合定义不完整 152 个 code；疑似合并文本 784 条逐源记录。
+> 聚合歧义 194 个 code；聚合定义不完整 152 个 code；疑似合并文本 785 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3471,6 +3471,7 @@
 | TDX(双命名源) | `total_shares` | total_shares | 总股本；由 zong_gu_ben_raw_float（万股）乘 10000 得到 | `verified` |
 | TDX(双命名源) | `trading_status` | trading_status | 行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价） | `verified` |
 | TDX(双命名源) | `turnover_pct` | tdx_get_quote_full.turnover_pct | 统一行情包装层的换手率值；当前 easy_tdx 快照模型不含该字段，值由 ZHB/Tencent 回退提供。官方 TQ fHSL 是另一接口路径，不自动映射。 | `disproved` |
+| TDX(双命名源) | `unknown_2` | unknown_2 | 个股行情快照中的舍入残差（约为 0）；指数行情快照中的集合竞价成交金额/100 | `verified` |
 | TDX(双命名源) | `unknown_3` | unknown_3 | 个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义 | `verified` |
 | TDX(双命名源) | `updateddate` | updateddate | updated_date 的无下划线兼容别名，表示该证券财务记录的更新日期；不等同报告期末、公告披露日、采集日或来源级数据日期。 | `verified` |
 | TDX(双命名源) | `ushort` | — | 协议/编程类型 token，不是 JSON 响应字段或 TDX 采集路径。 | `disproved` |

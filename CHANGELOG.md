@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 依据同花顺 Fuyao 官方完整 API 目录和保留期 25 批、500 条记录的 raw 全树精确键/值审计，将 `calendar`、`catalog`、`constituents`、`dump`、`fund/market/snapshot`、`list`、`search`、`valuations` 8 个 REST 路由 token 从字段注册中标记为非字段；不推断端点响应业务字段。未验证路径由 652 降至 644，状态冲突仍为 5。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md)及[逐批审计](docs/field_verification/research/20261127_fuyao_route_token_audit.csv)。
 - 依据同花顺 Fuyao 当前官方完整契约，将 `同花顺-fuyao::turnover_ratio_pct` 定案为换手率（百分数原值，单位 `%`）；适用于官方列出的跌停池、炸板池和基金快照端点，本项目 25 批留存采集审计仅覆盖前两个端点。未使用来源日期未确认的样本进行跨源碰撞，也未新增映射。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_turnover_ratio_pct.md)及[逐批审计](docs/field_verification/research/20261127_fuyao_turnover_ratio_pct_samples.csv)。
 - 依据 KPH 官方复盘啦说明与 `GetPlateInfo_w38/HisLimitResumption` 完整响应，将 `开盘红(Levistock适配)::themes` 定案为个股涨停记录关联的题材/概念标签文本；68 条记录全部非空、60 种文本。槽位定位使用固定 Levistock 0.1.8 包装源码，结论不外推至其他端点或 KPL，不建立跨源映射。详见[来源内实证](docs/field_verification/research/20261127_kph_his_limit_resumption_themes_semantics.md)及[逐行审计](docs/field_verification/research/20261127_kph_his_limit_resumption_themes_samples.csv)。
 - 依据 KPH `GetPlateInfo_w38/HisLimitResumption` 2026-11-26 完整接口响应，将开盘红 `limit_tag` 定案为涨停标签文本、`limit_count` 定案为其板数分量；68 条记录全部对应、0 反例。结论限于该 KPH 端点，不推断 `N天M板` 窗口算法，不与 KPL 或其他 KPH 端点建映射。详见[来源内实证](docs/field_verification/research/20261127_kph_his_limit_resumption_semantics.md)及[逐行审计](docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_samples.csv)。

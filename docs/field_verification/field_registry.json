@@ -7,11 +7,11 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 259,
+      "aggregate_status_scope_unresolved": 258,
       "candidate": 1,
       "collector_output_container": 14,
       "conflict": 5,
-      "disproved": 203,
+      "disproved": 211,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -19,19 +19,19 @@
       "manual_semantic_retraction": 4,
       "matched": 732,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 31,
+      "not_field_schema_token": 39,
       "official_contract": 31,
       "project_derived_capture_output": 28,
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 387,
+      "registry_status_only_single_source": 380,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 772,
+      "unverified": 764,
       "verified": 1885,
       "verified_by_empirical_addendum": 293,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -10549,17 +10549,18 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-      "canonical": "a-share/calendar/trading-days",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
+        "canonical_incomplete",
         "meaning_incomplete"
       ]
     },
@@ -10731,17 +10732,18 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-      "canonical": "a-share-index/catalog/ths-index-list",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
+        "canonical_incomplete",
         "meaning_incomplete"
       ]
     },
@@ -12415,17 +12417,18 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-      "canonical": "a-share-index/constituents/ths-stock-list",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
+        "canonical_incomplete",
         "meaning_incomplete"
       ]
     },
@@ -14948,17 +14951,18 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-      "canonical": "dump/market-dumps/{daily-k,daily-k-10d,adjustment-factors}/download-url",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
+        "canonical_incomplete",
         "meaning_incomplete"
       ]
     },
@@ -22610,14 +22614,14 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -28063,14 +28067,15 @@
       "status_raw": "",
       "status": "unverified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified",
+        "同花顺-fuyao": "disproved",
         "开盘啦(kpl)": "unverified",
         "财联社(cls)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -36004,17 +36009,18 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-      "canonical": "meta/tickers/search",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
+        "canonical_incomplete",
         "meaning_incomplete"
       ]
     },
@@ -42390,17 +42396,18 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-      "canonical": "a-share/valuations/snapshot",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
+        "canonical_incomplete",
         "meaning_incomplete"
       ]
     },
@@ -244826,36 +244833,28 @@
       "code": "calendar",
       "identity": "同花顺-fuyao::calendar",
       "path": "calendar",
-      "canonical": "a-share/calendar/trading-days",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::calendar",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "a-share/calendar/trading-days",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "calendar",
@@ -244868,6 +244867,64 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "a-share/calendar/trading-days",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "a-share/calendar/trading-days",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "calendar",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "a-share/calendar/trading-days",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::calendar",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -245960,36 +246017,28 @@
       "code": "catalog",
       "identity": "同花顺-fuyao::catalog",
       "path": "catalog",
-      "canonical": "a-share-index/catalog/ths-index-list",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::catalog",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "a-share-index/catalog/ths-index-list",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "catalog",
@@ -246002,6 +246051,64 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "a-share-index/catalog/ths-index-list",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "a-share-index/catalog/ths-index-list",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "catalog",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "a-share-index/catalog/ths-index-list",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::catalog",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -246203,36 +246310,28 @@
       "code": "constituents",
       "identity": "同花顺-fuyao::constituents",
       "path": "constituents",
-      "canonical": "a-share-index/constituents/ths-stock-list",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::constituents",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "a-share-index/constituents/ths-stock-list",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "constituents",
@@ -246245,6 +246344,64 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "a-share-index/constituents/ths-stock-list",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "a-share-index/constituents/ths-stock-list",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "constituents",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "a-share-index/constituents/ths-stock-list",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::constituents",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -247358,36 +247515,28 @@
       "code": "dump",
       "identity": "同花顺-fuyao::dump",
       "path": "dump",
-      "canonical": "dump/market-dumps/{daily-k,daily-k-10d,adjustment-factors}/download-url",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::dump",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "dump/market-dumps/{daily-k,daily-k-10d,adjustment-factors}/download-url",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "dump",
@@ -247400,6 +247549,64 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "dump/market-dumps/{daily-k,daily-k-10d,adjustment-factors}/download-url",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "dump/market-dumps/{daily-k,daily-k-10d,adjustment-factors}/download-url",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "dump",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "dump/market-dumps/{daily-k,daily-k-10d,adjustment-factors}/download-url",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::dump",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -249163,19 +249370,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
+      "sections": [
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::fund/market/snapshot",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -249191,6 +249401,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fund/market/snapshot",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::fund/market/snapshot",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -253445,38 +253704,30 @@
       "code": "list",
       "identity": "同花顺-fuyao::list",
       "path": "list",
-      "canonical": "meta/tickers/list",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::list",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao",
           "开盘啦(kpl)",
           "财联社(cls)"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "meta/tickers/list",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "list",
@@ -253491,6 +253742,68 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "meta/tickers/list",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "开盘啦(kpl)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "meta/tickers/list",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "list",
+          "sources": [
+            "同花顺-fuyao",
+            "开盘啦(kpl)",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "meta/tickers/list",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::list",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -261791,36 +262104,28 @@
       "code": "search",
       "identity": "同花顺-fuyao::search",
       "path": "search",
-      "canonical": "meta/tickers/search",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::search",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "meta/tickers/search",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "search",
@@ -261833,6 +262138,64 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "meta/tickers/search",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "meta/tickers/search",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "search",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "meta/tickers/search",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::search",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -265396,36 +265759,28 @@
       "code": "valuations",
       "identity": "同花顺-fuyao::valuations",
       "path": "valuations",
-      "canonical": "a-share/valuations/snapshot",
+      "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+      "section": "2026-11-27 Fuyao endpoint-route tokens are not response fields",
       "sections": [
-        "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        "2026-11-27 Fuyao endpoint-route tokens are not response fields"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::valuations",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
-          "canonical": "a-share/valuations/snapshot",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "valuations",
@@ -265438,6 +265793,64 @@
         "meaning": "",
         "unit": "",
         "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "a-share/valuations/snapshot",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕",
+            "canonical": "a-share/valuations/snapshot",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "valuations",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "a-share/valuations/snapshot",
+          "meaning": "",
+          "unit": "",
+          "section": "12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261127:同花顺-fuyao::valuations",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_route_token_audit.json",
+          "docs/field_verification/research/20261127_fuyao_route_tokens_official_excerpt.md",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺 Fuyao 官方完整 API 目录逐项将该 token 用作 REST 端点路径或路由命名空间；保留期 2026-10-15 起的 25 个 Fuyao 成功批次、500 条股票记录中，完整 raw JSON 树内该精确字符串作为对象键及字符串值均为 0 次。本裁决只排除端点路由字符串作为字段身份，不推断这些端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

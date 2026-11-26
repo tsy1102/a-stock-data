@@ -16,6 +16,8 @@
 
 ## 近期裁决与研究记录
 
+- [Fuyao 接口路由 token 误登记路径审计（8 项）](adjudications/20261127_fuyao_route_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_route_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_route_token_audit.csv)：官方完整目录将 8 项精确身份映射为 REST 路由；25 个保留批次、500 条记录中完整 raw 树的精确对象键/字符串值均为 0 次。仅排除路由 token，不推断响应字段；未验证路径由 652 降至 644，冲突仍为 5。
+
 - [Fuyao `turnover_ratio_pct` 换手率字段定案](adjudications/20261127_fuyao_turnover_ratio_pct.md)、[结构化裁决](adjudications/20261127_fuyao_turnover_ratio_pct.json)、[官方契约摘录](research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md)及[25 批逐批审计](research/20261127_fuyao_turnover_ratio_pct_samples.csv)：官方完整契约在跌停池、炸板池及基金快照端点均将该键定义为换手率百分数原值；本项目留存样本覆盖前两个端点，分别有 509、740 个非空数值，均无空值或非数值。因采集元数据未确认这两个端点的来源日期，样本仅支持路径/结构审计，不用于碰撞。主字典未验证路径由 653 降至 652，状态冲突仍为 5；无跨源映射。
 - [2026-11-27 KPH `HisLimitResumption::themes` 题材字段定案](research/20261127_kph_his_limit_resumption_themes_semantics.md)、[结构化裁决](adjudications/20261127_kph_his_limit_resumption_themes.json)与[68 条逐行审计](research/20261127_kph_his_limit_resumption_themes_samples.csv)：复用 2026-11-26 完整 KPH 响应；`StockList[*][11]` 的题材/概念文本 68/68 非空、60 种不同值，来源槽位定位由固定 Levistock 包装源码提供，KPH 官网说明仅作产品语境佐证。结论限定于 `GetPlateInfo_w38/HisLimitResumption`，无跨源映射；未验证路径由 654 降至 653，状态冲突仍为 5。本轮没有再次联网请求。
 - [2026-11-27 KPH `HisLimitResumption` 涨停标签与板数定案](research/20261127_kph_his_limit_resumption_semantics.md)、[结构化裁决](adjudications/20261127_kph_his_limit_resumption_semantics.json)、[68 条逐行审计](research/20261127_kph_his_limit_resumption_20261126_samples.csv)及[保存的接口响应](research/20261127_kph_his_limit_resumption_20261126_response.json)：KPH `limit_tag` 与 `limit_count` 在 2026-11-26 完整响应中 68/68 对应、0 反例；限定于 `GetPlateInfo_w38/HisLimitResumption`，不外推 KPH 其他端点或 KPL。两条路径定案后，未验证路径由 656 降至 654，状态冲突仍为 5。

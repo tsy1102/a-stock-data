@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 依据深交所基金列表官方响应元数据和 2026-11-26 采集的 782 条 ETF 记录，将 `沪深交易所::etf_sz.fund_category` 定案为上游 `tzlb`“投资类别”，与 `jjlb`“基金类别”及上交所 `ETF_TYPE` 保持区分；仅确认该来源路径，不推断类别生效日、刷新频率或跨所映射。详见[裁决](docs/field_verification/adjudications/20261126_szse_etf_investment_category.md)及[逐行审计](docs/field_verification/research/20261126_szse_etf_category_sample_audit.csv)。
 - 根据同花顺当前官方接口目录与保留期 25 个 Fuyao 成功批次的完整 JSON 树审计，将 5 个基金 API 路由名从 Fuyao 未知字段队列中移除；未采集这些端点响应，也不推断其业务字段。详见[路径裁决](docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md)。
 - 按保留期内 24 个 reports 采集批次、9,451 条适配器记录的 raw/meta 哈希审计，将 5 个仅作为 `infoCode`、`market`、`orgType` 响应值出现的误登记字符串路径标为非字段并移出未知队列；不推断父字段语义。`SH600519` 无保留期证据，继续待核。详见[路径裁决](docs/field_verification/adjudications/20261126_reports_nonfield_value_paths.md)。
 - 依据开盘啦官方产品说明、项目适配器及保留期 460 条原始行复核，将 `market_sources::institution_add` 定案为精选板块按季度报告更新的机构持仓增减金额，并将 `col_14` 限定为同响应原始列别名。来源响应未含报告期或端点日期，原始单位、机构范围和统计算法仍未确认；已将两字段标记为 `periodic_or_event`，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_institution_add_semantics.md)。

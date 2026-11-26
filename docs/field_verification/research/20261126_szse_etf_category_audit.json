@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "capture_date": "2026-11-26",
+  "capture_started_at": "2026-11-26 16:47:36",
+  "capture_source_status": "ok",
+  "raw_file": "docs/field_verification/20261126/raw_etf.json",
+  "raw_file_sha256": "6564280ff814b15898ac69bad3986f1b1fde69fdb914facd03adb480d01412c4",
+  "etf_sz_record_count": 782,
+  "missing_fund_category_count": 0,
+  "category_counts": {
+    "债券基金": 19,
+    "其它基金": 48,
+    "股票基金": 712,
+    "货币市场基金": 3
+  },
+  "official_response_excerpt_file": "docs/field_verification/research/20261126_szse_etf_category_official_response.json",
+  "row_audit_file": "docs/field_verification/research/20261126_szse_etf_category_sample_audit.csv",
+  "row_audit_sha256": "ff8b90c8197a2c7e57737fd47cb2afda8a2202b2b98316578238b593884a3d35",
+  "scope_note": "scale_measurement_date belongs to the current-scale field, not a proven effective date for investment category; the category is not assigned an as_of_date by this audit."
+}

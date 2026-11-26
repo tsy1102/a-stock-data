@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [深交所 ETF 投资类别字段定案](adjudications/20261126_szse_etf_investment_category.md)、[结构化裁决](adjudications/20261126_szse_etf_investment_category.json)、[官方响应摘录](research/20261126_szse_etf_category_official_response.json)及[782 条样本逐行审计](research/20261126_szse_etf_category_sample_audit.csv)：官方响应将 `tzlb` 标为“投资类别”、`jjlb` 标为“基金类别”；项目采集器将 `tzlb` 原值写入 `etf_sz[].fund_category`，当日 782/782 非空。仅定案深交所精确路径，不推断类别生效日/更新频率，不与上交所 `ETF_TYPE` 建映射。
 - [Fuyao API 路由名误登记路径审计](adjudications/20261126_fuyao_endpoint_routes_not_fields.md)、[逐批 raw/meta 哈希清单](research/20261126_fuyao_endpoint_tokens_manifest.csv)、[路由键/值审计表](research/20261126_fuyao_endpoint_tokens_audit.csv)与[机器可读摘要](research/20261126_fuyao_endpoint_tokens_audit.json)：按当前同花顺官方 API 目录确认 5 个未验证身份实际是基金 API 路由名，不是响应字段；保留期内 25 个 Fuyao 成功批次、500 条个股记录的完整 JSON 树均未出现这些字符串。仅移出这 5 个伪字段，不推断基金端点响应字段。
 - [Fuyao 路由路径清理后的全历史碰撞](20261126/crack_round06_fuyao_routes/20261126_collision_report.md)：28 个有效交易日、1,394 个字段路径、1,674,105 条样本值；12 个数值主攻目标，L1/L1-C 为 0，L4 诊断线索 1 条，方法候选 114 条。报告结构完整；候选审阅台账仍有 33 项待人工处置，该轮路由身份裁决未借用它们作为语义证据。
 - [东方财富研报响应值误登记路径审计](adjudications/20261126_reports_nonfield_value_paths.md)：保留期内 24 个 reports 采集批次、9,451 条适配器记录中，5 个注册路径只作为 `infoCode`、`market`、`orgType` 的值出现、从未作为对象键；仅将这 5 个精确路径移出未知字段队列，不推断父字段语义。`SH600519` 在保留期内无键/值证据，继续待核。逐批 raw/meta 哈希见[审计清单](research/20261126_reports_nonfield_tokens_manifest.csv)。

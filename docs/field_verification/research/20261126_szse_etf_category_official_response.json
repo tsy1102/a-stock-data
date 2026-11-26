@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "curated_excerpt_from_live_official_response",
+  "queried_on": "2026-11-26",
+  "timezone": "Asia/Shanghai",
+  "query_method": "stock_common.sc_network._quick_request (direct project HTTP adapter)",
+  "request": {
+    "url": "https://www.szse.cn/api/report/ShowReport/data",
+    "params": {
+      "SHOWTYPE": "JSON",
+      "CATALOGID": "1000_lf",
+      "TABKEY": "tab1",
+      "selectJjlb": "ETF",
+      "PAGENO": 1,
+      "pagesize": 5
+    }
+  },
+  "http_status": 200,
+  "official_metadata": {
+    "name": "基金列表",
+    "subname": "2026-11-26",
+    "pagesize": 20,
+    "pageno": 1,
+    "pagecount": 40,
+    "recordcount": 782,
+    "cols": {
+      "jjlb": "基金类别",
+      "tzlb": "投资类别",
+      "dqgm": "当前规模（万份）；该响应列头日期为 2026-11-25"
+    },
+    "selectTzlb": {
+      "label": "投资类别",
+      "options": [
+        {
+          "text": "股票型",
+          "value": "股票基金"
+        },
+        {
+          "text": "混合型",
+          "value": "混合基金"
+        },
+        {
+          "text": "债券型",
+          "value": "债券基金"
+        },
+        {
+          "text": "货币型",
+          "value": "货币市场基金"
+        }
+      ]
+    }
+  },
+  "returned_sample": [
+    {
+      "code": "158000",
+      "name": "港股通金融ETF鹏华",
+      "tzlb": "股票基金"
+    },
+    {
+      "code": "158001",
+      "name": "价值ETF嘉实",
+      "tzlb": "股票基金"
+    },
+    {
+      "code": "158003",
+      "name": "港股通医疗ETF嘉实",
+      "tzlb": "股票基金"
+    },
+    {
+      "code": "158005",
+      "name": "工程机械ETF博时",
+      "tzlb": "股票基金"
+    },
+    {
+      "code": "158006",
+      "name": "化工ETF博时",
+      "tzlb": "股票基金"
+    }
+  ],
+  "scope_note": "This is a structured excerpt of the live official response, not a complete raw API response. The drop-down options are search filters, not an exhaustive assertion of every value appearing in data[].tzlb."
+}

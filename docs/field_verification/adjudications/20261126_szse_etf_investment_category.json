@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-26",
+  "evidence_file": "docs/field_verification/adjudications/20261126_szse_etf_investment_category.md",
+  "evidence_sha256": "f1c987a979339c6e71583a69774ca47b034ba6ecfc97730349c4b53d7bd17fe4",
+  "decisions": [
+    {
+      "id": "20261126-szse-etf-investment-category",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "沪深交易所",
+        "code": "etf_sz.fund_category"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "szse_etf_investment_category",
+      "meaning": "深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。",
+      "unit": "分类文本",
+      "section": "source contract: 深圳证券交易所基金列表官方 API `metadata.cols.tzlb`（2026-11-26）",
+      "rationale": "深交所官方基金列表 API 的实时响应元数据将 `metadata.cols.tzlb` 明确标为“投资类别”，并将 `metadata.cols.jjlb` 独立标为“基金类别”。项目适配器在 _etf_shares_szse_host 中把每条响应 data[].tzlb 原值写入 etf_sz[].fund_category；沪深交易所来源别名 etf 不更改完整路径。2026-11-26 保留采集的 782 条深交所 ETF 样本中，该路径 782/782 非空，值分布为股票基金 712、其它基金 48、债券基金 19、货币市场基金 3。官方 selectTzlb 筛选项未列出其它基金，因此筛选选项不作为穷尽值域的声明；保留实际响应文本。规模统计日期不被继承为类别生效日期。本裁决只确认该精确来源路径，不建立跨来源映射。证据和哈希见配套备忘录及审计文件。",
+      "source_contract": {
+        "authority": "深圳证券交易所基金列表官方 API",
+        "revision": "官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema",
+        "path": "GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json",
+        "locator": "官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv",
+        "url": "https://www.szse.cn/api/report/ShowReport/data"
+      }
+    }
+  ]
+}

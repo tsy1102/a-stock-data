@@ -871,7 +871,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The active projection counts only additions outside the historical
     # baseline. Contract actions on baseline rows are still validated below,
     # but are not counted as addenda.
-    assert len(pairs) == 259
+    # Includes the 2026-11-26 SZSE ETF investment-category contract.
+    assert len(pairs) == 260
     assert ("TDX-eltdx(适配层)", "volume_raw") in pairs
     assert {
         code

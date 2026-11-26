@@ -32,11 +32,11 @@
       "status_missing": 41,
       "unresolved": 7,
       "unverified": 781,
-      "verified": 1871,
+      "verified": 1872,
       "verified_by_empirical_addendum": 285,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 681
+      "verified_by_source_contract": 682
     },
     "updated_at": "2026-11-19"
   },
@@ -15583,6 +15583,24 @@
       "canonical": "szse_etf_current_scale_measurement_date",
       "meaning": "深交所 ETF 列表中“当前规模（万份）”数值对应的统计日期，由官方列元数据 metadata.cols.dqgm 标题括号中的日期确定；不是列表页面日期、采集运行日或目录目标数据日。",
       "unit": "YYYY-MM-DD",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "沪深交易所": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "etf_sz.fund_category",
+      "source": "沪深交易所",
+      "sources": [
+        "沪深交易所"
+      ],
+      "section": "source contract: 深圳证券交易所基金列表官方 API · GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json#官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv @ 官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema",
+      "canonical": "szse_etf_investment_category",
+      "meaning": "深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。",
+      "unit": "分类文本",
       "status_raw": "",
       "status": "verified",
       "source_statuses": {
@@ -50105,6 +50123,9 @@
     ],
     "quote_record_header_status": [
       "TDX(双命名源)"
+    ],
+    "szse_etf_investment_category": [
+      "沪深交易所"
     ]
   },
   "mappings": [
@@ -307183,6 +307204,106 @@
             "locator": "2026-11-24 全批 20 只证券逐行比较 active1 与 active2；20/20 精确相等、active1 取值 20/20 各异；完整原始行与批次哈希见同目录审计 JSON",
             "observed_pairs": 20,
             "mismatches": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "沪深交易所",
+      "code": "etf_sz.fund_category",
+      "identity": "沪深交易所::etf_sz.fund_category",
+      "path": "etf_sz.fund_category",
+      "canonical": "szse_etf_investment_category",
+      "meaning": "深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。",
+      "unit": "分类文本",
+      "section": "source contract: 深圳证券交易所基金列表官方 API · GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json#官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv @ 官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema",
+      "sections": [
+        "source contract: 深圳证券交易所基金列表官方 API · GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json#官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv @ 官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-szse-etf-investment-category"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-szse-etf-investment-category"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 深圳证券交易所基金列表官方 API · GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json#官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv @ 官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema",
+          "canonical": "szse_etf_investment_category",
+          "meaning": "深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。",
+          "unit": "分类文本",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-szse-etf-investment-category",
+          "status": "verified",
+          "adjudication_id": "20261126-szse-etf-investment-category",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "深圳证券交易所基金列表官方 API",
+            "revision": "官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema",
+            "path": "GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json",
+            "locator": "官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv",
+            "url": "https://www.szse.cn/api/report/ShowReport/data"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "szse_etf_investment_category",
+              "meaning": "深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。",
+              "unit": "分类文本"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-szse-etf-investment-category",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_szse_etf_investment_category.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "szse_etf_investment_category",
+              "meaning": "深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。",
+              "unit": "分类文本"
+            }
+          },
+          "rationale": "深交所官方基金列表 API 的实时响应元数据将 `metadata.cols.tzlb` 明确标为“投资类别”，并将 `metadata.cols.jjlb` 独立标为“基金类别”。项目适配器在 _etf_shares_szse_host 中把每条响应 data[].tzlb 原值写入 etf_sz[].fund_category；沪深交易所来源别名 etf 不更改完整路径。2026-11-26 保留采集的 782 条深交所 ETF 样本中，该路径 782/782 非空，值分布为股票基金 712、其它基金 48、债券基金 19、货币市场基金 3。官方 selectTzlb 筛选项未列出其它基金，因此筛选选项不作为穷尽值域的声明；保留实际响应文本。规模统计日期不被继承为类别生效日期。本裁决只确认该精确来源路径，不建立跨来源映射。证据和哈希见配套备忘录及审计文件。",
+          "source_contract": {
+            "authority": "深圳证券交易所基金列表官方 API",
+            "revision": "官方接口响应于 2026-11-26 核验；接口未提供版本化字段 schema",
+            "path": "GET /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1000_lf&TABKEY=tab1&selectJjlb=ETF -> response[0].data[].tzlb -> etf_sz[].fund_category -> raw_etf.json",
+            "locator": "官方 response[0].metadata.cols.tzlb = 投资类别；metadata.cols.jjlb = 基金类别；metadata.conditions[name=selectTzlb] 为投资类别筛选；项目 _etf_shares_szse_host 中 rec.get(\"tzlb\") 映射；完整样本见 research/20261126_szse_etf_category_sample_audit.csv",
+            "url": "https://www.szse.cn/api/report/ShowReport/data"
           }
         }
       ]

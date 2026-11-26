@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "targeted_public_source_field_semantics_audit",
+  "collected_at_local": "2026-11-27T05:30:16+08:00",
+  "data_date": "2026-11-26",
+  "request": {
+    "method": "POST",
+    "host": "apphis.kaipanhong.com",
+    "adapter": "levistock.get_his_limit_resumption",
+    "action": "GetPlateInfo_w38",
+    "controller": "HisLimitResumption",
+    "date": "2026-11-26",
+    "page_size": 100,
+    "index": 0,
+    "request_count": 1,
+    "kph_global_rate_limiter_wait_seconds": 0.0
+  },
+  "response": {
+    "date": "2026-11-26",
+    "errcode": "0",
+    "nums_zt": 68,
+    "plate_count": 14,
+    "stock_rows": 68,
+    "unique_codes": 68,
+    "row_lengths": {
+      "20": 68
+    },
+    "raw_count_value_types": {
+      "int": 68
+    },
+    "tag_forms": {
+      "首板": 49,
+      "N连板": 11,
+      "N天M板": 8
+    },
+    "limit_count_distribution": {
+      "1": 49,
+      "2": 5,
+      "3": 8,
+      "4": 3,
+      "5": 1,
+      "6": 1,
+      "7": 1
+    },
+    "tag_count_matches": 68,
+    "counterexamples": 0,
+    "row_timestamp_matches_response_date": 68,
+    "malformed_rows": 0,
+    "duplicates": 0,
+    "excluded": 0
+  },
+  "client": {
+    "requirement": "levistock==0.1.8",
+    "installed_distribution_version": "0.1.8",
+    "module_version_attribute": "0.1.0",
+    "installed_wrapper_file_sha256": "1fe70359a89b22b47074c21f31f50dfc0056f21ae84897499c1984b9834f96f1",
+    "pinned_research_wrapper_file_sha256": "1fe70359a89b22b47074c21f31f50dfc0056f21ae84897499c1984b9834f96f1",
+    "installed_matches_pinned_file": true,
+    "slot_map_usage": "third-party locator only; official semantic evidence is the KPH endpoint response plus full-sample paired-label audit"
+  },
+  "files": {
+    "20261127_kph_his_limit_resumption_20261126_response.json": {
+      "sha256": "4c93597d6dd88249c618c62e0ac5841d11f8844523e13a81607a1e10d2266041",
+      "meaning": "saved parsed JSON response, not wire-byte capture"
+    },
+    "20261127_kph_his_limit_resumption_20261126_samples.csv": {
+      "canonical_lf_sha256": "d57ab2e63edbae817dc29443d6a7a7f42dbf3dd5a84332833021da886541df14"
+    },
+    "20261127_kph_his_limit_resumption_semantics.md": {
+      "canonical_lf_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa"
+    }
+  },
+  "official_source": {
+    "provider": "开盘红 KPH",
+    "product_page": "https://www.kaipanhong.com/",
+    "feature_description": "https://www.kaipanhong.com/article/40387",
+    "note": "Official feature page supplies product context, not an API field-level schema."
+  },
+  "non_use": [
+    "开盘啦 KPL data",
+    "KPH get_zttt ladder sample as semantic proof",
+    "cross-source field mapping"
+  ]
+}

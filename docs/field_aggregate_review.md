@@ -2620,14 +2620,14 @@
 
 ### `limit_count` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2ex · `limit_count` | limit_up_streak_count | 当前连续涨停板数（当前连板数）；与同数据日 KPL col_15 的三个有效日期 271 组对照逐值相等。11 月 5 日次日回查存在集合和值差异，已单独记录且不计入正证据。 | 板 | `verified` |
 | 市场源(market_sources) · `limit_count` | limit_count | 连板数 | — | `verified` |
 | 开盘红 · `limit_count` | limit_count | 连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致 | 板 | `verified` |
-| 开盘红(Levistock适配) · `limit_count` | limit_tag / limit_count | 待破解 | — | `unverified` |
+| 开盘红(Levistock适配) · `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | 板 | `verified` |
 
 ### `limit_down` — ambiguous
 
@@ -2649,12 +2649,12 @@
 
 ### `limit_tag` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
+聚合问题：meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 开盘红 · `limit_tag` | limit_tag | 连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致 | — | `verified` |
-| 开盘红(Levistock适配) · `limit_tag` | limit_tag / limit_count | 待破解 | — | `unverified` |
+| 开盘红(Levistock适配) · `limit_tag` | limit_tag | 开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。 | — | `verified` |
 
 ### `limit_time` — ambiguous
 
@@ -4110,8 +4110,8 @@
 | 开盘红(Levistock适配) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 开盘红(Levistock适配) | `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | `verified` |
 | 开盘红(Levistock适配) | `industry_zt` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
-| 开盘红(Levistock适配) | `limit_count` | limit_tag / limit_count | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `limit_tag` | limit_tag / limit_count | 待破解 | `unverified` |
+| 开盘红(Levistock适配) | `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | `verified` |
+| 开盘红(Levistock适配) | `limit_tag` | limit_tag | 开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。 | `verified` |
 | 开盘红(Levistock适配) | `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | `verified` |
 | 开盘红(Levistock适配) | `net_inflow` | net_inflow / market_cap | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `open_time` | limit_time / open_time | 待破解 | `unverified` |

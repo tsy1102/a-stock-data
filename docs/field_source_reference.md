@@ -4528,11 +4528,14 @@ return result
 | reason | 涨停原因 |
 | themes | 题材 |
 | industry_id / industry_zt | 行业 ID / 同行业涨停数 |
-| limit_tag / limit_count | 待破解 |
+| `limit_tag` | 涨停板描述文本；样本形式为“首板”“N连板”“N天M板” |
+| `limit_count` | 与描述配套的板数：“首板”=1、“N连板”=N、“N天M板”=M；单位：板。`N天M板` 的 M 不等同于当前连续连板高度 |
 | limit_time / open_time | 待破解|
 | seal_amount / seal_money | 待破解|
 | turnover / turnover_rate | 成交额 / 换手率% |
 | net_inflow / market_cap | 待破解|
+
+> 2026-11-27 对 KPH `GetPlateInfo_w38/HisLimitResumption` 完整响应的 68 条记录完成来源内核验：标签和值 68/68 一致。结论不外推至 KPH 其他端点或 KPL，也不推断 `N天M板` 的统计窗口算法；证据及逐行审计见[研究记录](field_verification/research/20261127_kph_his_limit_resumption_semantics.md)。
 
 #### 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕
 

@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 260,
+      "aggregate_status_scope_unresolved": 259,
       "candidate": 1,
       "collector_output_container": 14,
       "conflict": 5,
@@ -25,15 +25,15 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 390,
+      "registry_status_only_single_source": 389,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 776,
-      "verified": 1881,
-      "verified_by_empirical_addendum": 290,
+      "unverified": 774,
+      "verified": 1883,
+      "verified_by_empirical_addendum": 292,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
       "verified_by_source_contract": 686
@@ -26761,13 +26761,12 @@
         "东财-push2ex": "verified",
         "市场源(market_sources)": "verified",
         "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
         "meaning_differs",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -27629,20 +27628,18 @@
         "开盘红(Levistock适配)"
       ],
       "section": "",
-      "canonical": "",
+      "canonical": "limit_tag",
       "meaning": "",
       "unit": "",
       "status_raw": "",
       "status": "conflict",
       "source_statuses": {
         "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
-        "source_statuses_differ"
+        "meaning_differs"
       ]
     },
     {
@@ -46611,11 +46608,13 @@
       "开盘红"
     ],
     "limit_tag": [
-      "开盘红"
+      "开盘红",
+      "开盘红(Levistock适配)"
     ],
     "limit_count": [
       "TDX-0x0010/F10",
-      "开盘红"
+      "开盘红",
+      "开盘红(Levistock适配)"
     ],
     "limit_time": [
       "TDX-0x0010/F10",
@@ -287776,15 +287775,16 @@
       "code": "limit_count",
       "identity": "开盘红(Levistock适配)::limit_count",
       "path": "limit_count",
-      "canonical": "limit_tag / limit_count",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "limit_count",
+      "meaning": "开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。",
+      "unit": "板",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
-        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "2026-11-27 KPH HisLimitResumption 连板标签与板数来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -287796,7 +287796,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261127-kph-his-limit-count-semantics"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261127_kph_his_limit_resumption_semantics.md",
+        "evidence_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa",
+        "sample": {
+          "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；以顶层 date 及 68/68 条 row[6] Unix 秒时间戳确认日期，逐条将 row[10] 与 row[9] 解析出的板数分量对照；全体 68 条唯一证券记录。",
+          "comparison_count": 68,
+          "matched_count": 68,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 68
+        }
       },
       "reference_evidence": [
         {
@@ -287806,6 +287822,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-27 KPH HisLimitResumption 连板标签与板数来源内实证",
+          "canonical": "limit_count",
+          "meaning": "开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。",
+          "unit": "板",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-kph-his-limit-count-semantics",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261127_kph_his_limit_resumption_semantics.md",
+          "evidence_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa",
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_tag / limit_count",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_count",
+              "meaning": "开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。",
+              "unit": "板"
+            }
+          },
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；以顶层 date 及 68/68 条 row[6] Unix 秒时间戳确认日期，逐条将 row[10] 与 row[9] 解析出的板数分量对照；全体 68 条唯一证券记录。",
+            "comparison_count": 68,
+            "matched_count": 68,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 68
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -287822,22 +287872,67 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-kph-his-limit-count-semantics",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_kph_his_limit_resumption_semantics.json",
+          "evidence_file": "research/20261127_kph_his_limit_resumption_semantics.md",
+          "evidence_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "limit_tag / limit_count",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_tag / limit_count",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_count",
+              "meaning": "开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。",
+              "unit": "板"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目目标的精确来源身份为开盘红(Levistock适配)::limit_count，对应 KPH 官方历史接口 GetPlateInfo_w38/HisLimitResumption。固定 Levistock 0.1.8 的槽位说明只用于定位 row[10]，不当作官方 schema；保存的 KPH API 解码响应含完整 2026-11-26 涨停记录，row[9] 提供可直接解析的板数标签，row[10] 是整数。全体 68 条证券记录均满足首板→1、N连板→N、N天M板→M，无反例；row[6] 时间戳 68/68 与顶层响应日期一致。KPH 官网描述涨停梯队按涨停高度组织，为产品语境佐证。只确认标签表示的板数，不推断 N天窗口的统计规则，不把别的 KPH 端点或 KPL 当作同一字段证据。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；以顶层 date 及 68/68 条 row[6] Unix 秒时间戳确认日期，逐条将 row[10] 与 row[9] 解析出的板数分量对照；全体 68 条唯一证券记录。",
+            "comparison_count": 68,
+            "matched_count": 68,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 68
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",
       "code": "limit_tag",
       "identity": "开盘红(Levistock适配)::limit_tag",
       "path": "limit_tag",
-      "canonical": "limit_tag / limit_count",
-      "meaning": "待破解",
+      "canonical": "limit_tag",
+      "meaning": "开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
-        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "2026-11-27 KPH HisLimitResumption 连板标签与板数来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -287846,8 +287941,24 @@
           "开盘红(Levistock适配)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-kph-his-limit-tag-semantics"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261127_kph_his_limit_resumption_semantics.md",
+        "evidence_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa",
+        "sample": {
+          "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；以顶层 date 及 68/68 条 row[6] Unix 秒时间戳确认日期，按固定 Levistock 0.1.8 映射核对 row[9] 标签；全体 68 条唯一证券记录。",
+          "comparison_count": 68,
+          "matched_count": 68,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 68
+        }
       },
       "reference_evidence": [
         {
@@ -287857,6 +287968,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-27 KPH HisLimitResumption 连板标签与板数来源内实证",
+          "canonical": "limit_tag",
+          "meaning": "开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-kph-his-limit-tag-semantics",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261127_kph_his_limit_resumption_semantics.md",
+          "evidence_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa",
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_tag / limit_count",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_tag",
+              "meaning": "开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；以顶层 date 及 68/68 条 row[6] Unix 秒时间戳确认日期，按固定 Levistock 0.1.8 映射核对 row[9] 标签；全体 68 条唯一证券记录。",
+            "comparison_count": 68,
+            "matched_count": 68,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 68
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -287871,7 +288016,51 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-kph-his-limit-tag-semantics",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_kph_his_limit_resumption_semantics.json",
+          "evidence_file": "research/20261127_kph_his_limit_resumption_semantics.md",
+          "evidence_sha256": "b0486249d2c2fe88cc655762fe45fe85ce2b82603cef29a15edae9a0283d1afa",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "limit_tag / limit_count",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_tag / limit_count",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_tag",
+              "meaning": "开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确目标是 KPH 官方历史接口 GetPlateInfo_w38/HisLimitResumption 的描述字段，而非 KPL 或 KPH 其他端点。固定 Levistock 0.1.8 的槽位说明只用于定位响应数组 [9]；保存的 KPH 官方端点解码响应提供明确日期、涨停复盘标签和完整股票集合，68/68 行均可读取为首板、N连板或 N天M板。KPH 官网功能说明确认其复盘啦涨停天梯按涨停高度组织，但未发布该接口的键级 schema。结论限定为 KPH 返回的标签文本，不外推 N 天筛选算法或其他端点语义。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整响应，data_date=2026-11-26；以顶层 date 及 68/68 条 row[6] Unix 秒时间戳确认日期，按固定 Levistock 0.1.8 映射核对 row[9] 标签；全体 68 条唯一证券记录。",
+            "comparison_count": 68,
+            "matched_count": 68,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 68
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",

@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [2026-11-27 未知字段轮动第 4 轮：目标范围校准](research/20261127_unknown_target_scope_round04.md)：复核第三轮 10 个焦点与当前逐源注册表；其中两条属于 661 条未验证路径，一条是状态冲突，其余是未注册运行路径或项目派生输出。最新 Push2 批次无字段值；新增 KPL `LBstatus` 公开逆向资料作为下一轮候选，但证据不足，未更新注册表。
 - [2026-11-26 未知字段轮动第 3 轮](research/20261126_unknown_field_rotation_round03.md)：对当前字典的 11 个主攻目标进行全历史碰撞与来源契约核验；按固定 Easy-TDX 1.20.8 输出契约定案 `TDX(双命名源)::unknown_2`，个股为约零舍入残差、指数为集合竞价成交金额/100。该定义不代表通达信官方原生协议释义，不建立跨源映射。主攻目标由 11 降为 10；字段注册数增至 2,863，主字典未知数保持 661。
 - [2026-11-26 未知字段轮动第 2 轮](research/20261126_unknown_field_rotation_round02.md)：单次核对 Sina 北交所两条行情记录及 Eastmoney 官方资金流页脚本；`sina[36]` 未与命名行情字段建立映射，`ulist239.f63` 仍缺精确端点定义，主字典未知数保持 661。
 - [深交所 ETF 投资类别字段定案](adjudications/20261126_szse_etf_investment_category.md)、[结构化裁决](adjudications/20261126_szse_etf_investment_category.json)、[官方响应摘录](research/20261126_szse_etf_category_official_response.json)及[782 条样本逐行审计](research/20261126_szse_etf_category_sample_audit.csv)：官方响应将 `tzlb` 标为“投资类别”、`jjlb` 标为“基金类别”；项目采集器将 `tzlb` 原值写入 `etf_sz[].fund_category`，当日 782/782 非空。仅定案深交所精确路径，不推断类别生效日/更新频率，不与上交所 `ETF_TYPE` 建映射。

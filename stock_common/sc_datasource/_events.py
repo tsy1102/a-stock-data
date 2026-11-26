@@ -90,7 +90,7 @@ def equity_pledge(code: str, limit: int = 10) -> List[Dict[str, Any]]:
 
 
 def ipo_calendar(limit: int = 20) -> List[Dict[str, Any]]:
-    """新股申购日历。东财源。"""
+    """新股申购记录。请求未指定排序，不保证返回近期 IPO。"""
     try:
         rows = eastmoney_datacenter("", _EM_REPORTS["ipo_calendar"], filter_str="", page_size=limit)
     except Exception as _e:
@@ -104,8 +104,9 @@ def ipo_calendar(limit: int = 20) -> List[Dict[str, Any]]:
 def ipo_calendar_recent(limit: int = 40) -> List[Dict[str, Any]]:
     """近期新股申购(按申购日倒序取近期, 含即将申购) —— 抽水压力指标用。
 
-    东财 datacenter 默认按 APPLY_DATE 升序返回(最老在前), limit 小则只拿到 1988 年诸股;
-    此处显式 sort_columns=APPLY_DATE / sort_types=-1 倒序取近期, 供报告渲染"即将申购"。
+    ``ipo_calendar()`` 未指定排序。保留样本的默认第一页按证券代码排列并含 1988—1991 年记录，
+    因此小 page_size 不保证覆盖近期 IPO；不要依赖默认顺序。此处显式按 APPLY_DATE 倒序，
+    供报告渲染“即将申购”。
     数据来源: 东财 datacenter(reportName=RPTA_APP_IPOAPPLY, 已对撞校正)。
     """
     try:

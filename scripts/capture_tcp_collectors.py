@@ -57,7 +57,7 @@ def collect_tdx(
     tdx_get_finance_info 读取。两项均为空时给该股票增加错误标记，避免
     把空响应计为成功采集。
     """
-    from core.tdx_client import tdx_get_quote_raw, tdx_get_finance_info
+    from core.tdx_client import tdx_get_quote_raw_with_adapter, tdx_get_finance_info
 
     out: Dict[str, Any] = {"stocks": {}}
     for p in pool:
@@ -65,7 +65,9 @@ def collect_tdx(
         rec: Dict[str, Any] = {}
         missing_components = []
         try:
-            rec["quote_raw"] = tdx_get_quote_raw(c)
+            rec["quote_raw"], adapter_metadata = tdx_get_quote_raw_with_adapter(c)
+            if adapter_metadata:
+                rec["__source_meta__"] = {"tdx_adapter": adapter_metadata}
         except Exception as e:
             rec["quote_raw"] = {"__error__": str(e)[:200]}
         rec["quote_full"] = normalize_quote_fn(rec["quote_raw"])

@@ -213,6 +213,22 @@ def test_tdx_quote_raw_uses_shared_throttle_and_normalizes_empty_values(monkeypa
     assert result == {"code": "600519", "price": 0.0, "amount": None}
 
 
+def test_tdx_quote_adapter_metadata_identifies_easy_tdx_version(monkeypatch):
+    from importlib import metadata
+
+    from core import tdx_client
+
+    monkeypatch.setattr(metadata, "version", lambda name: "1.20.8" if name == "easy-tdx" else "")
+    client = tdx_client._EasyTdxAdapter(object())
+
+    assert tdx_client._tdx_quote_adapter_metadata(client) == {
+        "adapter_id": "easy_tdx",
+        "adapter_class": "core.tdx_client._EasyTdxAdapter",
+        "distribution": "easy-tdx",
+        "version": "1.20.8",
+    }
+
+
 def test_tdx_collector_uses_source_pure_quote_and_marks_missing_components(monkeypatch):
     from core import tdx_client
 
@@ -223,11 +239,19 @@ def test_tdx_collector_uses_source_pure_quote_and_marks_missing_components(monke
         quote_calls.append(code)
         return {"price": 110.0, "last_close": 100.0, "amount": 25000.0, "s_vol": 7}
 
+    def quote_with_adapter(code):
+        return quote(code), {
+            "adapter_id": "easy_tdx",
+            "adapter_class": "core.tdx_client._EasyTdxAdapter",
+            "distribution": "easy-tdx",
+            "version": "1.20.8",
+        }
+
     def finance(code):
         finance_calls.append(code)
         return None
 
-    monkeypatch.setattr(tdx_client, "tdx_get_quote_raw", quote)
+    monkeypatch.setattr(tdx_client, "tdx_get_quote_raw_with_adapter", quote_with_adapter)
     monkeypatch.setattr(tdx_client, "tdx_get_finance_info", finance)
     monkeypatch.setattr(
         tdx_client,
@@ -241,6 +265,8 @@ def test_tdx_collector_uses_source_pure_quote_and_marks_missing_components(monke
     assert quote_calls == ["600519"]
     assert finance_calls == ["600519"]
     assert record["quote_raw"]["amount"] == 25000.0
+    assert record["__source_meta__"]["tdx_adapter"]["adapter_id"] == "easy_tdx"
+    assert record["__source_meta__"]["tdx_adapter"]["version"] == "1.20.8"
     assert record["quote_full"]["price"] == 110.0
     assert record["quote_full"]["amount_wan"] == 2.5
     assert record["quote_full"]["change_pct"] == 10.0
@@ -251,7 +277,7 @@ def test_tdx_collector_uses_source_pure_quote_and_marks_missing_components(monke
 def test_tdx_collector_marks_missing_quote_and_finance_separately(monkeypatch):
     from core import tdx_client
 
-    monkeypatch.setattr(tdx_client, "tdx_get_quote_raw", lambda _code: None)
+    monkeypatch.setattr(tdx_client, "tdx_get_quote_raw_with_adapter", lambda _code: (None, None))
     monkeypatch.setattr(tdx_client, "tdx_get_finance_info", lambda _code: None)
 
     result = capture.collect_tdx([{"code": "600519"}])

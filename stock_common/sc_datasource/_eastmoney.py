@@ -427,9 +427,9 @@ def get_cyq_distribution(code: str, days: int = 240) -> Dict[str, Any]:
     }
     # V17.0.15: 跨进程磁盘缓存（按下一数据交易日 09:30 失效；审查发现的关键风险）
     #   em_get 只有**令牌桶限流 + 熔断**，**没有任何数据缓存** → 未加缓存前，全仓扫描时
-    #   sht/med/lng 三脚本各调一次 = **3N 次东财请求**。而东财 push2 系属**连接级风控**
-    #   （RemoteDisconnected，字典 §12.3 实测恢复 20+ 小时），一旦触发会连带影响资金流/行情等
-    #   同域接口。CYQ 依赖的 240 根日K+换手率属 T+1 稳定数据，与 K 线同性质 → 沿用同一交易日有效期。
+    #   sht/med/lng 三脚本各调一次 = **3N 次东财请求**。Push2 维护者资料报告短时请求过多
+    #   可触发 IP 冷却；一次连接错误并不能证明封禁，明确远端限流信号会暂停同族端点。
+    #   CYQ 依赖的 240 根日K+换手率属 T+1 稳定数据，与 K 线同性质 → 沿用同一交易日有效期。
     try:
         from stock_common.sc_kline_cache import get_cached_blob
 
@@ -973,7 +973,8 @@ def get_board_fund_flow(board_type: str = "industry", top_n: int = 20) -> List[D
 
     V16.0 新增，参考 a-stock-data V3.5 `board_fund_flow`。
     2026-08-03 联网验证：83.push2 备用域名可用。
-    注意：push2 有 IP 级风控，遇 RemoteDisconnected 需等待 30-60 分钟。
+    注意：Push2 远端主动断连会触发项目冷却；该错误是风控线索，不等同于服务端确认封 IP。
+    活动 Push2 家族冷却时不切换 push2 子域重试，具体冷却以统一网络层状态为准。
 
     ⚠️ 遗留(dead-code, 2026-09-01 战略重估标注): 经全仓 grep 确认本函数**未被 5 大脚本活跃路径调用**
     （mak 板块分析走 KPL RealRankingInfo + ZHB 聚合, 不调板块资金流排名）。保留供未来/外部使用, 勿在
@@ -1017,7 +1018,7 @@ def get_board_fund_flow(board_type: str = "industry", top_n: int = 20) -> List[D
             if r is None:
                 # fallback: 备用域名（83.push2 实测可用）
                 r = _quick_request(
-                    "http://83.push2.eastmoney.com/api/qt/clist/get",
+                    "https://83.push2.eastmoney.com/api/qt/clist/get",
                     params=params,
                     headers={"User-Agent": UA},
                     timeout=10,
@@ -1721,7 +1722,8 @@ def eastmoney_stock_info_push2(code: str) -> Dict[str, Any]:
     """东财 push2 个股基本面信息（含上市日期 f189，不走 TDX）。
 
     当 TDX 无法获取 list_date 时作为 fallback。
-    V17.3.2: push2 主域受扰率 80%, 故先主域、失败回退 push2delay 独立镜像域(可用率 ~95%)。
+    历史样本曾观察到 push2 主域更常断连；push2delay 是不同本地节奏组，但与主域
+    共用 Push2 IP 冷却。仅在未触发共享冷却的端点级错误后才尝试备用域。
     返回: {code, name, industry, total_shares, float_shares, mcap, float_mcap, list_date}
     """
     market_code = 1 if em_secid_prefix(code) == "1." else 0  # V17.0 S3: 统一(含北交所 92)
@@ -1732,9 +1734,8 @@ def eastmoney_stock_info_push2(code: str) -> Dict[str, Any]:
         "secid": f"{market_code}.{code}",
     }
     headers = {"User-Agent": UA, "Referer": "https://quote.eastmoney.com/"}
-    # V17.3.2 封禁规律对齐: 跨 33 采集日实证 push2 主域受扰率 80%、push2delay 镜像域可用率
-    # ~95%(独立熔断面, 主域被封时仍可用)。主域封禁时 em_get 抛 CircuitBreakerError/返回 None
-    # → 回退 push2delay(独立面)仍可取, 避免静默返回空(此前主域断路器 Open 被裸 except 吞成 {} )。
+    # 主域与 delay 域维持各自的请求节奏/端点故障状态；明确 Push2 限流信号会打开共享 IP 冷却，
+    # 此时不能靠切换子域绕过。普通端点故障仍可尝试另一个域。
     r = None
     for _host in ("push2.eastmoney.com", "push2delay.eastmoney.com"):
         try:

@@ -35,6 +35,7 @@ if str(ROOT) not in sys.path:
 INTER_PROBE_SECONDS = 5.0
 _SUPPRESSED_KINDS = {
     "ip_banned",
+    "provider_cooldown",
     "circuit_open",
     "suppressed_after_failures",
     "blocked_until_manual_review",
@@ -345,7 +346,7 @@ def probe(spec: ProbeSpec) -> dict[str, Any]:
         except (TypeError, ValueError):
             client_attempts = 0
         status_code = error_detail.get("status_code")
-        if _suppressed_before_request(error_detail):
+        if kind == "provider_cooldown" or _suppressed_before_request(error_detail):
             state = "suppressed"
             stage = "local_guard"
         elif kind in {"http_403", "http_429", "rate_limited"} or status_code in (403, 429):

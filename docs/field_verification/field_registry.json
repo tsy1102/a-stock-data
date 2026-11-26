@@ -32,11 +32,11 @@
       "status_missing": 41,
       "unresolved": 7,
       "unverified": 791,
-      "verified": 1853,
+      "verified": 1871,
       "verified_by_empirical_addendum": 285,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 663
+      "verified_by_source_contract": 681
     },
     "updated_at": "2026-11-19"
   },
@@ -7752,39 +7752,51 @@
     },
     {
       "code": "active1",
-      "source": "TDX-eltdx(适配层)",
+      "source": null,
       "sources": [
+        "TDX(双命名源)",
         "TDX-eltdx(适配层)"
       ],
-      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义） · client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).active1 -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.active1#docs/methods/7709-分类行情.md §作用/解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
-      "canonical": "active1",
-      "meaning": "分类行情记录中的活跃序号（原样保留；具体取值规则未公开）",
-      "unit": "协议原始整数",
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "status_raw": "",
-      "status": "verified",
+      "status": "conflict",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "verified"
+        "TDX-eltdx(适配层)": "verified",
+        "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "unit_incomplete"
+      ]
     },
     {
       "code": "active2",
-      "source": "TDX-eltdx(适配层)",
+      "source": null,
       "sources": [
+        "TDX(双命名源)",
         "TDX-eltdx(适配层)"
       ],
-      "section": "source contract: 项目固定 ELTDX v3.3.2 Helper/模型输出契约（非通达信原生线协议定义） · client.helpers.realtime_rank() [默认沪深A股、按涨幅、count=80].rows[*].raw -> RealtimeRankRow.raw (CategoryQuoteRecord).active2 -> scripts/capture_tcp_collectors.py::collect_eltdx raw_eltdx.global_helpers.realtime_rank.rows[*].raw.active2#docs/methods/7709-分类行情.md §作用/解析字段；docs/FIELD_REFERENCE.md §CategoryQuoteRecord；eltdx/models/quote.py::CategoryQuoteRecord；eltdx/helpers/core.py::HelperApi.realtime_rank / RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx==3.3.2（requirements.txt 固定版本；本机固定发行包文档与源码于 2026-11-26 核对）",
-      "canonical": "active2",
-      "meaning": "分类行情记录中的状态序号（原样保留；具体取值规则未公开）",
-      "unit": "协议原始整数",
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "status_raw": "",
-      "status": "verified",
+      "status": "conflict",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "verified"
+        "TDX-eltdx(适配层)": "verified",
+        "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "unit_incomplete"
+      ]
     },
     {
       "code": "actualLastTwoYearEps",
@@ -8610,18 +8622,96 @@
     },
     {
       "code": "ask_vol1",
-      "source": "TDX-eltdx(适配层)",
+      "source": null,
       "sources": [
+        "TDX(双命名源)",
         "TDX-eltdx(适配层)"
       ],
-      "section": "source contract: ELTDX v3.3.2 固定版本通达信 7709 分类行情 (0x054b) / CategoryQuoteRecord 与 RealtimeRankTable 契约 · 7709 0x054b -> client.quotes.list_by_category(...) -> CategoryQuoteRecord.ask_vol1; client.helpers.realtime_rank() wraps category pages; captured as global_helpers.realtime_rank.rows[].raw.ask_vol1#7709-分类行情 §0x054b 与 realtime_rank 关系、§CategoryQuoteRecord 字段、§派生字段；2026-11-09 保留样本 @ ELTDX v3.3.2（项目固定版本）",
-      "canonical": "ask_vol1",
-      "meaning": "卖一委托量",
+      "section": "",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
+      "status_raw": "",
+      "status": "conflict",
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "verified",
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "unit_incomplete"
+      ]
+    },
+    {
+      "code": "ask_vol2",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "ask2_vol",
+      "meaning": "卖2档卖盘委托量",
+      "unit": "手",
       "status_raw": "",
       "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "verified"
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "ask_vol3",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "ask3_vol",
+      "meaning": "卖3档卖盘委托量",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "ask_vol4",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "ask4_vol",
+      "meaning": "卖4档卖盘委托量",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "ask_vol5",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "ask5_vol",
+      "meaning": "卖5档卖盘委托量",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -9750,18 +9840,96 @@
     },
     {
       "code": "bid_vol1",
-      "source": "TDX-eltdx(适配层)",
+      "source": null,
       "sources": [
+        "TDX(双命名源)",
         "TDX-eltdx(适配层)"
       ],
-      "section": "source contract: ELTDX v3.3.2 固定版本通达信 7709 分类行情 (0x054b) / CategoryQuoteRecord 与 RealtimeRankTable 契约 · 7709 0x054b -> client.quotes.list_by_category(...) -> CategoryQuoteRecord.bid_vol1; client.helpers.realtime_rank() wraps category pages; captured as global_helpers.realtime_rank.rows[].raw.bid_vol1#7709-分类行情 §0x054b 与 realtime_rank 关系、§CategoryQuoteRecord 字段、§派生字段；2026-11-09 保留样本 @ ELTDX v3.3.2（项目固定版本）",
-      "canonical": "bid_vol1",
-      "meaning": "买一委托量",
+      "section": "",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
+      "status_raw": "",
+      "status": "conflict",
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "verified",
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "unit_incomplete"
+      ]
+    },
+    {
+      "code": "bid_vol2",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "bid2_vol",
+      "meaning": "买2档买盘委托量",
+      "unit": "手",
       "status_raw": "",
       "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "verified"
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "bid_vol3",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "bid3_vol",
+      "meaning": "买3档买盘委托量",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "bid_vol4",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "bid4_vol",
+      "meaning": "买4档买盘委托量",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "bid_vol5",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "canonical": "bid5_vol",
+      "meaning": "买5档买盘委托量",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -13086,6 +13254,24 @@
         "canonical_incomplete",
         "meaning_incomplete"
       ]
+    },
+    {
+      "code": "cur_vol",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol#SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "canonical": "cur_vol",
+      "meaning": "行情快照当前成交量（现手）",
+      "unit": "",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "currency",
@@ -30496,21 +30682,25 @@
     },
     {
       "code": "open_amount",
-      "source": "TDX-eltdx(适配层)",
+      "source": null,
       "sources": [
+        "TDX(双命名源)",
         "TDX-eltdx(适配层)"
       ],
-      "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+      "section": "",
       "canonical": "open_amount",
-      "meaning": "开盘金额",
+      "meaning": "",
       "unit": "元",
       "status_raw": "",
-      "status": "verified",
+      "status": "conflict",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "verified"
+        "TDX-eltdx(适配层)": "verified",
+        "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "meaning_differs"
+      ]
     },
     {
       "code": "open_amount_raw",
@@ -36096,6 +36286,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "server_time",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time#固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "canonical": "server_time",
+      "meaning": "行情服务器时间（HH:MM:SS.mmm，仅时分秒）",
+      "unit": "",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "server_time_raw",
       "source": "TDX-eltdx(适配层)",
       "sources": [
@@ -41075,6 +41283,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "trading_status",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status#固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "canonical": "trading_status",
+      "meaning": "行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价）",
+      "unit": "",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "transfer_ratio",
       "source": "东财-datacenter(英文键)",
       "sources": [
@@ -41409,6 +41635,24 @@
         "canonical_incomplete",
         "meaning_incomplete"
       ]
+    },
+    {
+      "code": "unknown_3",
+      "source": "TDX(双命名源)",
+      "sources": [
+        "TDX(双命名源)"
+      ],
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3#固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "canonical": "unknown_3",
+      "meaning": "个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义",
+      "unit": "百元",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "unknown_after_outer_raw",
@@ -42125,6 +42369,7 @@
       "code": "vol",
       "source": null,
       "sources": [
+        "TDX(双命名源)",
         "东财-datacenter(英文键)",
         "开盘啦(kpl)"
       ],
@@ -42133,16 +42378,20 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "东财-datacenter(英文键)": "disproved",
-        "开盘啦(kpl)": "unverified"
+        "开盘啦(kpl)": "unverified",
+        "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
+        "canonical_differs",
         "canonical_incomplete",
+        "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "source_statuses_differ",
+        "unit_incomplete"
       ]
     },
     {
@@ -46586,6 +46835,7 @@
     ],
     "open_amount": [
       "AxData",
+      "TDX(双命名源)",
       "TDX-eltdx"
     ],
     "open_volume_hand": [
@@ -49813,6 +50063,48 @@
     ],
     "kpl_sector_institution_position_change_amount": [
       "市场源(market_sources)"
+    ],
+    "bid2_vol": [
+      "TDX(双命名源)"
+    ],
+    "ask2_vol": [
+      "TDX(双命名源)"
+    ],
+    "bid3_vol": [
+      "TDX(双命名源)"
+    ],
+    "ask3_vol": [
+      "TDX(双命名源)"
+    ],
+    "bid4_vol": [
+      "TDX(双命名源)"
+    ],
+    "ask4_vol": [
+      "TDX(双命名源)"
+    ],
+    "bid5_vol": [
+      "TDX(双命名源)"
+    ],
+    "ask5_vol": [
+      "TDX(双命名源)"
+    ],
+    "vol": [
+      "TDX(双命名源)"
+    ],
+    "cur_vol": [
+      "TDX(双命名源)"
+    ],
+    "unknown_3": [
+      "TDX(双命名源)"
+    ],
+    "server_time": [
+      "TDX(双命名源)"
+    ],
+    "trading_status": [
+      "TDX(双命名源)"
+    ],
+    "quote_record_header_status": [
+      "TDX(双命名源)"
     ]
   },
   "mappings": [
@@ -304565,6 +304857,1822 @@
             "path": "POST /new/hisAnnouncement/query -> announcements[]",
             "locator": "adjunctUrl；相对路径 finalpage/2026-11-25/1225685351.PDF",
             "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol1",
+      "identity": "TDX(双命名源)::bid_vol1",
+      "path": "bid_vol1",
+      "canonical": "bid1_vol",
+      "meaning": "买1档买盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol1 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol1 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-bid-vol1-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-bid-vol1-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol1 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "bid1_vol",
+          "meaning": "买1档买盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-bid-vol1-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-bid-vol1-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol1 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid1_vol",
+              "meaning": "买1档买盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-bid-vol1-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid1_vol",
+              "meaning": "买1档买盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.bid_vol1，释义为买盘1档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [10] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol1 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol1",
+      "identity": "TDX(双命名源)::ask_vol1",
+      "path": "ask_vol1",
+      "canonical": "ask1_vol",
+      "meaning": "卖1档卖盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol1 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol1 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-ask-vol1-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-ask-vol1-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol1 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "ask1_vol",
+          "meaning": "卖1档卖盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-ask-vol1-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-ask-vol1-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol1 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask1_vol",
+              "meaning": "卖1档卖盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-ask-vol1-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask1_vol",
+              "meaning": "卖1档卖盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.ask_vol1，释义为卖盘1档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [20] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol1；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol1 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol2",
+      "identity": "TDX(双命名源)::bid_vol2",
+      "path": "bid_vol2",
+      "canonical": "bid2_vol",
+      "meaning": "买2档买盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-bid-vol2-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-bid-vol2-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "bid2_vol",
+          "meaning": "买2档买盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-bid-vol2-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-bid-vol2-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol2 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid2_vol",
+              "meaning": "买2档买盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-bid-vol2-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid2_vol",
+              "meaning": "买2档买盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.bid_vol2，释义为买盘2档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [12] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol2 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol2",
+      "identity": "TDX(双命名源)::ask_vol2",
+      "path": "ask_vol2",
+      "canonical": "ask2_vol",
+      "meaning": "卖2档卖盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-ask-vol2-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-ask-vol2-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol2 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "ask2_vol",
+          "meaning": "卖2档卖盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-ask-vol2-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-ask-vol2-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol2 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask2_vol",
+              "meaning": "卖2档卖盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-ask-vol2-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask2_vol",
+              "meaning": "卖2档卖盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.ask_vol2，释义为卖盘2档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [22] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol2；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol2 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol3",
+      "identity": "TDX(双命名源)::bid_vol3",
+      "path": "bid_vol3",
+      "canonical": "bid3_vol",
+      "meaning": "买3档买盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-bid-vol3-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-bid-vol3-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "bid3_vol",
+          "meaning": "买3档买盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-bid-vol3-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-bid-vol3-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol3 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid3_vol",
+              "meaning": "买3档买盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-bid-vol3-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid3_vol",
+              "meaning": "买3档买盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.bid_vol3，释义为买盘3档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [14] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol3 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol3",
+      "identity": "TDX(双命名源)::ask_vol3",
+      "path": "ask_vol3",
+      "canonical": "ask3_vol",
+      "meaning": "卖3档卖盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-ask-vol3-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-ask-vol3-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol3 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "ask3_vol",
+          "meaning": "卖3档卖盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-ask-vol3-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-ask-vol3-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol3 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask3_vol",
+              "meaning": "卖3档卖盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-ask-vol3-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask3_vol",
+              "meaning": "卖3档卖盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.ask_vol3，释义为卖盘3档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [24] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol3；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol3 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol4",
+      "identity": "TDX(双命名源)::bid_vol4",
+      "path": "bid_vol4",
+      "canonical": "bid4_vol",
+      "meaning": "买4档买盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-bid-vol4-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-bid-vol4-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "bid4_vol",
+          "meaning": "买4档买盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-bid-vol4-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-bid-vol4-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol4 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid4_vol",
+              "meaning": "买4档买盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-bid-vol4-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid4_vol",
+              "meaning": "买4档买盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.bid_vol4，释义为买盘4档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [16] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol4 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol4",
+      "identity": "TDX(双命名源)::ask_vol4",
+      "path": "ask_vol4",
+      "canonical": "ask4_vol",
+      "meaning": "卖4档卖盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-ask-vol4-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-ask-vol4-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol4 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "ask4_vol",
+          "meaning": "卖4档卖盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-ask-vol4-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-ask-vol4-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol4 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask4_vol",
+              "meaning": "卖4档卖盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-ask-vol4-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask4_vol",
+              "meaning": "卖4档卖盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.ask_vol4，释义为卖盘4档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [26] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol4；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol4 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "bid_vol5",
+      "identity": "TDX(双命名源)::bid_vol5",
+      "path": "bid_vol5",
+      "canonical": "bid5_vol",
+      "meaning": "买5档买盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-bid-vol5-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-bid-vol5-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "bid5_vol",
+          "meaning": "买5档买盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-bid-vol5-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-bid-vol5-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol5 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid5_vol",
+              "meaning": "买5档买盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-bid-vol5-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "bid5_vol",
+              "meaning": "买5档买盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.bid_vol5，释义为买盘5档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [18] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.bid_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 bid_vol5 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "ask_vol5",
+      "identity": "TDX(双命名源)::ask_vol5",
+      "path": "ask_vol5",
+      "canonical": "ask5_vol",
+      "meaning": "卖5档卖盘委托量",
+      "unit": "手",
+      "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-ask-vol5-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-ask-vol5-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考 · 官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots#官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol5 列 @ 通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "ask5_vol",
+          "meaning": "卖5档卖盘委托量",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-ask-vol5-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-ask-vol5-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol5 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask5_vol",
+              "meaning": "卖5档卖盘委托量",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-ask-vol5-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_depth_volume_semantics.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ask5_vol",
+              "meaning": "卖5档卖盘委托量",
+              "unit": "手"
+            }
+          },
+          "rationale": "仅定案精确运行路径 tdx.quote_raw.ask_vol5，释义为卖盘5档委托量。通达信官方 TdxQuant 快照文档将 Buyv/Sellv 明确定义为五档买/卖盘量；固定 Easy-TDX 1.20.8 解码器仅用于说明原始协议槽位到本项目保留字段名的路径，不单独视为官方语义来源。经批次日期见证确认的数据日 2026-11-24，TDX 原始字段与腾讯已验证同档字段 [28] 在全量 20 只共同证券中 20/20 精确一致、无反例；对应腾讯字段单位均为手，因此本路径观察单位登记为手。官方 TDX 页面未单列原生 TCP 键名或单位；本结论综合官方字段概念、固定解码路径和完整逐股样本，不外推采集时刻、刷新频率或其他字段；不创建跨来源映射。",
+          "source_contract": {
+            "authority": "通达信官方 TdxQuant 行情快照语义定义；Easy-TDX 1.20.8 仅作 TDX 原始响应键名解码映射参考",
+            "revision": "通达信官方文档于 2026-11-26 核验；Easy-TDX 1.20.8 固定 wheel SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "官方 get_market_snapshot_batch Buyv/Sellv 五档量语义；本项目 tdx_get_quote_raw -> client.quotes 原始行 -> quote_raw.ask_vol5；Easy-TDX security_quotes decoder maps bid/ask volume slots",
+            "locator": "官方接口字段表 Buyv/Sellv；固定 wheel easy_tdx/commands/security_quotes.py bv1..bv5 / av1..av5 输出映射段及 easy_tdx/models/quote.py 买卖五档字段声明；完整 20 股对应档审计见 research/20261126_tdx_depth_volume_semantics_samples.csv 的 ask_vol5 列",
+            "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "vol",
+      "identity": "TDX(双命名源)::vol",
+      "path": "vol",
+      "canonical": "vol",
+      "meaning": "行情快照累计成交量（总成交量）",
+      "unit": "手",
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.vol; src/easy_tdx/commands/security_quotes.py parse_response vol; project tdx_get_quote_raw -> quote_raw.vol#SecurityQuote.vol 注释“总成交量（手）”；parse_response 将协议成交量槽位输出为 vol；项目 2026-11-24 raw_tdx.json stocks.*.quote_raw.vol @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.vol; src/easy_tdx/commands/security_quotes.py parse_response vol; project tdx_get_quote_raw -> quote_raw.vol#SecurityQuote.vol 注释“总成交量（手）”；parse_response 将协议成交量槽位输出为 vol；项目 2026-11-24 raw_tdx.json stocks.*.quote_raw.vol @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-vol-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-vol-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.vol; src/easy_tdx/commands/security_quotes.py parse_response vol; project tdx_get_quote_raw -> quote_raw.vol#SecurityQuote.vol 注释“总成交量（手）”；parse_response 将协议成交量槽位输出为 vol；项目 2026-11-24 raw_tdx.json stocks.*.quote_raw.vol @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "vol",
+          "meaning": "行情快照累计成交量（总成交量）",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-vol-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-vol-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "src/easy_tdx/models/quote.py SecurityQuote.vol; src/easy_tdx/commands/security_quotes.py parse_response vol; project tdx_get_quote_raw -> quote_raw.vol",
+            "locator": "SecurityQuote.vol 注释“总成交量（手）”；parse_response 将协议成交量槽位输出为 vol；项目 2026-11-24 raw_tdx.json stocks.*.quote_raw.vol",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/src/easy_tdx/models/quote.py"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "vol",
+              "meaning": "行情快照累计成交量（总成交量）",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-vol-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "vol",
+              "meaning": "行情快照累计成交量（总成交量）",
+              "unit": "手"
+            }
+          },
+          "rationale": "项目的 tdx_get_quote_raw 直接保存所选 TDX adapter 的 quote 行；11 月 24 日保留样本含 quote_raw.vol。该行结构与固定 Easy-TDX fallback 的 get_security_quotes 输出一致，而当前 ELTDX 主适配器构造的精简行不含该键；旧 meta 未记录 adapter，因此 fallback 归属明确标为基于行结构和 adapter 实现的推断。固定 Easy-TDX 模型将 vol 定义为总成交量、单位手。该来源内定义不建立跨源 mappings，也不将 ELTDX 数值相同视为独立供应商证据。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "src/easy_tdx/models/quote.py SecurityQuote.vol; src/easy_tdx/commands/security_quotes.py parse_response vol; project tdx_get_quote_raw -> quote_raw.vol",
+            "locator": "SecurityQuote.vol 注释“总成交量（手）”；parse_response 将协议成交量槽位输出为 vol；项目 2026-11-24 raw_tdx.json stocks.*.quote_raw.vol",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/src/easy_tdx/models/quote.py"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "cur_vol",
+      "identity": "TDX(双命名源)::cur_vol",
+      "path": "cur_vol",
+      "canonical": "cur_vol",
+      "meaning": "行情快照当前成交量（现手）",
+      "unit": "",
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol#SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol#SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-cur-vol-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-cur-vol-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表 · src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol#SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "cur_vol",
+          "meaning": "行情快照当前成交量（现手）",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-cur-vol-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-cur-vol-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol",
+            "locator": "SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/src/easy_tdx/models/quote.py"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cur_vol",
+              "meaning": "行情快照当前成交量（现手）",
+              "unit": ""
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-cur-vol-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cur_vol",
+              "meaning": "行情快照当前成交量（现手）",
+              "unit": ""
+            }
+          },
+          "rationale": "固定 Easy-TDX 输出模型将 cur_vol 定义为当前成交量，项目保留路径为 tdx.quote_raw.cur_vol。2026-11-24 完整 20 股样本与同批 ELTDX quote_snapshot.current_hand 逐值 20/20 相等，支持字段角色对应；两个 adapter 解码同一 TDX 数据族，不是独立来源。上游模型没有为 cur_vol 明确单位，因此单位保持空值，不从同值推导单位。历史 raw 未记录 adapter ID，Easy-TDX 归属是基于完整行结构和适配器实现的推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol",
+            "locator": "SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/src/easy_tdx/models/quote.py"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "unknown_3",
+      "identity": "TDX(双命名源)::unknown_3",
+      "path": "unknown_3",
+      "canonical": "unknown_3",
+      "meaning": "个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义",
+      "unit": "百元",
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3#固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3#固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-unknown-3-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-unknown-3-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3#固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "unknown_3",
+          "meaning": "个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义",
+          "unit": "百元",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-unknown-3-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-unknown-3-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3",
+            "locator": "固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "unknown_3",
+              "meaning": "个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义",
+              "unit": "百元"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-unknown-3-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "unknown_3",
+              "meaning": "个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义",
+              "unit": "百元"
+            }
+          },
+          "rationale": "固定 Easy-TDX 输出说明 unknown_3 在个股场景表示集合竞价成交金额/100，指数场景为负值或无意义；解析器同时用该值乘 100 产生 open_amount（元）。2026-11-24 20 只股票中 quote_raw.unknown_3 与 ELTDX 同批 open_amount_raw 20/20 精确相等，乘 100 后与 open_amount_yuan 20/20 相等。样本支持单位为百元的解码尺度，不能将 ELTDX 当成独立供应商，也不把指数域外推到股票字段。旧 meta 未记录 adapter，Easy-TDX 归属按 row schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3",
+            "locator": "固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "open_amount",
+      "identity": "TDX(双命名源)::open_amount",
+      "path": "open_amount",
+      "canonical": "open_amount",
+      "meaning": "个股集合竞价成交金额快照值",
+      "unit": "元",
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response open_amount; project tdx_get_quote_raw -> quote_raw.open_amount#固定 revision README.md open_amount 行（个股集合竞价成交金额、元）；decoder 由 unknown_3 * 100.0 派生；2026-11-24 20 股与 ELTDX open_amount_yuan 比较 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response open_amount; project tdx_get_quote_raw -> quote_raw.open_amount#固定 revision README.md open_amount 行（个股集合竞价成交金额、元）；decoder 由 unknown_3 * 100.0 派生；2026-11-24 20 股与 ELTDX open_amount_yuan 比较 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-open-amount-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-open-amount-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response open_amount; project tdx_get_quote_raw -> quote_raw.open_amount#固定 revision README.md open_amount 行（个股集合竞价成交金额、元）；decoder 由 unknown_3 * 100.0 派生；2026-11-24 20 股与 ELTDX open_amount_yuan 比较 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "open_amount",
+          "meaning": "个股集合竞价成交金额快照值",
+          "unit": "元",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-open-amount-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-open-amount-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response open_amount; project tdx_get_quote_raw -> quote_raw.open_amount",
+            "locator": "固定 revision README.md open_amount 行（个股集合竞价成交金额、元）；decoder 由 unknown_3 * 100.0 派生；2026-11-24 20 股与 ELTDX open_amount_yuan 比较",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "open_amount",
+              "meaning": "个股集合竞价成交金额快照值",
+              "unit": "元"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-open-amount-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "open_amount",
+              "meaning": "个股集合竞价成交金额快照值",
+              "unit": "元"
+            }
+          },
+          "rationale": "Easy-TDX 固定输出文档将 open_amount 定义为个股集合竞价成交金额，单位元；项目通过 quote_raw 直接保留该键。2026-11-24 20/20 个值与 ELTDX quote_snapshot.open_amount_yuan 相等，验证其 yuan 口径。该字段只指 quote snapshot 输出；它与 ELTDX shortline.open_amount 是不同接口/模型量，本批仅 2/20 相等，故不把它解释为 ELTDX 09:25 正式撮合金额，也不建立映射。旧 raw 的 adapter 身份未显式记录，Easy-TDX 归属是受证据约束的 schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response open_amount; project tdx_get_quote_raw -> quote_raw.open_amount",
+            "locator": "固定 revision README.md open_amount 行（个股集合竞价成交金额、元）；decoder 由 unknown_3 * 100.0 派生；2026-11-24 20 股与 ELTDX open_amount_yuan 比较",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "server_time",
+      "identity": "TDX(双命名源)::server_time",
+      "path": "server_time",
+      "canonical": "server_time",
+      "meaning": "行情服务器时间（HH:MM:SS.mmm，仅时分秒）",
+      "unit": "",
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time#固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time#固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-server-time-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-server-time-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time#固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "server_time",
+          "meaning": "行情服务器时间（HH:MM:SS.mmm，仅时分秒）",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-server-time-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-server-time-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time",
+            "locator": "固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "server_time",
+              "meaning": "行情服务器时间（HH:MM:SS.mmm，仅时分秒）",
+              "unit": ""
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-server-time-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "server_time",
+              "meaning": "行情服务器时间（HH:MM:SS.mmm，仅时分秒）",
+              "unit": ""
+            }
+          },
+          "rationale": "固定 Easy-TDX 文档明确 server_time 的格式为 HH:MM:SS.mmm，采集路径直接保存于 quote_raw.server_time；2026-11-24 20/20 样本格式有效。该值只有时分秒，不包含日期或时区，不能作为 as_of_date 或采集时刻证据。旧 meta 未记录 adapter，具体 fallback 身份依据 row schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time",
+            "locator": "固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "trading_status",
+      "identity": "TDX(双命名源)::trading_status",
+      "path": "trading_status",
+      "canonical": "trading_status",
+      "meaning": "行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价）",
+      "unit": "",
+      "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status#固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status#固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-trading-status-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-trading-status-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表 · README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status#固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "trading_status",
+          "meaning": "行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价）",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-trading-status-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-trading-status-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status",
+            "locator": "固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "trading_status",
+              "meaning": "行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价）",
+              "unit": ""
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-trading-status-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "trading_status",
+              "meaning": "行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价）",
+              "unit": ""
+            }
+          },
+          "rationale": "Easy-TDX 固定输出说明给出 trading_status 的整数类型及 0x8020（32800）停牌标志，其他值对应正常交易或集合竞价；解析器明确从响应尾部读取该状态。2026-11-24 20 条样本均为整数，但没有停牌码，因此停牌行为仅由固定客户端契约支持，未伪称本批观察到停牌。旧 raw 的 adapter ID 缺失，Easy-TDX 路径归属是按 schema 和 decoder 代码推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status",
+            "locator": "固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020",
+            "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "active1",
+      "identity": "TDX(双命名源)::active1",
+      "path": "active1",
+      "canonical": "quote_record_header_status",
+      "meaning": "旧版行情记录头部状态原始值",
+      "unit": "",
+      "section": "source contract: ELTDX v3.3.2 原生 0x053e LegacyQuote 字段契约，并与项目固定 Easy-TDX 1.20.8 记录头解析映射核对 · eltdx/docs/methods/7709-旧版批量行情.md LegacyQuote.active1; easy_tdx/commands/security_quotes.py parse_response record header; project tdx_get_quote_raw -> quote_raw.active1#ELTDX LegacyQuote 字段表将 active1 定义为记录头部状态原始值；Easy-TDX decoder 从 <B6sH 记录头第三项读取 active1；2026-11-24 20 条样本均有整数值 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+      "sections": [
+        "source contract: ELTDX v3.3.2 原生 0x053e LegacyQuote 字段契约，并与项目固定 Easy-TDX 1.20.8 记录头解析映射核对 · eltdx/docs/methods/7709-旧版批量行情.md LegacyQuote.active1; easy_tdx/commands/security_quotes.py parse_response record header; project tdx_get_quote_raw -> quote_raw.active1#ELTDX LegacyQuote 字段表将 active1 定义为记录头部状态原始值；Easy-TDX decoder 从 <B6sH 记录头第三项读取 active1；2026-11-24 20 条样本均有整数值 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-active1-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-active1-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: ELTDX v3.3.2 原生 0x053e LegacyQuote 字段契约，并与项目固定 Easy-TDX 1.20.8 记录头解析映射核对 · eltdx/docs/methods/7709-旧版批量行情.md LegacyQuote.active1; easy_tdx/commands/security_quotes.py parse_response record header; project tdx_get_quote_raw -> quote_raw.active1#ELTDX LegacyQuote 字段表将 active1 定义为记录头部状态原始值；Easy-TDX decoder 从 <B6sH 记录头第三项读取 active1；2026-11-24 20 条样本均有整数值 @ easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+          "canonical": "quote_record_header_status",
+          "meaning": "旧版行情记录头部状态原始值",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-active1-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-active1-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 原生 0x053e LegacyQuote 字段契约，并与项目固定 Easy-TDX 1.20.8 记录头解析映射核对",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "eltdx/docs/methods/7709-旧版批量行情.md LegacyQuote.active1; easy_tdx/commands/security_quotes.py parse_response record header; project tdx_get_quote_raw -> quote_raw.active1",
+            "locator": "ELTDX LegacyQuote 字段表将 active1 定义为记录头部状态原始值；Easy-TDX decoder 从 <B6sH 记录头第三项读取 active1；2026-11-24 20 条样本均有整数值",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%97%A7%E7%89%88%E6%89%B9%E9%87%8F%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "quote_record_header_status",
+              "meaning": "旧版行情记录头部状态原始值",
+              "unit": ""
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-active1-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "quote_record_header_status",
+              "meaning": "旧版行情记录头部状态原始值",
+              "unit": ""
+            }
+          },
+          "rationale": "对精确路径 tdx.quote_raw.active1，固定 Easy-TDX decoder 在每个行情记录头 <B6sH 中直接读取 16 位 active1 值；ELTDX v3.3.2 的同一旧版 0x053e LegacyQuote 字段表将 active1 明确定义为记录头部状态原始值。故本字段不是活跃度指标，不移植 TDX-eltdx 适配层 realtime_rank::active1 的“活跃序号”含义。2026-11-24 样本仅确认 20/20 存在整数输出，不推测具体取值规则。历史 batch 未保存 adapter ID，Easy-TDX 实际使用属于 schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 原生 0x053e LegacyQuote 字段契约，并与项目固定 Easy-TDX 1.20.8 记录头解析映射核对",
+            "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+            "path": "eltdx/docs/methods/7709-旧版批量行情.md LegacyQuote.active1; easy_tdx/commands/security_quotes.py parse_response record header; project tdx_get_quote_raw -> quote_raw.active1",
+            "locator": "ELTDX LegacyQuote 字段表将 active1 定义为记录头部状态原始值；Easy-TDX decoder 从 <B6sH 记录头第三项读取 active1；2026-11-24 20 条样本均有整数值",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%97%A7%E7%89%88%E6%89%B9%E9%87%8F%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX(双命名源)",
+      "code": "active2",
+      "identity": "TDX(双命名源)::active2",
+      "path": "active2",
+      "canonical": "quote_record_header_status",
+      "meaning": "旧版行情记录头部状态原始值",
+      "unit": "",
+      "section": "source contract: ELTDX v3.3.2 LegacyQuote 输出契约与项目固定 Easy-TDX 1.20.8 decoder；同源镜像关系由完整批次经验数据支持，非通达信官方字段定义 · ELTDX LegacyQuote.active2; Easy-TDX security_quotes.py parse_response optional <hH> tail; project tdx_get_quote_raw -> quote_raw.active2#ELTDX v3.3.2 旧版批量行情字段表将 rise_speed_raw/active2 列为可选旧版尾字段；Easy-TDX decoder 从 <hH> 尾部读取 active2；2026-11-24 完整样本的 active2 与记录头 active1 逐股 20/20 相等 @ ELTDX v3.3.2; easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+      "sections": [
+        "source contract: ELTDX v3.3.2 LegacyQuote 输出契约与项目固定 Easy-TDX 1.20.8 decoder；同源镜像关系由完整批次经验数据支持，非通达信官方字段定义 · ELTDX LegacyQuote.active2; Easy-TDX security_quotes.py parse_response optional <hH> tail; project tdx_get_quote_raw -> quote_raw.active2#ELTDX v3.3.2 旧版批量行情字段表将 rise_speed_raw/active2 列为可选旧版尾字段；Easy-TDX decoder 从 <hH> 尾部读取 active2；2026-11-24 完整样本的 active2 与记录头 active1 逐股 20/20 相等 @ ELTDX v3.3.2; easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261126-tdx-active2-fallback-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261126-tdx-active2-fallback-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: ELTDX v3.3.2 LegacyQuote 输出契约与项目固定 Easy-TDX 1.20.8 decoder；同源镜像关系由完整批次经验数据支持，非通达信官方字段定义 · ELTDX LegacyQuote.active2; Easy-TDX security_quotes.py parse_response optional <hH> tail; project tdx_get_quote_raw -> quote_raw.active2#ELTDX v3.3.2 旧版批量行情字段表将 rise_speed_raw/active2 列为可选旧版尾字段；Easy-TDX decoder 从 <hH> 尾部读取 active2；2026-11-24 完整样本的 active2 与记录头 active1 逐股 20/20 相等 @ ELTDX v3.3.2; easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+          "canonical": "quote_record_header_status",
+          "meaning": "旧版行情记录头部状态原始值",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-26：20261126-tdx-active2-fallback-contract",
+          "status": "verified",
+          "adjudication_id": "20261126-tdx-active2-fallback-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 LegacyQuote 输出契约与项目固定 Easy-TDX 1.20.8 decoder；同源镜像关系由完整批次经验数据支持，非通达信官方字段定义",
+            "revision": "ELTDX v3.3.2; easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "ELTDX LegacyQuote.active2; Easy-TDX security_quotes.py parse_response optional <hH> tail; project tdx_get_quote_raw -> quote_raw.active2",
+            "locator": "ELTDX v3.3.2 旧版批量行情字段表将 rise_speed_raw/active2 列为可选旧版尾字段；Easy-TDX decoder 从 <hH> 尾部读取 active2；2026-11-24 完整样本的 active2 与记录头 active1 逐股 20/20 相等",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%97%A7%E7%89%88%E6%89%B9%E9%87%8F%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "quote_record_header_status",
+              "meaning": "旧版行情记录头部状态原始值",
+              "unit": ""
+            }
+          },
+          "same_source_alias": {
+            "source": "TDX(双命名源)",
+            "code": "active1",
+            "evidence_path": "research/20261126_tdx_active2_header_mirror_audit.csv",
+            "locator": "2026-11-24 全批 20 只证券逐行比较 active1 与 active2；20/20 精确相等、active1 取值 20/20 各异；完整原始行与批次哈希见同目录审计 JSON",
+            "observed_pairs": 20,
+            "mismatches": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261126-tdx-active2-fallback-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_tdx_fallback_quote_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "quote_record_header_status",
+              "meaning": "旧版行情记录头部状态原始值",
+              "unit": ""
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 LegacyQuote 说明将 active2 列为可选旧版尾字段，固定 Easy-TDX decoder 从尾部 <hH 中读取 active2；其接口文档未独立给出 active2 的语义。2026-11-24 经日期锚确认的数据批次覆盖 20/20 股票，active1 有 20 个不同值，active2 与 active1 逐股 20/20 完全相等。故将 active2 登记为同源记录头状态值的尾部镜像/别名，以去除重复破解目标；这项实证只覆盖该完整批次，不推断状态码规则或多日协议行为。历史 raw 未显式记录 adapter，Easy-TDX fallback 归属仍是 schema 推断。逐股与输入哈希见 docs/field_verification/research/20261126_tdx_active2_header_mirror_audit.json 和同目录 CSV。",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 LegacyQuote 输出契约与项目固定 Easy-TDX 1.20.8 decoder；同源镜像关系由完整批次经验数据支持，非通达信官方字段定义",
+            "revision": "ELTDX v3.3.2; easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+            "path": "ELTDX LegacyQuote.active2; Easy-TDX security_quotes.py parse_response optional <hH> tail; project tdx_get_quote_raw -> quote_raw.active2",
+            "locator": "ELTDX v3.3.2 旧版批量行情字段表将 rise_speed_raw/active2 列为可选旧版尾字段；Easy-TDX decoder 从 <hH> 尾部读取 active2；2026-11-24 完整样本的 active2 与记录头 active1 逐股 20/20 相等",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%97%A7%E7%89%88%E6%89%B9%E9%87%8F%E8%A1%8C%E6%83%85.md"
+          },
+          "same_source_alias": {
+            "source": "TDX(双命名源)",
+            "code": "active1",
+            "evidence_path": "research/20261126_tdx_active2_header_mirror_audit.csv",
+            "locator": "2026-11-24 全批 20 只证券逐行比较 active1 与 active2；20/20 精确相等、active1 取值 20/20 各异；完整原始行与批次哈希见同目录审计 JSON",
+            "observed_pairs": 20,
+            "mismatches": 0
           }
         }
       ]

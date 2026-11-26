@@ -634,6 +634,7 @@ def _request_is_rate_limited(detail: dict) -> bool:
         kind
         in {
             "ip_banned",
+            "provider_cooldown",
             "http_403",
             "http_429",
             "rate_limited",

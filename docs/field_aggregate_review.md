@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 188 个 code；聚合定义不完整 153 个 code；疑似合并文本 781 条逐源记录。
+> 聚合歧义 194 个 code；聚合定义不完整 152 个 code；疑似合并文本 783 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -643,6 +643,24 @@
 | 新浪(hq.sinajs) · `[9]` | [9] | 成交额 | 元 | `verified` |
 | 腾讯(qt.gtimg) · `[9]` | [9]-[18] | 买一~买五 价/量 | 元/手 | `verified` |
 
+### `active1` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| TDX(双命名源) · `active1` | quote_record_header_status | 旧版行情记录头部状态原始值 | — | `verified` |
+| TDX-eltdx(适配层) · `active1` | active1 | 分类行情记录中的活跃序号（原样保留；具体取值规则未公开） | 协议原始整数 | `verified` |
+
+### `active2` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| TDX(双命名源) · `active2` | quote_record_header_status | 旧版行情记录头部状态原始值 | — | `verified` |
+| TDX-eltdx(适配层) · `active2` | active2 | 分类行情记录中的状态序号（原样保留；具体取值规则未公开） | 协议原始整数 | `verified` |
+
 ### `amount` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
@@ -700,6 +718,15 @@
 | TDX(双命名源) · `ask1` | ask1 | 卖一价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `ask1` | ask1 | 卖一价格 | — | `verified` |
 
+### `ask_vol1` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| TDX(双命名源) · `ask_vol1` | ask1_vol | 卖1档卖盘委托量 | 手 | `verified` |
+| TDX-eltdx(适配层) · `ask_vol1` | ask_vol1 | 卖一委托量 | — | `verified` |
+
 ### `bid` — incomplete
 
 聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
@@ -717,6 +744,15 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `bid1` | bid1 | 买一价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `bid1` | bid1 | 买一价格 | — | `verified` |
+
+### `bid_vol1` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| TDX(双命名源) · `bid_vol1` | bid1_vol | 买1档买盘委托量 | 手 | `verified` |
+| TDX-eltdx(适配层) · `bid_vol1` | bid_vol1 | 买一委托量 | — | `verified` |
 
 ### `brief` — ambiguous
 
@@ -2795,6 +2831,15 @@
 | 同花顺-fuyao · `open` | — | — | — | `unverified` |
 | 新浪(扩展API) · `open` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | — | `unverified` |
 
+### `open_amount` — ambiguous
+
+聚合问题：meaning_differs；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| TDX(双命名源) · `open_amount` | open_amount | 个股集合竞价成交金额快照值 | 元 | `verified` |
+| TDX-eltdx(适配层) · `open_amount` | open_amount | 开盘金额 | 元 | `verified` |
+
 ### `open_price` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
@@ -3253,12 +3298,13 @@
 | 市场源(market_sources) · `value` | value | 待破解 | — | `unverified` |
 | 开盘啦(kpl) · `value` | — | — | — | `unverified` |
 
-### `vol` — incomplete
+### `vol` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
+| TDX(双命名源) · `vol` | vol | 行情快照累计成交量（总成交量） | 手 | `verified` |
 | 东财-datacenter(英文键) · `vol` | block_trade.vol | 旧未限定短路径已退役。get_block_trade 的成交股数输出，单位股。 完整路径：block_trade.vol。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 开盘啦(kpl) · `vol` | — | — | — | `unverified` |
 
@@ -3423,7 +3469,9 @@
 | TDX(双命名源) | `total_assets_yuan` | total_assets_yuan | 总资产金额；由 zong_zi_chan_raw_float（千元）乘 1000 得到 | `verified` |
 | TDX(双命名源) | `total_capital` | reminders.latest_indicators.total_capital | 项目从 TDX F10「最新提示」中的“总股本(万股)”文本解析并组装出的字段；不是 TDX 上游返回键。通达信 Quant 的 J_zgb 属于另一接口路径，不据名称相近建立别名。 | `disproved` |
 | TDX(双命名源) | `total_shares` | total_shares | 总股本；由 zong_gu_ben_raw_float（万股）乘 10000 得到 | `verified` |
+| TDX(双命名源) | `trading_status` | trading_status | 行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价） | `verified` |
 | TDX(双命名源) | `turnover_pct` | tdx_get_quote_full.turnover_pct | 统一行情包装层的换手率值；当前 easy_tdx 快照模型不含该字段，值由 ZHB/Tencent 回退提供。官方 TQ fHSL 是另一接口路径，不自动映射。 | `disproved` |
+| TDX(双命名源) | `unknown_3` | unknown_3 | 个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义 | `verified` |
 | TDX(双命名源) | `updateddate` | updateddate | updated_date 的无下划线兼容别名，表示该证券财务记录的更新日期；不等同报告期末、公告披露日、采集日或来源级数据日期。 | `verified` |
 | TDX(双命名源) | `ushort` | — | 协议/编程类型 token，不是 JSON 响应字段或 TDX 采集路径。 | `disproved` |
 | TDX(双命名源) | `vol_ratio` | tdx_get_quote_full.vol_ratio | 统一行情包装层从 Tencent 槽位透传的量比值；当前 TDX 快照模型不含该字段。其它来源的同名字段按其完整路径独立处理。 | `disproved` |

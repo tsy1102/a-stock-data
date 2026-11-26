@@ -237,27 +237,15 @@ def _read_json(path: str) -> dict[str, Any] | None:
 
 
 def _capture_datetime(meta: dict[str, Any], source: str | None = None) -> datetime | None:
-    source_entry = None
+    """Return an exact source capture time; run-wide timestamps are not source times."""
+    if source is None:
+        return None
     source_map = meta.get("sources")
-    if source is not None and isinstance(source_map, dict):
-        candidate = source_map.get(source)
-        if isinstance(candidate, dict):
-            source_entry = candidate
-    if source_entry is not None:
-        for key in ("source_capture_started_at", "captured_at", "run_datetime"):
-            value = source_entry.get(key)
-            if isinstance(value, str):
-                try:
-                    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-                except ValueError:
-                    continue
-                if parsed.tzinfo is not None:
-                    parsed = parsed.astimezone(timezone(timedelta(hours=8))).replace(tzinfo=None)
-                return parsed
-        if source_entry.get("source_capture_date"):
-            return None
-    for key in ("run_datetime", "end", "start"):
-        value = meta.get(key)
+    source_entry = source_map.get(source) if isinstance(source_map, dict) else None
+    if not isinstance(source_entry, dict):
+        return None
+    for key in ("source_capture_started_at", "captured_at", "run_datetime"):
+        value = source_entry.get(key)
         if isinstance(value, str):
             try:
                 parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -277,7 +265,15 @@ def _source_capture_date(meta: dict[str, Any], source: str, fallback: date) -> d
         if explicit is not None:
             return explicit
     captured = _capture_datetime(meta, source)
-    return captured.date() if captured is not None else fallback
+    if captured is not None:
+        return captured.date()
+    # Legacy run metadata may retain a natural capture date, but it cannot
+    # establish an exact source request time or rank snapshots by time.
+    for key in ("run_datetime", "end", "start", "capture_date", "run_date"):
+        global_date = parse_date(meta.get(key))
+        if global_date is not None:
+            return global_date
+    return fallback
 
 
 def _folder_event_capture_dates(folder: CaptureFolder) -> set[date]:
@@ -709,7 +705,7 @@ def build_snapshot(
         domain = CALENDAR
     else:
         raw_day, origin = _source_as_of(folder.meta, document, source)
-        if source == "fuyao":
+        if source in {"fuyao", "tdx"}:
             try:
                 from scripts import temporal_policy as TP
 
@@ -723,7 +719,7 @@ def build_snapshot(
                 )
             except (OSError, TypeError, ValueError) as exc:
                 warnings.append(
-                    f"{folder.name}/{source}: 已审计批次日期见证未能验证，竞价子树保持排除: {exc}"
+                    f"{folder.name}/{source}: 已审计批次日期见证未能验证，受限子树保持排除: {exc}"
                 )
         if batch_date_witness is not None:
             sample_day = parse_date(batch_date_witness.get("date"))

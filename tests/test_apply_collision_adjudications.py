@@ -646,6 +646,65 @@ def test_source_contract_verifies_one_field_without_creating_cross_source_mappin
     }
 
 
+def test_source_contract_verified_field_can_anchor_same_source_alias(tmp_path, monkeypatch):
+    verify_dir = tmp_path / "docs" / "field_verification"
+    evidence_path = verify_dir / "research" / "alias_evidence.csv"
+    evidence_path.parent.mkdir(parents=True)
+    evidence_path.write_text("code,anchor,target\n000001,1,1\n", encoding="utf-8")
+    decision_file = verify_dir / "adjudications" / "anchor_contract.json"
+    decision_file.parent.mkdir(parents=True)
+    decision_file.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(adjudication_module, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)
+
+    registry, document = _same_source_alias_conflict_inputs(evidence_path)
+    anchor = next(row for row in registry["source_fields"] if row["code"] == "raw.value")
+    contract = {
+        "authority": "上游字段契约",
+        "revision": "v1",
+        "path": "quote.raw.value",
+        "locator": "字段表第 1 行",
+        "url": "https://example.com/spec",
+    }
+    anchor.update(
+        {
+            "status_resolution": "verified_by_source_contract",
+            "status_evidence": {
+                "source_contract_adjudication_ids": ["anchor-contract"],
+                "values": ["runtime_path_unregistered"],
+            },
+            "reference_evidence": [
+                {
+                    "status": "verified",
+                    "evidence_basis": "authoritative_source_contract",
+                    "adjudication_id": "anchor-contract",
+                    "source_contract": contract,
+                }
+            ],
+            "adjudications": [
+                {
+                    "id": "anchor-contract",
+                    "action": "register_source_contract_field",
+                    "status": "verified",
+                    "evidence_basis": "authoritative_source_contract",
+                    "decision_file": "adjudications/anchor_contract.json",
+                    "source_contract": contract,
+                }
+            ],
+        }
+    )
+
+    updated, stats = apply_source_contract_adjudications(
+        registry, document, "adjudications/source_contract_review.json"
+    )
+
+    target = next(row for row in updated["source_fields"] if row["code"] == "unknown.value")
+    assert target["status"] == "verified"
+    assert target["adjudications"][0]["same_source_alias"]["code"] == "raw.value"
+    assert stats["source_contract_verified"] == 1
+    assert stats["mappings_added"] == 0
+
+
 def test_source_contract_decision_is_idempotent():
     registry, document = _source_contract_inputs()
     once, _ = apply_source_contract_adjudications(

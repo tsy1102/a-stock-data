@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-26",
+  "decisions": [
+    {
+      "id": "20261126-tdx-vol-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "vol"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "vol",
+      "meaning": "行情快照累计成交量（总成交量）",
+      "unit": "手",
+      "rationale": "项目的 tdx_get_quote_raw 直接保存所选 TDX adapter 的 quote 行；11 月 24 日保留样本含 quote_raw.vol。该行结构与固定 Easy-TDX fallback 的 get_security_quotes 输出一致，而当前 ELTDX 主适配器构造的精简行不含该键；旧 meta 未记录 adapter，因此 fallback 归属明确标为基于行结构和 adapter 实现的推断。固定 Easy-TDX 模型将 vol 定义为总成交量、单位手。该来源内定义不建立跨源 mappings，也不将 ELTDX 数值相同视为独立供应商证据。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "src/easy_tdx/models/quote.py SecurityQuote.vol; src/easy_tdx/commands/security_quotes.py parse_response vol; project tdx_get_quote_raw -> quote_raw.vol",
+        "locator": "SecurityQuote.vol 注释“总成交量（手）”；parse_response 将协议成交量槽位输出为 vol；项目 2026-11-24 raw_tdx.json stocks.*.quote_raw.vol",
+        "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/src/easy_tdx/models/quote.py"
+      }
+    },
+    {
+      "id": "20261126-tdx-cur-vol-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "cur_vol"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cur_vol",
+      "meaning": "行情快照当前成交量（现手）",
+      "unit": "",
+      "rationale": "固定 Easy-TDX 输出模型将 cur_vol 定义为当前成交量，项目保留路径为 tdx.quote_raw.cur_vol。2026-11-24 完整 20 股样本与同批 ELTDX quote_snapshot.current_hand 逐值 20/20 相等，支持字段角色对应；两个 adapter 解码同一 TDX 数据族，不是独立来源。上游模型没有为 cur_vol 明确单位，因此单位保持空值，不从同值推导单位。历史 raw 未记录 adapter ID，Easy-TDX 归属是基于完整行结构和适配器实现的推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出模型与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "src/easy_tdx/models/quote.py SecurityQuote.cur_vol; src/easy_tdx/commands/security_quotes.py parse_response cur_vol; project tdx_get_quote_raw -> quote_raw.cur_vol",
+        "locator": "SecurityQuote.cur_vol 注释“当前成交量”；parse_response 将当前成交量槽位输出为 cur_vol；与 ELTDX v3.3.2 2026-11-24 20/20 同股 current_hand 对照相符",
+        "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/src/easy_tdx/models/quote.py"
+      }
+    },
+    {
+      "id": "20261126-tdx-unknown-3-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "unknown_3"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "unknown_3",
+      "meaning": "个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义",
+      "unit": "百元",
+      "rationale": "固定 Easy-TDX 输出说明 unknown_3 在个股场景表示集合竞价成交金额/100，指数场景为负值或无意义；解析器同时用该值乘 100 产生 open_amount（元）。2026-11-24 20 只股票中 quote_raw.unknown_3 与 ELTDX 同批 open_amount_raw 20/20 精确相等，乘 100 后与 open_amount_yuan 20/20 相等。样本支持单位为百元的解码尺度，不能将 ELTDX 当成独立供应商，也不把指数域外推到股票字段。旧 meta 未记录 adapter，Easy-TDX 归属按 row schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response unknown_3/open_amount; project tdx_get_quote_raw -> quote_raw.unknown_3",
+        "locator": "固定 revision README.md unknown_3 行；decoder 读取 unknown_3，并按 open_amount = unknown_3 * 100.0 输出元值；2026-11-24 20 股与 ELTDX open_amount_raw / open_amount_yuan 对照",
+        "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+      }
+    },
+    {
+      "id": "20261126-tdx-open-amount-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "open_amount"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "open_amount",
+      "meaning": "个股集合竞价成交金额快照值",
+      "unit": "元",
+      "rationale": "Easy-TDX 固定输出文档将 open_amount 定义为个股集合竞价成交金额，单位元；项目通过 quote_raw 直接保留该键。2026-11-24 20/20 个值与 ELTDX quote_snapshot.open_amount_yuan 相等，验证其 yuan 口径。该字段只指 quote snapshot 输出；它与 ELTDX shortline.open_amount 是不同接口/模型量，本批仅 2/20 相等，故不把它解释为 ELTDX 09:25 正式撮合金额，也不建立映射。旧 raw 的 adapter 身份未显式记录，Easy-TDX 归属是受证据约束的 schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response open_amount; project tdx_get_quote_raw -> quote_raw.open_amount",
+        "locator": "固定 revision README.md open_amount 行（个股集合竞价成交金额、元）；decoder 由 unknown_3 * 100.0 派生；2026-11-24 20 股与 ELTDX open_amount_yuan 比较",
+        "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+      }
+    },
+    {
+      "id": "20261126-tdx-server-time-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "server_time"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "server_time",
+      "meaning": "行情服务器时间（HH:MM:SS.mmm，仅时分秒）",
+      "unit": "",
+      "rationale": "固定 Easy-TDX 文档明确 server_time 的格式为 HH:MM:SS.mmm，采集路径直接保存于 quote_raw.server_time；2026-11-24 20/20 样本格式有效。该值只有时分秒，不包含日期或时区，不能作为 as_of_date 或采集时刻证据。旧 meta 未记录 adapter，具体 fallback 身份依据 row schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py _format_server_time; project tdx_get_quote_raw -> quote_raw.server_time",
+        "locator": "固定 revision README.md server_time 行；decoder 从服务器时间原始值格式化 HH:MM:SS.mmm；2026-11-24 20/20 样本满足格式",
+        "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+      }
+    },
+    {
+      "id": "20261126-tdx-trading-status-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "trading_status"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "trading_status",
+      "meaning": "行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价）",
+      "unit": "",
+      "rationale": "Easy-TDX 固定输出说明给出 trading_status 的整数类型及 0x8020（32800）停牌标志，其他值对应正常交易或集合竞价；解析器明确从响应尾部读取该状态。2026-11-24 20 条样本均为整数，但没有停牌码，因此停牌行为仅由固定客户端契约支持，未伪称本批观察到停牌。旧 raw 的 adapter ID 缺失，Easy-TDX 路径归属是按 schema 和 decoder 代码推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "项目固定 Easy-TDX 1.20.8 get_security_quotes 输出文档与解码器；这是客户端解码输出契约，不是通达信官方字段表",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "README.md SecurityQuote 字段说明; src/easy_tdx/commands/security_quotes.py parse_response security_quotes tail flag; project tdx_get_quote_raw -> quote_raw.trading_status",
+        "locator": "固定 revision README.md trading_status 行及 is_suspended 示例；decoder 从尾部 2 字节 H 读取状态标志；2026-11-24 20 条为整数，未观察到 0x8020",
+        "url": "https://github.com/yanwei99521/easy-tdx/blob/41e56376fafa3abae0f6538f271eafd6af26d27f/README.md"
+      }
+    },
+    {
+      "id": "20261126-tdx-active1-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "active1"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "quote_record_header_status",
+      "meaning": "旧版行情记录头部状态原始值",
+      "unit": "",
+      "rationale": "对精确路径 tdx.quote_raw.active1，固定 Easy-TDX decoder 在每个行情记录头 <B6sH 中直接读取 16 位 active1 值；ELTDX v3.3.2 的同一旧版 0x053e LegacyQuote 字段表将 active1 明确定义为记录头部状态原始值。故本字段不是活跃度指标，不移植 TDX-eltdx 适配层 realtime_rank::active1 的“活跃序号”含义。2026-11-24 样本仅确认 20/20 存在整数输出，不推测具体取值规则。历史 batch 未保存 adapter ID，Easy-TDX 实际使用属于 schema 推断。 输入文件与逐股证据见 docs/field_verification/research/20261126_tdx_fallback_quote_semantics.json 和同目录 CSV；样本输入哈希绑定在 JSON 中。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 原生 0x053e LegacyQuote 字段契约，并与项目固定 Easy-TDX 1.20.8 记录头解析映射核对",
+        "revision": "easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f; ELTDX v3.3.2 where cited",
+        "path": "eltdx/docs/methods/7709-旧版批量行情.md LegacyQuote.active1; easy_tdx/commands/security_quotes.py parse_response record header; project tdx_get_quote_raw -> quote_raw.active1",
+        "locator": "ELTDX LegacyQuote 字段表将 active1 定义为记录头部状态原始值；Easy-TDX decoder 从 <B6sH 记录头第三项读取 active1；2026-11-24 20 条样本均有整数值",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%97%A7%E7%89%88%E6%89%B9%E9%87%8F%E8%A1%8C%E6%83%85.md"
+      }
+    },
+    {
+      "id": "20261126-tdx-active2-fallback-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "active2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "quote_record_header_status",
+      "meaning": "旧版行情记录头部状态原始值",
+      "unit": "",
+      "rationale": "固定 ELTDX v3.3.2 LegacyQuote 说明将 active2 列为可选旧版尾字段，固定 Easy-TDX decoder 从尾部 <hH 中读取 active2；其接口文档未独立给出 active2 的语义。2026-11-24 经日期锚确认的数据批次覆盖 20/20 股票，active1 有 20 个不同值，active2 与 active1 逐股 20/20 完全相等。故将 active2 登记为同源记录头状态值的尾部镜像/别名，以去除重复破解目标；这项实证只覆盖该完整批次，不推断状态码规则或多日协议行为。历史 raw 未显式记录 adapter，Easy-TDX fallback 归属仍是 schema 推断。逐股与输入哈希见 docs/field_verification/research/20261126_tdx_active2_header_mirror_audit.json 和同目录 CSV。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 LegacyQuote 输出契约与项目固定 Easy-TDX 1.20.8 decoder；同源镜像关系由完整批次经验数据支持，非通达信官方字段定义",
+        "revision": "ELTDX v3.3.2; easy-tdx upstream commit 41e56376fafa3abae0f6538f271eafd6af26d27f; project wheel easy_tdx-1.20.8-py3-none-any.whl SHA-256 8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+        "path": "ELTDX LegacyQuote.active2; Easy-TDX security_quotes.py parse_response optional <hH> tail; project tdx_get_quote_raw -> quote_raw.active2",
+        "locator": "ELTDX v3.3.2 旧版批量行情字段表将 rise_speed_raw/active2 列为可选旧版尾字段；Easy-TDX decoder 从 <hH> 尾部读取 active2；2026-11-24 完整样本的 active2 与记录头 active1 逐股 20/20 相等",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%97%A7%E7%89%88%E6%89%B9%E9%87%8F%E8%A1%8C%E6%83%85.md"
+      },
+      "same_source_alias": {
+        "source": "TDX(双命名源)",
+        "code": "active1",
+        "evidence_path": "docs/field_verification/research/20261126_tdx_active2_header_mirror_audit.csv",
+        "locator": "2026-11-24 全批 20 只证券逐行比较 active1 与 active2；20/20 精确相等、active1 取值 20/20 各异；完整原始行与批次哈希见同目录审计 JSON",
+        "observed_pairs": 20,
+        "mismatches": 0
+      }
+    }
+  ]
+}

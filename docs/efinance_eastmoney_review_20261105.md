@@ -1,5 +1,7 @@
 # efinance 东财数据获取与字段映射复核（2026-11-05）
 
+> **策略更新（2026-11-26）**：本文的“独立风险组”仅指项目本地请求节奏分组，不表示 Push2 子域具有独立的上游 IP 配额。当前对明确 429/远端断连的共享冷却、403 的端点级处理及 DNS/TLS 故障分类，见[Push2 限流与冷却策略审查](field_verification/research/20261126_eastmoney_push2_cooldown_review.md)。
+
 ## 范围与结论
 
 本次固定检查上游源码快照 `c8fd370a3109b2d14a121e3a32a86e9c8354b01b`。按全仓文件树盘点文档、模块入口与配置，阅读 README/API 说明和变更记录，并完整追踪 `common/stock/fund/bond/futures` 的 getter/config、`shared` Session、代码搜索工具及其中全部 Eastmoney URL 字面量。后续在 2026-11-05 12:44（UTC+8）按用户授权，使用本项目请求器完成一次备份域优先的 Ulist 实时字段对照；没有安装或运行 efinance。

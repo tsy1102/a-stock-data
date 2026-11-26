@@ -199,7 +199,7 @@ class TestV16NewApis:
         for attempt in range(2):
             try:
                 r = requests.get(
-                    "http://83.push2.eastmoney.com/api/qt/clist/get",
+                    "https://83.push2.eastmoney.com/api/qt/clist/get",
                     params={
                         "pn": "1",
                         "pz": "5",

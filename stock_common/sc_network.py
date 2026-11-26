@@ -22,6 +22,8 @@ import threading
 import socket
 import logging
 import tempfile
+from datetime import timezone
+from email.utils import parsedate_to_datetime
 from typing import (
     Any,
     Callable,
@@ -177,7 +179,7 @@ UA: str = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
 DATACENTER_URL: str = "https://datacenter-web.eastmoney.com/api/data/v1/get"
-JP_URL: str = "http://83.push2.eastmoney.com/api/qt/clist/get"
+JP_URL: str = "https://83.push2.eastmoney.com/api/qt/clist/get"
 
 # ═══════════════════════════════════════
 # 东财统一Session管理（SKILL.md V3.2 推荐）
@@ -196,15 +198,16 @@ _HTTP_SESSION.trust_env = False
 
 
 class RateLimitBlockedError(Exception):
-    """V16: 东财连续 403，疑似 IP 被封。
+    """连续 403 达到阈值后停止对应的本地 Eastmoney 风险组。
 
-    参考仓库 FAQ: 东财系共用一套风控，403 = IP 级临时封。
-    处理三步: ① 停止请求等 30-60 分钟 / 换网络; ② 长批任务全走 em_get + 调大
-    EM_MIN_INTERVAL; ③ 用备胎源（交易所官方/新浪/同花顺，不同风控面）。
+    403 可能来自路径、权限或端点策略，单独不能证明出口 IP 被封。
+    Push2 的明确共享冷却由冷却状态管理；其他风险组可继续工作。
     """
 
 
-# 连续 403 按风控组隔离；push2 家族共享，push2delay 与 push2ex 各自独立。
+# 403 连续计数和请求节奏按本地 endpoint 风险组隔离；Push2 家族的 IP 冷却范围
+# 单独覆盖 push2/push2his/编号域、push2delay 与 push2ex。不同本地节奏组不代表
+# 上游 IP 风控也彼此独立。
 _CONSECUTIVE_403: Dict[str, int] = {}
 _EM_403_LOCK = threading.Lock()
 _EM_COOKIE_FAIL_COUNT = 0  # V17.0.7: Cookie 过期检测计数器
@@ -243,7 +246,7 @@ _DOMAIN_LIMITS: Dict[str, Dict[str, Any]] = {
     "83.push2.eastmoney.com": {"sleep_ms": 4000, "semaphore": None, "rps": 0.25},
     # 历史封禁证据下，push2his 的 0.25 RPS 作为整个 push2 家族的保守速率锚。
     "push2his.eastmoney.com": {"sleep_ms": 4000, "semaphore": None, "rps": 0.25},
-    # V16.2.4: push2delay（延时 15 分钟镜像域，fflow 资金流主入口——push2/push2his 连接级风控时唯一可用）
+    # Push2Delay 有独立本地节奏；明确的 Push2 家族 IP 冷却期间不作为主域的绕行通道。
     "push2delay.eastmoney.com": {"sleep_ms": 1000, "semaphore": None, "rps": 1.0},
     "emappdata.eastmoney.com": {"sleep_ms": 1000, "semaphore": None, "rps": 1.0},
     "datacenter.eastmoney.com": {"sleep_ms": 1000, "semaphore": None, "rps": 1.0},
@@ -318,14 +321,48 @@ _EM_PUSH2_FAMILY = (
     "1.push2.eastmoney.com",
     "2.push2.eastmoney.com",
 )
+_EM_PUSH2_IP_BAN_FAMILY = frozenset(
+    (*_EM_PUSH2_FAMILY, "push2delay.eastmoney.com", "push2ex.eastmoney.com")
+)
 
-# V16.2.8: 参考仓库 PR#36 防封铁律（luodada99 实战案例）——
-# 连续 3 次 RemoteDisconnected → 标记该风控面封禁 → 后续请求直接跳过（不浪费请求、不加重封禁）。
-# IP 级封禁实测恢复 **20+ 小时**（远超原文档"30-60 分钟"估计，文案已同步修正）。
-_EM_BAN_STREAK: Dict[str, int] = {}  # 归一化域 → 连续断连次数
+# 限流信号触发跨进程冷却。首次冷却 5 分钟；同一 Push2 IP 风险族在 24 小时内
+# 再次出现明确远端拒绝时按 3 倍递增，最高 20 小时。20 小时只保留为极端重复封禁
+# 上限，不再用于泛化 DNS、TLS、超时或普通连接错误。
 _EM_BANNED_UNTIL: Dict[str, float] = {}  # 归一化域 → 封禁解除时间戳
-_EM_BAN_THRESHOLD = 3
-_EM_BAN_COOLDOWN = 20 * 3600  # 20 小时
+_EM_BAN_THRESHOLD = 3  # 连续 HTTP 403 的暂停阈值
+_EM_COOLDOWN_BASE = 5 * 60
+_EM_COOLDOWN_MULTIPLIER = 3
+_EM_COOLDOWN_MAX = 20 * 3600
+_EM_COOLDOWN_ESCALATION_WINDOW = 24 * 3600
+
+
+def _em_now() -> float:
+    """Clock seam for cooldown state; keeps deterministic tests from patching global time."""
+    return time.time()
+
+
+def _parse_retry_after_seconds(
+    value: Optional[str], *, now: Optional[float] = None
+) -> Optional[float]:
+    """Parse HTTP Retry-After as seconds or an HTTP date, capped to local policy maximum."""
+    if not isinstance(value, str):
+        return None
+    raw = value.strip()
+    if not raw:
+        return None
+    try:
+        seconds = float(raw)
+    except ValueError:
+        try:
+            retry_at = parsedate_to_datetime(raw)
+            if retry_at.tzinfo is None:
+                retry_at = retry_at.replace(tzinfo=timezone.utc)
+            seconds = retry_at.timestamp() - (_em_now() if now is None else now)
+        except (TypeError, ValueError, OverflowError):
+            return None
+    if not math.isfinite(seconds):
+        return None
+    return min(max(0.0, seconds), _EM_COOLDOWN_MAX)
 
 
 # V17.3.17: 封禁状态跨进程共享文件（与限流文件锁同一目录）。
@@ -336,7 +373,6 @@ _EM_BANNED_FILE = os.path.join(_em_lock_dir, "em_banned_state")
 _EM_BANNED_LOCK_FILE = _EM_BANNED_FILE + ".lock"
 _EM_BANNED_CACHE: Dict[str, Any] = {"ts": 0.0, "data": {}, "signature": None}
 _EM_BANNED_CACHE_LOCK = threading.RLock()
-_EM_BAN_STREAK_LOCK = threading.Lock()
 
 
 def _banned_file_signature() -> Optional[Tuple[int, int, int]]:
@@ -348,8 +384,8 @@ def _banned_file_signature() -> Optional[Tuple[int, int, int]]:
     return stat.st_mtime_ns, stat.st_size, stat.st_ino
 
 
-def _read_banned_file_unlocked() -> Dict[str, float]:
-    """Read and validate the ban file while its process lock is held."""
+def _read_banned_file_unlocked() -> Dict[str, Dict[str, Any]]:
+    """Read/migrate shared provider cooldowns while the process lock is held."""
     try:
         with open(_EM_BANNED_FILE, "r", encoding="utf-8") as stream:
             raw = json.load(stream)
@@ -357,18 +393,72 @@ def _read_banned_file_unlocked() -> Dict[str, float]:
         return {}
     if not isinstance(raw, dict):
         raise ValueError("Eastmoney ban state root must be a JSON object")
-    data: Dict[str, float] = {}
+    now = _em_now()
+    data: Dict[str, Dict[str, Any]] = {}
+    migrated = False
     for key, value in raw.items():
-        if type(key) is not str or type(value) not in (int, float):
+        if type(key) is not str or not key:
             raise ValueError("Eastmoney ban state contains an invalid entry")
-        until = float(value)
-        if not math.isfinite(until) or until <= 0:
-            raise ValueError("Eastmoney ban state contains an invalid expiry")
-        data[key] = until
+        endpoint_scope = _em_endpoint_scope(key)
+        if type(value) in (int, float):
+            # The old timestamp-only 20h state did not record why a request was
+            # blocked. Migrate active Push2 entries once to a short family grace
+            # period; expired legacy entries provide no reliable escalation data.
+            old_until = float(value)
+            if not math.isfinite(old_until) or old_until <= 0:
+                raise ValueError("Eastmoney ban state contains an invalid expiry")
+            migrated = True
+            if old_until <= now:
+                continue
+            scope = (
+                "eastmoney_push2" if endpoint_scope in _EM_PUSH2_IP_BAN_FAMILY else endpoint_scope
+            )
+            entry = {
+                "until": min(old_until, now + _EM_COOLDOWN_BASE),
+                "level": 1,
+                "last_incident": 0.0,
+                "reason": "legacy_timestamp_state",
+            }
+        else:
+            if not isinstance(value, dict):
+                raise ValueError("Eastmoney cooldown state contains an invalid entry")
+            until = value.get("until")
+            level = value.get("level")
+            last_incident = value.get("last_incident")
+            reason = value.get("reason")
+            until_number = cast(Union[int, float], until)
+            last_incident_number = cast(Union[int, float], last_incident)
+            if (
+                type(until) not in (int, float)
+                or not math.isfinite(float(until_number))
+                or float(until_number) <= 0
+                or type(level) is not int
+                or level < 1
+                or type(last_incident) not in (int, float)
+                or not math.isfinite(float(last_incident_number))
+                or float(last_incident_number) < 0
+                or type(reason) is not str
+                or not reason
+            ):
+                raise ValueError("Eastmoney cooldown state contains an invalid entry")
+            scope = key if key == "eastmoney_push2" else endpoint_scope
+            entry = {
+                "until": float(until_number),
+                "level": level,
+                "last_incident": float(last_incident_number),
+                "reason": reason,
+            }
+        previous = data.get(scope)
+        if previous is None or float(cast(Union[int, float], entry["until"])) > float(
+            previous["until"]
+        ):
+            data[scope] = entry
+    if migrated:
+        _write_banned_file_unlocked(data)
     return data
 
 
-def _write_banned_file_unlocked(data: Dict[str, float]) -> None:
+def _write_banned_file_unlocked(data: Dict[str, Dict[str, Any]]) -> None:
     """Atomically replace ban state; caller must hold the cross-process lock."""
     temporary_path: Optional[str] = None
     try:
@@ -394,9 +484,9 @@ def _write_banned_file_unlocked(data: Dict[str, float]) -> None:
                 pass
 
 
-def _load_banned_file() -> Dict[str, float]:
+def _load_banned_file() -> Dict[str, Dict[str, Any]]:
     """读取跨进程封禁态；缓存命中还要确认文件签名未变。"""
-    _now = time.time()
+    _now = _em_now()
     signature = _banned_file_signature()
     with _EM_BANNED_CACHE_LOCK:
         cached_data = _EM_BANNED_CACHE.get("data")
@@ -416,76 +506,133 @@ def _load_banned_file() -> Dict[str, float]:
         _file_lock_release(_EM_BANNED_LOCK_FILE)
 
     with _EM_BANNED_CACHE_LOCK:
-        _EM_BANNED_CACHE["ts"] = _now
+        _EM_BANNED_CACHE["ts"] = _em_now()
         _EM_BANNED_CACHE["data"] = dict(data)
         _EM_BANNED_CACHE["signature"] = signature
     return data
 
 
-def _mark_em_banned(ft_domain: str) -> None:
-    """V17.3.17: 标记某风控面 IP 级封禁，跨进程持久化（本进程 + 同机其他进程/脚本全部停火 20h）。
+def _em_endpoint_scope(domain: str) -> str:
+    """Return the local Push2 endpoint risk group, preserving delay/ex separation."""
+    return _normalize_em_domain(domain)
 
-    统一收口自 _record_em_disconnect（连接级断连）与 em_get/_do_request 的连续 403 路径——
-    原两条路径只有前者写内存态，403 路径仅在本进程抛错不共享；现统一经此函数写入共享文件。
+
+def _em_ban_scope(domain: str) -> str:
+    """Map Push2 endpoint groups to the shared upstream IP-throttle family."""
+    normalized = _normalize_em_domain(domain)
+    return "eastmoney_push2" if normalized in _EM_PUSH2_IP_BAN_FAMILY else normalized
+
+
+def _mark_em_banned(
+    ft_domain: str,
+    *,
+    reason: str = "remote_disconnect",
+    shared_push2: bool = True,
+    retry_after: Optional[str] = None,
+) -> None:
+    """Persist a staged cooldown for a provider throttle signal.
+
+    Explicit 429 and peer-closed Push2 signals use a shared IP-family scope. Repeated
+    403 responses use only their endpoint group because 403 can also indicate a
+    path-specific policy or access failure.
     """
-    _until = time.time() + _EM_BAN_COOLDOWN
-    _EM_BANNED_UNTIL[ft_domain] = _until
-    with _EM_BAN_STREAK_LOCK:
-        _EM_BAN_STREAK[ft_domain] = 0
+    scope = _em_ban_scope(ft_domain) if shared_push2 else _em_endpoint_scope(ft_domain)
+    now = _em_now()
+    retry_after_seconds = _parse_retry_after_seconds(retry_after, now=now)
+    until = now + _EM_COOLDOWN_BASE
+    level = 1
     try:
         if not _file_lock_acquire(_EM_BANNED_LOCK_FILE, timeout=3.0):
             raise TimeoutError("could not acquire Eastmoney ban-state lock")
         try:
             data = _read_banned_file_unlocked()
-            data[ft_domain] = max(data.get(ft_domain, 0.0), _until)
-            _write_banned_file_unlocked(data)
+            previous = data.get(scope)
+            if previous and float(previous["until"]) > now:
+                # In-flight requests may finish after another worker has opened the
+                # cooldown. They must not extend it unless the server explicitly
+                # advertises a later Retry-After deadline.
+                until = float(previous["until"])
+                level = int(previous["level"])
+                if retry_after_seconds is not None:
+                    until = max(until, now + retry_after_seconds)
+                    if until > float(previous["until"]):
+                        previous["until"] = until
+                        previous["reason"] = reason
+                        data[scope] = previous
+                        _write_banned_file_unlocked(data)
+            else:
+                last_incident = float(previous["last_incident"]) if previous else 0.0
+                if previous and now - last_incident <= _EM_COOLDOWN_ESCALATION_WINDOW:
+                    level = int(previous["level"]) + 1
+                duration = float(_EM_COOLDOWN_BASE)
+                for _ in range(level - 1):
+                    duration = min(
+                        duration * _EM_COOLDOWN_MULTIPLIER,
+                        _EM_COOLDOWN_MAX,
+                    )
+                    if duration >= _EM_COOLDOWN_MAX:
+                        break
+                if retry_after_seconds is not None:
+                    # Honor the server hint when present; otherwise use staged local backoff.
+                    duration = retry_after_seconds
+                until = now + duration
+                data[scope] = {
+                    "until": until,
+                    "level": level,
+                    "last_incident": now,
+                    "reason": reason,
+                }
+                _write_banned_file_unlocked(data)
             with _EM_BANNED_CACHE_LOCK:
-                _EM_BANNED_CACHE["ts"] = time.time()
+                _EM_BANNED_CACHE["ts"] = _em_now()
                 _EM_BANNED_CACHE["data"] = dict(data)
                 _EM_BANNED_CACHE["signature"] = _banned_file_signature()
         finally:
             _file_lock_release(_EM_BANNED_LOCK_FILE)
     except Exception as _e:
         _debug_log(f"sc_network mark banned: {_e}")
+    _EM_BANNED_UNTIL[scope] = until
     try:
         _biz_logger.warning(
-            f"EM {ft_domain} 标记 IP 级封禁（实测恢复 20+ 小时）→ 本进程及同机其他进程/脚本"
-            f"后续请求均跳过该风控面 {_EM_BAN_COOLDOWN/3600:.0f}h"
+            f"EM {scope} 进入上游风控冷却：reason={reason}, level={level}, "
+            f"duration={max(0, until - now) / 60:.0f}m；同一冷却期不重复延长"
         )
     except Exception:
         pass
 
 
 def _record_em_disconnect(ft_domain: str) -> None:
-    """V16.2.8: 记录连接级断连（RemoteDisconnected 等），连续 N 次标记该风控面封禁。"""
-    with _EM_BAN_STREAK_LOCK:
-        streak = _EM_BAN_STREAK.get(ft_domain, 0) + 1
-        _EM_BAN_STREAK[ft_domain] = streak
-    if streak >= _EM_BAN_THRESHOLD:
-        _mark_em_banned(ft_domain)
+    """Pause the Push2 IP family after a peer-closed connection (not generic I/O errors)."""
+    _mark_em_banned(ft_domain, reason="remote_disconnect")
+
+
+def _em_cooldown_scopes(domain: str) -> Tuple[str, ...]:
+    """Return the shared-family and endpoint-local scopes relevant to a host."""
+    endpoint_scope = _em_endpoint_scope(domain)
+    family_scope = _em_ban_scope(domain)
+    return (family_scope,) if family_scope == endpoint_scope else (family_scope, endpoint_scope)
 
 
 def _em_is_banned(ft_domain: str) -> bool:
-    """V16.2.8: 该风控面是否处于封禁跳过期。
-
-    V17.3.17: 先查本进程内存态，再查跨进程共享文件（其他脚本/进程已标记封禁时本进程也停火）。
-    """
-    _until = _EM_BANNED_UNTIL.get(ft_domain, 0.0)
-    if _until > 0:
-        if time.time() >= _until:
-            _EM_BANNED_UNTIL.pop(ft_domain, None)
-        else:
+    """Whether this endpoint or its shared upstream Push2 family is cooling down."""
+    now = _em_now()
+    for scope in _em_cooldown_scopes(ft_domain):
+        until = _EM_BANNED_UNTIL.get(scope, 0.0)
+        if until > now:
             return True
+        if until > 0:
+            _EM_BANNED_UNTIL.pop(scope, None)
     # 跨进程：其他进程/脚本写入的封禁态
     try:
         _data = _load_banned_file()
     except Exception as exc:
         _debug_log(f"sc_network ban state unavailable; failing closed: {type(exc).__name__}")
         return True
-    _fu = _data.get(ft_domain, 0.0)
-    if _fu > 0:
-        if time.time() < _fu:
-            _EM_BANNED_UNTIL[ft_domain] = _fu  # 同步进内存，避免重复读盘
+    for scope in _em_cooldown_scopes(ft_domain):
+        entry = _data.get(scope)
+        until = float(entry["until"]) if entry else 0.0
+        if until > now:
+            _EM_BANNED_UNTIL[scope] = until
             return True
     return False
 
@@ -517,7 +664,7 @@ def _record_em_403(domain: str) -> int:
         _CONSECUTIVE_403[risk_group] = count
     if count >= 3:
         try:
-            _mark_em_banned(risk_group)
+            _mark_em_banned(risk_group, reason="three_consecutive_http_403", shared_push2=False)
         except Exception as exc:
             _debug_log(f"could not persist Eastmoney 403 ban for {risk_group}: {exc}")
     return count
@@ -635,10 +782,10 @@ def em_get(
     # push2 家族共享归一化风险组；令牌桶按该组内最严格配置统一限速。
     _ft_domain, _cfg_rps = _em_rate_limit_policy(_domain)
 
-    # V16.2.8: 封禁跳过期直接拒绝（参考仓库 PR#36：连续 3 次断连标记封禁，不再浪费请求）
+    # Respect an active endpoint-local or shared Push2 family cooldown.
     if _em_is_banned(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-        _debug_log(f"em_get: {_ft_domain} 封禁跳过中（20h 冷却），拒绝 {url[:80]}")
+        _debug_log(f"em_get: {_em_ban_scope(_ft_domain)} cooldown active; skip {url[:80]}")
         return None
 
     # V12.1: 熔断器保护 - 如果该域名熔断器处于 Open 状态，直接拒绝
@@ -695,6 +842,12 @@ def em_get(
     except Exception as _e:
         _debug_log(f"em_get: process interval: {_e}")
         return None
+    if _em_is_banned(_ft_domain):
+        _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
+        _debug_log(
+            f"em_get: {_em_ban_scope(_ft_domain)} cooldown opened while waiting; skip request"
+        )
+        return None
 
     # V12.1: 同步更新 per-domain 限流器状态
     with _DOMAIN_LAST_TIME_LOCK:
@@ -709,16 +862,19 @@ def em_get(
         if "User-Agent" not in session_headers:
             session_headers["User-Agent"] = get_random_ua()
 
-        # V17.0.7: 东财 Cookie 注入——登录态请求大幅提高 push2 系封禁阈值
-        # (参考 myhhub/stock eastmoney_fetcher.py 方案)
+        # 可选 Cookie 用于复用网页登录态；没有可靠证据表明它会提高 Push2 限流阈值，
+        # 不得以已注入 Cookie 为由提高本地请求频率。
         _em_cookie = _get_eastmoney_cookie()
         if _em_cookie:
             session_headers["Cookie"] = _em_cookie
 
-        # 一次采集调用最多重试一次明确的临时网络错误或 HTTP 408/5xx。
-        # 每次重试重新取得令牌并经过跨进程间隔；403/429 不在此重试。
+        # 普通临时连接/DNS/超时错误及 HTTP 408/5xx 最多重试一次并重新限流；
+        # 明确远端断连直接触发 Push2 冷却，不重试；403/429 也不重试。
         _response = None
         for _attempt in range(2):
+            if _em_is_banned(_ft_domain):
+                _debug_log(f"em_get: provider cooldown opened before retry; skip {url[:80]}")
+                return None
             try:
                 # DNS 解析阶段硬超时护栏，挂起转换为可控的 ConnectionError。
                 _resolve_host_with_timeout(_domain)
@@ -728,11 +884,10 @@ def em_get(
             except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as _e:
                 if _attempt >= 1:
                     raise
-                if isinstance(_e, requests.exceptions.ConnectionError):
-                    _record_em_disconnect(_ft_domain)
-                    if _em_is_banned(_ft_domain):
-                        _debug_log(f"em_get: {_ft_domain} ban threshold reached; retry stopped")
-                        return None
+                if _is_remote_disconnect(_e) and not _is_dns_resolution_error(_e):
+                    # A peer-closed signal is the upstream Push2 throttle indicator;
+                    # stop immediately instead of sending the built-in second request.
+                    raise
                 time.sleep(exponential_backoff(_attempt, base=1.0, max_wait=30.0))
                 _wait_for_retry_slot()
                 _RL_STATS["em_request_count"] += 1
@@ -787,9 +942,14 @@ def em_get(
                 if _consecutive_403 >= 3:
                     raise RateLimitBlockedError(
                         f"EM 风险组 {_ft_domain} 连续 {_consecutive_403} 次 403，疑似被限。"
-                        f"建议: 停止 20+ 小时（参考仓库 PR#36 实测恢复时间）/ 换网络 / 调大 EM_MIN_INTERVAL / 切换备胎源"
+                        "已开启共享冷却；本轮停止该 Push2 风险族请求并改用其他数据源。"
                     )
             else:
+                _mark_em_banned(
+                    _ft_domain,
+                    reason="http_429",
+                    retry_after=_response.headers.get("Retry-After"),
+                )
                 _reset_em_403(_domain)  # 429 不算同风险组的连续 403
             # 熔断失败计数 + 退避
             try:
@@ -813,21 +973,17 @@ def em_get(
             _circuit_breaker._on_success()
         except Exception:
             pass
-        with _EM_BAN_STREAK_LOCK:
-            _EM_BAN_STREAK.pop(_ft_domain, None)
-
         return _response
     except Exception as _e:
         # V12.1: 失败则记录到熔断器
-        try:
-            _circuit_breaker = get_domain_circuit_breaker(_ft_domain)
-            _circuit_breaker._on_failure()
-        except Exception:
-            pass
-        # V16.2.8: 连接级断连（RemoteDisconnected 等）累计 → 标记封禁跳过（参考仓库 PR#36）
-        if isinstance(
-            _e, (requests.exceptions.ConnectionError, requests.exceptions.ConnectTimeout)
-        ):
+        _dns_failure = _is_dns_resolution_error(_e)
+        if not _dns_failure:
+            try:
+                _circuit_breaker = get_domain_circuit_breaker(_ft_domain)
+                _circuit_breaker._on_failure()
+            except Exception:
+                pass
+        if _is_remote_disconnect(_e) and not _dns_failure:
             _record_em_disconnect(_ft_domain)
         raise
     finally:
@@ -1156,12 +1312,14 @@ def _quick_request(
 
     is_em = "eastmoney.com" in domain
     if is_em:
-        # V16.2.8: 封禁跳过期直接返回 None（参考仓库 PR#36：不浪费请求、不加重封禁）
+        # Provider cooldown applies to all local endpoint groups in the Push2 IP family.
         _ft_domain = _normalize_em_domain(domain)
         if _em_is_banned(_ft_domain):
             _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-            _debug_log(f"quick_request: {_ft_domain} 封禁跳过中（20h 冷却），拒绝 {url[:80]}")
-            _record_request_failure(error_out, kind="ip_banned", domain=_ft_domain, attempt=0)
+            _debug_log(
+                f"quick_request: {_em_ban_scope(_ft_domain)} cooldown active; skip {url[:80]}"
+            )
+            _record_em_cooldown_failure(error_out, domain=_ft_domain, attempt=0)
             return None
         # V16.2: 东财域统一走容错层（令牌桶 + 熔断），与 em_get 同口径
         # V16.2.6: 桶/熔断按归一化 key（push2 系共享风控面）；consume() 方法不存在
@@ -1319,7 +1477,39 @@ def _is_dns_resolution_error(error: BaseException) -> bool:
             return True
         if any(marker in str(current).lower() for marker in markers):
             return True
-        for attr in ("__cause__", "__context__", "reason", "original_error"):
+        for attr in ("__cause__", "__context__", "reason", "original_error", "os_error"):
+            nested = getattr(current, attr, None)
+            if isinstance(nested, BaseException):
+                pending.append(nested)
+        for arg in getattr(current, "args", ()):
+            if isinstance(arg, BaseException):
+                pending.append(arg)
+    return False
+
+
+def _is_remote_disconnect(error: BaseException) -> bool:
+    """Recognize explicit peer-closed signals without treating local network faults as bans."""
+    markers = (
+        "remote end closed connection without response",
+        "remote disconnected",
+        "server disconnected",
+        "connection reset by peer",
+        "connection forcibly closed by the remote host",
+        "远程主机强迫关闭了一个现有的连接",
+    )
+    pending: List[BaseException] = [error]
+    seen: set[int] = set()
+    while pending:
+        current = pending.pop()
+        if id(current) in seen:
+            continue
+        seen.add(id(current))
+        type_name = type(current).__name__.lower()
+        if type_name in {"remotedisconnected", "serverdisconnectederror", "connectionreseterror"}:
+            return True
+        if any(marker in str(current).lower() for marker in markers):
+            return True
+        for attr in ("__cause__", "__context__", "reason", "original_error", "os_error"):
             nested = getattr(current, attr, None)
             if isinstance(nested, BaseException):
                 pending.append(nested)
@@ -1353,6 +1543,36 @@ def _record_request_failure(
             error_out["message"] = message[:160]
 
 
+def _record_em_cooldown_failure(
+    error_out: Optional[Dict[str, Any]],
+    *,
+    domain: str,
+    attempt: Optional[int] = None,
+    error: Optional[BaseException] = None,
+) -> None:
+    """Report a local skip caused by an endpoint or shared Push2 cooldown."""
+    _record_request_failure(
+        error_out, kind="provider_cooldown", domain=domain, attempt=attempt, error=error
+    )
+    if error_out is not None:
+        now = _em_now()
+        active = [
+            (scope, _EM_BANNED_UNTIL.get(scope, 0.0))
+            for scope in _em_cooldown_scopes(domain)
+            if _EM_BANNED_UNTIL.get(scope, 0.0) > now
+        ]
+        scope, until = (
+            max(active, key=lambda entry: entry[1])
+            if active
+            else (
+                _em_ban_scope(domain),
+                0.0,
+            )
+        )
+        error_out["cooldown_scope"] = scope
+        error_out["cooldown_remaining_seconds"] = max(0, int(until - now))
+
+
 def _do_request(
     url: str,
     params: Optional[Dict[str, Any]],
@@ -1367,8 +1587,8 @@ def _do_request(
 ) -> Optional[requests.Response]:
     """内部：执行 HTTP 请求 + 重试（由 _request_with_retry / _quick_request 调用）。
 
-    Transient connection/timeouts and HTTP 408/5xx receive bounded backoff retries.
-    HTTP 403/429 stop immediately so a ban or rate limit is not amplified.
+    Ordinary transient connection/timeouts and HTTP 408/5xx receive bounded backoff retries.
+    Explicit peer disconnects open the shared Push2 cooldown and stop; HTTP 403/429 are not retried.
     V9.3.2 新增：禁用系统代理（数据获取全部直连）+ 捕获 ProxyError 和兜底 Exception。
     V11.5 新增：随机UA/Referer + 指数退避 + 熔断器模式
     """
@@ -1384,9 +1604,7 @@ def _do_request(
             if is_em:
                 _ft_domain = _normalize_em_domain(domain)
                 if _em_is_banned(_ft_domain):
-                    _record_request_failure(
-                        error_out, kind="ip_banned", domain=_ft_domain, attempt=attempt
-                    )
+                    _record_em_cooldown_failure(error_out, domain=domain, attempt=attempt)
                     return None
                 if attempt > 0:
                     _risk_group, _retry_rps = _em_rate_limit_policy(domain)
@@ -1405,6 +1623,14 @@ def _do_request(
                 _em_wait_process_interval(domain)
             else:
                 _source_rate_limit_wait(domain)
+            # A request may have waited behind another process that received a
+            # throttle signal. Recheck after reserving the slot to prevent queued
+            # work from continuing against an already-cooled Push2 IP family.
+            if is_em and _em_is_banned(_normalize_em_domain(domain)):
+                _record_em_cooldown_failure(
+                    error_out, domain=_normalize_em_domain(domain), attempt=attempt
+                )
+                return None
             _req_headers = headers.copy() if headers else {}
             if not _req_headers.get("User-Agent"):
                 if _HAS_FAULT_TOLERANCE:
@@ -1463,7 +1689,7 @@ def _do_request(
                         raise RateLimitBlockedError(
                             f"EM 风险组 {_normalize_em_domain(domain)} 连续 "
                             f"{_consecutive_403} 次 403，疑似被限。"
-                            f"建议: 停止 20+ 小时（参考仓库 PR#36 实测恢复时间）/ 换网络 / 调大 EM_MIN_INTERVAL / 切换备胎源"
+                            "已开启共享冷却；本轮停止该 Push2 风险族请求并改用其他数据源。"
                         )
                 if _HAS_FAULT_TOLERANCE:
                     try:
@@ -1483,6 +1709,11 @@ def _do_request(
             if r.status_code == 429:
                 if is_em:
                     _RL_STATS["em_429_count"] += 1
+                    _mark_em_banned(
+                        _normalize_em_domain(domain),
+                        reason="http_429",
+                        retry_after=r.headers.get("Retry-After"),
+                    )
                     _reset_em_403(domain)
                     if _HAS_FAULT_TOLERANCE:
                         try:
@@ -1519,8 +1750,6 @@ def _do_request(
                 _reset_em_403(domain)
             if is_em and r.status_code < 400:
                 _ft_domain = _normalize_em_domain(domain)
-                with _EM_BAN_STREAK_LOCK:
-                    _EM_BAN_STREAK.pop(_ft_domain, None)
                 if _HAS_FAULT_TOLERANCE:
                     try:
                         get_domain_circuit_breaker(_ft_domain)._on_success()
@@ -1534,29 +1763,19 @@ def _do_request(
             requests.exceptions.ProxyError,
         ) as _e:
             _dns_failure = _is_dns_resolution_error(_e)
+            _peer_disconnect = _is_remote_disconnect(_e) and not _dns_failure
             if is_em and _HAS_FAULT_TOLERANCE and not _dns_failure:
                 try:
                     get_domain_circuit_breaker(_normalize_em_domain(domain))._on_failure()
                 except Exception:
                     pass
-            if (
-                is_em
-                and isinstance(
-                    _e, (requests.exceptions.ConnectionError, requests.exceptions.ConnectTimeout)
-                )
-                and not _dns_failure
-            ):
+            if is_em and _peer_disconnect:
                 _ft_domain = _normalize_em_domain(domain)
                 _record_em_disconnect(_ft_domain)
-                if _em_is_banned(_ft_domain):
-                    _record_request_failure(
-                        error_out,
-                        kind="ip_banned",
-                        domain=_ft_domain,
-                        attempt=attempt + 1,
-                        error=_e,
-                    )
-                    return None
+                _record_em_cooldown_failure(
+                    error_out, domain=_ft_domain, attempt=attempt + 1, error=_e
+                )
+                return None
             if attempt < max_retries - 1:
                 if _HAS_FAULT_TOLERANCE:
                     # V16 增强: HTTP 000 连接被拒 = 间歇风控，长退避等待恢复
@@ -1869,7 +2088,8 @@ async def _async_quick_request(
     GEN 域: 使用 _DOMAIN_LIMITS 的速率并按来源组跨进程共享时隙。
 
     Args:
-        max_retries: 总尝试次数（含首次请求）；传输异常和 HTTP 408/5xx 有界重试。
+        max_retries: 总尝试次数（含首次请求）；普通传输异常和 HTTP 408/5xx 有界重试，
+            明确远端断连会触发共享冷却并立即停止。
         is_json:  True (默认) → 解析为 JSON，返回 dict/list。False → 返回原始文本 str
         encoding: 文本模式下的解码方式（如 'gbk'），None 表示用 aiohttp 自动检测
     Returns:
@@ -1899,7 +2119,6 @@ async def _async_quick_request(
     #   GEN 域: 进程内保留 0.2s 总节奏，跨进程由来源组时隙控制。
     is_em = "eastmoney.com" in domain
     import random as _rand
-    import json as _json
 
     async def _wait_for_retry_slot() -> None:
         global _em_async_last_request, _gen_async_last_request
@@ -1921,10 +2140,10 @@ async def _async_quick_request(
             await _source_rate_limit_wait_async(domain)
 
     if is_em:
-        # V16.2.8: 封禁跳过期直接返回 None（参考仓库 PR#36：不浪费请求、不加重封禁）
+        # Respect an active endpoint-local or shared Push2 family cooldown.
         if _em_is_banned(_ft_domain):
             _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-            _debug_log(f"async quick_request: {_ft_domain} 封禁跳过中（20h 冷却），拒绝 {url[:80]}")
+            _debug_log(f"async quick_request: provider cooldown active; skip {url[:80]}")
             return None
 
     request_lock = _em_async_lock if is_em else _gen_async_lock
@@ -1950,6 +2169,12 @@ async def _async_quick_request(
 
         if is_em:
             await _em_wait_process_interval_async(domain)
+            if _em_is_banned(_ft_domain):
+                _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
+                _debug_log(
+                    f"async quick_request: provider cooldown opened while waiting; skip {url[:80]}"
+                )
+                return None
         else:
             await _source_rate_limit_wait_async(domain)
 
@@ -1964,9 +2189,7 @@ async def _async_quick_request(
             if _HAS_FAULT_TOLERANCE:
                 _req_headers["Referer"] = get_random_referer()
 
-        # M8 修复：异步通道原从不更新熔断器(成功/失败都不调 _on_success/_on_failure)，
-        # 且 403 不计入封禁机制 → EM 异步路径完全绕过熔断/20h 封禁。现对齐同步 em_get：
-        #   成功 → _on_success；失败 → _on_failure；403 → 计入 _EM_BAN_STREAK(达阈值触发 20h 跳过)。
+        # Keep async circuit and rate-limit handling aligned with the synchronous path.
         _cb = None
         if _HAS_FAULT_TOLERANCE:
             try:
@@ -1978,7 +2201,13 @@ async def _async_quick_request(
         _result: Optional[Union[Dict[str, Any], List[Any], str]] = None
         _got_403 = False
         _got_429 = False
+        _retry_after_header: Optional[str] = None
+        _cooldown_skipped = False
+        _last_transport_error: Optional[BaseException] = None
         for attempt in range(max_retries):
+            if is_em and _em_is_banned(_ft_domain):
+                _cooldown_skipped = True
+                break
             try:
                 timeout_obj = aiohttp.ClientTimeout(total=timeout)
                 if method == "POST":
@@ -1997,6 +2226,7 @@ async def _async_quick_request(
                             break
                         if response.status == 429:
                             _got_429 = True
+                            _retry_after_header = response.headers.get("Retry-After")
                             break
                         if (
                             response.status == 408 or 500 <= response.status < 600
@@ -2022,6 +2252,7 @@ async def _async_quick_request(
                             break
                         if response.status == 429:
                             _got_429 = True
+                            _retry_after_header = response.headers.get("Retry-After")
                             break
                         if (
                             response.status == 408 or 500 <= response.status < 600
@@ -2031,7 +2262,22 @@ async def _async_quick_request(
                             await _wait_for_retry_slot()
                             continue
                         break
-            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, _json.JSONDecodeError):
+            except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
+                _last_transport_error = exc
+                _dns_failure = _is_dns_resolution_error(exc)
+                if is_em and not _dns_failure and _is_remote_disconnect(exc):
+                    _record_em_disconnect(_ft_domain)
+                    break
+                if attempt < max_retries - 1:
+                    if _HAS_FAULT_TOLERANCE:
+                        wait_s = exponential_backoff(attempt)
+                    else:
+                        wait_s = 1.0 * (attempt + 1)
+                    await asyncio.sleep(wait_s)
+                    await _wait_for_retry_slot()
+                    continue
+                break
+            except ValueError:
                 if attempt < max_retries - 1:
                     if _HAS_FAULT_TOLERANCE:
                         wait_s = exponential_backoff(attempt)
@@ -2052,6 +2298,11 @@ async def _async_quick_request(
                 )
         elif _got_429 and is_em:
             _RL_STATS["em_429_count"] = _RL_STATS.get("em_429_count", 0) + 1
+            _mark_em_banned(
+                _ft_domain,
+                reason="http_429",
+                retry_after=_retry_after_header,
+            )
             _reset_em_403(domain)
         elif _result is not None and is_em:
             _reset_em_403(domain)
@@ -2060,7 +2311,11 @@ async def _async_quick_request(
             try:
                 if _result is not None:
                     _cb._on_success()
-                else:
+                elif not _cooldown_skipped and not (
+                    is_em
+                    and _last_transport_error is not None
+                    and _is_dns_resolution_error(_last_transport_error)
+                ):
                     _cb._on_failure()
             except Exception as _e:
                 _debug_log(f"Async quick cb update error ({domain}): {_e}")

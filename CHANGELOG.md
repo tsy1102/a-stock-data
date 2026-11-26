@@ -10,12 +10,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - 依据开盘啦官方产品说明、项目适配器及保留期 460 条原始行复核，将 `market_sources::institution_add` 定案为精选板块按季度报告更新的机构持仓增减金额，并将 `col_14` 限定为同响应原始列别名。来源响应未含报告期或端点日期，原始单位、机构范围和统计算法仍未确认；已将两字段标记为 `periodic_or_event`，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_institution_add_semantics.md)。
 - 依据保留期 23 个 KPL 板块响应、460 条记录的原始行审计，将 `market_sources::main_inflow` 定案为精选板块主力净额，并将 `col_06` 限定为该接口的原始同值列；452 条非零记录满足净额等于买入额加卖出额，8 条全零占位不参与算式。金额单位及买卖列算法继续待核，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_net_semantics.md)。
 - 以相同接口 460 条原始行、开盘啦产品资料和次级接口逆向资料交叉核验 `main_buy/main_sell` 及其 `col_07/col_08` 原始别名；452 条信息行净额算式全部成立，原始卖出值为负。单位和算法仍未确认，不建立跨源映射。详见[裁决](docs/field_verification/adjudications/20261126_kpl_sector_buy_sell_semantics.md)。
+- 扩展经审计的批次日期见证：将 TDX `quote_raw` 的日期推断限定于 11 个 raw/meta SHA-256 固定、收盘阶段完整的历史批次；各批 20 股价格向量均唯一匹配 25 个已确认腾讯数据日之一，并符合采集时点对应的最近完成交易日。未登记批次继续日期未确认。
+- 依据通达信官方五档量定义、固定 Easy-TDX 1.20.8 解码路径和 2026-11-24 完整 20 股样本，定案 TDX `bid_vol1..bid_vol5` 与 `ask_vol1..ask_vol5` 十条来源路径；200/200 对应值精确匹配腾讯同档已验证字段，单位据对应量登记为“手”。仅定案来源内语义，不建立跨来源映射。详见[裁决](docs/field_verification/adjudications/20261126_tdx_depth_volume_semantics.md)。
+- 依据 Easy-TDX 1.20.8 固定输出契约和 2026-11-24 完整 20 股样本，定案 TDX fallback 的 `vol`、`cur_vol`、`unknown_3`、`open_amount`、`server_time`、`trading_status`、`active1` 七条精确路径。修正旧 scope 报告把 Easy-TDX fallback 字段误称为“保留期未观察到”的问题；旧批次 adapter 未留元数据，结论保留结构推断边界。每条后续 TDX raw 现记录实际 adapter 身份和版本；碰撞对 `quote_full.rise_speed` 归并其直接原始字段别名，避免重复候选。
+- 追加完整历史批次内的 TDX `active2` 审核：2026-11-24 的 20/20 证券与 `active1` 精确相等且 `active1` 取值各异，登记为同源尾部镜像别名，移出未知字段主攻目标；结论限定于该单批观测，保留状态码含义与多日行为未知边界。
 
 ### Changed
+- 明确日频行情补采的时段口径：盘前/休市按上一已完成交易日预期，盘后按当日收盘数据预期；盘中快照不得默认进入盘后碰撞，缺口优先等盘后补采，并逐源核实实际日期与时刻。详见[每日运行规约](docs/field_verification/DAILY_RUNBOOK.md)。
 
 ### Fixed
-- 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；历史基线中 24 个当前 TDX 采集路径未观察到的旧 token 现按逐项证据登记为 `archive_only`。人工定案应用与重放都会补齐 field_matrix 投影。
+- 将东财 Push2 的本地请求节奏与上游 IP 冷却分开：429 有 `Retry-After` 时遵循服务端提示、缺失时使用本地递增冷却；明确远端断连采用全 Push2 家族共享冷却，连续 403 仅冷却对应端点组；DNS、TLS、普通超时不再误标 IP 封禁。冷却期间不跨 Push2 子域重试，旧版 20 小时状态迁移为最多 5 分钟的兼容宽限；Push2 HTTP fallback 改用 HTTPS，并修复测试写入业务日志的问题。
+- 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；TDX 基线审计现区分已注册的 fallback 字段、已采集但未决的 `captured_runtime` 路径及真正未观测路径。人工定案应用与重放都会补齐 field_matrix 投影。
 - 修复 source-contract parity 为 ELTDX 适配层生成 `field_matrix` 增补时未规范化展示源别名的问题；新定案路径仍保留精确适配器身份，矩阵按 `TDX-eltdx` 来源族对齐。
+- 碰撞器不再把顶层 `run_datetime/end/start` 当成逐源精确采集时间参与时段判定和快照排序；旧元数据仍保留日期级回退，精确时刻只从来源自身字段读取。
 
 ## [17.7.0] - 2026-11-25
 

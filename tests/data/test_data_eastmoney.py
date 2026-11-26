@@ -1,13 +1,11 @@
 # -*- coding: utf-8 -*-
 """tests/test_eastmoney_health.py — 东财接口按域名健康度矩阵
 
-背景（2026-08-04 实跑核查）：
-  东财不同域名/接口的封禁条件不同（V16.2.5 实测）：
-    - datacenter-web（两融/北向/大宗/解禁）：稳定可用
-    - push2 / push2his / 83.push2（实时行情/历史资金流）：连接级风控
-      （RemoteDisconnected 直接断连，非 403/429，**实测恢复 20+ 小时**（参考仓库 PR#36），
-      自动降级走 push2delay/腾讯）
-    - push2delay（延时镜像）：可用但仅当日窗口
+历史健康度矩阵回归：
+  - datacenter-web 与 Push2 使用不同接口族；Push2 不同子域采用不同本地节奏组，
+    但明确的 IP 冷却信号按家族共享。
+  - RemoteDisconnected 在 Push2 上可能是 IP 限流信号，但普通 DNS/TLS/超时错误不据此定性。
+  - 公开维护资料报告首次冷却约 5 分钟、重复后可能超过 15 分钟；无通用安全 RPS 承诺。
   本脚本按域名逐一探测，输出每个域的健康状态矩阵，
   快速定位"哪个域被封/恢复正常"，避免报告里接口失败误判为代码 bug。
 
@@ -159,7 +157,7 @@ EASTMONEY_DOMAINS = [
     (
         "83.push2",
         "83.push2 clist 全市场排行",
-        "http://83.push2.eastmoney.com/api/qt/clist/get",
+        "https://83.push2.eastmoney.com/api/qt/clist/get",
         {
             "pn": "1",
             "pz": "2",

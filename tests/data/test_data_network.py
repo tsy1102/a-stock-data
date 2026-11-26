@@ -82,10 +82,10 @@ if __name__ == "__main__":
 
 
 class TestEmBanCooldown(unittest.TestCase):
-    """V16.2.8: 连续 3 次断连 → 20h 封禁冷却。
+    """Eastmoney throttle signals open a short, shared Push2 cooldown.
 
-    V17.3.17 起 _em_is_banned 还会查跨进程共享文件(em_banned_state); 本测试只验证
-    内存态 streak/冷却逻辑, 故在 setUp 用 mock 把跨进程文件 I/O 隔离掉, 避免磁盘上
+    _em_is_banned 还会查跨进程共享文件(em_banned_state); 本测试用 mock 隔离
+    文件 I/O，避免磁盘上
     残留的封禁态让「应未封禁」的用例误判为已封禁。
     """
 
@@ -94,7 +94,6 @@ class TestEmBanCooldown(unittest.TestCase):
         import unittest.mock as _mock
 
         self.sn = sn
-        sn._EM_BAN_STREAK.clear()
         sn._EM_BANNED_UNTIL.clear()
         sn._EM_BANNED_CACHE.update({"ts": 0.0, "data": {}, "signature": None})
         self._patchers = [
@@ -103,35 +102,32 @@ class TestEmBanCooldown(unittest.TestCase):
             _mock.patch.object(sn, "_read_banned_file_unlocked", return_value={}),
             _mock.patch.object(sn, "_write_banned_file_unlocked", return_value=None),
             _mock.patch.object(sn, "_banned_file_signature", return_value=None),
+            _mock.patch.object(sn, "_biz_logger", Mock()),
         ]
         for _p in self._patchers:
             _p.start()
 
     def tearDown(self):
-        self.sn._EM_BAN_STREAK.clear()
         self.sn._EM_BANNED_UNTIL.clear()
         for _p in getattr(self, "_patchers", []):
             _p.stop()
 
-    def test_below_threshold_not_banned(self):
+    def test_remote_disconnect_starts_shared_five_minute_cooldown(self):
         self.sn._record_em_disconnect("push2.eastmoney.com")
-        self.sn._record_em_disconnect("push2.eastmoney.com")
-        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
-
-    def test_three_strikes_banned(self):
-        for _ in range(3):
-            self.sn._record_em_disconnect("push2.eastmoney.com")
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
+        self.assertTrue(self.sn._em_is_banned("push2ex.eastmoney.com"))
+        self.assertGreaterEqual(self.sn._EM_BANNED_UNTIL["eastmoney_push2"] - time.time(), 299)
 
     def test_cooldown_expiry_clears(self):
-        self.sn._EM_BANNED_UNTIL["push2.eastmoney.com"] = time.time() - 1  # 已过期
+        self.sn._EM_BANNED_UNTIL["eastmoney_push2"] = time.time() - 1  # 已过期
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
-        self.assertNotIn("push2.eastmoney.com", self.sn._EM_BANNED_UNTIL)
+        self.assertNotIn("eastmoney_push2", self.sn._EM_BANNED_UNTIL)
 
     def test_domains_isolated(self):
-        for _ in range(3):
-            self.sn._record_em_disconnect("push2.eastmoney.com")
+        self.sn._record_em_disconnect("push2.eastmoney.com")
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
         self.assertFalse(self.sn._em_is_banned("datacenter-web.eastmoney.com"))
 
     def test_quick_request_path_records_connection_ban(self):
@@ -150,24 +146,82 @@ class TestEmBanCooldown(unittest.TestCase):
             _mock.patch.object(self.sn._HTTP_SESSION, "get", side_effect=_disconnect) as request,
             _mock.patch.object(self.sn, "get_domain_circuit_breaker", return_value=circuit),
         ):
-            for _ in range(3):
-                error = {}
-                self.sn._do_request(
-                    "https://push2his.eastmoney.com/api/qt/stock/kline/get",
-                    None,
-                    None,
-                    1,
-                    1,
-                    None,
-                    "GET",
-                    True,
-                    error,
-                )
+            error = {}
+            self.sn._do_request(
+                "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+                None,
+                None,
+                1,
+                1,
+                None,
+                "GET",
+                True,
+                error,
+            )
 
-        self.assertEqual(request.call_count, 3)
+        self.assertEqual(request.call_count, 1)
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
-        self.assertEqual(error["kind"], "ip_banned")
-        self.assertGreaterEqual(circuit._on_failure.call_count, 3)
+        self.assertEqual(error["kind"], "provider_cooldown")
+        self.assertEqual(error["cooldown_scope"], "eastmoney_push2")
+        self.assertEqual(circuit._on_failure.call_count, 1)
+
+    def test_generic_tls_failure_is_not_an_ip_cooldown(self):
+        import requests
+        import unittest.mock as _mock
+
+        circuit = _mock.Mock(state="closed")
+        tls_error = requests.exceptions.SSLError("TLS handshake failed")
+        with (
+            _mock.patch.object(self.sn, "_resolve_host_with_timeout"),
+            _mock.patch.object(self.sn, "_em_wait_process_interval"),
+            _mock.patch.object(self.sn._HTTP_SESSION, "get", side_effect=tls_error),
+            _mock.patch.object(self.sn, "get_domain_circuit_breaker", return_value=circuit),
+        ):
+            error = {}
+            result = self.sn._do_request(
+                "https://push2.eastmoney.com/api/qt/stock/get",
+                None,
+                None,
+                1,
+                1,
+                None,
+                "GET",
+                True,
+                error,
+            )
+
+        self.assertIsNone(result)
+        self.assertEqual(error["kind"], "connection_error")
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
+        circuit._on_failure.assert_called_once_with()
+
+    def test_http_429_opens_shared_push2_cooldown(self):
+        import unittest.mock as _mock
+
+        response = _mock.Mock(status_code=429, headers={})
+        circuit = _mock.Mock(state="closed")
+        with (
+            _mock.patch.object(self.sn, "_resolve_host_with_timeout"),
+            _mock.patch.object(self.sn, "_em_wait_process_interval"),
+            _mock.patch.object(self.sn._HTTP_SESSION, "get", return_value=response),
+            _mock.patch.object(self.sn, "get_domain_circuit_breaker", return_value=circuit),
+        ):
+            error = {}
+            self.sn._do_request(
+                "https://push2ex.eastmoney.com/getAllStockChanges",
+                None,
+                None,
+                1,
+                1,
+                None,
+                "GET",
+                True,
+                error,
+            )
+
+        self.assertEqual(error["kind"], "http_429")
+        self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
 
     def test_dns_preflight_retries_once_without_http_request(self):
         import socket
@@ -258,12 +312,45 @@ class TestEmBanCooldown(unittest.TestCase):
         circuit._on_failure.assert_not_called()
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
 
-    def test_quick_request_success_resets_disconnect_streak(self):
+    def test_em_get_dns_preflight_is_not_counted_as_provider_failure(self):
+        import unittest.mock as _mock
+
+        circuit = _mock.Mock(state="closed")
+        dns_error = self.sn.DNSResolutionError(
+            "DNS resolution failed for push2.eastmoney.com: getaddrinfo failed"
+        )
+        bucket = _mock.Mock()
+        with (
+            _mock.patch.object(self.sn, "_em_is_banned", return_value=False),
+            _mock.patch.object(
+                self.sn, "_resolve_host_with_timeout", side_effect=dns_error
+            ) as resolve,
+            _mock.patch.object(self.sn, "_em_wait_process_interval"),
+            _mock.patch.object(self.sn, "_record_em_disconnect") as record_disconnect,
+            _mock.patch.object(self.sn, "_EM_LAST_CALL", [0.0]),
+            _mock.patch.object(self.sn.EM_SESSION, "get") as request,
+            _mock.patch(
+                "stock_common.sc_fault_tolerance.get_domain_token_bucket", return_value=bucket
+            ),
+            _mock.patch(
+                "stock_common.sc_fault_tolerance.get_domain_circuit_breaker", return_value=circuit
+            ),
+            _mock.patch.object(self.sn.time, "sleep"),
+        ):
+            with self.assertRaises(self.sn.DNSResolutionError):
+                self.sn.em_get("https://push2.eastmoney.com/api/qt/stock/get")
+
+        self.assertEqual(resolve.call_count, 2)
+        request.assert_not_called()
+        record_disconnect.assert_not_called()
+        circuit._on_failure.assert_not_called()
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
+
+    def test_quick_request_success_does_not_create_cooldown(self):
         import unittest.mock as _mock
 
         circuit = _mock.Mock()
         circuit.state = "closed"
-        self.sn._EM_BAN_STREAK["push2.eastmoney.com"] = 2
         response = _mock.Mock(status_code=200)
 
         with (
@@ -284,7 +371,7 @@ class TestEmBanCooldown(unittest.TestCase):
             )
 
         self.assertIs(result, response)
-        self.assertNotIn("push2.eastmoney.com", self.sn._EM_BAN_STREAK)
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         circuit._on_success.assert_called_once_with()
 
 

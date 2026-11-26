@@ -1709,26 +1709,59 @@ def tdx_get_quote_full_with_sources(code: str) -> Tuple[Dict[str, Any], Dict[str
     return quote, dict(_TDX_QUOTE_FIELD_SOURCES_CACHE.get(cache_key, {}))
 
 
-def tdx_get_quote_raw(code: str) -> Optional[Dict[str, Any]]:
-    """Return one TDX adapter quote row without ZHB/Tencent fallback or caching.
+def _tdx_quote_adapter_metadata(client: Any) -> Dict[str, Any]:
+    """Describe the concrete quote adapter without making package metadata fatal."""
+    adapter_class = type(client)
+    module = str(getattr(adapter_class, "__module__", ""))
+    class_name = str(getattr(adapter_class, "__qualname__", adapter_class.__name__))
+    if isinstance(client, _EasyTdxAdapter):
+        adapter_id, distribution = "easy_tdx", "easy-tdx"
+    elif module == "core.eltdx_adapter":
+        adapter_id, distribution = "eltdx", "eltdx"
+    else:
+        adapter_id, distribution = "unknown", None
+
+    version = None
+    if distribution:
+        try:
+            from importlib import metadata as _metadata
+
+            version = _metadata.version(distribution)
+        except Exception:
+            # Capturing a quote must still work in editable or incomplete installs.
+            version = None
+    return {
+        "adapter_id": adapter_id,
+        "adapter_class": f"{module}.{class_name}" if module else class_name,
+        "distribution": distribution,
+        "version": version,
+    }
+
+
+def tdx_get_quote_raw_with_adapter(
+    code: str,
+) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
+    """Return a raw TDX quote row and the adapter identity used for that row.
 
     Field-probe captures need TDX-adapter-only evidence. The public canonical quote
     function above intentionally falls back across providers, so it cannot be used
-    to attribute values to this adapter. This accessor has no result cache and uses
-    the shared TDX call lock and throttle.
+    to attribute values to this adapter. This accessor has no result cache, uses the
+    shared TDX call lock and throttle, and records adapter identity before requesting
+    the quote so empty responses remain attributable to a concrete backend.
     """
     if not str(code or "").strip():
-        return None
+        return None, None
 
     with _TDX_CALL_LOCK:
         client = _get_tdx_client()
         if client is None:
-            return None
+            return None, None
+        adapter_metadata = _tdx_quote_adapter_metadata(client)
         try:
             _tdx_throttle()
             quotes = client.quotes(symbol=str(code).strip())
             if quotes is None or quotes.empty:
-                return None
+                return None, adapter_metadata
 
             import math
 
@@ -1740,10 +1773,16 @@ def tdx_get_quote_raw(code: str) -> Optional[Dict[str, Any]]:
                 if isinstance(value, float) and math.isnan(value):
                     value = None
                 result[str(key)] = value
-            return result or None
+            return result or None, adapter_metadata
         except Exception as exc:
             _debug_log(f"tdx tdx_get_quote_raw error ({code}): {exc}")
-            return None
+            return None, adapter_metadata
+
+
+def tdx_get_quote_raw(code: str) -> Optional[Dict[str, Any]]:
+    """Return one TDX adapter quote row without ZHB/Tencent fallback or caching."""
+    result, _adapter_metadata = tdx_get_quote_raw_with_adapter(code)
+    return result
 
 
 def tdx_get_price_limits(code: str, pre_close: float) -> Tuple[Optional[float], Optional[float]]:

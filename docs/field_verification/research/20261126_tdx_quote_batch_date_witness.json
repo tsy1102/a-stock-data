@@ -1,0 +1,2328 @@
+{
+  "schema_version": 1,
+  "evidence_type": "audited_batch_value_date_witness",
+  "audit_date": "2026-11-26",
+  "data_floor": "2026-10-15",
+  "target": {
+    "source": "TDX(双命名源)",
+    "runtime_source": "tdx",
+    "code": "price",
+    "runtime_path": "quote_raw.price",
+    "eligible_subpaths": [
+      "quote_raw"
+    ],
+    "source_contract_status": "verified"
+  },
+  "witness": {
+    "source": "腾讯(qt.gtimg)",
+    "runtime_source": "tencent",
+    "code": "[3]",
+    "date_code": "[30]",
+    "value_semantics": "同一证券的实时现价",
+    "date_semantics": "同一响应记录的行情时间戳日期；meta.source_as_of_dates.tencent 与全批原始 [30] 交叉核对",
+    "source_contract_status": "verified"
+  },
+  "method": "仅使用逐源 capture 时间、closed 阶段、完整 20 证券 raw 响应；以已验证且逐行日期唯一的腾讯同日 [3] 作为独立值锚。逐个 TDX 批次将 quote_raw.price 的 20 股票向量与保留期内 24 个互不重复的腾讯实际数据日向量比较；只有唯一 20/20 精确匹配日期、全部腾讯 [30] 与来源元数据相符、且匹配日等于按真实逐源捕获时点和交易日历算得的最近已完成交易日时入选。目录名只用于选择被审计 raw 批次并作事后上下文核对，不用于推导 source_date。",
+  "summary": {
+    "independent_tencent_anchor_days": 25,
+    "qualifying_tdx_batches": 11,
+    "qualifying_stock_rows": 220,
+    "per_batch_exact_match": "20/20",
+    "unique_full_vector_date_per_batch": "11/11",
+    "total_candidate_source_dates_per_batch": 25,
+    "excluded_tdx_batches": [
+      {
+        "capture_folder": "20261015",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261016",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261019",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261020",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261021",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261023",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261026",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261028",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261029",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261030",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261102",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261103",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "ok",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261104",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "partial",
+        "phase": null
+      },
+      {
+        "capture_folder": "20261105",
+        "reason": "source_status_or_phase_not_closed",
+        "status": "partial",
+        "phase": null
+      }
+    ],
+    "rejected_tencent_anchor_captures": []
+  },
+  "anchor_source_dates": [
+    {
+      "source_date": "20261015",
+      "capture_folders": [
+        "20261015"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261016",
+      "capture_folders": [
+        "20261016"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261019",
+      "capture_folders": [
+        "20261019"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261020",
+      "capture_folders": [
+        "20261020"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261021",
+      "capture_folders": [
+        "20261021"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261023",
+      "capture_folders": [
+        "20261023"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261026",
+      "capture_folders": [
+        "20261026"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261028",
+      "capture_folders": [
+        "20261028"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261029",
+      "capture_folders": [
+        "20261029"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261030",
+      "capture_folders": [
+        "20261030"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261102",
+      "capture_folders": [
+        "20261102"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261103",
+      "capture_folders": [
+        "20261103"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261104",
+      "capture_folders": [
+        "20261104"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261105",
+      "capture_folders": [
+        "20261105"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261106",
+      "capture_folders": [
+        "20261106"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261109",
+      "capture_folders": [
+        "20261109"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261110",
+      "capture_folders": [
+        "20261110"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261112",
+      "capture_folders": [
+        "20261112"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261116",
+      "capture_folders": [
+        "20261116"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261117",
+      "capture_folders": [
+        "20261117"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261118",
+      "capture_folders": [
+        "20261118"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261119",
+      "capture_folders": [
+        "20261119"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261124",
+      "capture_folders": [
+        "20261124"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261125",
+      "capture_folders": [
+        "20261125"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    },
+    {
+      "source_date": "20261126",
+      "capture_folders": [
+        "20261126"
+      ],
+      "stock_count": 20,
+      "repeated_capture_maps_identical": true
+    }
+  ],
+  "csv_path": "docs/field_verification/research/20261126_tdx_quote_batch_date_witness_samples.csv",
+  "csv_sha256_lf": "5b16b3d1a852be996949384007050feda03addfba8ad891c2922df729685f443",
+  "batch_metadata": [
+    {
+      "capture_folder": "20261106",
+      "data_date": "20261106",
+      "source_date": "20261106",
+      "source_data_date": null,
+      "latest_completed_session": "20261106",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-08 12:09:56",
+      "source_capture_date": "20261108",
+      "source_capture_started_at": "2026-11-08 10:22:41",
+      "data_market_phase": "closed",
+      "capture_relation": "nontrading_capture_previous_session",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261106/raw_tdx.json",
+      "raw_tdx_sha256_lf": "690c14d12de4c269aa2ce451e278c88f24f495b2d81dab5fc516f98039a02ab5",
+      "raw_tencent_path": "docs/field_verification/20261106/raw_tencent.json",
+      "raw_tencent_sha256_lf": "f8f3373433dc76361096b615a4c75ea1058b9fc311b7f9e8bdd34f85daa4057a",
+      "meta_path": "docs/field_verification/20261106/meta.json",
+      "meta_sha256_lf": "daf316793e27f74347a7f1747f209cd63feeed832a464d986cfabde3b30a2f0b",
+      "unique_candidate_dates": [
+        "20261106"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261109",
+      "data_date": "20261109",
+      "source_date": "20261109",
+      "source_data_date": null,
+      "latest_completed_session": "20261109",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-10 06:23:40",
+      "source_capture_date": "20261109",
+      "source_capture_started_at": "2026-11-09 19:53:58",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261109/raw_tdx.json",
+      "raw_tdx_sha256_lf": "28ddb4a537afe74145752b4a5d7803d96b2129d36aff22ed3ac0f47e80eb315b",
+      "raw_tencent_path": "docs/field_verification/20261109/raw_tencent.json",
+      "raw_tencent_sha256_lf": "af0507eb70452c252c9449441d64a5f0c5ebcc0d2511268b626765c0011b0fc2",
+      "meta_path": "docs/field_verification/20261109/meta.json",
+      "meta_sha256_lf": "a5cc30d7c7475764b3fccdfa6354794f10aa3310e4cc5af1a52afd8f5b20a427",
+      "unique_candidate_dates": [
+        "20261109"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261110",
+      "data_date": "20261110",
+      "source_date": "20261110",
+      "source_data_date": null,
+      "latest_completed_session": "20261110",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-10 21:01:45",
+      "source_capture_date": "20261110",
+      "source_capture_started_at": "2026-11-10 21:01:46",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261110/raw_tdx.json",
+      "raw_tdx_sha256_lf": "1d131a5b9c4f543816a5ba7f958557db94f4d491540d76687671517ab38dc19f",
+      "raw_tencent_path": "docs/field_verification/20261110/raw_tencent.json",
+      "raw_tencent_sha256_lf": "dded253eeb441d5b3487c4f4feb2def79ad137f2751aee8218a980236ef3d00e",
+      "meta_path": "docs/field_verification/20261110/meta.json",
+      "meta_sha256_lf": "4d124388c5824722cf09a157b1d2a610f06b7d3dad9ddbf8fd9c1a08583eb3b5",
+      "unique_candidate_dates": [
+        "20261110"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261112",
+      "data_date": "20261112",
+      "source_date": "20261112",
+      "source_data_date": null,
+      "latest_completed_session": "20261112",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-13 07:27:18",
+      "source_capture_date": "20261112",
+      "source_capture_started_at": "2026-11-12 23:17:30",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261112/raw_tdx.json",
+      "raw_tdx_sha256_lf": "85e6ed9cdc10d3f7f36e18078ccc2b45975eeb9d53621c3dd5b8698d4388e856",
+      "raw_tencent_path": "docs/field_verification/20261112/raw_tencent.json",
+      "raw_tencent_sha256_lf": "d4b433a6d92ef0da597800a9577e926a292d013bc7595fec28516f5854c3491c",
+      "meta_path": "docs/field_verification/20261112/meta.json",
+      "meta_sha256_lf": "67e4c0ecce26b276b507e3a8e2bee750fd9ec2caad4271bdc08ad83797d78a42",
+      "unique_candidate_dates": [
+        "20261112"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 2,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 2,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261116",
+      "data_date": "20261116",
+      "source_date": "20261116",
+      "source_data_date": null,
+      "latest_completed_session": "20261116",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-17 14:17:24",
+      "source_capture_date": "20261116",
+      "source_capture_started_at": "2026-11-16 21:24:59",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261116/raw_tdx.json",
+      "raw_tdx_sha256_lf": "5c2b5f7cb214e6f389e4349b394a5e68a6d0cd4c12c44232ee65779daa76889f",
+      "raw_tencent_path": "docs/field_verification/20261116/raw_tencent.json",
+      "raw_tencent_sha256_lf": "92400936d82e7f0fdce7ccff4dfcb1942eca318189a950560a15b319e9e996b8",
+      "meta_path": "docs/field_verification/20261116/meta.json",
+      "meta_sha256_lf": "6126ea670cce94083ce1034bf029ae2ffb02b33c03d25c8dd09316df9e5d7f6a",
+      "unique_candidate_dates": [
+        "20261116"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 2,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 2,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261117",
+      "data_date": "20261117",
+      "source_date": "20261117",
+      "source_data_date": null,
+      "latest_completed_session": "20261117",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-18 12:02:17",
+      "source_capture_date": "20261117",
+      "source_capture_started_at": "2026-11-17 15:36:10",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261117/raw_tdx.json",
+      "raw_tdx_sha256_lf": "e470301cdec5f76cf806bf3be2f21df08a367c1337beaa012e42495d8f6f5a9b",
+      "raw_tencent_path": "docs/field_verification/20261117/raw_tencent.json",
+      "raw_tencent_sha256_lf": "3d362e498ffd6b94570e0e7d1f2afcb20b6e5640bd7814da6509c00ad71038da",
+      "meta_path": "docs/field_verification/20261117/meta.json",
+      "meta_sha256_lf": "58455f1f66177b053234fc12f42e2a3fb3d077b8afd3ae6e23b80844ace36c1f",
+      "unique_candidate_dates": [
+        "20261117"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261118",
+      "data_date": "20261118",
+      "source_date": "20261118",
+      "source_data_date": null,
+      "latest_completed_session": "20261118",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-19 10:30:55",
+      "source_capture_date": "20261118",
+      "source_capture_started_at": "2026-11-18 16:55:03",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261118/raw_tdx.json",
+      "raw_tdx_sha256_lf": "0e9996db02a189d60c03c6c9f4e2341d4c0fbd40d3cb555cec18f69680eb9f8b",
+      "raw_tencent_path": "docs/field_verification/20261118/raw_tencent.json",
+      "raw_tencent_sha256_lf": "4f266b0b6e7e7092823dd054f84ada08790fbf86589d6f60f8cf95ecf95f65fa",
+      "meta_path": "docs/field_verification/20261118/meta.json",
+      "meta_sha256_lf": "d7ae7ee24ffaff43986d2b4a0461b5b49820076ba3c7ebfc293adf5027af4d7a",
+      "unique_candidate_dates": [
+        "20261118"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261119",
+      "data_date": "20261119",
+      "source_date": "20261119",
+      "source_data_date": null,
+      "latest_completed_session": "20261119",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-20 08:21:22",
+      "source_capture_date": "20261119",
+      "source_capture_started_at": "2026-11-19 15:26:24",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261119/raw_tdx.json",
+      "raw_tdx_sha256_lf": "27265fa2b51944282494da044a089042a3fe893e052baf01203620dae158ef65",
+      "raw_tencent_path": "docs/field_verification/20261119/raw_tencent.json",
+      "raw_tencent_sha256_lf": "636cc9466e1e898258e607a6627e74056e12ed455d70313454a7e60b727e1ba0",
+      "meta_path": "docs/field_verification/20261119/meta.json",
+      "meta_sha256_lf": "83faefde0b17470cf25f480abb1b35992558831e8460e0dbd5df6dc3c99e8465",
+      "unique_candidate_dates": [
+        "20261119"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 2,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 0,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 2,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261124",
+      "data_date": "20261124",
+      "source_date": "20261124",
+      "source_data_date": null,
+      "latest_completed_session": "20261124",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-24 20:24:38",
+      "source_capture_date": "20261124",
+      "source_capture_started_at": "2026-11-24 20:12:27",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261124/raw_tdx.json",
+      "raw_tdx_sha256_lf": "dd634d8f35a32ac8be4a4074511c6bda1ba6d4c7c73dc4776d11d39da8497d52",
+      "raw_tencent_path": "docs/field_verification/20261124/raw_tencent.json",
+      "raw_tencent_sha256_lf": "3ec636eee220339d4ba2f578125dd6681c4284eba137d160a27e01d6cf0a45b9",
+      "meta_path": "docs/field_verification/20261124/meta.json",
+      "meta_sha256_lf": "7a8ce69af253f6c48c69a39b6d49104353cebee716584a3d0f82688ac2666f26",
+      "unique_candidate_dates": [
+        "20261124"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 1,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": [
+        "14:59:54.906",
+        "14:59:56.248",
+        "15:09:14.763",
+        "15:17:31.603",
+        "15:17:35.624",
+        "15:17:47.385",
+        "15:17:48.591",
+        "15:17:50.820",
+        "15:17:52.954",
+        "15:17:53.444",
+        "15:17:54.574",
+        "15:17:55.179",
+        "15:17:56.403",
+        "15:17:57.148",
+        "15:17:57.274",
+        "15:17:57.278",
+        "15:17:57.318",
+        "15:17:57.339",
+        "15:17:57.678",
+        "15:17:59.650"
+      ]
+    },
+    {
+      "capture_folder": "20261125",
+      "data_date": "20261125",
+      "source_date": "20261125",
+      "source_data_date": null,
+      "latest_completed_session": "20261125",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-26 10:09:19",
+      "source_capture_date": "20261125",
+      "source_capture_started_at": "2026-11-25 22:33:50",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261125/raw_tdx.json",
+      "raw_tdx_sha256_lf": "e6e2d79f915bf64781c6c75b8906bb512bcad2e4fa4ff3974c6fd468d6699a62",
+      "raw_tencent_path": "docs/field_verification/20261125/raw_tencent.json",
+      "raw_tencent_sha256_lf": "2526eaab3fe43305a85759d2b174a90435d7482b011ed8431666bea750fddeb2",
+      "meta_path": "docs/field_verification/20261125/meta.json",
+      "meta_sha256_lf": "687ca2083e0ebece4ad9b4db32092e1ae44b7de97ea37c4ce0a63377c2be05ad",
+      "unique_candidate_dates": [
+        "20261125"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 20,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 1,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    },
+    {
+      "capture_folder": "20261126",
+      "data_date": "20261126",
+      "source_date": "20261126",
+      "source_data_date": null,
+      "latest_completed_session": "20261126",
+      "date_context_valid": true,
+      "eligible_complete_quote_batch": true,
+      "run_datetime": "2026-11-26 16:37:38",
+      "source_capture_date": "20261126",
+      "source_capture_started_at": "2026-11-26 16:37:39",
+      "data_market_phase": "closed",
+      "capture_relation": "same_trading_day_after_close",
+      "item_count": 20,
+      "actual_item_count": 20,
+      "raw_tdx_path": "docs/field_verification/20261126/raw_tdx.json",
+      "raw_tdx_sha256_lf": "4b7df60887a6590a16ae098322c12f1c1bd02e476ccbe88c08a5864d32aba3f3",
+      "raw_tencent_path": "docs/field_verification/20261126/raw_tencent.json",
+      "raw_tencent_sha256_lf": "159ae954d851597c302eeb252e26989ec67050761d2dc84b10fb3a5bdab3dbef",
+      "meta_path": "docs/field_verification/20261126/meta.json",
+      "meta_sha256_lf": "a50fb15b95ad3707031d26eeef466b639814e1d401d59c6f81e752002f08b2a1",
+      "unique_candidate_dates": [
+        "20261126"
+      ],
+      "candidate_date_match_counts": [
+        {
+          "date": "20261015",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261016",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261019",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261020",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261021",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261023",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261026",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261028",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261029",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261030",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261102",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261103",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261104",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261105",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261106",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261109",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261110",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261112",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261116",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261117",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261118",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261119",
+          "exact_matches": 0,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261124",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261125",
+          "exact_matches": 1,
+          "common_stocks": 20
+        },
+        {
+          "date": "20261126",
+          "exact_matches": 20,
+          "common_stocks": 20
+        }
+      ],
+      "best_alternative_date_match_count": 1,
+      "batch_exact_count": 20,
+      "batch_record_count": 20,
+      "record_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "row_timestamps_all_match_source_date": true,
+      "target_source_as_of_date_original": null,
+      "tdx_server_time_values": []
+    }
+  ]
+}

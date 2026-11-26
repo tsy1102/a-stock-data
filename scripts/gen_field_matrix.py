@@ -34,7 +34,8 @@ MATRIX_DOC = os.path.join(ROOT, "docs", "field_matrix.md")
 
 # 源排序（易→难，V16.3 O18 修正——依据参考仓库 v3.2 数据源优先级 + 实测：
 # ZHB 离线零网络 → TDX TCP/腾讯 不封 IP 首选 → 新浪/巨潮 低风险其次 → 同花顺 有 401 反爬史 →
-# AxData local 未充分验证 → 东财 最难（45000/h 封禁 20h + 观察期 + 共享风控）仅独有数据）
+# AxData local 未充分验证 → 东财 Push2 仅取其他源不能覆盖的字段；公开维护资料未给通用安全 RPS，
+# Push2 家族短时触发 IP 冷却，因此沿用保守本地节奏、缓存与按需采集。
 SOURCE_ORDER = [
     "ZHB",
     "TDX-0x0010/F10",

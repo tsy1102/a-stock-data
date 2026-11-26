@@ -3,11 +3,20 @@ import multiprocessing
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
 from stock_common import sc_network, sc_network_limits
+
+
+@pytest.fixture(autouse=True)
+def _mute_business_logs(monkeypatch):
+    """Network policy tests must not append mock cooldown events to project logs."""
+    monkeypatch.setattr(sc_network, "_biz_logger", Mock())
 
 
 class _ImmediateAwaitable:
@@ -230,7 +239,6 @@ def test_concurrent_cross_process_ban_updates_are_merged(monkeypatch, tmp_path):
     monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
     monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
     monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
-    monkeypatch.setattr(sc_network, "_EM_BAN_STREAK", {})
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(
@@ -242,14 +250,143 @@ def test_concurrent_cross_process_ban_updates_are_merged(monkeypatch, tmp_path):
 
     assert results == [None, None]
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert set(state) == {"push2.eastmoney.com", "push2ex.eastmoney.com"}
+    assert set(state) == {"eastmoney_push2"}
+    assert state["eastmoney_push2"]["level"] == 1
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_cooldown_escalates_only_after_previous_pause_expires(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    now = [1_000.0]
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
+
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="remote_disconnect")
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["until"] == 1_300.0
+
+    now[0] = 1_001.0
+    sc_network._mark_em_banned("push2delay.eastmoney.com", reason="remote_disconnect")
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["until"] == 1_300.0
+
+    now[0] = 1_301.0
+    sc_network._mark_em_banned("push2ex.eastmoney.com", reason="http_429")
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["level"] == 2
+    assert state["eastmoney_push2"]["until"] == 2_201.0
+
+    state["eastmoney_push2"].update(
+        {"until": now[0] - 1, "level": 10**9, "last_incident": now[0] - 10}
+    )
+    ban_file.write_text(json.dumps(state), encoding="utf-8")
+    now[0] = 1_302.0
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="remote_disconnect")
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_COOLDOWN_MAX
+
+
+def test_retry_after_seconds_and_http_date_are_parsed_and_used(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    now = datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc).timestamp()
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now)
+    retry_at = format_datetime(datetime.fromtimestamp(now + 90, timezone.utc), usegmt=True)
+
+    assert sc_network._parse_retry_after_seconds("45", now=now) == 45.0
+    assert sc_network._parse_retry_after_seconds(retry_at, now=now) == 90.0
+    assert sc_network._parse_retry_after_seconds("invalid", now=now) is None
+
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", retry_after=retry_at)
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["until"] == now + 90
+
+
+def test_later_retry_after_extends_an_active_cooldown_without_escalating(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    now = [1_000.0]
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
+
+    sc_network._mark_em_banned("push2.eastmoney.com")
+    now[0] = 1_001.0
+    sc_network._mark_em_banned("push2delay.eastmoney.com", reason="http_429", retry_after="600")
+
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["until"] == 1_601.0
+
+
+def test_legacy_push2_timestamps_migrate_to_one_short_shared_grace(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    now = time.time()
+    legacy_until = now + 20 * 60 * 60
+    ban_file.write_text(
+        json.dumps(
+            {
+                "push2.eastmoney.com": legacy_until,
+                "push2delay.eastmoney.com": legacy_until - 30,
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+
+    state = sc_network._read_banned_file_unlocked()
+
+    assert set(state) == {"eastmoney_push2"}
+    assert state["eastmoney_push2"]["reason"] == "legacy_timestamp_state"
+    assert 0 < state["eastmoney_push2"]["until"] - now <= sc_network._EM_COOLDOWN_BASE + 1
+    assert json.loads(ban_file.read_text(encoding="utf-8")) == state
+
+
+def test_three_consecutive_403_cools_only_the_endpoint_group(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    monkeypatch.setattr(sc_network, "_CONSECUTIVE_403", {})
+
+    for _ in range(3):
+        sc_network._record_em_403("push2ex.eastmoney.com")
+
+    assert sc_network._em_is_banned("push2ex.eastmoney.com") is True
+    assert sc_network._em_is_banned("push2delay.eastmoney.com") is False
+    assert sc_network._em_is_banned("push2.eastmoney.com") is False
 
 
 def test_ban_cache_does_not_pair_old_data_with_new_file_signature(monkeypatch, tmp_path):
     ban_file = tmp_path / "em_banned_state"
     lock_file = tmp_path / "em_banned.lock"
-    ban_file.write_text(json.dumps({"before": 100.0}), encoding="utf-8")
+    before = {
+        "before": {
+            "until": time.time() + 60,
+            "level": 1,
+            "last_incident": time.time(),
+            "reason": "test",
+        }
+    }
+    after = {
+        "after-write": {
+            "until": time.time() + 90,
+            "level": 1,
+            "last_incident": time.time(),
+            "reason": "test",
+        }
+    }
+    ban_file.write_text(json.dumps(before), encoding="utf-8")
     monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
     monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(lock_file))
     monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
@@ -261,12 +398,12 @@ def test_ban_cache_does_not_pair_old_data_with_new_file_signature(monkeypatch, t
         original_release(path)
         if path == str(lock_file) and not replaced:
             replaced = True
-            ban_file.write_text(json.dumps({"after-write": 200.0}), encoding="utf-8")
+            ban_file.write_text(json.dumps(after), encoding="utf-8")
 
     monkeypatch.setattr(sc_network, "_file_lock_release", release_then_replace)
 
-    assert sc_network._load_banned_file() == {"before": 100.0}
-    assert sc_network._load_banned_file() == {"after-write": 200.0}
+    assert sc_network._load_banned_file() == before
+    assert sc_network._load_banned_file() == after
 
 
 def test_stock_changes_uses_limited_push2ex_transport_with_one_transient_retry(monkeypatch):
@@ -327,3 +464,93 @@ def test_em_async_gate_uses_same_risk_group_scheduler(monkeypatch):
     args, _kwargs = calls[0]
     assert args[2] == "push2ex.eastmoney.com"
     assert args[3] == pytest.approx(1.0 / 0.6)
+
+
+@pytest.mark.asyncio
+async def test_async_remote_disconnect_stops_retries(monkeypatch):
+    import aiohttp
+    import asyncio
+    from unittest.mock import Mock
+
+    class FailingSession:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, *_args, **_kwargs):
+            self.calls += 1
+            raise aiohttp.ServerDisconnectedError("Server disconnected")
+
+    async def no_sleep(_seconds):
+        return None
+
+    session = FailingSession()
+    circuit = Mock(state="closed")
+    record_disconnect = Mock()
+    monkeypatch.setattr(sc_network, "_ensure_async_locks", lambda: None)
+    monkeypatch.setattr(sc_network, "_em_async_lock", asyncio.Lock())
+    monkeypatch.setattr(sc_network, "_em_async_last_request", 0.0)
+    monkeypatch.setattr(sc_network, "_EM_LAST_CALL", [0.0])
+    monkeypatch.setattr(sc_network.asyncio, "sleep", no_sleep)
+    monkeypatch.setattr(sc_network, "_em_wait_process_interval_async", no_sleep)
+    monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: False)
+    monkeypatch.setattr(sc_network, "_record_em_disconnect", record_disconnect)
+    monkeypatch.setattr(sc_network, "get_domain_circuit_breaker", lambda _domain: circuit)
+
+    result = await sc_network._async_quick_request(
+        session,
+        "https://push2delay.eastmoney.com/api/qt/stock/get",
+        max_retries=3,
+    )
+
+    assert result is None
+    assert session.calls == 1
+    record_disconnect.assert_called_once_with("push2delay.eastmoney.com")
+    circuit._on_failure.assert_called_once_with()
+
+
+@pytest.mark.asyncio
+async def test_async_dns_failure_retries_without_ban_or_circuit_failure(monkeypatch):
+    import aiohttp
+    import asyncio
+    import socket
+    from unittest.mock import Mock
+
+    class DnsFailure(aiohttp.ClientError):
+        def __init__(self):
+            super().__init__("connector error")
+            self.os_error = socket.gaierror("name or service not known")
+
+    class FailingSession:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, *_args, **_kwargs):
+            self.calls += 1
+            raise DnsFailure()
+
+    async def no_sleep(_seconds):
+        return None
+
+    session = FailingSession()
+    circuit = Mock(state="closed")
+    record_disconnect = Mock()
+    monkeypatch.setattr(sc_network, "_ensure_async_locks", lambda: None)
+    monkeypatch.setattr(sc_network, "_em_async_lock", asyncio.Lock())
+    monkeypatch.setattr(sc_network, "_em_async_last_request", 0.0)
+    monkeypatch.setattr(sc_network, "_EM_LAST_CALL", [0.0])
+    monkeypatch.setattr(sc_network.asyncio, "sleep", no_sleep)
+    monkeypatch.setattr(sc_network, "_em_wait_process_interval_async", no_sleep)
+    monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: False)
+    monkeypatch.setattr(sc_network, "_record_em_disconnect", record_disconnect)
+    monkeypatch.setattr(sc_network, "get_domain_circuit_breaker", lambda _domain: circuit)
+
+    result = await sc_network._async_quick_request(
+        session,
+        "https://push2.eastmoney.com/api/qt/stock/get",
+        max_retries=2,
+    )
+
+    assert result is None
+    assert session.calls == 2
+    record_disconnect.assert_not_called()
+    circuit._on_failure.assert_not_called()

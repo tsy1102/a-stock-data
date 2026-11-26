@@ -428,6 +428,24 @@ def test_assess_result_separates_pre_request_suppression_from_client_failures():
     }
 
 
+def test_provider_cooldown_diagnostics_distinguish_local_skip_from_remote_attempt():
+    assert capture_probe._classify_capture_error("provider_cooldown attempts=0") == (
+        "suppressed_before_request",
+        "not_attempted",
+    )
+    assert capture_probe._classify_capture_error("provider_cooldown attempts=1") == (
+        "provider_cooldown_after_attempt",
+        "client_attempted",
+    )
+
+    detail = capture_probe._capture_error_diagnostic("provider_cooldown attempts=1", ("stocks",))
+
+    assert detail["code"] == "provider_cooldown_after_attempt"
+    assert detail["phase"] == "request"
+    assert detail["risk_family"] == "provider_cooldown"
+    assert detail["retryable_hint"] is False
+
+
 def test_assess_result_marks_dns_failure_as_pre_request_and_retryable():
     result = {
         "stocks": {
@@ -1133,9 +1151,9 @@ def test_push2_failures_include_domain_and_use_single_attempt(monkeypatch):
         calls.append((url, kwargs))
         kwargs["error_out"].update(
             {
-                "kind": "ip_banned" if "push2.eastmoney.com" in url else "connection_error",
+                "kind": "connection_error",
                 "domain": url.split("/")[2],
-                "attempts": 0 if "push2.eastmoney.com" in url else 1,
+                "attempts": 1,
             }
         )
         return None
@@ -1150,7 +1168,7 @@ def test_push2_failures_include_domain_and_use_single_attempt(monkeypatch):
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
     assert "push2delay.eastmoney.com" in error
     assert "push2.eastmoney.com" in error
-    assert "ip_banned" in error
+    assert "connection_error" in error
 
 
 def test_rate_limit_detection_accepts_string_http_status():
@@ -1159,29 +1177,42 @@ def test_rate_limit_detection_accepts_string_http_status():
     assert not capture_probe._request_is_rate_limited({"status_code": "503"})
 
 
-def test_push2_opens_local_circuit_after_explicit_ban(monkeypatch):
+def test_push2_does_not_cross_subdomain_after_shared_cooldown(monkeypatch):
     calls = []
+    cooldown = {"active": False}
 
     def fake_request(url, **kwargs):
         calls.append((url, kwargs))
         if "push2delay.eastmoney.com" in url:
             kwargs["error_out"].update(
-                {"kind": "ip_banned", "domain": "push2delay.eastmoney.com", "attempts": 1}
+                {
+                    "kind": "provider_cooldown",
+                    "domain": "push2delay.eastmoney.com",
+                    "attempts": 1,
+                    "cooldown_scope": "eastmoney_push2",
+                }
             )
+            cooldown["active"] = True
             return None
         return SimpleNamespace(json=lambda: {"data": {"f1": "1", "f12": "600000"}})
 
     monkeypatch.setattr(stock_common, "_quick_request", fake_request)
-    monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: False)
+    monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: cooldown["active"])
+    monkeypatch.setattr(
+        sc_network,
+        "_EM_BANNED_UNTIL",
+        {"eastmoney_push2": sc_network.time.time() + 300},
+    )
 
     result = capture_probe.collect_push2([{"code": "600000"}, {"code": "000001"}])
 
     delay_calls = [call for call in calls if "push2delay.eastmoney.com" in call[0]]
     primary_calls = [call for call in calls if "push2.eastmoney.com" in call[0]]
     assert len(delay_calls) == 1
-    assert len(primary_calls) == 2
+    assert len(primary_calls) == 0
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
-    assert result["stocks"]["600000"]["host"] == "push2"
+    assert "provider_cooldown" in result["stocks"]["600000"]["__error__"]
+    assert "provider_cooldown" in result["stocks"]["000001"]["__error__"]
 
 
 def test_clist_failure_reports_both_domains(monkeypatch):
@@ -1462,7 +1493,7 @@ def test_eltdx_capture_does_not_request_unused_f10_news(monkeypatch):
     assert "f10_news" not in result["stocks"]["600000"]
 
 
-@pytest.mark.parametrize("failure_kind", ["http_403", "http_429", "ip_banned"])
+@pytest.mark.parametrize("failure_kind", ["http_403", "http_429", "ip_banned", "provider_cooldown"])
 @pytest.mark.parametrize(
     "collector", [capture_probe.collect_em_kline_f61, capture_probe.collect_em_fund_flow]
 )
@@ -2059,7 +2090,7 @@ def test_quick_request_reports_preexisting_ban_without_request(monkeypatch):
     )
 
     assert response is None
-    assert detail["kind"] == "ip_banned"
+    assert detail["kind"] == "provider_cooldown"
     assert detail["domain"] == "push2delay.eastmoney.com"
     assert "stale" not in detail
     assert "secret-token" not in str(detail)

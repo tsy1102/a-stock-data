@@ -625,8 +625,8 @@ def get_canonical_stock_data(code: str, force_realtime: bool = False) -> Any:
                 _debug_log(f"get_canonical_stock_data tencent fallback error ({code_str}): {_e}")
 
         # L3: 东财最后手段 (V16.3.3 2026-08-10 字典 12.15.5:
-        # push2 主域连接级风控实锤——push2delay 镜像域优先（风控独立、114 字段全量、延时 15min 非盘中无影响）；
-        # push2 主域仅作最后兜底（风控最严，独有数据才用）
+        # push2 主域有过远端断连记录——push2delay 镜像域优先（本地节奏组独立、114 字段全量、延时 15min 非盘中无影响）；
+        # Push2 家族共用远端 IP 冷却；主域仅在未触发共享冷却且端点级故障时作兜底。
         if not rt_quote.get("price"):
             em_quote_raw = {}
             _em_source = ""

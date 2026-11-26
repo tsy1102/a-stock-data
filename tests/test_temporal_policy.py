@@ -1,5 +1,8 @@
 import json
 import hashlib
+import tempfile
+from datetime import date
+from pathlib import Path
 
 from scripts import field_registry_api as FRA
 from scripts import source_lineage_api as SLA
@@ -79,6 +82,142 @@ def test_audited_batch_value_witness_confirms_only_its_proven_date():
         "audited_batch_date_witness": malformed_witness,
     }
     assert not TP.l1_date_eligible(info, malformed_metadata)
+
+
+def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatch):
+    project_root = Path(TP.__file__).resolve().parents[1]
+    temp_root = project_root / ".tmp"
+    temp_root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="test_tdx_batch_witness_", dir=temp_root) as temp:
+        capture_dir = Path(temp) / "20261126"
+        capture_dir.mkdir()
+        tdx_path = capture_dir / "raw_tdx.json"
+        tencent_path = capture_dir / "raw_tencent.json"
+        meta_path = capture_dir / "meta.json"
+        stocks = {f"600{i:03d}": {"quote_raw": {"price": 10.0 + i}} for i in range(20)}
+        tdx_path.write_text(json.dumps({"stocks": stocks}), encoding="utf-8")
+        tencent_path.write_text(json.dumps({"stocks": {}}), encoding="utf-8")
+        meta_path.write_text("{}", encoding="utf-8")
+
+        def sha(path):
+            return next(iter(TP.text_file_sha256_candidates(path)))
+
+        batch = {
+            "capture_folder": "20261126",
+            "eligible_complete_quote_batch": True,
+            "date_context_valid": True,
+            "source_data_date": None,
+            "data_date": "20261126",
+            "source_date": "20261126",
+            "latest_completed_session": "20261126",
+            "item_count": 20,
+            "actual_item_count": 20,
+            "batch_exact_count": 20,
+            "batch_record_count": 20,
+            "row_timestamps_all_match_source_date": True,
+            "unique_candidate_dates": ["20261126"],
+            "run_datetime": "2026-11-26 16:48:21",
+            "source_capture_date": "20261126",
+            "source_capture_started_at": "2026-11-26 16:37:39",
+            "raw_tdx_path": tdx_path.relative_to(project_root).as_posix(),
+            "raw_tdx_sha256_lf": sha(tdx_path),
+            "raw_tencent_path": tencent_path.relative_to(project_root).as_posix(),
+            "raw_tencent_sha256_lf": sha(tencent_path),
+            "meta_path": meta_path.relative_to(project_root).as_posix(),
+            "meta_sha256_lf": sha(meta_path),
+        }
+        rows = tuple(
+            {
+                "capture_folder": "20261126",
+                "stock_code": code,
+                "exact_match": "true",
+                "source_date": "20261126",
+                "unique_date": "true",
+                "candidate_dates": "20261126",
+            }
+            for code in stocks
+        )
+        evidence = {"batch_metadata": [batch]}
+        monkeypatch.setattr(
+            TP,
+            "_load_audited_batch_date_evidence",
+            lambda _path, _hash: (evidence, rows),
+        )
+        monkeypatch.setattr(
+            TP,
+            "_registry_identity_index",
+            lambda _registry: {
+                ("TDX(双命名源)", "price"): {"status": "verified"},
+                ("腾讯(qt.gtimg)", "[3]"): {"status": "verified"},
+                ("腾讯(qt.gtimg)", "[30]"): {"status": "verified"},
+            },
+        )
+        monkeypatch.setattr(TP.FRA, "load_registry", lambda: {})
+        monkeypatch.setattr(TP.SLA, "load_source_lineage", lambda **_kwargs: {})
+        monkeypatch.setattr(
+            TP.SLA,
+            "runtime_aliases_for_source",
+            lambda source, _lineage: ["tdx"] if source == "TDX(双命名源)" else ["tencent"],
+        )
+        monkeypatch.setattr(
+            TP.SLA,
+            "runtime_family",
+            lambda source, _lineage: "tdx_family" if source == "tdx" else "tencent_family",
+        )
+        folder_meta = {
+            "data_date": "20261126",
+            "run_datetime": batch["run_datetime"],
+            "sources": {
+                "tdx": {
+                    "status": "ok",
+                    "data_market_phase": "closed",
+                    "n_received": 20,
+                    "source_capture_date": "20261126",
+                    "source_capture_started_at": batch["source_capture_started_at"],
+                }
+            },
+        }
+
+        witness = TP.resolve_audited_batch_value_date_witness(
+            "tdx",
+            "20261126",
+            tdx_path,
+            folder_meta,
+            date(2026, 11, 26),
+            {"stocks": stocks},
+        )
+
+        assert witness is not None
+        assert witness["date"] == "20261126"
+        assert witness["eligible_subpaths"] == ["quote_raw"]
+        assert witness["target_anchor_field_id"] == "tdx.quote_raw.price"
+
+        wrong_phase = json.loads(json.dumps(folder_meta))
+        wrong_phase["sources"]["tdx"]["data_market_phase"] = "intraday"
+        assert (
+            TP.resolve_audited_batch_value_date_witness(
+                "tdx",
+                "20261126",
+                tdx_path,
+                wrong_phase,
+                date(2026, 11, 26),
+                {"stocks": stocks},
+            )
+            is None
+        )
+
+        tdx_path.write_text(json.dumps({"stocks": {}}), encoding="utf-8")
+        assert (
+            TP.resolve_audited_batch_value_date_witness(
+                "tdx",
+                "20261126",
+                tdx_path,
+                folder_meta,
+                date(2026, 11, 26),
+                {"stocks": stocks},
+            )
+            is None
+        )
 
 
 def test_periodic_fields_need_a_value_level_effective_date():

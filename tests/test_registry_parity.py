@@ -717,30 +717,12 @@ def test_repository_scope_manifest_contains_only_current_baseline_pairs():
         *{
             ("TDX(双命名源)", code)
             for code in {
-                "active1",
-                "active2",
-                "ask_vol1",
-                "ask_vol2",
-                "ask_vol3",
-                "ask_vol4",
-                "ask_vol5",
-                "bid_vol1",
-                "bid_vol2",
-                "bid_vol3",
-                "bid_vol4",
-                "bid_vol5",
-                "cur_vol",
                 "decimal_point",
-                "open_amount",
-                "server_time",
-                "trading_status",
                 "unknown_2",
-                "unknown_3",
                 "unknown_5",
                 "unknown_6",
                 "unknown_7",
                 "unknown_8",
-                "vol",
             }
         },
     }
@@ -761,16 +743,17 @@ def test_repository_scope_manifest_contains_only_current_baseline_pairs():
     assert entries[("同花顺-fuyao", "tags")]["capture_path"] == (
         "raw_fuyao.json:market.short_term_benchmark[*].tags"
     )
-    archive_only = {
-        pair for pair, entry in entries.items() if entry["disposition"] == "archive_only"
+    captured_runtime = {
+        pair for pair, entry in entries.items() if entry["disposition"] == "captured_runtime"
     }
-    assert archive_only == expected - {("同花顺-fuyao", "tags")}
-    for pair in archive_only:
-        assert entries[pair]["capture_path"] is None
+    assert captured_runtime == expected - {("同花顺-fuyao", "tags")}
+    for pair in captured_runtime:
+        assert entries[pair]["capture_path"] == (f"raw_tdx.json:stocks.*.quote_raw.{pair[1]}")
         assert any(
             path.endswith("20261126_tdx_legacy_path_scope.md")
             for path in entries[pair]["evidence_files"]
         )
+    assert not any(entry["disposition"] == "archive_only" for entry in entries.values())
 
 
 def test_repository_parity_classifies_all_nonbaseline_paths(capsys):

@@ -157,6 +157,7 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
         raise TemporalPolicyError("audited_batch_value_witnesses 必须为列表")
     batch_witness_sources: set[str] = set()
     required_batch_witness_keys = {
+        "batch_kind",
         "source",
         "runtime_source",
         "target_date_anchor_code",
@@ -190,6 +191,13 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
             not isinstance(witness.get(key), str) or not witness[key].strip() for key in string_keys
         ):
             raise TemporalPolicyError("批次值日期见证文本配置必须为非空字符串")
+        if witness["batch_kind"] not in {"fuyao_final", "tdx_quote_snapshot"}:
+            raise TemporalPolicyError(f"不支持的批次值日期见证类型: {witness['batch_kind']}")
+        runtime_path = witness.get("target_anchor_runtime_path")
+        if runtime_path is not None and (
+            not isinstance(runtime_path, str) or not runtime_path.strip()
+        ):
+            raise TemporalPolicyError("批次值日期见证 target_anchor_runtime_path 必须为非空字符串")
         if not re.fullmatch(r"[0-9a-f]{64}", witness["evidence_sha256"]):
             raise TemporalPolicyError("批次值日期见证必须有小写 SHA-256")
         if (
@@ -412,16 +420,34 @@ def resolve_audited_batch_value_date_witness(
     if len(batch_records) != 1:
         return None
     batch = batch_records[0]
-    if (
-        batch.get("eligible_complete_final_batch") is not True
-        or batch.get("date_context_valid") is not True
-        or batch.get("source_data_date") is not None
-        or batch.get("data_date") != capture_folder
-        or _compact_day(batch.get("latest_completed_session")) != capture_folder
-        or batch.get("item_count") != witness["min_batch_records"]
-        or batch.get("actual_item_count") != witness["min_batch_records"]
-    ):
+    batch_kind = witness["batch_kind"]
+    if batch.get("date_context_valid") is not True:
         return None
+    if batch_kind == "fuyao_final":
+        if (
+            batch.get("eligible_complete_final_batch") is not True
+            or batch.get("source_data_date") is not None
+            or batch.get("data_date") != capture_folder
+            or _compact_day(batch.get("latest_completed_session")) != capture_folder
+            or batch.get("item_count") != witness["min_batch_records"]
+            or batch.get("actual_item_count") != witness["min_batch_records"]
+        ):
+            return None
+    else:
+        if (
+            batch.get("eligible_complete_quote_batch") is not True
+            or batch.get("source_data_date") is not None
+            or batch.get("data_date") != capture_folder
+            or _compact_day(batch.get("source_date")) != capture_folder
+            or _compact_day(batch.get("latest_completed_session")) != capture_folder
+            or batch.get("item_count") != witness["min_batch_records"]
+            or batch.get("actual_item_count") != witness["min_batch_records"]
+            or batch.get("batch_exact_count") != witness["min_batch_records"]
+            or batch.get("batch_record_count") != witness["min_batch_records"]
+            or batch.get("row_timestamps_all_match_source_date") is not True
+            or batch.get("unique_candidate_dates") != [capture_folder]
+        ):
+            return None
     if folder_market_date is None or folder_market_date.strftime("%Y%m%d") != capture_folder:
         return None
     if folder_meta.get("data_date") != capture_folder:
@@ -430,9 +456,22 @@ def resolve_audited_batch_value_date_witness(
         return None
     source_map = folder_meta.get("sources")
     source_entry = source_map.get(runtime_source) if isinstance(source_map, dict) else None
-    if (
-        not isinstance(source_entry, dict)
-        or _compact_day(source_entry.get("as_of_date")) != capture_folder
+    if not isinstance(source_entry, dict):
+        return None
+    if batch_kind == "fuyao_final":
+        if _compact_day(source_entry.get("as_of_date")) != capture_folder:
+            return None
+    elif (
+        source_entry.get("status") != "ok"
+        or source_entry.get("data_market_phase") != "closed"
+        or source_entry.get("n_received") != witness["min_batch_records"]
+        or _compact_day(source_entry.get("source_capture_date"))
+        != _compact_day(batch.get("source_capture_date"))
+        or source_entry.get("source_capture_started_at") != batch.get("source_capture_started_at")
+        or (
+            source_entry.get("as_of_date") is not None
+            and _compact_day(source_entry.get("as_of_date")) != capture_folder
+        )
     ):
         return None
 
@@ -470,34 +509,47 @@ def resolve_audited_batch_value_date_witness(
         ):
             return None
 
-    auction_meta = document.get("auction_snapshot_meta")
-    if (
-        not isinstance(auction_meta, dict)
-        or auction_meta.get("requested_stage") != "final"
-        or auction_meta.get("data_status") != "final"
-        or auction_meta.get("auction_phase") != "closed"
-        or auction_meta.get("collision_eligible") is not False
-        or auction_meta.get("source_data_date") is not None
-        or auction_meta.get("item_count") != witness["min_batch_records"]
-    ):
-        return None
     stocks = document.get("stocks")
     if not isinstance(stocks, dict):
         return None
-    target_codes = {
-        str(code)
-        for code, stock in stocks.items()
-        if isinstance(stock, dict)
-        and isinstance(stock.get("auction_final"), dict)
-        and "__error__" not in stock["auction_final"]
-    }
+    if batch_kind == "fuyao_final":
+        auction_meta = document.get("auction_snapshot_meta")
+        if (
+            not isinstance(auction_meta, dict)
+            or auction_meta.get("requested_stage") != "final"
+            or auction_meta.get("data_status") != "final"
+            or auction_meta.get("auction_phase") != "closed"
+            or auction_meta.get("collision_eligible") is not False
+            or auction_meta.get("source_data_date") is not None
+            or auction_meta.get("item_count") != witness["min_batch_records"]
+        ):
+            return None
+        target_codes = {
+            str(code)
+            for code, stock in stocks.items()
+            if isinstance(stock, dict)
+            and isinstance(stock.get("auction_final"), dict)
+            and "__error__" not in stock["auction_final"]
+        }
+    else:
+        target_codes = {
+            str(code)
+            for code, stock in stocks.items()
+            if isinstance(stock, dict)
+            and isinstance(stock.get("quote_raw"), dict)
+            and "__error__" not in stock["quote_raw"]
+        }
     rows = [row for row in csv_rows if row.get("capture_folder") == capture_folder]
     if len(rows) != witness["min_batch_records"]:
         return None
     row_codes = {row.get("stock_code") for row in rows}
     if len(row_codes) != witness["min_batch_records"] or row_codes != target_codes:
         return None
-    data_date = batch["data_date"]
+    data_date = (
+        _compact_day(batch.get("source_date"))
+        if batch_kind == "tdx_quote_snapshot"
+        else batch["data_date"]
+    )
     if not all(
         row.get(witness["exact_column"]) == "true"
         and row.get(witness["date_column"]) == data_date
@@ -513,7 +565,10 @@ def resolve_audited_batch_value_date_witness(
         "capture_folder": capture_folder,
         "item_count": witness["min_batch_records"],
         "eligible_subpaths": list(witness["eligible_subpaths"]),
-        "target_anchor_field_id": (f"{runtime_source}.{witness['target_date_anchor_code']}"),
+        "target_anchor_field_id": (
+            f"{runtime_source}."
+            f"{witness.get('target_anchor_runtime_path', witness['target_date_anchor_code'])}"
+        ),
         "witness_field_id": _runtime_field_id(
             witness["witness_runtime_source"], witness["witness_code"]
         ),

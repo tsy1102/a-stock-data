@@ -282,7 +282,7 @@ def skip_if_upstream_down():
         },
         {
             "name": "push2",
-            "url": "http://83.push2.eastmoney.com/api/qt/clist/get",
+            "url": "https://83.push2.eastmoney.com/api/qt/clist/get",
             "params": {
                 "pn": "1",
                 "pz": "1",

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "evidence_type": "tdx_easy_tdx_fallback_quote_semantics",
+  "audit_date": "2026-11-26",
+  "capture_folder": "20261124",
+  "data_date": "20261124",
+  "market_phase": "closed",
+  "runtime_capture_times": {
+    "tdx": "2026-11-24 20:12:27",
+    "eltdx": "2026-11-24 20:24:38",
+    "tencent": "2026-11-24 20:12:32"
+  },
+  "capture_counts": {
+    "tdx": {
+      "status": "ok",
+      "expected": 20,
+      "received": 20
+    },
+    "eltdx": {
+      "status": "ok",
+      "expected": 20,
+      "received": 20
+    },
+    "tencent": {
+      "status": "ok",
+      "expected": 20,
+      "received": 20
+    }
+  },
+  "target": {
+    "source": "TDX(双命名源)",
+    "runtime_source": "tdx",
+    "raw_path_prefix": "stocks.<code>.quote_raw",
+    "adapter_identity_in_historical_meta": "not_recorded",
+    "adapter_inference": "The captured row has fallback-only columns pre_close, vol, cur_vol, unknown_3, server_time and trading_status. The pinned Easy-TDX adapter returns get_security_quotes() fields with pre_close -> last_close alias; the current ELTDX adapter quotes() constructs a smaller fixed row and cannot emit those columns. This is a schema-based Easy-TDX fallback inference, not explicit historical run metadata.",
+    "pinned_easy_tdx_revision": "1.20.8, commit 41e56376fafa3abae0f6538f271eafd6af26d27f",
+    "pinned_easy_tdx_wheel": "vendor/easy_tdx-1.20.8-py3-none-any.whl",
+    "pinned_easy_tdx_wheel_sha256": "8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+    "eltdx_version": "3.3.2"
+  },
+  "date_witness": {
+    "witness_source": "腾讯(qt.gtimg)",
+    "witness_runtime_source": "tencent",
+    "timestamp_field": "fields[30]",
+    "price_field": "fields[3]",
+    "unique_trade_dates": [
+      "20261124"
+    ],
+    "tdx_quote_price_match_count": 20,
+    "eltdx_quote_price_match_count": 20,
+    "record_count": 20,
+    "note": "Both TDX and ELTDX closed-market prices match the verified Tencent 2026-11-24 row price for all sampled codes; this supports using the same source data date for this one batch. It does not make the two clients independent sources."
+  },
+  "field_comparisons": [
+    {
+      "field": "quote_raw.vol == quote_snapshot.total_hand",
+      "comparison_count": 20,
+      "matched_count": 20,
+      "counterexample_count": 0
+    },
+    {
+      "field": "quote_raw.cur_vol == quote_snapshot.current_hand",
+      "comparison_count": 20,
+      "matched_count": 20,
+      "counterexample_count": 0
+    },
+    {
+      "field": "quote_raw.unknown_3 == quote_snapshot.open_amount_raw",
+      "comparison_count": 20,
+      "matched_count": 20,
+      "counterexample_count": 0
+    },
+    {
+      "field": "quote_raw.unknown_3 * 100 == quote_snapshot.open_amount_yuan",
+      "comparison_count": 20,
+      "matched_count": 20,
+      "counterexample_count": 0
+    },
+    {
+      "field": "quote_raw.open_amount == quote_snapshot.open_amount_yuan",
+      "comparison_count": 20,
+      "matched_count": 20,
+      "counterexample_count": 0
+    },
+    {
+      "field": "quote_raw.open_amount == shortline.open_amount",
+      "comparison_count": 20,
+      "matched_count": 2,
+      "counterexample_count": 18
+    },
+    {
+      "field": "quote_raw.active2 == quote_raw.active1",
+      "comparison_count": 20,
+      "matched_count": 20,
+      "counterexample_count": 0
+    }
+  ],
+  "field_profiles": {
+    "active1": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 20,
+      "nonzero_count": 20
+    },
+    "server_time": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 20,
+      "nonzero_count": 20
+    },
+    "trading_status": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 17,
+      "nonzero_count": 20
+    },
+    "decimal_point": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 1,
+      "nonzero_count": 20
+    },
+    "unknown_2": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 2,
+      "nonzero_count": 1
+    },
+    "unknown_5": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 1,
+      "nonzero_count": 0
+    },
+    "unknown_6": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 1,
+      "nonzero_count": 0
+    },
+    "unknown_7": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 1,
+      "nonzero_count": 0
+    },
+    "unknown_8": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 1,
+      "nonzero_count": 0
+    },
+    "server_time_valid_format_count": 20,
+    "halt_code_observed_count": 0,
+    "active2": {
+      "record_count": 20,
+      "non_null_count": 20,
+      "distinct_value_count": 20,
+      "nonzero_count": 20
+    }
+  },
+  "inputs": {
+    "docs/field_verification/20261124/raw_tdx.json": "dd634d8f35a32ac8be4a4074511c6bda1ba6d4c7c73dc4776d11d39da8497d52",
+    "docs/field_verification/20261124/raw_eltdx.json": "e6560cef7fdb6b78e8f66d1d5528d6846172fe47b5afb61611b2b975845fa3ec",
+    "docs/field_verification/20261124/raw_tencent.json": "3ec636eee220339d4ba2f578125dd6681c4284eba137d160a27e01d6cf0a45b9",
+    "docs/field_verification/20261124/meta.json": "7a8ce69af253f6c48c69a39b6d49104353cebee716584a3d0f82688ac2666f26",
+    "docs/field_verification/research/20261126_tdx_quote_batch_date_witness.json": "9e94b85a670773185b8ed381995201f7001518a0391d525cbcceb80695f379ed"
+  },
+  "sample_path": "docs/field_verification/research/20261126_tdx_fallback_quote_semantics_samples.csv",
+  "sample_sha256_lf": "2e62ad804da7ffc260e8843dc21f639f5c0b60e6a62ce1e440a48b660cd282ed",
+  "source_contract_findings": {
+    "active1": {
+      "meaning": "legacy quote record-header raw status value",
+      "decoder_path": "Easy-TDX parser reads active1 from the <B6sH record header",
+      "corroborating_contract": "ELTDX v3.3.2 0x053e LegacyQuote table defines active1 as record-header status raw value",
+      "sample_count": 20,
+      "non_null_count": 20,
+      "scope": "Does not describe the separate TDX-eltdx realtime_rank.active1 path or the value's detailed state rules."
+    },
+    "active2": {
+      "meaning": "tail mirror of the legacy quote record-header status raw value in the observed 2026-11-24 complete batch",
+      "decoder_path": "Easy-TDX parser reads active2 from the optional <hH record tail",
+      "corroborating_contract": "ELTDX v3.3.2 identifies active2 as an optional legacy tail field; the exact mirror relationship is empirical",
+      "sample_count": 20,
+      "non_null_count": 20,
+      "exact_matches_to_active1": 20,
+      "counterexamples": 0,
+      "distinct_active1_values": 20,
+      "scope": "One complete legacy batch only; does not establish detailed state-code rules or multi-day protocol behavior.",
+      "evidence_file": "research/20261126_tdx_active2_header_mirror_audit.json"
+    }
+  },
+  "limitations": [
+    "The historical raw/meta files do not explicitly record the actual tdx adapter; fallback attribution is inferred from the exact row schema and the inspected adapter code.",
+    "ELTDX and Easy-TDX are two decoders over the same TDX data family. Their value equality is decoder and path corroboration, not independent-provider evidence or a cross-source mapping.",
+    "quote_raw.open_amount is confirmed only as the snapshot open-amount value in yuan. It is not substituted for the separate ELTDX shortline.open_amount formal 09:25 match metric; their raw values differ for at least one sample.",
+    "current_hand documentation names the measure but does not explicitly state a unit; no unit is added for quote_raw.cur_vol.",
+    "server_time contains time-of-day only; it supplies neither a date nor a declared timezone.",
+    "The sample contains no trading_status value 0x8020, so the halted-state behavior is documented from the pinned decoder contract, not observed in this batch.",
+    "active2 is registered only as an empirical same-source mirror of active1 in one complete 20-security batch; its detailed status-code meaning and multi-day behavior remain unknown.",
+    "active2 is registered only as an empirical same-source mirror of active1 in one complete 20-security batch; its detailed status-code meaning and multi-day behavior remain unknown.",
+    "active2 is registered only as an empirical same-source mirror of active1 in one complete 20-security batch; its detailed status-code meaning and multi-day behavior remain unknown."
+  ]
+}

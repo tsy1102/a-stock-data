@@ -604,7 +604,68 @@ def _validate_same_source_alias(
                 and empirical_reference_exists
                 and isinstance(empirical_adjudication, dict)
             )
-    if not strict_verified_anchor and not empirical_verified_anchor:
+
+    source_contract_verified_anchor = False
+    if (
+        alias_record.get("status_resolution") == "verified_by_source_contract"
+        and isinstance(reference_evidence, list)
+        and isinstance(alias_record.get("adjudications"), list)
+    ):
+        source_contract_ids = alias_status_evidence.get("source_contract_adjudication_ids", [])
+        if not isinstance(source_contract_ids, list):
+            source_contract_ids = []
+        for adjudication_id in source_contract_ids:
+            if not isinstance(adjudication_id, str) or not adjudication_id:
+                continue
+            adjudication = next(
+                (
+                    item
+                    for item in alias_record["adjudications"]
+                    if isinstance(item, dict)
+                    and item.get("id") == adjudication_id
+                    and item.get("action")
+                    in {"verify_source_contract", "register_source_contract_field"}
+                    and item.get("status") == "verified"
+                    and item.get("evidence_basis") == "authoritative_source_contract"
+                ),
+                None,
+            )
+            if not isinstance(adjudication, dict):
+                continue
+            anchor_contract = adjudication.get("source_contract")
+            if not isinstance(anchor_contract, dict):
+                continue
+            decision_file_value = adjudication.get("decision_file")
+            if not isinstance(decision_file_value, str) or not decision_file_value.strip():
+                continue
+            decision_file, _ = _inside_verification_dir(
+                decision_file_value,
+                "source-contract alias anchor decision",
+                relative_base=VERIFY_DIR,
+            )
+            if not decision_file.is_file():
+                continue
+            has_verified_contract_reference = any(
+                isinstance(item, dict)
+                and item.get("status") == "verified"
+                and item.get("evidence_basis") == "authoritative_source_contract"
+                and item.get("adjudication_id") == adjudication_id
+                and item.get("source_contract") == anchor_contract
+                for item in reference_evidence
+            )
+            if not has_verified_contract_reference:
+                continue
+            _validate_source_contract(
+                anchor_contract, "verified same-source alias anchor source_contract"
+            )
+            source_contract_verified_anchor = True
+            break
+
+    if (
+        not strict_verified_anchor
+        and not empirical_verified_anchor
+        and not source_contract_verified_anchor
+    ):
         raise ValueError("same-source alias anchor status evidence is not unambiguously verified")
     alias_metadata = _metadata(alias_record)
     if not alias_metadata["meaning"]:

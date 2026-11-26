@@ -613,6 +613,7 @@
   ],
   "audited_batch_value_witnesses": [
     {
+      "batch_kind": "fuyao_final",
       "source": "同花顺-fuyao",
       "runtime_source": "fuyao",
       "target_date_anchor_code": "auction_final.open_price",
@@ -636,6 +637,33 @@
       "unique_column": "open_batch_unique_data_date",
       "candidate_dates_column": "open_batch_candidate_dates",
       "reason": "仅对证据文件列出的原始哈希完全一致的 19 个完整 final 竞价响应批次启用。每批 20/20 个 Fuyao auction_final.open_price 与独立来源新浪 [1] 精确一致，新浪同记录 [30] 日期均为目标交易日；仅 open_price 锚的全批历史日期候选在 19/19 批次唯一。其他字段只继承同一 auction_final 响应批次的观测日；不采用响应组装时间戳，不外推到未审计批次、其他端点或财报/事件业务日期。"
+    },
+    {
+      "batch_kind": "tdx_quote_snapshot",
+      "source": "TDX(双命名源)",
+      "runtime_source": "tdx",
+      "target_date_anchor_code": "price",
+      "target_anchor_runtime_path": "quote_raw.price",
+      "eligible_subpaths": [
+        "quote_raw"
+      ],
+      "witness_source": "腾讯(qt.gtimg)",
+      "witness_runtime_source": "tencent",
+      "witness_code": "[3]",
+      "witness_date_code": "[30]",
+      "evidence_file": "research/20261126_tdx_quote_batch_date_witness.json",
+      "evidence_sha256": "9e94b85a670773185b8ed381995201f7001518a0391d525cbcceb80695f379ed",
+      "min_batch_records": 20,
+      "target_raw_path_key": "raw_tdx_path",
+      "target_raw_sha256_key": "raw_tdx_sha256_lf",
+      "witness_raw_path_key": "raw_tencent_path",
+      "witness_raw_sha256_key": "raw_tencent_sha256_lf",
+      "meta_sha256_key": "meta_sha256_lf",
+      "exact_column": "exact_match",
+      "date_column": "source_date",
+      "unique_column": "unique_date",
+      "candidate_dates_column": "candidate_dates",
+      "reason": "仅对证据中哈希固定的 11 个完整、收盘后 TDX quote_raw 响应批次启用：每批 20 只证券 quote_raw.price 与腾讯同日 [3] 精确一致，腾讯每行 [30] 与来源日期元数据一致；每个完整 TDX 价格向量在 25 个独立腾讯来源数据日中均唯一匹配，且该日等于按逐源采集时点及交易日历确定的最近已完成交易日。仅开放相同 TDX 响应批次的 quote_raw 子树，不推广到 quote_full、其他端点或财报/事件业务日期；未列入证据或原始文件/meta 哈希不同的批次继续保持日期未确认。"
     }
   ],
   "cross_source_value_witnesses": [

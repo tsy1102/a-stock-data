@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "evidence_type": "tdx_quote_depth_volume_semantics_audit",
+  "audit_date": "2026-11-26",
+  "capture_folder": "20261124",
+  "data_date": "20261124",
+  "source_capture_started_at": "2026-11-24 20:12:27",
+  "market_phase": "closed",
+  "tdx_received": 20,
+  "tencent_as_of_date": "20261124",
+  "tencent_row_dates_unique": [
+    "20261124"
+  ],
+  "target": {
+    "source": "TDX(双命名源)",
+    "runtime_source": "tdx",
+    "raw_path_prefix": "quote_raw",
+    "source_date_origin": "audited_batch_value_date_witness"
+  },
+  "witness": {
+    "source": "腾讯(qt.gtimg)",
+    "runtime_source": "tencent",
+    "row_value_indices": "[10,12,14,16,18] 买盘五档量; [20,22,24,26,28] 卖盘五档量",
+    "row_date_index": "[30]",
+    "registry_status": "verified",
+    "unit": "手"
+  },
+  "source_contract_context": {
+    "official_tdx_doc": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html",
+    "official_tdx_semantics": "get_market_snapshot_batch documents Buyv as five buy-side volumes and Sellv as five sell-side volumes; the official page does not state a unit.",
+    "decoder_package": "easy_tdx-1.20.8-py3-none-any.whl",
+    "decoder_package_sha256": "8bec61e2d8fa55801e8c22dad2a6f8c3ef91e9ce97ef5c395ebe299bcd40163f",
+    "decoder_mapping": "easy_tdx/commands/security_quotes.py maps bv1..bv5 to bid_vol1..bid_vol5 and av1..av5 to ask_vol1..ask_vol5; models/quote.py groups these under buy-side and sell-side five-level fields.",
+    "adapter_scope": "The pinned decoder explains the captured raw key names; it is not represented as an official TDX field table. The official TDX page establishes the field concept, while the complete captured cross-source sample verifies level order and observed unit."
+  },
+  "inputs": {
+    "tdx_raw_path": "docs/field_verification/20261124/raw_tdx.json",
+    "tdx_raw_sha256_lf": "dd634d8f35a32ac8be4a4074511c6bda1ba6d4c7c73dc4776d11d39da8497d52",
+    "tencent_raw_path": "docs/field_verification/20261124/raw_tencent.json",
+    "tencent_raw_sha256_lf": "3ec636eee220339d4ba2f578125dd6681c4284eba137d160a27e01d6cf0a45b9",
+    "meta_path": "docs/field_verification/20261124/meta.json",
+    "meta_sha256_lf": "7a8ce69af253f6c48c69a39b6d49104353cebee716584a3d0f82688ac2666f26",
+    "csv_path": "docs/field_verification/research/20261126_tdx_depth_volume_semantics_samples.csv",
+    "csv_sha256_lf": "2521850fe9e01e735532fd97f916e41a678419790d6dae40fc52f9465018081b"
+  },
+  "summary": {
+    "stock_count": 20,
+    "field_count": 10,
+    "field_sample_results": [
+      {
+        "tdx_code": "bid_vol1",
+        "runtime_path": "quote_raw.bid_vol1",
+        "tencent_code": "[10]",
+        "canonical": "bid1_vol",
+        "meaning": "买1档买盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 20,
+        "distinct_tdx_values": 18
+      },
+      {
+        "tdx_code": "ask_vol1",
+        "runtime_path": "quote_raw.ask_vol1",
+        "tencent_code": "[20]",
+        "canonical": "ask1_vol",
+        "meaning": "卖1档卖盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 19,
+        "distinct_tdx_values": 20
+      },
+      {
+        "tdx_code": "bid_vol2",
+        "runtime_path": "quote_raw.bid_vol2",
+        "tencent_code": "[12]",
+        "canonical": "bid2_vol",
+        "meaning": "买2档买盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 20,
+        "distinct_tdx_values": 20
+      },
+      {
+        "tdx_code": "ask_vol2",
+        "runtime_path": "quote_raw.ask_vol2",
+        "tencent_code": "[22]",
+        "canonical": "ask2_vol",
+        "meaning": "卖2档卖盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 19,
+        "distinct_tdx_values": 18
+      },
+      {
+        "tdx_code": "bid_vol3",
+        "runtime_path": "quote_raw.bid_vol3",
+        "tencent_code": "[14]",
+        "canonical": "bid3_vol",
+        "meaning": "买3档买盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 20,
+        "distinct_tdx_values": 20
+      },
+      {
+        "tdx_code": "ask_vol3",
+        "runtime_path": "quote_raw.ask_vol3",
+        "tencent_code": "[24]",
+        "canonical": "ask3_vol",
+        "meaning": "卖3档卖盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 19,
+        "distinct_tdx_values": 19
+      },
+      {
+        "tdx_code": "bid_vol4",
+        "runtime_path": "quote_raw.bid_vol4",
+        "tencent_code": "[16]",
+        "canonical": "bid4_vol",
+        "meaning": "买4档买盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 20,
+        "distinct_tdx_values": 18
+      },
+      {
+        "tdx_code": "ask_vol4",
+        "runtime_path": "quote_raw.ask_vol4",
+        "tencent_code": "[26]",
+        "canonical": "ask4_vol",
+        "meaning": "卖4档卖盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 19,
+        "distinct_tdx_values": 18
+      },
+      {
+        "tdx_code": "bid_vol5",
+        "runtime_path": "quote_raw.bid_vol5",
+        "tencent_code": "[18]",
+        "canonical": "bid5_vol",
+        "meaning": "买5档买盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 20,
+        "distinct_tdx_values": 19
+      },
+      {
+        "tdx_code": "ask_vol5",
+        "runtime_path": "quote_raw.ask_vol5",
+        "tencent_code": "[28]",
+        "canonical": "ask5_vol",
+        "meaning": "卖5档卖盘委托量",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "nonzero_pair_count": 19,
+        "distinct_tdx_values": 18
+      }
+    ],
+    "same_day_verified_tencent_pairs": true,
+    "cross_source_mapping_created": false,
+    "limitations": [
+      "The raw five-level field paths occur in only one retained TDX batch; this audit verifies source semantics and level-to-slot alignment, not a multi-day cross-source mapping.",
+      "The official TDX documentation does not declare volume units; the observed unit '手' follows exact value equality to the verified Tencent counterpart fields in this complete batch.",
+      "The capture is after close and source-date-qualified; this does not imply snapshot timestamps across providers are identical in future batches."
+    ]
+  }
+}

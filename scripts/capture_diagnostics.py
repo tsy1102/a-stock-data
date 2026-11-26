@@ -198,10 +198,13 @@ def _classify_capture_error(error: Any) -> tuple[str, str]:
     normalized = text.lower()
     attempts_match = re.search(r"\battempts?\s*[=:]\s*(\d+)", normalized)
     attempts = int(attempts_match.group(1)) if attempts_match else None
+    if "provider_cooldown" in normalized and attempts is not None and attempts > 0:
+        return "provider_cooldown_after_attempt", "client_attempted"
     suppressed = any(
         marker in normalized
         for marker in (
             "ip_banned",
+            "provider_cooldown",
             "circuit_open",
             "suppressed_after_failures",
             "blocked_until_manual_review",
@@ -278,6 +281,7 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
 
     phase_by_category = {
         "suppressed_before_request": "request_admission",
+        "provider_cooldown_after_attempt": "request",
         "rate_limited_response": "request",
         "http_response_failure": "request",
         "dns_resolution_failure": "dns_resolution",
@@ -288,6 +292,7 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
     }
     risk_by_category = {
         "suppressed_before_request": "circuit_breaker",
+        "provider_cooldown_after_attempt": "provider_cooldown",
         "rate_limited_response": "rate_limit",
         "http_response_failure": "provider_response",
         "dns_resolution_failure": "dns",
@@ -297,7 +302,11 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
         "other_failure": "unknown",
     }
     retryable_hint: Optional[bool]
-    if category in {"suppressed_before_request", "rate_limited_response"}:
+    if category in {
+        "suppressed_before_request",
+        "provider_cooldown_after_attempt",
+        "rate_limited_response",
+    }:
         retryable_hint = False
     elif category in {"dns_resolution_failure", "transport_failure"} or (
         status_code is not None and status_code >= 500

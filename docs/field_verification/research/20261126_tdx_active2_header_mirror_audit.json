@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "evidence_type": "same_source_exact_field_alias",
+  "reviewed_on": "2026-11-26",
+  "scope": {
+    "source": "TDX(双命名源)",
+    "data_date": "20261124",
+    "capture_folder": "20261124",
+    "raw_path": "stocks.*.quote_raw.active1 == stocks.*.quote_raw.active2",
+    "record_count": 20,
+    "exact_matches": 20,
+    "mismatches": 0,
+    "distinct_active1_values": 20,
+    "interpretation": "One complete 20-security legacy quote batch shows active2 as an exact per-security mirror of active1. This supports a same-source alias for the observed decoder path; it does not establish active1/active2 state-code meanings or multi-day protocol behavior."
+  },
+  "inputs": {
+    "docs/field_verification/20261124/raw_tdx.json": "ad5a5a5bbbaed4322b2f03e2de2391f205cb2c90f5203574638348b69ee1293c",
+    "docs/field_verification/20261124/meta.json": "01b70b731c686be722703dd6e198502c34178069436307e5ce26b637af02eaf4",
+    "docs/field_verification/research/20261126_tdx_fallback_quote_semantics_samples.csv": "2e62ad804da7ffc260e8843dc21f639f5c0b60e6a62ce1e440a48b660cd282ed"
+  },
+  "sample_path": "docs/field_verification/research/20261126_tdx_active2_header_mirror_audit.csv",
+  "sample_sha256_lf": "70fbe4d82bbcb414fd9528ad124ae062591123b942c11e70388f2efee49aacb9",
+  "limitations": [
+    "This is one complete 2026-11-24 batch, not a multi-day protocol study.",
+    "ELTDX documents active2 as an optional legacy tail field but do not independently name its semantic role; the mirror classification is empirical for this observed path.",
+    "The historical raw/meta do not explicitly record the adapter identity; fallback attribution remains inferred from row schema and adapter implementation.",
+    "A future captured counterexample must trigger review of this alias and its registry status."
+  ]
+}

@@ -411,7 +411,7 @@ def test_event_sources_in_one_data_folder_use_their_own_capture_dates(tmp_path):
     assert any("reports" in warning and "不在本轮自然日窗口" in warning for warning in warnings)
 
 
-def test_legacy_same_day_morning_capture_is_marked_intraday(tmp_path):
+def test_legacy_global_run_time_is_not_treated_as_source_capture_time(tmp_path):
     _write_capture(
         tmp_path,
         "20260928",
@@ -422,8 +422,9 @@ def test_legacy_same_day_morning_capture_is_marked_intraday(tmp_path):
     folders, _ = collision_dates.discover_capture_folders(str(tmp_path), _weekday)
     snapshots, warnings = collision_dates.select_snapshots(folders, checker=_weekday)
 
-    assert snapshots[0].phase == "intraday"
-    assert any("盘中快照" in warning for warning in warnings)
+    assert snapshots[0].phase == "unknown"
+    assert snapshots[0].captured_at is None
+    assert any("时段未知" in warning for warning in warnings)
 
 
 def test_unknown_market_phase_warns_and_is_not_inferred_closed(tmp_path):
@@ -470,6 +471,13 @@ def test_capture_time_overrides_conflicting_closed_phase_metadata(tmp_path):
             "capture_date": "20260928",
             "start": "2026-09-28 10:00:00",
             "market_phase": "closed",
+            "sources": {
+                "push2": {
+                    "source_capture_date": "20260928",
+                    "source_capture_started_at": "2026-09-28 10:00:00",
+                    "data_market_phase": "closed",
+                }
+            },
         },
         "push2",
         {"stocks": {"600000": {"data": {"f1": 1}}}},

@@ -70,6 +70,29 @@ def test_probe_marks_persisted_ban_as_suppressed_without_network_attempt(monkeyp
     assert len(calls) == 1
 
 
+def test_probe_classifies_provider_cooldown_as_local_guard(monkeypatch):
+    def request(_url, **kwargs):
+        kwargs["error_out"].update(
+            {
+                "kind": "provider_cooldown",
+                "domain": "push2delay.eastmoney.com",
+                "attempts": 1,
+                "cooldown_scope": "eastmoney_push2",
+                "cooldown_remaining_seconds": 300,
+            }
+        )
+        return None
+
+    monkeypatch.setattr(sc_network, "_quick_request", request)
+
+    result = check_em_health.probe(_spec())
+
+    assert result["state"] == "suppressed"
+    assert result["stage"] == "local_guard"
+    assert result["client_attempted"] is True
+    assert result["failure_kind"] == "provider_cooldown"
+
+
 def test_run_probes_stops_failed_risk_family_but_checks_independent_family(monkeypatch):
     specs = [
         check_em_health.ProbeSpec(

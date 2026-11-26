@@ -46,6 +46,15 @@ __all__ = [
 ]
 
 
+def _provider_cooldown_error(domain: str) -> Dict[str, Any]:
+    """Return structured local cooldown context for a skipped Eastmoney endpoint."""
+    from stock_common.sc_network import _record_em_cooldown_failure
+
+    error: Dict[str, Any] = {}
+    _record_em_cooldown_failure(error, domain=domain, attempt=0)
+    return error
+
+
 def collect_tencent(pool: list) -> dict:
     """腾讯 qt.gtimg 单股全字段(保存原始 split 数组 + 索引名说明)。"""
     from stock_common import _quick_request
@@ -88,11 +97,10 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
     V16.4.1 实测: 不指定 fields 时服务端仅返回 58 字段基础子集(缺 f162/f167 等估值字段),
     故此处显式请求全字段, 与主字典登记口径对齐, 采集不遗漏。2026-08-12 实测: push2 半恢复状态——
     连接级风控仍在,首次连接约 50%
-    概率 RemoteDisconnected(健康探测单次连接恰好成功)。V16.4.1 防封:
-    失败**不再重试**(重试叠加失败连接会触发封禁),失败即记 error。
-    V17.3.2 封禁规律对齐: 跨 33 采集日实证 push2 主域受扰率 80%、push2delay 镜像域可用率
-    ~93-97%(独立分组策略，仍共享东财全局节流), 故**优先走 push2delay 镜像域**(与运行时 _FFLOW_HOSTS / get_em_batch_quotes
-    一致策略), 主域仅作兜底; 两域字段同构(f1-f250)无损失。used_host 记录实际命中域便于排查。
+    概率 RemoteDisconnected(健康探测单次连接恰好成功)。失败不对同一请求自动重试；
+    DNS/TLS/超时与明确远端断连分开记录。push2delay 与主域是不同本地节奏组，但远端 IP
+    冷却共享，故**优先走 push2delay 镜像域**，主域只在没有共享冷却的端点级错误后作兜底；
+    两域字段同构(f1-f250)无损失。used_host 记录实际命中域便于排查。
     """
     EM_FULL_FIELDS = deps.em_full_fields
     _request_failure_summary = deps.request_failure_summary
@@ -103,12 +111,8 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         _em_is_banned,
     )  # V17.4.10 修复: _em_is_banned 定义在 sc_network, 未由 stock_common 包 __init__ 重导出
 
-    # V17.3.2 封禁规律对齐: 跨 33 采集日实证 push2 主域受扰率 80%、push2delay 镜像域
-    # 可用率 ~93-97%(独立分组策略，仍共享东财全局节流)。故**优先 push2delay 镜像域**,
-    # 仅当镜像域连续失败(罕见总封禁)才兜底试 push2 主域; 两域字段同构(f1-f250)无损失。
-    # V17.3.17 跨进程封禁共享: push2delay 与 push2 使用不同风险组 key；标记 push2delay
-    # 封禁后此处直接跳过镜像域省一次请求, 走 push2 兜底(用户指令: 全走 push2delay, 仅当其
-    # 被封再回退其他 push2 源)。
+    # 既有样本中 push2delay 比主域更稳定，因此优先 delay；二者仅本地节奏组不同，
+    # 明确 Push2 IP 冷却会共享并阻止主域兜底。端点级故障仍允许逐股回退。
     fields = EM_FULL_FIELDS  # f1-f250 显式全字段(与主字典口径对齐)
     delay_fail_streak = 0
     primary_fail_streak = 0
@@ -125,7 +129,7 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         delay_error: Dict[str, Any] = {}
         primary_error: Dict[str, Any] = {}
         delay_banned = delay_circuit_open or _em_is_banned(delay_domain)
-        # 首选 push2delay 分组；它仍受 Eastmoney 全局节流，封禁状态按该分组跨进程共享。
+        # 首选 push2delay；其本地节奏独立，但明确 Push2 IP 冷却与主域、push2ex 共享。
         if not delay_banned:
             try:
                 r = _quick_request(
@@ -161,7 +165,7 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
                 if delay_fail_streak >= 3:
                     delay_circuit_open = True
         elif _em_is_banned(delay_domain):
-            delay_error = {"kind": "ip_banned", "domain": delay_domain, "attempts": 0}
+            delay_error = _provider_cooldown_error(delay_domain)
         else:
             delay_error = {
                 "kind": "suppressed_after_failures",
@@ -206,15 +210,15 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
                     if primary_fail_streak >= 3:
                         primary_circuit_open = True
             else:
-                primary_error = {
-                    "kind": (
-                        "ip_banned"
-                        if _em_is_banned(primary_domain)
-                        else "suppressed_after_failures"
-                    ),
-                    "domain": primary_domain,
-                    "attempts": 0,
-                }
+                primary_error = (
+                    _provider_cooldown_error(primary_domain)
+                    if _em_is_banned(primary_domain)
+                    else {
+                        "kind": "suppressed_after_failures",
+                        "domain": primary_domain,
+                        "attempts": 0,
+                    }
+                )
         if r is None:
             out["stocks"][c] = {
                 "__error__": (
@@ -464,9 +468,9 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     走 push2delay 镜像域 clist/get(东财板块榜, 与 push2 主域内容一致、延迟 15min 无影响),
     覆盖 行业(m:90 t:2)/概念(t:3)/地域(t:1) 三类, 按 §12.8.6 登记字段全集抓取原始 f 字段
     (排名 + 今日/5日/10日 资金流)。
-    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**(单独分组节流,
-    规避 push2 主域 IP 级封禁——实测 push2/push2his/83.push2 同风控面常 20h 冷却封禁,
-    而 push2delay/push2ex 独立可用); push2delay 失败回退 push2 主域。
+    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**(单独本地节奏组,
+    但与 push2/push2his/编号域及 push2ex 共用上游 Push2 IP 冷却)。仅在未触发共享冷却、
+    且失败属于端点级或本地传输故障时回退 push2 主域。
     """
     _request_failure_summary = deps.request_failure_summary
     _request_is_rate_limited = deps.request_is_rate_limited
@@ -515,7 +519,7 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
                     delay_error.setdefault("kind", "suppressed_after_failures")
                     r = None
                 elif _em_is_banned(delay_domain):
-                    delay_error = {"kind": "ip_banned", "domain": delay_domain, "attempts": 0}
+                    delay_error = _provider_cooldown_error(delay_domain)
                     r = None
                 else:
                     r = _quick_request(
@@ -542,11 +546,7 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
                         primary_error.update({"domain": primary_domain, "attempts": 0})
                         primary_error.setdefault("kind", "suppressed_after_failures")
                     elif _em_is_banned(primary_domain):
-                        primary_error = {
-                            "kind": "ip_banned",
-                            "domain": primary_domain,
-                            "attempts": 0,
-                        }
+                        primary_error = _provider_cooldown_error(primary_domain)
                     else:
                         r = _quick_request(
                             "https://push2.eastmoney.com/api/qt/clist/get",
@@ -663,7 +663,7 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
                 delay_error.setdefault("kind", "suppressed_after_failures")
                 r = None
             elif _em_is_banned(delay_domain):
-                delay_error = {"kind": "ip_banned", "domain": delay_domain, "attempts": 0}
+                delay_error = _provider_cooldown_error(delay_domain)
                 r = None
             else:
                 r = _quick_request(
@@ -687,7 +687,7 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
                     primary_error.update({"domain": primary_domain, "attempts": 0})
                     primary_error.setdefault("kind", "suppressed_after_failures")
                 elif _em_is_banned(primary_domain):
-                    primary_error = {"kind": "ip_banned", "domain": primary_domain, "attempts": 0}
+                    primary_error = _provider_cooldown_error(primary_domain)
                 else:
                     r = _quick_request(
                         "https://push2.eastmoney.com/api/qt/slist/get",

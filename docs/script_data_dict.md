@@ -43,8 +43,8 @@
 | **L2 TDX TCP** | core/tdx_client(easy_tdx 适配) | 0x0010 金额**单位角**(O19 /10 得元); F10/boards/K线; **prefetch 命中时 canonical 跳过 TDX(V17.0)** |
 | **L3 腾讯** | sc_datasource `get_tencent_quote` / tdx_client `_tencent_batch_fallback`(60/批) | O21 平盘 `is not None` 不回退; [67]/[68]=52周高低(V17.0 实证); **tx75 正名=近180交易日涨跌幅(V17.0.7 证伪"主力净流入")→ 已改名 change_180td_pct 并删除主力兜底分支** |
 | **L3.5 新浪日K** | quotes.sina.cn `CN_MarketDataService.getKLineData`(V17.0.4 新增, mak `get_index_returns` 指数多周期收益兜底) | 域级限流已配(sc_network 150ms/5rps); 前复权, 与腾讯 ifzq `qfq` 实测一致(<0.01); **能力全集**: scale=5/15/30/60(分钟)/240(日)/1200(周)/7200(月), 日K字段 `day/open/high/low/close/volume`, 分钟级追加 `amount`——当前仅用 close 算区间收益, 其余字段按需取用; 同类已有接口: 新浪财报 `CompanyFinanceService.getFinanceReport2022`(sc_datasource) |
-| **L4 东财 push2delay** | sc_datasource `get_em_quote_full_delay`(push2delay 镜像域, 风控独立) | **V17.0 主力源**: f162 动态PE/f163 静态PE/f137(主力净)/f140/f141/f142/f143/f144/f145/f146(四档)/f149(小单净)/f174/f175 52周; ulist(f2/f3/f4/f5/f6/f7/f8/f9/f10/f11/f12/f13/f14/f15/f16/f17/f18/f19/f20/f21 行情, **估值字段返回 "-" 勿用**); 1.0rps 限流 |
-| **L5 东财 push2 主域** | sc_datasource `get_em_quote_full` | 风控最严最后手段; 当前 IP 封禁中自动跳过 |
+| **L4 东财 push2delay** | sc_datasource `get_em_quote_full_delay`(push2delay 镜像域；本地节奏组独立，Push2 IP 冷却共享) | **V17.0 主力源**: f162 动态PE/f163 静态PE/f137(主力净)/f140/f141/f142/f143/f144/f145/f146(四档)/f149(小单净)/f174/f175 52周; ulist(f2/f3/f4/f5/f6/f7/f8/f9/f10/f11/f12/f13/f14/f15/f16/f17/f18/f19/f20/f21 行情, **估值字段返回 "-" 勿用**); 1.0rps 限流 |
+| **L5 东财 push2 主域** | sc_datasource `get_em_quote_full` | 普通端点级故障时作为兜底；Push2 家族共享冷却期间自动跳过 |
 | **L6 东财 datacenter** | 龙虎榜/股东/北向/解禁/大宗(日期单引号) | 独有数据 |
 | **统一合约** | core/data_provider `get_canonical_stock_data` | sht/med/lng 主入口; **V17.0 补取**: push2delay 估值+资金流无条件补取(进程当天缓存 _PD_EXTRA_CACHE, 空结果不缓存) |
 

@@ -213,8 +213,9 @@ def normalize_runtime_field_code(alias: str, code: str) -> str:
     field names in ``finance_info`` and ``quote_raw``; the registry records
     those protocol names directly. The known ``quote_full.bid1_vol``,
     ``quote_full.ask1_vol``, ``quote_full.b_vol`` and ``quote_full.s_vol``
-    aliases are collapsed to their verified protocol identities. Other
-    ``quote_full`` paths remain intact because the registry contains
+    aliases are collapsed to their verified protocol identities. The
+    ``quote_full.rise_speed`` path is a direct projection of raw ``rise_speed``.
+    Other ``quote_full`` paths remain intact because the registry contains
     independent paths and derived values there. KPL capture preserves
     selected raw columns alongside named adapter fields, so those paths
     resolve to the same registered field identity.
@@ -229,6 +230,7 @@ def normalize_runtime_field_code(alias: str, code: str) -> str:
             "quote_full.ask1_vol": "ask1_vol",
             "quote_full.b_vol": "b_vol",
             "quote_full.s_vol": "s_vol",
+            "quote_full.rise_speed": "rise_speed",
         }
         if code in quote_full_aliases:
             return quote_full_aliases[code]

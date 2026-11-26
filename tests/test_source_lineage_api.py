@@ -198,6 +198,7 @@ def test_cctv_news_listing_is_not_mislabeled_as_a_mixed_wscn_source():
         ("tdx", "quote_full.ask1_vol", "ask1_vol"),
         ("tdx", "quote_full.b_vol", "b_vol"),
         ("tdx", "quote_full.s_vol", "s_vol"),
+        ("tdx", "quote_full.rise_speed", "rise_speed"),
         ("tdx", "quote_full.price", "quote_full.price"),
         ("tdx", "quote_full.amount_wan", "quote_full.amount_wan"),
         ("tdx", "quote_full.change_pct", "quote_full.change_pct"),

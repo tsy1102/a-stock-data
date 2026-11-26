@@ -1,0 +1,6 @@
+source,code_path,official_route_label,registry_status,object_key_count,string_value_count,official_route
+同花顺-fuyao,fund/companies/detail,基金公司详情接口路径,unverified,0,0,/api/fund/companies/detail
+同花顺-fuyao,fund/holders/top,基金前十大持有人接口路径,unverified,0,0,/api/fund/holders/top
+同花顺-fuyao,fund/managers/detail,基金经理详情接口路径,unverified,0,0,/api/fund/managers/detail
+同花顺-fuyao,fund/profile/detail,基金基本资料接口路径,unverified,0,0,/api/fund/profile/detail
+同花顺-fuyao,fund/performance/nav,基金净值接口路径,unverified,0,0,/api/fund/performance/nav

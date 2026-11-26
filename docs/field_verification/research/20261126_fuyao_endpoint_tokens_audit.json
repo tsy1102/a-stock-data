@@ -1,0 +1,215 @@
+{
+  "audit_date": "2026-11-26",
+  "source": "同花顺-fuyao",
+  "retention_floor": "2026-10-15",
+  "capture_files_found": 25,
+  "qualified_batches": 25,
+  "excluded_batches": [],
+  "stock_records_scanned": 500,
+  "field_identity_snapshots": [
+    {
+      "source": "同花顺-fuyao",
+      "code_path": "fund/companies/detail",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "fund/companies/detail",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code_path": "fund/holders/top",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "fund/holders/top",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code_path": "fund/managers/detail",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "fund/managers/detail",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code_path": "fund/profile/detail",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "fund/profile/detail",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code_path": "fund/performance/nav",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "fund/performance/nav",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    }
+  ],
+  "token_counts": {
+    "fund/companies/detail": {
+      "object_key_count": 0,
+      "string_value_count": 0,
+      "object_key_parents": {},
+      "string_value_parents": {}
+    },
+    "fund/holders/top": {
+      "object_key_count": 0,
+      "string_value_count": 0,
+      "object_key_parents": {},
+      "string_value_parents": {}
+    },
+    "fund/managers/detail": {
+      "object_key_count": 0,
+      "string_value_count": 0,
+      "object_key_parents": {},
+      "string_value_parents": {}
+    },
+    "fund/profile/detail": {
+      "object_key_count": 0,
+      "string_value_count": 0,
+      "object_key_parents": {},
+      "string_value_parents": {}
+    },
+    "fund/performance/nav": {
+      "object_key_count": 0,
+      "string_value_count": 0,
+      "object_key_parents": {},
+      "string_value_parents": {}
+    }
+  },
+  "manifest": "docs/field_verification/research/20261126_fuyao_endpoint_tokens_manifest.csv",
+  "audit_csv": "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.csv"
+}

@@ -11,7 +11,7 @@
       "candidate": 1,
       "collector_output_container": 14,
       "conflict": 5,
-      "disproved": 193,
+      "disproved": 203,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -19,19 +19,19 @@
       "manual_semantic_retraction": 4,
       "matched": 732,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 21,
+      "not_field_schema_token": 31,
       "official_contract": 31,
       "project_derived_capture_output": 28,
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 403,
+      "registry_status_only_single_source": 393,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 791,
+      "unverified": 781,
       "verified": 1871,
       "verified_by_empirical_addendum": 285,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -22530,14 +22530,14 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -22551,14 +22551,14 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -22572,14 +22572,14 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -22614,14 +22614,14 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -22635,14 +22635,14 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -248773,19 +248773,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
+      "sections": [
+        "2026-11-26 Fuyao endpoint-route tokens are not response fields"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/companies/detail",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -248801,6 +248804,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fund/companies/detail",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/companies/detail",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.json",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺当前官方 API 全量文档将该路径明确列作 REST 端点 `/api/fund/companies/detail`，而非响应对象字段。保留期内 25 个 Fuyao 成功归档批次、500 条股票记录的完整 raw JSON 树中，该字符串作为对象键和字符串值均出现 0 次；项目字段采集输出中没有该端点路径。仅排除此端点路由字符串作为字段身份，不推断该端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -248811,19 +248863,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
+      "sections": [
+        "2026-11-26 Fuyao endpoint-route tokens are not response fields"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/holders/top",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -248839,6 +248894,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fund/holders/top",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/holders/top",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.json",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺当前官方 API 全量文档将该路径明确列作 REST 端点 `/api/fund/holders/top`，而非响应对象字段。保留期内 25 个 Fuyao 成功归档批次、500 条股票记录的完整 raw JSON 树中，该字符串作为对象键和字符串值均出现 0 次；项目字段采集输出中没有该端点路径。仅排除此端点路由字符串作为字段身份，不推断该端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -248849,19 +248953,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
+      "sections": [
+        "2026-11-26 Fuyao endpoint-route tokens are not response fields"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/managers/detail",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -248877,6 +248984,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fund/managers/detail",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/managers/detail",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.json",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺当前官方 API 全量文档将该路径明确列作 REST 端点 `/api/fund/managers/detail`，而非响应对象字段。保留期内 25 个 Fuyao 成功归档批次、500 条股票记录的完整 raw JSON 树中，该字符串作为对象键和字符串值均出现 0 次；项目字段采集输出中没有该端点路径。仅排除此端点路由字符串作为字段身份，不推断该端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -248925,19 +249081,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
+      "sections": [
+        "2026-11-26 Fuyao endpoint-route tokens are not response fields"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/performance/nav",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -248953,6 +249112,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fund/performance/nav",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/performance/nav",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.json",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺当前官方 API 全量文档将该路径明确列作 REST 端点 `/api/fund/performance/nav`，而非响应对象字段。保留期内 25 个 Fuyao 成功归档批次、500 条股票记录的完整 raw JSON 树中，该字符串作为对象键和字符串值均出现 0 次；项目字段采集输出中没有该端点路径。仅排除此端点路由字符串作为字段身份，不推断该端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -248963,19 +249171,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-26 Fuyao endpoint-route tokens are not response fields",
+      "sections": [
+        "2026-11-26 Fuyao endpoint-route tokens are not response fields"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/profile/detail",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -248991,6 +249202,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fund/profile/detail",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-endpoint-route-nonfield-20261126:同花顺-fuyao::fund/profile/detail",
+        "decision": "disproved",
+        "decision_date": "2026-11-26",
+        "decision_note": "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261126_fuyao_endpoint_routes_not_fields.md",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_manifest.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.csv",
+          "docs/field_verification/research/20261126_fuyao_endpoint_tokens_audit.json",
+          "stock_common/sc_fuyao.py",
+          "scripts/capture_verified_collectors.py"
+        ],
+        "reason": "同花顺当前官方 API 全量文档将该路径明确列作 REST 端点 `/api/fund/profile/detail`，而非响应对象字段。保留期内 25 个 Fuyao 成功归档批次、500 条股票记录的完整 raw JSON 树中，该字符串作为对象键和字符串值均出现 0 次；项目字段采集输出中没有该端点路径。仅排除此端点路由字符串作为字段身份，不推断该端点响应中的业务字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

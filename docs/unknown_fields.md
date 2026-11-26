@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2843；日常来源路径 2699：unverified 676、candidate 1、conflict 5、disproved 193；历史来源路径 144。
+> 注册字段路径 2843；日常来源路径 2699：unverified 675、candidate 1、conflict 5、disproved 193；历史来源路径 144。
 > 另有 139 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 548 |
+| 含义栏为空/占位 | 547 |
 | 含义栏有文本（仍未验证） | 128 |
 
 ### 历史状态证据的解析结果
@@ -25,7 +25,7 @@
 | `aggregate_status_scope_unresolved` | 223 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 30 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 325 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 324 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 41 | 缺少可用的历史状态记录 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（5）
@@ -44,7 +44,7 @@
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) | `f152` | f152 | — | — | 含义栏为空/占位 | status_missing | 12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）；2026-11-14 Eastmoney 报价精度关系撤回 |
 
-## 三、待破解字段（676）
+## 三、待破解字段（675）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -98,7 +98,6 @@
 | TDX-eltdx(适配层) | `unknown_tail_raw` | unknown_tail_raw | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `value` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | TDX-eltdx(适配层) | `volume` | volume | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
-| TDX-eltdx(适配层) | `volume_raw` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | ZHB-tipinfo | `[17]` | [17] | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行) |
 | ZHB-tipinfo | `[18]` | [18] | 恒空占位符 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行) |
 | reports | `ACCUM_AMOUNT` | ACCUM_AMOUNT | 累计成交额 | — | 含义栏有文本（仍未验证） | matched | 12.9.2 其他接口实测发现 |

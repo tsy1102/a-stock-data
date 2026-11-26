@@ -824,11 +824,13 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # count is the validator's active source-contract projection. The
     # CNINFO announcement date/title plus ID/attachment paths add four entries.
     # The 2026-11-26 ELTDX realtime_rank batches add five state/time/amount paths
-    # and three scaled raw metric paths from CategoryQuoteRecord.
+    # and three scaled raw metric paths from CategoryQuoteRecord. The same-day
+    # quote and Kline audits add price_delta_raw and volume_raw contracts.
     # The active projection counts only additions outside the historical
     # baseline. Contract actions on baseline rows are still validated below,
     # but are not counted as addenda.
-    assert len(pairs) == 258
+    assert len(pairs) == 259
+    assert ("TDX-eltdx(适配层)", "volume_raw") in pairs
     assert {
         code
         for source, code in pairs

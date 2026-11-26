@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-26",
+  "decisions": [
+    {
+      "id": "20261126-tdx-eltdx-kline-volume-raw",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "volume_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "volume_raw",
+      "meaning": "ELTDX KlineBar 中成交量的 compact-float 协议原始编码值。它与解码后的 volume_wire_value 及按品种换算的 volume_lots 是不同的模型字段。此结论仅适用于项目当前采集的 kline_day 路径，不解释 compact-float 位级解码算法。",
+      "unit": "协议原始编码值（非直接计量单位）",
+      "rationale": "项目 requirements.txt 固定 eltdx==3.3.2。该版本 7709 K线周期线文档明确区分 KlineBar.volume_raw（成交量 compact-float 原始值）、volume_wire_value（成交量 wire 解码值）和 volume_lots（按手计的成交量），并按 A 股与可转债类别规定 volume_lots 的不同转换口径。项目 scripts/capture_tcp_collectors.py::collect_eltdx 调用 client.bars.get(ec, period=\"day\", count=5, include_raw=True)，将 KlineSeries.bars 中的 dataclass 原样序列化到 stocks[*].kline_day[*]。保留边界 scripts/capture_retention.py::MIN_CAPTURE_DATE（2026-10-15）之后，审计 24 个采集批次、20 只证券、2,400 条 KlineBar 观测，覆盖 680 个不同证券/来源 bar_time 键及 36 个 bar 日期；每行均同时包含 volume_raw、volume_wire_value 和 volume_lots。重复观测中这三个成交量字段均未出现不同取值；record_hex 在 459 个重复键中有变化，因此重复行只用于路径与字段共现核验，不作为独立样本累加，也不据此反推解码公式。逐行记录及对应 raw_eltdx.json 哈希见 docs/field_verification/research/20261126_eltdx_volume_raw_audit.csv，规范 LF SHA-256 为 1594a9f33c990b9eb9a39ff5f4daff42472d47faadbab81088f3bb21df4b237d。确认其为成交量原始协议编码字段；不把它标为股或手，不声称已破解 compact-float 位级算法，也不建立跨来源映射。",
+      "source_contract": {
+        "authority": "项目固定 ELTDX v3.3.2 KlineBar / 7709 K线周期线客户端字段契约",
+        "revision": "eltdx==3.3.2（requirements.txt 固定版本；tag commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03）",
+        "path": "client.bars.get(code, period=\"day\", include_raw=True) -> KlineSeries.bars[*].volume_raw",
+        "locator": "7709-K线周期线.md §解析字段：KlineBar.volume_raw 为成交量 compact-float 原始值，volume_wire_value 为 wire 解码值，volume_lots 为手数；§解码口径列明按证券类别换算 volume_lots",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-K%E7%BA%BF%E5%91%A8%E6%9C%9F%E7%BA%BF.md"
+      }
+    }
+  ]
+}

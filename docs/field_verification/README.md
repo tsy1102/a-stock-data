@@ -16,6 +16,8 @@
 
 ## 近期裁决与研究记录
 
+- [Fuyao 深层端点路由误登记路径审计（5 项）](adjudications/20261127_fuyao_nested_route_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_nested_route_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_nested_route_token_audit.csv)：官方目录将 5 个精确身份对应到基金诊断、持有人、标的检索/目录及募集 REST 端点；500 条记录的完整 raw 树中每个 token 的精确对象键/字符串值均为 0 次。仅排除路由尾段，不推断响应业务字段；未验证路径由 644 降至 639，状态冲突仍为 5。
+
 - [Fuyao 接口路由 token 误登记路径审计（8 项）](adjudications/20261127_fuyao_route_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_route_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_route_token_audit.csv)：官方完整目录将 8 项精确身份映射为 REST 路由；25 个保留批次、500 条记录中完整 raw 树的精确对象键/字符串值均为 0 次。仅排除路由 token，不推断响应字段；未验证路径由 652 降至 644，冲突仍为 5。
 
 - [Fuyao `turnover_ratio_pct` 换手率字段定案](adjudications/20261127_fuyao_turnover_ratio_pct.md)、[结构化裁决](adjudications/20261127_fuyao_turnover_ratio_pct.json)、[官方契约摘录](research/20261127_fuyao_turnover_ratio_pct_official_excerpt.md)及[25 批逐批审计](research/20261127_fuyao_turnover_ratio_pct_samples.csv)：官方完整契约在跌停池、炸板池及基金快照端点均将该键定义为换手率百分数原值；本项目留存样本覆盖前两个端点，分别有 509、740 个非空数值，均无空值或非数值。因采集元数据未确认这两个端点的来源日期，样本仅支持路径/结构审计，不用于碰撞。主字典未验证路径由 653 降至 652，状态冲突仍为 5；无跨源映射。

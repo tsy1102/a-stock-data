@@ -1418,6 +1418,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_06"),
         ("市场源(market_sources)", "col_07"),
         ("市场源(market_sources)", "col_08"),
+        ("市场源(market_sources)", "institution_add"),
+        ("市场源(market_sources)", "col_14"),
         ("市场源(market_sources)", "strength"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
@@ -1505,6 +1507,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "col_06",
         "col_07",
         "col_08",
+        "institution_add",
+        "col_14",
     }
     expected_kpl_paths = {
         "strength": "kpl_plate_strength.[*].strength",
@@ -1552,8 +1556,28 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             }
         ]
 
+    for code, path in {
+        "institution_add": "kpl_plate_strength.[*].institution_add",
+        "col_14": "kpl_plate_strength.[*].raw_columns.col_14",
+    }.items():
+        row = kpl_strength_fields[code]
+        assert row["canonical"] == "kpl_sector_institution_position_change_amount"
+        assert row["unit"] == ""
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_file"] == (
+            "adjudications/20261126_kpl_institution_add_semantics.md"
+        )
+        assert row["status_evidence"]["sample"]["comparison_count"] == 460
+        assert row["status_evidence"]["sample"]["matched_count"] == 460
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261016/raw_market_sources.json",
+                "path": path,
+            }
+        ]
+
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 27
+    assert len(unverified) == 25
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

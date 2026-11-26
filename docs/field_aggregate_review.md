@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 188 个 code；聚合定义不完整 153 个 code；疑似合并文本 779 条逐源记录。
+> 聚合歧义 188 个 code；聚合定义不完整 153 个 code；疑似合并文本 781 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3972,10 +3972,12 @@
 | 市场源(market_sources) | `col_06` | kpl_sector_main_net | 开盘啦精选板块主力净额的原始列别名；在该接口中为响应数组 row[6]，并逐值映射到同记录 main_inflow。底层金额单位未确认。 | `verified` |
 | 市场源(market_sources) | `col_07` | kpl_sector_main_buy | 开盘啦精选板块主力买入项的原始列别名；在该接口中为响应数组 row[7]，逐值映射到同记录 main_buy。单位未确认。 | `verified` |
 | 市场源(market_sources) | `col_08` | kpl_sector_main_sell | 开盘啦精选板块主力卖出项的原始列别名；在该接口中为响应数组 row[8]，逐值映射到同记录 main_sell。单位未确认。 | `verified` |
+| 市场源(market_sources) | `col_14` | kpl_sector_institution_position_change_amount | 开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。 | `verified` |
 | 市场源(market_sources) | `dt` | zt / dt | 涨停 / 跌停总数 | `unverified` |
 | 市场源(market_sources) | `fall_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
 | 市场源(market_sources) | `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 市场源(market_sources) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
+| 市场源(market_sources) | `institution_add` | kpl_sector_institution_position_change_amount | 开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。 | `verified` |
 | 市场源(market_sources) | `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | `verified` |
 | 市场源(market_sources) | `main_buy` | kpl_sector_main_buy | 开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。 | `verified` |
 | 市场源(market_sources) | `main_inflow` | kpl_sector_main_net | 开盘啦精选板块实时排名主力净额；正值表示净流入，负值表示净流出。底层金额单位未确认。 | `verified` |

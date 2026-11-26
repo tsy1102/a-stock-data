@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy_version": "2026-11-23-hshare-field-temporality",
+  "policy_version": "2026-11-26-kpl-institution-add-periodicity",
   "default_class": "unclassified",
   "classes": {
     "intraday_sensitive": "盘中或每日变化的敏感行情字段；L1 必须有明确来源日期且样本阶段已收盘。",
@@ -558,6 +558,20 @@
       "class": "intraday_sensitive",
       "registry_status": "verified",
       "reason": "H 股当日涨跌幅，盘中会变化；收盘后按当日最新价 f186 与前收 f185 计算。观测日由同一 ulist 证券行的 f124/f297 日期锚确认。"
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "institution_add",
+      "class": "periodic_or_event",
+      "registry_status": "verified",
+      "reason": "开盘啦官方产品资料将该指标作为精选板块的季度机构增减仓金额，并说明财报覆盖周期；当前 kpl_plate_strength 响应没有具体报告期或端点来源日期，不能以运行日、目录目标日或其他 KPL 子接口日期代替。在报告期/业务日期可确认前，不作为跨报告期正式碰撞证据。"
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "col_14",
+      "class": "periodic_or_event",
+      "registry_status": "verified",
+      "reason": "开盘啦官方产品资料将该指标作为精选板块的季度机构增减仓金额，并说明财报覆盖周期；当前 kpl_plate_strength 响应没有具体报告期或端点来源日期，不能以运行日、目录目标日或其他 KPL 子接口日期代替。在报告期/业务日期可确认前，不作为跨报告期正式碰撞证据。"
     }
   ],
   "row_timestamp_witnesses": [

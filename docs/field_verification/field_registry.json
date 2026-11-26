@@ -24,16 +24,16 @@
       "project_derived_capture_output": 28,
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
-      "reference_status_missing": 30,
+      "reference_status_missing": 28,
       "registry_status_only_single_source": 403,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 793,
-      "verified": 1851,
-      "verified_by_empirical_addendum": 283,
+      "unverified": 791,
+      "verified": 1853,
+      "verified_by_empirical_addendum": 285,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
       "verified_by_source_contract": 663
@@ -11975,20 +11975,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决",
+      "canonical": "kpl_sector_institution_position_change_amount",
+      "meaning": "开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "col_15",
@@ -24331,20 +24328,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决",
+      "canonical": "kpl_sector_institution_position_change_amount",
+      "meaning": "开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "int",
@@ -49816,6 +49810,9 @@
     ],
     "volume_raw": [
       "TDX-eltdx"
+    ],
+    "kpl_sector_institution_position_change_amount": [
+      "市场源(market_sources)"
     ]
   },
   "mappings": [
@@ -268258,21 +268255,78 @@
       "code": "col_14",
       "identity": "市场源(market_sources)::col_14",
       "path": "col_14",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_sector_institution_position_change_amount",
+      "meaning": "开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "section": "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决",
+      "sections": [
+        "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261126-market-sources-col14-kpl-institution-add"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261126_kpl_institution_add_semantics.md",
+        "evidence_sha256": "5b884310bc49fa08d12979085aa641aa156e360965f7b13cc940fb7ab417a478",
+        "sample": {
+          "scope": "保留边界 2026-10-15 之后；24 个含 raw/meta 的采集目录中，2026-10-15 无板块行，其余 23 个归档采集批次共 460 条 kpl_plate_strength 记录；market_sources.kpl_plate_strength.[*].raw_columns.col_14 与同条 institution_add、__raw_row__[14] 比较。无端点级来源日期或报告期，采集批次不按独立行情日计数。",
+          "comparison_count": 460,
+          "matched_count": 460,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 460,
+          "stock_count": 126
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决",
+          "canonical": "kpl_sector_institution_position_change_amount",
+          "meaning": "开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-26",
+          "status": "verified",
+          "adjudication_id": "20261126-market-sources-col14-kpl-institution-add",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261126_kpl_institution_add_semantics.md",
+          "evidence_sha256": "5b884310bc49fa08d12979085aa641aa156e360965f7b13cc940fb7ab417a478",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_institution_position_change_amount",
+              "meaning": "开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "保留边界 2026-10-15 之后；24 个含 raw/meta 的采集目录中，2026-10-15 无板块行，其余 23 个归档采集批次共 460 条 kpl_plate_strength 记录；market_sources.kpl_plate_strength.[*].raw_columns.col_14 与同条 institution_add、__raw_row__[14] 比较。无端点级来源日期或报告期，采集批次不按独立行情日计数。",
+            "comparison_count": 460,
+            "matched_count": 460,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 460,
+            "stock_count": 126
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -268280,6 +268334,51 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_plate_strength.[*].raw_columns.col_14"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261126-market-sources-col14-kpl-institution-add",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_kpl_institution_add_semantics.json",
+          "evidence_file": "adjudications/20261126_kpl_institution_add_semantics.md",
+          "evidence_sha256": "5b884310bc49fa08d12979085aa641aa156e360965f7b13cc940fb7ab417a478",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_institution_position_change_amount",
+              "meaning": "开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "注册表 capture_evidence 将精确身份 market_sources::col_14 指向 kpl_plate_strength.[*].raw_columns.col_14。项目适配器由同一原始 row[14] 生成 institution_add；460 条保留期记录中，raw_columns.col_14、__raw_row__[14] 与 institution_add 全部相等。开盘啦官方产品说明支持精选板块季度机构增减仓金额的角色，第三方接口逆向资料仅作为 row[14] 位置的次级线索。结论不推广到其他接口中同名列，也不建立跨源映射。",
+          "sample": {
+            "scope": "保留边界 2026-10-15 之后；24 个含 raw/meta 的采集目录中，2026-10-15 无板块行，其余 23 个归档采集批次共 460 条 kpl_plate_strength 记录；market_sources.kpl_plate_strength.[*].raw_columns.col_14 与同条 institution_add、__raw_row__[14] 比较。无端点级来源日期或报告期，采集批次不按独立行情日计数。",
+            "comparison_count": 460,
+            "matched_count": 460,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 460,
+            "stock_count": 126
+          }
         }
       ]
     },
@@ -269359,21 +269458,78 @@
       "code": "institution_add",
       "identity": "市场源(market_sources)::institution_add",
       "path": "institution_add",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_sector_institution_position_change_amount",
+      "meaning": "开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "section": "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决",
+      "sections": [
+        "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261126-market-sources-institution-add"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261126_kpl_institution_add_semantics.md",
+        "evidence_sha256": "5b884310bc49fa08d12979085aa641aa156e360965f7b13cc940fb7ab417a478",
+        "sample": {
+          "scope": "保留边界 2026-10-15 之后；24 个含 raw/meta 的采集目录中，2026-10-15 无板块行，其余 23 个归档采集批次共 460 条 kpl_plate_strength 记录；institution_add 与同记录 raw_columns.col_14、__raw_row__[14] 比较。market_sources 汇总状态有 1 个 partial 批次，错误路径为 kpl_sentiment.__error__，目标路径无错误行。无端点级来源日期或报告期，采集批次不按独立行情日计数。",
+          "comparison_count": 460,
+          "matched_count": 460,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 460,
+          "stock_count": 126
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-26 KPL 精选板块 institution_add 来源内语义裁决",
+          "canonical": "kpl_sector_institution_position_change_amount",
+          "meaning": "开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-26",
+          "status": "verified",
+          "adjudication_id": "20261126-market-sources-institution-add",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261126_kpl_institution_add_semantics.md",
+          "evidence_sha256": "5b884310bc49fa08d12979085aa641aa156e360965f7b13cc940fb7ab417a478",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_institution_position_change_amount",
+              "meaning": "开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "保留边界 2026-10-15 之后；24 个含 raw/meta 的采集目录中，2026-10-15 无板块行，其余 23 个归档采集批次共 460 条 kpl_plate_strength 记录；institution_add 与同记录 raw_columns.col_14、__raw_row__[14] 比较。market_sources 汇总状态有 1 个 partial 批次，错误路径为 kpl_sentiment.__error__，目标路径无错误行。无端点级来源日期或报告期，采集批次不按独立行情日计数。",
+            "comparison_count": 460,
+            "matched_count": 460,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 460,
+            "stock_count": 126
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -269381,6 +269537,51 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_plate_strength.[*].institution_add"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261126-market-sources-institution-add",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-26",
+          "decision_file": "adjudications/20261126_kpl_institution_add_semantics.json",
+          "evidence_file": "adjudications/20261126_kpl_institution_add_semantics.md",
+          "evidence_sha256": "5b884310bc49fa08d12979085aa641aa156e360965f7b13cc940fb7ab417a478",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_institution_position_change_amount",
+              "meaning": "开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "开盘啦官网产品文章明确按季度报告比较精选板块的机构增仓/减仓金额，并说明各报告期数据的预计覆盖时间；该证据定义的是产品语义而非原始 API 字段契约。公开第三方接口逆向资料把与项目相同的 RealRankingInfo/ZhiShuRanking/ZSType=7 行位置 14 标注为机构增仓，仅作次级路径线索。项目适配器将 row[14] 写入 institution_add，且 460 条保留期原始记录均与同条 raw_columns.col_14 和 __raw_row__[14] 完全相等。目标路径只限定于 KPL 精选板块子树；不依据采集目录或另一 KPL 子接口日期推断报告期，也不填写未经校准的单位。",
+          "sample": {
+            "scope": "保留边界 2026-10-15 之后；24 个含 raw/meta 的采集目录中，2026-10-15 无板块行，其余 23 个归档采集批次共 460 条 kpl_plate_strength 记录；institution_add 与同记录 raw_columns.col_14、__raw_row__[14] 比较。market_sources 汇总状态有 1 个 partial 批次，错误路径为 kpl_sentiment.__error__，目标路径无错误行。无端点级来源日期或报告期，采集批次不按独立行情日计数。",
+            "comparison_count": 460,
+            "matched_count": 460,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 460,
+            "stock_count": 126
+          }
         }
       ]
     },

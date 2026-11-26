@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-27",
+  "retention_floor": "20261015",
+  "source": "沪深交易所",
+  "runtime_source": "sse_e_interaction",
+  "scope": "raw_sse_e_interaction.json in retained dated capture folders",
+  "directories_with_raw": 25,
+  "data_date_range": [
+    "20261015",
+    "20261126"
+  ],
+  "row_occurrences": 252,
+  "unique_item_ids_across_archive": 242,
+  "nonempty_field_counts": {
+    "asker": 252,
+    "question": 252,
+    "question_time": 252,
+    "answer": 252,
+    "answer_time": 252
+  },
+  "missing_or_blank_field_counts": {},
+  "daily": [
+    {
+      "data_date": "20261015",
+      "raw_sha256": "7ea933007c847df7c0061b9179d90969287ef9e0186576de27182dcca55d7ca2",
+      "row_occurrences": 12,
+      "unique_item_ids": 12,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 2
+      },
+      "nonempty_fields": {
+        "asker": 12,
+        "question": 12,
+        "question_time": 12,
+        "answer": 12,
+        "answer_time": 12
+      }
+    },
+    {
+      "data_date": "20261016",
+      "raw_sha256": "15ed939da9ec1aa74ef6293bf03620c6ffb49965776701ef2d1c75920b6561ee",
+      "row_occurrences": 2,
+      "unique_item_ids": 2,
+      "scope_counts": {
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 2
+      },
+      "nonempty_fields": {
+        "asker": 2,
+        "question": 2,
+        "question_time": 2,
+        "answer": 2,
+        "answer_time": 2
+      }
+    },
+    {
+      "data_date": "20261019",
+      "raw_sha256": "c5a2c5a0607506e804152bd83c366e994c33c23099c3650051d7bc04af59349e",
+      "row_occurrences": 12,
+      "unique_item_ids": 12,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 2
+      },
+      "nonempty_fields": {
+        "asker": 12,
+        "question": 12,
+        "question_time": 12,
+        "answer": 12,
+        "answer_time": 12
+      }
+    },
+    {
+      "data_date": "20261020",
+      "raw_sha256": "e8010327eeb8b0337387d4c33b7b7daea6628e1ee038056daf2feafd1f80856e",
+      "row_occurrences": 12,
+      "unique_item_ids": 12,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 2
+      },
+      "nonempty_fields": {
+        "asker": 12,
+        "question": 12,
+        "question_time": 12,
+        "answer": 12,
+        "answer_time": 12
+      }
+    },
+    {
+      "data_date": "20261021",
+      "raw_sha256": "669322b376fd1b1ca35cc48fd7846eb9114ff8392c3aabad7943d835d893876c",
+      "row_occurrences": 12,
+      "unique_item_ids": 12,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 2
+      },
+      "nonempty_fields": {
+        "asker": 12,
+        "question": 12,
+        "question_time": 12,
+        "answer": 12,
+        "answer_time": 12
+      }
+    },
+    {
+      "data_date": "20261023",
+      "raw_sha256": "7eacf803759dbd2d86779cf265963e2e7e849f17e4e80219aa97c2b86797b2f7",
+      "row_occurrences": 12,
+      "unique_item_ids": 12,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 2
+      },
+      "nonempty_fields": {
+        "asker": 12,
+        "question": 12,
+        "question_time": 12,
+        "answer": 12,
+        "answer_time": 12
+      }
+    },
+    {
+      "data_date": "20261026",
+      "raw_sha256": "283016bc4cd2f8d6c3433de0d668e6fa3dc143a112287812ec2d701230705f2b",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261028",
+      "raw_sha256": "802fd597774b1ccadca191e69225b7352fa730dcf34c3a03c289e15436889651",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261029",
+      "raw_sha256": "68054e69b40ec8b8a9f305d083b241778b5f75e839690d7b5434909b2f18ebb9",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261030",
+      "raw_sha256": "1a9356ccf26bcda07f7fa0dedbdcb3ebffad817676a36c22f55cb07bf7c31697",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261102",
+      "raw_sha256": "7da76bc060e3ab8989f6dd89fb74ae466cee0509b26f8c947b04ea7cf636a40e",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261103",
+      "raw_sha256": "c914d71e94e2b16582d13e07a1d8b551f19840b6bb5147af755b8b9054f4c6c4",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261104",
+      "raw_sha256": "6e9090a4d34ed4f35493d61f18cb922ccfce095881c7b894038eb29ca6cb1a18",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261105",
+      "raw_sha256": "1951b8f928f3b9f7a253c0139befde5baad0c6a84621e705413bd967635fed89",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261106",
+      "raw_sha256": "6dbf073c6bbcf1a969ef6d266a5b2a5704b3733aa2d4e42c49dbdb58c00d78c6",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261109",
+      "raw_sha256": "b4a8c5fbddd58aa87bdf3c304b6bf7314132060aa8131827fe71c502d73be5c7",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261110",
+      "raw_sha256": "6e8831e5a19405110f666d2e61e877e8ae496d6893d9100b33836e3f8c60ae84",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261112",
+      "raw_sha256": "6dbfd48a43ed8e157ea53b25902f1b3e8cc0c3112f4dd2c9b89cacd8529dc291",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261116",
+      "raw_sha256": "ed7c5ff014d68e521a787f36ab5ab8f0e692e4a7acbcbc0dd52a5acf64960807",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261117",
+      "raw_sha256": "6f3a0e81abeb01cc6df26f4029cf5d7f8733c63a0c21ef76765c40c0214e8ff7",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261118",
+      "raw_sha256": "2865cf9ea66df55198169fe7bb03f0f771a0fa5d54088c5072bb4dae78962653",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261119",
+      "raw_sha256": "7ff851ce6edfd57324dda3a0fd2bdeac362ec83636d180edf68b0094b4cb4387",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261124",
+      "raw_sha256": "9cb26fcccd588acaa3efed7103304f4a814870671542a9df5eac1deb629c2791",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261125",
+      "raw_sha256": "af868356dab4dc75225169d0b71b2e30749b0dd692a350a3e932712213b1c9b6",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    },
+    {
+      "data_date": "20261126",
+      "raw_sha256": "4c9094d5832d0e17cf7714cb4086688f40ba75d87844a112a878a3073fe38e27",
+      "row_occurrences": 10,
+      "unique_item_ids": 10,
+      "scope_counts": {
+        "market": 10,
+        "stocks.600309": 0,
+        "stocks.600519": 0,
+        "stocks.601288": 0
+      },
+      "nonempty_fields": {
+        "asker": 10,
+        "question": 10,
+        "question_time": 10,
+        "answer": 10,
+        "answer_time": 10
+      }
+    }
+  ],
+  "target_rows": {
+    "20261126:market:1803865": {
+      "data_date": "20261126",
+      "scope": "market",
+      "row_index": 0,
+      "id": "1803865",
+      "code": "603615",
+      "name": "茶花股份",
+      "asker_sha256": "01ab41f705bd07d7bff7bc00278aba7b638744ee541ee5dbf745c4f8843ca577",
+      "question_sha256": "2716e104e378bd559c6579d678278965e09dcf3621d0826780bae799cd17987b",
+      "question_time": "2026-11-04 13:09",
+      "answer_sha256": "877b78ac24d25ea5f754a925c32a668f1d79dcd7cbbd424085a9c533d8b9c5aa",
+      "answer_time": "2026-11-26 16:40",
+      "source_capture_started_at": "2026-11-26 16:47:52",
+      "raw_file_sha256": "4c9094d5832d0e17cf7714cb4086688f40ba75d87844a112a878a3073fe38e27"
+    },
+    "20261126:market:1813230": {
+      "data_date": "20261126",
+      "scope": "market",
+      "row_index": 1,
+      "id": "1813230",
+      "code": "688553",
+      "name": "汇宇制药",
+      "asker_sha256": "84192e875749c1ef80d9dbc0d8fd306eb98bc0f2c7bb8b4c392e83ac1064a912",
+      "question_sha256": "be1524b9e21b394fa9e9fca64abd47752746d5af4e5ce20701c6c3f0dabdb7e9",
+      "question_time": "2026-11-26 11:47",
+      "answer_sha256": "1ce5979a14bdbdcd7acd8b72f68d8dcb7d5f39da0e8fa9f55807afe450a52dd5",
+      "answer_time": "2026-11-26 16:40",
+      "source_capture_started_at": "2026-11-26 16:47:52",
+      "raw_file_sha256": "4c9094d5832d0e17cf7714cb4086688f40ba75d87844a112a878a3073fe38e27"
+    }
+  },
+  "official_page_observations": [
+    {
+      "id": "1803865",
+      "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1803865",
+      "code": "603615",
+      "fields_matching_raw": [
+        "asker",
+        "question",
+        "answer",
+        "question_time",
+        "answer_time"
+      ],
+      "question_time_visible": "2026-11-04 13:09",
+      "answer_time_visible": "relative: 昨天 16:40; resolved from same-day context to 2026-11-26 16:40"
+    },
+    {
+      "id": "1813230",
+      "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1813230",
+      "code": "688553",
+      "fields_matching_raw": [
+        "asker",
+        "question",
+        "answer",
+        "answer_time"
+      ],
+      "question_time_visible": "relative: 昨天 11:27; resolved from same-day context to 2026-11-26 11:27",
+      "question_time_raw": "2026-11-26 11:47",
+      "question_time_delta_minutes": 20
+    }
+  ],
+  "conclusion": "asker/question/answer are directly mapped to official page blocks and agree in both audited detail records; question_time remains unresolved because one official display is 20 minutes earlier than the retained parsed value; existing answer_time contract not modified."
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-27",
+  "evidence_file": "docs/field_verification/adjudications/20261127_sse_e_interaction_text_fields.md",
+  "evidence_sha256": "b8e78fd62df2f76d5d497d57b4d2e1abe247421b63c38b9e0531b959704e6ae4",
+  "decisions": [
+    {
+      "id": "20261127-sse-e-interaction-asker",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "沪深交易所",
+        "code": "sse_e_interaction[].asker"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "sse_e_interaction_questioner_display_name",
+      "meaning": "上证 e 互动条目中提问者的页面显示名；平台可能使用匿名账号名，不代表已核实的真实身份。",
+      "unit": "显示名",
+      "section": "source contract: 上交所上证 e 互动官方详情页结构与项目解析器（2026-11-27）",
+      "rationale": "上交所官方上证 e 互动详情页在问题正文之前显示提问者账号名并链接至平台用户页；项目 `_sse_parse_feed()` 从问题区 `rel=\"face\"` 用户链接的 `title` 精确写入 `asker`。条目 1803865 和 1813230 的页面显示名均与同日 raw 对应路径一致。保留期审计覆盖 25 个数据日目录、252 条行观测，路径均非空；重复条目按结构覆盖计数，不冒充独立样本。只确认页面显示名，不确认账号实际身份或建立跨源映射。",
+      "source_contract": {
+        "authority": "上海证券交易所上证 e 互动官方问答平台页面",
+        "revision": "官方使用手册（2025-08）及官方详情页于 2026-11-27 核验；项目解析器固定于 Git commit 6dc216a6c0fcfcc5f2c57c363ae7cedd69c96ce9",
+        "path": "official sns.sseinfo.com Q&A detail item -> question section user link title -> `_sse_parse_feed()` -> `sse_e_interaction[].asker`",
+        "locator": "`_sse_parse_feed()` regex for `rel=\"face\"` and `title`; official detail pages 1803865 and 1813230 display the matching account name immediately above the question and link it to `user.do?uid=...`",
+        "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1803865"
+      }
+    },
+    {
+      "id": "20261127-sse-e-interaction-question",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "沪深交易所",
+        "code": "sse_e_interaction[].question"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "sse_e_interaction_question_text",
+      "meaning": "投资者在上证 e 互动条目中提交的问题正文。",
+      "unit": "文本",
+      "section": "source contract: 上交所上证 e 互动官方详情页结构与项目解析器（2026-11-27）",
+      "rationale": "上交所官方平台说明其提供投资者提问与上市公司回复功能。项目 `_sse_parse_feed()` 将问答条目中的问题区与 `m_qa` 回复区分开，并将问题区 `m_feed_txt` 的正文映射至 `question`。条目 1803865 和 1813230 的官方页面问题正文均与同日 raw 对应路径一致。保留期审计覆盖 25 个数据日目录、252 条行观测，路径均非空；重复条目按结构覆盖计数，不冒充独立样本。只确认问题文本，不建立跨源映射。",
+      "source_contract": {
+        "authority": "上海证券交易所上证 e 互动官方问答平台页面",
+        "revision": "官方使用手册（2025-08）及官方详情页于 2026-11-27 核验；项目解析器固定于 Git commit 6dc216a6c0fcfcc5f2c57c363ae7cedd69c96ce9",
+        "path": "official sns.sseinfo.com Q&A detail item -> question section `.m_feed_txt` -> `_sse_parse_feed()` -> `sse_e_interaction[].question`",
+        "locator": "`_sse_parse_feed()` parses the question body before the `m_feed_detail m_qa` answer block; official detail pages 1803865 and 1813230 show the same text as the retained raw rows",
+        "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1803865"
+      }
+    },
+    {
+      "id": "20261127-sse-e-interaction-answer",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "沪深交易所",
+        "code": "sse_e_interaction[].answer"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "sse_e_interaction_company_reply_text",
+      "meaning": "上证 e 互动条目中上市公司的回复正文；指上市公司发布在平台上的回复，不代表上交所意见。",
+      "unit": "文本",
+      "section": "source contract: 上交所上证 e 互动官方详情页结构与项目解析器（2026-11-27）",
+      "rationale": "上交所官方平台说明其承载上市公司对投资者问题的回复。项目 `_sse_parse_feed()` 只从问题条目后的 `m_feed_detail m_qa` 回复块中提取 `m_feed_txt` 并映射到 `answer`。条目 1803865 和 1813230 的官方页面回复正文均与同日 raw 对应路径一致。保留期审计覆盖 25 个数据日目录、252 条行观测，路径均非空；重复条目按结构覆盖计数，不冒充独立样本。该结论不把公司回复归为交易所观点，也不建立跨源映射。",
+      "source_contract": {
+        "authority": "上海证券交易所上证 e 互动官方问答平台页面",
+        "revision": "官方使用手册（2025-08）及官方详情页于 2026-11-27 核验；项目解析器固定于 Git commit 6dc216a6c0fcfcc5f2c57c363ae7cedd69c96ce9",
+        "path": "official sns.sseinfo.com Q&A detail item -> `m_feed_detail m_qa` reply block `.m_feed_txt` -> `_sse_parse_feed()` -> `sse_e_interaction[].answer`",
+        "locator": "`_sse_parse_feed()` reads answer text only from the separate `m_qa` block; official detail pages 1803865 and 1813230 show the same company response as the retained raw rows",
+        "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1803865"
+      }
+    }
+  ]
+}

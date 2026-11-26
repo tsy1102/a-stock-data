@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 196 个 code；聚合定义不完整 152 个 code；疑似合并文本 788 条逐源记录。
+> 聚合歧义 196 个 code；聚合定义不完整 152 个 code；疑似合并文本 790 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -4160,7 +4160,9 @@
 | 沪深交易所 | `etf_sz.fund_category` | szse_etf_investment_category | 深交所基金列表中 ETF 记录的投资类别，由官方响应字段 `tzlb` 提供；保留交易所返回的类别文本。该字段不同于同一响应的 `jjlb` 基金类别，也不同于上交所 ETF_TYPE 细分类型。 | `verified` |
 | 沪深交易所 | `etf_sz.listing_date` | szse_etf_listing_date | 深交所基金列表中，该基金在深圳证券交易所开始上市交易的日期；不是基金合同生效日、募集成立日或公告日。 | `verified` |
 | 沪深交易所 | `etf_sz.shares_10k` | szse_etf_current_scale_shares_10k | 深交所 ETF 列表“当前规模（万份）”列所报的 ETF 基金份额数值，由每条记录 dqgm 列的展示数值解析。该列对应日期由同一响应 metadata.cols.dqgm 标题中的括号日期确定；官方说明 T 日晚间更新的 T 日规模仅供参考，以 T+1 日早间更新的 T 日规模为准。此定义仅适用于 etf_sz 分支。 | `verified` |
+| 沪深交易所 | `sse_e_interaction[].answer` | sse_e_interaction_company_reply_text | 上证 e 互动条目中上市公司的回复正文；指上市公司发布在平台上的回复，不代表上交所意见。 | `verified` |
 | 沪深交易所 | `sse_e_interaction[].answer_time` | sse_e_interaction_answer_time | 上证 e 互动条目中上市公司回答的显示时间；仅在存在回答块时有值，项目解析后输出标准化时间。 | `verified` |
+| 沪深交易所 | `sse_e_interaction[].asker` | sse_e_interaction_questioner_display_name | 上证 e 互动条目中提问者的页面显示名；平台可能使用匿名账号名，不代表已核实的真实身份。 | `verified` |
 | 沪深交易所 | `zqdm` | zqdm / zqjc | 代码 / 简称 | `verified` |
 | 沪深交易所 | `zqjc` | zqdm / zqjc | 代码 / 简称 | `verified` |
 | 百度(baidu) | `ma10avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | `unverified` |

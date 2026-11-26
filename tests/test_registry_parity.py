@@ -885,7 +885,17 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # baseline. Contract actions on baseline rows are still validated below,
     # but are not counted as addenda.
     # Includes the 2026-11-26 SZSE ETF investment-category contract.
-    assert len(pairs) == 260
+    # The 2026-11-27 SSE e-interaction source-contract review adds the asker,
+    # question, and company-answer text paths.
+    assert len(pairs) == 263
+    assert {
+        ("沪深交易所", code)
+        for code in (
+            "sse_e_interaction[].asker",
+            "sse_e_interaction[].question",
+            "sse_e_interaction[].answer",
+        )
+    } <= pairs
     assert ("TDX-eltdx(适配层)", "volume_raw") in pairs
     assert {
         code

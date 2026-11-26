@@ -16,7 +16,8 @@
 
 ## 近期裁决与研究记录
 
-- [2026-11-27 KPL RiseFallAnalysis 计数字段定案](adjudications/20261127_kpl_rise_fall_counts.md)、[结构化裁决](adjudications/20261127_kpl_rise_fall_counts.json)及[24 批逐批审计](research/20261127_kpl_rise_fall_count_audit.csv)：根据开盘啦官方市场情绪说明与保留期 raw，定案 `market_sources::zt`、`::dt`、`::broken_num`；主字典未验证路径由 661 降至 658，冲突仍为 5。`broken_ratio` 公式 24/24 复算吻合，但同名字段存在于两个子接口且数值不同，待注册路径拆分；`zt_natural`、`dt_ever` 继续待核。
+- [2026-11-27 KPL RiseFallAnalysis 自然涨停与曾跌停计数定案](adjudications/20261127_kpl_natural_ever_down.md)、[结构化裁决](adjudications/20261127_kpl_natural_ever_down.json)及[24 批逐批审计](research/20261127_kpl_natural_ever_down_audit.csv)：开盘啦官方市场情绪说明确认两个产品类别；以相同接口路径的公开逆向材料辅助核对数组位置，并验证 24 个保留 raw 响应。定案 `market_sources::zt_natural` 与 `::dt_ever` 的类别计数语义，不外推未公开的名单筛选算法；主字典未验证路径由 658 降至 656，冲突仍为 5。
+- [2026-11-27 KPL RiseFallAnalysis 计数字段定案](adjudications/20261127_kpl_rise_fall_counts.md)、[结构化裁决](adjudications/20261127_kpl_rise_fall_counts.json)及[24 批逐批审计](research/20261127_kpl_rise_fall_count_audit.csv)：根据开盘啦官方市场情绪说明与保留期 raw，定案 `market_sources::zt`、`::dt`、`::broken_num`；主字典未验证路径由 661 降至 658，冲突仍为 5。`broken_ratio` 公式 24/24 复算吻合，但同名字段存在于两个子接口且数值不同，待注册路径拆分。`zt_natural`、`dt_ever` 后由[独立裁决](adjudications/20261127_kpl_natural_ever_down.md)完成。
 - [2026-11-27 未知字段低信息轮换第 5 轮](research/20261127_low_information_rotation_round05.md)：保留期扫描确认 KPL `LBstatus` 无样本；研报 `orgType` 仍为恒值 `white`、`emIndustryCode` 仍全空。无字段定案，661 条未验证和 5 条冲突不变，按低信息规则轮换目标。
 - [2026-11-27 未知字段轮动第 4 轮：目标范围校准](research/20261127_unknown_target_scope_round04.md)：复核第三轮 10 个焦点与当前逐源注册表；其中两条属于 661 条未验证路径，一条是状态冲突，其余是未注册运行路径或项目派生输出。最新 Push2 批次无字段值；新增 KPL `LBstatus` 公开逆向资料作为下一轮候选，但证据不足，未更新注册表。
 - [2026-11-26 未知字段轮动第 3 轮](research/20261126_unknown_field_rotation_round03.md)：对当前字典的 11 个主攻目标进行全历史碰撞与来源契约核验；按固定 Easy-TDX 1.20.8 输出契约定案 `TDX(双命名源)::unknown_2`，个股为约零舍入残差、指数为集合竞价成交金额/100。该定义不代表通达信官方原生协议释义，不建立跨源映射。主攻目标由 11 降为 10；字段注册数增至 2,863，主字典未知数保持 661。

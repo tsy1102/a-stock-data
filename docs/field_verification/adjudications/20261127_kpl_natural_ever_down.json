@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-27",
+  "evidence_file": "docs/field_verification/adjudications/20261127_kpl_natural_ever_down.md",
+  "evidence_sha256": "81a2b92ccbe79b64af47692d235e3a99bb9b982bce40b71ef82f8e3555b09ec9",
+  "decisions": [
+    {
+      "id": "20261127-market-sources-kpl-rise-fall-natural-limit-up-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "zt_natural"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_natural_limit_up_count",
+      "meaning": "KPL RiseFallAnalysis 市场情绪当日股票列表中“自然涨停（非一字板）”类别的股票数；不定义类别的服务端筛选算法。",
+      "unit": "只",
+      "section": "2026-11-27 KPL RiseFallAnalysis 自然涨停与曾跌停字段来源内定案",
+      "rationale": "开盘啦官方市场情绪说明明确将“自然涨停（非一字板）”列为当日市场情绪股票类别，并说明类别数量用于对比。项目 get_kpl_broken_ratio 将精确响应 info[0][2] 归一化为 zt_natural；与项目相同 RiseFallAnalysis/HomeDingPan 路径的社区逆向文档亦将位置 2 标注为自然涨停，仅作为技术交叉核对，未称作官方 API schema。保留期内 24 个成功 raw 响应均与位置 2 完全一致，均为非负整数且不大于同批总涨停数 zt；没有反例。定案限于官方产品类别的计数语义，未推断类别名单、筛选细节或其他来源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后保存 raw_market_sources.json 的 25 个归档目录；24 批有成功且完整的 RiseFallAnalysis.info[0] 响应，日期标签 24 个互异。2026-10-15 旧格式缺 raw response，排除。响应日期与 meta.data_date 的一致性只作同批标签检查，不推断 as_of_date。",
+        "comparison_count": 24,
+        "matched_count": 24,
+        "counterexample_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25
+      }
+    },
+    {
+      "id": "20261127-market-sources-kpl-rise-fall-ever-limit-down-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dt_ever"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_ever_limit_down_count",
+      "meaning": "KPL RiseFallAnalysis 市场情绪当日股票列表中“曾跌停”类别的股票数；不推断该类别的精确触及窗口、筛选阈值或名单规则。",
+      "unit": "只",
+      "section": "2026-11-27 KPL RiseFallAnalysis 自然涨停与曾跌停字段来源内定案",
+      "rationale": "开盘啦官方市场情绪说明将“曾跌停”列为当日市场情绪股票类别，并说明类别数量用于对比。项目 get_kpl_broken_ratio 将精确响应 info[0][3] 归一化为 dt_ever；与项目相同 RiseFallAnalysis/HomeDingPan 路径的社区逆向文档亦将位置 3 标注为曾跌停，仅作为技术交叉核对，未称作官方 API schema。保留期内 24 个成功 raw 响应均与位置 3 完全一致且均为非负整数，没有反例。定案限于官方产品类别的计数语义，不扩大到服务端筛选窗口或名单算法，也不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后保存 raw_market_sources.json 的 25 个归档目录；24 批有成功且完整的 RiseFallAnalysis.info[0] 响应，日期标签 24 个互异。2026-10-15 旧格式缺 raw response，排除。响应日期与 meta.data_date 的一致性只作同批标签检查，不推断 as_of_date。",
+        "comparison_count": 24,
+        "matched_count": 24,
+        "counterexample_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 732,
+      "matched": 725,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 63,
       "official_contract": 31,
@@ -35,7 +35,7 @@
       "verified_by_empirical_addendum": 307,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 714
+      "verified_by_source_contract": 721
     },
     "updated_at": "2026-11-19"
   },
@@ -13188,19 +13188,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for cunhuo @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "cunhuo",
       "meaning": "存货",
       "unit": "角",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "cur_heat",
@@ -24130,19 +24128,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for industry @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "industry",
       "meaning": "通达信行业编码",
       "unit": "编码值（需查表）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "industryCode",
@@ -28184,19 +28180,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for liudongfuzhai @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "liudongfuzhai",
       "meaning": "流动负债",
       "unit": "角",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "liudongzichan",
@@ -33385,19 +33379,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for province @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "province",
       "meaning": "省份编码",
       "unit": "编码值（需查表）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "province_raw",
@@ -42713,19 +42705,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for weifenpeilirun @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "weifenpeilirun",
       "meaning": "未分配利润",
       "unit": "角",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "weighted_roe",
@@ -43496,19 +43486,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zibengongjijin @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "zibengongjijin",
       "meaning": "资本公积金",
       "unit": "角",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "zong_gu_ben_raw_float",
@@ -43666,19 +43654,17 @@
       "sources": [
         "TDX(双命名源)"
       ],
-      "section": "",
-      "canonical": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zongzichan @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+      "canonical": "zongzichan",
       "meaning": "总资产",
       "unit": "角（→元需角(/10得元)）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "zqdm",
@@ -88579,16 +88565,17 @@
       "code": "cunhuo",
       "identity": "TDX(双命名源)::cunhuo",
       "path": "cunhuo",
-      "canonical": "",
+      "canonical": "cunhuo",
       "meaning": "存货",
       "unit": "角",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for cunhuo @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for cunhuo @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -88603,6 +88590,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-cunhuo"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-cunhuo"
         ]
       },
       "reference_evidence": [
@@ -88621,14 +88614,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for cunhuo @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "cunhuo",
+          "meaning": "存货",
+          "unit": "角",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-cunhuo",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-cunhuo",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for cunhuo",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "存货",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "cunhuo",
+              "meaning": "存货",
+              "unit": "角"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "cunhuo",
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "cunhuo",
         "sources": [
@@ -88640,7 +88657,62 @@
         "meaning": "存货",
         "unit": "角",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-cunhuo",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "存货",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "cunhuo",
+              "meaning": "存货",
+              "unit": "角"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `cunhuo` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for cunhuo",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "存货",
+              "unit": "角"
+            },
+            "updated": {
+              "canonical": "cunhuo",
+              "meaning": "存货",
+              "unit": "角"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "cunhuo",
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX(双命名源)",
@@ -93139,16 +93211,17 @@
       "code": "industry",
       "identity": "TDX(双命名源)::industry",
       "path": "industry",
-      "canonical": "",
+      "canonical": "industry",
       "meaning": "通达信行业编码",
       "unit": "编码值（需查表）",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for industry @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for industry @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -93163,6 +93236,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-industry"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-industry"
         ]
       },
       "reference_evidence": [
@@ -93181,14 +93260,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for industry @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "industry",
+          "meaning": "通达信行业编码",
+          "unit": "编码值（需查表）",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-industry",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-industry",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for industry",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "通达信行业编码",
+              "unit": "编码值（需查表）"
+            },
+            "after": {
+              "canonical": "industry",
+              "meaning": "通达信行业编码",
+              "unit": "编码值（需查表）"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
-          "industry"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "industry",
         "sources": [
@@ -93200,7 +93303,62 @@
         "meaning": "通达信行业编码",
         "unit": "编码值（需查表）",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-industry",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "通达信行业编码",
+              "unit": "编码值（需查表）"
+            },
+            "after": {
+              "canonical": "industry",
+              "meaning": "通达信行业编码",
+              "unit": "编码值（需查表）"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `industry` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。规范名只恢复为该代码的自身稳定身份；行业/省份代码表仍未核实，含义与“编码值（需查表）”单位均保持原值。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for industry",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "通达信行业编码",
+              "unit": "编码值（需查表）"
+            },
+            "updated": {
+              "canonical": "industry",
+              "meaning": "通达信行业编码",
+              "unit": "编码值（需查表）"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+              "industry"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX(双命名源)",
@@ -95761,16 +95919,17 @@
       "code": "liudongfuzhai",
       "identity": "TDX(双命名源)::liudongfuzhai",
       "path": "liudongfuzhai",
-      "canonical": "",
+      "canonical": "liudongfuzhai",
       "meaning": "流动负债",
       "unit": "角",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for liudongfuzhai @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for liudongfuzhai @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -95785,6 +95944,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-liudongfuzhai"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-liudongfuzhai"
         ]
       },
       "reference_evidence": [
@@ -95803,14 +95968,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for liudongfuzhai @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "liudongfuzhai",
+          "meaning": "流动负债",
+          "unit": "角",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-liudongfuzhai",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-liudongfuzhai",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for liudongfuzhai",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "流动负债",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "liudongfuzhai",
+              "meaning": "流动负债",
+              "unit": "角"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
-          "liudongfuzhai"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "liudongfuzhai",
         "sources": [
@@ -95822,7 +96011,62 @@
         "meaning": "流动负债",
         "unit": "角",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-liudongfuzhai",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "流动负债",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "liudongfuzhai",
+              "meaning": "流动负债",
+              "unit": "角"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `liudongfuzhai` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for liudongfuzhai",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "流动负债",
+              "unit": "角"
+            },
+            "updated": {
+              "canonical": "liudongfuzhai",
+              "meaning": "流动负债",
+              "unit": "角"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+              "liudongfuzhai"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX(双命名源)",
@@ -99093,16 +99337,17 @@
       "code": "province",
       "identity": "TDX(双命名源)::province",
       "path": "province",
-      "canonical": "",
+      "canonical": "province",
       "meaning": "省份编码",
       "unit": "编码值（需查表）",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for province @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for province @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -99117,6 +99362,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-province"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-province"
         ]
       },
       "reference_evidence": [
@@ -99135,14 +99386,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for province @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "province",
+          "meaning": "省份编码",
+          "unit": "编码值（需查表）",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-province",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-province",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for province",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "省份编码",
+              "unit": "编码值（需查表）"
+            },
+            "after": {
+              "canonical": "province",
+              "meaning": "省份编码",
+              "unit": "编码值（需查表）"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
-          "province"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "province",
         "sources": [
@@ -99154,7 +99429,62 @@
         "meaning": "省份编码",
         "unit": "编码值（需查表）",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-province",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "省份编码",
+              "unit": "编码值（需查表）"
+            },
+            "after": {
+              "canonical": "province",
+              "meaning": "省份编码",
+              "unit": "编码值（需查表）"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `province` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。规范名只恢复为该代码的自身稳定身份；行业/省份代码表仍未核实，含义与“编码值（需查表）”单位均保持原值。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for province",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "省份编码",
+              "unit": "编码值（需查表）"
+            },
+            "updated": {
+              "canonical": "province",
+              "meaning": "省份编码",
+              "unit": "编码值（需查表）"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+              "province"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX(双命名源)",
@@ -104064,16 +104394,17 @@
       "code": "weifenpeilirun",
       "identity": "TDX(双命名源)::weifenpeilirun",
       "path": "weifenpeilirun",
-      "canonical": "",
+      "canonical": "weifenpeilirun",
       "meaning": "未分配利润",
       "unit": "角",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for weifenpeilirun @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for weifenpeilirun @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -104088,6 +104419,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-weifenpeilirun"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-weifenpeilirun"
         ]
       },
       "reference_evidence": [
@@ -104106,14 +104443,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for weifenpeilirun @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "weifenpeilirun",
+          "meaning": "未分配利润",
+          "unit": "角",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-weifenpeilirun",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-weifenpeilirun",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for weifenpeilirun",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "未分配利润",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "weifenpeilirun",
+              "meaning": "未分配利润",
+              "unit": "角"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
-          "weifenpeilirun"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "weifenpeilirun",
         "sources": [
@@ -104125,7 +104486,62 @@
         "meaning": "未分配利润",
         "unit": "角",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-weifenpeilirun",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "未分配利润",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "weifenpeilirun",
+              "meaning": "未分配利润",
+              "unit": "角"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `weifenpeilirun` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for weifenpeilirun",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "未分配利润",
+              "unit": "角"
+            },
+            "updated": {
+              "canonical": "weifenpeilirun",
+              "meaning": "未分配利润",
+              "unit": "角"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+              "weifenpeilirun"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX(双命名源)",
@@ -106242,16 +106658,17 @@
       "code": "zibengongjijin",
       "identity": "TDX(双命名源)::zibengongjijin",
       "path": "zibengongjijin",
-      "canonical": "",
+      "canonical": "zibengongjijin",
       "meaning": "资本公积金",
       "unit": "角",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zibengongjijin @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zibengongjijin @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -106266,6 +106683,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-zibengongjijin"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-zibengongjijin"
         ]
       },
       "reference_evidence": [
@@ -106284,14 +106707,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zibengongjijin @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "zibengongjijin",
+          "meaning": "资本公积金",
+          "unit": "角",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-zibengongjijin",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-zibengongjijin",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for zibengongjijin",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "资本公积金",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "zibengongjijin",
+              "meaning": "资本公积金",
+              "unit": "角"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
-          "zibengongjijin"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "zibengongjijin",
         "sources": [
@@ -106303,7 +106750,62 @@
         "meaning": "资本公积金",
         "unit": "角",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-zibengongjijin",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "资本公积金",
+              "unit": "角"
+            },
+            "after": {
+              "canonical": "zibengongjijin",
+              "meaning": "资本公积金",
+              "unit": "角"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `zibengongjijin` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for zibengongjijin",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "资本公积金",
+              "unit": "角"
+            },
+            "updated": {
+              "canonical": "zibengongjijin",
+              "meaning": "资本公积金",
+              "unit": "角"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+              "zibengongjijin"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX(双命名源)",
@@ -107196,16 +107698,17 @@
       "code": "zongzichan",
       "identity": "TDX(双命名源)::zongzichan",
       "path": "zongzichan",
-      "canonical": "",
+      "canonical": "zongzichan",
       "meaning": "总资产",
       "unit": "角（→元需角(/10得元)）",
-      "section": "",
+      "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zongzichan @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
       "sections": [
         "2.1 TDX 0x0010 逆向解析的 37 个槽位",
-        "2.6 与 Gemini 核实字段清单的逐项对照"
+        "2.6 与 Gemini 核实字段清单的逐项对照",
+        "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zongzichan @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -107220,6 +107723,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-zongzichan"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-tdx-0x0010-canonical-gap-zongzichan"
         ]
       },
       "reference_evidence": [
@@ -107238,14 +107747,38 @@
           "unit": "",
           "status_raw": "✅ 全部正确，key 命名 100% 一致",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对 · docs/field_mapping.md#FinanceInfo#get_finance_info field table; field role only for zongzichan @ easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+          "canonical": "zongzichan",
+          "meaning": "总资产",
+          "unit": "角（→元需角(/10得元)）",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-tdx-0x0010-canonical-gap-zongzichan",
+          "status": "verified",
+          "adjudication_id": "20261128-tdx-0x0010-canonical-gap-zongzichan",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for zongzichan",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "总资产",
+              "unit": "角（→元需角(/10得元)）"
+            },
+            "after": {
+              "canonical": "zongzichan",
+              "meaning": "总资产",
+              "unit": "角（→元需角(/10得元)）"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
-          "zongzichan"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "zongzichan",
         "sources": [
@@ -107257,7 +107790,62 @@
         "meaning": "总资产",
         "unit": "角（→元需角(/10得元)）",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-tdx-0x0010-canonical-gap-zongzichan",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex workspace review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_tdx_0x0010_canonical_gap_corrections.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "总资产",
+              "unit": "角（→元需角(/10得元)）"
+            },
+            "after": {
+              "canonical": "zongzichan",
+              "meaning": "总资产",
+              "unit": "角（→元需角(/10得元)）"
+            }
+          },
+          "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `zongzichan` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+          "source_contract": {
+            "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+            "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+            "path": "docs/field_mapping.md",
+            "locator": "FinanceInfo#get_finance_info field table; field role only for zongzichan",
+            "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "",
+              "meaning": "总资产",
+              "unit": "角（→元需角(/10得元)）"
+            },
+            "updated": {
+              "canonical": "zongzichan",
+              "meaning": "总资产",
+              "unit": "角（→元需角(/10得元)）"
+            },
+            "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+              "zongzichan"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",

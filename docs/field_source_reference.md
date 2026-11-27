@@ -478,10 +478,7 @@ TDX 服务器 (端口 7709)
 | `zongguben` | 历史投影路径 |
 | `zongzichan` | 历史投影路径 |
 
-旧清单第一组的 19 个代码为：`gudongrenshu`、`zongzichan`、`liudongfuzhai`、`changqifuzhai`、`jingzichan`、`zhuyingshouru`、`jinglirun`、`jingyingxianjinliu`、`ipo_date`、`liutongguben`、`zongguben`、`meigujingzichan`、`cunhuo`、`yingshouzhangkuan`、`zibengongjijin`、`weifenlirun`、`updated_date`、`province`、`industry`。
-旧清单未列出的另 18 个代码为：`market`、`code`、`guojiagu`、`faqirenfarengu`、`farengu`、`bgu`、`hgu`、`zhigonggu`、`liudongzichan`、`gudingzichan`、`wuxingzichan`、`zhuyinglirun`、`yingyelirun`、`touzishouyu`、`zongxianjinliu`、`lirunzonghe`、`shuihoulirun`、`baoliu2`。
-
-以上两组仅用于旧清单计数与覆盖范围核对，不是字段表，不声明字段的 canonical、含义或单位；两组无重复，合计覆盖本表 0–36 共 37 个槽位。字段语义仍以逐字段证据为准。
+旧清单第一组旧标题误写为 18 项，实际为 19 项；第二组补列其余 18 项。两组合计覆盖本表 0–36 共 37 个槽位。这里只保留计数和覆盖结论，不重复抄录斜杠/代码清单，避免被注册表解析为字段路径或规范名。旧清单不是字段定义；字段含义、单位和规范名以 §2.1 逐字段表及其对应证据为准。
 > **2026-11-13 精确输出路径补证**：`TDX(双命名源)::zhuyinglyrun` 是独立键，实测对应合并利润表“营业成本”，单位为角；不要与已定案为主营业务利润的 `zhuyinglirun` 混同。`ipodate` 与 `updateddate` 分别是 `ipo_date`、`updated_date` 的无下划线兼容别名；后者表示财务记录更新日，不是报告期或采集日。具体样本与适配器格式边界见 [`20261113_tdx_finance_aliases_evidence.md`](field_verification/adjudications/20261113_tdx_finance_aliases_evidence.md)。
 
 ---

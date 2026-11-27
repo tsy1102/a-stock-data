@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex workspace review",
+  "reviewed_on": "2026-11-28",
+  "decisions": [
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-cunhuo",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "cunhuo"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "存货",
+        "unit": "角"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "cunhuo",
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry"
+        ]
+      },
+      "canonical": "cunhuo",
+      "meaning": "存货",
+      "unit": "角",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `cunhuo` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for cunhuo",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "存货",
+          "unit": "角"
+        },
+        "updated": {
+          "canonical": "cunhuo",
+          "meaning": "存货",
+          "unit": "角"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    },
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-industry",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "industry"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "通达信行业编码",
+        "unit": "编码值（需查表）"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+          "industry"
+        ]
+      },
+      "canonical": "industry",
+      "meaning": "通达信行业编码",
+      "unit": "编码值（需查表）",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `industry` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。规范名只恢复为该代码的自身稳定身份；行业/省份代码表仍未核实，含义与“编码值（需查表）”单位均保持原值。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for industry",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "通达信行业编码",
+          "unit": "编码值（需查表）"
+        },
+        "updated": {
+          "canonical": "industry",
+          "meaning": "通达信行业编码",
+          "unit": "编码值（需查表）"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    },
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-liudongfuzhai",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "liudongfuzhai"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "流动负债",
+        "unit": "角"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+          "liudongfuzhai"
+        ]
+      },
+      "canonical": "liudongfuzhai",
+      "meaning": "流动负债",
+      "unit": "角",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `liudongfuzhai` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for liudongfuzhai",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "流动负债",
+          "unit": "角"
+        },
+        "updated": {
+          "canonical": "liudongfuzhai",
+          "meaning": "流动负债",
+          "unit": "角"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    },
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-province",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "province"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "省份编码",
+        "unit": "编码值（需查表）"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+          "province"
+        ]
+      },
+      "canonical": "province",
+      "meaning": "省份编码",
+      "unit": "编码值（需查表）",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `province` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。规范名只恢复为该代码的自身稳定身份；行业/省份代码表仍未核实，含义与“编码值（需查表）”单位均保持原值。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for province",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "省份编码",
+          "unit": "编码值（需查表）"
+        },
+        "updated": {
+          "canonical": "province",
+          "meaning": "省份编码",
+          "unit": "编码值（需查表）"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    },
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-weifenpeilirun",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "weifenpeilirun"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "未分配利润",
+        "unit": "角"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+          "weifenpeilirun"
+        ]
+      },
+      "canonical": "weifenpeilirun",
+      "meaning": "未分配利润",
+      "unit": "角",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `weifenpeilirun` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for weifenpeilirun",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "未分配利润",
+          "unit": "角"
+        },
+        "updated": {
+          "canonical": "weifenpeilirun",
+          "meaning": "未分配利润",
+          "unit": "角"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    },
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-zibengongjijin",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "zibengongjijin"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "资本公积金",
+        "unit": "角"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+          "zibengongjijin"
+        ]
+      },
+      "canonical": "zibengongjijin",
+      "meaning": "资本公积金",
+      "unit": "角",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `zibengongjijin` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for zibengongjijin",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "资本公积金",
+          "unit": "角"
+        },
+        "updated": {
+          "canonical": "zibengongjijin",
+          "meaning": "资本公积金",
+          "unit": "角"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    },
+    {
+      "id": "20261128-tdx-0x0010-canonical-gap-zongzichan",
+      "action": "correct_verified_metadata",
+      "target": {
+        "source": "TDX(双命名源)",
+        "code": "zongzichan"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "总资产",
+        "unit": "角（→元需角(/10得元)）"
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "gudongrenshu/zongzichan/liudongfuzhai/changqifuzhai/jingzichan/zhuyingshouru/jinglirun/jingyingxianjinliu/ipo_date/liutongguben/zongguben/meigujingzichan/cunhuo/yingshouzhangkuan/zibengongjijin/weifenpeilirun/updated_date/province/industry",
+          "zongzichan"
+        ]
+      },
+      "canonical": "zongzichan",
+      "meaning": "总资产",
+      "unit": "角（→元需角(/10得元)）",
+      "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位",
+      "rationale": "TDX 0x0010 逐字段表 §2.1 对路径 `zongzichan` 已给出规范代码、中文含义和单位，来源状态目前为 verified/matched。§2.6 是旧清单计数与覆盖记录，并明确不声明 canonical、含义或单位；当前注册项却保留了把这段历史清单误当规范名的陈旧冲突。固定版本的第三方 easy_tdx FinanceInfo 字段映射仅作接口语义交叉佐证，不据其单位改写 TDX 原值。仅恢复该已验证来源路径的自身稳定规范名；来源含义和原始单位均保持不变。 不新增跨源映射，不改变字段验证状态。",
+      "source_contract": {
+        "authority": "通达信 TDX 0x0010 财务快照；本地逐字段表为既有权威映射，easy_tdx 仅作第三方交叉核对",
+        "revision": "easy_tdx commit 4820b4a0496899ece0b8ca4d7f4d66a5159da7f8",
+        "path": "docs/field_mapping.md",
+        "locator": "FinanceInfo#get_finance_info field table; field role only for zongzichan",
+        "url": "https://github.com/clong365/easy_tdx/blob/4820b4a0496899ece0b8ca4d7f4d66a5159da7f8/docs/field_mapping.md"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "",
+          "meaning": "总资产",
+          "unit": "角（→元需角(/10得元)）"
+        },
+        "updated": {
+          "canonical": "zongzichan",
+          "meaning": "总资产",
+          "unit": "角（→元需角(/10得元)）"
+        },
+        "rationale": "清除陈旧的 grouped-list canonical 冲突，恢复 §2.1 逐字段表已确定的自身规范代码；不更改含义、单位、状态或映射。"
+      }
+    }
+  ]
+}

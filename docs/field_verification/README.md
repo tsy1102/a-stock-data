@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [未知字段轮动第 19 轮：TDX 0x0010 聚合规范名元数据纠正](research/20261128_unknown_field_rotation_round19_tdx_aggregate_metadata.md)：追溯七条已验证路径被聚合成规范名缺口的原因，确认是旧覆盖清单产生的陈旧冲突；恢复各自路径规范名，不改变含义、单位或逐源状态，补充来源契约证据类型，不新增跨源映射。聚合 `unverified` 由 625 降至 618，逐源未验证 696 和日常队列 576 均不变；此轮不计作七个新语义定案。ZHB 目标数据日 11/27 待北京时间 08:00 后核对归档文件名。
 - [未知字段轮动第 18 轮：全历史复碰撞与 Eastmoney `stock/get::f10` 路径核验](research/20261128_unknown_field_rotation_round18.md)、[全历史碰撞报告](20261128/round18_all_history/20261128_collision_report.md)及[Push2 `f10` 逐批审计](research/20261128_push2_f10_sample_audit.csv)：29 个保留期有效交易日、1,398 个字段和 1,849,685 条样本值复碰撞，只有 `ulist239.f63` 进入数值主攻，未产生新 L1/L1-C/L4。官方行情前端将 QuoteItem 94 映射为 `f10`，但 294 条日期合格 Push2 延迟域记录均未返回该键；一次主域字段请求也未返回 `f10`，故不套用标签、不退役路径。Eastmoney 限流保持不变；ZHB 待 08:00 后按 11 月 27 日目标数据日检查补采。
 - [未知字段轮动第 17 轮：碰撞目标范围校准](research/20261128_unknown_field_rotation_round17_scope.md)：修复默认目标筛选把未登记运行路径、candidate/conflict 状态混入 `unverified` 主攻目标的问题；最终七日碰撞仅有 1 条精确主字典未知目标 `ulist239.f63`，没有 L1/L1-C/L4 定案候选，47 条单日相关性线索不够定案；日常未知 576、冲突 5 均未变。
 - [未知字段轮动第 16 轮：同花顺 Fuyao `close_price` 契约核验与当日采集复核](research/20261128_unknown_field_rotation_round16.md)、[来源契约裁决](adjudications/20261128_fuyao_close_price_source_contract.md)、[机器决定](adjudications/20261128_fuyao_close_price_source_contract.json)及[26 批路径审计](research/20261128_fuyao_close_price_capture_path_audit.csv)：官方历史 K 线 `data.item[].close_price` 明确定义为收盘价，项目适配器原样返回该叶字段；26 个保留期 `raw_fuyao` 快照均未包含该键，故只确认 Fuyao 适配器的字段语义，不推断单位/复权/日期、不建跨源映射。日常未验证来源路径由 577 降至 576；聚合 `close_price` 中其他来源仍未决。

@@ -940,6 +940,38 @@ def test_verified_event_dc_array_field_exits_cracking_targets():
     assert left_ids == []
 
 
+def test_cracking_targets_require_exact_unverified_registry_identity():
+    context = collide.load_registry_context()
+    store = {
+        field_id: {"is_identifier": False, "is_constant": False, "type": "num"}
+        for field_id in (
+            "ulist239.f63",
+            "ulist239.f145",
+            "event_dc.ipo_calendar[].PE_TTM",
+            "kpl.raw_columns.col_02",
+            "st_list.price",
+        )
+    }
+
+    assert (collide.alias_src("ulist239.f63"), collide.code_of("ulist239.f63")) in (
+        context["unverified_targets"]
+    )
+    assert (collide.alias_src("ulist239.f145"), collide.code_of("ulist239.f145")) not in (
+        context["unverified_targets"]
+    )
+
+    left_ids, _right_ids = collide.select_collision_fields(
+        store,
+        context["verified"] | context["verified_target_exclusions"],
+        context["disproved"],
+        context["anchors"],
+        contract_anchors=context["contract_anchors"],
+        target_identities=context["unverified_targets"],
+    )
+
+    assert left_ids == ["ulist239.f63"]
+
+
 def test_zhb_merged_field_paths_do_not_bypass_duplicate_registry_owners():
     context = collide.load_registry_context()
 
@@ -1388,6 +1420,7 @@ def test_zhb_full_view_remains_a_target_when_any_owner_is_unverified(monkeypatch
 
     context = collide.load_registry_context()
     assert ("zhb", "full.shared_value") not in context["verified_target_exclusions"]
+    assert ("zhb", "full.shared_value") in context["unverified_targets"]
     left_ids, _ = collide.select_collision_fields(
         {
             "zhb.full.shared_value": {
@@ -1401,6 +1434,7 @@ def test_zhb_full_view_remains_a_target_when_any_owner_is_unverified(monkeypatch
         context["anchors"],
         exploratory=False,
         contract_anchors=context["contract_anchors"],
+        target_identities=context["unverified_targets"],
     )
     assert left_ids == ["zhb.full.shared_value"]
 

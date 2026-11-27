@@ -191,6 +191,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
     """Load verified identities, contract evidence, anchors, mappings and diagnostics."""
     context = {
         "verified": set(),
+        "unverified_targets": set(),
         "verified_target_exclusions": set(),
         "source_field_statuses": {},
         "resolved_ambiguous_full_views": {},
@@ -350,14 +351,16 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         owner_statuses = {
             source_field_by_identity.get(owner, {}).get("status", "unverified") for owner in owners
         }
+        runtime_identity = ("zhb", f"full.{full_view_code}")
         if owner_statuses and owner_statuses.issubset({"verified", "disproved"}):
-            runtime_identity = ("zhb", f"full.{full_view_code}")
             if len(owners) > 1:
                 context["resolved_ambiguous_full_views"][runtime_identity] = sorted(owner_statuses)
             if owner_statuses == {"disproved"}:
                 context["disproved"].add(runtime_identity)
             else:
                 context["verified_target_exclusions"].add(runtime_identity)
+        elif "unverified" in owner_statuses:
+            context["unverified_targets"].add(runtime_identity)
 
     seen_source_identities = set()
     for field in source_fields:
@@ -386,6 +389,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 f"source_fields 存在重复身份 {source}::{code}；已禁用全部 registry 锚"
             )
             context["verified"].clear()
+            context["unverified_targets"].clear()
             context["disproved"].clear()
             context["anchors"].clear()
             context["contract_anchors"].clear()
@@ -408,6 +412,28 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     runtime_identity = (alias, runtime_code)
                     if alias != "zhb" or len(alias_identity_owners[runtime_identity]) == 1:
                         context["disproved"].add(runtime_identity)
+            continue
+        if field.get("status") == "unverified":
+            # A runtime field is a main-dictionary target only when it can be
+            # projected from an exact unverified source identity. Raw paths
+            # without registry ownership and conflict/candidate rows have their
+            # own coverage or adjudication queues.
+            for alias in aliases:
+                for runtime_code in _runtime_codes_for_source_identity(
+                    source,
+                    alias,
+                    code,
+                    explicit_runtime_owners,
+                    full_view_owners,
+                    adjudicated_full_view_owners,
+                ):
+                    runtime_identity = (alias, runtime_code)
+                    owner_statuses = {
+                        source_field_by_identity.get(owner, {}).get("status", "unverified")
+                        for owner in alias_identity_owners[runtime_identity]
+                    }
+                    if "unverified" in owner_statuses:
+                        context["unverified_targets"].add(runtime_identity)
             continue
         if field.get("status") != "verified":
             continue
@@ -648,12 +674,15 @@ def select_collision_fields(
     exploratory=False,
     contract_anchors=None,
     lineage=None,
+    target_identities=None,
 ):
     """Return unknown cracking targets and the allowed comparison field set.
 
     Verified status removes an identity only from the left-hand cracking targets.
     Independently confirmed verified fields remain on the right as anchors; capture
-    routing is source-level and never consults this field status.
+    routing is source-level and never consults this field status. When supplied,
+    ``target_identities`` restricts the left side to runtime identities projected
+    from exact ``source_fields.status == "unverified"`` registry rows.
     """
     eligible = [
         fid
@@ -664,7 +693,16 @@ def select_collision_fields(
         and info["type"] in ("num", "enum", "date")
         and not is_disproved(fid, disproved, lineage)
     ]
-    left = [fid for fid in eligible if not is_verified(fid, verified, lineage)]
+    if target_identities is None:
+        left = [fid for fid in eligible if not is_verified(fid, verified, lineage)]
+    else:
+        left = [
+            fid
+            for fid in eligible
+            if (alias_source(fid, lineage), code_of(fid, SLA.normalize_runtime_field_code))
+            in target_identities
+            and not is_verified(fid, verified, lineage)
+        ]
     if exploratory:
         return left, eligible
     contract_anchors = contract_anchors or set()

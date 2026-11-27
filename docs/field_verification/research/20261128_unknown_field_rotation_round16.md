@@ -15,8 +15,8 @@
 报告：[碰撞 Markdown 报告](../20261128/round16_postcapture/20261128_collision_report.md)。本轮完整 JSON 碰撞报告是可重建的本地采样产物，按 `.gitignore` 规则不入库；本地文件 SHA-256 为 `7bb00c527e06f7c01b65d946474db19c73438d8176d307905cf136c6adf67747`。
 
 - 完整性为 `complete`；使用 6 个采集目录、7 个有效交易日、1,391 个字段和 434,268 条样本值。
-- 7 个主攻目标中有 4 条 L4，但全部涉及 `kpl.raw_columns.col_02` 与 Push2EX 涨停池字段；相关配对被标为 `date_unconfirmed`，共 546 条日期未确认配对。它们不能用于语义定案。
-- `st_list.price`、`st_list.pct_change`、`st_list.st_type` 因来源身份缺失而出现为目标；它们不在主 `field_registry`，本轮不把它们计为主字典未知字段，也不基于无日期数据作碰撞结论。
+- 首版碰撞报告把 7 个运行路径都显示为 `unverified` 主攻目标；第 17 轮追踪筛选代码后发现，其中只有 `ulist239.f63` 是当前主注册表精确未验证路径。`ulist239.f145` 为状态冲突；`kpl.raw_columns.col_02`、`event_dc.ipo_calendar[].PE_TTM` 和三个 `st_list.*` 路径没有对应的精确未验证 registry 身份。第 17 轮已修复默认目标范围，并用新报告复核；详见[范围修正记录](20261128_unknown_field_rotation_round17_scope.md)。
+- 首版报告的 4 条 L4 全部涉及未登记的 `kpl.raw_columns.col_02` 与 Push2EX 涨停池字段；相关配对标为 `date_unconfirmed`，共 546 条日期未确认配对。它们不能用于语义定案，也不计为主字典未知目标。
 - 本轮无新 L1/L1-C 候选。47 条方法线索主要是 `ulist239.f63` 对成交金额/量字段的单日相关；上一轮已排除“开盘金额”直译及固定倍率，当前窗口没有共享样本留出验证，不重复将相关性当作定义证据。
 
 ## 3. `同花顺-fuyao::close_price` 定案

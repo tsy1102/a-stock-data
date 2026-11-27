@@ -108,6 +108,7 @@ ADJUDICATION_PROGRESS = [
 SKIP_IDENTIFIERS = ["market", "code", "date", "name", "tx[1]", "tx[2]", "tx[3]"]
 SKIP_RULES = [
     "已通过注册表裁决的字段：移出 FOCUS，不再主攻；仅进全历史复核的回归保护池",
+    "默认主攻仅取 field_registry.source_fields 中精确登记为 unverified 的运行路径；未登记、candidate、conflict 路径分别进入身份补录或状态复核，不计入主字典未知字段目标",
     "标识符字段（market/code/date/name/tx[1..3]）：排除出数值对撞目标，防 false L1",
     "恒空、恒零或当前恒定字段进入低信息队列，暂不碰撞；新样本变化后重新评估，不能仅凭恒值断言永远无意义",
     "高比例合法 YYYYMMDD / ISO 日期值进入日期语义队列；不参与比例/公式猜测，先核业务日期角色",

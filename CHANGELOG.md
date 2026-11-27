@@ -34,6 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - 明确日频行情补采的时段口径：盘前/休市按上一已完成交易日预期，盘后按当日收盘数据预期；盘中快照不得默认进入盘后碰撞，缺口优先等盘后补采，并逐源核实实际日期与时刻。详见[每日运行规约](docs/field_verification/DAILY_RUNBOOK.md)。
 
 ### Fixed
+- 修正默认字段对撞目标的身份筛选：只有 registry 精确登记为 `unverified` 的来源路径进入主字典未知目标；未登记运行路径与 `candidate` / `conflict` 状态不再被误计、误对撞，ZHB 合并视图保留未解决拥有者特例。详见[第 17 轮范围校准](docs/field_verification/research/20261128_unknown_field_rotation_round17_scope.md)。
 - 修复东财近期 IPO 日历适配器的来源溯源：`ipo_calendar_recent` 现在为每条记录填写准确的数据中心 URL，避免报告快照中出现空 `source_url`。
 - 修复东财 `getYesterdayZTPool` 昨日涨停池使用不兼容排序参数导致持续返回空池的问题。保留原端点、日期与限流设置，只将 `sort` 改为 `zs:desc`；2026-11-27 收盘后定向复核由 HTTP 200 空列表恢复为 65 条，官方页面亦显示该池有数据。来源日期仍按接口/批次证据单独核验，不由请求日期推定。
 - 修正采集错误诊断：把无 HTTP 响应的 `RemoteDisconnected` 与本地冷却跳过分开分类；`suppressed_before_request` 根据原因区分 provider cooldown 和 circuit breaker，并从 `domain=` 保留主机名。该改动只改善未来错误证据，不改请求频率、冷却策略或历史归档。

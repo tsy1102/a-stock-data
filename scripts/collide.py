@@ -908,10 +908,23 @@ def is_disproved(fid, disproved):
 
 
 def select_collision_fields(
-    store, verified, disproved, anchors, exploratory=False, contract_anchors=None
+    store,
+    verified,
+    disproved,
+    anchors,
+    exploratory=False,
+    contract_anchors=None,
+    target_identities=None,
 ):
     return CRCX.select_collision_fields(
-        store, verified, disproved, anchors, exploratory, contract_anchors, _SOURCE_LINEAGE
+        store,
+        verified,
+        disproved,
+        anchors,
+        exploratory,
+        contract_anchors,
+        _SOURCE_LINEAGE,
+        target_identities,
     )
 
 
@@ -1110,6 +1123,7 @@ def run(args):
             anchors,
             exploratory=False,
             contract_anchors=contract_anchors,
+            target_identities=registry_context["unverified_targets"],
         )
     else:
         left_ids, safe_right_ids = [], []
@@ -1124,6 +1138,7 @@ def run(args):
             anchors,
             exploratory=True,
             contract_anchors=contract_anchors,
+            target_identities=registry_context["unverified_targets"],
         )
         diagnostics.append("已启用探索模式：未知字段间也会生成候选；须独立复核后才能定案")
     elif registry_context["safe_to_run"]:

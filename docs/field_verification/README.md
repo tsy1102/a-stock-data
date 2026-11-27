@@ -16,6 +16,8 @@
 
 ## 近期裁决与研究记录
 
+- [Fuyao H1 `roa` 摘要别名路径来源裁决](adjudications/20261127_fuyao_roa_alias_path_provenance.md)及[25 批来源路径清单](research/20261127_fuyao_roa_output_path_inventory.csv)、[480 条逐证券对照](research/20261127_fuyao_roa_alias_samples.csv)：官方文档将 `profitability.total_assets_net_ratio` 定义为总资产收益率（%）；采集器把该原值复制至 `market.h1_indicators.<code>.roa`。保留期 24 个 H1 响应日共 480/480 完全相等，25 批来源日期与目标数据日一致；确认 `roa` 是项目生成别名而非 Fuyao 上游键，不新增跨源映射。日常未验证路径由 634 降至 633，状态冲突仍为 5。
+
 - [Fuyao REST 路由组件误登记路径审计（5 项）](adjudications/20261127_fuyao_route_component_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_route_component_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_route_component_token_audit.csv)：Chrome 核对官方目录后，确认 `fund`、`historical`、`managers`、`news`、`prices` 是精确 REST 路由组件；500 条记录完整 raw 树中每个 token 的精确对象键/字符串值均为 0 次。仅排除路由组件，不推断响应业务字段；未验证路径由 639 降至 634，状态冲突仍为 5。
 
 - [Fuyao 深层端点路由误登记路径审计（5 项）](adjudications/20261127_fuyao_nested_route_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_nested_route_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_nested_route_token_audit.csv)：官方目录将 5 个精确身份对应到基金诊断、持有人、标的检索/目录及募集 REST 端点；500 条记录的完整 raw 树中每个 token 的精确对象键/字符串值均为 0 次。仅排除路由尾段，不推断响应业务字段；未验证路径由 644 降至 639，状态冲突仍为 5。

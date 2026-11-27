@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [未知字段轮动第 14 轮：Eastmoney Push2 `f131` 官方字段契约](research/20261128_unknown_field_rotation_round14.md)、[裁决](adjudications/20261128_push2_f131_source_contract.md)、[机器决定](adjudications/20261128_push2_f131_source_contract.json)、[保留样本审计](research/20261128_push2_f131_capture_samples.csv)与[裁决后碰撞回归](20261128/20261128_post_f131_adjudication/20261128_collision_report.md)：东方财富官方行情前端明确将 `stock/get` 的 `f131` 映射为“市现率TTM”，定案为 PCF_TTM、单位“倍”。审计 10 个保留批次 200 条记录；有效值稀少且集中于两只北交所证券，不把重复值当成独立公式证据。沿用既有 `f86` 同行日期见证，不新增跨接口映射或采集规则。日常来源未验证路径由 583 降至 582。
 - [Eastmoney Push2EX 涨停池完整性核查](research/20261128_push2ex_limit_up_pool_completeness.md)：11/27 归档的 100 行由适配器固定 `pagesize=100` 导致，非 IP 封禁；改为按 `data.tc` 验证/翻页后定向补采 417/417。东财限流配置未放宽，来源实际数据日仍未确认。
 - [Eastmoney `stock/get::f152` 官方格式器契约裁决](adjudications/20261128_push2_f152_source_contract.md)与[保留样本审计](research/20261128_push2_f152_capture_samples.csv)：官方行情前端将精确 `stock/get` 响应字段 `f152` 传给百分比/比例行情格式器，按十进制缩放位数显示；项目 `fltt=2` 不应二次缩放。保留边界后 10 个成功批次 200/200 记录含值 `2`，只作路径/存在性佐证，不当作独立来源日期。撤销候选状态，不恢复已否定的跨接口关系，也不新增映射。
 - [未知字段轮动第 13 轮：收盘采集后候选排除与日期复核](research/20261127_unknown_field_rotation_round13.md)、[Ulist239 `f63` 开盘金额排除样本](research/20261127_ulist239_f63_open_amount_exclusion.csv)、[IPO `PE_TTM` 40 条定向查询](research/20261127_eventdc_ipo_recent_pe_ttm_probe.json)及[历史稳定性对照](research/20261127_eventdc_ipo_pe_ttm_historical_stability.csv)：20/20 个 `f63` 样本与 ELTDX 开盘金额无逐值命中，排除直译/固定倍率但不定案；近期 IPO 40 条 `PE_TTM` 全空，6 只历史证券的该值在 21–24 次采集中保持不变而最新价变化，排除当前滚动估值口径但含义仍未知。未改主字典或 registry。

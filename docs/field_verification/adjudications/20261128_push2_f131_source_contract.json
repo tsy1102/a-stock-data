@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-28",
+  "decisions": [
+    {
+      "id": "20261128-push2-f131-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f131"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "f131",
+      "meaning": "市现率 PCF_TTM（总市值 / 经营现金流 TTM）",
+      "unit": "倍",
+      "rationale": "东方财富官方行情前端的字段标签表把 QuoteItem 246 命名为“市现率TTM”；同一 QuoteItem 映射以 fid=[\"f131\"] 读取响应值，行情请求按这些 fid 生成 fields 并调用 api/qt/stock/get。官方产品页将市现率解释为股票价格与每股现金流量的比率。项目 collect_push2 精确请求同一 stock/get 路径，fields 覆盖 f1-f250、fltt=2，且原样保留响应 data，因此字段路径可直接追溯到上游 f131。注册表中的东财-ulist239(np/get)::f131 已依据其独立来源证据定案为同一 PCF_TTM 术语；此处只复用规范语义，不以同号推定接口数据等价，也不创建或恢复跨接口 mappings。保留期审计的 10 个成功目录、200 条证券记录均包含 f131；180 条为“-”占位，20 条 2.0 仅来自两只北交所证券的重复观察，不能独立验证公式。完整原始行及 raw/meta 哈希见 docs/field_verification/research/20261128_push2_f131_capture_samples.csv。2026-11-28 碰撞窗口仅有 2026-11-24（13 条）与 2026-11-27（20 条）可用样本，字段仍无跨源数值候选；该缺口不推翻明确的官方字段映射。",
+      "source_contract": {
+        "authority": "东方财富网官方个股行情前端",
+        "revision": "2026-11-28 获取的 UTF-8 JavaScript bundle，SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+        "locator": "行情 QuoteItem 标签表：市现率TTM -> item 246；QuoteItem.Yi[246].fid 为 [f131]；stock quote 请求由所选 QuoteItem 的 fid 生成 fields 并调用 api/qt/stock/get?invt=2&fltt=1",
+        "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+      }
+    }
+  ]
+}

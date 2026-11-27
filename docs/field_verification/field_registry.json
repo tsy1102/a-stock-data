@@ -25,18 +25,18 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 348,
+      "registry_status_only_single_source": 343,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 725,
-      "verified": 1897,
+      "unverified": 720,
+      "verified": 1902,
       "verified_by_empirical_addendum": 293,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 699
+      "verified_by_source_contract": 704
     },
     "updated_at": "2026-11-19"
   },
@@ -7987,20 +7987,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).after_outer_raw -> RealtimeRankRow.raw.after_outer_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.after_outer_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "canonical": "after_outer_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中 outer_disc 之后的保留协议原始整数；上游未公开其业务含义。",
+      "unit": "协议原始整数；单位未公开",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "alignment_status",
@@ -15727,20 +15724,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_meta_raw -> RealtimeRankRow.raw.extra_meta_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_meta_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "canonical": "extra_meta_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。",
+      "unit": "原始字节数组（24 字节）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "extra_pair_raw",
@@ -15748,20 +15742,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_pair_raw -> RealtimeRankRow.raw.extra_pair_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_pair_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "canonical": "extra_pair_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。",
+      "unit": "原始字节数组（10 字节）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f1",
@@ -30004,20 +29995,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).neg_price_raw -> RealtimeRankRow.raw.neg_price_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.neg_price_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "canonical": "neg_price_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中的负现价口径原始值。上游只标注其原始字段角色，未给出转换公式；不能将原值直接当作已解出的现价或负现价。",
+      "unit": "协议原始整数；非已换算价格",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "net_amount",
@@ -39321,20 +39309,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).status_or_sort_raw -> RealtimeRankRow.raw.status_or_sort_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.status_or_sort_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "canonical": "status_or_sort_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。",
+      "unit": "uint16 协议原始码；非业务计量单位",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "status_raw",
@@ -50228,6 +50213,21 @@
       "TDX-eltdx"
     ],
     "sort_by": [
+      "TDX-eltdx"
+    ],
+    "neg_price_raw": [
+      "TDX-eltdx"
+    ],
+    "after_outer_raw": [
+      "TDX-eltdx"
+    ],
+    "status_or_sort_raw": [
+      "TDX-eltdx"
+    ],
+    "extra_pair_raw": [
+      "TDX-eltdx"
+    ],
+    "extra_meta_raw": [
       "TDX-eltdx"
     ]
   },
@@ -106120,13 +106120,15 @@
       "code": "after_outer_raw",
       "identity": "TDX-eltdx(适配层)::after_outer_raw",
       "path": "after_outer_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "after_outer_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中 outer_disc 之后的保留协议原始整数；上游未公开其业务含义。",
+      "unit": "协议原始整数；单位未公开",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).after_outer_raw -> RealtimeRankRow.raw.after_outer_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.after_outer_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "sections": [
+        "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).after_outer_raw -> RealtimeRankRow.raw.after_outer_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.after_outer_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -106136,9 +106138,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-eltdx-realtime-rank-after_outer_raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-eltdx-realtime-rank-after_outer_raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).after_outer_raw -> RealtimeRankRow.raw.after_outer_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.after_outer_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "after_outer_raw",
+          "meaning": "0x054b CategoryQuoteRecord 中 outer_disc 之后的保留协议原始整数；上游未公开其业务含义。",
+          "unit": "协议原始整数；单位未公开",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-eltdx-realtime-rank-after_outer_raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-eltdx-realtime-rank-after_outer_raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).after_outer_raw -> RealtimeRankRow.raw.after_outer_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.after_outer_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "after_outer_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中 outer_disc 之后的保留协议原始整数；上游未公开其业务含义。",
+              "unit": "协议原始整数；单位未公开"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "after_outer_raw",
@@ -106151,7 +106189,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-eltdx-realtime-rank-after_outer_raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_eltdx_realtime_rank_raw_metadata.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "after_outer_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中 outer_disc 之后的保留协议原始整数；上游未公开其业务含义。",
+              "unit": "协议原始整数；单位未公开"
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 的 7709 分类行情文档将 after_outer_raw 定义为外盘后的保留字段；解析器在 outer_disc 后按协议整数读取并原样保留。项目 RealtimeRankRow.raw 中保留同一 CategoryQuoteRecord。保留边界内 24 个合格批次、每批 80 条、共 1,920 条路径均非空整数，出现 27 种原始值。证据审计 SHA-256（规范 LF）为 684e0d542b2179830a4fa75fde704bf580bf7cbab6a054a06d1d036a5538ad55。不据相邻字段或数值猜测其业务解释，不推断来源日期。",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).after_outer_raw -> RealtimeRankRow.raw.after_outer_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.after_outer_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",
@@ -111432,13 +111506,15 @@
       "code": "extra_meta_raw",
       "identity": "TDX-eltdx(适配层)::extra_meta_raw",
       "path": "extra_meta_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "extra_meta_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。",
+      "unit": "原始字节数组（24 字节）",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_meta_raw -> RealtimeRankRow.raw.extra_meta_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_meta_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "sections": [
+        "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_meta_raw -> RealtimeRankRow.raw.extra_meta_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_meta_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -111448,9 +111524,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-eltdx-realtime-rank-extra_meta_raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-eltdx-realtime-rank-extra_meta_raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_meta_raw -> RealtimeRankRow.raw.extra_meta_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_meta_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "extra_meta_raw",
+          "meaning": "0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。",
+          "unit": "原始字节数组（24 字节）",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-eltdx-realtime-rank-extra_meta_raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-eltdx-realtime-rank-extra_meta_raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_meta_raw -> RealtimeRankRow.raw.extra_meta_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_meta_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "extra_meta_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。",
+              "unit": "原始字节数组（24 字节）"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "extra_meta_raw",
@@ -111463,20 +111575,58 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-eltdx-realtime-rank-extra_meta_raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_eltdx_realtime_rank_raw_metadata.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "extra_meta_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。",
+              "unit": "原始字节数组（24 字节）"
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 文档将 extra_meta_raw 列为扩展原始字段，CategoryQuoteRecord 类型为 [u8; 24]。项目序列化路径为 RealtimeRankRow.raw.extra_meta_raw。24 个合格批次共 1,920 条记录均有 48 位十六进制字符串，对应 24 字节；当前全部为零字节。依据上游契约可定案字段的结构角色，但恒零样本不解释内部子字段，也不代表其业务上无效。证据审计 SHA-256（规范 LF）为 684e0d542b2179830a4fa75fde704bf580bf7cbab6a054a06d1d036a5538ad55。不推断来源日期或跨源映射。",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_meta_raw -> RealtimeRankRow.raw.extra_meta_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_meta_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",
       "code": "extra_pair_raw",
       "identity": "TDX-eltdx(适配层)::extra_pair_raw",
       "path": "extra_pair_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "extra_pair_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。",
+      "unit": "原始字节数组（10 字节）",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_pair_raw -> RealtimeRankRow.raw.extra_pair_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_pair_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "sections": [
+        "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_pair_raw -> RealtimeRankRow.raw.extra_pair_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_pair_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -111486,9 +111636,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-eltdx-realtime-rank-extra_pair_raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-eltdx-realtime-rank-extra_pair_raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_pair_raw -> RealtimeRankRow.raw.extra_pair_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_pair_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "extra_pair_raw",
+          "meaning": "0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。",
+          "unit": "原始字节数组（10 字节）",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-eltdx-realtime-rank-extra_pair_raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-eltdx-realtime-rank-extra_pair_raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_pair_raw -> RealtimeRankRow.raw.extra_pair_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_pair_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "extra_pair_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。",
+              "unit": "原始字节数组（10 字节）"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "extra_pair_raw",
@@ -111501,7 +111687,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-eltdx-realtime-rank-extra_pair_raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_eltdx_realtime_rank_raw_metadata.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "extra_pair_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。",
+              "unit": "原始字节数组（10 字节）"
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 文档将 extra_pair_raw 定义为原样保留的附加字段组，CategoryQuoteRecord 类型为 [u8; 10]。项目序列化路径为 RealtimeRankRow.raw.extra_pair_raw。24 个合格批次共 1,920 条记录均有 20 位十六进制字符串，对应 10 字节；当前全部为零字节。依据上游契约可定案字段的结构角色，但恒零样本不解释内部子字段，也不代表其业务上无效。证据审计 SHA-256（规范 LF）为 684e0d542b2179830a4fa75fde704bf580bf7cbab6a054a06d1d036a5538ad55。不推断来源日期或跨源映射。",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).extra_pair_raw -> RealtimeRankRow.raw.extra_pair_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.extra_pair_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",
@@ -122035,13 +122257,15 @@
       "code": "neg_price_raw",
       "identity": "TDX-eltdx(适配层)::neg_price_raw",
       "path": "neg_price_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "neg_price_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中的负现价口径原始值。上游只标注其原始字段角色，未给出转换公式；不能将原值直接当作已解出的现价或负现价。",
+      "unit": "协议原始整数；非已换算价格",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).neg_price_raw -> RealtimeRankRow.raw.neg_price_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.neg_price_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "sections": [
+        "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).neg_price_raw -> RealtimeRankRow.raw.neg_price_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.neg_price_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -122051,9 +122275,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-eltdx-realtime-rank-neg_price_raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-eltdx-realtime-rank-neg_price_raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).neg_price_raw -> RealtimeRankRow.raw.neg_price_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.neg_price_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "neg_price_raw",
+          "meaning": "0x054b CategoryQuoteRecord 中的负现价口径原始值。上游只标注其原始字段角色，未给出转换公式；不能将原值直接当作已解出的现价或负现价。",
+          "unit": "协议原始整数；非已换算价格",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-eltdx-realtime-rank-neg_price_raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-eltdx-realtime-rank-neg_price_raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).neg_price_raw -> RealtimeRankRow.raw.neg_price_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.neg_price_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "neg_price_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中的负现价口径原始值。上游只标注其原始字段角色，未给出转换公式；不能将原值直接当作已解出的现价或负现价。",
+              "unit": "协议原始整数；非已换算价格"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "neg_price_raw",
@@ -122066,7 +122326,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-eltdx-realtime-rank-neg_price_raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_eltdx_realtime_rank_raw_metadata.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "neg_price_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中的负现价口径原始值。上游只标注其原始字段角色，未给出转换公式；不能将原值直接当作已解出的现价或负现价。",
+              "unit": "协议原始整数；非已换算价格"
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 的 7709 分类行情文档将 neg_price_raw 列为 CategoryQuoteRecord 的“负现价口径原始值”；解析器在 server_time_raw 后按协议整数读取并原样保留。项目 RealtimeRankRow.raw 中保留同一 CategoryQuoteRecord。保留边界内 24 个合格批次、每批 80 条、共 1,920 条路径均非空整数，出现 1,287 种原始值。证据审计 SHA-256（规范 LF）为 684e0d542b2179830a4fa75fde704bf580bf7cbab6a054a06d1d036a5538ad55。不据字段名称或数值反推价格公式、单位或来源日期。",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).neg_price_raw -> RealtimeRankRow.raw.neg_price_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.neg_price_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",
@@ -133870,13 +134166,15 @@
       "code": "status_or_sort_raw",
       "identity": "TDX-eltdx(适配层)::status_or_sort_raw",
       "path": "status_or_sort_raw",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "status_or_sort_raw",
+      "meaning": "0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。",
+      "unit": "uint16 协议原始码；非业务计量单位",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).status_or_sort_raw -> RealtimeRankRow.raw.status_or_sort_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.status_or_sort_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "sections": [
+        "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).status_or_sort_raw -> RealtimeRankRow.raw.status_or_sort_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.status_or_sort_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -133886,9 +134184,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-eltdx-realtime-rank-status_or_sort_raw-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-eltdx-realtime-rank-status_or_sort_raw-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义） · client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).status_or_sort_raw -> RealtimeRankRow.raw.status_or_sort_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.status_or_sort_raw#src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "status_or_sort_raw",
+          "meaning": "0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。",
+          "unit": "uint16 协议原始码；非业务计量单位",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-eltdx-realtime-rank-status_or_sort_raw-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-eltdx-realtime-rank-status_or_sort_raw-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).status_or_sort_raw -> RealtimeRankRow.raw.status_or_sort_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.status_or_sort_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "status_or_sort_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。",
+              "unit": "uint16 协议原始码；非业务计量单位"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "status_or_sort_raw",
@@ -133901,7 +134235,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-eltdx-realtime-rank-status_or_sort_raw-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_eltdx_realtime_rank_raw_metadata.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "status_or_sort_raw",
+              "meaning": "0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。",
+              "unit": "uint16 协议原始码；非业务计量单位"
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 的 7709 分类行情文档将 status_or_sort_raw 描述为状态/排序辅助原始值；模型以 u16 保存。项目 RealtimeRankRow.raw 中保留同一 CategoryQuoteRecord。保留边界内 24 个合格批次、每批 80 条、共 1,920 条路径均非空整数，出现 272 种原始值。证据审计 SHA-256（规范 LF）为 684e0d542b2179830a4fa75fde704bf580bf7cbab6a054a06d1d036a5538ad55。未发现可核验的枚举表，不把编码值猜成证券状态或排序含义，不推断来源日期。",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 0x054b CategoryQuoteRecord 输出/解析契约（非通达信官方原生协议字段释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).status_or_sort_raw -> RealtimeRankRow.raw.status_or_sort_raw -> raw_eltdx.global_helpers.realtime_rank.rows[*].raw.status_or_sort_raw",
+            "locator": "src/eltdx/docs/methods/7709-分类行情.md §底层接口、§CategoryQuoteRecord 字段；crates/eltdx-protocol/src/commands/quotes.rs::CategoryQuoteRecord / parse_category_quote_record；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",

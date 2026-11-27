@@ -889,7 +889,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # question, and company-answer text paths.
     # The 2026-11-27 ELTDX metadata review adds category and sort_by; rank is
     # already included in the historical baseline.
-    assert len(pairs) == 265
+    # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
+    assert len(pairs) == 270
     assert {
         ("沪深交易所", code)
         for code in (

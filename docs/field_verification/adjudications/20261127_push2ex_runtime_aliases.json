@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-27",
+  "decisions": [
+    {
+      "id": "20261127-push2ex-amplitude-runtime-alias",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-push2ex",
+        "code": "amplitude_pct"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "amplitude_pct",
+      "meaning": "振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。",
+      "unit": "%",
+      "rationale": "项目适配器将 getYesterdayZTPool 响应中每行的 zf 原值直接经 _safe_float 写入 amplitude_pct；没有计算、倍率换算或跨源合并。精确上游路径东财-push2ex::zf 已在注册表验证为振幅%，故该决定只登记适配器完整输出路径并继承该已核实的来源内语义，不声称 amplitude_pct 是 Eastmoney wire key，不建立跨源映射。2026-11-27 raw_push2ex.json 的 65 行均有数值。该混合日期响应不为此字段建立来源实际日期。逐路径、版本哈希和样本边界见 docs/field_verification/research/20261127_push2ex_runtime_alias_mapping.md。",
+      "source_contract": {
+        "authority": "项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema)",
+        "revision": "2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+        "path": "getYesterdayZTPool response.data.pool[*].zf -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].amplitude_pct",
+        "locator": "stock_common/sc_datasource/_pools.py:326; research/20261127_push2ex_runtime_alias_mapping.md",
+        "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+      }
+    },
+    {
+      "id": "20261127-push2ex-speed-runtime-alias",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-push2ex",
+        "code": "speed"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "speed",
+      "meaning": "涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。",
+      "unit": "%",
+      "rationale": "项目适配器将 getYesterdayZTPool 响应中每行的 zs 原值直接经 _safe_float 写入 speed；没有计算、倍率换算或跨源合并。精确上游路径东财-push2ex::zs 已在注册表验证为涨速，单位%。该决定只登记适配器完整输出路径并继承该已核实的来源内语义，不声称 speed 是 Eastmoney wire key，不建立跨源映射。2026-11-27 raw_push2ex.json 的 65 行均有数值，但该盘后批次 65 个值全为 0，不能单独证明语义；来源语义来自精确 zs 映射及其既有验证。该混合日期响应不为此字段建立来源实际日期。逐路径、版本哈希和样本边界见 docs/field_verification/research/20261127_push2ex_runtime_alias_mapping.md。",
+      "source_contract": {
+        "authority": "项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema)",
+        "revision": "2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+        "path": "getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed",
+        "locator": "stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md",
+        "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+      }
+    }
+  ]
+}

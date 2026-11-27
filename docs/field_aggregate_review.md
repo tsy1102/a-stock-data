@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 196 个 code；聚合定义不完整 153 个 code；疑似合并文本 803 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 152 个 code；疑似合并文本 807 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -708,6 +708,15 @@
 | 市场源(market_sources) · `amplitude` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `amplitude` | amplitude | 振幅% | % | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | % | `verified` |
+
+### `amplitude_pct` — ambiguous
+
+聚合问题：meaning_differs；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| TDX(双命名源) · `amplitude_pct` | amplitude_pct | 振幅，按（最高价－最低价）÷前收盘价×100 计算（AxData TDX 快照模型语义，不证明当前项目采集路径） | % | `verified` |
+| 东财-push2ex · `amplitude_pct` | amplitude_pct | 振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。 | % | `verified` |
 
 ### `ask1` — ambiguous
 
@@ -3112,12 +3121,13 @@
 | TDX-eltdx(适配层) · `source` | — | — | — | `unverified` |
 | 市场源(market_sources) · `source` | source | 数据来源标识 | — | `unverified` |
 
-### `speed` — incomplete
+### `speed` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
+| 东财-push2ex · `speed` | speed | 涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。 | % | `verified` |
 | 市场源(market_sources) · `speed` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `speed` | speed | 涨速 | — | `unverified` |
 
@@ -3871,6 +3881,7 @@
 | 东财-push2(stock/get) | `f80` | stock_trading_session_intervals | 该证券当日宽泛交易时段区间列表。源值为 JSON 数组，每项 `b` / `e` 是北京时间 YYYYMMDDHHmm；区间覆盖交易会话，下午区间包含收盘集合竞价，不等同于连续竞价分段。 | `verified` |
 | 东财-push2(stock/get) | `f86` | f86 | 当日收盘/最后行情时间戳 | `verified` |
 | 东财-push2(stock/get) | `f92` | f92 | 每股净资产计算值（最新公告归母股东权益剔除其他权益工具后/最新总股本） | `verified` |
+| 东财-push2ex | `amplitude_pct` | amplitude_pct | 振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。 | `verified` |
 | 东财-push2ex | `change_pct` | change_pct | 当日涨跌幅（百分比）；接口原始值保留比 KPL col_22 更多的小数位，三个有效日期 271 组对照均在 0.02 个百分点内，按两位小数四舍五入后相等。 | `verified` |
 | 东财-push2ex | `circulating_value` | push2ex.tradable_a_market_value | A股流通市值；按非限售流通A股股本乘该涨停/跌停/炸板池记录的A股现价计算，输出单位元；不表示自由流通市值。 | `verified` |
 | 东财-push2ex | `first_limit_time` | limit_pool_first_seal_time | 东财涨停股池个股当日首次封板时间；项目原值为 HHMMSS 数字字符串，左补零后格式化为页面显示的 HH:MM:SS。 | `verified` |
@@ -3878,10 +3889,13 @@
 | 东财-push2ex | `limit_count` | limit_up_streak_count | 当前连续涨停板数（当前连板数）；与同数据日 KPL col_15 的三个有效日期 271 组对照逐值相等。11 月 5 日次日回查存在集合和值差异，已单独记录且不计入正证据。 | `verified` |
 | 东财-push2ex | `price` | price | 现价；接口原始数值以 0.001 元为单位，除以 1,000 后与同数据日 KPL col_21 的三个有效日期 271 组对照逐值相等。 | `verified` |
 | 东财-push2ex | `sector` | sector | 涨停池记录中的所属行业板块标签文本；项目直接映射自同源 Push2EX 字段 hybk。 | `verified` |
+| 东财-push2ex | `speed` | speed | 涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。 | `verified` |
 | 东财-push2ex | `total_value` | push2ex.total_market_value | A股总市值；按总股本乘该涨停/跌停/炸板池记录的A股现价计算，输出单位元。 | `verified` |
 | 东财-push2ex | `turnover_rate` | limit_pool_turnover_rate | 东财涨停股池个股当日换手率；官方页面值以百分比显示。本裁决只确认该来源路径对应官方涨停池“换手率”列，不推断自由流通或其他计算口径。 | `verified` |
-| 东财-push2ex | `yfbt` | yfbt / ylbc | 昨日首次封板时间 / 昨日连板数 | `unverified` |
-| 东财-push2ex | `ylbc` | yfbt / ylbc | 昨日首次封板时间 / 昨日连板数 | `unverified` |
+| 东财-push2ex | `y_first_seal` | yesterday_seal_time | 上一交易日封板时间；官网标签未区分首次或最终封板。 | `verified` |
+| 东财-push2ex | `y_limit_count` | yesterday_consecutive_limit_up_count | 上一交易日连板数；首板记 1，N 连板记 N。 | `verified` |
+| 东财-push2ex | `yfbt` | yesterday_seal_time | 上一交易日封板时间；官网标签未区分首次或最终封板。 | `verified` |
+| 东财-push2ex | `ylbc` | yesterday_consecutive_limit_up_count | 上一交易日连板数；首板记 1，N 连板记 N。 | `verified` |
 | 东财-push2ex | `zt_continuous` | limit_up_stat_count | 东财涨停股池“涨停统计”组合中的涨停板次数分量（对应原始 zttj.ct；不等同页面单列的“连板数”；统计窗口及累计规则未公开）。 | `verified` |
 | 东财-push2ex | `zt_days` | limit_up_stat_days | 东财涨停股池“涨停统计”组合中的天数分量（对应原始 zttj.days；自然日/交易日口径、起算点及回看窗口未公开）。 | `verified` |
 | 东财-push2ex | `zttj.ct` | zttj.days / zttj.ct | N天M板 | `verified` |

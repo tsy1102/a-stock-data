@@ -131,6 +131,267 @@ def test_push2ex_public_observation_reads_catalogued_yesterday_pool(tmp_path):
     )
 
 
+def test_push2ex_upstream_public_observation_requires_exact_catalogued_alias(tmp_path):
+    sample_path = tmp_path / "docs" / "field_verification" / "20261127" / "raw_push2ex.json"
+    _write_json(
+        sample_path,
+        {
+            "yesterday_limit_pool": [
+                {"code": "000158", "y_first_seal": "100439", "y_limit_count": 1.0}
+            ]
+        },
+    )
+
+    assert (
+        adjudications._raw_value(
+            tmp_path,
+            PUSH2EX_SOURCE,
+            "20261127/raw_push2ex.json",
+            "000158",
+            "yfbt",
+            raw_collection="yesterday_limit_pool",
+            capture_field_code="y_first_seal",
+        )
+        == "100439"
+    )
+    with pytest.raises(ValueError, match="requires its catalogued capture_field_code"):
+        adjudications._raw_value(
+            tmp_path,
+            PUSH2EX_SOURCE,
+            "20261127/raw_push2ex.json",
+            "000158",
+            "yfbt",
+            raw_collection="yesterday_limit_pool",
+        )
+    with pytest.raises(ValueError, match="not the catalogued mapping"):
+        adjudications._raw_value(
+            tmp_path,
+            PUSH2EX_SOURCE,
+            "20261127/raw_push2ex.json",
+            "000158",
+            "yfbt",
+            raw_collection="yesterday_limit_pool",
+            capture_field_code="y_limit_count",
+        )
+
+
+def test_push2ex_public_observation_corrects_combined_unverified_metadata(tmp_path):
+    verification = tmp_path / "docs" / "field_verification"
+    source_file = "20261127/raw_push2ex.json"
+    official_url = "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+    sample_rows = [
+        {"code": "000158", "y_first_seal": "100439", "y_limit_count": 1.0},
+        {"code": "000530", "y_first_seal": "112318", "y_limit_count": 1.0},
+        {"code": "002144", "y_first_seal": "094218", "y_limit_count": 2.0},
+    ]
+    _write_json(verification / source_file, {"yesterday_limit_pool": sample_rows})
+    _write_json(
+        verification / "source_lineage.json",
+        {
+            "sources": {
+                PUSH2EX_SOURCE: {
+                    "provider": "Eastmoney",
+                    "independence_status": "confirmed",
+                    "runtime_aliases": ["push2ex"],
+                }
+            }
+        },
+    )
+
+    decisions = []
+    for code, canonical, meaning, unit, capture_code in (
+        (
+            "yfbt",
+            "yesterday_seal_time",
+            "上一交易日封板时间；官网标签未区分首次或最终封板。",
+            "HHMMSS",
+            "y_first_seal",
+        ),
+        (
+            "ylbc",
+            "yesterday_consecutive_limit_up_count",
+            "上一交易日连板数；首板记 1，N 连板记 N。",
+            "板",
+            "y_limit_count",
+        ),
+    ):
+        observations = []
+        for row in sample_rows:
+            if code == "yfbt":
+                raw_value = row[capture_code]
+                display_value = (
+                    f"{raw_value.zfill(6)[:2]}:{raw_value.zfill(6)[2:4]}:{raw_value.zfill(6)[4:6]}"
+                )
+                page_metric = "昨日涨停股池 > 昨日封板时间"
+                observation = {
+                    "raw_value": raw_value,
+                    "display_value": display_value,
+                    "display_unit": "HHMMSS",
+                    "value_transform": "hhmmss",
+                    "display_text": display_value,
+                }
+            else:
+                raw_value = row[capture_code]
+                display_value = int(raw_value)
+                page_metric = "昨日涨停股池 > 昨日连板数"
+                observation = {
+                    "raw_value": raw_value,
+                    "display_value": display_value,
+                    "display_increment": 1,
+                    "display_unit": "板",
+                    "display_text": "首板" if display_value == 1 else f"{display_value}连板",
+                }
+            observations.append(
+                {
+                    "stock_code": row["code"],
+                    "data_date": "20261127",
+                    "page_data_date": "20261126",
+                    "source_file": source_file,
+                    "raw_collection": "yesterday_limit_pool",
+                    "capture_field_code": capture_code,
+                    **observation,
+                    "page_url": official_url,
+                    "page_metric": page_metric,
+                    "missing_as_zero": False,
+                }
+            )
+        decisions.append(
+            {
+                "id": f"20261127-push2ex-{code}",
+                "action": "verify_public_web_observation",
+                "verification_mode": "correct_existing_unverified",
+                "target": {"source": PUSH2EX_SOURCE, "code": code},
+                "previous_status": "unverified",
+                "previous_status_resolution": "registry_status_only_single_source",
+                "previous": {
+                    "canonical": "yfbt / ylbc",
+                    "meaning": "昨日首次封板时间 / 昨日连板数",
+                    "unit": "HHMMSS / 板",
+                },
+                "previous_attribute_conflicts": {},
+                "canonical": canonical,
+                "meaning": meaning,
+                "unit": unit,
+                "rationale": (
+                    "2026-11-27 东方财富官方昨日涨停股池页面的 65 条证券记录与该接口归档逐股匹配；"
+                    "本决定抽取三只不同股票逐值复核。页面选择日为 2026-11-27，昨日字段对应前一交易日 "
+                    "2026-11-26。上游键通过 CAPTURE_UNIT_CATALOG 中的精确映射与项目采集键对照。"
+                ),
+                "external_evidence": [official_url],
+                "page_observations": observations,
+            }
+        )
+
+    evidence_relative = "adjudications/public_web/20261127_push2ex_yesterday_fields.md"
+    evidence_path = verification / evidence_relative
+    evidence_path.parent.mkdir(parents=True, exist_ok=True)
+    evidence_lines = ["# Push2EX yesterday pool public page observations"]
+    for decision in decisions:
+        code = decision["target"]["code"]
+        for observation in decision["page_observations"]:
+            normalized = {
+                **observation,
+                "display_value": str(observation["display_value"]),
+            }
+            if "display_increment" in normalized:
+                normalized["display_increment"] = str(normalized["display_increment"])
+            evidence_lines.append(
+                adjudications._observation_evidence_line(PUSH2EX_SOURCE, code, normalized)
+            )
+    evidence_path.write_text("\n".join(evidence_lines) + "\n", encoding="utf-8")
+
+    decision_relative = "adjudications/public_web/20261127_push2ex_yesterday_fields.json"
+    document = {
+        "schema_version": 1,
+        "evidence_basis": "public_web_observation",
+        "reviewer": "Codex evidence review",
+        "reviewed_on": "2026-11-27",
+        "evidence_file": evidence_relative,
+        "formula_validation": None,
+        "formula_validations": [],
+        "decisions": decisions,
+    }
+    _write_json(verification / decision_relative, document)
+    registry = {
+        "source_fields": [
+            {
+                "source": PUSH2EX_SOURCE,
+                "code": decision["target"]["code"],
+                **decision["previous"],
+                "status": "unverified",
+                "status_resolution": "registry_status_only_single_source",
+                "status_evidence": {
+                    "reference_statuses": [],
+                    "registry_aggregate_status": "unverified",
+                    "values": ["unverified"],
+                },
+                "reference_evidence": [],
+                "attribute_conflicts": {},
+                "adjudications": [],
+            }
+            for decision in decisions
+        ],
+        "fields": [],
+        "mappings": [],
+    }
+
+    updated, stats = adjudications.apply_public_web_observation_adjudications(
+        registry, document, decision_relative, tmp_path
+    )
+    records = {row["code"]: row for row in updated["source_fields"]}
+    assert records["yfbt"]["canonical"] == "yesterday_seal_time"
+    assert records["ylbc"]["canonical"] == "yesterday_consecutive_limit_up_count"
+    assert all(row["status"] == "verified" for row in records.values())
+    assert stats["metadata_resolved"] == 2
+    assert stats["mappings_added"] == 0
+    assert adjudications.validate_registry_adjudications(updated, tmp_path) == []
+
+    invalid_document = json.loads(json.dumps(document))
+    invalid_document["decisions"][0]["page_observations"][0]["page_data_date"] = "20260230"
+    with pytest.raises(ValueError, match="page_data_date must be YYYYMMDD"):
+        adjudications.apply_public_web_observation_adjudications(
+            registry, invalid_document, decision_relative, tmp_path
+        )
+
+
+@pytest.mark.parametrize(
+    ("status", "resolution", "conflicts"),
+    [
+        ("verified", "matched", {}),
+        ("unverified", "aggregate_status_scope_unresolved", {}),
+        ("unverified", "registry_status_only_single_source", {"meaning": ["a", "b"]}),
+    ],
+)
+def test_correct_existing_unverified_rejects_verified_aggregate_or_conflicted_rows(
+    status, resolution, conflicts
+):
+    previous = {
+        "canonical": "old_name",
+        "meaning": "旧的完整释义",
+        "unit": "旧单位",
+    }
+    after = {"canonical": "new_name", "meaning": "修正后的释义", "unit": "新单位"}
+    row = {
+        "code": "raw_code",
+        "status": status,
+        "status_resolution": resolution,
+        **previous,
+        "attribute_conflicts": conflicts,
+    }
+    decision = {
+        "verification_mode": "correct_existing_unverified",
+        "previous_status": status,
+        "previous_status_resolution": resolution,
+        "previous": previous,
+        "previous_attribute_conflicts": conflicts,
+    }
+
+    with pytest.raises(
+        ValueError, match="requires an unverified single-source field without conflicts"
+    ):
+        adjudications._validate_prior_state(row, decision, after)
+
+
 def test_push2ex_observation_supports_exact_paths_and_formatted_times(tmp_path):
     verification = tmp_path / "docs" / "field_verification"
     source_file = "20261112/raw_push2ex.json"

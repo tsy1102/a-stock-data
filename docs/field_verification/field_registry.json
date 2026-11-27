@@ -25,18 +25,18 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 336,
+      "registry_status_only_single_source": 332,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 105,
       "status_conflict": 4,
       "status_missing": 42,
       "unresolved": 7,
-      "unverified": 714,
-      "verified": 1909,
+      "unverified": 710,
+      "verified": 1915,
       "verified_by_empirical_addendum": 300,
       "verified_by_manual_public_data_semantic_adjudication": 6,
-      "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 704
+      "verified_by_public_web_observation": 28,
+      "verified_by_source_contract": 706
     },
     "updated_at": "2026-11-19"
   },
@@ -8230,21 +8230,25 @@
     },
     {
       "code": "amplitude_pct",
-      "source": "TDX(双命名源)",
+      "source": null,
       "sources": [
-        "TDX(双命名源)"
+        "TDX(双命名源)",
+        "东财-push2ex"
       ],
-      "section": "docs/field_verification/adjudications/20261116_tdx_snapshot_model_derived_quote_fields.md",
+      "section": "",
       "canonical": "amplitude_pct",
-      "meaning": "振幅，按（最高价－最低价）÷前收盘价×100 计算（AxData TDX 快照模型语义，不证明当前项目采集路径）",
+      "meaning": "",
       "unit": "%",
       "status_raw": "",
-      "status": "verified",
+      "status": "conflict",
       "source_statuses": {
-        "TDX(双命名源)": "verified"
+        "TDX(双命名源)": "verified",
+        "东财-push2ex": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "meaning_differs"
+      ]
     },
     {
       "code": "analyse",
@@ -37976,6 +37980,7 @@
       "source": null,
       "sources": [
         "Levistock历史未归属",
+        "东财-push2ex",
         "市场源(market_sources)",
         "开盘啦(kpl)"
       ],
@@ -37984,16 +37989,20 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
         "市场源(market_sources)": "unverified",
-        "开盘啦(kpl)": "unverified"
+        "开盘啦(kpl)": "unverified",
+        "东财-push2ex": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_incomplete",
+        "meaning_differs",
         "meaning_incomplete",
+        "source_statuses_differ",
+        "unit_differs",
         "unit_incomplete"
       ]
     },
@@ -42960,20 +42969,17 @@
       "sources": [
         "东财-push2ex"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_first_seal",
+      "canonical": "yesterday_seal_time",
+      "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+      "unit": "HHMMSS",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-push2ex": "unverified"
+        "东财-push2ex": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "y_limit_count",
@@ -42981,20 +42987,17 @@
       "sources": [
         "东财-push2ex"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_limit_count",
+      "canonical": "yesterday_consecutive_limit_up_count",
+      "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+      "unit": "板",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-push2ex": "unverified"
+        "东财-push2ex": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "year_limit_up_days",
@@ -43084,13 +43087,13 @@
         "东财-push2ex"
       ],
       "section": "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅",
-      "canonical": "yfbt / ylbc",
-      "meaning": "昨日首次封板时间 / 昨日连板数",
-      "unit": "HHMMSS / 板",
+      "canonical": "yesterday_seal_time",
+      "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+      "unit": "HHMMSS",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-push2ex": "unverified"
+        "东财-push2ex": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -43210,13 +43213,13 @@
         "东财-push2ex"
       ],
       "section": "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅",
-      "canonical": "yfbt / ylbc",
-      "meaning": "昨日首次封板时间 / 昨日连板数",
-      "unit": "HHMMSS / 板",
+      "canonical": "yesterday_consecutive_limit_up_count",
+      "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+      "unit": "板",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-push2ex": "unverified"
+        "东财-push2ex": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -47047,7 +47050,8 @@
       "AxData"
     ],
     "amplitude_pct": [
-      "AxData"
+      "AxData",
+      "东财-push2ex"
     ],
     "average_price": [
       "AxData"
@@ -50282,6 +50286,9 @@
     ],
     "kpl_rise_fall_limit_up_broken_ratio": [
       "市场源(market_sources)"
+    ],
+    "speed": [
+      "东财-push2ex"
     ]
   },
   "mappings": [
@@ -217973,13 +217980,15 @@
       "code": "y_first_seal",
       "identity": "东财-push2ex::y_first_seal",
       "path": "y_first_seal",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "yesterday_seal_time",
+      "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+      "unit": "HHMMSS",
+      "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_first_seal",
+      "sections": [
+        "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_first_seal"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_public_web_observation",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -217989,9 +217998,209 @@
         ],
         "values": [
           "unverified"
+        ],
+        "public_web_adjudication_ids": [
+          "20261127-push2ex-y_first_seal"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_first_seal",
+          "canonical": "yesterday_seal_time",
+          "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+          "unit": "HHMMSS",
+          "status": "verified",
+          "status_raw": "人工核对官方页面 2026-11-27: 20261127-push2ex-y_first_seal",
+          "adjudication_id": "20261127-push2ex-y_first_seal",
+          "evidence_basis": "official_page_value_observation",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "100439",
+              "display_value": "10:04:39",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:04:39",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "93321",
+              "display_value": "09:33:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:33:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145516",
+              "display_value": "14:55:16",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:55:16",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110411",
+              "display_value": "11:04:11",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:04:11",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "94318",
+              "display_value": "09:43:18",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:43:18",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "101006",
+              "display_value": "10:10:06",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:10:06",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110821",
+              "display_value": "11:08:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:08:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "141245",
+              "display_value": "14:12:45",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:12:45",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "143840",
+              "display_value": "14:38:40",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:38:40",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145651",
+              "display_value": "14:56:51",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:56:51",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            }
+          ]
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "y_first_seal",
@@ -218004,20 +218213,245 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-push2ex-y_first_seal",
+          "action": "verify_public_web_observation",
+          "status": "verified",
+          "evidence_basis": "official_page_value_observation",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.json",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "target": {
+            "source": "东财-push2ex",
+            "code": "y_first_seal"
+          },
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "yesterday_seal_time",
+              "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+              "unit": "HHMMSS"
+            }
+          },
+          "previous_attribute_conflicts": {},
+          "rationale": "2026-11-27 东方财富官方昨日涨停股池页面的 65 条证券记录与该接口归档逐股匹配；本决定抽取覆盖全部连板数类别且分布于不同时段的样本逐值复核。页面选择日为 2026-11-27，页面‘昨日’数据日及独立官方收盘报道均指向 2026-11-26。上游键仅按采集目录中登记的精确别名映射到规范采集键；该结论不把整个混合日期响应设为 2026-11-26。",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "100439",
+              "display_value": "10:04:39",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:04:39",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "93321",
+              "display_value": "09:33:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:33:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145516",
+              "display_value": "14:55:16",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:55:16",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110411",
+              "display_value": "11:04:11",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:04:11",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "94318",
+              "display_value": "09:43:18",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:43:18",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "101006",
+              "display_value": "10:10:06",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:10:06",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110821",
+              "display_value": "11:08:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:08:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "141245",
+              "display_value": "14:12:45",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:12:45",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "143840",
+              "display_value": "14:38:40",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:38:40",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145651",
+              "display_value": "14:56:51",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:56:51",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "value_transform": "hhmmss"
+            }
+          ],
+          "verification_mode": "resolve_placeholders"
+        }
+      ]
     },
     {
       "source": "东财-push2ex",
       "code": "y_limit_count",
       "identity": "东财-push2ex::y_limit_count",
       "path": "y_limit_count",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "yesterday_consecutive_limit_up_count",
+      "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+      "unit": "板",
+      "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_limit_count",
+      "sections": [
+        "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_limit_count"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_public_web_observation",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -218027,9 +218461,209 @@
         ],
         "values": [
           "unverified"
+        ],
+        "public_web_adjudication_ids": [
+          "20261127-push2ex-y_limit_count"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-y_limit_count",
+          "canonical": "yesterday_consecutive_limit_up_count",
+          "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+          "unit": "板",
+          "status": "verified",
+          "status_raw": "人工核对官方页面 2026-11-27: 20261127-push2ex-y_limit_count",
+          "adjudication_id": "20261127-push2ex-y_limit_count",
+          "evidence_basis": "official_page_value_observation",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 2.0,
+              "display_value": "2",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "2连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 3.0,
+              "display_value": "3",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "3连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 4.0,
+              "display_value": "4",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "4连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 5.0,
+              "display_value": "5",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "5连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            }
+          ]
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "y_limit_count",
@@ -218042,7 +218676,230 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-push2ex-y_limit_count",
+          "action": "verify_public_web_observation",
+          "status": "verified",
+          "evidence_basis": "official_page_value_observation",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.json",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "target": {
+            "source": "东财-push2ex",
+            "code": "y_limit_count"
+          },
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "yesterday_consecutive_limit_up_count",
+              "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+              "unit": "板"
+            }
+          },
+          "previous_attribute_conflicts": {},
+          "rationale": "2026-11-27 东方财富官方昨日涨停股池页面的 65 条证券记录与该接口归档逐股匹配；本决定抽取覆盖全部连板数类别且分布于不同时段的样本逐值复核。页面选择日为 2026-11-27，页面‘昨日’数据日及独立官方收盘报道均指向 2026-11-26。上游键仅按采集目录中登记的精确别名映射到规范采集键；该结论不把整个混合日期响应设为 2026-11-26。",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 2.0,
+              "display_value": "2",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "2连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 3.0,
+              "display_value": "3",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "3连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 4.0,
+              "display_value": "4",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "4连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 5.0,
+              "display_value": "5",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "5连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool"
+            }
+          ],
+          "verification_mode": "resolve_placeholders"
+        }
+      ]
     },
     {
       "source": "东财-push2ex",
@@ -218111,15 +218968,16 @@
       "code": "yfbt",
       "identity": "东财-push2ex::yfbt",
       "path": "yfbt",
-      "canonical": "yfbt / ylbc",
-      "meaning": "昨日首次封板时间 / 昨日连板数",
-      "unit": "HHMMSS / 板",
+      "canonical": "yesterday_seal_time",
+      "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+      "unit": "HHMMSS",
       "section": "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅",
       "sections": [
-        "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅"
+        "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅",
+        "Public page observation adjudication 2026-11-27: 20261127-push2ex-yfbt"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_public_web_observation",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -218129,6 +218987,9 @@
         ],
         "values": [
           "unverified"
+        ],
+        "public_web_adjudication_ids": [
+          "20261127-push2ex-yfbt"
         ]
       },
       "reference_evidence": [
@@ -218139,6 +219000,214 @@
           "unit": "HHMMSS / 板",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-yfbt",
+          "canonical": "yesterday_seal_time",
+          "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+          "unit": "HHMMSS",
+          "status": "verified",
+          "status_raw": "人工核对官方页面 2026-11-27: 20261127-push2ex-yfbt",
+          "adjudication_id": "20261127-push2ex-yfbt",
+          "evidence_basis": "official_page_value_observation",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "100439",
+              "display_value": "10:04:39",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:04:39",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "93321",
+              "display_value": "09:33:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:33:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145516",
+              "display_value": "14:55:16",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:55:16",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110411",
+              "display_value": "11:04:11",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:04:11",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "94318",
+              "display_value": "09:43:18",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:43:18",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "101006",
+              "display_value": "10:10:06",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:10:06",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110821",
+              "display_value": "11:08:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:08:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "141245",
+              "display_value": "14:12:45",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:12:45",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "143840",
+              "display_value": "14:38:40",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:38:40",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145651",
+              "display_value": "14:56:51",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:56:51",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            }
+          ]
         }
       ],
       "attribute_conflicts": {},
@@ -218153,22 +219222,258 @@
         "meaning": "昨日首次封板时间 / 昨日连板数",
         "unit": "HHMMSS / 板",
         "section": "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-push2ex-yfbt",
+          "action": "verify_public_web_observation",
+          "status": "verified",
+          "evidence_basis": "official_page_value_observation",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.json",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "target": {
+            "source": "东财-push2ex",
+            "code": "yfbt"
+          },
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "yfbt / ylbc",
+            "meaning": "昨日首次封板时间 / 昨日连板数",
+            "unit": "HHMMSS / 板"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "yfbt / ylbc",
+              "meaning": "昨日首次封板时间 / 昨日连板数",
+              "unit": "HHMMSS / 板"
+            },
+            "after": {
+              "canonical": "yesterday_seal_time",
+              "meaning": "上一交易日封板时间；官网标签未区分首次或最终封板。",
+              "unit": "HHMMSS"
+            }
+          },
+          "previous_attribute_conflicts": {},
+          "rationale": "2026-11-27 东方财富官方昨日涨停股池页面的 65 条证券记录与该接口归档逐股匹配；本决定抽取覆盖全部连板数类别且分布于不同时段的样本逐值复核。页面选择日为 2026-11-27，页面‘昨日’数据日及独立官方收盘报道均指向 2026-11-26。上游键仅按采集目录中登记的精确别名映射到规范采集键；该结论不把整个混合日期响应设为 2026-11-26。",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "100439",
+              "display_value": "10:04:39",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:04:39",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "93321",
+              "display_value": "09:33:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:33:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145516",
+              "display_value": "14:55:16",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:55:16",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110411",
+              "display_value": "11:04:11",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:04:11",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "92500",
+              "display_value": "09:25:00",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:25:00",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "94318",
+              "display_value": "09:43:18",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "09:43:18",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "101006",
+              "display_value": "10:10:06",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "10:10:06",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "110821",
+              "display_value": "11:08:21",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "11:08:21",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "141245",
+              "display_value": "14:12:45",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:12:45",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "143840",
+              "display_value": "14:38:40",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:38:40",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": "145651",
+              "display_value": "14:56:51",
+              "display_unit": "HHMMSS",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日封板时间",
+              "display_text": "14:56:51",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_first_seal",
+              "value_transform": "hhmmss"
+            }
+          ],
+          "verification_mode": "correct_existing_unverified"
+        }
+      ]
     },
     {
       "source": "东财-push2ex",
       "code": "ylbc",
       "identity": "东财-push2ex::ylbc",
       "path": "ylbc",
-      "canonical": "yfbt / ylbc",
-      "meaning": "昨日首次封板时间 / 昨日连板数",
-      "unit": "HHMMSS / 板",
+      "canonical": "yesterday_consecutive_limit_up_count",
+      "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+      "unit": "板",
       "section": "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅",
       "sections": [
-        "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅"
+        "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅",
+        "Public page observation adjudication 2026-11-27: 20261127-push2ex-ylbc"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_public_web_observation",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -218178,6 +219483,9 @@
         ],
         "values": [
           "unverified"
+        ],
+        "public_web_adjudication_ids": [
+          "20261127-push2ex-ylbc"
         ]
       },
       "reference_evidence": [
@@ -218188,6 +219496,214 @@
           "unit": "HHMMSS / 板",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "Public page observation adjudication 2026-11-27: 20261127-push2ex-ylbc",
+          "canonical": "yesterday_consecutive_limit_up_count",
+          "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+          "unit": "板",
+          "status": "verified",
+          "status_raw": "人工核对官方页面 2026-11-27: 20261127-push2ex-ylbc",
+          "adjudication_id": "20261127-push2ex-ylbc",
+          "evidence_basis": "official_page_value_observation",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 2.0,
+              "display_value": "2",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "2连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 3.0,
+              "display_value": "3",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "3连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 4.0,
+              "display_value": "4",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "4连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 5.0,
+              "display_value": "5",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "5连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            }
+          ]
         }
       ],
       "attribute_conflicts": {},
@@ -218202,7 +219718,242 @@
         "meaning": "昨日首次封板时间 / 昨日连板数",
         "unit": "HHMMSS / 板",
         "section": "12.8.1 东财 push2ex（涨停/炸板/跌停/昨涨停四池）✅"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-push2ex-ylbc",
+          "action": "verify_public_web_observation",
+          "status": "verified",
+          "evidence_basis": "official_page_value_observation",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.json",
+          "evidence_file": "adjudications/public_web/20261127_push2ex_yesterday_fields.md",
+          "target": {
+            "source": "东财-push2ex",
+            "code": "ylbc"
+          },
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "yfbt / ylbc",
+            "meaning": "昨日首次封板时间 / 昨日连板数",
+            "unit": "HHMMSS / 板"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "yfbt / ylbc",
+              "meaning": "昨日首次封板时间 / 昨日连板数",
+              "unit": "HHMMSS / 板"
+            },
+            "after": {
+              "canonical": "yesterday_consecutive_limit_up_count",
+              "meaning": "上一交易日连板数；首板记 1，N 连板记 N。",
+              "unit": "板"
+            }
+          },
+          "previous_attribute_conflicts": {},
+          "rationale": "2026-11-27 东方财富官方昨日涨停股池页面的 65 条证券记录与该接口归档逐股匹配；本决定抽取覆盖全部连板数类别且分布于不同时段的样本逐值复核。页面选择日为 2026-11-27，页面‘昨日’数据日及独立官方收盘报道均指向 2026-11-26。上游键仅按采集目录中登记的精确别名映射到规范采集键；该结论不把整个混合日期响应设为 2026-11-26。",
+          "external_evidence": [
+            "https://quote.eastmoney.com/ztb/detail#type=zrzt"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000158",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002144",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 2.0,
+              "display_value": "2",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "2连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002651",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 3.0,
+              "display_value": "3",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "3连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "600814",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 4.0,
+              "display_value": "4",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "4连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "603960",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 5.0,
+              "display_value": "5",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "5连板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002565",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "301190",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002713",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002639",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002298",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "603687",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            },
+            {
+              "stock_code": "002261",
+              "data_date": "20261127",
+              "source_file": "20261127/raw_push2ex.json",
+              "raw_value": 1.0,
+              "display_value": "1",
+              "display_unit": "板",
+              "page_url": "https://quote.eastmoney.com/ztb/detail#type=zrzt",
+              "page_metric": "昨日涨停股池 > 昨日连板数",
+              "display_text": "首板",
+              "missing_as_zero": false,
+              "page_data_date": "20261126",
+              "display_increment": "1",
+              "raw_collection": "yesterday_limit_pool",
+              "capture_field_code": "y_limit_count"
+            }
+          ],
+          "verification_mode": "correct_existing_unverified"
+        }
+      ]
     },
     {
       "source": "东财-push2ex",
@@ -312624,6 +314375,206 @@
         "unit": "",
         "section": ""
       }
+    },
+    {
+      "source": "东财-push2ex",
+      "code": "amplitude_pct",
+      "identity": "东财-push2ex::amplitude_pct",
+      "path": "amplitude_pct",
+      "canonical": "amplitude_pct",
+      "meaning": "振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。",
+      "unit": "%",
+      "section": "source contract: 项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema) · getYesterdayZTPool response.data.pool[*].zf -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].amplitude_pct#stock_common/sc_datasource/_pools.py:326; research/20261127_push2ex_runtime_alias_mapping.md @ 2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+      "sections": [
+        "source contract: 项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema) · getYesterdayZTPool response.data.pool[*].zf -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].amplitude_pct#stock_common/sc_datasource/_pools.py:326; research/20261127_push2ex_runtime_alias_mapping.md @ 2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261127-push2ex-amplitude-runtime-alias"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-push2ex-amplitude-runtime-alias"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema) · getYesterdayZTPool response.data.pool[*].zf -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].amplitude_pct#stock_common/sc_datasource/_pools.py:326; research/20261127_push2ex_runtime_alias_mapping.md @ 2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+          "canonical": "amplitude_pct",
+          "meaning": "振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-push2ex-amplitude-runtime-alias",
+          "status": "verified",
+          "adjudication_id": "20261127-push2ex-amplitude-runtime-alias",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema)",
+            "revision": "2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+            "path": "getYesterdayZTPool response.data.pool[*].zf -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].amplitude_pct",
+            "locator": "stock_common/sc_datasource/_pools.py:326; research/20261127_push2ex_runtime_alias_mapping.md",
+            "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "amplitude_pct",
+              "meaning": "振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261127-push2ex-amplitude-runtime-alias",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_push2ex_runtime_aliases.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "amplitude_pct",
+              "meaning": "振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。",
+              "unit": "%"
+            }
+          },
+          "rationale": "项目适配器将 getYesterdayZTPool 响应中每行的 zf 原值直接经 _safe_float 写入 amplitude_pct；没有计算、倍率换算或跨源合并。精确上游路径东财-push2ex::zf 已在注册表验证为振幅%，故该决定只登记适配器完整输出路径并继承该已核实的来源内语义，不声称 amplitude_pct 是 Eastmoney wire key，不建立跨源映射。2026-11-27 raw_push2ex.json 的 65 行均有数值。该混合日期响应不为此字段建立来源实际日期。逐路径、版本哈希和样本边界见 docs/field_verification/research/20261127_push2ex_runtime_alias_mapping.md。",
+          "source_contract": {
+            "authority": "项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema)",
+            "revision": "2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+            "path": "getYesterdayZTPool response.data.pool[*].zf -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].amplitude_pct",
+            "locator": "stock_common/sc_datasource/_pools.py:326; research/20261127_push2ex_runtime_alias_mapping.md",
+            "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+          }
+        }
+      ]
+    },
+    {
+      "source": "东财-push2ex",
+      "code": "speed",
+      "identity": "东财-push2ex::speed",
+      "path": "speed",
+      "canonical": "speed",
+      "meaning": "涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。",
+      "unit": "%",
+      "section": "source contract: 项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema) · getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed#stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md @ 2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+      "sections": [
+        "source contract: 项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema) · getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed#stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md @ 2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261127-push2ex-speed-runtime-alias"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-push2ex-speed-runtime-alias"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema) · getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed#stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md @ 2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+          "canonical": "speed",
+          "meaning": "涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-push2ex-speed-runtime-alias",
+          "status": "verified",
+          "adjudication_id": "20261127-push2ex-speed-runtime-alias",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema)",
+            "revision": "2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+            "path": "getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed",
+            "locator": "stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md",
+            "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "speed",
+              "meaning": "涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261127-push2ex-speed-runtime-alias",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_push2ex_runtime_aliases.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "speed",
+              "meaning": "涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。",
+              "unit": "%"
+            }
+          },
+          "rationale": "项目适配器将 getYesterdayZTPool 响应中每行的 zs 原值直接经 _safe_float 写入 speed；没有计算、倍率换算或跨源合并。精确上游路径东财-push2ex::zs 已在注册表验证为涨速，单位%。该决定只登记适配器完整输出路径并继承该已核实的来源内语义，不声称 speed 是 Eastmoney wire key，不建立跨源映射。2026-11-27 raw_push2ex.json 的 65 行均有数值，但该盘后批次 65 个值全为 0，不能单独证明语义；来源语义来自精确 zs 映射及其既有验证。该混合日期响应不为此字段建立来源实际日期。逐路径、版本哈希和样本边界见 docs/field_verification/research/20261127_push2ex_runtime_alias_mapping.md。",
+          "source_contract": {
+            "authority": "项目 Eastmoney Push2EX adapter output contract (not an upstream wire-field schema)",
+            "revision": "2026-11-27 reviewed adapter SHA-256 F28C827667CB555FC613C49A693984C90469470D60D0CEBE015545F92CD7A597",
+            "path": "getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed",
+            "locator": "stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md",
+            "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+          }
+        }
+      ]
     }
   ],
   "source_field_addenda": [

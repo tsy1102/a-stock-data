@@ -34,6 +34,7 @@
         {
           "stock_code": "000001",
           "data_date": "YYYYMMDD",
+          "page_data_date": "YYYYMMDD",
           "source_file": "YYYYMMDD/raw_push2.json",
           "raw_value": 0,
           "display_value": 0,

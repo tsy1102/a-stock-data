@@ -29,6 +29,7 @@ VALID_ACTION = "verify_public_web_observation"
 RESOLUTION = "verified_by_public_web_observation"
 DEFAULT_VERIFICATION_MODE = "resolve_placeholders"
 CONFIRM_EXISTING_MODE = "confirm_existing"
+CORRECT_EXISTING_UNVERIFIED_MODE = "correct_existing_unverified"
 REPORT_RECORD_CONFLICT_MODE = "resolve_report_record_conflict"
 REPORT_SOURCE_RATING_CODE_MODE = "verify_report_source_rating_code"
 REPORT_RECORD_OBSERVATION_TYPE = "report_author_list"
@@ -45,6 +46,7 @@ REPORT_RECORD_FIELDS = {
 VERIFICATION_MODES = {
     DEFAULT_VERIFICATION_MODE,
     CONFIRM_EXISTING_MODE,
+    CORRECT_EXISTING_UNVERIFIED_MODE,
     REPORT_RECORD_CONFLICT_MODE,
     REPORT_SOURCE_RATING_CODE_MODE,
 }
@@ -162,6 +164,7 @@ def _raw_value(
     stock_code: str,
     field_code: str,
     raw_collection: str | None = None,
+    capture_field_code: str | None = None,
 ) -> Any:
     path, _ = _sample_path(repo_root, source_file, "source_file")
     expected_files = {
@@ -197,15 +200,42 @@ def _raw_value(
             raise ValueError(f"{stock_code} has no {branch_field} in {source_file}")
         return matches[0][branch_field]
     if source == "东财-push2ex":
-        allowed_collections = {
-            output_path[0]
-            for spec in CAPTURE_UNIT_CATALOG.values()
-            if spec.get("collector") == "push2ex"
-            for output_path in spec.get("output_paths", [])
-            if len(output_path) == 1 and isinstance(output_path[0], str)
-        }
+        allowed_collections: set[str] = set()
+        aliases: dict[str, tuple[str, str]] = {}
+        for spec in CAPTURE_UNIT_CATALOG.values():
+            if spec.get("collector") != "push2ex":
+                continue
+            paths = {
+                output_path[0]
+                for output_path in spec.get("output_paths", [])
+                if len(output_path) == 1 and isinstance(output_path[0], str)
+            }
+            allowed_collections.update(paths)
+            field_aliases = spec.get("field_aliases", {})
+            if not isinstance(field_aliases, dict):
+                raise ValueError("catalogued Push2EX field_aliases must be an object")
+            for upstream_code, normalized_code in field_aliases.items():
+                if not isinstance(upstream_code, str) or not isinstance(normalized_code, str):
+                    raise ValueError("catalogued Push2EX field aliases must map strings to strings")
+                if upstream_code in aliases:
+                    raise ValueError(f"duplicate catalogued Push2EX alias: {upstream_code}")
+                if len(paths) != 1:
+                    raise ValueError("aliased Push2EX fields require one exact output collection")
+                aliases[upstream_code] = (normalized_code, next(iter(paths)))
         if not isinstance(raw_collection, str) or raw_collection not in allowed_collections:
             raise ValueError("Push2EX observations require a catalogued raw_collection")
+        if capture_field_code is None:
+            if field_code in aliases:
+                raise ValueError(
+                    f"upstream Push2EX field {field_code} requires its catalogued capture_field_code"
+                )
+            effective_field_code = field_code
+        else:
+            if aliases.get(field_code) != (capture_field_code, raw_collection):
+                raise ValueError(
+                    f"capture_field_code is not the catalogued mapping for Push2EX {field_code}"
+                )
+            effective_field_code = capture_field_code
         rows = payload.get(raw_collection)
         if not isinstance(rows, list):
             raise ValueError(f"{raw_collection} is not a list in {source_file}")
@@ -218,9 +248,9 @@ def _raw_value(
             raise ValueError(
                 f"{stock_code} must occur exactly once in {raw_collection} of {source_file}"
             )
-        if field_code not in matches[0]:
-            raise ValueError(f"{stock_code} has no {field_code} in {source_file}")
-        return matches[0][field_code]
+        if effective_field_code not in matches[0]:
+            raise ValueError(f"{stock_code} has no {effective_field_code} in {source_file}")
+        return matches[0][effective_field_code]
     if raw_collection is not None:
         raise ValueError("raw_collection is only supported for 东财-push2ex")
     for code, data in _stock_rows(payload):
@@ -411,10 +441,14 @@ def _observation_evidence_line(source: str, code: str, observation: dict[str, An
         "display_text": observation["display_text"],
         "missing_as_zero": observation["missing_as_zero"],
     }
+    if "page_data_date" in observation:
+        payload["page_data_date"] = observation["page_data_date"]
     if "display_increment" in observation:
         payload["display_increment"] = observation["display_increment"]
     if "raw_collection" in observation:
         payload["raw_collection"] = observation["raw_collection"]
+    if "capture_field_code" in observation:
+        payload["capture_field_code"] = observation["capture_field_code"]
     if "value_transform" in observation:
         payload["value_transform"] = observation["value_transform"]
     if "raw_to_display_factor" in observation:
@@ -723,17 +757,41 @@ def _validate_observations(
         except ValueError as exc:
             raise ValueError("page_observation.data_date must be YYYYMMDD") from exc
         dates.add(data_date)
+        page_data_date = observation.get("page_data_date")
+        if page_data_date is not None:
+            page_data_date = _text(page_data_date, "page_observation.page_data_date")
+            try:
+                if not re.fullmatch(r"20\d{6}", page_data_date):
+                    raise ValueError
+                date.fromisoformat(
+                    f"{page_data_date[:4]}-{page_data_date[4:6]}-{page_data_date[6:8]}"
+                )
+            except ValueError as exc:
+                raise ValueError("page_observation.page_data_date must be YYYYMMDD") from exc
         source_file = _text(observation.get("source_file"), "page_observation.source_file")
         source_path, _ = _sample_path(repo_root, source_file, "page_observation.source_file")
         if source_path.parent.name != data_date:
             raise ValueError("page observation date must match its raw source file directory")
         raw_collection = observation.get("raw_collection")
+        capture_field_code = observation.get("capture_field_code")
         if source == "东财-push2ex":
             raw_collection = _text(raw_collection, "page_observation.raw_collection")
-        elif raw_collection is not None:
-            raise ValueError("raw_collection is only supported for 东财-push2ex")
+            if capture_field_code is not None:
+                capture_field_code = _text(
+                    capture_field_code, "page_observation.capture_field_code"
+                )
+        elif raw_collection is not None or capture_field_code is not None:
+            raise ValueError(
+                "raw_collection and capture_field_code are only supported for 东财-push2ex"
+            )
         raw_value = _raw_value(
-            repo_root, source, source_file, stock_code, code, raw_collection=raw_collection
+            repo_root,
+            source,
+            source_file,
+            stock_code,
+            code,
+            raw_collection=raw_collection,
+            capture_field_code=capture_field_code,
         )
         declared_raw = observation.get("raw_value")
         if isinstance(raw_value, (int, float)) and isinstance(declared_raw, (int, float)):
@@ -870,10 +928,14 @@ def _validate_observations(
             "display_text": display_text,
             "missing_as_zero": missing_as_zero,
         }
+        if page_data_date is not None:
+            normalized_observation["page_data_date"] = page_data_date
         if increment is not None:
             normalized_observation["display_increment"] = str(increment)
         if raw_collection is not None:
             normalized_observation["raw_collection"] = raw_collection
+        if capture_field_code is not None:
+            normalized_observation["capture_field_code"] = capture_field_code
         if value_transform is not None:
             normalized_observation["value_transform"] = value_transform
         if factor_value is not None:
@@ -1173,6 +1235,26 @@ def _validate_prior_state(
             raise ValueError("confirm_existing requires unchanged canonical, meaning, and unit")
         if previous_conflicts:
             raise ValueError("confirm_existing cannot be used while attribute conflicts remain")
+        return
+    if verification_mode == CORRECT_EXISTING_UNVERIFIED_MODE:
+        if (
+            previous_status != "unverified"
+            or previous_resolution != "registry_status_only_single_source"
+            or previous_conflicts
+        ):
+            raise ValueError(
+                "correct_existing_unverified requires an unverified single-source field without conflicts"
+            )
+        if (
+            not previous["canonical"]
+            or previous["meaning"] in PLACEHOLDER_MEANINGS
+            or not previous["unit"]
+        ):
+            raise ValueError(
+                "correct_existing_unverified requires complete prior metadata to snapshot"
+            )
+        if not after["canonical"] or after["meaning"] in PLACEHOLDER_MEANINGS or not after["unit"]:
+            raise ValueError("correct_existing_unverified requires complete replacement metadata")
         return
 
     if set(previous_conflicts) - {"canonical"}:

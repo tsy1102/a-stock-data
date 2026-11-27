@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from stock_common.sc_datasource import _convertible, _eastmoney
+from stock_common.sc_datasource import _convertible, _eastmoney, _events
 
 
 class _Response:
@@ -169,6 +169,19 @@ def test_convertible_bonds_requests_first_party_quote_columns(monkeypatch):
     assert kwargs["quote_type"] == "0"
     assert [row["SECURITY_CODE"] for row in rows] == ["113660"]
     assert rows[0]["source"] == "convertible_bonds"
+
+
+def test_recent_ipo_calendar_records_datacenter_source_url(monkeypatch):
+    monkeypatch.setattr(
+        _events,
+        "eastmoney_datacenter",
+        lambda *args, **kwargs: [{"SECURITY_CODE": "301661"}],
+    )
+
+    rows = _events.ipo_calendar_recent(limit=1)
+
+    assert rows[0]["source"] == "ipo_calendar_recent"
+    assert rows[0]["source_url"] == _events.DATACENTER_URL
 
 
 def test_sync_northbound_keeps_missing_change_values_distinct_from_zero(monkeypatch):

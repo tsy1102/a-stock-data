@@ -304,7 +304,7 @@ def get_yesterday_limit_pool(
         "dpt": "wz.ztzt",
         "Pageindex": 0,
         "pagesize": 100,
-        "sort": "fbt:asc",
+        "sort": "zs:desc",
         "date": date_str,
     }
     try:

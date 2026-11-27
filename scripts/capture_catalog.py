@@ -327,11 +327,17 @@ CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
         "provider_hint": "Eastmoney Push2EX",
         "identity_status": "confirmed",
         "data_domain": "mixed_trading_dates",
+        "field_aliases": {
+            "yfbt": "y_first_seal",
+            "ylbc": "y_limit_count",
+        },
         "source_date_contract": (
-            "working hypothesis: y_first_seal and y_limit_count describe the prior A-share "
-            "trading session, while quote fields describe the request session. The normalized "
-            "response has no date echo; verify per-field dates against adjacent trading-day "
-            "pools before collision and do not assign one source_as_of_date to all paths"
+            "2026-11-27 official-page audit matched all 65 archived rows to the Eastmoney "
+            "yesterday-pool page selected for 2026-11-27; its yfbt/y_first_seal and "
+            "ylbc/y_limit_count observations describe 2026-11-26, the prior trading session. "
+            "This is a per-field, per-batch date finding only. Other fields in the response "
+            "remain in a mixed trading-date domain; do not assign one source_as_of_date to "
+            "the whole response"
         ),
         "output_paths": [("yesterday_limit_pool",)],
     },

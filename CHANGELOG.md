@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 基于东方财富官方“昨日涨停股池”完整页面和 2026-11-27 归档，对 `yfbt`/`ylbc` 及采集键 `y_first_seal`/`y_limit_count` 完成 65/65 逐股字段和日期核验；修正历史合并释义，将封板时间限定为页面所标“昨日封板时间”（不声称首次或最终），连板数字段限定为“昨日连板数”。官方页选择日 11-27、两个字段的页面数据日为 11-26；不将整个混合响应设为同一来源日期，也不建跨源映射。公开网页裁决器现支持按 catalog 精确核验上游键到规范采集键的映射、独立保存 `page_data_date`，并仅在原完整元数据仍为未验证单源字段且无冲突时允许显式修正。
+- 补齐 Push2EX 昨日池适配器输出的精确路径记录：`amplitude_pct` / `speed` 分别直接承接已验证的 `zf` / `zs`；两条适配器别名退出未知字段队列。保留上游 wire key 与项目输出键的区别，不推定响应实际日期、不新增跨源映射。
 - 将开盘啦旧的裸 `broken_ratio` 身份按完整路径拆分：`RiseFallAnalysis.info[0][4]` 在 25 个留存响应中逐批符合涨停破板率公式，来源内定案；`MoodNumCount.list.bl` 仍因无日期公共样例存在未解释冲突而待核。裸路径退役但保留历史 parity，不混用两条接口字段；日常未验证路径保持 594。详见[本轮研究](docs/field_verification/research/20261127_unknown_field_rotation_round11.md)与[逐批证据](docs/field_verification/adjudications/20261127_kpl_broken_ratio_evidence.md)。
 - 依据同花顺 Fuyao 官方 API 文档和保留期 25 批 raw/meta 精确扫描，将 13 个路由词和 `snake_case` 文档术语从根级字段身份中移除；500 条股票记录的 raw 树内 14 个精确 token 均无键/字符串值命中。未推断未采集基金端点字段；Fuyao 未验证路径由 37 降至 23。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_documentation_tokens_not_fields.md)与[逐批审计](docs/field_verification/research/20261127_fuyao_documentation_token_audit.csv)。
 - 依据同花顺 Fuyao 官方字段契约与保留期 25 批 raw/meta 路径审计，定案 `name`、`stock_name`、`thscode`、`ticker`、财务 `currency` / `period`、池分页 `total` 和记录数组 `item`；将项目输出容器 `anomaly_list`、派生计数 `count_captured` 移出上游字段队列。Fuyao 未验证路径由 47 降至 37。来源实际日期未确认，未建立跨源映射；另记录一条空 `thscode` 数据完整性例外。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md)及[逐批/逐路径审计](docs/field_verification/research/20261127_fuyao_active_capture_field_audit.csv)。
@@ -31,6 +33,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - 明确日频行情补采的时段口径：盘前/休市按上一已完成交易日预期，盘后按当日收盘数据预期；盘中快照不得默认进入盘后碰撞，缺口优先等盘后补采，并逐源核实实际日期与时刻。详见[每日运行规约](docs/field_verification/DAILY_RUNBOOK.md)。
 
 ### Fixed
+- 修复东财近期 IPO 日历适配器的来源溯源：`ipo_calendar_recent` 现在为每条记录填写准确的数据中心 URL，避免报告快照中出现空 `source_url`。
+- 修复东财 `getYesterdayZTPool` 昨日涨停池使用不兼容排序参数导致持续返回空池的问题。保留原端点、日期与限流设置，只将 `sort` 改为 `zs:desc`；2026-11-27 收盘后定向复核由 HTTP 200 空列表恢复为 65 条，官方页面亦显示该池有数据。来源日期仍按接口/批次证据单独核验，不由请求日期推定。
 - 修正采集错误诊断：把无 HTTP 响应的 `RemoteDisconnected` 与本地冷却跳过分开分类；`suppressed_before_request` 根据原因区分 provider cooldown 和 circuit breaker，并从 `domain=` 保留主机名。该改动只改善未来错误证据，不改请求频率、冷却策略或历史归档。
 - 修复 registry parity 对历史基线内 `not_field_schema_token` 路径的处理：有完整裁决、证据文件和原状态快照时，保留该身份参与历史原生路径 parity，同时由字段状态将其移出未知队列；缺少证据时仍阻止通过。
 - 将东财 Push2 的请求节奏与冷却范围分开：HTTP 429 按 `Retry-After` 或本地退避触发共享冷却；无响应远端断连只暂停本地端点组 5 分钟，同端点重复断连重新暂停但不递增，两个不同 Push2 本地节奏组在 10 分钟内断连才触发家族冷却；连续 403 仅冷却对应端点组；DNS、TLS、普通超时不标为封禁。旧版原因不明的家族级 `remote_disconnect` 状态迁移为最多 5 分钟兼容暂停；确认共享冷却期间不跨子域继续请求。Push2 HTTP fallback 改用 HTTPS，并修复测试写入业务日志的问题。详见[策略依据](docs/field_verification/research/20261127_eastmoney_disconnect_cooldown_review.md)。

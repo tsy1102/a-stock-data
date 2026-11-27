@@ -2502,15 +2502,18 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 | hybk | 所属行业板块 | - | sector | ✅ |
 | zttj.days / zttj.ct | N天M板 | - | zt_days / zt_continuous | ✅ |
 | ztp | 涨停价 | 元 | - | ✅ |
-| zf | 振幅% | % | - | ✅ |
-| zs | 涨速 | % | - | ✅ |
+| zf | 振幅% | % | 仅 `getYesterdayZTPool` → `amplitude_pct` | ✅ |
+| zs | 涨速 | % | 仅 `getYesterdayZTPool` → `speed` | ✅ |
 | pe | PE | 倍 | - | ✅ |
 | fba | 板上成交额 | 元 | - | ✅ |
 | days | 连续跌停天数 | 天 | - | ✅ |
 | oc | 开板次数 | 次 | - | ✅ |
-| yfbt / ylbc | 昨日首次封板时间 / 昨日连板数 | HHMMSS / 板 | y_first_seal / y_limit_count | ⚠️ |
+| yfbt | 昨日封板时间；官网列名未说明首次或最终封板 | HHMMSS | y_first_seal | ✅ 页面逐值核验 |
+| ylbc | 昨日连板数；首板为 1、N 连板为 N | 板 | y_limit_count | ✅ 页面逐值核验 |
 
-> ⚠️ `get_yesterday_limit_pool()` 将上游 `yfbt` / `ylbc` 映射到项目键 `y_first_seal` / `y_limit_count`，代码注释分别写作“昨封板时间”/“昨连板数”；这只能证明项目映射和候选解释，不能替代上游字段定义或数据日期证据。当前保留期内尚无该接口样本；待正常交易日采集后，须按股票和相邻交易日对照池内记录及官方页面。
+> `get_yesterday_limit_pool()` 的精确键映射登记在 [`scripts/capture_catalog.py`](../scripts/capture_catalog.py) 并由适配器实现。2026-11-27 收盘批次的官方“昨日涨停股池”页面与本地 65 条记录逐股对应：代码集合相同、封板时间 65/65 匹配、连板数 65/65 匹配。页面选择日为 2026-11-27，两个“昨日”指标对应 2026-11-26；该证据只确认这两条字段在本批的页面语义和值，不构成上游 API 完整 schema，也不为混合日期响应建立统一 `as_of_date`。`y_first_seal` 是兼容采集键，不据其名称推断“首次封板”。详见[逐值裁决](field_verification/adjudications/public_web/20261127_push2ex_yesterday_fields.md)和[完整 65 行对照](field_verification/research/20261127_push2ex_yesterday_pool_page_observations.csv)。
+
+> 仅昨日池还把响应中的 `zf` / `zs` 直接转换为适配器输出 `amplitude_pct` / `speed`；这两个输出路径已分别按已验证的 `zf`（振幅%）和 `zs`（涨速）登记。该路径裁决不把适配器名当作东财 wire key，不建立跨源映射，也不为混合响应推定行情实际日期。见[精确路径裁决与批次边界](field_verification/research/20261127_push2ex_runtime_alias_mapping.md)。
 
 #### 12.8.2 东财 push2 历史资金流（120 日，日级）✅
 

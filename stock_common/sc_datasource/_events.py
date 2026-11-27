@@ -28,7 +28,10 @@ _EM_REPORTS: Dict[str, str] = {
     "equity_pledge": "RPT_CSDC_LIST",  # 上游权威(中国结算周度, 原误 RPT_PLEDGE_DET)
     "ipo_calendar": "RPTA_APP_IPOAPPLY",  # 上游权威(原误 RPT_NEW_STOCK_DT)
 }
-_SOURCE_URLS: Dict[str, str] = {k: DATACENTER_URL for k in _EM_REPORTS}
+_SOURCE_URLS: Dict[str, str] = {
+    **{k: DATACENTER_URL for k in _EM_REPORTS},
+    "ipo_calendar_recent": DATACENTER_URL,
+}
 _VERIFIED = True  # 常量取自上游权威仓库; 字段语义待本项目 collide 终检
 
 

@@ -45,6 +45,16 @@ def test_push2ex_pool_endpoints_are_individually_catalogued():
         assert spec["collector"] == "push2ex"
         assert spec["interface_id"].endswith(endpoint)
         assert spec["output_paths"] == [output_path]
+    yesterday_spec = capture_catalog.CAPTURE_UNIT_CATALOG["push2ex.yesterday_limit_pool"]
+    assert yesterday_spec["field_aliases"] == {
+        "yfbt": "y_first_seal",
+        "ylbc": "y_limit_count",
+    }
+    assert "2026-11-27 official-page audit" in yesterday_spec["source_date_contract"]
+    assert (
+        "do not assign one source_as_of_date to the whole response"
+        in yesterday_spec["source_date_contract"]
+    )
     assert set(capture_catalog.SOURCE_REQUIRED_PATHS["push2ex"]) == {
         output_path for _, output_path in expected.values()
     }

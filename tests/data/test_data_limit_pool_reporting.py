@@ -276,6 +276,65 @@ def test_yesterday_pool_uses_aligned_ths_and_zhb_data_without_push2ex(monkeypatc
     assert result[0]["amplitude_pct"] is None
 
 
+def test_yesterday_pool_uses_supported_push2ex_sort(monkeypatch):
+    calls = []
+
+    class FakeResponse:
+        def json(self):
+            return {
+                "data": {
+                    "qdate": "20261127",
+                    "pool": [
+                        {
+                            "c": "000158",
+                            "n": "常山北明",
+                            "p": "15270",
+                            "zdp": "10.01441",
+                            "hs": "16.2",
+                            "zf": "10.01",
+                            "zs": "2.31",
+                            "yfbt": "100439",
+                            "ylbc": "1",
+                            "hybk": "IT服务",
+                            "zttj": {"days": "1", "ct": "1"},
+                        }
+                    ],
+                }
+            }
+
+    def fake_request(url, *, params, headers, timeout):
+        calls.append((url, params, headers, timeout))
+        return FakeResponse()
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools.get_yesterday_limit_pool.__wrapped__.__wrapped__("20261127")
+
+    assert len(calls) == 1
+    url, params, headers, timeout = calls[0]
+    assert url == "https://push2ex.eastmoney.com/getYesterdayZTPool"
+    assert params["date"] == "20261127"
+    assert params["sort"] == "zs:desc"
+    assert headers == {"User-Agent": pools.UA}
+    assert timeout == 10
+    assert result == [
+        {
+            "code": "000158",
+            "name": "常山北明",
+            "price": 15270.0,
+            "change_pct": 10.01441,
+            "turnover_rate": 16.2,
+            "amplitude_pct": 10.01,
+            "speed": 2.31,
+            "y_first_seal": "100439",
+            "y_limit_count": 1.0,
+            "sector": "IT服务",
+            "zt_days": 1.0,
+            "zt_continuous": 1.0,
+        }
+    ]
+
+
 def test_yesterday_pool_rejects_non_trading_zhb_date(monkeypatch):
     monkeypatch.setattr(zhb, "get_zhb_data_date", lambda: "2026-10-31")
     monkeypatch.setattr(

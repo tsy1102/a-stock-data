@@ -25,15 +25,15 @@
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 343,
+      "registry_status_only_single_source": 339,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 720,
-      "verified": 1902,
-      "verified_by_empirical_addendum": 293,
+      "unverified": 716,
+      "verified": 1906,
+      "verified_by_empirical_addendum": 297,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
       "verified_by_source_contract": 704
@@ -27682,13 +27682,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
-      "canonical": "limit_up_board",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "cls_market_limit_up_ladder",
+      "meaning": "财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。",
+      "unit": "结构对象（count：只；continuous_rate：%）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -42075,13 +42075,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
-      "canonical": "up_open_num",
-      "meaning": "炸板数量",
-      "unit": "",
+      "canonical": "cls_market_failed_seal_stock_count",
+      "meaning": "财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -42132,13 +42132,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
-      "canonical": "up_ratio / up_ratio_num",
-      "meaning": "封板率 / 封板数量",
-      "unit": "",
+      "canonical": "cls_market_seal_rate_pct",
+      "meaning": "财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -42150,13 +42150,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
-      "canonical": "up_ratio / up_ratio_num",
-      "meaning": "封板率 / 封板数量",
-      "unit": "",
+      "canonical": "cls_market_limit_up_stock_count",
+      "meaning": "财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -50229,6 +50229,18 @@
     ],
     "extra_meta_raw": [
       "TDX-eltdx"
+    ],
+    "cls_market_limit_up_stock_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_failed_seal_stock_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_seal_rate_pct": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_limit_up_ladder": [
+      "市场源(market_sources)"
     ]
   },
   "mappings": [
@@ -274351,15 +274363,16 @@
       "code": "limit_up_board",
       "identity": "市场源(market_sources)::limit_up_board",
       "path": "limit_up_board",
-      "canonical": "limit_up_board",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "cls_market_limit_up_ladder",
+      "meaning": "财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。",
+      "unit": "结构对象（count：只；continuous_rate：%）",
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
       "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）",
         "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -274368,8 +274381,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-cls-market-limit-up-board"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+        "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+        "sample": {
+          "scope": "保留期内全部7个非空 CLS market_emotion 批次；对象分组count及其与官方涨停总数/连板总数的关系全量核对；连续可比批次中的晋级率核对5组。",
+          "comparison_count": 7,
+          "matched_count": 7,
+          "counterexample_count": 0,
+          "official_report_count": 7,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -274379,6 +274408,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_limit_up_ladder",
+          "meaning": "财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。",
+          "unit": "结构对象（count：只；continuous_rate：%）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-cls-market-limit-up-board",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_up_board",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_limit_up_ladder",
+              "meaning": "财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。",
+              "unit": "结构对象（count：只；continuous_rate：%）"
+            }
+          },
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；对象分组count及其与官方涨停总数/连板总数的关系全量核对；连续可比批次中的晋级率核对5组。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -274393,7 +274456,51 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-cls-market-limit-up-board",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_cls_market_emotion_semantics.json",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "limit_up_board",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_up_board",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_limit_up_ladder",
+              "meaning": "财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。",
+              "unit": "结构对象（count：只；continuous_rate：%）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确响应映射为 raw_market_sources.json → cls_market_emotion.limit_up_board。7/7批次中一板、二板、三板、高度板count之和均等于up_ratio_num且与官方同日涨停总数相符；排除一板后的count和等于文章公布的连板股总数。连续可比的5个批次均支持continuous_rate为从前一梯队晋级的比例；其中11月17日12.5%显示为12%，说明精确取整规则仍不明。11月16日及11月24日缺紧邻的前一交易日梯队样本，未用于晋级率公式比较。统计项角色已有充分实证，未决算法细节另行保留，不阻止结构语义定案。",
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；对象分组count及其与官方涨停总数/连板总数的关系全量核对；连续可比批次中的晋级率核对5组。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -277784,15 +277891,16 @@
       "code": "up_open_num",
       "identity": "市场源(market_sources)::up_open_num",
       "path": "up_open_num",
-      "canonical": "up_open_num",
-      "meaning": "炸板数量",
-      "unit": "",
+      "canonical": "cls_market_failed_seal_stock_count",
+      "meaning": "财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。",
+      "unit": "只",
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
       "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）",
         "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -277801,8 +277909,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-cls-market-up-open-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+        "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+        "sample": {
+          "scope": "保留期内全部7个非空 CLS market_emotion 批次；以官方文章正文的明示日期逐日比较 up_open_num 与封板未遂股数。",
+          "comparison_count": 7,
+          "matched_count": 7,
+          "counterexample_count": 0,
+          "official_report_count": 7,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -277812,6 +277936,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_failed_seal_stock_count",
+          "meaning": "财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-cls-market-up-open-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "metadata_change": {
+            "before": {
+              "canonical": "up_open_num",
+              "meaning": "炸板数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_failed_seal_stock_count",
+              "meaning": "财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；以官方文章正文的明示日期逐日比较 up_open_num 与封板未遂股数。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -277826,7 +277984,51 @@
         "meaning": "炸板数量",
         "unit": "",
         "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-cls-market-up-open-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_cls_market_emotion_semantics.json",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "up_open_num",
+            "meaning": "炸板数量",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "up_open_num",
+              "meaning": "炸板数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_failed_seal_stock_count",
+              "meaning": "财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确响应映射为 raw_market_sources.json → cls_market_emotion.up_open_num。保留期内全部7个非空批次均与财联社同日收盘文章公布的封板未遂股数逐值一致，无反例。文章没有给出该计数的完整证券过滤细节，因此释义只覆盖已证实的统计项。证据及批次日期限制见证据文件。",
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；以官方文章正文的明示日期逐日比较 up_open_num 与封板未遂股数。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -277882,15 +278084,16 @@
       "code": "up_ratio",
       "identity": "市场源(market_sources)::up_ratio",
       "path": "up_ratio",
-      "canonical": "up_ratio / up_ratio_num",
-      "meaning": "封板率 / 封板数量",
-      "unit": "",
+      "canonical": "cls_market_seal_rate_pct",
+      "meaning": "财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。",
+      "unit": "%",
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
       "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）",
         "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -277899,8 +278102,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-cls-market-up-ratio"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+        "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+        "sample": {
+          "scope": "保留期内全部7个非空 CLS market_emotion 批次；逐日比较 up_ratio 与财联社官方封板率，并核对涨停数/(涨停数+封板未遂数)的整数百分点关系。",
+          "comparison_count": 7,
+          "matched_count": 7,
+          "counterexample_count": 0,
+          "official_report_count": 7,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -277910,6 +278129,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_seal_rate_pct",
+          "meaning": "财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-cls-market-up-ratio",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "metadata_change": {
+            "before": {
+              "canonical": "up_ratio / up_ratio_num",
+              "meaning": "封板率 / 封板数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_seal_rate_pct",
+              "meaning": "财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；逐日比较 up_ratio 与财联社官方封板率，并核对涨停数/(涨停数+封板未遂数)的整数百分点关系。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -277924,22 +278177,67 @@
         "meaning": "封板率 / 封板数量",
         "unit": "",
         "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-cls-market-up-ratio",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_cls_market_emotion_semantics.json",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "up_ratio / up_ratio_num",
+            "meaning": "封板率 / 封板数量",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "up_ratio / up_ratio_num",
+              "meaning": "封板率 / 封板数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_seal_rate_pct",
+              "meaning": "财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确响应映射为 raw_market_sources.json → cls_market_emotion.up_ratio。保留期内全部7个非空批次均与财联社同日收盘文章公布的封板率逐值一致；官方文章定义该比例不含ST股、退市股。该数值也与 up_ratio_num/(up_ratio_num+up_open_num) 按整数百分点计算一致。把实测关系与官方明确口径写入释义，但不虚构精确分母过滤实现或取整算法，也不建立跨源映射。",
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；逐日比较 up_ratio 与财联社官方封板率，并核对涨停数/(涨停数+封板未遂数)的整数百分点关系。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
       "code": "up_ratio_num",
       "identity": "市场源(market_sources)::up_ratio_num",
       "path": "up_ratio_num",
-      "canonical": "up_ratio / up_ratio_num",
-      "meaning": "封板率 / 封板数量",
-      "unit": "",
+      "canonical": "cls_market_limit_up_stock_count",
+      "meaning": "财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。",
+      "unit": "只",
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
       "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）",
         "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -277948,8 +278246,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-cls-market-up-ratio-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+        "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+        "sample": {
+          "scope": "保留期内全部7个非空 CLS market_emotion 批次；以官方文章正文的明示日期逐日比较 up_ratio_num 与涨停股数。",
+          "comparison_count": 7,
+          "matched_count": 7,
+          "counterexample_count": 0,
+          "official_report_count": 7,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -277959,6 +278273,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_limit_up_stock_count",
+          "meaning": "财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-cls-market-up-ratio-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "metadata_change": {
+            "before": {
+              "canonical": "up_ratio / up_ratio_num",
+              "meaning": "封板率 / 封板数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_limit_up_stock_count",
+              "meaning": "财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；以官方文章正文的明示日期逐日比较 up_ratio_num 与涨停股数。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -277973,7 +278321,51 @@
         "meaning": "封板率 / 封板数量",
         "unit": "",
         "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-cls-market-up-ratio-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_cls_market_emotion_semantics.json",
+          "evidence_file": "adjudications/20261127_cls_market_emotion_semantics_evidence.md",
+          "evidence_sha256": "0d0315713de60f51fa49aeac8e8ed3135ccb7254f872ef8b5bf328ec83e8d419",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "up_ratio / up_ratio_num",
+            "meaning": "封板率 / 封板数量",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "up_ratio / up_ratio_num",
+              "meaning": "封板率 / 封板数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_limit_up_stock_count",
+              "meaning": "财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确响应映射为 raw_market_sources.json → cls_market_emotion.up_ratio_num；项目适配器将 levistock.market_emotion_cls() 的非空字典原样返回。保留期内全部7个非空批次均与财联社同日收盘文章的涨停数相等，反例为0。文章日期与三项每日统计联合构成仅限这7个批次的人工日期见证；接口自身没有 source_as_of_date，因此不新增日期继承规则。字段是 CLS 全市场汇总，与个股池计数不建立映射。完整 raw/meta 哈希、逐日值和官方链接见证据文件。",
+          "sample": {
+            "scope": "保留期内全部7个非空 CLS market_emotion 批次；以官方文章正文的明示日期逐日比较 up_ratio_num 与涨停股数。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 7,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

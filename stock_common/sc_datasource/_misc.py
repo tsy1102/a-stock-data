@@ -218,9 +218,10 @@ def print_batch_summary(results: List[Dict[str, Any]], total: int) -> None:
 def get_cls_market_emotion() -> Dict[str, Any]:
     """V16.1.7: 财联社市场情绪（字典 §12.10.2，实测可用）。
 
-    返回: market_degree(热度0-100)/shsz_balance(两市成交额)/up_ratio(封板率)/
-          up_open_num(炸板)/performance(昨涨停今表现)/up_open_ratio(高开率)/
-          profit_ratio(获利率)/up_down_dis(涨跌分布)/limit_up_board(连板梯队)
+    返回: market_degree(热度0-100)/shsz_balance(两市成交额)/
+          up_ratio_num(涨停股数)/up_ratio(封板率)/up_open_num(封板未遂数)/
+          performance(昨涨停今表现)/up_open_ratio(高开率)/profit_ratio(获利率)/
+          up_down_dis(涨跌分布)/limit_up_board(涨停梯队计数与晋级率)
     """
     try:
         import levistock as lk

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 196 个 code；聚合定义不完整 153 个 code；疑似合并文本 791 条逐源记录。
+> 聚合歧义 196 个 code；聚合定义不完整 153 个 code；疑似合并文本 792 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2802,7 +2802,7 @@
 |:--|:--|:--|:--|:--|
 | FTShare REST · `name` | name | 证券名称 | — | `verified` |
 | TDX(双命名源) · `name` | tdx_get_quote_full.name | 统一行情包装层中的证券名称字段；TDX 快照 SecurityQuote 不含名称，当前包装值来自回退上下文。raw_eltdx 中的 name 是 global_helpers.realtime_rank.rows[].name 的另一来源/完整路径。 | — | `disproved` |
-| TDX-eltdx(适配层) · `name` | name | — | — | `unverified` |
+| TDX-eltdx(适配层) · `name` | name | 实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name | — | `verified` |
 | 东财-push2ex · `name` | stock_name | 东财涨停股池记录对应的证券简称，对应东方财富官方页面“名称”列。 | — | `verified` |
 | 东财-热榜(em_hot) · `name` | — | — | — | `verified` |
 | 同花顺-fuyao · `name` | name | A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。 | — | `verified` |
@@ -3568,6 +3568,7 @@
 | TDX-eltdx(适配层) | `limit_ladder.year_limit_up_days` | limit_ladder.year_limit_up_days | 截至统计文件日期记录的当年累计涨停天数；统计文件日期落后目标日时不包含目标日新增结果 | `verified` |
 | TDX-eltdx(适配层) | `limit_up_count` | limit_up_count | Helper 返回的目标交易日内，本次请求股票池中已封涨停且关联该题材的股票数；不含仅触板股票，也不是全市场计数。 | `verified` |
 | TDX-eltdx(适配层) | `locked_amount` | locked_amount | 买一档挂单金额；按 bid1 × bid_vol1 × 100 计算，不等同涨停总封单金额 | `verified` |
+| TDX-eltdx(适配层) | `name` | name | 实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name | `verified` |
 | TDX-eltdx(适配层) | `open_amount_raw` | open_amount_raw | 分类行情开盘金额原始值；编码转换方式与金额单位未公开 | `verified` |
 | TDX-eltdx(适配层) | `open_delta_raw` | open_delta_raw | 日K开盘价相对前一根收盘价的协议差分值；返回序列首条无前收盘基准时以开盘价为基值 | `verified` |
 | TDX-eltdx(适配层) | `opening_rush` | opening_rush | 开盘抢筹指标；算法及正负方向口径未公开 | `verified` |

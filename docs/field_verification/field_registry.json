@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 254,
+      "aggregate_status_scope_unresolved": 253,
       "candidate": 1,
       "collector_output_container": 15,
       "conflict": 5,
@@ -31,12 +31,12 @@
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 729,
-      "verified": 1893,
+      "unverified": 728,
+      "verified": 1894,
       "verified_by_empirical_addendum": 293,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 695
+      "verified_by_source_contract": 696
     },
     "updated_at": "2026-11-19"
   },
@@ -29958,7 +29958,7 @@
         "FTShare REST": "verified",
         "Levistock历史未归属": "unverified",
         "TDX(双命名源)": "disproved",
-        "TDX-eltdx(适配层)": "unverified",
+        "TDX-eltdx(适配层)": "verified",
         "东财-push2ex": "verified",
         "东财-热榜(em_hot)": "verified",
         "同花顺-fuyao": "verified",
@@ -121821,14 +121821,15 @@
       "identity": "TDX-eltdx(适配层)::name",
       "path": "name",
       "canonical": "name",
-      "meaning": "",
+      "meaning": "实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name",
       "unit": "",
       "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
       "sections": [
-        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+        "source contract: 上游 ELTDX v3.3.2 RealtimeRank Helper 输出契约（非通达信原生线协议字段定义） · client.helpers.realtime_rank() -> RealtimeRankTable.rows[*] -> RealtimeRankRow.name -> scripts/capture_tcp_collectors.py::collect_eltdx _jfy serialization -> raw_eltdx.global_helpers.realtime_rank.rows[].name#docs/helpers/实时榜单.md §数据来源、§返回字段；src/eltdx/helpers/core.py::RealtimeRankRow.name 和 HelperApi.realtime_rank 的 security_map name assignment；scripts/capture_tcp_collectors.py::collect_eltdx 的 helper call 与 _jfy @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -121846,6 +121847,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-eltdx-realtime-rank-name-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-eltdx-realtime-rank-name-source-contract"
         ]
       },
       "reference_evidence": [
@@ -121856,6 +121863,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 上游 ELTDX v3.3.2 RealtimeRank Helper 输出契约（非通达信原生线协议字段定义） · client.helpers.realtime_rank() -> RealtimeRankTable.rows[*] -> RealtimeRankRow.name -> scripts/capture_tcp_collectors.py::collect_eltdx _jfy serialization -> raw_eltdx.global_helpers.realtime_rank.rows[].name#docs/helpers/实时榜单.md §数据来源、§返回字段；src/eltdx/helpers/core.py::RealtimeRankRow.name 和 HelperApi.realtime_rank 的 security_map name assignment；scripts/capture_tcp_collectors.py::collect_eltdx 的 helper call 与 _jfy @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "name",
+          "meaning": "实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-eltdx-realtime-rank-name-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-eltdx-realtime-rank-name-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "上游 ELTDX v3.3.2 RealtimeRank Helper 输出契约（非通达信原生线协议字段定义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank() -> RealtimeRankTable.rows[*] -> RealtimeRankRow.name -> scripts/capture_tcp_collectors.py::collect_eltdx _jfy serialization -> raw_eltdx.global_helpers.realtime_rank.rows[].name",
+            "locator": "docs/helpers/实时榜单.md §数据来源、§返回字段；src/eltdx/helpers/core.py::RealtimeRankRow.name 和 HelperApi.realtime_rank 的 security_map name assignment；scripts/capture_tcp_collectors.py::collect_eltdx 的 helper call 与 _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/helpers/%E5%AE%9E%E6%97%B6%E6%A6%9C%E5%8D%95.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "name",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "name",
+              "meaning": "实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -121878,7 +121914,43 @@
         "meaning": "代码 / 名称",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-eltdx-realtime-rank-name-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_eltdx_realtime_rank_name.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "name",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "name",
+              "meaning": "实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name",
+              "unit": ""
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 官方适配层文档将 realtime_rank 描述为基于 0x054b 分类行情的分页、代码表名称补全和排名封装，并将 RealtimeRankRow.name 列为输出字段；固定源码实际通过 security_map.get(full_code).name 填入该值。项目 collect_eltdx 调用 client.helpers.realtime_rank()，再经 _jfy 对 dataclass 递归序列化到 raw_eltdx.global_helpers.realtime_rank.rows[].name。根据 scripts/capture_retention.py 的 2026-10-15 保留边界，24 个完整成功批次共 1,920 行，该精确路径 1,920/1,920 存在且为非空字符串；2026-10-19 因缺少有效 n_expected/n_received 被排除。逐批 raw/meta SHA-256、完整范围和排除记录见 docs/field_verification/research/20261127_eltdx_realtime_rank_name_audit.json。样本只确认项目归档路径和字段存在性，不推断来源实际数据日。该结论定义 ELTDX 适配层输出字段，不表示 0x054b 原始协议本身携带 name，不建立跨源映射。",
+          "source_contract": {
+            "authority": "上游 ELTDX v3.3.2 RealtimeRank Helper 输出契约（非通达信原生线协议字段定义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.helpers.realtime_rank() -> RealtimeRankTable.rows[*] -> RealtimeRankRow.name -> scripts/capture_tcp_collectors.py::collect_eltdx _jfy serialization -> raw_eltdx.global_helpers.realtime_rank.rows[].name",
+            "locator": "docs/helpers/实时榜单.md §数据来源、§返回字段；src/eltdx/helpers/core.py::RealtimeRankRow.name 和 HelperApi.realtime_rank 的 security_map name assignment；scripts/capture_tcp_collectors.py::collect_eltdx 的 helper call 与 _jfy",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/helpers/%E5%AE%9E%E6%97%B6%E6%A6%9C%E5%8D%95.md"
+          }
+        }
+      ]
     },
     {
       "source": "TDX-eltdx(适配层)",

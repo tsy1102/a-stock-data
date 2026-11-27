@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 197 个 code；聚合定义不完整 144 个 code；疑似合并文本 814 条逐源记录。
+> 聚合歧义 202 个 code；聚合定义不完整 139 个 code；疑似合并文本 819 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1052,13 +1052,13 @@
 | 东财-push2(stock/get) · `f112` | f112 | 板级枚举 | - | `verified` |
 | 东财-ulist239(np/get) · `f112` | f112 | 每股收益 EPS | — | `verified` |
 
-### `f113` — incomplete
+### `f113` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f113` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f113` | net_assets_per_share | 每股净资产（官方行情字段标签；本轮没有有效数值样本，单位与数值口径未核） | — | `verified` |
 | 东财-ulist239(np/get) · `f113` | f113 | 每股净资产 BPS | — | `verified` |
 
 ### `f114` — incomplete
@@ -1228,31 +1228,31 @@
 | 东财-push2(stock/get) · `f13` | f13 | 买四价 | — | `verified` |
 | 东财-ulist239(np/get) · `f13` | f13 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；保留期样本与 f27 同值。 | — | `verified` |
 
-### `f130` — incomplete
+### `f130` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f130` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f130` | price_to_sales_ttm | 市销率 TTM（官方行情字段标签；分母组成和计算时点未由本轮数值样本验证） | — | `verified` |
 | 东财-ulist239(np/get) · `f130` | f130 | 毛利率 | — | `verified` |
 
-### `f132` — incomplete
+### `f132` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f132` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f132` | total_operating_revenue_ttm | 总营业收入 TTM（官方行情字段标签；单位、财报期映射和计算口径未由本轮数值样本验证） | — | `verified` |
 | 东财-ulist239(np/get) · `f132` | f132 | 总资产 | — | `verified` |
 
-### `f133` — incomplete
+### `f133` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f133` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f133` | dividend_yield | 股息率（官方行情字段标签；原始数值缩放及股息计算口径未由本轮数值样本验证） | — | `verified` |
 | 东财-ulist239(np/get) · `f133` | dividend_yield_lfy_observed | 股息率（%）；在本次保留的善水科技、万华化学、贵州茅台样本中，数值符合最近已实施完整年度现金分红/当日价格的 LFY-like 口径。东方财富整体算法会按分红期切换 TTM/LFY 并可含预案；特别股利及切换条件未由本字段样本充分确认。 | % | `verified` |
 
 ### `f134` — incomplete
@@ -1577,13 +1577,13 @@
 | 东财-push2(stock/get) · `f171` | f171 | 振幅% | % | `verified` |
 | 东财-ulist239(np/get) · `f171` | f171 | — | — | `verified` |
 
-### `f172` — incomplete
+### `f172` — ambiguous
 
-聚合问题：meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f172` | f172 | — | — | `unverified` |
+| 东财-push2(stock/get) · `f172` | small_order_net_amount_5d | 5日小单净额（官方行情字段标签；五日窗口、正负方向和计量单位未由本轮数值样本验证） | — | `verified` |
 | 东财-ulist239(np/get) · `f172` | f172 | — | — | `verified` |
 
 ### `f173` — incomplete
@@ -3774,9 +3774,13 @@
 | 东财-push2(stock/get) | `f107` | f107 | 市场标记（布尔 0/1，北交=0） | `verified` |
 | 东财-push2(stock/get) | `f108` | eps_ttm(f108) | 归母净利润 TTM 按当前总股本折算的每股收益；TTM 归母净利润 = 上年度全年归母净利润 + 本年度最新报告期年初至今归母净利润 - 上年度同期年初至今归母净利润，分母为 Push2 f84 当前总股本。不是扣非 EPS，也不推断法定基本/稀释 EPS 的加权平均股数口径。 | `verified` |
 | 东财-push2(stock/get) | `f110` | f110 | 市场标记（布尔 0/1，北交=0） | `verified` |
+| 东财-push2(stock/get) | `f113` | net_assets_per_share | 每股净资产（官方行情字段标签；本轮没有有效数值样本，单位与数值口径未核） | `verified` |
 | 东财-push2(stock/get) | `f118` | f118 | 市场/板块状态标记（≡ ulist:f107） | `verified` |
 | 东财-push2(stock/get) | `f129` | eastmoney_quote_concept_theme_labels | 逗号分隔的个股概念 / 题材标签列表；是 `stock/get` 路径含义，不套用 `ulist239::f129` 的净利率释义。 | `verified` |
+| 东财-push2(stock/get) | `f130` | price_to_sales_ttm | 市销率 TTM（官方行情字段标签；分母组成和计算时点未由本轮数值样本验证） | `verified` |
 | 东财-push2(stock/get) | `f131` | f131 | 市现率 PCF_TTM（总市值 / 经营现金流 TTM） | `verified` |
+| 东财-push2(stock/get) | `f132` | total_operating_revenue_ttm | 总营业收入 TTM（官方行情字段标签；单位、财报期映射和计算口径未由本轮数值样本验证） | `verified` |
+| 东财-push2(stock/get) | `f133` | dividend_yield | 股息率（官方行情字段标签；原始数值缩放及股息计算口径未由本轮数值样本验证） | `verified` |
 | 东财-push2(stock/get) | `f135` | fund_main_buy | 东方财富个股资金流分类口径下，当日主力类别买入金额；留存可比较样本均满足 f135 = 超大单买入 f138 + 大单买入 f141。该值描述东方财富分类结果，不代表特定账户或真实机构身份。 | `verified` |
 | 东财-push2(stock/get) | `f136` | fund_main_sell | 东方财富个股资金流分类口径下，当日主力类别卖出金额；留存可比较样本均满足 f136 = 超大单卖出 f139 + 大单卖出 f142。该值描述东方财富分类结果，不代表特定账户或真实机构身份。 | `verified` |
 | 东财-push2(stock/get) | `f137` | fund_main_today | 主力资金净流入金额（当日）；与超大单和大单净流入之和一致，不表示投资者账户身份。 | `verified` |
@@ -3791,6 +3795,7 @@
 | 东财-push2(stock/get) | `f146` | fund_mid_today | 东方财富个股资金流分类口径下，当日中单净流入金额，等于中单流入减中单流出；此分类不表示投资者账户身份。 | `verified` |
 | 东财-push2(stock/get) | `f152` | 行情百分比/比例缩放位数 | 东方财富官方行情中心把 f152 作为多个涨跌幅、涨速和比例字段的十进制缩放/显示精度参数，而非该指标的数值本身。官方 fltt=1 前端格式器按 e / 10^f152 还原并显示 f152 位；项目采集使用 fltt=2，已转换行情数值不得再次缩放。 | `verified` |
 | 东财-push2(stock/get) | `f163` | f163 | 静态市盈率（总市值/上年度净利润） | `verified` |
+| 东财-push2(stock/get) | `f172` | small_order_net_amount_5d | 5日小单净额（官方行情字段标签；五日窗口、正负方向和计量单位未由本轮数值样本验证） | `verified` |
 | 东财-push2(stock/get) | `f176` | f176 | 按最新报告期年初至期末累计营收年化的市销率；在已观察到的季度中，按 f116 总市值 ÷ (f183 × 4 / q) 计算，q 为最新报告期季度序号。当前实证覆盖 Q2、Q3，不等同市销率 TTM，也不外推 Q1、Q4。发行人报告样本确认了 f183 对应的报告期累计营收，但本定义不统一各行业财报中的具体行项目名称。 | `verified` |
 | 东财-push2(stock/get) | `f178` | fund_main_flow_daily_history_5d | Push2 stock/get 返回的 5 条带日期主力资金净流入日记录数组；每项 date（YYYY-MM-DD）为该项数据日期，mainNetAmt 为对应日期的主力资金净流入金额（元）。数组日期按新到旧排列。保留样本中最新日期均早于同记录 f86 响应日期；576 条可与同证券同日期 Push2 f137 对照的记录全部精确相等（214 个去重证券-日期对，0 反例）。 | `verified` |
 | 东财-push2(stock/get) | `f19` | f19 | 买入价或买一价 | `verified` |

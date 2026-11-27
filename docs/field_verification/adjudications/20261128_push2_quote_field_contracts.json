@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-28",
+  "decisions": [
+    {
+      "id": "20261128-push2-f113-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f113"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "net_assets_per_share",
+      "meaning": "每股净资产（官方行情字段标签；本轮没有有效数值样本，单位与数值口径未核）",
+      "unit": "",
+      "rationale": "东方财富官方行情前端字段表将 QuoteItem 110 标为“每股净资产”，并将其唯一值路径映射为响应键 f113；同一 Yi 字段表用于构造 api/qt/stock/get 请求字段。项目采集器请求该接口并原样保留 f113。保留期 24 个采集目录的 294 条有效记录均含 f113，但值均为“-”，故本决定只确认字段语义，不确认单位、数值缩放、更新频率或任何跨源关系。",
+      "source_contract": {
+        "authority": "东方财富网官方个股行情前端",
+        "revision": "2026-11-28 获取的 UTF-8 JavaScript bundle，SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+        "locator": "行情字段表 Yi：QuoteItem 110“每股净资产”映射 fid=[f113]；请求构造器按 Yi 的 fid 生成 fields 并调用 api/qt/stock/get?invt=2&fltt=1",
+        "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+      }
+    },
+    {
+      "id": "20261128-push2-f130-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f130"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "price_to_sales_ttm",
+      "meaning": "市销率 TTM（官方行情字段标签；分母组成和计算时点未由本轮数值样本验证）",
+      "unit": "",
+      "rationale": "东方财富官方行情前端字段表将 QuoteItem 245 标为“市销率TTM”，并将其唯一值路径映射为响应键 f130；同一 Yi 字段表用于构造 api/qt/stock/get 请求字段。项目采集器请求该接口并原样保留 f130。保留期 24 个采集目录的 294 条有效记录均含 f130，但值均为“-”，故本决定只确认字段语义，不确认单位、公式或数值更新时点。另一接口 ulist239 的同编号 f130 有独立的毛利率释义；本决定严格限定 Push2 stock/get 路径，不建立同号字段映射。",
+      "source_contract": {
+        "authority": "东方财富网官方个股行情前端",
+        "revision": "2026-11-28 获取的 UTF-8 JavaScript bundle，SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+        "locator": "行情字段表 Yi：QuoteItem 245“市销率TTM”映射 fid=[f130]；请求构造器按 Yi 的 fid 生成 fields 并调用 api/qt/stock/get?invt=2&fltt=1",
+        "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+      }
+    },
+    {
+      "id": "20261128-push2-f132-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f132"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "total_operating_revenue_ttm",
+      "meaning": "总营业收入 TTM（官方行情字段标签；单位、财报期映射和计算口径未由本轮数值样本验证）",
+      "unit": "",
+      "rationale": "东方财富官方行情前端字段表将 QuoteItem 244 标为“总营业收入TTM”，并将其唯一值路径映射为响应键 f132；同一 Yi 字段表用于构造 api/qt/stock/get 请求字段。项目采集器请求该接口并原样保留 f132。保留期 24 个采集目录的 294 条有效记录均含 f132，但值均为“-”，故本决定只确认字段语义，不确认单位、TTM 计算公式或财报数据期。另一接口 ulist239 的同编号 f132 有独立的总资产释义；本决定严格限定 Push2 stock/get 路径，不建立同号字段映射。",
+      "source_contract": {
+        "authority": "东方财富网官方个股行情前端",
+        "revision": "2026-11-28 获取的 UTF-8 JavaScript bundle，SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+        "locator": "行情字段表 Yi：QuoteItem 244“总营业收入TTM”映射 fid=[f132]；请求构造器按 Yi 的 fid 生成 fields 并调用 api/qt/stock/get?invt=2&fltt=1",
+        "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+      }
+    },
+    {
+      "id": "20261128-push2-f133-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f133"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "dividend_yield",
+      "meaning": "股息率（官方行情字段标签；原始数值缩放及股息计算口径未由本轮数值样本验证）",
+      "unit": "",
+      "rationale": "东方财富官方行情前端字段表将 QuoteItem 232 标为“股息率”，并将其唯一值路径映射为响应键 f133；展示格式包含百分号，但项目保留期样本均无有效数值，因此不把显示后缀直接当作原始响应单位。项目采集器请求同一 api/qt/stock/get 接口并原样保留 f133。保留期 24 个采集目录的 294 条有效记录均含 f133，但值均为“-”，故本决定只确认字段语义，不确认单位、计算口径或更新时间。",
+      "source_contract": {
+        "authority": "东方财富网官方个股行情前端",
+        "revision": "2026-11-28 获取的 UTF-8 JavaScript bundle，SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+        "locator": "行情字段表 Yi：QuoteItem 232“股息率”映射 fid=[f133]；格式器追加百分号；请求构造器按 Yi 的 fid 生成 fields 并调用 api/qt/stock/get?invt=2&fltt=1",
+        "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+      }
+    },
+    {
+      "id": "20261128-push2-f172-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f172"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f172",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "small_order_net_amount_5d",
+      "meaning": "5日小单净额（官方行情字段标签；五日窗口、正负方向和计量单位未由本轮数值样本验证）",
+      "unit": "",
+      "rationale": "东方财富官方行情前端字段表将 QuoteItem 206 标为“5日小单净额”，并将其唯一值路径映射为响应键 f172；同一 Yi 字段表用于构造 api/qt/stock/get 请求字段。项目采集器请求该接口并原样保留 f172。保留期 24 个采集目录的 294 条有效记录均含 f172，但值均为“-”，故本决定只确认上游指标标签，不确认数值单位、五日窗口按自然日还是交易日、正负方向或更新时点。",
+      "source_contract": {
+        "authority": "东方财富网官方个股行情前端",
+        "revision": "2026-11-28 获取的 UTF-8 JavaScript bundle，SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+        "locator": "行情字段表 Yi：QuoteItem 206“5日小单净额”映射 fid=[f172]；请求构造器按 Yi 的 fid 生成 fields 并调用 api/qt/stock/get?invt=2&fltt=1",
+        "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+      }
+    }
+  ]
+}

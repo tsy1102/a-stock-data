@@ -1,14 +1,13 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-11-27",
+    "updated": "2026-11-28",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
       "aggregate_status_scope_unresolved": 246,
-      "candidate": 1,
       "collector_output_container": 15,
       "conflict": 5,
       "disproved": 239,
@@ -30,13 +29,13 @@
       "retired_legacy_path": 105,
       "status_conflict": 4,
       "status_missing": 42,
-      "unresolved": 7,
+      "unresolved": 6,
       "unverified": 703,
-      "verified": 1922,
+      "verified": 1923,
       "verified_by_empirical_addendum": 307,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 706
+      "verified_by_source_contract": 707
     },
     "updated_at": "2026-11-19"
   },
@@ -17223,21 +17222,17 @@
         "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "行情百分比/比例缩放位数",
+      "meaning": "东方财富官方行情中心把 f152 作为多个涨跌幅、涨速和比例字段的十进制缩放/显示精度参数，而非该指标的数值本身。官方 fltt=1 前端格式器按 e / 10^f152 还原并显示 f152 位；项目采集使用 fltt=2，已转换行情数值不得再次缩放。",
       "unit": "",
       "status_raw": "⚠️ 旧跨源关系已撤回；字段语义待核",
-      "status": "conflict",
+      "status": "verified",
       "source_statuses": {
-        "东财-push2(stock/get)": "candidate",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "ambiguous",
-      "aggregation_issues": [
-        "canonical_differs",
-        "meaning_incomplete",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f153",
@@ -49799,6 +49794,7 @@
       "东财-ulist239(np/get)"
     ],
     "行情百分比/比例缩放位数": [
+      "东财-push2(stock/get)",
       "东财-ulist239(np/get)"
     ],
     "H股关联A股价格缩放位数": [
@@ -201768,16 +201764,17 @@
       "code": "f152",
       "identity": "东财-push2(stock/get)::f152",
       "path": "f152",
-      "canonical": "f152",
-      "meaning": "",
+      "canonical": "行情百分比/比例缩放位数",
+      "meaning": "东方财富官方行情中心把 f152 作为多个涨跌幅、涨速和比例字段的十进制缩放/显示精度参数，而非该指标的数值本身。官方 fltt=1 前端格式器按 e / 10^f152 还原并显示 f152 位；项目采集使用 fltt=2，已转换行情数值不得再次缩放。",
       "unit": "",
       "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
       "sections": [
         "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
-        "2026-11-14 Eastmoney 报价精度关系撤回"
+        "2026-11-14 Eastmoney 报价精度关系撤回",
+        "source contract: 东方财富网官方个股行情前端 · quote.eastmoney.com/newstatic/build/vendor.js#module 3317 stock quote request -> api/qt/stock/get?invt=2&fltt=1 with fields from module 3144 QuoteItem.Yi; module 3144 maps f3/f152 to 涨跌幅 and passes f152 to formatter p; formatter uses e/10^t and t decimal places @ 2026-11-28 captured UTF-8 JavaScript bundle SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
       ],
-      "status": "candidate",
-      "status_resolution": null,
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "candidate"
@@ -201795,7 +201792,13 @@
         ],
         "manual_correction_id": "20261114-push2-f152-relation-withdrawal",
         "correction_evidence_file": "adjudications/20261114_eastmoney_quote_relation_withdrawal.md",
-        "correction_evidence_sha256": "88a7c51af13b6b734a33c8b162bc7f68770e91ef4a9c8f81f8b80402711ec27e"
+        "correction_evidence_sha256": "88a7c51af13b6b734a33c8b162bc7f68770e91ef4a9c8f81f8b80402711ec27e",
+        "adjudication_ids": [
+          "20261128-push2-f152-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-push2-f152-source-contract"
+        ]
       },
       "reference_evidence": [
         {
@@ -201815,6 +201818,35 @@
           "status": "candidate",
           "evidence_file": "adjudications/20261114_eastmoney_quote_relation_withdrawal.md",
           "evidence_sha256": "88a7c51af13b6b734a33c8b162bc7f68770e91ef4a9c8f81f8b80402711ec27e"
+        },
+        {
+          "section": "source contract: 东方财富网官方个股行情前端 · quote.eastmoney.com/newstatic/build/vendor.js#module 3317 stock quote request -> api/qt/stock/get?invt=2&fltt=1 with fields from module 3144 QuoteItem.Yi; module 3144 maps f3/f152 to 涨跌幅 and passes f152 to formatter p; formatter uses e/10^t and t decimal places @ 2026-11-28 captured UTF-8 JavaScript bundle SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "行情百分比/比例缩放位数",
+          "meaning": "东方财富官方行情中心把 f152 作为多个涨跌幅、涨速和比例字段的十进制缩放/显示精度参数，而非该指标的数值本身。官方 fltt=1 前端格式器按 e / 10^f152 还原并显示 f152 位；项目采集使用 fltt=2，已转换行情数值不得再次缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-push2-f152-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261128-push2-f152-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网官方个股行情前端",
+            "revision": "2026-11-28 captured UTF-8 JavaScript bundle SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+            "locator": "module 3317 stock quote request -> api/qt/stock/get?invt=2&fltt=1 with fields from module 3144 QuoteItem.Yi; module 3144 maps f3/f152 to 涨跌幅 and passes f152 to formatter p; formatter uses e/10^t and t decimal places",
+            "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f152",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "行情百分比/比例缩放位数",
+              "meaning": "东方财富官方行情中心把 f152 作为多个涨跌幅、涨速和比例字段的十进制缩放/显示精度参数，而非该指标的数值本身。官方 fltt=1 前端格式器按 e / 10^f152 还原并显示 f152 位；项目采集使用 fltt=2，已转换行情数值不得再次缩放。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -201849,6 +201881,40 @@
           },
           "status_resolution_after": null,
           "rationale": "B-share counterexample invalidates the old f152-to-ulist-f1 equality; the field path exists but its meaning remains unknown, so it returns to candidate rather than disproved."
+        },
+        {
+          "id": "20261128-push2-f152-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_push2_f152_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "candidate",
+          "status_resolution_change": {
+            "before": "status_missing",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f152",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "行情百分比/比例缩放位数",
+              "meaning": "东方财富官方行情中心把 f152 作为多个涨跌幅、涨速和比例字段的十进制缩放/显示精度参数，而非该指标的数值本身。官方 fltt=1 前端格式器按 e / 10^f152 还原并显示 f152 位；项目采集使用 fltt=2，已转换行情数值不得再次缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "项目 collect_push2 精确请求东方财富 api/qt/stock/get，使用 fltt=2 并原样保存 data 下的 f152。官方个股行情前端 vendor.js module 3317 的行情请求从 module 3144 的 QuoteItem.Yi 字段映射生成 fields，调用同一 stock/get 接口并通过该映射渲染响应；module 3144 将 f152 配给涨跌幅等数值字段，格式器 p 在精度 t 大于 0 时按 e/10^t 缩放并显示 t 位。官方契约直接解释精确 Push2 路径。按保留边界审计的 10 个成功采集批次中，200/200 条证券记录均含 f152=2；该恒定样本只验证项目路径与字段存在，不当作独立日期或语义证据。详见 docs/field_verification/adjudications/20261128_push2_f152_source_contract.md 和 docs/field_verification/research/20261128_push2_f152_capture_samples.csv。本决定不创建跨接口 mappings。",
+          "source_contract": {
+            "authority": "东方财富网官方个股行情前端",
+            "revision": "2026-11-28 captured UTF-8 JavaScript bundle SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "quote.eastmoney.com/newstatic/build/vendor.js",
+            "locator": "module 3317 stock quote request -> api/qt/stock/get?invt=2&fltt=1 with fields from module 3144 QuoteItem.Yi; module 3144 maps f3/f152 to 涨跌幅 and passes f152 to formatter p; formatter uses e/10^t and t decimal places",
+            "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+          }
         }
       ]
     },

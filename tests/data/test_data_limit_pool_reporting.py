@@ -12,6 +12,92 @@ import stock_common.sc_network as sc_network
 import time
 
 
+def test_limit_up_pool_uses_declared_total_and_large_page(monkeypatch):
+    calls = []
+
+    class FakeResponse:
+        def json(self):
+            return {
+                "rc": 0,
+                "data": {
+                    "tc": 2,
+                    "pool": [{"c": "600000", "n": "甲"}, {"c": "000001", "n": "乙"}],
+                },
+            }
+
+    def fake_request(url, *, params, headers, timeout):
+        calls.append((url, params, headers, timeout))
+        return FakeResponse()
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools._fetch_limit_up_pool_snapshot("20261127")
+
+    assert len(calls) == 1
+    url, params, headers, timeout = calls[0]
+    assert url == "https://push2ex.eastmoney.com/getTopicZTPool"
+    assert params["date"] == "20261127"
+    assert params["Pageindex"] == 0
+    assert params["pagesize"] == 10000
+    assert headers == {"User-Agent": pools.UA}
+    assert timeout == 10
+    assert result["complete"] is True
+    assert result["declared_total"] == result["returned_total"] == 2
+    assert result["pages_fetched"] == 1
+    assert [row["code"] for row in result["rows"]] == ["600000", "000001"]
+
+
+def test_limit_up_pool_paginates_until_declared_total(monkeypatch):
+    page_indexes = []
+
+    class FakeResponse:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def json(self):
+            return self.payload
+
+    def fake_request(_url, *, params, headers, timeout):
+        page_indexes.append(params["Pageindex"])
+        rows = [{"c": "600000"}, {"c": "000001"}] if params["Pageindex"] == 0 else [{"c": "300001"}]
+        return FakeResponse({"rc": 0, "data": {"tc": 3, "pool": rows}})
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools._fetch_limit_up_pool_snapshot("20261127")
+
+    assert page_indexes == [0, 1]
+    assert result["complete"] is True
+    assert result["declared_total"] == result["returned_total"] == 3
+    assert result["pages_fetched"] == 2
+    assert len(result["rows"]) == 3
+
+
+def test_limit_up_pool_rejects_a_response_that_ends_before_declared_total(monkeypatch):
+    page_indexes = []
+
+    class FakeResponse:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def json(self):
+            return {"rc": 0, "data": {"tc": 2, "pool": self.rows}}
+
+    def fake_request(_url, *, params, headers, timeout):
+        page_indexes.append(params["Pageindex"])
+        return FakeResponse([{"c": "600000"}] if params["Pageindex"] == 0 else [])
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools._fetch_limit_up_pool_snapshot("20261127")
+
+    assert page_indexes == [0, 1]
+    assert result["complete"] is False
+    assert result["returned_total"] == 1
+    assert "pagination ended at 1 of 2 rows" in result["error"]
+    assert result["rows"] == []
+
+
 def test_push2_audit_skips_explicitly_disabled_route(monkeypatch):
     audit_stats = {"push2_call_count": 0}
     monkeypatch.setattr(sc_network, "_RL_STATS", audit_stats)

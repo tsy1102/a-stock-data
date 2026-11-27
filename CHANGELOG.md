@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - 追加完整历史批次内的 TDX `active2` 审核：2026-11-24 的 20/20 证券与 `active1` 精确相等且 `active1` 取值各异，登记为同源尾部镜像别名，移出未知字段主攻目标；结论限定于该单批观测，保留状态码含义与多日行为未知边界。
 
 ### Changed
+- Eastmoney Push2EX `getTopicZTPool` 涨停池改为按 `data.tc` 校验完整性，优先请求 10,000 条并在声明总数更大时受限翻页；缺页、重复股票、总数漂移或响应契约错误会标为失败且不进入缓存。采集元数据记录声明/返回数量和页数。修复前 2026-11-27 归档的 100 条只是接口页长上限；定向补采后为 417/417，原有其他 Push2EX 子接口样本保持不变。未调整东财限流参数。详见[完整性核查](docs/field_verification/research/20261128_push2ex_limit_up_pool_completeness.md)。
 - 明确日频行情补采的时段口径：盘前/休市按上一已完成交易日预期，盘后按当日收盘数据预期；盘中快照不得默认进入盘后碰撞，缺口优先等盘后补采，并逐源核实实际日期与时刻。详见[每日运行规约](docs/field_verification/DAILY_RUNBOOK.md)。
 
 ### Fixed

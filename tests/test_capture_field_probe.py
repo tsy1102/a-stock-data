@@ -60,8 +60,18 @@ def test_push2ex_capture_tracks_all_pool_units_and_keeps_source_date_unconfirmed
     calls = []
 
     def fake_pool(name, result):
-        def collect(data_date):
+        def collect(data_date, *, evidence_out=None):
             calls.append((name, data_date))
+            if evidence_out is not None:
+                evidence_out.update(
+                    {
+                        "page_size": 10000,
+                        "declared_total": len(result),
+                        "returned_total": len(result),
+                        "pages_fetched": 1,
+                        "complete": True,
+                    }
+                )
             return result
 
         return collect
@@ -128,7 +138,7 @@ def test_push2ex_selected_unit_calls_only_requested_endpoint(monkeypatch):
 
 
 def test_push2ex_endpoint_failure_does_not_skip_sibling_pools(monkeypatch):
-    def fail_up(_data_date):
+    def fail_up(_data_date, *, evidence_out=None):
         raise RuntimeError("up pool unavailable")
 
     monkeypatch.setattr(stock_common, "get_limit_up_pool", fail_up)
@@ -148,6 +158,39 @@ def test_push2ex_endpoint_failure_does_not_skip_sibling_pools(monkeypatch):
     assert result["yesterday_limit_pool"][0]["y_limit_count"] == 2
     assert result["__capture_units__"]["push2ex.limit_up_pool"]["status"] == "failed"
     assert result["__capture_units__"]["push2ex.limit_broken_pool"]["status"] == "ok"
+
+
+def test_push2ex_incomplete_limit_up_snapshot_is_recorded_as_failed(monkeypatch):
+    from scripts.capture_http_collectors import collect_push2ex
+
+    def incomplete_pool(_data_date, *, evidence_out=None):
+        assert evidence_out is not None
+        evidence_out.update(
+            {
+                "page_size": 10000,
+                "declared_total": 417,
+                "returned_total": 100,
+                "pages_fetched": 1,
+                "complete": False,
+                "error": "pool pagination ended at 100 of 417 rows",
+            }
+        )
+        return []
+
+    monkeypatch.setattr(stock_common, "get_limit_up_pool", incomplete_pool)
+
+    result = collect_push2ex(
+        [],
+        data_date="20261127",
+        selected_units={"push2ex.limit_up_pool"},
+        market_phase="closed",
+    )
+
+    unit = result["__capture_units__"]["push2ex.limit_up_pool"]
+    assert result["limit_up_pool"]["__error__"] == "pool pagination ended at 100 of 417 rows"
+    assert unit["status"] == "failed"
+    assert unit["request_parameters"]["declared_total"] == 417
+    assert unit["request_parameters"]["returned_total"] == 100
 
 
 def test_failed_snapshot_cleanup_aborts_refresh(monkeypatch):

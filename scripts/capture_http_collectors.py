@@ -1034,10 +1034,26 @@ def collect_push2ex(
         }
         try:
             adapter = getattr(stock_common, adapter_name)
-            result = adapter(data_date)
-            out[output_name] = (
-                {"__error__": "collector returned None"} if result is None else result
-            )
+            if unit_id == "push2ex.limit_up_pool":
+                adapter_evidence: Dict[str, Any] = {}
+                result = adapter(data_date, evidence_out=adapter_evidence)
+                unit_parameters[unit_id].update(adapter_evidence)
+                if adapter_evidence.get("complete") is False:
+                    out[output_name] = {
+                        "__error__": str(
+                            adapter_evidence.get("error")
+                            or "limit-up pool completeness was not confirmed"
+                        )[:240]
+                    }
+                else:
+                    out[output_name] = (
+                        {"__error__": "collector returned None"} if result is None else result
+                    )
+            else:
+                result = adapter(data_date)
+                out[output_name] = (
+                    {"__error__": "collector returned None"} if result is None else result
+                )
         except Exception as exc:
             out[output_name] = {"__error__": str(exc)[:200]}
         finally:

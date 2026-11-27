@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 251,
+      "aggregate_status_scope_unresolved": 246,
       "candidate": 1,
       "collector_output_container": 15,
       "conflict": 5,
@@ -24,16 +24,16 @@
       "project_derived_capture_output": 30,
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
-      "reference_status_missing": 28,
+      "reference_status_missing": 26,
       "registry_status_only_single_source": 332,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 105,
       "status_conflict": 4,
       "status_missing": 42,
       "unresolved": 7,
-      "unverified": 710,
-      "verified": 1915,
-      "verified_by_empirical_addendum": 300,
+      "unverified": 703,
+      "verified": 1922,
+      "verified_by_empirical_addendum": 307,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 706
@@ -1643,21 +1643,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_response_date",
+      "meaning": "ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "DongXiang",
@@ -5517,22 +5513,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kpl_market_limit_up_count",
+      "meaning": "MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ZTNum",
@@ -14238,22 +14229,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kpl_market_large_drawdown_stock_count",
+      "meaning": "开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "diagnose_date",
@@ -26579,22 +26565,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kpl_market_highest_consecutive_limit_up_board_count",
+      "meaning": "市场最高当前连续涨停板数（连板高度），等于同批 DailyLimitPerformance 返回股票中已验证 raw_columns.col_15 的最大值。",
+      "unit": "板",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "lbt",
@@ -39795,21 +39776,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_score",
+      "meaning": "ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "stzt",
@@ -40430,21 +40407,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_guidance_text",
+      "meaning": "ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "tipinfo.code",
@@ -44021,22 +43994,17 @@
         "开盘啦(kpl)"
       ],
       "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kpl_market_limit_up_count",
+      "meaning": "ChangeStatistics 返回的市场当日涨停股票家数。成功的 21 个保留响应中，均与同批 MoodNumCount.ZTJS 和 RiseFallAnalysis 的涨停数相等。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ztp",
@@ -50021,24 +49989,30 @@
       "财联社(cls)"
     ],
     "kpl_market_limit_up_count": [
+      "市场源(market_sources)",
       "开盘啦(kpl)"
     ],
     "kpl_market_large_drawdown_stock_count": [
+      "市场源(market_sources)",
       "开盘啦(kpl)"
     ],
     "kpl_market_sentiment_score": [
+      "市场源(market_sources)",
       "开盘啦(kpl)"
     ],
     "kpl_market_highest_consecutive_limit_up_board_count": [
+      "市场源(market_sources)",
       "开盘啦(kpl)"
     ],
     "kpl_market_sentiment_response_date": [
+      "市场源(market_sources)",
       "开盘啦(kpl)"
     ],
     "kpl_market_broken_ratio_response_date": [
       "开盘啦(kpl)"
     ],
     "kpl_market_sentiment_guidance_text": [
+      "市场源(market_sources)",
       "开盘啦(kpl)"
     ],
     "fund_main_flow_daily_history_5d": [
@@ -275499,21 +275473,74 @@
       "code": "Day",
       "identity": "市场源(market_sources)::Day",
       "path": "Day",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_response_date",
+      "meaning": "ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-day-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 24,
+          "matched_count": 24,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_sentiment_response_date",
+          "meaning": "ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-day-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_response_date",
+              "meaning": "ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -275521,6 +275548,49 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_sentiment.__raw_response__.info.[*].Day"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-day-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_response_date",
+              "meaning": "ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_market_sentiment； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，24/24 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::Day`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
         }
       ]
     },
@@ -276049,21 +276119,74 @@
       "code": "ZTJS",
       "identity": "市场源(market_sources)::ZTJS",
       "path": "ZTJS",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "canonical": "kpl_market_limit_up_count",
+      "meaning": "MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。",
+      "unit": "只",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-moodnum-ztjs-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 25,
+          "matched_count": 25,
+          "counterexample_count": 0,
+          "excluded_count": 1,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_limit_up_count",
+          "meaning": "MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-moodnum-ztjs-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_limit_up_count",
+              "meaning": "MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 25,
+            "matched_count": 25,
+            "counterexample_count": 0,
+            "excluded_count": 1,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -276071,6 +276194,49 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_up_down.__raw_response__.list.ZTJS"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-moodnum-ztjs-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_limit_up_count",
+              "meaning": "MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_up_down； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，25/25 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::ZTJS`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 25,
+            "matched_count": 25,
+            "counterexample_count": 0,
+            "excluded_count": 1,
+            "observation_count": 26
+          }
         }
       ]
     },
@@ -278322,13 +278488,15 @@
       "code": "df_num",
       "identity": "市场源(market_sources)::df_num",
       "path": "df_num",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "kpl_market_large_drawdown_stock_count",
+      "meaning": "开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。",
+      "unit": "只",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -278338,10 +278506,59 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-df_num-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 24,
+          "matched_count": 24,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_large_drawdown_stock_count",
+          "meaning": "开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-df_num-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_large_drawdown_stock_count",
+              "meaning": "开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "df_num",
@@ -278355,7 +278572,50 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-df_num-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_large_drawdown_stock_count",
+              "meaning": "开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_market_sentiment； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，24/24 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::df_num`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -279528,13 +279788,15 @@
       "code": "lbgd",
       "identity": "市场源(market_sources)::lbgd",
       "path": "lbgd",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "kpl_market_highest_consecutive_limit_up_board_count",
+      "meaning": "市场最高当前连续涨停板数（连板高度），等于同批 DailyLimitPerformance 返回股票中已验证 raw_columns.col_15 的最大值。",
+      "unit": "板",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -279544,10 +279806,59 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-lbgd-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 24,
+          "matched_count": 24,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_highest_consecutive_limit_up_board_count",
+          "meaning": "市场最高当前连续涨停板数（连板高度），等于同批 DailyLimitPerformance 返回股票中已验证 raw_columns.col_15 的最大值。",
+          "unit": "板",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-lbgd-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_highest_consecutive_limit_up_board_count",
+              "meaning": "市场最高当前连续涨停板数（连板高度），等于同批 DailyLimitPerformance 返回股票中已验证 raw_columns.col_15 的最大值。",
+              "unit": "板"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "lbgd",
@@ -279561,7 +279872,50 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-lbgd-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_highest_consecutive_limit_up_board_count",
+              "meaning": "市场最高当前连续涨停板数（连板高度），等于同批 DailyLimitPerformance 返回股票中已验证 raw_columns.col_15 的最大值。",
+              "unit": "板"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_market_sentiment； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，24/24 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::lbgd`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -282669,13 +283023,15 @@
       "code": "strong",
       "identity": "市场源(market_sources)::strong",
       "path": "strong",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_score",
+      "meaning": "ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -282685,10 +283041,59 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-strong-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 24,
+          "matched_count": 24,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_sentiment_score",
+          "meaning": "ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-strong-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_score",
+              "meaning": "ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "strong",
@@ -282702,7 +283107,50 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-strong-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_score",
+              "meaning": "ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_market_sentiment； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，24/24 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::strong`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -282912,13 +283360,15 @@
       "code": "tip",
       "identity": "市场源(market_sources)::tip",
       "path": "tip",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_guidance_text",
+      "meaning": "ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -282928,10 +283378,59 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-tip-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 24,
+          "matched_count": 24,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_sentiment_guidance_text",
+          "meaning": "ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-tip-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_guidance_text",
+              "meaning": "ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "tip",
@@ -282945,7 +283444,50 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-tip-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_guidance_text",
+              "meaning": "ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_market_sentiment； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，24/24 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::tip`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -284408,13 +284950,15 @@
       "code": "ztjs",
       "identity": "市场源(market_sources)::ztjs",
       "path": "ztjs",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "kpl_market_limit_up_count",
+      "meaning": "ChangeStatistics 返回的市场当日涨停股票家数。成功的 21 个保留响应中，均与同批 MoodNumCount.ZTJS 和 RiseFallAnalysis 的涨停数相等。",
+      "unit": "只",
+      "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+      "sections": [
+        "2026-11-27 复合市场采集器 KPL 子接口路径别名定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -284424,10 +284968,59 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-market-sources-kpl-ztjs-mirror"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+        "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+          "comparison_count": 24,
+          "matched_count": 24,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 26
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-27 复合市场采集器 KPL 子接口路径别名定案",
+          "canonical": "kpl_market_limit_up_count",
+          "meaning": "ChangeStatistics 返回的市场当日涨停股票家数。成功的 21 个保留响应中，均与同批 MoodNumCount.ZTJS 和 RiseFallAnalysis 的涨停数相等。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-27",
+          "status": "verified",
+          "adjudication_id": "20261127-market-sources-kpl-ztjs-mirror",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_limit_up_count",
+              "meaning": "ChangeStatistics 返回的市场当日涨停股票家数。成功的 21 个保留响应中，均与同批 MoodNumCount.ZTJS 和 RiseFallAnalysis 的涨停数相等。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "ztjs",
@@ -284441,7 +285034,50 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-market-sources-kpl-ztjs-mirror",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_market_sources_kpl_mirrors.json",
+          "evidence_file": "adjudications/20261127_market_sources_kpl_mirrors.md",
+          "evidence_sha256": "dd39d663d2c8a0ec57448a954901e3c406607beae8bc96c6b6dc278b1734e03a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_limit_up_count",
+              "meaning": "ChangeStatistics 返回的市场当日涨停股票家数。成功的 21 个保留响应中，均与同批 MoodNumCount.ZTJS 和 RiseFallAnalysis 的涨停数相等。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "`capture_catalog.py` 将精确子接口登记为 stock_common.get_kpl_market_sentiment； `collect_market_sources()` 直接调用适配器并原样保存返回对象。对应 raw 响应路径和归一化路径在保留样本中逐批核对，24/24 与适配器规定的复制/整数解析转换相符。语义沿用已验证字段 `开盘啦(kpl)::ztjs`；该裁决仅确认复合采集器中的精确 KPL 子路径，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-11-27；26 个同时含 meta 与 raw_market_sources 的归档目录，筛选该子接口 raw 与归一化值均存在的批次；目录日期仅定位归档，不作为来源实际数据日。",
+            "comparison_count": 24,
+            "matched_count": 24,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 26
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",

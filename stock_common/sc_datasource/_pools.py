@@ -95,42 +95,141 @@ def _normalize_response_date(value: Any) -> Optional[str]:
         return None
 
 
-@cached(category="limit_up_pool_v2", ttl_seconds=TTL["limit_pool"], trading_day=True)
-@requires_push2  # V16.0: push2ex 与东财共用风控面，标记审计
-def _get_limit_up_pool_for_date(date_str: str) -> List[Dict[str, Any]]:
-    """获取东财涨停池数据
+_LIMIT_UP_POOL_PAGE_SIZE = 10000
+_LIMIT_UP_POOL_MAX_PAGES = 100
 
-    Args:
-        date_str: 日期字符串，格式 YYYYMMDD，省略时按最新行情基准日
 
-    Returns:
-        涨停股票列表，包含代码/名称/封板时间/连板数/涨停原因等
-    """
+def _fetch_limit_up_pool_snapshot(date_str: str) -> Dict[str, Any]:
+    """Fetch every page and retain the endpoint's declared ``data.tc`` total."""
     url = "https://push2ex.eastmoney.com/getTopicZTPool"
-    params = {
+    base_params = {
         "ut": "7eea3edcaed734bea9cbfc24409ed989",
         "dpt": "wz.ztzt",
-        "Pageindex": 0,
-        "pagesize": 100,
+        "pagesize": _LIMIT_UP_POOL_PAGE_SIZE,
         "sort": "fbt:asc",
         "date": date_str,
     }
-    try:
-        r = _quick_request(url, params=params, headers={"User-Agent": UA}, timeout=10)
-        if r is None:
-            return []
-        d = r.json()
-        pool = d.get("data", {}).get("pool", [])
-        return _parse_limit_pool(pool)
-    except Exception as _e:
-        _debug_log(f"datasource get_limit_up_pool: {_e}")
-        return []
+    raw_items: List[Dict[str, Any]] = []
+    declared_total: Optional[int] = None
+    seen_codes: set[str] = set()
+
+    for page_index in range(_LIMIT_UP_POOL_MAX_PAGES):
+        params = {**base_params, "Pageindex": page_index}
+        try:
+            response = _quick_request(url, params=params, headers={"User-Agent": UA}, timeout=10)
+            if response is None:
+                raise RuntimeError(f"no response on page {page_index}")
+            payload = response.json()
+            if not isinstance(payload, dict):
+                raise RuntimeError(f"invalid response object on page {page_index}")
+            result_code = payload.get("rc")
+            if result_code is not None and str(result_code) != "0":
+                raise RuntimeError(f"Eastmoney rc={result_code} on page {page_index}")
+            data = payload.get("data")
+            if not isinstance(data, dict) or not isinstance(data.get("pool"), list):
+                raise RuntimeError(f"missing data.pool on page {page_index}")
+            page_total = _parse_nonnegative_count(data.get("tc"))
+            if page_total is None:
+                raise RuntimeError(f"missing or invalid data.tc on page {page_index}")
+            if declared_total is None:
+                declared_total = page_total
+            elif page_total != declared_total:
+                raise RuntimeError(
+                    f"data.tc changed during pagination ({declared_total} to {page_total})"
+                )
+
+            page_items = data["pool"]
+            if any(not isinstance(item, dict) for item in page_items):
+                raise RuntimeError(f"invalid pool row on page {page_index}")
+            if len(raw_items) + len(page_items) > declared_total:
+                raise RuntimeError(
+                    f"received more rows than data.tc ({len(raw_items) + len(page_items)} > {declared_total})"
+                )
+            for item in page_items:
+                code = str(item.get("c", "")).strip()
+                if not code:
+                    raise RuntimeError(f"missing stock code on page {page_index}")
+                if code in seen_codes:
+                    raise RuntimeError(f"duplicate stock {code} across pool pages")
+                seen_codes.add(code)
+                raw_items.append(item)
+
+            if len(raw_items) == declared_total:
+                return {
+                    "rows": _parse_limit_pool(raw_items),
+                    "declared_total": declared_total,
+                    "returned_total": len(raw_items),
+                    "pages_fetched": page_index + 1,
+                    "page_size": _LIMIT_UP_POOL_PAGE_SIZE,
+                    "complete": True,
+                }
+            if not page_items:
+                raise RuntimeError(
+                    f"pool pagination ended at {len(raw_items)} of {declared_total} rows"
+                )
+        except Exception as exc:
+            _debug_log(f"datasource get_limit_up_pool page {page_index}: {exc}")
+            return {
+                "rows": [],
+                "declared_total": declared_total,
+                "returned_total": len(raw_items),
+                "pages_fetched": page_index + 1,
+                "page_size": _LIMIT_UP_POOL_PAGE_SIZE,
+                "complete": False,
+                "error": str(exc)[:240],
+            }
+
+    error = f"pool pagination exceeded {_LIMIT_UP_POOL_MAX_PAGES} pages"
+    _debug_log(f"datasource get_limit_up_pool: {error}")
+    return {
+        "rows": [],
+        "declared_total": declared_total,
+        "returned_total": len(raw_items),
+        "pages_fetched": _LIMIT_UP_POOL_MAX_PAGES,
+        "page_size": _LIMIT_UP_POOL_PAGE_SIZE,
+        "complete": False,
+        "error": error,
+    }
 
 
-def get_limit_up_pool(date_str: str = "") -> List[Dict[str, Any]]:
+@cached(
+    category="limit_up_pool_v3",
+    ttl_seconds=TTL["limit_pool"],
+    trading_day=True,
+    valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
+)
+@requires_push2  # V16.0: push2ex 与东财共用风控面，标记审计
+def _get_limit_up_pool_snapshot_for_date(date_str: str) -> Dict[str, Any]:
+    """获取并缓存经 data.tc 校验完整的东财涨停池快照。"""
+    return _fetch_limit_up_pool_snapshot(date_str)
+
+
+def get_limit_up_pool(
+    date_str: str = "", *, evidence_out: Optional[Dict[str, Any]] = None
+) -> List[Dict[str, Any]]:
     """Get the Eastmoney limit-up list for an explicit or latest market-data date."""
     target = _resolve_pool_target_date(date_str).strftime("%Y%m%d")
-    return _get_limit_up_pool_for_date(target)
+    snapshot = _get_limit_up_pool_snapshot_for_date(target)
+    if evidence_out is not None:
+        evidence_out.update(
+            {
+                "page_size": snapshot.get("page_size"),
+                "declared_total": snapshot.get("declared_total"),
+                "returned_total": snapshot.get("returned_total"),
+                "pages_fetched": snapshot.get("pages_fetched"),
+                "complete": snapshot.get("complete") is True,
+            }
+        )
+        if snapshot.get("error"):
+            evidence_out["error"] = snapshot["error"]
+    if snapshot.get("complete") is not True:
+        _debug_log(
+            "datasource get_limit_up_pool rejected incomplete snapshot: "
+            f"{snapshot.get('error') or 'data.tc count mismatch'}"
+        )
+        return []
+    rows = snapshot.get("rows")
+    return rows if isinstance(rows, list) else []
 
 
 @cached(category="limit_broken_pool_v2", ttl_seconds=TTL["limit_pool"], trading_day=True)

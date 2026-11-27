@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2870；日常来源路径 2726：unverified 590、candidate 1、conflict 5、disproved 239；历史来源路径 144。
+> 注册字段路径 2870；日常来源路径 2726：unverified 583、candidate 1、conflict 5、disproved 239；历史来源路径 144。
 > 另有 139 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,16 +15,16 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 472 |
+| 含义栏为空/占位 | 465 |
 | 含义栏有文本（仍未验证） | 118 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 212 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 207 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
-| `reference_status_missing` | 28 | 按注册表原始状态判定代码保留 |
+| `reference_status_missing` | 26 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 251 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 42 | 缺少可用的历史状态记录 |
 
@@ -44,7 +44,7 @@
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) | `f152` | f152 | — | — | 含义栏为空/占位 | status_missing | 12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）；2026-11-14 Eastmoney 报价精度关系撤回 |
 
-## 三、待破解字段（590）
+## 三、待破解字段（583）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -308,7 +308,6 @@
 | 市场源(market_sources) | `DEAL_AMOUNT_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `DEAL_NET_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `DTJS` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
-| 市场源(market_sources) | `Day` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `EXPLAIN` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `EXPLANATION` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `FREE_MARKET_CAP` | — | — | — | 含义栏为空/占位 | status_missing | — |
@@ -331,7 +330,6 @@
 | 市场源(market_sources) | `TRADE_MARKET_CODE` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `TURNOVERRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `XDJS` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
-| 市场源(market_sources) | `ZTJS` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `amplitude` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `big_order_300w_net` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `bl` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
@@ -351,7 +349,6 @@
 | 市场源(market_sources) | `count` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `dates` | dates | 日期序列 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记） |
 | 市场源(market_sources) | `day` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 市场源(market_sources) | `df_num` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `down_10` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `down_2` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `down_4` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -367,7 +364,6 @@
 | 市场源(market_sources) | `flat_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `kpl_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `kpl_up_down.broken_ratio` | — | — | — | 含义栏为空/占位 | status_missing | 12.17 KPL 涨跌家数与市场总成交额 |
-| 市场源(market_sources) | `lbgd` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `market_degree` | market_degree | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.2 财联社市场情绪（market_emotion_cls）🆕 |
 | 市场源(market_sources) | `max_seal` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `pe_next` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
@@ -397,11 +393,9 @@
 | 市场源(market_sources) | `status` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 市场源(market_sources) | `stock_changes_8201` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `strong` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `stzt` | stzt / stdt | ST 涨停 / 跌停 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 市场源(market_sources) | `suspend_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `szln` | szln / qscln | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
-| 市场源(market_sources) | `tip` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `total_value` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `trade_date` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `ttag` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
@@ -418,7 +412,6 @@
 | 市场源(market_sources) | `vol_ratio` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `zt_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `zt_time` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 市场源(market_sources) | `ztjs` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 开盘啦(kpl) | `Ad_x` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `BaceFaceList` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `BoomReason` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |

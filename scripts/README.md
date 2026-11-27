@@ -150,6 +150,8 @@ JSON 默认写入仓库 `.tmp/eastmoney_health/`。退出码 `0` 表示所选端
 
 日采集 `meta.json` 的 `sources.<source>.error_diagnostics` 保留分类计数，并包含最多 20 组结构化错误明细（`code`、`phase`、`request_attempt_state`、`retryable_hint`、`risk_family`、`host`、`http_status`、脱敏 `raw_error` 与路径样例）。明细由错误标记文本推导，`retryable_hint` 不参与重试或熔断决策；它不证明上游服务器实际收到请求。原始错误仍保留在 raw 归档中，调查时以 raw 和逐请求记录为准；超出的分组数记在 `omitted_detail_groups`。
 
+错误分类中，`peer_disconnect` 表示请求已尝试但没有 HTTP 状态码，不能据此断定由东财服务器、TUN/VPN 或其他中间链路关闭；`suppressed_before_request` 表示该记录未发请求，`risk_family` 会区分本地 `provider_cooldown` 与 `circuit_breaker`。旧版 `ip_banned` 标记属于本地保护状态，不是服务端返回的封禁证明。诊断结论及公开依据见[东财断连冷却策略复核](../docs/field_verification/research/20261127_eastmoney_disconnect_cooldown_review.md)。
+
 ## 报告 Markdown 约定
 
 - 报告目录保存可追溯的历史快照；不要批量重排或改写历史报告。

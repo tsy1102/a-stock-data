@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-27",
+  "retention_start": "2026-10-15",
+  "capture_folder_count": 25,
+  "folders": [
+    "20261015",
+    "20261016",
+    "20261019",
+    "20261020",
+    "20261021",
+    "20261023",
+    "20261026",
+    "20261028",
+    "20261029",
+    "20261030",
+    "20261102",
+    "20261103",
+    "20261104",
+    "20261105",
+    "20261106",
+    "20261109",
+    "20261110",
+    "20261112",
+    "20261116",
+    "20261117",
+    "20261118",
+    "20261119",
+    "20261124",
+    "20261125",
+    "20261126"
+  ],
+  "csv_file": "20261127_fuyao_active_capture_field_audit.csv",
+  "csv_sha256": "7387a2b308018f6e3338aa48a25156af058231500a596b379d560771e6c4f9a4",
+  "field_path_csv_file": "20261127_fuyao_active_capture_field_paths.csv",
+  "field_path_csv_sha256": "795e361d850431a57a035c72119cf165161457112a90c38ad3efa4da9c0dcfc3",
+  "field_path_count": 48,
+  "official_contract": "https://fuyao.aicubes.cn/llms-full.txt retrieved online on 2026-11-27",
+  "raw_meta_hash_basis": "canonical LF SHA-256 from scripts/evidence_hash.py",
+  "date_scope": "Structural and field-path audit only. No source-date qualification or cross-source value collision is claimed for the special-data endpoints.",
+  "field_identity_snapshots": {
+    "anomaly_list": {
+      "source": "同花顺-fuyao",
+      "code": "anomaly_list",
+      "path": "anomaly_list",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "anomaly_list",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "count_captured": {
+      "source": "同花顺-fuyao",
+      "code": "count_captured",
+      "path": "count_captured",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "count_captured",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "currency": {
+      "source": "同花顺-fuyao",
+      "code": "currency",
+      "path": "currency",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "currency",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "item": {
+      "source": "同花顺-fuyao",
+      "code": "item",
+      "path": "item",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "item",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "name": {
+      "source": "同花顺-fuyao",
+      "code": "name",
+      "path": "name",
+      "status": "unverified",
+      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "verified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao",
+          "TDX(双命名源)",
+          "TDX-eltdx(适配层)",
+          "Levistock历史未归属",
+          "东财-push2ex",
+          "东财-热榜(em_hot)",
+          "市场源(market_sources)",
+          "开盘啦(kpl)",
+          "财联社(cls)"
+        ],
+        "values": [
+          "verified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "name",
+        "sources": [
+          "同花顺-fuyao",
+          "TDX(双命名源)",
+          "TDX-eltdx(适配层)",
+          "Levistock历史未归属",
+          "东财-push2ex",
+          "东财-热榜(em_hot)",
+          "市场源(market_sources)",
+          "开盘啦(kpl)",
+          "财联社(cls)"
+        ],
+        "status": "verified",
+        "status_raw": "✅",
+        "canonical": "code / name",
+        "meaning": "代码 / 名称",
+        "unit": "",
+        "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+      }
+    },
+    "period": {
+      "source": "同花顺-fuyao",
+      "code": "period",
+      "path": "period",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "period",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "stock_name": {
+      "source": "同花顺-fuyao",
+      "code": "stock_name",
+      "path": "stock_name",
+      "status": "unverified",
+      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao",
+          "Levistock历史未归属",
+          "开盘啦(kpl)"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "stock_name",
+        "sources": [
+          "同花顺-fuyao",
+          "Levistock历史未归属",
+          "开盘啦(kpl)"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "thscode": {
+      "source": "同花顺-fuyao",
+      "code": "thscode",
+      "path": "thscode",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "thscode",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "ticker": {
+      "source": "同花顺-fuyao",
+      "code": "ticker",
+      "path": "ticker",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "ticker",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "total": {
+      "source": "同花顺-fuyao",
+      "code": "total",
+      "path": "total",
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "同花顺-fuyao"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "registry_aggregate": {
+        "code": "total",
+        "sources": [
+          "同花顺-fuyao"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    }
+  },
+  "aggregate_observations": {
+    "anomaly_record_count": 3699,
+    "anomaly_days_with_records": 20,
+    "anomaly_stock_name_count": 3699,
+    "anomaly_thscode_count": 3699,
+    "anomaly_invalid_thscode_count": 0,
+    "limit_up_items": 1446,
+    "limit_down_items": 509,
+    "limit_break_items": 740,
+    "pool_count_captured_comparable_batches": 74,
+    "pool_count_captured_mismatches": 0,
+    "benchmark_records": 143,
+    "benchmark_invalid_thscode_count": 0,
+    "benchmark_ticker_prefix_mismatch": 0,
+    "valuation_records": 460,
+    "valuation_name_count": 460,
+    "valuation_ticker_count": 460,
+    "valuation_thscode_count": 460,
+    "auction_final_records": 460,
+    "auction_final_name_count": 460,
+    "auction_final_ticker_count": 460,
+    "auction_final_thscode_count": 460,
+    "snapshot_records": 460,
+    "snapshot_invalid_thscode_count": 0,
+    "snapshot_missing_thscode_count": 0,
+    "snapshot_invalid_ticker_count": 0,
+    "snapshot_missing_ticker_count": 0,
+    "snapshot_ticker_prefix_mismatch": 0,
+    "financial_records": 12868,
+    "financial_currency_values": [
+      "CNY"
+    ],
+    "financial_period_values": [
+      "annual",
+      "quarterly"
+    ],
+    "financial_ticker_prefix_mismatch": 0,
+    "pool_missing_thscode_count": 1,
+    "pool_invalid_nonempty_thscode_count": 0,
+    "pool_invalid_ticker_count": 0,
+    "pool_ticker_prefix_mismatch": 1,
+    "benchmark_missing_thscode_count": 0,
+    "benchmark_invalid_nonempty_thscode_count": 0,
+    "benchmark_invalid_ticker_count": 0,
+    "valuation_ticker_prefix_mismatch": 0,
+    "auction_final_ticker_prefix_mismatch": 0,
+    "financial_missing_thscode_count": 0,
+    "financial_invalid_nonempty_thscode_count": 0,
+    "financial_invalid_ticker_count": 0,
+    "valuation_invalid_nonempty_thscode_count": 0,
+    "valuation_missing_thscode_count": 0,
+    "valuation_invalid_ticker_count": 0,
+    "auction_final_invalid_nonempty_thscode_count": 0,
+    "auction_final_missing_thscode_count": 0,
+    "auction_final_invalid_ticker_count": 0
+  },
+  "checks": {
+    "all_folder_dates_match_meta_data_date": true,
+    "all_fuyao_source_status_ok": true,
+    "all_nonempty_anomaly_codes_have_official_shape": true,
+    "all_observed_limit_pool_count_captured_equal_item_length": true,
+    "all_benchmark_codes_valid": true,
+    "all_benchmark_tickers_match_code_prefix": true,
+    "all_valuation_records_have_name_ticker_thscode": true,
+    "all_auction_final_records_have_name_ticker_thscode": true,
+    "all_financial_tickers_match_code_prefix": true,
+    "all_nonempty_pool_thscodes_have_official_shape": true,
+    "all_pool_available_thscodes_match_tickers": true,
+    "all_nonempty_snapshot_thscodes_have_official_shape": true,
+    "all_snapshot_tickers_match_code_prefix": true,
+    "all_nonempty_financial_thscodes_have_official_shape": true,
+    "all_nonempty_valuation_thscodes_have_official_shape": true,
+    "all_valuation_tickers_are_valid": true,
+    "all_valuation_tickers_match_code_prefix": true,
+    "all_nonempty_auction_final_thscodes_have_official_shape": true,
+    "all_auction_final_tickers_are_valid": true,
+    "all_auction_final_tickers_match_code_prefix": true
+  }
+}

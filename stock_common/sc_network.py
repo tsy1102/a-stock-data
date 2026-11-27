@@ -1640,7 +1640,9 @@ def _do_request(
     """内部：执行 HTTP 请求 + 重试（由 _request_with_retry / _quick_request 调用）。
 
     Ordinary transient connection/timeouts and HTTP 408/5xx receive bounded backoff retries.
-    Explicit peer disconnects open the shared Push2 cooldown and stop; HTTP 403/429 are not retried.
+    A peer disconnect cools its local Push2 endpoint group; only independent disconnects
+    across two groups within the confirmation window open shared family cooldown. HTTP
+    403/429 are not retried.
     V9.3.2 新增：禁用系统代理（数据获取全部直连）+ 捕获 ProxyError 和兜底 Exception。
     V11.5 新增：随机UA/Referer + 指数退避 + 熔断器模式
     """

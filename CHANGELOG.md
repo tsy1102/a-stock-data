@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 依据同花顺 Fuyao 官方字段契约与保留期 25 批 raw/meta 路径审计，定案 `name`、`stock_name`、`thscode`、`ticker`、财务 `currency` / `period`、池分页 `total` 和记录数组 `item`；将项目输出容器 `anomaly_list`、派生计数 `count_captured` 移出上游字段队列。Fuyao 未验证路径由 47 降至 37。来源实际日期未确认，未建立跨源映射；另记录一条空 `thscode` 数据完整性例外。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md)及[逐批/逐路径审计](docs/field_verification/research/20261127_fuyao_active_capture_field_audit.csv)。
 - 依据同花顺 Fuyao 官方全文目录核对 `fund`、`historical`、`managers`、`news`、`prices` 为 REST 路由组件，并扫描保留期 25 批、500 条记录的 raw 全树；5 项精确 token 均未作为对象键或字符串值出现，裁决为非字段，不推断端点业务字段。未验证路径由 639 降至 634，状态冲突仍为 5。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_route_component_tokens_not_fields.md)及[逐批审计](docs/field_verification/research/20261127_fuyao_route_component_token_audit.csv)。
 - 依据同花顺 Fuyao 官方完整 API 目录和保留期 25 批、500 条记录的 raw 全树精确键/值审计，将 `diagnostics/detail`、`holders/detail`、`meta/tickers/list`、`meta/tickers/search`、`offerings/list` 5 个 REST 路由尾段标记为非字段；不推断端点响应业务字段。未验证路径由 644 降至 639，状态冲突仍为 5。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_nested_route_tokens_not_fields.md)及[逐批审计](docs/field_verification/research/20261127_fuyao_nested_route_token_audit.csv)。
 - 依据同花顺 Fuyao 官方完整 API 目录和保留期 25 批、500 条记录的 raw 全树精确键/值审计，将 `calendar`、`catalog`、`constituents`、`dump`、`fund/market/snapshot`、`list`、`search`、`valuations` 8 个 REST 路由 token 从字段注册中标记为非字段；不推断端点响应业务字段。未验证路径由 652 降至 644，状态冲突仍为 5。详见[裁决](docs/field_verification/adjudications/20261127_fuyao_route_tokens_not_fields.md)及[逐批审计](docs/field_verification/research/20261127_fuyao_route_token_audit.csv)。
@@ -28,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - 明确日频行情补采的时段口径：盘前/休市按上一已完成交易日预期，盘后按当日收盘数据预期；盘中快照不得默认进入盘后碰撞，缺口优先等盘后补采，并逐源核实实际日期与时刻。详见[每日运行规约](docs/field_verification/DAILY_RUNBOOK.md)。
 
 ### Fixed
+- 修正采集错误诊断：把无 HTTP 响应的 `RemoteDisconnected` 与本地冷却跳过分开分类；`suppressed_before_request` 根据原因区分 provider cooldown 和 circuit breaker，并从 `domain=` 保留主机名。该改动只改善未来错误证据，不改请求频率、冷却策略或历史归档。
 - 修复 registry parity 对历史基线内 `not_field_schema_token` 路径的处理：有完整裁决、证据文件和原状态快照时，保留该身份参与历史原生路径 parity，同时由字段状态将其移出未知队列；缺少证据时仍阻止通过。
 - 将东财 Push2 的请求节奏与冷却范围分开：HTTP 429 按 `Retry-After` 或本地退避触发共享冷却；无响应远端断连只暂停本地端点组 5 分钟，同端点重复断连重新暂停但不递增，两个不同 Push2 本地节奏组在 10 分钟内断连才触发家族冷却；连续 403 仅冷却对应端点组；DNS、TLS、普通超时不标为封禁。旧版原因不明的家族级 `remote_disconnect` 状态迁移为最多 5 分钟兼容暂停；确认共享冷却期间不跨子域继续请求。Push2 HTTP fallback 改用 HTTPS，并修复测试写入业务日志的问题。详见[策略依据](docs/field_verification/research/20261127_eastmoney_disconnect_cooldown_review.md)。
 - 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；TDX 基线审计现区分已注册的 fallback 字段、已采集但未决的 `captured_runtime` 路径及真正未观测路径。人工定案应用与重放都会补齐 field_matrix 投影。

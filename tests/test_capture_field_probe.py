@@ -446,6 +446,36 @@ def test_provider_cooldown_diagnostics_distinguish_local_skip_from_remote_attemp
     assert detail["retryable_hint"] is False
 
 
+def test_peer_disconnect_is_not_mislabeled_as_a_provider_response_or_ip_ban():
+    error = (
+        "provider_cooldown, domain=push2delay.eastmoney.com, ConnectionError, "
+        "attempts=1, RemoteDisconnected('Remote end closed connection without response')"
+    )
+
+    detail = capture_probe._capture_error_diagnostic(error, ("stocks", "600519", "__error__"))
+
+    assert detail["code"] == "peer_disconnect"
+    assert detail["phase"] == "request"
+    assert detail["request_attempt_state"] == "client_attempted"
+    assert detail["retryable_hint"] is False
+    assert detail["risk_family"] == "transport"
+    assert detail["host"] == "push2delay.eastmoney.com"
+    assert detail["http_status"] is None
+
+
+def test_suppression_diagnostics_distinguish_provider_cooldown_from_circuit_breaker():
+    cooldown = capture_probe._capture_error_diagnostic(
+        "provider_cooldown, domain=push2.eastmoney.com, attempts=0", ("stocks",)
+    )
+    circuit = capture_probe._capture_error_diagnostic("circuit_open attempts=0", ("stocks",))
+
+    assert cooldown["code"] == "suppressed_before_request"
+    assert cooldown["request_attempt_state"] == "not_attempted"
+    assert cooldown["risk_family"] == "provider_cooldown"
+    assert cooldown["host"] == "push2.eastmoney.com"
+    assert circuit["risk_family"] == "circuit_breaker"
+
+
 def test_assess_result_marks_dns_failure_as_pre_request_and_retryable():
     result = {
         "stocks": {

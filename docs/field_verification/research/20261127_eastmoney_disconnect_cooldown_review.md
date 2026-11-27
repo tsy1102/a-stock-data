@@ -8,7 +8,6 @@
 
 ## 项目证据
 
-- [`20261126/meta.json`](../20261126/meta.json) 记录 2026-11-27 03:43:24 的 Push2 补采：20 个股票记录中只有首个 `push2delay` 请求实际发出；该请求因 `RemoteDisconnected` 失败，随后 19 个股票请求在请求准入阶段被同一共享冷却抑制。`ulist239`、`slist`、`clist`、`em_fund_flow` 与 `em_kline_f61` 的部分请求也因此在发出前跳过。
 - [`20261125/meta.json`](../20261125/meta.json) 记录次日补采时 Push2 样本 20 条均在请求前被抑制；这证明持久化共享状态会影响后续运行，但单凭该记录不能判定原始冷却信号是否为真实 IP 封禁。
 - [`sc_network.py`](../../../stock_common/sc_network.py) 当前速率配置将主 Push2 风险组限制为 0.25 RPS；`push2delay` 单独配置虽为 1.0 RPS，仍按主家族最严格速率统一节流。频率不变，减少的是一次含糊信号造成的跨端点停采范围。
 
@@ -27,4 +26,26 @@
 5. DNS、TLS、普通超时和其他未达到断连确认条件的传输错误：保持其现有有限重试和独立诊断，不累加 Push2 封禁状态。
 6. 更新前遗留的家族级 `remote_disconnect` 状态缺少端点级证据；读取时将其收敛为最多 5 分钟的兼容暂停。显式 HTTP 429 状态不做此迁移。
 
-未执行真实东财探测或生产采集；本次仅依据留存 `meta.json`、代码和公开协议调整规则与回归测试。
+原策略调整回归时没有执行真实东财探测；后续 2026-11-27 09:09 的生产采集证据见下节。本轮新增诊断分类只使用留存文件和离线回归，没有额外向东财探测。
+
+## 2026-11-27 盘前采集复核与官方资料补充
+
+### 最新采集证据
+
+- [`20261126/raw_push2.json`](../20261126/raw_push2.json) 的 `stocks.600519.__error__` 记录 `push2delay` 与 `push2` 两个端点都实际发出请求（各 `attempts=1`），并都以 `RemoteDisconnected` 结束；没有 HTTP 响应码。之后 `push2` 其余 19 条证券记录在请求前被本地冷却抑制。
+- 同目录 [`meta.json`](../20261126/meta.json) 中 `em_kline_f61`、`em_fund_flow`、`ulist239`、`clist` 与 `slist` 的相关请求也被标为请求前抑制；它们不是另外发生的远端失败。该批诊断没有观察到 HTTP 403 或 429。
+- 近几次保留记录显示：2026-11-24 有少量实际传输失败；2026-11-25 的相关 Push2 请求在请求前被抑制；11 月 27 日再次实际请求后又遇到断连。可确认的失败链条是“无 HTTP 响应的连接断开 → 本地家族冷却 → 后续源跳过”。不能据此确认是东财 IP 封禁，也不能把后续大量跳过算成大量独立失败。
+
+### 官方资料与判定边界
+
+- [东方财富网法律声明](https://about.eastmoney.com/home/legal)要求不得造成不合理或不成比例的高负载，并保留限制、暂停或终止访问的权利；该声明没有公布 Push2 的逐端点或逐 IP 安全 RPS，因此不能用它推出新的数值限额。
+- [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)将 HTTP 429 定义为一段时间内请求过多，`Retry-After` 可以给出等待时间；其 §7.2 同时指出服务端不必为限流返回 429，也可以直接丢弃连接。因此“没有 429”不能排除限流，“RemoteDisconnected”也不能单独证明限流或 IP 封禁。
+- [RFC 9110 §15.5.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4)说明 403 表示服务器理解请求但拒绝履行，拒绝原因不必然是 IP。它比无响应更能证明服务器拒绝了请求，但仍不能单凭状态码断定 IP 封禁。
+- 项目请求设置 `proxies={"http": None, "https": None}`，只说明 requests 层不使用显式代理；它不能越过 Windows TUN/VPN、路由和 DNS 配置。因此本次报错无法区分东财侧断连与本机/中间网络路径问题。项目不应为此自动切换 IP 或绕过已确认的共享冷却。
+
+### 结论与后续策略
+
+1. 保持现有 Push2 0.25 RPS 及分组冷却阈值；本次首个失败就出现在低频实际请求上，公开资料也没有可据以提速的官方阈值，放宽限流不能解决已观察到的连接断开。
+2. 不把当前故障报告为“已确认 IP 封禁”。应分别记录 `peer_disconnect`、`rate_limited_response`、`dns_resolution_failure` 与 `suppressed_before_request`；后者只统计本地保护器跳过数。
+3. 诊断器此前把所有 `suppressed_before_request` 固定标为 `circuit_breaker`，且只从 URL 提取主机名，导致 Push2 冷却记录的风险类型错误、主机为空。现修为按错误标记区分 `provider_cooldown` 与 `circuit_breaker`，从 `domain=` 解析主机，并将含 `RemoteDisconnected` 的已尝试请求单列为 `peer_disconnect`。历史 `meta.json` 不回写，未来批次开始使用新分类。
+4. 本轮只用留存 raw/meta、实现和公开规范核对；诊断代码的离线回归不向东财发送请求。

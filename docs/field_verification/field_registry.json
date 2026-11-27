@@ -7,11 +7,11 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 257,
+      "aggregate_status_scope_unresolved": 255,
       "candidate": 1,
-      "collector_output_container": 14,
+      "collector_output_container": 15,
       "conflict": 5,
-      "disproved": 222,
+      "disproved": 224,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -21,22 +21,22 @@
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 49,
       "official_contract": 31,
-      "project_derived_capture_output": 29,
+      "project_derived_capture_output": 30,
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
       "reference_status_missing": 28,
-      "registry_status_only_single_source": 370,
+      "registry_status_only_single_source": 362,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 104,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 7,
-      "unverified": 753,
-      "verified": 1885,
+      "unverified": 743,
+      "verified": 1893,
       "verified_by_empirical_addendum": 293,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 24,
-      "verified_by_source_contract": 687
+      "verified_by_source_contract": 695
     },
     "updated_at": "2026-11-19"
   },
@@ -8381,20 +8381,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-27 Fuyao active capture field-path review",
+      "canonical": "market.anomaly_list",
+      "meaning": "项目列表容器：适配器从个股异动端点提取 data.item[]，采集器将记录列表写入 market.anomaly_list；该路径名不是独立的 Fuyao 上游字段。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "answer",
@@ -13145,20 +13142,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-27 Fuyao active capture field-path review",
+      "canonical": "market.limit_*_pool.count_captured",
+      "meaning": "项目对当前响应页 item 数组求长度得到的采集条数；不等于提供方分页总条数，也不保证等于完整结果集。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "disproved"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ctime",
@@ -13279,20 +13273,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement common response fields: currency @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "canonical": "currency",
+      "meaning": "财务报表金额的币种代码；A 股恒为 CNY。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "currency_value",
@@ -25838,20 +25829,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.item @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "canonical": "item",
+      "meaning": "涨跌停池 API 响应中的业务记录数组 data.item。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "item_tongbi",
@@ -29973,7 +29961,7 @@
         "TDX-eltdx(适配层)": "unverified",
         "东财-push2ex": "verified",
         "东财-热榜(em_hot)": "verified",
-        "同花顺-fuyao": "unverified",
+        "同花顺-fuyao": "verified",
         "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "unverified",
         "财联社(cls)": "unverified"
@@ -32050,20 +32038,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement period query parameter and shared response field @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "canonical": "period",
+      "meaning": "财务报表序列的年报/季报查询类型（annual/quarterly），响应中回显请求参数；不是具体财年或报告期末。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "period_change",
@@ -39566,13 +39551,14 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "同花顺-fuyao": "unverified",
+        "同花顺-fuyao": "verified",
         "开盘啦(kpl)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -40264,20 +40250,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; anomaly-analysis, limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "canonical": "thscode",
+      "meaning": "带交易所后缀的完整标准 A 股代码。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ticker",
@@ -40285,20 +40268,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "canonical": "ticker",
+      "meaning": "不含交易所后缀的六位股票代码。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "tickers",
@@ -40839,20 +40819,17 @@
       "sources": [
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.pagination.total @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "canonical": "total",
+      "meaning": "涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。",
+      "unit": "条",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "total_amount",
@@ -44905,7 +44882,8 @@
       "FTShare REST",
       "TDX-0x0010/F10",
       "TDX-eltdx",
-      "东财"
+      "东财",
+      "同花顺-fuyao"
     ],
     "reason": [
       "东财",
@@ -47193,7 +47171,8 @@
       "AxData"
     ],
     "stock_name": [
-      "AxData"
+      "AxData",
+      "同花顺-fuyao"
     ],
     "profit_ratio_pct": [
       "AxData"
@@ -47640,7 +47619,8 @@
       "TDX-eltdx"
     ],
     "period": [
-      "TDX-eltdx"
+      "TDX-eltdx",
+      "同花顺-fuyao"
     ],
     "日 Beta": [
       "ZHB"
@@ -50228,6 +50208,21 @@
       "沪深交易所"
     ],
     "turnover_ratio_pct": [
+      "同花顺-fuyao"
+    ],
+    "thscode": [
+      "同花顺-fuyao"
+    ],
+    "ticker": [
+      "同花顺-fuyao"
+    ],
+    "currency": [
+      "同花顺-fuyao"
+    ],
+    "total": [
+      "同花顺-fuyao"
+    ],
+    "item": [
       "同花顺-fuyao"
     ]
   },
@@ -242180,22 +242175,27 @@
       "code": "anomaly_list",
       "identity": "同花顺-fuyao::anomaly_list",
       "path": "anomaly_list",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "market.anomaly_list",
+      "meaning": "项目列表容器：适配器从个股异动端点提取 data.item[]，采集器将记录列表写入 market.anomaly_list；该路径名不是独立的 Fuyao 上游字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-27 Fuyao active capture field-path review",
+      "sections": [
+        "2026-11-27 Fuyao active capture field-path review"
+      ],
+      "status": "disproved",
+      "status_resolution": "collector_output_container",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-anomaly-list-output-container-20261127",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
         "reference_status_raw": [],
+        "reference_statuses": [],
         "registry_aggregate_status": "unverified",
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
         "values": [
-          "unverified"
+          "collector_output_container"
         ]
       },
       "reference_evidence": [],
@@ -242211,7 +242211,109 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "attribute_ambiguities": {},
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "anomaly_list",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "attribute_ambiguities": {}
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-anomaly-list-output-container-20261127",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
+          "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+          "docs/field_verification/research/20261127_fuyao_active_capture_field_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_active_capture_field_paths.csv",
+          "docs/field_verification/research/20261127_fuyao_active_capture_field_audit.json",
+          "scripts/capture_retention.py",
+          "scripts/capture_catalog.py",
+          "scripts/capture_verified_collectors.py",
+          "stock_common/sc_fuyao.py"
+        ],
+        "reason": "官方端点在 data.item[] 下定义个股异动记录；stock_common/sc_fuyao.py 的 get_fuyao_anomaly() 提取 _items()，scripts/capture_verified_collectors.py 将列表写到 market.anomaly_list。保留期 25 个 raw/meta 批次均有该输出键，其中 20 批含记录、共 3,699 条；此处裁决仅处理项目容器身份，不否定记录中的 stock_name、thscode 等上游字段。",
+        "capture_floor": "20261015",
+        "capture_directory_count": 25,
+        "sample_count_per_path": 25
+      },
+      "adjudications": [
+        {
+          "id": "fuyao-anomaly-list-output-container-20261127",
+          "action": "classify_output_container",
+          "status": "disproved",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_note": "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "同花顺-fuyao"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "registry_aggregate": {
+              "code": "anomaly_list",
+              "sources": [
+                "同花顺-fuyao"
+              ],
+              "status": "unverified",
+              "status_raw": "",
+              "canonical": "",
+              "meaning": "",
+              "unit": "",
+              "section": ""
+            },
+            "reference_evidence": [],
+            "attribute_conflicts": {},
+            "attribute_ambiguities": {}
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -246630,22 +246732,27 @@
       "code": "count_captured",
       "identity": "同花顺-fuyao::count_captured",
       "path": "count_captured",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "market.limit_*_pool.count_captured",
+      "meaning": "项目对当前响应页 item 数组求长度得到的采集条数；不等于提供方分页总条数，也不保证等于完整结果集。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-11-27 Fuyao active capture field-path review",
+      "sections": [
+        "2026-11-27 Fuyao active capture field-path review"
+      ],
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "fuyao-count-captured-derived-output-20261127",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
         "reference_status_raw": [],
+        "reference_statuses": [],
         "registry_aggregate_status": "unverified",
         "registry_aggregate_sources": [
           "同花顺-fuyao"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -246661,20 +246768,124 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "attribute_ambiguities": {},
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "count_captured",
+          "sources": [
+            "同花顺-fuyao"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "attribute_ambiguities": {}
+      },
+      "adjudication_evidence": {
+        "id": "fuyao-count-captured-derived-output-20261127",
+        "decision": "disproved",
+        "decision_date": "2026-11-27",
+        "decision_note": "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
+          "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+          "docs/field_verification/research/20261127_fuyao_active_capture_field_audit.csv",
+          "docs/field_verification/research/20261127_fuyao_active_capture_field_paths.csv",
+          "docs/field_verification/research/20261127_fuyao_active_capture_field_audit.json",
+          "scripts/capture_retention.py",
+          "scripts/capture_catalog.py",
+          "scripts/capture_verified_collectors.py",
+          "stock_common/sc_fuyao.py"
+        ],
+        "reason": "scripts/capture_verified_collectors.py 明确用 items = pool_values.get('item') or [] 后写入 count_captured = len(items)，并将 provider pagination.total 单独写入 total。保留期观察到 74 个实际 pool 输出，74/74 的 count_captured 与同页 item 长度相等；该字段是项目派生输出，不是 Fuyao 接口字段。",
+        "capture_floor": "20261015",
+        "capture_directory_count": 25,
+        "sample_count_per_path": 74
+      },
+      "adjudications": [
+        {
+          "id": "fuyao-count-captured-derived-output-20261127",
+          "action": "classify_project_derived_capture_output",
+          "status": "disproved",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-27",
+          "decision_note": "docs/field_verification/adjudications/20261127_fuyao_active_capture_fields.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "同花顺-fuyao"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "registry_aggregate": {
+              "code": "count_captured",
+              "sources": [
+                "同花顺-fuyao"
+              ],
+              "status": "unverified",
+              "status_raw": "",
+              "canonical": "",
+              "meaning": "",
+              "unit": "",
+              "section": ""
+            },
+            "reference_evidence": [],
+            "attribute_conflicts": {},
+            "attribute_ambiguities": {}
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
       "code": "currency",
       "identity": "同花顺-fuyao::currency",
       "path": "currency",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "currency",
+      "meaning": "财务报表金额的币种代码；A 股恒为 CNY。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement common response fields: currency @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement common response fields: currency @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -246684,9 +246895,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-currency-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-currency-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement common response fields: currency @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "currency",
+          "meaning": "财务报表金额的币种代码；A 股恒为 CNY。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-currency-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-currency-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "A-share financial-statement common response fields: currency",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "currency",
+              "meaning": "财务报表金额的币种代码；A 股恒为 CNY。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "currency",
@@ -246699,7 +246946,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-currency-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "currency",
+              "meaning": "财务报表金额的币种代码；A 股恒为 CNY。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方财务报表共同响应字段明确 A 股 currency 恒为 CNY。保留期 raw 全树在 income_q、income_a、balance_q、cashflow_q 中观察到 12,868 个 currency 值，全部为 CNY。多个日期目录重复保存历史报表行，因此计数不是独立报告期数，也不用于跨源碰撞。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "A-share financial-statement common response fields: currency",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -252996,13 +253279,15 @@
       "code": "item",
       "identity": "同花顺-fuyao::item",
       "path": "item",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "item",
+      "meaning": "涨跌停池 API 响应中的业务记录数组 data.item。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.item @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.item @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -253012,9 +253297,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-item-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-item-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.item @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "item",
+          "meaning": "涨跌停池 API 响应中的业务记录数组 data.item。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-item-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-item-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.item",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "item",
+              "meaning": "涨跌停池 API 响应中的业务记录数组 data.item。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "item",
@@ -253027,7 +253348,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-item-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "item",
+              "meaning": "涨跌停池 API 响应中的业务记录数组 data.item。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方涨跌停池契约将 data.item 定义为对应的股票记录列表；项目适配器保留该数组，采集器写入 market.limit_*_pool.item。保留期 74 个实际输出池中的 item 均为数组，其中空数组按真实空结果保留。count_captured 是另一个项目派生键，不是该接口字段。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.item",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -255090,13 +255447,15 @@
       "code": "name",
       "identity": "同花顺-fuyao::name",
       "path": "name",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "name",
+      "meaning": "A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool}, GET /api/a-share/auction/{snapshot,short-term-benchmark}, and GET /api/a-share/valuations/snapshot response item[].name @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool}, GET /api/a-share/auction/{snapshot,short-term-benchmark}, and GET /api/a-share/valuations/snapshot response item[].name @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -255114,9 +255473,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-name-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-name-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool}, GET /api/a-share/auction/{snapshot,short-term-benchmark}, and GET /api/a-share/valuations/snapshot response item[].name @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "name",
+          "meaning": "A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-name-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-name-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool}, GET /api/a-share/auction/{snapshot,short-term-benchmark}, and GET /api/a-share/valuations/snapshot response item[].name",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "name",
+              "meaning": "A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "name",
@@ -255137,7 +255532,43 @@
         "meaning": "代码 / 名称",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-name-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "name",
+              "meaning": "A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方完整契约在上述端点明确将 name 定义为 A 股证券显示名称。保留期 25 个 raw/meta 批次的精确路径审计中，market.limit_up_pool.item[].name、market.limit_down_pool.item[].name、market.limit_break_pool.item[].name、market.short_term_benchmark[].name、stocks.*.valuation.name、stocks.*.auction_final.name 共观察到 3,758 个值。采集器路径与 API 契约一致；不据此建立其他来源映射，且这些特殊数据端点的来源实际日期未确认。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool}, GET /api/a-share/auction/{snapshot,short-term-benchmark}, and GET /api/a-share/valuations/snapshot response item[].name",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -258955,13 +259386,15 @@
       "code": "period",
       "identity": "同花顺-fuyao::period",
       "path": "period",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "period",
+      "meaning": "财务报表序列的年报/季报查询类型（annual/quarterly），响应中回显请求参数；不是具体财年或报告期末。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement period query parameter and shared response field @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement period query parameter and shared response field @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -258971,9 +259404,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-period-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-period-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#A-share financial-statement period query parameter and shared response field @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "period",
+          "meaning": "财务报表序列的年报/季报查询类型（annual/quarterly），响应中回显请求参数；不是具体财年或报告期末。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-period-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-period-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "A-share financial-statement period query parameter and shared response field",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "period",
+              "meaning": "财务报表序列的年报/季报查询类型（annual/quarterly），响应中回显请求参数；不是具体财年或报告期末。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "period",
@@ -258986,7 +259455,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-period-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "period",
+              "meaning": "财务报表序列的年报/季报查询类型（annual/quarterly），响应中回显请求参数；不是具体财年或报告期末。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方契约将 period 请求参数限制为 annual 或 quarterly，并规定财务行回显该入参；实际会计期间由 fiscal_year、fiscal_period、period_end_ms 等其他字段表达。保留期财务原始行中的 12,868 个 period 值仅为 annual 或 quarterly。重复历史快照不视为独立报告期。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "A-share financial-statement period query parameter and shared response field",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -264387,13 +264892,15 @@
       "code": "stock_name",
       "identity": "同花顺-fuyao::stock_name",
       "path": "stock_name",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "stock_name",
+      "meaning": "个股异动分析记录关联的股票名称。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/anomaly-analysis-list response data.item[].stock_name @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/anomaly-analysis-list response data.item[].stock_name @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -264405,9 +264912,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-stock_name-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-stock_name-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/anomaly-analysis-list response data.item[].stock_name @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "stock_name",
+          "meaning": "个股异动分析记录关联的股票名称。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-stock_name-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-stock_name-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/anomaly-analysis-list response data.item[].stock_name",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "stock_name",
+              "meaning": "个股异动分析记录关联的股票名称。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "stock_name",
@@ -264422,7 +264965,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-stock_name-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "stock_name",
+              "meaning": "个股异动分析记录关联的股票名称。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方异动分析列表契约明确 stock_name 为股票名称。保留期 25 个 raw/meta 批次的 market.anomaly_list.[].stock_name 路径共有 3,699 个值，覆盖 20 个有记录的数据目录；项目从官方 data.item[] 提取并保存记录。来源实际日期未确认，样本只验证路径与形态。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/anomaly-analysis-list response data.item[].stock_name",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -264541,13 +265120,15 @@
       "code": "thscode",
       "identity": "同花顺-fuyao::thscode",
       "path": "thscode",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "thscode",
+      "meaning": "带交易所后缀的完整标准 A 股代码。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; anomaly-analysis, limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; anomaly-analysis, limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -264557,9 +265138,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-thscode-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-thscode-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; anomaly-analysis, limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "thscode",
+          "meaning": "带交易所后缀的完整标准 A 股代码。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-thscode-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-thscode-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "Financial-statement common response fields; anomaly-analysis, limit-pool, auction and valuation item[] identity fields",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "thscode",
+              "meaning": "带交易所后缀的完整标准 A 股代码。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "thscode",
@@ -264572,20 +265189,58 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-thscode-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "thscode",
+              "meaning": "带交易所后缀的完整标准 A 股代码。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方契约将 thscode 定义为带交易所后缀的完整标准代码。保留期目标字段精确路径共出现 20,785 次；一条 2026-10-26 跌停池记录（萃华退，ticker=002731）为空值，其余非空值符合六位代码加 .SH/.SZ/.BJ 格式。该单条缺值作为数据完整性例外保留，不推断补全后缀。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "Financial-statement common response fields; anomaly-analysis, limit-pool, auction and valuation item[] identity fields",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
       "code": "ticker",
       "identity": "同花顺-fuyao::ticker",
       "path": "ticker",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "ticker",
+      "meaning": "不含交易所后缀的六位股票代码。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -264595,9 +265250,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-ticker-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-ticker-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#Financial-statement common response fields; limit-pool, auction and valuation item[] identity fields @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "ticker",
+          "meaning": "不含交易所后缀的六位股票代码。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-ticker-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-ticker-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "Financial-statement common response fields; limit-pool, auction and valuation item[] identity fields",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ticker",
+              "meaning": "不含交易所后缀的六位股票代码。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "ticker",
@@ -264610,7 +265301,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-ticker-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "ticker",
+              "meaning": "不含交易所后缀的六位股票代码。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方契约将 ticker 定义为不含交易所后缀的纯代码/六位股票代码。保留期目标字段精确路径共出现 17,086 次，值均为六位代码；所有对应的可用 thscode 均以该 ticker 开头，唯一无法配对项是同批空 thscode 的萃华退记录。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "Financial-statement common response fields; limit-pool, auction and valuation item[] identity fields",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -264791,13 +265518,15 @@
       "code": "total",
       "identity": "同花顺-fuyao::total",
       "path": "total",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "total",
+      "meaning": "涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。",
+      "unit": "条",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.pagination.total @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.pagination.total @ Current unversioned official llms-full.txt checked online on 2026-11-27"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -264807,9 +265536,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261127-fuyao-total-active-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261127-fuyao-total-active-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 API · docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md#GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.pagination.total @ Current unversioned official llms-full.txt checked online on 2026-11-27",
+          "canonical": "total",
+          "meaning": "涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。",
+          "unit": "条",
+          "status_raw": "人工核验上游契约 2026-11-27：20261127-fuyao-total-active-contract",
+          "status": "verified",
+          "adjudication_id": "20261127-fuyao-total-active-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.pagination.total",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "total",
+              "meaning": "涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。",
+              "unit": "条"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "total",
@@ -264822,7 +265587,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261127-fuyao-total-active-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-27",
+          "decision_file": "adjudications/20261127_fuyao_active_capture_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "total",
+              "meaning": "涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。",
+              "unit": "条"
+            }
+          },
+          "rationale": "官方涨跌停池契约将 pagination.total 定义为分页结果总条数；项目适配器保留 data.pagination，采集器将该值复制到 market.limit_*_pool.total。保留期 74 个实际输出池中 71 个 total 为整数、3 个为 null（初始 2026-10-15 输出未带分页值）；null 不解释为零，也不以 count_captured 替代。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 API",
+            "revision": "Current unversioned official llms-full.txt checked online on 2026-11-27",
+            "path": "docs/field_verification/research/20261127_fuyao_active_capture_fields_official_contract.md",
+            "locator": "GET /api/a-share/special-data/{limit-up-pool,limit-down-pool,limit-break-pool} response data.pagination.total",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",

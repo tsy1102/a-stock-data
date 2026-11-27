@@ -198,23 +198,6 @@ def _classify_capture_error(error: Any) -> tuple[str, str]:
     normalized = text.lower()
     attempts_match = re.search(r"\battempts?\s*[=:]\s*(\d+)", normalized)
     attempts = int(attempts_match.group(1)) if attempts_match else None
-    if "provider_cooldown" in normalized and attempts is not None and attempts > 0:
-        return "provider_cooldown_after_attempt", "client_attempted"
-    suppressed = any(
-        marker in normalized
-        for marker in (
-            "ip_banned",
-            "provider_cooldown",
-            "circuit_open",
-            "suppressed_after_failures",
-            "blocked_until_manual_review",
-            "封禁跳过",
-            "已封禁",
-            "熔断跳过",
-        )
-    )
-    if suppressed and (attempts is None or attempts == 0):
-        return "suppressed_before_request", "not_attempted"
 
     status_match = re.search(r"(?:http\s*|status\s*[=:]?\s*|http_)(\d{3})", normalized)
     status_code = int(status_match.group(1)) if status_match else None
@@ -235,6 +218,38 @@ def _classify_capture_error(error: Any) -> tuple[str, str]:
     if any(marker in normalized for marker in dns_markers):
         # DNS lookup fails before the provider receives an HTTP request.
         return "dns_resolution_failure", "not_attempted"
+
+    peer_disconnect_markers = (
+        "remotedisconnected",
+        "remote disconnected",
+        "remote end closed connection",
+        "server disconnected",
+        "connection reset by peer",
+        "connection forcibly closed by the remote host",
+        "远程主机强迫关闭了一个现有的连接",
+    )
+    if any(marker in normalized for marker in peer_disconnect_markers):
+        # The request reached the transport layer, but no HTTP response identifies
+        # whether the peer or an intermediary closed it.
+        return "peer_disconnect", "client_attempted"
+
+    if "provider_cooldown" in normalized and attempts is not None and attempts > 0:
+        return "provider_cooldown_after_attempt", "client_attempted"
+    suppressed = any(
+        marker in normalized
+        for marker in (
+            "ip_banned",
+            "provider_cooldown",
+            "circuit_open",
+            "suppressed_after_failures",
+            "blocked_until_manual_review",
+            "封禁跳过",
+            "已封禁",
+            "熔断跳过",
+        )
+    )
+    if suppressed and (attempts is None or attempts == 0):
+        return "suppressed_before_request", "not_attempted"
 
     if any(
         marker in normalized
@@ -277,11 +292,18 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
     status_match = re.search(r"(?:http\s*|status\s*[=:]?\s*|http_)(\d{3})", normalized)
     status_code = int(status_match.group(1)) if status_match else None
     host_match = re.search(r"https?://([^/:?#\s]+)", text, flags=re.IGNORECASE)
-    host = host_match.group(1).lower() if host_match else None
+    domain_match = re.search(r"\b(?:domain|host)\s*[=:]\s*([a-z0-9.-]+)", text, flags=re.IGNORECASE)
+    if host_match:
+        host = host_match.group(1).lower()
+    elif domain_match:
+        host = domain_match.group(1).lower()
+    else:
+        host = None
 
     phase_by_category = {
         "suppressed_before_request": "request_admission",
         "provider_cooldown_after_attempt": "request",
+        "peer_disconnect": "request",
         "rate_limited_response": "request",
         "http_response_failure": "request",
         "dns_resolution_failure": "dns_resolution",
@@ -291,8 +313,9 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
         "other_failure": "unknown",
     }
     risk_by_category = {
-        "suppressed_before_request": "circuit_breaker",
+        "suppressed_before_request": "request_admission",
         "provider_cooldown_after_attempt": "provider_cooldown",
+        "peer_disconnect": "transport",
         "rate_limited_response": "rate_limit",
         "http_response_failure": "provider_response",
         "dns_resolution_failure": "dns",
@@ -301,10 +324,27 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
         "payload_or_contract_failure": "payload_contract",
         "other_failure": "unknown",
     }
+    risk_family = risk_by_category.get(category, "unknown")
+    if category == "suppressed_before_request":
+        if any(
+            marker in normalized
+            for marker in (
+                "provider_cooldown",
+                "ip_banned",
+                "blocked_until_manual_review",
+                "封禁",
+                "已封禁",
+            )
+        ):
+            risk_family = "provider_cooldown"
+        elif "circuit_open" in normalized or "熔断" in normalized:
+            risk_family = "circuit_breaker"
+
     retryable_hint: Optional[bool]
     if category in {
         "suppressed_before_request",
         "provider_cooldown_after_attempt",
+        "peer_disconnect",
         "rate_limited_response",
     }:
         retryable_hint = False
@@ -334,7 +374,7 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
         "phase": phase_by_category.get(category, "unknown"),
         "request_attempt_state": attempt_state,
         "retryable_hint": retryable_hint,
-        "risk_family": risk_by_category.get(category, "unknown"),
+        "risk_family": risk_family,
         "host": host,
         "http_status": status_code,
         "raw_error": safe_error,

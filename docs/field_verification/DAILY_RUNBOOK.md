@@ -42,6 +42,8 @@
 
 4. **按故障类型处置网络错误。** 项目采集 HTTP 请求遵守直连策略；不要为排障改动 TUN、VPN 或系统代理设置。Google Drive 上传按其独立配置处理。网络限速数值、风险组和请求层重试次数以 `scripts/README.md` 与适配器实现为准，本页不复制易变参数。
 
+   此处的“直连”表示项目 HTTP 客户端不设置应用层代理，不代表流量绕过 Windows TUN/VPN、系统路由或 DNS 配置。DNS 解析失败说明 HTTP 请求未发出；`RemoteDisconnected` 表示传输层没有收到 HTTP 响应，可能由远端或中间链路关闭，不能单独确认 IP 封禁。HTTP 429 是明确的限频响应，但服务端也可能不返回 429；因此没有 429 不能排除上游限流，也不能将无响应断连直接定性为限流。具体公开证据见[东财断连冷却策略复核](research/20261127_eastmoney_disconnect_cooldown_review.md)。
+
    | 证据/状态 | 处理方式 |
    |---|---|
    | DNS `dns_resolution_failure` / `not_attempted`、TLS 错误、普通超时或连接错误 | 这些情况本身不能证明请求到达东财或被 IP 封禁；按请求层有限重试策略记录并继续其他来源。DNS 失败不增加 Push2 冷却计数。 |

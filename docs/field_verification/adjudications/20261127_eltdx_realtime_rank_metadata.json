@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-27",
+  "decisions": [
+    {
+      "id": "20261127-eltdx-realtime-rank-category-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "category"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "category",
+      "meaning": "实时排行请求的股票分类回显值，项目默认请求沪深 A 股",
+      "unit": "",
+      "rationale": "固定 ELTDX v3.3.2 Helper 文档把 category 定义为 realtime_rank 的可选分类参数，默认值为“沪深A股”，RealtimeRankTable 将 category 作为返回字段；固定源码直接把传入参数写回 RealtimeRankTable.category。项目 collect_eltdx 调用 client.helpers.realtime_rank() 时未传入覆盖参数。保留边界 2026-10-15 之后，24 个合格 ELTDX 批次均在 raw_eltdx.global_helpers.realtime_rank.category 记录“沪深A股”。逐批 raw/meta 哈希与路径计数见 docs/field_verification/research/20261127_eltdx_realtime_rank_parameters_and_rank_audit.json。样本确认项目默认请求回显，不推断其它分类的运行结果或来源数据日；此字段是 Helper 请求元数据，不是股票业务类别或 0x054b 原始字段。",
+      "source_contract": {
+        "authority": "上游 ELTDX v3.3.2 RealtimeRank Helper 输出契约（非通达信原生线协议字段定义）",
+        "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+        "path": "client.helpers.realtime_rank(category=...).category -> RealtimeRankTable.category -> raw_eltdx.global_helpers.realtime_rank.category",
+        "locator": "docs/helpers/实时榜单.md §输入参数、§返回字段；src/eltdx/helpers/core.py::HelperApi.realtime_rank returns RealtimeRankTable(category=category, ...); scripts/capture_tcp_collectors.py::collect_eltdx default helper call",
+        "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/helpers/%E5%AE%9E%E6%97%B6%E6%A6%9C%E5%8D%95.md"
+      }
+    },
+    {
+      "id": "20261127-eltdx-realtime-rank-sort-by-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "sort_by"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "sort_by",
+      "meaning": "实时排行请求的排序字段回显值，项目默认按涨幅排序",
+      "unit": "",
+      "rationale": "固定 ELTDX v3.3.2 Helper 文档把 sort_by 定义为 realtime_rank 的可选服务端排序参数，默认值“涨幅”对应服务端编号 0x000e；RealtimeRankTable 将 sort_by 作为返回字段。固定源码直接把传入参数写回 RealtimeRankTable.sort_by。项目 collect_eltdx 调用 client.helpers.realtime_rank() 时未传入覆盖参数。保留边界 2026-10-15 之后，24 个合格 ELTDX 批次均在 raw_eltdx.global_helpers.realtime_rank.sort_by 记录“涨幅”。逐批 raw/meta 哈希与路径计数见 docs/field_verification/research/20261127_eltdx_realtime_rank_parameters_and_rank_audit.json。样本确认项目默认请求回显，不推断其它排序参数的运行结果或来源数据日；此字段是 Helper 请求元数据，不是行情指标或 0x054b 原始字段。",
+      "source_contract": {
+        "authority": "上游 ELTDX v3.3.2 RealtimeRank Helper 输出契约（非通达信原生线协议字段定义）",
+        "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+        "path": "client.helpers.realtime_rank(sort_by=...).sort_by -> RealtimeRankTable.sort_by -> raw_eltdx.global_helpers.realtime_rank.sort_by",
+        "locator": "docs/helpers/实时榜单.md §输入参数、§服务端排序字段、§返回字段；src/eltdx/helpers/core.py::HelperApi.realtime_rank returns RealtimeRankTable(sort_by=sort_by, ...); scripts/capture_tcp_collectors.py::collect_eltdx default helper call",
+        "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/helpers/%E5%AE%9E%E6%97%B6%E6%A6%9C%E5%8D%95.md"
+      }
+    },
+    {
+      "id": "20261127-eltdx-helper-rank-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "rank"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "rank",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "rank",
+      "meaning": "实时排行行或题材强度排行行在各自结果序列中的 1 起始名次",
+      "unit": "",
+      "rationale": "固定 ELTDX v3.3.2 RealtimeRankRow 和 ThemeStrengthRow 模型均将 rank 定义为整数返回字段。Helper 源码在 realtime_rank 中以已加入行数加一生成名次，在 theme_strength_rank 中用从 1 开始的 enumerate 生成名次；stock_theme_strength_rank 是后者的直接别名，不是第三种 rank 语义。保留边界 2026-10-15 之后，24 个合格批次的 realtime_rank 共 1,920 行，24/24 序列从 1 连续递增；theme_strength_rank 有 15 个非空批次、470 行，15/15 序列从 1 连续递增。逐批 raw/meta 哈希、行数与序列结果见 docs/field_verification/research/20261127_eltdx_realtime_rank_parameters_and_rank_audit.json。样本只确认适配层行序号和路径，不推断排行算法、证券名次跨接口等价或来源数据日；不将其解释为 0x054b 原始字段。",
+      "source_contract": {
+        "authority": "上游 ELTDX v3.3.2 RealtimeRank 与 ThemeStrength Helper/模型输出契约（非通达信原生线协议字段定义）",
+        "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+        "path": "RealtimeRankRow.rank -> raw_eltdx.global_helpers.realtime_rank.rows[].rank; ThemeStrengthRow.rank -> raw_eltdx.global_helpers.theme_strength_rank.rows[].rank",
+        "locator": "docs/helpers/实时榜单.md §返回字段；docs/helpers/题材强度排行.md §返回字段；src/eltdx/helpers/core.py::HelperApi.realtime_rank rank=len(rows)+1; HelperApi.theme_strength_rank enumerate(ranked, 1); stock_theme_strength_rank direct alias",
+        "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/helpers/core.py"
+      }
+    }
+  ]
+}

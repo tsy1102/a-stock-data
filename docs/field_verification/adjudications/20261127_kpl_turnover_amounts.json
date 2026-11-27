@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-27",
+  "evidence_file": "docs/field_verification/adjudications/20261127_kpl_turnover_amounts_evidence.md",
+  "evidence_sha256": "eb5338837db8a649613fe27a4ad1a7f4bc25d21330673a8444a8df56c6ef2136",
+  "decisions": [
+    {
+      "id": "20261127-kpl-total-market-turnover-amount",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "total_amount_wan"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_total_turnover_amount",
+      "meaning": "KPL MoodNumCount.list.qscln 返回的全市场成交金额。保留期内7个来源日期由同响应涨跌家数与公开收盘数据独立确认的批次，均与公开沪深及北交所成交额合计接近；原始整数按万元解释。最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。该结论不外推到更细的证券类别范围。",
+      "unit": "万元（MoodNumCount 原始整数）",
+      "section": "12.17 KPL 涨跌家数与市场总成交额",
+      "rationale": "stock_common/sc_kpl.py::get_kpl_up_down() 将精确响应路径 __raw_response__.list.qscln 映射为 total_amount_wan。第三方 KPL 接口记录将 qscln 标为全市场量能，但不构成官方键级契约；单位和成交金额含义由7个有独立日期见证的保留期批次与公开沪深、北交所收盘成交额逐日对照确认。7/7 均支持该释义且没有实质反例；所有差值及计算列在证据文件中，最大残差不臆测为舍入误差。未建立跨源字段映射，也未推广任何日期继承规则。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE 之后全部具备独立来源日期见证的 KPL MoodNumCount 原始响应；与同日公开沪深及北交所成交额合计比较。17个日期未确认的原始批次及1个无精确上游响应的旧格式归档排除。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261127-kpl-previous-session-market-turnover-amount",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "prev_amount_wan"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_previous_session_market_total_turnover_amount",
+      "meaning": "KPL MoodNumCount.list.q_zrcs 返回的前一交易日全市场成交金额。7个来源日期可独立确认的批次均能与其前一交易日公开全市场成交额或相邻 KPL MoodNumCount.list.qscln 对应；两项公开整数成交额与字段值的差异未解释，保留为来源口径或精度残差。原始整数按万元解释。",
+      "unit": "万元（MoodNumCount 原始整数）",
+      "section": "12.17 KPL 涨跌家数与市场总成交额",
+      "rationale": "stock_common/sc_kpl.py::get_kpl_up_down() 将精确响应路径 __raw_response__.list.q_zrcs 映射为 prev_amount_wan。7个来源日期由同响应涨跌家数和公开收盘数据独立确认的批次中，5项与前一交易日 KPL qscln 完全相等，另2项分别与公开的前一交易日全市场总成交额相差0.2579亿元和1.7916亿元（最大相对差异0.01146%）；没有日期或量级反例。第三方接口记录没有给出 q_zrcs 字段契约，结论限定于实证覆盖范围。未建立跨源字段映射，也未推广日期继承规则。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE 之后全部具备独立来源日期见证的 KPL MoodNumCount 原始响应；与前一交易日 KPL qscln 或公开全市场成交额比较。17个日期未确认的原始批次及1个无精确上游响应的旧格式归档排除。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    }
+  ]
+}

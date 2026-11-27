@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 196 个 code；聚合定义不完整 153 个 code；疑似合并文本 800 条逐源记录。
+> 聚合歧义 196 个 code；聚合定义不完整 153 个 code；疑似合并文本 802 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -4070,6 +4070,7 @@
 | 市场源(market_sources) | `main_sell` | kpl_sector_main_sell | 开盘啦精选板块实时榜中的主力卖出金额，对应响应数组 row[8]；保留样本的原始响应值均为负。底层金额单位未确认。 | `verified` |
 | 市场源(market_sources) | `one_word` | one_word | 开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。 | `verified` |
 | 市场源(market_sources) | `popular` | popular | 开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。 | `verified` |
+| 市场源(market_sources) | `prev_amount_wan` | kpl_previous_session_market_total_turnover_amount | KPL MoodNumCount.list.q_zrcs 返回的前一交易日全市场成交金额。7个来源日期可独立确认的批次均能与其前一交易日公开全市场成交额或相邻 KPL MoodNumCount.list.qscln 对应；两项公开整数成交额与字段值的差异未解释，保留为来源口径或精度残差。原始整数按万元解释。 | `verified` |
 | 市场源(market_sources) | `q_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
 | 市场源(market_sources) | `qscln` | szln / qscln | 待破解 | `unverified` |
 | 市场源(market_sources) | `rise_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
@@ -4081,6 +4082,7 @@
 | 市场源(market_sources) | `strength` | kpl_sector_strength_value | 开盘啦精选板块强度综合数值；开盘啦官方说明其由板块权重个股、涨停数量、人气、成交额及市场情绪等多维度综合形成，用于比较板块强度。具体公式与计量单位未公开。 | `verified` |
 | 市场源(market_sources) | `stzt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
 | 市场源(market_sources) | `szln` | szln / qscln | 待破解 | `unverified` |
+| 市场源(market_sources) | `total_amount_wan` | kpl_market_total_turnover_amount | KPL MoodNumCount.list.qscln 返回的全市场成交金额。保留期内7个来源日期由同响应涨跌家数与公开收盘数据独立确认的批次，均与公开沪深及北交所成交额合计接近；原始整数按万元解释。最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。该结论不外推到更细的证券类别范围。 | `verified` |
 | 市场源(market_sources) | `up_open_num` | cls_market_failed_seal_stock_count | 财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。 | `verified` |
 | 市场源(market_sources) | `up_ratio` | cls_market_seal_rate_pct | 财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。 | `verified` |
 | 市场源(market_sources) | `up_ratio_num` | cls_market_limit_up_stock_count | 财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。 | `verified` |

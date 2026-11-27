@@ -180,7 +180,9 @@ def get_kpl_market_sentiment(capture_raw: bool = False) -> Dict[str, Any]:
 def get_kpl_up_down(capture_raw: bool = False) -> Dict[str, Any]:
     """KPL 涨跌家数（MoodNumCount）——涨跌家数/涨停跌停/全市场量能。
 
-    字典 §12.17：list={SZJS 上涨, XDJS 下跌, ZTJS 涨停, DTJS 跌停, qscln 全市场量能(万), q_zrcs 昨日, bl 破板率, color}
+    字典 §12.17：list={SZJS 上涨, XDJS 下跌, ZTJS 涨停, DTJS 跌停, qscln 全市场成交额(万元), q_zrcs 前一交易日成交额(万元), bl 未决统计值, color}。
+    qscln 和 q_zrcs 的来源内释义见 docs/field_verification/adjudications/20261127_kpl_turnover_amounts_evidence.md。
+    MoodNumCount 的 bl 与 RiseFallAnalysis 的破板率不能按同一裸路径解释；bl 的精确语义尚未定案。
     ZTJS 的来源内核验见 docs/field_verification/adjudications/20261124_kpl_market_sentiment_fields.md。
     """
     p = _base()

@@ -16,6 +16,8 @@
 
 ## 近期裁决与研究记录
 
+- [Fuyao REST 路由组件误登记路径审计（5 项）](adjudications/20261127_fuyao_route_component_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_route_component_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_route_component_token_audit.csv)：Chrome 核对官方目录后，确认 `fund`、`historical`、`managers`、`news`、`prices` 是精确 REST 路由组件；500 条记录完整 raw 树中每个 token 的精确对象键/字符串值均为 0 次。仅排除路由组件，不推断响应业务字段；未验证路径由 639 降至 634，状态冲突仍为 5。
+
 - [Fuyao 深层端点路由误登记路径审计（5 项）](adjudications/20261127_fuyao_nested_route_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_nested_route_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_nested_route_token_audit.csv)：官方目录将 5 个精确身份对应到基金诊断、持有人、标的检索/目录及募集 REST 端点；500 条记录的完整 raw 树中每个 token 的精确对象键/字符串值均为 0 次。仅排除路由尾段，不推断响应业务字段；未验证路径由 644 降至 639，状态冲突仍为 5。
 
 - [Fuyao 接口路由 token 误登记路径审计（8 项）](adjudications/20261127_fuyao_route_tokens_not_fields.md)、[官方目录摘录](research/20261127_fuyao_route_tokens_official_excerpt.md)及[25 批逐批 raw/meta 哈希审计](research/20261127_fuyao_route_token_audit.csv)：官方完整目录将 8 项精确身份映射为 REST 路由；25 个保留批次、500 条记录中完整 raw 树的精确对象键/字符串值均为 0 次。仅排除路由 token，不推断响应字段；未验证路径由 652 降至 644，冲突仍为 5。

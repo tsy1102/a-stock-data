@@ -2503,7 +2503,7 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2ex · `fund` | fund | 封单额 | 元 | `verified` |
-| 同花顺-fuyao · `fund` | — | — | — | `unverified` |
+| 同花顺-fuyao · `fund` | — | — | — | `disproved` |
 
 ### `high` — ambiguous
 

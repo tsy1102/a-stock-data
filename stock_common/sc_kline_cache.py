@@ -400,8 +400,9 @@ def get_cached_blob(period: str, code: str, count: int) -> Optional[Any]:
 
     首要用途（V17.0.15 审查发现）：`get_cyq_distribution` 走东财 push2 kline，
     而 `em_get` **只有令牌桶限流与熔断、没有任何数据缓存** —— 未加缓存前，
-    全仓扫描时 sht/med/lng 三脚本各调一次 → **3N 次东财请求**。东财 push2 系是
-    **连接级风控**（RemoteDisconnected 可能是 Push2 IP 限流信号；持续时按共享冷却暂停），风险较高。
+    全仓扫描时 sht/med/lng 三脚本各调一次 → **3N 次东财请求**。Push2 的无响应断连
+    可能是短暂传输故障或限流信号：单次只暂停当前端点组，不同组重复出现后才共享冷却；
+    减少重复请求仍能降低上游压力。
     CYQ 依赖的 240 根日K+换手率属 T+1 稳定数据，与 K 线同性质，故按同一交易日规则缓存。
 
     Args:

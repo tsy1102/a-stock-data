@@ -4,8 +4,8 @@
 审查背景（Request H：统一层 / 缓存层复核）：
   `em_get`（sc_network.py）只有**令牌桶限流 + 熔断**，**没有任何数据缓存**。
   V17.0.14 把 CYQ 接到东财 push2 kline 后，全仓扫描时 sht/med/lng 各调一次
-  `get_cyq_distribution` → **3N 次东财请求**；而 push2 系是**连接级风控**
-  （RemoteDisconnected 可能是 Push2 IP 限流信号，冷却按当前共享保护策略执行），会影响同族行情接口。
+  `get_cyq_distribution` → **3N 次东财请求**；Push2 `RemoteDisconnected` 可能是瞬时传输
+  故障或限流信号，当前单次端点冷却、跨端点复现后共享暂停；重复请求仍会增加上游压力。
 
   故 V17.0.15 在 sc_kline_cache 增加一对类型无关的 `get_cached_blob` /
   `set_cached_blob`（复用交易日过期 / LRU 500MB / 原子写 / 锁），CYQ 走这对接口。

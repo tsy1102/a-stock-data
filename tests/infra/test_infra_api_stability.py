@@ -117,10 +117,8 @@ class TestSinaStability:
 class TestEastMoneyStability:
     """东财 push2 接口稳定性（注意：此接口有风控，测试间隔需 ≥1.5s）
 
-    风控说明（2026-08-03 实测）：东财系接口有 IP 级临时风控，
-    密集请求会触发 RemoteDisconnected（连接被拒）。此时**不是代码 bug**，
-    停止 30-60 分钟自动解除（参考仓库 FAQ）。
-    因此本测试在检测到"连接被拒"时跳过（pytest.skip）而非失败，
+    Push2 拒绝/断连受上游状态和网络路径影响；RemoteDisconnected 本身不足以证明 IP 封禁。
+    因此本测试在检测到远端断连时跳过（pytest.skip）而非失败，
     避免把接口抖动误报为代码回归。
     """
 
@@ -152,10 +150,10 @@ class TestEastMoneyStability:
                 last_err = str(e)
             time.sleep(5)
         else:
-            # 连接被拒 = IP 级临时风控（非代码 bug），跳过而非失败
+            # 无响应断连是外部端点/链路异常，单凭它不能判定 IP 封禁；跳过而非失败
             if last_err and "RemoteDisconnected" in last_err:
                 pytest.skip(
-                    "push2 IP 级临时风控（RemoteDisconnected）——停止 30-60 分钟自动解除，"
+                    "push2 RemoteDisconnected（端点/链路异常，不能单独证明 IP 封禁）；"
                     "非代码回归。验证字段请稍后重跑。"
                 )
             pytest.fail(f"push2 接口失败: {last_err}")
@@ -224,7 +222,7 @@ class TestV16NewApis:
             time.sleep(5)
         else:
             if last_err and "RemoteDisconnected" in last_err:
-                pytest.skip("push2 IP 风控，非代码回归")
+                pytest.skip("push2 RemoteDisconnected，不能单独证明 IP 封禁，非代码回归")
             pytest.fail(f"板块资金流失败: {last_err}")
 
         d = r.json()

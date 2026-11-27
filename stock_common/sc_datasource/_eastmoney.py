@@ -978,7 +978,7 @@ def get_board_fund_flow(board_type: str = "industry", top_n: int = 20) -> List[D
 
     ⚠️ 遗留(dead-code, 2026-09-01 战略重估标注): 经全仓 grep 确认本函数**未被 5 大脚本活跃路径调用**
     （mak 板块分析走 KPL RealRankingInfo + ZHB 聚合, 不调板块资金流排名）。保留供未来/外部使用, 勿在
-    批量管线中新增调用以免触发东财 push2 连接级风控。
+    批量管线中新增重复调用，以免增加 Push2 请求负载并触发端点或家族级冷却。
 
     Args:
         board_type: "industry"(行业 m:90 t:2) / "concept"(概念 m:90 t:3) / "area"(地域 m:90 t:1)
@@ -1799,8 +1799,8 @@ def get_em_fund_flow(code: str) -> Dict[str, Any]:
     get_fund_flow（0x0fb5 逐笔聚合，与东财/同花顺主力净流入重合度仅 ~14%，不可比）。
 
     使用东财 fflow daykline 接口，取最新一天的数据（即当日实时累计）。
-    V16.2.4 修复: push2/push2his 域连接级风控时自动切 push2delay 延时镜像域
-    （延时 15 分钟，盘后一致；风控面独立）。
+    V16.2.4 修复: push2/push2his 端点局部冷却时可切 push2delay 延时镜像域
+    （延时 15 分钟，盘后一致）；确认 Push2 家族共享冷却后不再切换子域请求。
 
     Returns:
         dict: {"main_net": float, "main_net_wan": float, "total_net": float,

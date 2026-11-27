@@ -29,7 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 - 修复 registry parity 对历史基线内 `not_field_schema_token` 路径的处理：有完整裁决、证据文件和原状态快照时，保留该身份参与历史原生路径 parity，同时由字段状态将其移出未知队列；缺少证据时仍阻止通过。
-- 将东财 Push2 的本地请求节奏与上游 IP 冷却分开：429 有 `Retry-After` 时遵循服务端提示、缺失时使用本地递增冷却；明确远端断连采用全 Push2 家族共享冷却，连续 403 仅冷却对应端点组；DNS、TLS、普通超时不再误标 IP 封禁。冷却期间不跨 Push2 子域重试，旧版 20 小时状态迁移为最多 5 分钟的兼容宽限；Push2 HTTP fallback 改用 HTTPS，并修复测试写入业务日志的问题。
+- 将东财 Push2 的请求节奏与冷却范围分开：HTTP 429 按 `Retry-After` 或本地退避触发共享冷却；无响应远端断连只暂停本地端点组 5 分钟，同端点重复断连重新暂停但不递增，两个不同 Push2 本地节奏组在 10 分钟内断连才触发家族冷却；连续 403 仅冷却对应端点组；DNS、TLS、普通超时不标为封禁。旧版原因不明的家族级 `remote_disconnect` 状态迁移为最多 5 分钟兼容暂停；确认共享冷却期间不跨子域继续请求。Push2 HTTP fallback 改用 HTTPS，并修复测试写入业务日志的问题。详见[策略依据](docs/field_verification/research/20261127_eastmoney_disconnect_cooldown_review.md)。
 - 修复 registry parity 将基线字段的 E3/人工定案投影误当作重复原生字段的问题；TDX 基线审计现区分已注册的 fallback 字段、已采集但未决的 `captured_runtime` 路径及真正未观测路径。人工定案应用与重放都会补齐 field_matrix 投影。
 - 修复 source-contract parity 为 ELTDX 适配层生成 `field_matrix` 增补时未规范化展示源别名的问题；新定案路径仍保留精确适配器身份，矩阵按 `TDX-eltdx` 来源族对齐。
 - 碰撞器不再把顶层 `run_datetime/end/start` 当成逐源精确采集时间参与时段判定和快照排序；旧元数据仍保留日期级回退，精确时刻只从来源自身字段读取。

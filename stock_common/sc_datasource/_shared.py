@@ -437,8 +437,9 @@ _EM_BOARD_TYPE_FS_MAP = {
 }
 
 
-# V16.2.4: 东财 fflow 接口多域轮换 —— push2/push2his 对该 IP 连接级风控（RemoteDisconnected）时
-# 自动切 push2delay 延时镜像（仅当日，无历史窗口）；风控恢复后自动回全窗口域。
+# V16.2.4: 东财 fflow 接口多域轮换 —— 单次远端断连只暂停当前端点组，允许按顺序
+# 尝试 push2delay 延时镜像（仅当日，无历史窗口）；不同 Push2 节奏组重复断连后进入
+# 共享冷却，此时停止同族请求，恢复后自动回全窗口域。
 # V17.0.2j(2026-08-17): 顺序调整——push2delay 优先(get_em_fund_flow 仅取当日 lmt=1,
 # 无需历史窗口); 原 push2his/push2 优先导致 val 策略20 盘中 30+ 次逐股调用时
 # 每次先打 2 次 push2 主域(共享风控面) → 封禁风险源

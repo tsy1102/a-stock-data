@@ -241,9 +241,13 @@ def test_concurrent_cross_process_ban_updates_are_merged(monkeypatch, tmp_path):
     monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
 
     with ThreadPoolExecutor(max_workers=2) as pool:
+
+        def _mark_shared_throttle(domain):
+            return sc_network._mark_em_banned(domain, reason="http_429", shared_push2=True)
+
         results = list(
             pool.map(
-                sc_network._mark_em_banned,
+                _mark_shared_throttle,
                 ("push2.eastmoney.com", "push2ex.eastmoney.com"),
             )
         )
@@ -264,19 +268,19 @@ def test_cooldown_escalates_only_after_previous_pause_expires(monkeypatch, tmp_p
     now = [1_000.0]
     monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
 
-    sc_network._mark_em_banned("push2.eastmoney.com", reason="remote_disconnect")
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", shared_push2=True)
     state = json.loads(ban_file.read_text(encoding="utf-8"))
     assert state["eastmoney_push2"]["level"] == 1
     assert state["eastmoney_push2"]["until"] == 1_300.0
 
     now[0] = 1_001.0
-    sc_network._mark_em_banned("push2delay.eastmoney.com", reason="remote_disconnect")
+    sc_network._mark_em_banned("push2delay.eastmoney.com", reason="http_429", shared_push2=True)
     state = json.loads(ban_file.read_text(encoding="utf-8"))
     assert state["eastmoney_push2"]["level"] == 1
     assert state["eastmoney_push2"]["until"] == 1_300.0
 
     now[0] = 1_301.0
-    sc_network._mark_em_banned("push2ex.eastmoney.com", reason="http_429")
+    sc_network._mark_em_banned("push2ex.eastmoney.com", reason="http_429", shared_push2=True)
     state = json.loads(ban_file.read_text(encoding="utf-8"))
     assert state["eastmoney_push2"]["level"] == 2
     assert state["eastmoney_push2"]["until"] == 2_201.0
@@ -286,7 +290,7 @@ def test_cooldown_escalates_only_after_previous_pause_expires(monkeypatch, tmp_p
     )
     ban_file.write_text(json.dumps(state), encoding="utf-8")
     now[0] = 1_302.0
-    sc_network._mark_em_banned("push2.eastmoney.com", reason="remote_disconnect")
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", shared_push2=True)
     state = json.loads(ban_file.read_text(encoding="utf-8"))
     assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_COOLDOWN_MAX
 
@@ -305,7 +309,12 @@ def test_retry_after_seconds_and_http_date_are_parsed_and_used(monkeypatch, tmp_
     assert sc_network._parse_retry_after_seconds(retry_at, now=now) == 90.0
     assert sc_network._parse_retry_after_seconds("invalid", now=now) is None
 
-    sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", retry_after=retry_at)
+    sc_network._mark_em_banned(
+        "push2.eastmoney.com",
+        reason="http_429",
+        shared_push2=True,
+        retry_after=retry_at,
+    )
     state = json.loads(ban_file.read_text(encoding="utf-8"))
     assert state["eastmoney_push2"]["until"] == now + 90
 
@@ -319,9 +328,14 @@ def test_later_retry_after_extends_an_active_cooldown_without_escalating(monkeyp
     now = [1_000.0]
     monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
 
-    sc_network._mark_em_banned("push2.eastmoney.com")
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", shared_push2=True)
     now[0] = 1_001.0
-    sc_network._mark_em_banned("push2delay.eastmoney.com", reason="http_429", retry_after="600")
+    sc_network._mark_em_banned(
+        "push2delay.eastmoney.com",
+        reason="http_429",
+        shared_push2=True,
+        retry_after="600",
+    )
 
     state = json.loads(ban_file.read_text(encoding="utf-8"))
     assert state["eastmoney_push2"]["level"] == 1

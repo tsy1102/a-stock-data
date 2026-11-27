@@ -82,7 +82,7 @@ if __name__ == "__main__":
 
 
 class TestEmBanCooldown(unittest.TestCase):
-    """Eastmoney throttle signals open a short, shared Push2 cooldown.
+    """Eastmoney cooldown scope follows the strength of the observed signal.
 
     _em_is_banned 还会查跨进程共享文件(em_banned_state); 本测试用 mock 隔离
     文件 I/O，避免磁盘上
@@ -94,13 +94,26 @@ class TestEmBanCooldown(unittest.TestCase):
         import unittest.mock as _mock
 
         self.sn = sn
+        self._read_banned_file_impl = sn._read_banned_file_unlocked
+        self._ban_state = {}
         sn._EM_BANNED_UNTIL.clear()
         sn._EM_BANNED_CACHE.update({"ts": 0.0, "data": {}, "signature": None})
+
+        def _read_state():
+            import copy
+
+            return copy.deepcopy(self._ban_state)
+
+        def _write_state(data):
+            import copy
+
+            self._ban_state = copy.deepcopy(data)
+
         self._patchers = [
             _mock.patch.object(sn, "_file_lock_acquire", return_value=True),
             _mock.patch.object(sn, "_file_lock_release", return_value=None),
-            _mock.patch.object(sn, "_read_banned_file_unlocked", return_value={}),
-            _mock.patch.object(sn, "_write_banned_file_unlocked", return_value=None),
+            _mock.patch.object(sn, "_read_banned_file_unlocked", side_effect=_read_state),
+            _mock.patch.object(sn, "_write_banned_file_unlocked", side_effect=_write_state),
             _mock.patch.object(sn, "_banned_file_signature", return_value=None),
             _mock.patch.object(sn, "_biz_logger", Mock()),
         ]
@@ -112,25 +125,66 @@ class TestEmBanCooldown(unittest.TestCase):
         for _p in getattr(self, "_patchers", []):
             _p.stop()
 
-    def test_remote_disconnect_starts_shared_five_minute_cooldown(self):
-        self.sn._record_em_disconnect("push2.eastmoney.com")
+    def test_single_remote_disconnect_only_cools_its_endpoint_group(self):
+        self.sn._record_em_disconnect("push2delay.eastmoney.com")
+        self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertFalse(self.sn._em_is_banned("push2ex.eastmoney.com"))
+        self.assertGreaterEqual(
+            self.sn._EM_BANNED_UNTIL["push2delay.eastmoney.com"] - time.time(), 299
+        )
+
+    def test_disconnects_from_two_push2_endpoint_groups_open_shared_cooldown(self):
+        self.sn._record_em_disconnect("push2delay.eastmoney.com")
+        self.sn._record_em_disconnect("push2ex.eastmoney.com")
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2ex.eastmoney.com"))
-        self.assertGreaterEqual(self.sn._EM_BANNED_UNTIL["eastmoney_push2"] - time.time(), 299)
+        self.assertEqual(self._ban_state["eastmoney_push2"]["reason"], "repeated_remote_disconnect")
+
+    def test_repeated_disconnects_from_one_endpoint_do_not_confirm_family_ban(self):
+        self.sn._record_em_disconnect("push2delay.eastmoney.com")
+        self.sn._EM_BANNED_UNTIL["push2delay.eastmoney.com"] = time.time() - 1
+        self._ban_state["push2delay.eastmoney.com"]["until"] = time.time() - 1
+        self.sn._EM_BANNED_CACHE.update({"ts": 0.0, "data": {}, "signature": None})
+        self.sn._record_em_disconnect("push2delay.eastmoney.com")
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
+        entry = self._ban_state["push2delay.eastmoney.com"]
+        self.assertEqual(entry["level"], 1)
+        self.assertGreaterEqual(entry["until"] - time.time(), 299)
+
+    def test_legacy_family_disconnect_cooldown_is_migrated_to_short_grace(self):
+        import json
+        import unittest.mock as _mock
+
+        from unittest.mock import mock_open
+
+        now = time.time()
+        legacy = {
+            "eastmoney_push2": {
+                "until": now + 6 * 3600,
+                "level": 4,
+                "last_incident": now - 30,
+                "reason": "remote_disconnect",
+            }
+        }
+        with (
+            _mock.patch("builtins.open", mock_open(read_data=json.dumps(legacy))),
+            _mock.patch.object(self.sn, "_write_banned_file_unlocked"),
+        ):
+            migrated = self._read_banned_file_impl()
+
+        entry = migrated["eastmoney_push2"]
+        self.assertLessEqual(entry["until"] - self.sn._em_now(), 300)
+        self.assertEqual(entry["level"], 1)
+        self.assertEqual(entry["reason"], "legacy_remote_disconnect_grace")
 
     def test_cooldown_expiry_clears(self):
         self.sn._EM_BANNED_UNTIL["eastmoney_push2"] = time.time() - 1  # 已过期
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         self.assertNotIn("eastmoney_push2", self.sn._EM_BANNED_UNTIL)
 
-    def test_domains_isolated(self):
-        self.sn._record_em_disconnect("push2.eastmoney.com")
-        self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
-        self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
-        self.assertFalse(self.sn._em_is_banned("datacenter-web.eastmoney.com"))
-
-    def test_quick_request_path_records_connection_ban(self):
+    def test_quick_request_path_records_endpoint_cooldown(self):
         import requests
         import unittest.mock as _mock
 
@@ -161,8 +215,9 @@ class TestEmBanCooldown(unittest.TestCase):
 
         self.assertEqual(request.call_count, 1)
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertFalse(self.sn._em_is_banned("push2delay.eastmoney.com"))
         self.assertEqual(error["kind"], "provider_cooldown")
-        self.assertEqual(error["cooldown_scope"], "eastmoney_push2")
+        self.assertEqual(error["cooldown_scope"], "push2.eastmoney.com")
         self.assertEqual(circuit._on_failure.call_count, 1)
 
     def test_generic_tls_failure_is_not_an_ip_cooldown(self):

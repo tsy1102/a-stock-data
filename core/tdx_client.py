@@ -3207,7 +3207,8 @@ def tdx_get_belong_boards(code: str):
 
     V15.5.1: 恢复 v9.6 路径 — easy_tdx MacClient.get_belong_board（MAC 协议 TCP，
     不封 IP）首选；失败 fallback 东财 push2 HTTP（原 V12.0 路径）。
-    背景: V12.0 误改为 push2 后，push2 连接级风控（参考仓库 FAQ）→ 概念板块 0 个。
+    背景: V12.0 误改为 push2 后，Push2 短时不可用会导致概念板块缺失；
+    TDX 主路由避免报告依赖该 HTTP 端点，单次无响应也不据此断言 IP 封禁。
 
     Returns:
         dict: {"industry": [...], "concept": [...], "area": [...], "style": [...]}

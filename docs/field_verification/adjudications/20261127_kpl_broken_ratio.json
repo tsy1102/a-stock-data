@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-27",
+  "evidence_file": "docs/field_verification/adjudications/20261127_kpl_broken_ratio_evidence.md",
+  "evidence_sha256": "bf0e29126eeb9d00509c66229299efad02c8690af784831e8c1d4515b7928c63",
+  "decisions": [
+    {
+      "id": "20261127-kpl-rise-fall-broken-ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "kpl_broken_ratio.broken_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_limit_up_broken_ratio",
+      "meaning": "开盘啦 RiseFallAnalysis 的涨停破板率。25个保留期原始响应中，info[0][4] 均与 info[0][5] / (info[0][0] + info[0][5]) × 100 按响应显示精度四舍五入后完全一致。开盘啦官方文章将“今日涨停破板率”作为涨停情绪指标；公式是本项目对保留样本的经验归纳，不声称官方公布了计算公式。此结论只适用于精确路径 kpl_broken_ratio.broken_ratio，不外推到 MoodNumCount.bl。",
+      "unit": "%（百分数）",
+      "section": "12.17 KPL 涨跌家数与市场总成交额",
+      "rationale": "采集器分别将 RiseFallAnalysis.info[0][4] 与 MoodNumCount.list.bl 保存在不同完整端点路径。开盘啦官方文章明确使用“今日涨停破板率”作为涨停情绪指标，但未公布私有 API 键级 schema 或公式；社区接口说明只作为端点位置的辅助线索。25 个保留期原始响应的完整路径、误差为零的逐批复算、归档哈希和响应日期标签见证据文件。用值本身与同响应已验证的涨停数/炸板数复算后，25/25 按原始显示精度完全一致，无反例；定案不依赖目录日推断，不建立跨源映射。",
+      "sample": {
+        "scope": "2026-10-15 至 2026-11-27 保留期内 25 个含完整 RiseFallAnalysis 响应的 raw 快照；只比较同一 info[0] 响应行中的涨停数、炸板数与破板率。响应日期列作来源返回标签，不作为通用 as_of_date 结论。",
+        "comparison_count": 25,
+        "matched_count": 25,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 25,
+        "stock_count": 0
+      }
+    }
+  ]
+}

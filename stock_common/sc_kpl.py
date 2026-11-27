@@ -358,9 +358,11 @@ def get_kpl_broken_ratio(capture_raw: bool = False) -> Dict[str, Any]:
     """KPL RiseFallAnalysis 原始计数字段。
 
     zt、dt、zt_natural、dt_ever、broken_num 的来源内类别计数语义已定案；自然涨停与曾跌停
-    的服务端名单筛选规则未公开。broken_ratio 在 24 个保留批次中符合
-    broken_num / (zt + broken_num) × 100，但 market_sources 下还存在另一条同名响应路径，
-    裸字段身份未拆分前不登记其含义。字段证据见
+    的服务端名单筛选规则未公开。market_sources.kpl_broken_ratio.broken_ratio 已按
+    25 个保留期响应定案为涨停破板率，样本符合 broken_num / (zt + broken_num) × 100；
+    公式是样本归纳，不声称为官方公布公式。MoodNumCount 的 kpl_up_down.broken_ratio
+    来自 list.bl，释义仍未定案，不能与本字段混用。字段证据见
+    docs/field_verification/adjudications/20261127_kpl_broken_ratio_evidence.md、
     docs/field_verification/adjudications/20261127_kpl_rise_fall_counts.md 与
     docs/field_verification/adjudications/20261127_kpl_natural_ever_down.md。
     本适配器当前保留用于采集和研究，未接入正式报告的计数口径。

@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 240,
+      "aggregate_status_scope_unresolved": 239,
       "collector_output_container": 15,
       "conflict": 5,
       "disproved": 239,
@@ -30,12 +30,12 @@
       "status_conflict": 4,
       "status_missing": 42,
       "unresolved": 6,
-      "unverified": 697,
-      "verified": 1929,
+      "unverified": 696,
+      "verified": 1930,
       "verified_by_empirical_addendum": 307,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 713
+      "verified_by_source_contract": 714
     },
     "updated_at": "2026-11-19"
   },
@@ -11773,12 +11773,13 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "同花顺-fuyao": "unverified"
+        "同花顺-fuyao": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -50268,6 +50269,9 @@
     ],
     "small_order_net_amount_5d": [
       "东财-push2(stock/get)"
+    ],
+    "close_price": [
+      "同花顺-fuyao"
     ]
   },
   "mappings": [
@@ -252509,13 +252513,15 @@
       "code": "close_price",
       "identity": "同花顺-fuyao::close_price",
       "path": "close_price",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "close_price",
+      "meaning": "A 股历史 K 线条目的收盘价。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 同花顺 Fuyao 官方 A 股行情 API 文档 · GET /api/a-share/prices/historical#响应字段表 data.item[] / PriceBarItem：close_price，number，收盘价；项目适配器 EP_KLINE 与 _items 映射 @ 2026-11-28 在线核验；官方聚合文档未公布版本号",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方 A 股行情 API 文档 · GET /api/a-share/prices/historical#响应字段表 data.item[] / PriceBarItem：close_price，number，收盘价；项目适配器 EP_KLINE 与 _items 映射 @ 2026-11-28 在线核验；官方聚合文档未公布版本号"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -252526,9 +252532,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261128-fuyao-close-price-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-fuyao-close-price-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方 A 股行情 API 文档 · GET /api/a-share/prices/historical#响应字段表 data.item[] / PriceBarItem：close_price，number，收盘价；项目适配器 EP_KLINE 与 _items 映射 @ 2026-11-28 在线核验；官方聚合文档未公布版本号",
+          "canonical": "close_price",
+          "meaning": "A 股历史 K 线条目的收盘价。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-fuyao-close-price-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261128-fuyao-close-price-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方 A 股行情 API 文档",
+            "revision": "2026-11-28 在线核验；官方聚合文档未公布版本号",
+            "path": "GET /api/a-share/prices/historical",
+            "locator": "响应字段表 data.item[] / PriceBarItem：close_price，number，收盘价；项目适配器 EP_KLINE 与 _items 映射",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_price",
+              "meaning": "A 股历史 K 线条目的收盘价。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "close_price",
@@ -252542,7 +252584,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-fuyao-close-price-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_fuyao_close_price_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_price",
+              "meaning": "A 股历史 K 线条目的收盘价。",
+              "unit": ""
+            }
+          },
+          "rationale": "同花顺 Fuyao 官方 API 文档将 GET /api/a-share/prices/historical 的 data.item[] 定义为 PriceBarItem，并明确 close_price 为数值型“收盘价”。项目 stock_common/sc_fuyao.py 将 EP_KLINE 指向该精确端点；get_fuyao_kline 通过 _fuyao_raw(EP_KLINE, params) 请求，再由 _items 原样返回 data.item[]，不重命名或计算 close_price，因此官方字段与同花顺-fuyao::close_price 的公开适配器路径对应。此函数经 stock_common 导出，但当前代码没有内部调用方。按保留边界自 2026-10-15 起审计 26 个 raw_fuyao 快照，close_price 键出现 0 次；逐文件原始 SHA-256 与路径计数见 docs/field_verification/research/20261128_fuyao_close_price_capture_path_audit.csv（规范 LF SHA-256=0b7a19176bd4511b7ec4547f804315d78ee27e2f6ed0a4e1d7c2f2a743f8d577）。因此本裁决只确认公开适配器所对应的来源字段语义，不声称它已被日常采集，不确认单位、默认复权口径、日期或更新频率，也不创建跨源映射。Levistock历史未归属::close_price 等其他来源身份不由此裁决。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方 A 股行情 API 文档",
+            "revision": "2026-11-28 在线核验；官方聚合文档未公布版本号",
+            "path": "GET /api/a-share/prices/historical",
+            "locator": "响应字段表 data.item[] / PriceBarItem：close_price，number，收盘价；项目适配器 EP_KLINE 与 _items 映射",
+            "url": "https://fuyao.aicubes.cn/llms-full.txt"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",

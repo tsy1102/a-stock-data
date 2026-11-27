@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-28",
+  "decisions": [
+    {
+      "id": "20261128-fuyao-close-price-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "同花顺-fuyao",
+        "code": "close_price"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "close_price",
+      "meaning": "A 股历史 K 线条目的收盘价。",
+      "unit": "",
+      "rationale": "同花顺 Fuyao 官方 API 文档将 GET /api/a-share/prices/historical 的 data.item[] 定义为 PriceBarItem，并明确 close_price 为数值型“收盘价”。项目 stock_common/sc_fuyao.py 将 EP_KLINE 指向该精确端点；get_fuyao_kline 通过 _fuyao_raw(EP_KLINE, params) 请求，再由 _items 原样返回 data.item[]，不重命名或计算 close_price，因此官方字段与同花顺-fuyao::close_price 的公开适配器路径对应。此函数经 stock_common 导出，但当前代码没有内部调用方。按保留边界自 2026-10-15 起审计 26 个 raw_fuyao 快照，close_price 键出现 0 次；逐文件原始 SHA-256 与路径计数见 docs/field_verification/research/20261128_fuyao_close_price_capture_path_audit.csv（规范 LF SHA-256=0b7a19176bd4511b7ec4547f804315d78ee27e2f6ed0a4e1d7c2f2a743f8d577）。因此本裁决只确认公开适配器所对应的来源字段语义，不声称它已被日常采集，不确认单位、默认复权口径、日期或更新频率，也不创建跨源映射。Levistock历史未归属::close_price 等其他来源身份不由此裁决。",
+      "source_contract": {
+        "authority": "同花顺 Fuyao 官方 A 股行情 API 文档",
+        "revision": "2026-11-28 在线核验；官方聚合文档未公布版本号",
+        "path": "GET /api/a-share/prices/historical",
+        "locator": "响应字段表 data.item[] / PriceBarItem：close_price，number，收盘价；项目适配器 EP_KLINE 与 _items 映射",
+        "url": "https://fuyao.aicubes.cn/llms-full.txt"
+      }
+    }
+  ]
+}

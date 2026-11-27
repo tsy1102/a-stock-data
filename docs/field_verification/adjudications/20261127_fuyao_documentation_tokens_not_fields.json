@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-11-27",
+  "source": "同花顺-fuyao",
+  "decision_scope": "Exact registered root code paths that are official REST route components or a documentation naming-convention token; no endpoint response semantics are inferred.",
+  "retention_start": "2026-10-15",
+  "capture_folder_count": 25,
+  "stock_records_scanned": 500,
+  "evidence_files": [
+    "docs/field_verification/adjudications/20261127_fuyao_documentation_tokens_not_fields.md",
+    "docs/field_verification/adjudications/20261127_fuyao_documentation_tokens_not_fields.json",
+    "docs/field_verification/research/20261127_fuyao_documentation_tokens_official_excerpt.md",
+    "docs/field_verification/research/20261127_fuyao_documentation_token_audit.csv",
+    "docs/field_verification/research/20261127_fuyao_documentation_token_audit.json",
+    "stock_common/sc_fuyao.py",
+    "scripts/capture_verified_collectors.py"
+  ],
+  "audit_csv_sha256": "b809ce68a38bc5a9f6d5772d56d4bf01325ad4affdeb3ad81eac2e8dd7e5567e",
+  "global_raw_occurrences": {
+    "companies": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "diagnostics": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "dividends": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "drawdowns": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "experience": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "holders": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "meta": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "nav": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "offerings": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "performance": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "profile": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "returns": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "tickers": {
+      "object_key": 0,
+      "exact_string_value": 0
+    },
+    "snake_case": {
+      "object_key": 0,
+      "exact_string_value": 0
+    }
+  },
+  "decisions": [
+    {
+      "code_path": "companies",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/companies/detail",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "diagnostics",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/diagnostics/detail",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "dividends",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/corporate-actions/dividends",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "drawdowns",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/performance/drawdowns",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "experience",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/managers/experience",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "holders",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/holders/detail; GET /api/fund/holders/top",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "meta",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "/api/meta/tickers/search; /api/meta/tickers/list",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "nav",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/performance/nav; GET /api/fund/performance/nav-snapshot",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "offerings",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/offerings/list",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "performance",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "/api/fund/performance/*",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "profile",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/profile/detail",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "returns",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "GET /api/fund/performance/returns",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "tickers",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "REST route component",
+      "official_locator": "/api/meta/tickers/search; /api/meta/tickers/list",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    },
+    {
+      "code_path": "snake_case",
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "token_kind": "schema-convention token",
+      "official_locator": "Official introduction says API field names use snake_case; this is prose describing naming style, not a response member.",
+      "meaning": "",
+      "unit": "",
+      "sample_as_of_dates": [],
+      "sample_count_per_path": 0,
+      "limitations": "Only this exact root identity is retired; future nested fields require separate capture and adjudication."
+    }
+  ]
+}

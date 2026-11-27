@@ -2918,11 +2918,11 @@
 
 ### `performance` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 同花顺-fuyao · `performance` | — | — | — | `unverified` |
+| 同花顺-fuyao · `performance` | — | — | — | `disproved` |
 | 市场源(market_sources) · `performance` | performance | 昨涨停今表现 | — | `unverified` |
 
 ### `plate_code` — ambiguous

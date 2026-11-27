@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2866；日常来源路径 2722：unverified 623、candidate 1、conflict 5、disproved 224；历史来源路径 144。
+> 注册字段路径 2866；日常来源路径 2722：unverified 609、candidate 1、conflict 5、disproved 238；历史来源路径 144。
 > 另有 139 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,17 +15,17 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 500 |
+| 含义栏为空/占位 | 486 |
 | 含义栏有文本（仍未验证） | 123 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 216 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 215 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 28 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 281 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 268 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 41 | 缺少可用的历史状态记录 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（5）
@@ -44,7 +44,7 @@
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) | `f152` | f152 | — | — | 含义栏为空/占位 | status_missing | 12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）；2026-11-14 Eastmoney 报价精度关系撤回 |
 
-## 三、待破解字段（623）
+## 三、待破解字段（609）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -283,15 +283,10 @@
 | 同花顺-fuyao | `amplitude` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `asset_type` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `close_price` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `companies` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `date` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `day` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `diagnostics` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 同花顺-fuyao | `dividends` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `dragon_tiger` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 同花顺-fuyao | `drawdowns` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `exchange` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `experience` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `fund_large_buy` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `fund_large_sell` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `fund_mid_buy` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -299,19 +294,10 @@
 | 同花顺-fuyao | `fund_super_buy` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `fund_super_sell` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `high` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `holders` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `low` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `main_net_buy_hands` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `meta` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕 |
-| 同花顺-fuyao | `nav` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 同花顺-fuyao | `offerings` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `open` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `performance` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `profile` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `rank` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 同花顺-fuyao | `returns` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 同花顺-fuyao | `snake_case` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 同花顺-fuyao | `tickers` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕 |
 | 同花顺-fuyao | `zt_seal_amount_1d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `zt_seal_amount_2d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 巨潮(cninfo) | `type` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
@@ -672,7 +658,7 @@
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（224）
+## 四、已证伪（默认不重复破解）（238）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -830,15 +816,20 @@
 | 同花顺-fuyao | `cash_operating_index` | cash-flow.cash_operating_index | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.cash_operating_index。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `cash_ratio` | solvency.cash_ratio | 旧登记的无分组叶名身份；当前完整路径为 solvency.cash_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `catalog` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao endpoint-route tokens are not response fields |
+| 同花顺-fuyao | `companies` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `constituents` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao endpoint-route tokens are not response fields |
 | 同花顺-fuyao | `count_captured` | market.limit_*_pool.count_captured | 项目对当前响应页 item 数组求长度得到的采集条数；不等于提供方分页总条数，也不保证等于完整结果集。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 2026-11-27 Fuyao active capture field-path review |
 | 同花顺-fuyao | `current_assets_turnover_ratio` | operation.current_assets_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.current_assets_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `current_ratio` | solvency.current_ratio | 旧登记的无分组叶名身份；当前完整路径为 solvency.current_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `date_ms` | date_ms | 项目按 probe_trading_day 生成的 Asia/Shanghai 零点毫秒 Unix 时间戳，作为涨停、跌停及炸板池接口的 date_ms 请求参数；该根字段不是 Fuyao 响应字段，也不能代替来源实际数据日。 | 毫秒 Unix 时间戳（Asia/Shanghai 00:00） | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | — |
 | 同花顺-fuyao | `ded_weighted_roe` | profitability.index_deduct_weighted_avg_roe | 项目生成的 H1 摘要别名：将 profitability.index_deduct_weighted_avg_roe 原值复制到 market.h1_indicators.<code>.ded_weighted_roe；不是 Fuyao 上游键。完整源字段释义为扣非加权净资产收益率，单位 %。 | % | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | Fuyao H1 摘要路径来源审计（2026-11-20） |
+| 同花顺-fuyao | `diagnostics` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `diagnostics/detail` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao nested endpoint-route tokens are not response fields |
+| 同花顺-fuyao | `dividends` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
+| 同花顺-fuyao | `drawdowns` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `dump` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao endpoint-route tokens are not response fields |
 | 同花顺-fuyao | `earned_interest_multiple` | solvency.earned_interest_multiple | 旧登记的无分组叶名身份；当前完整路径为 solvency.earned_interest_multiple。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
+| 同花顺-fuyao | `experience` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `fin_report` | fin_report | 项目财务指标采集器记录成功返回非空指标所用的 report 请求期标签；它不是指标响应中的独立上游字段，也不单独证明指标实际所属报告期。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 2026-11-15 Fuyao financial indicator containers and request-period label |
 | 同花顺-fuyao | `financials` | stocks.<ticker>.financials | 采集器按股票归并 income_q、income_a、balance_q、cashflow_q 四个报表输出数组的对象容器；不是可独立解释或赋予单一单位的财务指标。叶路径语义按各自接口字段维护。 | — | 采集器输出容器（不是字段路径） | collector_output_container | 12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕 |
 | 同花顺-fuyao | `fixed_asset_invest_expansion_ratio` | growth.fixed_asset_invest_expansion_ratio | 旧登记将 ability/index_id 叶名误作 fin_indicators 根级路径；当前响应与解析器不输出该无分组根键，实际路径为 fin_indicators.growth.fixed_asset_invest_expansion_ratio。此记录只退役旧路径身份，不否定嵌套字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-11-14 Fuyao 固定资产投资扩张率完整路径与实证 |
@@ -854,6 +845,7 @@
 | 同花顺-fuyao | `h1_indicators_ready` | market.h1_indicators_ready | 项目生成的 H1 可用性哨兵；取首只股票的当年中报指标请求是否返回，不是 Fuyao 原始字段，也不保证每只股票都完整返回。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | Fuyao H1 摘要路径来源审计（2026-11-20） |
 | 同花顺-fuyao | `high_price` | snapshot.high_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.high_price。官方接口将 high_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情快照裸根路径身份退役（2026-11-15） |
 | 同花顺-fuyao | `historical` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao REST route-component tokens are not response fields |
+| 同花顺-fuyao | `holders` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `holders/detail` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao nested endpoint-route tokens are not response fields |
 | 同花顺-fuyao | `index_deduct_weighted_avg_roe` | profitability.index_deduct_weighted_avg_roe | 旧登记的无分组叶名身份；当前完整路径为 profitability.index_deduct_weighted_avg_roe。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 财务指标无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `index_weighted_avg_roe` | profitability.index_weighted_avg_roe | 旧无分组根路径身份；当前完整字段路径为 profitability.index_weighted_avg_roe，裸叶不是当前解析响应的根级独立字段。 | % | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 财务比率裸根路径身份退役（2026-11-14） |
@@ -864,10 +856,13 @@
 | 同花顺-fuyao | `low_price` | snapshot.low_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.low_price。官方接口将 low_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情快照裸根路径身份退役（2026-11-15） |
 | 同花顺-fuyao | `managers` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao REST route-component tokens are not response fields |
 | 同花顺-fuyao | `market` | market | Fuyao 采集器保存市场级结果的顶层对象容器，包含基准、涨跌停池和异动等独立输出路径；不是单一市场业务指标。各子路径按对应采集单元维护。 | — | 采集器输出容器（不是字段路径） | collector_output_container | 12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕 |
+| 同花顺-fuyao | `meta` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `meta/tickers/list` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao nested endpoint-route tokens are not response fields |
 | 同花顺-fuyao | `meta/tickers/search` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao nested endpoint-route tokens are not response fields |
+| 同花顺-fuyao | `nav` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `net_profit_cash_content` | cash-flow.net_profit_cash_content | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.net_profit_cash_content。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `news` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao REST route-component tokens are not response fields |
+| 同花顺-fuyao | `offerings` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `offerings/list` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao nested endpoint-route tokens are not response fields |
 | 同花顺-fuyao | `open_price` | snapshot.open_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.open_price。官方接口将 open_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情快照裸根路径身份退役（2026-11-15） |
 | 同花顺-fuyao | `operating_cash_flow_net_divide_income` | cash-flow.operating_cash_flow_net_divide_income | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.operating_cash_flow_net_divide_income。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
@@ -876,21 +871,26 @@
 | 同花顺-fuyao | `pcf_ttm` | valuation.pcf_ttm | 已退役的旧无分组来源路径；当前完整采集路径为 valuation.pcf_ttm。本条只处置路径身份，不否定目标字段的语义或单位。 | 倍 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情、估值与竞价裸路径复核（2026-11-15） |
 | 同花顺-fuyao | `pe_mrq` | valuation.pe_mrq | 旧无分组根路径身份；当前完整采集路径为 valuation.pe_mrq。接口响应把该叶字段放在 data.item[]，项目采集输出则将 item 保存在 stocks.<代码>.valuation。本记录只退役裸叶来源路径。 | 倍 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 估值字段裸根路径身份退役（2026-11-15） |
 | 同花顺-fuyao | `pe_ttm` | valuation.pe_ttm | 旧无分组根路径身份；当前完整采集路径为 valuation.pe_ttm。接口响应把该叶字段放在 data.item[]，项目采集输出则将 item 保存在 stocks.<代码>.valuation。本记录只退役裸叶来源路径。 | 倍 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 估值字段裸根路径身份退役（2026-11-15） |
+| 同花顺-fuyao | `performance` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `prev_price` | snapshot.prev_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.prev_price。官方接口将 prev_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情快照裸根路径身份退役（2026-11-15） |
 | 同花顺-fuyao | `price_change` | snapshot.price_change | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.price_change。本条只处置路径身份，不否定目标字段的语义或单位。 | 元 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情、估值与竞价裸路径复核（2026-11-15） |
 | 同花顺-fuyao | `price_change_ratio_pct` | snapshot.price_change_ratio_pct | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.price_change_ratio_pct。本条只处置路径身份，不否定目标字段的语义或单位。 | % | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情、估值与竞价裸路径复核（2026-11-15） |
 | 同花顺-fuyao | `prices` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao REST route-component tokens are not response fields |
 | 同花顺-fuyao | `probe_trading_day` | probe_trading_day | 项目调用 last_completed_trading_day() 后生成的请求日期标签，并用于构造 date_ms；不是 Fuyao 响应字段，也不单独证明响应的实际数据日期。 | 日期（YYYY-MM-DD） | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | — |
+| 同花顺-fuyao | `profile` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `profitability` | — | — | — | 采集器输出容器（不是字段路径） | collector_output_container | 2026-11-15 Fuyao financial indicator containers and request-period label |
 | 同花顺-fuyao | `ps_ttm` | valuation.ps_ttm | 已退役的旧无分组来源路径；当前完整采集路径为 valuation.ps_ttm。本条只处置路径身份，不否定目标字段的语义或单位。 | 倍 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情、估值与竞价裸路径复核（2026-11-15） |
 | 同花顺-fuyao | `quick_ratio` | solvency.quick_ratio | 旧登记的无分组叶名身份；当前完整路径为 solvency.quick_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `receive_account_turnover_ratio` | operation.receive_account_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.receive_account_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |
+| 同花顺-fuyao | `returns` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `revenue_ttm` | revenue_ttm | 项目回算的营业收入 TTM 近似兜底值：最近上一年度 Q4 累计 operating_income + 本期累计 operating_income − 上年同期累计 operating_income。不是 Fuyao 原始响应字段；与东财 Push2 f104 的营业总收入 TTM 口径不同，仅在统一输出缺少值时填入。 | 元 | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 12.8.12c THS 官方金融数据 REST API（fuyao.aicubes.cn，2026-08-10 实测 7 接口 → V17.0.5 契约全量镜像 62 端点）🆕；12.8.12d THS 族替代 push 域能力矩阵（V17.0.7，2026-08-25 实测定案）🆕 |
 | 同花顺-fuyao | `roa` | profitability.total_assets_net_ratio | 项目生成的 H1 摘要别名，将 profitability.total_assets_net_ratio 原值复制到 market.h1_indicators.<code>.roa，不是 Fuyao 上游键。完整源字段释义为总资产收益率，单位 %。 | % | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | Fuyao H1 摘要路径来源审计（2026-11-27） |
 | 同花顺-fuyao | `sale_gross_margin` | profitability.sale_gross_margin | 旧无分组根路径身份；当前完整字段路径为 profitability.sale_gross_margin，裸叶不是当前解析响应的根级独立字段。 | % | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 财务比率裸根路径身份退役（2026-11-14） |
 | 同花顺-fuyao | `sale_net_interest_ratio` | profitability.sale_net_interest_ratio | 旧无分组根路径身份；当前完整字段路径为 profitability.sale_net_interest_ratio，裸叶不是当前解析响应的根级独立字段。 | % | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 财务比率裸根路径身份退役（2026-11-14） |
 | 同花顺-fuyao | `search` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao endpoint-route tokens are not response fields |
+| 同花顺-fuyao | `snake_case` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `solvency` | — | — | — | 采集器输出容器（不是字段路径） | collector_output_container | 2026-11-15 Fuyao financial indicator containers and request-period label |
+| 同花顺-fuyao | `tickers` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-27 Fuyao documentation route tokens are not response fields |
 | 同花顺-fuyao | `total_assets_growth_ratio` | growth.total_assets_growth_ratio | 旧登记的无分组叶名身份；当前完整路径为 growth.total_assets_growth_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 财务指标无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `total_assets_net_ratio` | profitability.total_assets_net_ratio | 旧登记的无分组叶名身份；当前完整路径为 profitability.total_assets_net_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 财务指标无分组根路径退役（2026-11-14） |
 | 同花顺-fuyao | `total_assets_turnover_ratio` | operation.total_assets_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.total_assets_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 偿债、营运与现金流无分组根路径退役（2026-11-14） |

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-11-28",
+  "decisions": [
+    {
+      "id": "20261128-eltdx-market-stat-raw-payload-source-contract",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "global_helpers.market_stat_880005.raw_payload"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "global_helpers.market_stat_880005.raw_payload",
+      "meaning": "ELTDX KlineSeries 当前响应的原始 payload 字节，用于协议诊断，不是行情业务值。本项目未启用 include_raw，故序列化出的十六进制文本为空字符串。",
+      "unit": "",
+      "section": "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md",
+      "rationale": "固定 ELTDX v3.3.2 字段参考将 KlineSeries.raw_payload 定义为当前响应 payload 原始 bytes；方法参考登记 K 线接口的 include_raw 选项，变更记录明确默认关闭时 raw_payload/record_hex 为空。项目 requirements.txt 固定 eltdx==3.3.2，collect_eltdx 调用 client.bars.get(\"sh880005\", period=\"day\", count=1) 未启用 include_raw，随后 _jfy 将 bytes 转为十六进制文本。2026-10-15 保留边界后共有 25 个来源成功且接收计数完整的批次，均在 global_helpers.market_stat_880005.raw_payload 观察到空字符串；2026-10-19 因缺少完整接收计数而排除。该字段仅为协议诊断载荷，不解释为行情业务指标，不推断来源日期、不建立跨源映射。",
+      "source_contract": {
+        "authority": "固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义）",
+        "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+        "path": "client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload",
+        "locator": "docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx",
+        "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/FIELD_REFERENCE.md"
+      }
+    }
+  ]
+}

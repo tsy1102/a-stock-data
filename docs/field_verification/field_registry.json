@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 230,
       "collector_output_container": 17,
       "conflict": 4,
-      "disproved": 246,
+      "disproved": 247,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -23,18 +23,18 @@
       "project_derived_capture_output": 30,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 20,
-      "registry_status_only_single_source": 321,
+      "registry_status_only_single_source": 320,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 110,
+      "retired_legacy_path": 111,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 6,
-      "unverified": 669,
-      "verified": 1955,
+      "unverified": 668,
+      "verified": 1956,
       "verified_by_empirical_addendum": 330,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 725
+      "verified_by_source_contract": 726
     },
     "updated_at": "2026-11-28"
   },
@@ -22959,6 +22959,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "global_helpers.market_stat_880005.raw_payload",
+      "source": "TDX-eltdx(适配层)",
+      "sources": [
+        "TDX-eltdx(适配层)"
+      ],
+      "section": "source contract: 固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义） · client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload#docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "canonical": "global_helpers.market_stat_880005.raw_payload",
+      "meaning": "ELTDX KlineSeries 当前响应的原始 payload 字节，用于协议诊断，不是行情业务值。本项目未启用 include_raw，故序列化出的十六进制文本为空字符串。",
+      "unit": "",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "goodwill_detail",
       "source": "FTShare",
       "sources": [
@@ -34849,19 +34867,17 @@
       "sources": [
         "TDX-eltdx(适配层)"
       ],
-      "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
-      "canonical": "raw_payload",
-      "meaning": "",
+      "section": "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md",
+      "canonical": "global_helpers.market_stat_880005.raw_payload",
+      "meaning": "已退役的未限定旧路径身份；当前精确路径为 global_helpers.market_stat_880005.raw_payload。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
+        "TDX-eltdx(适配层)": "disproved"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "reading_num",
@@ -50393,6 +50409,9 @@
       "reports"
     ],
     "realtime_rank.rows[].raw.tail_raw": [
+      "TDX-eltdx"
+    ],
+    "global_helpers.market_stat_880005.raw_payload": [
       "TDX-eltdx"
     ]
   },
@@ -130652,24 +130671,28 @@
       "code": "raw_payload",
       "identity": "TDX-eltdx(适配层)::raw_payload",
       "path": "raw_payload",
-      "canonical": "raw_payload",
-      "meaning": "",
+      "canonical": "global_helpers.market_stat_880005.raw_payload",
+      "meaning": "已退役的未限定旧路径身份；当前精确路径为 global_helpers.market_stat_880005.raw_payload。",
       "unit": "",
-      "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+      "section": "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md",
       "sections": [
-        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+        "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261128-eltdx-raw-payload-path-identity",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "TDX-eltdx(适配层)"
         ],
         "values": [
-          "unverified"
+          "retired_legacy_path"
         ]
       },
       "reference_evidence": [
@@ -130688,12 +130711,77 @@
         "sources": [
           "TDX-eltdx(适配层)"
         ],
+        "status": "disproved",
+        "status_raw": "retired_legacy_path",
+        "canonical": "global_helpers.market_stat_880005.raw_payload",
+        "meaning": "已退役的未限定旧路径身份；当前精确路径为 global_helpers.market_stat_880005.raw_payload。",
+        "unit": "",
+        "section": "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md"
+      },
+      "superseded_status_evidence": {
         "status": "unverified",
-        "status_raw": "",
+        "status_resolution": "registry_status_only_single_source",
         "canonical": "raw_payload",
         "meaning": "",
         "unit": "",
-        "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+        "sections": [
+          "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+            "canonical": "raw_payload",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "raw_payload",
+          "sources": [
+            "TDX-eltdx(适配层)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "raw_payload",
+          "meaning": "",
+          "unit": "",
+          "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        }
+      },
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "disproved"
+      },
+      "adjudication_evidence": {
+        "id": "20261128-eltdx-raw-payload-path-identity",
+        "decision": "disproved",
+        "decision_date": "2026-11-28",
+        "decision_note": "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md",
+        "reason": "未限定 raw_payload 在 25 个保留期内、来源成功且接收计数完整的批次中只对应 global_helpers.market_stat_880005.raw_payload；精确路径已由固定 ELTDX v3.3.2 来源契约单独登记。该未限定历史身份不再代表另一个字段，只退役旧身份，不改变精确路径字段。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md",
+          "docs/field_verification/research/20261128_eltdx_market_stat_raw_payload_audit.csv",
+          "docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_source_contract.json",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md",
+          "docs/verify/eltdx_verify.md",
+          "scripts/capture_retention.py",
+          "scripts/capture_tcp_collectors.py",
+          "requirements.txt"
+        ]
       }
     },
     {
@@ -319660,6 +319748,106 @@
             "path": "client.helpers.realtime_rank().rows[*].raw (CategoryQuoteRecord).tail_raw -> RealtimeRankRow.raw.tail_raw -> raw_eltdx.global_helpers.realtime_rank.rows[].raw.tail_raw",
             "locator": "docs/methods/7709-分类行情.md §CategoryQuoteRecord 字段；src/eltdx/helpers/core.py::RealtimeRankRow.raw；scripts/capture_tcp_collectors.py::collect_eltdx",
             "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/src/eltdx/docs/methods/7709-%E5%88%86%E7%B1%BB%E8%A1%8C%E6%83%85.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX-eltdx(适配层)",
+      "code": "global_helpers.market_stat_880005.raw_payload",
+      "identity": "TDX-eltdx(适配层)::global_helpers.market_stat_880005.raw_payload",
+      "path": "global_helpers.market_stat_880005.raw_payload",
+      "canonical": "global_helpers.market_stat_880005.raw_payload",
+      "meaning": "ELTDX KlineSeries 当前响应的原始 payload 字节，用于协议诊断，不是行情业务值。本项目未启用 include_raw，故序列化出的十六进制文本为空字符串。",
+      "unit": "",
+      "section": "source contract: 固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义） · client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload#docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+      "sections": [
+        "source contract: 固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义） · client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload#docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261128-eltdx-market-stat-raw-payload-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261128-eltdx-market-stat-raw-payload-source-contract"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义） · client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload#docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx @ eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+          "canonical": "global_helpers.market_stat_880005.raw_payload",
+          "meaning": "ELTDX KlineSeries 当前响应的原始 payload 字节，用于协议诊断，不是行情业务值。本项目未启用 include_raw，故序列化出的十六进制文本为空字符串。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-11-28：20261128-eltdx-market-stat-raw-payload-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261128-eltdx-market-stat-raw-payload-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload",
+            "locator": "docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/FIELD_REFERENCE.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "global_helpers.market_stat_880005.raw_payload",
+              "meaning": "ELTDX KlineSeries 当前响应的原始 payload 字节，用于协议诊断，不是行情业务值。本项目未启用 include_raw，故序列化出的十六进制文本为空字符串。",
+              "unit": ""
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261128-eltdx-market-stat-raw-payload-source-contract",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_eltdx_market_stat_raw_payload_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "global_helpers.market_stat_880005.raw_payload",
+              "meaning": "ELTDX KlineSeries 当前响应的原始 payload 字节，用于协议诊断，不是行情业务值。本项目未启用 include_raw，故序列化出的十六进制文本为空字符串。",
+              "unit": ""
+            }
+          },
+          "rationale": "固定 ELTDX v3.3.2 字段参考将 KlineSeries.raw_payload 定义为当前响应 payload 原始 bytes；方法参考登记 K 线接口的 include_raw 选项，变更记录明确默认关闭时 raw_payload/record_hex 为空。项目 requirements.txt 固定 eltdx==3.3.2，collect_eltdx 调用 client.bars.get(\"sh880005\", period=\"day\", count=1) 未启用 include_raw，随后 _jfy 将 bytes 转为十六进制文本。2026-10-15 保留边界后共有 25 个来源成功且接收计数完整的批次，均在 global_helpers.market_stat_880005.raw_payload 观察到空字符串；2026-10-19 因缺少完整接收计数而排除。该字段仅为协议诊断载荷，不解释为行情业务指标，不推断来源日期、不建立跨源映射。",
+          "source_contract": {
+            "authority": "固定 ELTDX v3.3.2 的 KlineSeries 返回模型契约（适配层字段契约，不等同通达信官方原生协议释义）",
+            "revision": "eltdx v3.3.2 pinned commit 646c7a5d53cae3c243a1d6b705188fe9880a3e03",
+            "path": "client.bars.get(\"sh880005\", period=\"day\", count=1).raw_payload -> KlineSeries.raw_payload -> raw_eltdx.global_helpers.market_stat_880005.raw_payload",
+            "locator": "docs/FIELD_REFERENCE.md §通用约定 raw_payload / §KlineSeries / KlineBar；docs/METHOD_REFERENCE.md §K线 / 周期线 include_raw；docs/CHANGELOG.md §v3.1.6 include_raw 默认行为；scripts/capture_tcp_collectors.py::collect_eltdx",
+            "url": "https://github.com/electkismet/eltdx/blob/646c7a5d53cae3c243a1d6b705188fe9880a3e03/docs/FIELD_REFERENCE.md"
           }
         }
       ]

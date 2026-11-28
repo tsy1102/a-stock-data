@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_cls_yesterday_limit_up_metrics.md",
+  "evidence_sha256": "a5bd55623a77f89d25ec7b9cfecbfecd8231ec135a0d0d91d19f723397951e0b",
+  "decisions": [
+    {
+      "id": "20261128-cls-previous-limit-up-next-day-performance",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "performance"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "performance",
+        "meaning": "昨涨停今表现",
+        "unit": ""
+      },
+      "canonical": "cls_prev_limit_up_next_day_avg_return",
+      "meaning": "财联社市场情绪响应中的昨日涨停股次日平均涨跌幅/表现值；精确证券范围、过滤规则和计算口径尚未公开。",
+      "unit": "百分比文本（保留接口 % 字符串）",
+      "section": "2026-11-28 CLS 昨涨停股次日表现来源内实证定案",
+      "rationale": "项目适配器将 levistock.market_emotion_cls() 的非空字典原样写入 cls_market_emotion，目标路径精确为 cls_market_emotion.performance。保留期内 8 个有明确统计日期的收盘批次均与独立公开统计页所述“昨日涨停股今日平均涨跌幅”同向一致，绝对差不超过 0.11 个百分点；显示差异保留，不推断为舍入，也不声称两方证券过滤集合或算法相同。CLS 官方产品页面使用“昨涨停今表现”标签，样本与第三方逐日均值共同支持其平均次日表现语义。只确认字段角色及百分比文本，不创建跨源映射或日期继承规则。",
+      "sample": {
+        "scope": "保留期内全部 26 个非空 CLS 收盘响应中，8 个具有同日、明确统计日期的 Agu 平均收益页面样本；逐项比较完整保留在配套审计 CSV。",
+        "comparison_count": 8,
+        "matched_count": 8,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-cls-previous-limit-up-next-day-profit-ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "profit_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "profit_ratio",
+        "meaning": "获利率",
+        "unit": ""
+      },
+      "canonical": "cls_prev_limit_up_next_day_positive_close_ratio",
+      "meaning": "财联社市场情绪响应中，昨日涨停股次日收盘上涨的比例；精确证券范围、过滤规则、分母和显示/取整规则尚未公开。",
+      "unit": "百分比文本（保留接口 % 字符串）",
+      "section": "2026-11-28 CLS 昨涨停股次日表现来源内实证定案",
+      "rationale": "目标路径精确为 cls_market_emotion.profit_ratio，项目保留接口返回的带百分号字符串。2026-11-26 CLS 原值 67% 与同日公开统计中 51 只昨日涨停股收红 66.7% 相容；2026-11-27 原值 85% 与 65 只昨日涨停股收红 84.6% 相容。两个独立统计日期均支持“次日收盘获利/收红比例”角色。证据不证明 CLS 使用同一证券名单或固定取整规则，故只登记业务语义和显示单位，不扩展分母、过滤边界或跨源等价关系。",
+      "sample": {
+        "scope": "2026-11-26、2026-11-27 两个有明确日期、昨日涨停 cohort 数及收红比例的 Agu 公开统计页；逐项比较项目原始 CLS 百分比字符串。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-cls-previous-limit-up-next-day-high-open-ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "up_open_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "up_open_ratio",
+        "meaning": "高开率",
+        "unit": ""
+      },
+      "canonical": "cls_prev_limit_up_next_day_high_open_ratio",
+      "meaning": "财联社市场情绪响应中的昨日涨停股次日高开比例；高开的精确价格条件、证券范围、过滤规则和分母尚未公开。",
+      "unit": "百分比文本（保留接口 % 字符串）",
+      "section": "2026-11-28 CLS 昨涨停股次日表现来源内实证定案",
+      "rationale": "目标路径精确为 cls_market_emotion.up_open_ratio，接口值为带百分号字符串。Levistock 字段表将该键标作“高开率”；财联社来源内容在 2026-11-24、11-26、11-27 分别发布 87%、57%、77%，与三批项目原值逐字一致，且与“昨涨停今表现/获利率”并列呈现。该发布页为 CLS 内容的第三方转载，不是官方 API schema 或逐股票开盘价复算；结合精确响应路径和三批全部可见值，足以确认字段角色为昨涨停股次日高开比例。阈值、cohort 过滤和分母仍明确留空，不建立跨源映射或日期规则。",
+      "sample": {
+        "scope": "2026-11-24、2026-11-26、2026-11-27 三个收盘批次，与标注来源为财联社的公开市场收评逐字比较；该外部页面转录自 CLS，并非独立股票级复算。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    }
+  ]
+}

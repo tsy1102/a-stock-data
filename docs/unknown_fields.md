@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2873；日常来源路径 2729：unverified 555、candidate 0、conflict 4、disproved 240；历史来源路径 144。
+> 注册字段路径 2874；日常来源路径 2730：unverified 549、candidate 0、conflict 4、disproved 246；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 448 |
+| 含义栏为空/占位 | 442 |
 | 含义栏有文本（仍未验证） | 107 |
 
 ### 历史状态证据的解析结果
@@ -25,7 +25,7 @@
 | `aggregate_status_scope_unresolved` | 191 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 20 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 246 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 240 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 41 | 缺少可用的历史状态记录 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（4）
@@ -41,7 +41,7 @@
 
 _无记录。_
 
-## 三、待破解字段（555）
+## 三、待破解字段（549）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -59,7 +59,6 @@ _无记录。_
 | TDX-eltdx(适配层) | `hitCache` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `issue_date` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `key` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `kline_day` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `limit_or_count_raw` | limit_or_count_raw | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `mode_or_selector_raw` | mode_or_selector_raw | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `points` | points | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
@@ -71,18 +70,13 @@ _无记录。_
 | TDX-eltdx(适配层) | `relatecolumn` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `reserved_zero` | reserved_zero | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `row_cells` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `rows` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `shortline_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `snapshot_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `source` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | TDX-eltdx(适配层) | `start_raw` | start_raw | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `tableid` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `tail_raw` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `time_raw` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `title` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | TDX-eltdx(适配层) | `token` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `unknown_after_outer_raw` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `unknown_after_time_raw` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `unknown_tail_raw` | unknown_tail_raw | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `value` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | ZHB-tipinfo | `[17]` | [17] | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行) |
@@ -601,7 +595,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（240）
+## 四、已证伪（默认不重复破解）（246）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -661,9 +655,15 @@ _无记录。_
 | TDX-eltdx(适配层) | `float` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-10 ELTDX 类型 token 非字段路径裁决 |
 | TDX-eltdx(适配层) | `full_code` | shortline.full_code | 已退役的未限定旧路径身份 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）；2026-11-15 ELTDX Helper 未限定字段路径退役核查 |
 | TDX-eltdx(适配层) | `int` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-10 ELTDX 类型 token 非字段路径裁决 |
+| TDX-eltdx(适配层) | `kline_day` | — | 当前采集输出容器：stocks.<code>.kline_day 是 KlineSeries.bars 列表；完整性审计从容器内提取 kline_day[]. 子字段。容器自身不是业务叶字段。 | — | 采集器输出容器（不是字段路径） | collector_output_container | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
 | TDX-eltdx(适配层) | `market_id` | shortline.market_id | 已退役的未限定旧路径身份 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）；2026-11-15 ELTDX Helper 未限定字段路径退役核查 |
 | TDX-eltdx(适配层) | `pre_close` | shortline.pre_close | 已退役的未限定旧路径身份 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）；2026-11-15 ELTDX Helper 未限定字段路径退役核查 |
+| TDX-eltdx(适配层) | `rows` | — | 当前/历史采集输出容器：列表容器出现在 global_helpers.limit_ladder.rows、global_helpers.theme_strength_rank.rows、global_helpers.realtime_rank.rows，以及历史别名 global_helpers.stock_theme_strength_rank.rows。各容器内子字段独立登记。 | — | 采集器输出容器（不是字段路径） | collector_output_container | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
 | TDX-eltdx(适配层) | `str` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-10 ELTDX 类型 token 非字段路径裁决 |
+| TDX-eltdx(适配层) | `tail_raw` | — | 已退役的歧义旧裸路径身份；当前完整路径为 quote_snapshot.tail_raw 与 realtime_rank.rows[].raw.tail_raw。只退役裸身份，不合并两个完整路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
+| TDX-eltdx(适配层) | `time_raw` | quote_snapshot.time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.time_raw。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
+| TDX-eltdx(适配层) | `unknown_after_outer_raw` | quote_snapshot.unknown_after_outer_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.unknown_after_outer_raw。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
+| TDX-eltdx(适配层) | `unknown_after_time_raw` | quote_snapshot.unknown_after_time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.unknown_after_time_raw。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
 | TDX-eltdx(适配层) | `volume` | — | 已退役的歧义裸路径，不能唯一指向一个字段。当前快照路径已拆分为 quote_snapshot.buy_levels[].volume、quote_snapshot.sell_levels[].volume；TradeTick.volume 是未由本项目采集的独立客户端模型字段。只退役旧裸身份，不否定这些精确路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_volume_paths.md |
 | ZHB-tdxstat | `YYYYMMDD` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-10 ZHB 格式/类型 token 与实际字段对应关系 |
 | ZHB-tdxstat | `change_30d` | change_20d | 与同来源同路径 change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | % | 已证伪记录（退出默认破解） | empirical_duplicate_alias | 2026-10-17 change_30d 纠错审计 |

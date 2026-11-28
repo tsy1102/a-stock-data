@@ -217,9 +217,9 @@ $decision = 'docs\field_verification\adjudications\YYYYMMDD_candidate_review.jso
 
 ## 排除采集器输出容器路径
 
-注册表路径若对应 `CAPTURE_UNIT_CATALOG.output_paths` 中的列表/对象输出容器，不应作为上游业务字段破解。先逐条追踪目录项、调用的采集器函数和适配器返回结构，再核对字段完整性审计是否只从容器内记录提取字段键。可用保留期归档验证容器形状，但须先核对目录名与 `meta.data_date`；缺少来源 `as_of_date` 时，归档只支持结构判断，不作数值碰撞或来源日期推断。空列表不证明接口失败或字段无效。
+注册表路径若对应 CAPTURE_UNIT_CATALOG.output_paths 中的列表/对象输出容器，不应作为上游业务字段破解。先逐条追踪目录项、调用的采集器函数和适配器返回结构，再核对字段完整性审计是否只从容器内记录提取字段键。未纳入该目录的独立采集器也可按同一标准处理，但必须同时具备：采集器中的精确赋值/序列化路径、完整性审计对容器内记录的递归提取，以及保留期内经来源成功状态筛选的 raw/meta 路径清单。可用保留期归档验证容器形状，但须先核对目录名与 meta.data_date；缺少来源 as_of_date 时，归档只支持结构判断，不作数值碰撞或来源日期推断。空列表不证明接口失败或字段无效。
 
-留存精确 `(source, code path)`、代码与结构审计证据、原状态快照，并将其标为 `disproved`、`status_resolution: collector_output_container`。这与类型/格式 token (`not_field_schema_token`) 和曾经存在但已退役的字段路径 (`retired_legacy_path`) 分开记录；不得把容器下的记录字段一并排除。
+留存精确 (source, code path)、代码与结构审计证据、原状态快照，并将其标为 disproved、status_resolution: collector_output_container。这与类型/格式 token (not_field_schema_token) 和曾经存在但已退役的字段路径 (retired_legacy_path) 分开记录；不得把容器下的记录字段一并排除。直接采集器的例外不允许凭变量名或单份样本排除字段；仍须提供可复核的路径清单和原始样本哈希，并按来源成功元数据排除不合格批次。
 
 ## 退出当前解析器中的历史来源路径
 

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 207 个 code；聚合定义不完整 140 个 code；疑似合并文本 833 条逐源记录。
+> 聚合歧义 207 个 code；聚合定义不完整 140 个 code；疑似合并文本 840 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3527,6 +3527,7 @@
 | TDX-eltdx(适配层) | `index` | index | ELTDX v3.3.2 TradeTick 当前返回页内的成交记录序号；与 absolute_index 的服务端全局序号区分。 | `verified` |
 | TDX-eltdx(适配层) | `ipo_date_raw` | ipo_date_raw | 上市日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
 | TDX-eltdx(适配层) | `jing_li_run_raw_float` | jing_li_run_raw_float | 归属于上市公司股东的净利润原始值；样本对应报告期累计值 | `verified` |
+| TDX-eltdx(适配层) | `kline_day` | — | 当前采集输出容器：stocks.<code>.kline_day 是 KlineSeries.bars 列表；完整性审计从容器内提取 kline_day[]. 子字段。容器自身不是业务叶字段。 | `disproved` |
 | TDX-eltdx(适配层) | `last_close_price_milli` | last_close_price_milli | 前一根K线收盘价的千分之一元值；返回序列首条无前收盘字段 | `verified` |
 | TDX-eltdx(适配层) | `last_price` | last_price | 最新价 / 现价 | `verified` |
 | TDX-eltdx(适配层) | `leader_code` | leader_code | Helper 在目标交易日选出的该题材最高连板成分股完整证券代码；同高度时遵循连板天梯的封单金额降序、完整代码升序顺序。 | `verified` |
@@ -3569,8 +3570,10 @@
 | TDX-eltdx(适配层) | `price` | price | 实时行情快照最新价；收盘阶段与该数据日收盘价一致。 | `verified` |
 | TDX-eltdx(适配层) | `price_milli` | price_milli | ELTDX v3.3.2 TradeTick 成交价格的千分值；通常 price = price_milli / 1000。 | `verified` |
 | TDX-eltdx(适配层) | `rank` | rank | 实时排行行或题材强度排行行在各自结果序列中的 1 起始名次 | `verified` |
+| TDX-eltdx(适配层) | `realtime_rank.rows[].raw.tail_raw` | realtime_rank.rows[].raw.tail_raw | 0x054b CategoryQuoteRecord 的扩展原始字段；固定版上游仅说明其为扩展原始内容，未公开业务含义或解码方式。 | `verified` |
 | TDX-eltdx(适配层) | `request_count` | request_count | K线请求条数元数据；单页结果记录请求条数，自动分页合并结果将其更新为合并后的K线总条数。 | `verified` |
 | TDX-eltdx(适配层) | `rise_speed_raw` | rise_speed_raw | 分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开 | `verified` |
+| TDX-eltdx(适配层) | `rows` | — | 当前/历史采集输出容器：列表容器出现在 global_helpers.limit_ladder.rows、global_helpers.theme_strength_rank.rows、global_helpers.realtime_rank.rows，以及历史别名 global_helpers.stock_theme_strength_rank.rows。各容器内子字段独立登记。 | `disproved` |
 | TDX-eltdx(适配层) | `seal_amount` | seal_amount | 当前买一档挂单金额；不代表涨停总封单金额 | `verified` |
 | TDX-eltdx(适配层) | `server_time_raw` | server_time_raw | 分类行情记录的服务器行情时间原始值；编码格式、时区和日期口径未公开 | `verified` |
 | TDX-eltdx(适配层) | `short_turnover_raw` | short_turnover_raw | 分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开 | `verified` |
@@ -3590,9 +3593,11 @@
 | TDX-eltdx(适配层) | `side` | side | 成交方向或状态标签：buy、sell、neutral 或状态名；完整数值状态码映射未确认 | `verified` |
 | TDX-eltdx(适配层) | `status_or_sort_raw` | status_or_sort_raw | 0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。 | `verified` |
 | TDX-eltdx(适配层) | `status_raw` | status_raw | 成交明细方向或状态的原始值；具体状态码映射未在本裁决中扩展 | `verified` |
+| TDX-eltdx(适配层) | `tail_raw` | — | 已退役的歧义旧裸路径身份；当前完整路径为 quote_snapshot.tail_raw 与 realtime_rank.rows[].raw.tail_raw。只退役裸身份，不合并两个完整路径。 | `disproved` |
 | TDX-eltdx(适配层) | `time` | time | 日K时间戳；按上海时区记录，本批样本时间为15:00 | `verified` |
 | TDX-eltdx(适配层) | `time_label` | time_label | ELTDX v3.3.2 TradeTick 的成交时间文本；09:25 正式撮合接口中固定为 09:25。该字段不含来源日期。 | `verified` |
 | TDX-eltdx(适配层) | `time_minutes` | time_minutes | ELTDX v3.3.2 TradeTick 的分钟数时间属性，与 time_label 一同描述逐笔记录时间；文档未明确分钟起算基准或 wire 编码。 | `verified` |
+| TDX-eltdx(适配层) | `time_raw` | quote_snapshot.time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.time_raw。 | `disproved` |
 | TDX-eltdx(适配层) | `topic_id` | topic_id | 题材 ID；由参与聚合股票的 F10 题材关系提供，可为空；ID 缺失时 Helper 回退到题材名称作为分组键。 | `verified` |
 | TDX-eltdx(适配层) | `topic_name` | topic_name | 题材名称；取自参与聚合股票的 F10 题材关系，作为聚合组的可读名称。 | `verified` |
 | TDX-eltdx(适配层) | `total_seal_amount` | total_seal_amount | Helper 返回的目标交易日内，本次请求股票池中该题材封板成分股当前买一金额之和；单股金额缺失按 0，聚合值保留 6 位小数。共享题材股票会计入各自题材。 | `verified` |
@@ -3600,6 +3605,8 @@
 | TDX-eltdx(适配层) | `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | `verified` |
 | TDX-eltdx(适配层) | `trade_datetime` | trade_datetime | ELTDX v3.3.2 TradeTick 的成交事件时间。历史 0x0fc6 接口按指定交易日返回成交时间；当日 0x0fc5 原始响应不带日期，因此 TradePage.trading_date 为空，trade_datetime 可为 None。它表示事件时间，不是采集时间，也不能单独代表来源数据日。文档未注明时区。 | `verified` |
 | TDX-eltdx(适配层) | `trading_date` | trading_date | ELTDX v3.3.2 AuctionSeries 的历史请求日期元数据；当日请求返回 None。该字段记录请求日期角色，不证明服务器实际返回值对应的来源数据日，也不表示采集运行日期或事件日期。 | `verified` |
+| TDX-eltdx(适配层) | `unknown_after_outer_raw` | quote_snapshot.unknown_after_outer_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.unknown_after_outer_raw。 | `disproved` |
+| TDX-eltdx(适配层) | `unknown_after_time_raw` | quote_snapshot.unknown_after_time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.unknown_after_time_raw。 | `disproved` |
 | TDX-eltdx(适配层) | `updated_date_raw` | updated_date_raw | 财务数据更新日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
 | TDX-eltdx(适配层) | `volume` | — | 已退役的歧义裸路径，不能唯一指向一个字段。当前快照路径已拆分为 quote_snapshot.buy_levels[].volume、quote_snapshot.sell_levels[].volume；TradeTick.volume 是未由本项目采集的独立客户端模型字段。只退役旧裸身份，不否定这些精确路径。 | `disproved` |
 | TDX-eltdx(适配层) | `volume_wire_value` | volume_wire_value | 协议解码后的成交量值；普通A股单位为股，已验证的可转债品种单位为手 | `verified` |

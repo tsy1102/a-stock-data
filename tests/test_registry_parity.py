@@ -892,7 +892,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # already included in the historical baseline.
     # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
     # The 2026-11-28 volume-path review adds three exact QuoteLevel/TradeTick paths.
-    assert len(pairs) == 273
+    # The 2026-11-28 ELTDX realtime-rank review adds CategoryQuoteRecord.tail_raw.
+    assert len(pairs) == 274
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
         ("TDX-eltdx(适配层)", "quote_snapshot.sell_levels[].volume"),

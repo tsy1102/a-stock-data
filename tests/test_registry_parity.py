@@ -1,4 +1,5 @@
 import copy
+import csv
 import gzip
 import hashlib
 import json
@@ -1814,3 +1815,60 @@ def test_historical_meaning_withdrawal_remains_in_unknown_queue(tmp_path: Path):
 
     assert candidates == {(source, code)}
     assert problems == []
+
+
+def test_cls_shsz_turnover_semantics_are_registered_with_hashed_samples():
+    registry = registry_parity.fra.load_registry()
+    source = "市场源(market_sources)"
+    fields = {(row["source"], row["code"]): row for row in registry["source_fields"]}
+    evidence_rel = "docs/field_verification/adjudications/20261128_cls_shsz_turnover_semantics.md"
+    evidence_path = Path(registry_parity.REPO_ROOT) / evidence_rel
+    evidence_bytes = evidence_path.read_bytes()
+    evidence_hash = hashlib.sha256(
+        evidence_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    ).hexdigest()
+
+    expected = {
+        "shsz_balance": (
+            "cls_shsz_turnover_amount",
+            "万亿元文本（保留接口原始字符串）",
+        ),
+        "shsz_balance_change_px": (
+            "cls_shsz_turnover_change_amount",
+            "亿元文本（保留正负号和接口原始字符串）",
+        ),
+    }
+    for code, (canonical, unit) in expected.items():
+        row = fields[(source, code)]
+        assert row["status"] == "verified"
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["canonical"] == canonical
+        assert row["unit"] == unit
+        assert row["status_evidence"]["evidence_file"] == evidence_rel.removeprefix(
+            "docs/field_verification/"
+        )
+        assert row["status_evidence"]["evidence_sha256"] == evidence_hash
+        assert row["status_evidence"]["sample"]["comparison_count"] == 26
+        assert row["status_evidence"]["sample"]["matched_count"] == 26
+        assert row["status_evidence"]["sample"]["counterexample_count"] == 0
+
+    for code in ("preview_balance", "preview_balance_change_px"):
+        assert fields[(source, code)]["status"] == "unverified"
+
+    audit_path = Path(registry_parity.REPO_ROOT) / (
+        "docs/field_verification/research/20261128_cls_shsz_turnover_sample_audit.csv"
+    )
+    with audit_path.open(encoding="utf-8", newline="") as handle:
+        audit_rows = list(csv.DictReader(handle))
+    assert len(audit_rows) == 26
+    assert all(row["change_exact_match"] == "true" for row in audit_rows)
+    assert all(
+        row["amount_comparison"] in {"exact_value", "within_raw_display_rounding_half_step"}
+        for row in audit_rows
+    )
+    for row in audit_rows:
+        sample_dir = Path(registry_parity.REPO_ROOT) / "docs/field_verification" / row["folder"]
+        raw_hash = hashlib.sha256((sample_dir / "raw_market_sources.json").read_bytes()).hexdigest()
+        meta_hash = hashlib.sha256((sample_dir / "meta.json").read_bytes()).hexdigest()
+        assert row["raw_sha256"] == raw_hash
+        assert row["meta_sha256"] == meta_hash

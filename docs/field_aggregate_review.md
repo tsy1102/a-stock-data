@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 204 个 code；聚合定义不完整 141 个 code；疑似合并文本 829 条逐源记录。
+> 聚合歧义 204 个 code；聚合定义不完整 141 个 code；疑似合并文本 831 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -4065,6 +4065,8 @@
 | 市场源(market_sources) | `rise_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
 | 市场源(market_sources) | `rise_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 市场源(market_sources) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
+| 市场源(market_sources) | `shsz_balance` | cls_shsz_turnover_amount | 财联社市场情绪响应中的沪深两市成交额字段，保留接口原貌的金额文本（本轮收盘样本以“万亿”表示）；26个可用批次均与财联社同日收盘报道的金额相符。 | `verified` |
+| 市场源(market_sources) | `shsz_balance_change_px` | cls_shsz_turnover_change_amount | 财联社市场情绪响应中的沪深两市成交额较上一交易日的有符号变化金额文本；正值表示放量，负值表示缩量。 | `verified` |
 | 市场源(market_sources) | `sjdt` | sjzt / sjdt | 待破解 | `unverified` |
 | 市场源(market_sources) | `sjzt` | sjzt / sjdt | 待破解 | `unverified` |
 | 市场源(market_sources) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |

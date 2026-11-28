@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_cls_shsz_turnover_semantics.md",
+  "evidence_sha256": "563347d10c311592394811ca3f713542588bb9d19e08f2281cc6e6a48c3a0f4b",
+  "decisions": [
+    {
+      "id": "20261128-cls-shsz-turnover-amount",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "shsz_balance"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "shsz_balance",
+        "meaning": "两市成交额",
+        "unit": ""
+      },
+      "canonical": "cls_shsz_turnover_amount",
+      "meaning": "财联社市场情绪响应中的沪深两市成交额字段，保留接口原貌的金额文本（本轮收盘样本以“万亿”表示）；26个可用批次均与财联社同日收盘报道的金额相符。",
+      "unit": "万亿元文本（保留接口原始字符串）",
+      "section": "2026-11-28 CLS 两市成交额字段来源内实证定案",
+      "rationale": "精确响应路径为 raw_market_sources.json → cls_market_emotion.shsz_balance；项目适配器将 levistock.market_emotion_cls() 非空字典原样返回。保留边界内 26 个非空收盘批次均链接并逐条比对财联社同日收盘报道，金额 26/26 在 raw 显示精度内相符：24 个精确数值相等，11月10日与11月18日分别因接口/文章显示精度不同而在半显示步长内相容，残差与换算见逐批审计。网页验证实际支持字段角色和样本值，不等同 API schema 契约。该接口未暴露 source_as_of_date，故不新增日期推断或继承规则；不建立跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 起全部 26 个非空 cls_market_emotion 收盘响应；逐批核对 raw shsz_balance 与财联社同日收盘报道中的沪深两市成交额，按原始万亿显示精度计算残差。",
+        "comparison_count": 26,
+        "matched_count": 26,
+        "counterexample_count": 0,
+        "official_report_count": 26,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-cls-shsz-turnover-change",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "shsz_balance_change_px"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "shsz_balance_change_px",
+        "meaning": "较上日成交额变化",
+        "unit": ""
+      },
+      "canonical": "cls_shsz_turnover_change_amount",
+      "meaning": "财联社市场情绪响应中的沪深两市成交额较上一交易日的有符号变化金额文本；正值表示放量，负值表示缩量。",
+      "unit": "亿元文本（保留正负号和接口原始字符串）",
+      "section": "2026-11-28 CLS 两市成交额字段来源内实证定案",
+      "rationale": "精确响应路径为 raw_market_sources.json → cls_market_emotion.shsz_balance_change_px；项目适配器将 levistock.market_emotion_cls() 非空字典原样返回。保留边界内 26 个非空收盘批次均与财联社同日收盘报道逐条比较，正负方向与放量/缩量语义一致，绝对变化金额 26/26 精确相等。对照使用上一交易日措辞及交易日数据，不按自然日间隔推断。网页验证属于来源内实证，不宣称为 API 字段合同；不推导计算公式、未披露的证券/交易所边界、盘中刷新策略，不新增来源日期规则，不建立跨源映射。",
+      "sample": {
+        "scope": "保留边界 2026-10-15 起全部 26 个非空 cls_market_emotion 收盘响应；逐批比较有符号 raw shsz_balance_change_px 与财联社同日收盘报道的放量/缩量方向和亿元数值。",
+        "comparison_count": 26,
+        "matched_count": 26,
+        "counterexample_count": 0,
+        "official_report_count": 26,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    }
+  ]
+}

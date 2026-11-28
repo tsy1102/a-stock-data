@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_market_sources_dates_evidence.md",
+  "evidence_sha256": "a938618175944de015b4c3097361bf7e0d680abae8821b182aa4358bc44e5d44",
+  "decisions": [
+    {
+      "id": "20261128-market-sources-plate-rotation-date-axis",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dates"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "dates",
+        "meaning": "日期序列",
+        "unit": ""
+      },
+      "canonical": "plate_rotation_matrix_date_axis",
+      "meaning": "短线侠板块轮动矩阵列头的日期标签序列（YYYY-MM-DD），按最新至较早排列；plates[*].cells[i] 对应 dates[i]。只描述该矩阵各列标注的日期，不代表运行自然日或采集目录目标日，也不为同一 market_sources 文件中的其他接口提供来源数据日。",
+      "unit": "YYYY-MM-DD 日期字符串序列",
+      "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）—板块轮动矩阵日期轴实证定案",
+      "rationale": "capture_catalog.py 将 market_sources.plate_rotation_matrix 精确路由到 stock_common.get_plate_rotation_matrix(source=kaipan)。sc_plate_rot.py 的 _parse_dates 从接口 HTML 矩阵表头提取日期，并按索引写入各板块 cells[i].date；递归检查保留期全部 26 份 raw_market_sources.json，唯一的复数 dates 路径为 plate_rotation_matrix.dates。23 份完整且 market_sources.status=ok 的矩阵均含 20 个有效、唯一、降序日期，10 个板块行的 200/200 个单元日期按索引对应；合计 23 个完整响应、460 个日期标签和 4,600 个单元—日期对应关系，零反例。3 份空矩阵排除。两份完整样本的首日期分别早于目录目标日一交易日，故只核定矩阵日期轴语义，不推断差异成因或目录日期等价，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后至 2026-11-27 的 26 份 raw/meta；23 份完整 kaipan 矩阵用于语义比较。每份 20 个日期标签及 10×20 个板块单元的日期索引对应关系见 research/20261128_market_sources_dates_axis_audit.csv；20261015、20261016、20261026 的空矩阵排除。",
+        "comparison_count": 23,
+        "matched_count": 23,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 3,
+        "observation_count": 460,
+        "stock_count": 0
+      }
+    }
+  ]
+}

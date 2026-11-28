@@ -1484,7 +1484,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 48
+    assert len(captured) == 50
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("市场源(market_sources)", "Day"),
@@ -1492,6 +1492,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "SZJS"),
         ("市场源(market_sources)", "XDJS"),
         ("市场源(market_sources)", "ZTJS"),
+        ("市场源(market_sources)", "qscln"),
+        ("市场源(market_sources)", "q_zrcs"),
         ("市场源(market_sources)", "bl"),
         ("市场源(market_sources)", "col_02"),
         ("市场源(market_sources)", "col_03"),
@@ -1596,6 +1598,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "col_08",
         "institution_add",
         "col_14",
+        "qscln",
+        "q_zrcs",
     }
     for code, path, matched_count in (
         ("Day", "kpl_sentiment.__raw_response__.info.[*].Day", 24),
@@ -1607,6 +1611,33 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "adjudications/20261127_market_sources_kpl_mirrors.md"
         )
         assert row["status_evidence"]["sample"]["matched_count"] == matched_count
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261016/raw_market_sources.json",
+                "path": path,
+            }
+        ]
+    for code, path, canonical in (
+        (
+            "qscln",
+            "kpl_up_down.__raw_response__.list.qscln",
+            "kpl_market_total_turnover_amount",
+        ),
+        (
+            "q_zrcs",
+            "kpl_up_down.__raw_response__.list.q_zrcs",
+            "kpl_previous_session_market_total_turnover_amount",
+        ),
+    ):
+        row = kpl_strength_fields[code]
+        assert row["canonical"] == canonical
+        assert row["unit"] == "万元（MoodNumCount 原始整数）"
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_file"] == (
+            "adjudications/20261128_kpl_moodnumcount_amount_raw_alias_evidence.md"
+        )
+        assert row["status_evidence"]["sample"]["comparison_count"] == 8
+        assert row["status_evidence"]["sample"]["matched_count"] == 8
         assert row["capture_evidence"] == [
             {
                 "file": "docs/field_verification/20261016/raw_market_sources.json",

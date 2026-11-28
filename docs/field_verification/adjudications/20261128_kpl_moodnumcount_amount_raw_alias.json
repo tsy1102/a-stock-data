@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_kpl_moodnumcount_amount_raw_alias_evidence.md",
+  "evidence_sha256": "f5cb91be219edf5ce53df4dbec9e26cd6fbb5ce35ea440c09ce0257aae179658",
+  "decisions": [
+    {
+      "id": "20261128-market-sources-kpl-moodnumcount-qscln",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "qscln"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "szln / qscln",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "kpl_market_total_turnover_amount",
+      "meaning": "KPL MoodNumCount.list.qscln 返回的全市场成交金额。8个有独立来源日期见证的保留批次与公开收盘成交额支持该释义；原始整数按万元解释。历史样本最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。2026-11-27公开披露精度较粗，原始值与披露量级相符，不称作精确相等。结论不外推到更细证券类别范围。",
+      "unit": "万元（MoodNumCount 原始整数）",
+      "section": "2026-11-28 KPL MoodNumCount 原始成交额字段路径来源内实证",
+      "rationale": "field_registry.json 的 capture_evidence 将该身份唯一定位到 kpl_up_down.__raw_response__.list.qscln；stock_common/sc_kpl.py::get_kpl_up_down() 将同一整数原样映射到 total_amount_wan。保留期 25 个完整响应 raw→适配值 25/25 相等；8 个有独立日期见证的响应均与公开全市场收盘成交额相符，无有力反例。官方 KPL 页面只支持市场量能的产品语境，不是 API 键级契约。11/27报道金额精度有限，且与 q_zrcs 推算的变化额有1.263亿元未解差异，保留残差。只定案 market_sources 中这一精确 KPL 原始路径，不创建跨源映射或日期规则。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个完整 MoodNumCount 原始响应；原始 list.qscln 到适配 total_amount_wan 为25/25完全相等。语义对照限于8个有独立数据日见证的批次；17个完整响应未确认来源数据日，另有1个2026-10-15旧格式归档没有精确 raw 响应，均不作语义比较。",
+        "comparison_count": 8,
+        "matched_count": 8,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-market-sources-kpl-moodnumcount-q-zrcs",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "q_zrcs"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "s_zrcs / q_zrcs",
+        "meaning": "昨日沪市 / 昨日全市成交额",
+        "unit": ""
+      },
+      "canonical": "kpl_previous_session_market_total_turnover_amount",
+      "meaning": "KPL MoodNumCount.list.q_zrcs 返回该响应对应市场日前一交易日的全市场成交金额。8个有独立来源日期见证的保留批次均支持该关系；原始整数按万元解释。部分相邻批次间以同一 KPL 源的前一日 qscln 对照，公开金额对照的差异按原显示精度保留，不推断未验证的证券范围或残差成因。",
+      "unit": "万元（MoodNumCount 原始整数）",
+      "section": "2026-11-28 KPL MoodNumCount 原始成交额字段路径来源内实证",
+      "rationale": "field_registry.json 的 capture_evidence 将该身份唯一定位到 kpl_up_down.__raw_response__.list.q_zrcs；stock_common/sc_kpl.py::get_kpl_up_down() 将该整数原样映射到 prev_amount_wan。25个完整响应 raw→适配值 25/25 相等。7个此前日期合格样本中，5个 q_zrcs 等于前一已锚定 KPL qscln，另2个与公开前一交易日全市场金额接近；新增 11/27 样本的 q_zrcs 与 11/26 沪深加北交所公开金额在公开显示精度上相符。没有把相邻 KPL 值当作独立来源，也没有将采集目录日期当成 MoodNumCount 的来源日期。结论只适用于 market_sources 中这一精确 KPL 原始路径。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后25个完整 MoodNumCount 原始响应；原始 list.q_zrcs 到适配 prev_amount_wan 为25/25完全相等。语义对照限于8个有独立数据日见证的批次；17个完整响应未确认来源数据日，另有1个2026-10-15旧格式归档没有精确 raw 响应，均不作语义比较。",
+        "comparison_count": 8,
+        "matched_count": 8,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    }
+  ]
+}

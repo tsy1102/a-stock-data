@@ -182,6 +182,8 @@ def get_kpl_up_down(capture_raw: bool = False) -> Dict[str, Any]:
 
     字典 §12.17：list={SZJS 上涨, XDJS 下跌, ZTJS 涨停, DTJS 跌停, qscln 全市场成交额(万元), q_zrcs 前一交易日成交额(万元), bl 成交额较前一交易日变动百分比, color}。
     qscln 和 q_zrcs 的来源内释义见 docs/field_verification/adjudications/20261127_kpl_turnover_amounts_evidence.md。
+    两个原始键的 market_sources 精确路径登记见
+    docs/field_verification/adjudications/20261128_kpl_moodnumcount_amount_raw_alias_evidence.md。
     MoodNumCount.list.bl 在当前 w44 请求版本下的实证定义见
     docs/field_verification/adjudications/20261128_kpl_moodnumcount_bl_evidence.md。
     MoodNumCount.list.SZJS / XDJS / DTJS 的来源内释义及口径边界见

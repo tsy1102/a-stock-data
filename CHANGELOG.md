@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 按东方财富 `report/list` 原样采集路径、保留期 24 个非空批次的 9,876 条记录及 3 条实际打开的官网详情页，将 `reports::encodeUrl` 的历史语义冲突解决为“研报详情页路由参数值”。URL 解码后的详情页参数与 raw 记录逐值一致，页面 PDF URL 使用独立 `infoCode`；不推断 token 算法、不建立跨源映射或日期锚。未知数保持 555/675，已验证来源路径增至 1,954，状态冲突降至 4。详见[第 29 轮研究](docs/field_verification/research/20261128_unknown_field_rotation_round29.md)、[裁决](docs/field_verification/adjudications/20261128_reports_encodeurl_evidence.md)与[逐项观察](docs/field_verification/research/20261128_reports_encodeurl_page_observations.csv)。
 - 按固定 Levistock 0.1.8 的 KPH 原始键映射及保留期 3 个请求样本，来源内定案开盘红 rise_num、fall_num、zt、dt、sjzt 为上涨数、下跌数、涨停总数、跌停总数和非 ST 涨停数；三批 KPH 内部涨停/跌停拆分关系全部成立。10-23 fall_num=907 与公开报道 909 的差异明确保留，不称作舍入；KPH 响应未回显来源日期，统计全集和规则未公开，不新增跨源映射或日期继承。日常未知路径由 560 降至 555。详见[第 28 轮研究](docs/field_verification/research/20261128_unknown_field_rotation_round28.md)、[裁决](docs/field_verification/adjudications/20261128_kph_market_emotion_counts.md)及[逐批审计](docs/field_verification/research/20261128_kph_market_emotion_counts_audit.csv)。
 - 基于东方财富官方“昨日涨停股池”完整页面和 2026-11-27 归档，对 `yfbt`/`ylbc` 及采集键 `y_first_seal`/`y_limit_count` 完成 65/65 逐股字段和日期核验；修正历史合并释义，将封板时间限定为页面所标“昨日封板时间”（不声称首次或最终），连板数字段限定为“昨日连板数”。官方页选择日 11-27、两个字段的页面数据日为 11-26；不将整个混合响应设为同一来源日期，也不建跨源映射。公开网页裁决器现支持按 catalog 精确核验上游键到规范采集键的映射、独立保存 `page_data_date`，并仅在原完整元数据仍为未验证单源字段且无冲突时允许显式修正。
 - 补齐 Push2EX 昨日池适配器输出的精确路径记录：`amplitude_pct` / `speed` 分别直接承接已验证的 `zf` / `zs`；两条适配器别名退出未知字段队列。保留上游 wire key 与项目输出键的区别，不推定响应实际日期、不新增跨源映射。

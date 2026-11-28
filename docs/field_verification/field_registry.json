@@ -9,7 +9,7 @@
     "source_field_stats": {
       "aggregate_status_scope_unresolved": 230,
       "collector_output_container": 15,
-      "conflict": 5,
+      "conflict": 4,
       "disproved": 240,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
@@ -22,7 +22,6 @@
       "official_contract": 31,
       "project_derived_capture_output": 30,
       "reference_scope_reconciled": 3,
-      "reference_status_conflict": 1,
       "reference_status_missing": 20,
       "registry_status_only_single_source": 327,
       "resolved_by_multiday_independent_cross_source_l1": 8,
@@ -31,8 +30,8 @@
       "status_missing": 41,
       "unresolved": 6,
       "unverified": 675,
-      "verified": 1953,
-      "verified_by_empirical_addendum": 327,
+      "verified": 1954,
+      "verified_by_empirical_addendum": 328,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 724
@@ -15337,20 +15336,17 @@
       "sources": [
         "reports"
       ],
-      "section": "",
-      "canonical": "encodeUrl",
-      "meaning": "",
+      "section": "东方财富 reports::encodeUrl 详情页路由参数核验（2026-11-28）",
+      "canonical": "研报详情页路由参数值",
+      "meaning": "东方财富 report/list 个股研报记录中，用于定位同一研报正文详情页、并与官网详情页 URL 的 encodeUrl 查询参数逐值相同的字符串。不是 PDF 下载标识或片段；不推断 token 内部编码方式、有效期或生成规则，也不外推至其他研报接口。",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "verified",
       "source_statuses": {
-        "reports": "conflict"
+        "reports": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete",
-        "source_status_conflict"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "entrust_rate",
@@ -50388,6 +50384,9 @@
     ],
     "kph_market_non_st_limit_up_stock_count": [
       "开盘红(Levistock适配)"
+    ],
+    "研报详情页路由参数值": [
+      "reports"
     ]
   },
   "mappings": [
@@ -165094,16 +165093,17 @@
       "code": "encodeUrl",
       "identity": "reports::encodeUrl",
       "path": "encodeUrl",
-      "canonical": "encodeUrl",
-      "meaning": "",
+      "canonical": "研报详情页路由参数值",
+      "meaning": "东方财富 report/list 个股研报记录中，用于定位同一研报正文详情页、并与官网详情页 URL 的 encodeUrl 查询参数逐值相同的字符串。不是 PDF 下载标识或片段；不推断 token 内部编码方式、有效期或生成规则，也不外推至其他研报接口。",
       "unit": "",
-      "section": "",
+      "section": "东方财富 reports::encodeUrl 详情页路由参数核验（2026-11-28）",
       "sections": [
         "12.8.4.1 东财 reportapi 全量 51 字段表（V17.1.x 全量登记）",
-        "12.9.2 其他接口实测发现"
+        "12.9.2 其他接口实测发现",
+        "东方财富 reports::encodeUrl 详情页路由参数核验（2026-11-28）"
       ],
-      "status": "conflict",
-      "status_resolution": "reference_status_conflict",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "unverified",
@@ -165118,9 +165118,29 @@
           "reports"
         ],
         "values": [
-          "unverified",
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261128-reports-encodeurl-detail-route"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261128_reports_encodeurl_evidence.md",
+        "evidence_sha256": "539c96b077277cea2bf463ad765d61cf11ad350962c4d9ba1433e1b66a6cd14b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-11-27 保留期 reports::encodeUrl 归档扫描：25 个日期目录中 24 个非空批次共 9,876 条记录全部包含非空字符串键；1 个状态 ok 的空批次不计覆盖。语义比较仅使用 2026-11-27 归档的 3 个不同股票、3 个不同 infoCode 记录，并逐项对照东方财富官方详情页 encodeUrl 查询参数、页面标题及 PDF 链接中的 infoCode。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "excluded_count": 0,
+          "stock_count": 3,
+          "observation_count": 9876,
+          "capture_batch_count": 25,
+          "populated_capture_batch_count": 24,
+          "empty_capture_batch_count": 1,
+          "unique_info_code_count": 3
+        }
       },
       "reference_evidence": [
         {
@@ -165138,14 +165158,48 @@
           "unit": "",
           "status_raw": "❌ 未用",
           "status": "unverified"
+        },
+        {
+          "section": "东方财富 reports::encodeUrl 详情页路由参数核验（2026-11-28）",
+          "canonical": "研报详情页路由参数值",
+          "meaning": "东方财富 report/list 个股研报记录中，用于定位同一研报正文详情页、并与官网详情页 URL 的 encodeUrl 查询参数逐值相同的字符串。不是 PDF 下载标识或片段；不推断 token 内部编码方式、有效期或生成规则，也不外推至其他研报接口。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-28",
+          "status": "verified",
+          "adjudication_id": "20261128-reports-encodeurl-detail-route",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261128_reports_encodeurl_evidence.md",
+          "evidence_sha256": "539c96b077277cea2bf463ad765d61cf11ad350962c4d9ba1433e1b66a6cd14b",
+          "metadata_change": {
+            "before": {
+              "canonical": "encodeUrl",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "研报详情页路由参数值",
+              "meaning": "东方财富 report/list 个股研报记录中，用于定位同一研报正文详情页、并与官网详情页 URL 的 encodeUrl 查询参数逐值相同的字符串。不是 PDF 下载标识或片段；不推断 token 内部编码方式、有效期或生成规则，也不外推至其他研报接口。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-11-27 保留期 reports::encodeUrl 归档扫描：25 个日期目录中 24 个非空批次共 9,876 条记录全部包含非空字符串键；1 个状态 ok 的空批次不计覆盖。语义比较仅使用 2026-11-27 归档的 3 个不同股票、3 个不同 infoCode 记录，并逐项对照东方财富官方详情页 encodeUrl 查询参数、页面标题及 PDF 链接中的 infoCode。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 0,
+            "stock_count": 3,
+            "observation_count": 9876,
+            "capture_batch_count": 25,
+            "populated_capture_batch_count": 24,
+            "empty_capture_batch_count": 1,
+            "unique_info_code_count": 3
+          }
         }
       ],
-      "attribute_conflicts": {
-        "meaning": [
-          "PDF 下载加密 URL 片段",
-          "编码 URL"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "encodeUrl",
         "sources": [
@@ -165157,7 +165211,61 @@
         "meaning": "PDF 下载加密 URL 片段",
         "unit": "",
         "section": "12.8.4.1 东财 reportapi 全量 51 字段表（V17.1.x 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-reports-encodeurl-detail-route",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_reports_encodeurl.json",
+          "evidence_file": "adjudications/20261128_reports_encodeurl_evidence.md",
+          "evidence_sha256": "539c96b077277cea2bf463ad765d61cf11ad350962c4d9ba1433e1b66a6cd14b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "conflict",
+          "previous_status_resolution": "reference_status_conflict",
+          "previous_metadata": {
+            "canonical": "encodeUrl",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "encodeUrl",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "研报详情页路由参数值",
+              "meaning": "东方财富 report/list 个股研报记录中，用于定位同一研报正文详情页、并与官网详情页 URL 的 encodeUrl 查询参数逐值相同的字符串。不是 PDF 下载标识或片段；不推断 token 内部编码方式、有效期或生成规则，也不外推至其他研报接口。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": {
+            "meaning": [
+              "PDF 下载加密 URL 片段",
+              "编码 URL"
+            ]
+          },
+          "rationale": "采集器精确保留 report/list 返回记录，保留期 24 个非空批次共 9,876 条记录，字段键覆盖及非空字符串覆盖均为 9,876/9,876，同一批次内未发现一个 infoCode 对应多个 encodeUrl；另有 1 个状态为 ok 的空批次，明确不计作字段覆盖。将三只不同股票、三个不同 infoCode 的 2026-11-27 归档记录分别绑定至东方财富官方研报详情页：解码 URL 查询参数后与原始 encodeUrl 逐值相同，页面标题与原始 title 相同；页面 PDF 地址包含 infoCode，未使用该 encodeUrl 作为 PDF 文件地址标识。三条官方页面均实际打开核对。该差异化证据足以排除历史“PDF 下载加密 URL 片段”释义，但不揭示 token 的内部编码方式。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-11-27 保留期 reports::encodeUrl 归档扫描：25 个日期目录中 24 个非空批次共 9,876 条记录全部包含非空字符串键；1 个状态 ok 的空批次不计覆盖。语义比较仅使用 2026-11-27 归档的 3 个不同股票、3 个不同 infoCode 记录，并逐项对照东方财富官方详情页 encodeUrl 查询参数、页面标题及 PDF 链接中的 infoCode。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 0,
+            "stock_count": 3,
+            "observation_count": 9876,
+            "capture_batch_count": 25,
+            "populated_capture_batch_count": 24,
+            "empty_capture_batch_count": 1,
+            "unique_info_code_count": 3
+          }
+        }
+      ]
     },
     {
       "source": "reports",

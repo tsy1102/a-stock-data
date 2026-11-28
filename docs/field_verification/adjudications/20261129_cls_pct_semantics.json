@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_cls_pct_semantics_evidence.md",
+  "evidence_sha256": "ca27be22fc4bc49cc00577096153ca9618fa55b085a6e914f47aa68aedd98331",
+  "decisions": [
+    {
+      "id": "20261129-cls-telegraph-stock-list-pct",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "pct"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_telegraph_related_security_change_pct",
+      "meaning": "财联社电报关联证券的日涨跌幅，按百分数原值返回（例如 9.98 表示 9.98%）。来源接口未提供逐响应 as_of_date；本裁决不把文章时间、采集时间或目录数据日用作该字段日期，三个指数日终差异仍未解释。",
+      "unit": "%",
+      "section": "12.8.13.2 财联社快讯关联证券涨跌幅字段 pct 来源内实证裁决（2026-11-29）",
+      "rationale": "项目适配器将财联社 /v1/roll/get_roll_list 响应 stock_list[].RiseRange 原值写入 raw_cls.json.telegraph[].stock_list[].pct。保留期内 217 个数值观测覆盖 23 个采集数据日；其中 195 条普通证券观测、173 个代码、21 个目标数据日均有文件名日期及个股行日期双重吻合的 ZHB 全市场 change_pct 参照，并全部在两位小数下相同。另 000678 两日与 Tencent/Push2 有限交叉吻合。19 条缺合格同日参照；3 条指数样本的 ZHB 日终差异（含两个收盘前文章时点）不归因于舍入，明确排除出普通证券一致性样本并保留时点/口径未决。财联社官方旧文章页当前关联行情为 -6.06%，与 11-27 日终值一致，而 10-23 归档 pct=9.98 与 10-23 日终值一致；页面证明关联行情会更新，但不直接证明 API RiseRange 的值时点。故只确认指标角色和百分数单位，不确认 CLS as_of_date，不建立跨源映射或日期锚。",
+      "sample": {
+        "scope": "保留期 raw_cls 的全部 217 个数值 pct 观测；195 条普通证券观测与同目标日、同证券日的日期化 ZHB 全市场 change_pct 完全可比并两位小数一致；19 条缺有效同日参考，3 条指数值存在未解释的日终差异并排除。另有 2 条 000678 的同日 Tencent/Push2 补强。",
+        "comparison_count": 195,
+        "matched_count": 195,
+        "counterexample_count": 0,
+        "excluded_count": 22,
+        "stock_count": 173,
+        "observation_count": 217
+      }
+    },
+    {
+      "id": "20261129-cls-telegraph-stock-list-pct-scope-update",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "stock_list"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "cls_telegraph_related_stocks",
+        "meaning": "财联社电报条目附加的关联证券列表；列表项含证券代码与名称。空列表只表示该记录没有返回关联项，不推断正文未提及证券。列表项 pct 的单位、来源实际数据时点和是否固定为文章发布时状态尚未核实。",
+        "unit": ""
+      },
+      "canonical": "cls_telegraph_related_stocks",
+      "meaning": "财联社电报记录附加的关联证券列表，每项含证券代码和名称；`pct` 子路径已确认表示关联证券日涨跌幅、单位为百分数，但来源逐响应 as_of_date 仍未确认，不得用文章时间、采集时间或目录数据日替代。空列表仅表示该记录未返回关联项，不据此推断正文没有提及证券。",
+      "unit": "",
+      "section": "12.8.13.2 财联社快讯关联证券涨跌幅字段 pct 来源内实证裁决（2026-11-29）",
+      "rationale": "依据本证据文件和 `财联社(cls)::pct` 的新裁决，更新此前 stock_list 说明中“pct 单位及是否固定于文章时间未核实”的过期描述。仅同步列表父路径的说明：保留其关联证券列表语义，不更改列表身份、不创建映射，也保留逐响应日期未确认的限制。",
+      "sample": {
+        "scope": "保留期 raw_cls 的全部 217 个数值 pct 观测；195 条普通证券观测与同目标日、同证券日的日期化 ZHB 全市场 change_pct 完全可比并两位小数一致；19 条缺有效同日参考，3 条指数值存在未解释的日终差异并排除。另有 2 条 000678 的同日 Tencent/Push2 补强。",
+        "comparison_count": 195,
+        "matched_count": 195,
+        "counterexample_count": 0,
+        "excluded_count": 22,
+        "stock_count": 173,
+        "observation_count": 217
+      }
+    }
+  ]
+}

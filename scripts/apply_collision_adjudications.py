@@ -1243,6 +1243,7 @@ def apply_empirical_source_semantics_adjudications(
     affected_codes: set[str] = set()
     stats = {
         "empirical_source_semantics_verified": 0,
+        "empirical_source_semantics_revised": 0,
         "empirical_metadata_corrected": 0,
         "empirical_source_evidence_appended": 0,
         "already_applied": 0,
@@ -1259,13 +1260,16 @@ def apply_empirical_source_semantics_adjudications(
         seen_ids.add(decision_id)
         action = decision.get("action")
         evidence_followup = action == "append_empirical_source_evidence"
+        evidence_revision = action == "revise_empirical_source_semantics"
         if action not in {
             "verify_empirical_source_semantics",
             "append_empirical_source_evidence",
+            "revise_empirical_source_semantics",
         }:
             raise ValueError(
                 "empirical source-semantics decisions require action="
-                "'verify_empirical_source_semantics' or 'append_empirical_source_evidence'"
+                "'verify_empirical_source_semantics', 'append_empirical_source_evidence', "
+                "or 'revise_empirical_source_semantics'"
             )
         target_obj = _require_object(decision.get("target"), "decision.target")
         target = (
@@ -1301,9 +1305,48 @@ def apply_empirical_source_semantics_adjudications(
             raise ValueError(
                 "empirical evidence follow-ups require a target already verified by E3"
             )
+        if evidence_revision:
+            status_evidence = row.get("status_evidence")
+            history = row.get("adjudications", [])
+            active_ids = (
+                status_evidence.get("adjudication_ids", [])
+                if isinstance(status_evidence, dict)
+                else []
+            )
+            prior_e3_ids = (
+                {
+                    item.get("id")
+                    for item in history
+                    if isinstance(item, dict)
+                    and item.get("action")
+                    in {
+                        "verify_empirical_source_semantics",
+                        "append_empirical_source_evidence",
+                        "revise_empirical_source_semantics",
+                    }
+                    and item.get("status") == "verified"
+                    and item.get("evidence_basis") == "empirical_source_field_semantics"
+                    and item.get("evidence_level") == "E3"
+                }
+                if isinstance(history, list)
+                else set()
+            )
+            if (
+                previous_status != "verified"
+                or previous_resolution != "verified_by_empirical_addendum"
+                or not isinstance(status_evidence, dict)
+                or status_evidence.get("evidence_basis") != "empirical_source_field_semantics"
+                or status_evidence.get("evidence_level") != "E3"
+                or not isinstance(active_ids, list)
+                or not prior_e3_ids.intersection(active_ids)
+            ):
+                raise ValueError(
+                    "empirical metadata revisions require an active E3-verified target"
+                )
         if (
             previous_status == "verified"
             and not evidence_followup
+            and not evidence_revision
             and previous_resolution not in {"matched", "verified_by_source_contract"}
         ):
             raise ValueError(
@@ -1381,11 +1424,54 @@ def apply_empirical_source_semantics_adjudications(
                 prior != adjudication
                 or row.get("status") != "verified"
                 or row.get("status_resolution") != "verified_by_empirical_addendum"
-                or _metadata(row) != after
             ):
                 raise ValueError(
                     f"decision id already exists with different content: {decision_id}"
                 )
+            if _metadata(row) != after:
+                history_index = history.index(prior)
+                expected_metadata = after
+                later_empirical_actions = [
+                    item
+                    for item in history[history_index + 1 :]
+                    if isinstance(item, dict)
+                    and item.get("action")
+                    in {
+                        "append_empirical_source_evidence",
+                        "revise_empirical_source_semantics",
+                    }
+                ]
+                for later in later_empirical_actions:
+                    transition = later.get("metadata_change")
+                    before = transition.get("before") if isinstance(transition, dict) else None
+                    later_after = transition.get("after") if isinstance(transition, dict) else None
+                    if (
+                        later.get("status") != "verified"
+                        or later.get("evidence_basis") != "empirical_source_field_semantics"
+                        or later.get("evidence_level") != "E3"
+                        or later.get("previous_metadata") != expected_metadata
+                        or before != expected_metadata
+                        or not isinstance(later_after, dict)
+                    ):
+                        raise ValueError(
+                            f"decision id already exists with different content: {decision_id}"
+                        )
+                    if (
+                        later.get("action") == "append_empirical_source_evidence"
+                        and later_after != expected_metadata
+                    ):
+                        raise ValueError(
+                            f"decision id already exists with different content: {decision_id}"
+                        )
+                    expected_metadata = _metadata_snapshot(
+                        later_after, "registry adjudication metadata_change.after"
+                    )
+                if not later_empirical_actions or _metadata(row) != expected_metadata:
+                    raise ValueError(
+                        f"decision id already exists with different content: {decision_id}"
+                    )
+                stats["already_applied"] += 1
+                continue
             _sync_empirical_field_matrix(
                 updated, target[0], previous["canonical"], after["canonical"]
             )
@@ -1486,6 +1572,8 @@ def apply_empirical_source_semantics_adjudications(
         affected_codes.add(target[1])
         if evidence_followup:
             stats["empirical_source_evidence_appended"] += 1
+        elif evidence_revision:
+            stats["empirical_source_semantics_revised"] += 1
         else:
             stats["empirical_source_semantics_verified"] += 1
         if not evidence_followup and previous != after:

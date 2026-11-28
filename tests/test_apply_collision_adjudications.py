@@ -1817,6 +1817,96 @@ def test_empirical_source_evidence_followup_rejects_metadata_changes(tmp_path, m
         )
 
 
+def test_empirical_source_semantics_revision_updates_active_e3_metadata(tmp_path, monkeypatch):
+    registry, first_document, verify_dir = _empirical_source_semantics_inputs(tmp_path)
+    monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)
+    verified, _ = apply_empirical_source_semantics_adjudications(
+        registry, first_document, "adjudications/e3.json", repo_root=tmp_path
+    )
+
+    evidence_path = verify_dir / "adjudications" / "e3_revision.md"
+    evidence_path.write_text("新增对照证据明确修订先前含义中的时点说明。\n", encoding="utf-8")
+    revision = copy.deepcopy(first_document)
+    revision["reviewed_on"] = "2026-11-29"
+    revision["evidence_file"] = "docs/field_verification/adjudications/e3_revision.md"
+    revision["evidence_sha256"] = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
+    revision["decisions"][0].update(
+        {
+            "id": "20261129-e3-source-field-revision",
+            "action": "revise_empirical_source_semantics",
+            "previous_status": "verified",
+            "previous_status_resolution": "verified_by_empirical_addendum",
+            "previous": {
+                "canonical": "prior_year_profit",
+                "meaning": "上年同期归母净利润",
+                "unit": "元",
+            },
+            "canonical": "prior_year_profit",
+            "meaning": "上年同期归母净利润；来源值的观测时点尚未确认",
+            "unit": "元",
+            "section": "E3 来源内语义修订",
+            "rationale": "新证据细化已验证语义，同时明确保留尚未核实的观测时点。",
+        }
+    )
+
+    updated, stats = apply_empirical_source_semantics_adjudications(
+        verified, revision, "adjudications/e3_revision.json", repo_root=tmp_path
+    )
+    row = updated["source_fields"][0]
+    assert stats["empirical_source_semantics_revised"] == 1
+    assert row["status"] == "verified"
+    assert row["status_resolution"] == "verified_by_empirical_addendum"
+    assert row["meaning"] == "上年同期归母净利润；来源值的观测时点尚未确认"
+    assert [item["action"] for item in row["adjudications"]] == [
+        "verify_empirical_source_semantics",
+        "revise_empirical_source_semantics",
+    ]
+    assert row["status_evidence"]["evidence_file"] == "adjudications/e3_revision.md"
+    assert row["status_evidence"]["adjudication_ids"] == [
+        "20261111-e3-source-field",
+        "20261129-e3-source-field-revision",
+    ]
+
+    replayed, replay_stats = apply_empirical_source_semantics_adjudications(
+        updated, revision, "adjudications/e3_revision.json", repo_root=tmp_path
+    )
+    assert replay_stats["already_applied"] == 1
+    assert replayed == updated
+
+    historical_replay, historical_stats = apply_empirical_source_semantics_adjudications(
+        updated, first_document, "adjudications/e3.json", repo_root=tmp_path
+    )
+    assert historical_stats["already_applied"] == 1
+    assert historical_replay == updated
+
+    manually_changed = copy.deepcopy(updated)
+    manually_changed["source_fields"][0]["meaning"] = "未记录的直接改动"
+    with pytest.raises(ValueError, match="decision id already exists with different content"):
+        apply_empirical_source_semantics_adjudications(
+            manually_changed, first_document, "adjudications/e3.json", repo_root=tmp_path
+        )
+
+
+def test_empirical_source_semantics_revision_rejects_non_e3_verified_targets(tmp_path, monkeypatch):
+    registry, document, verify_dir = _empirical_source_semantics_inputs(tmp_path, verified=True)
+    monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)
+    decision = document["decisions"][0]
+    decision.update(
+        {
+            "id": "20261129-e3-source-field-invalid-revision",
+            "action": "revise_empirical_source_semantics",
+            "previous_status": "verified",
+            "previous_status_resolution": "matched",
+            "previous": {"canonical": "old_metric", "meaning": "旧释义", "unit": "万元"},
+        }
+    )
+
+    with pytest.raises(ValueError, match="require an active E3-verified target"):
+        apply_empirical_source_semantics_adjudications(
+            registry, document, "adjudications/e3_invalid_revision.json", repo_root=tmp_path
+        )
+
+
 def test_empirical_source_semantics_rejects_counterexamples(tmp_path, monkeypatch):
     registry, document, verify_dir = _empirical_source_semantics_inputs(tmp_path)
     monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)

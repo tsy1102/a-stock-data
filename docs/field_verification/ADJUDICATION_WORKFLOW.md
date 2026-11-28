@@ -86,7 +86,7 @@ $decision = 'docs\field_verification\adjudications\YYYYMMDD_candidate_review.jso
 
 该决策文件使用顶层 `evidence_basis: "source_contract"`，不填写碰撞报告；不可把它与 L1 候选决定混在同一文件。应用仍以事务方式更新注册表并重生成字段治理文档。
 
-来源内实证决定（包括财报项目及官方接口带明确标签的评级/枚举字段）使用 [`empirical_source_semantics_template.json`](adjudications/empirical_source_semantics_template.json)，避免把单源释义塞进跨源 L1 候选流程。决策必须引用仓库内证据文件及其 SHA-256；`sample` 逐项报告完整比较数、吻合数、反例数及可选的发行人报告数、排除数和股票数。该工具没有固定样本数门槛，但要求每个已纳入比较的样本均按字段适用的日期、口径、单位与精度规则判定为吻合，且反例为零。注册表现有 E3 状态作为历史兼容标记。已验证字段需补充新证据、但不改变规范名/含义/单位时，可使用 `append_empirical_source_evidence`；它要求目标已由该来源内实证流程验证，保留原 `status_resolution`，并把最新证据写入状态快照，不重新定案、不建立映射。先预览，再显式应用：
+来源内实证决定（包括财报项目及官方接口带明确标签的评级/枚举字段）使用 [`empirical_source_semantics_template.json`](adjudications/empirical_source_semantics_template.json)，避免把单源释义塞进跨源 L1 候选流程。决策必须引用仓库内证据文件及其 SHA-256；`sample` 逐项报告完整比较数、吻合数、反例数及可选的发行人报告数、排除数和股票数。该工具没有固定样本数门槛，但要求每个已纳入比较的样本均按字段适用的日期、口径、单位与精度规则判定为吻合，且反例为零。注册表现有 E3 状态作为历史兼容标记。已验证字段需补充新证据、但不改变规范名/含义/单位时，可使用 `append_empirical_source_evidence`；它要求目标已由该来源内实证流程验证，保留原 `status_resolution`，并把最新证据写入状态快照，不重新定案、不建立映射。若新增证据要求修订已有 E3 字段的规范名、含义或单位，可使用 `revise_empirical_source_semantics`；此动作只接受当前仍由有效 E3 裁决验证的精确来源路径，要求保存修订前元数据、修订后定义和新证据 SHA-256，并追加历史记录及替换活动证据快照。它不改变 verified 状态、不创建映射，也不能修订普通契约验证、未验证或已证伪字段。先预览，再显式应用：
 
 ```powershell
 .\scripts\run_with_system_python.ps1 scripts\apply_collision_adjudications.py --decisions docs\field_verification\adjudications\YYYYMMDD_empirical_source_semantics.json

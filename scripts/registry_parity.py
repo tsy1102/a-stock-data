@@ -1774,6 +1774,7 @@ def _validated_empirical_source_semantics_adjudications(
             in {
                 "verify_empirical_source_semantics",
                 "append_empirical_source_evidence",
+                "revise_empirical_source_semantics",
                 "empirical_semantic_adjudication",
             }
         ]

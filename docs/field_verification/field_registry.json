@@ -16,7 +16,7 @@
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 725,
+      "matched": 723,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 63,
       "official_contract": 31,
@@ -31,7 +31,7 @@
       "unresolved": 6,
       "unverified": 675,
       "verified": 1954,
-      "verified_by_empirical_addendum": 328,
+      "verified_by_empirical_addendum": 330,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 724
@@ -18659,18 +18659,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f211",
-      "meaning": "",
-      "unit": "",
+      "canonical": "买一量",
+      "meaning": "东方财富 Ulist239 个股行情记录中买一档（最高买入价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+      "unit": "手",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f212",
@@ -18679,18 +18677,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f212",
-      "meaning": "",
-      "unit": "",
+      "canonical": "卖一量",
+      "meaning": "东方财富 Ulist239 个股行情记录中卖一档（最低卖出价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+      "unit": "手",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f213",
@@ -45561,10 +45557,12 @@
       "东财"
     ],
     "买一量": [
-      "东财"
+      "东财",
+      "东财-ulist239(np/get)"
     ],
     "卖一量": [
-      "东财"
+      "东财",
+      "东财-ulist239(np/get)"
     ],
     "最新报告期": [
       "东财"
@@ -233494,15 +233492,16 @@
       "code": "f211",
       "identity": "东财-ulist239(np/get)::f211",
       "path": "f211",
-      "canonical": "f211",
-      "meaning": "",
-      "unit": "",
+      "canonical": "买一量",
+      "meaning": "东方财富 Ulist239 个股行情记录中买一档（最高买入价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+      "unit": "手",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "东方财富 Ulist239 f211/f212 盘口档位核验（2026-11-28）"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -233516,7 +233515,29 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261128-ulist-f211-buy1-volume"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261128_ulist_f211_f212_evidence.md",
+        "evidence_sha256": "20b116a2c346f26e4b5950b2300c4a5978d5d6d33bd3770a45ef0310f78159b3",
+        "sample": {
+          "scope": "2026-10-15 至 2026-11-27 保留期内扫描 26 个日期目录、200 条 Ulist 记录；按 meta.data_date、f297、f124 上海日期、腾讯/新浪 as_of_date 与逐记录原始日期锚排除 60 条日期不合格记录，保留 7 个完整日期批次、140 条记录。全部合格 Ulist 与腾讯时间戳均在收盘后。f211 数值比较排除 4 个 `-` 占位值，余下均与腾讯 [10] 精确相等；另有 1 条东方财富官方页面直接观察与 2026-11-27 600519 同记录相符。原始逐行及批次哈希见配套 CSV。",
+          "comparison_count": 136,
+          "matched_count": 136,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "official_page_count": 1,
+          "excluded_count": 64,
+          "stock_count": 20,
+          "observation_count": 200,
+          "capture_batch_count": 26,
+          "eligible_batch_count": 7,
+          "eligible_observation_count": 140,
+          "sentinel_count": 4
+        }
       },
       "reference_evidence": [
         {
@@ -233526,6 +233547,46 @@
           "unit": "",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "东方财富 Ulist239 f211/f212 盘口档位核验（2026-11-28）",
+          "canonical": "买一量",
+          "meaning": "东方财富 Ulist239 个股行情记录中买一档（最高买入价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+          "unit": "手",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-28",
+          "status": "verified",
+          "adjudication_id": "20261128-ulist-f211-buy1-volume",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261128_ulist_f211_f212_evidence.md",
+          "evidence_sha256": "20b116a2c346f26e4b5950b2300c4a5978d5d6d33bd3770a45ef0310f78159b3",
+          "metadata_change": {
+            "before": {
+              "canonical": "f211",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "买一量",
+              "meaning": "东方财富 Ulist239 个股行情记录中买一档（最高买入价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+              "unit": "手"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-11-27 保留期内扫描 26 个日期目录、200 条 Ulist 记录；按 meta.data_date、f297、f124 上海日期、腾讯/新浪 as_of_date 与逐记录原始日期锚排除 60 条日期不合格记录，保留 7 个完整日期批次、140 条记录。全部合格 Ulist 与腾讯时间戳均在收盘后。f211 数值比较排除 4 个 `-` 占位值，余下均与腾讯 [10] 精确相等；另有 1 条东方财富官方页面直接观察与 2026-11-27 600519 同记录相符。原始逐行及批次哈希见配套 CSV。",
+            "comparison_count": 136,
+            "matched_count": 136,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "official_page_count": 1,
+            "excluded_count": 64,
+            "stock_count": 20,
+            "observation_count": 200,
+            "capture_batch_count": 26,
+            "eligible_batch_count": 7,
+            "eligible_observation_count": 140,
+            "sentinel_count": 4
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -233540,22 +233601,73 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-ulist-f211-buy1-volume",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_ulist_f211_f212.json",
+          "evidence_file": "adjudications/20261128_ulist_f211_f212_evidence.md",
+          "evidence_sha256": "20b116a2c346f26e4b5950b2300c4a5978d5d6d33bd3770a45ef0310f78159b3",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "f211",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f211",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "买一量",
+              "meaning": "东方财富 Ulist239 个股行情记录中买一档（最高买入价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+              "unit": "手"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "东方财富贵州茅台官方行情页在 2026-11-27 16:11:54 显示“买一”量 1，且同一归档 Ulist 记录的 f124 转换后时间完全相同、f211=1；官方页面直接锚定买一档角色。另在 7 个日期合格的收盘后批次中，与项目已验证为买一量（手）的腾讯行情 [10] 有 136 个数值可比项，136/136 精确相等、无数值反例；4 个 Ulist `-` 与腾讯 0 的样本单独排除，不擅自归零。单位“手”由已验证的腾讯单位及多日逐值一致关系推断。源时间戳间隔不一，因此该证据不主张逐时点完全同步或新增跨源映射。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-11-27 保留期内扫描 26 个日期目录、200 条 Ulist 记录；按 meta.data_date、f297、f124 上海日期、腾讯/新浪 as_of_date 与逐记录原始日期锚排除 60 条日期不合格记录，保留 7 个完整日期批次、140 条记录。全部合格 Ulist 与腾讯时间戳均在收盘后。f211 数值比较排除 4 个 `-` 占位值，余下均与腾讯 [10] 精确相等；另有 1 条东方财富官方页面直接观察与 2026-11-27 600519 同记录相符。原始逐行及批次哈希见配套 CSV。",
+            "comparison_count": 136,
+            "matched_count": 136,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "official_page_count": 1,
+            "excluded_count": 64,
+            "stock_count": 20,
+            "observation_count": 200,
+            "capture_batch_count": 26,
+            "eligible_batch_count": 7,
+            "eligible_observation_count": 140,
+            "sentinel_count": 4
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f212",
       "identity": "东财-ulist239(np/get)::f212",
       "path": "f212",
-      "canonical": "f212",
-      "meaning": "",
-      "unit": "",
+      "canonical": "卖一量",
+      "meaning": "东方财富 Ulist239 个股行情记录中卖一档（最低卖出价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+      "unit": "手",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "东方财富 Ulist239 f211/f212 盘口档位核验（2026-11-28）"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -233569,7 +233681,29 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261128-ulist-f212-ask1-volume"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261128_ulist_f211_f212_evidence.md",
+        "evidence_sha256": "20b116a2c346f26e4b5950b2300c4a5978d5d6d33bd3770a45ef0310f78159b3",
+        "sample": {
+          "scope": "2026-10-15 至 2026-11-27 保留期内扫描 26 个日期目录、200 条 Ulist 记录；按 meta.data_date、f297、f124 上海日期、腾讯/新浪 as_of_date 与逐记录原始日期锚排除 60 条日期不合格记录，保留 7 个完整日期批次、140 条记录。全部合格 Ulist 与腾讯时间戳均在收盘后。f212 数值比较排除 3 个 `-` 占位值，余下均与腾讯 [20] 精确相等；另有 1 条东方财富官方页面直接观察与 2026-11-27 600519 同记录相符。原始逐行及批次哈希见配套 CSV。",
+          "comparison_count": 137,
+          "matched_count": 137,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "official_page_count": 1,
+          "excluded_count": 63,
+          "stock_count": 20,
+          "observation_count": 200,
+          "capture_batch_count": 26,
+          "eligible_batch_count": 7,
+          "eligible_observation_count": 140,
+          "sentinel_count": 3
+        }
       },
       "reference_evidence": [
         {
@@ -233579,6 +233713,46 @@
           "unit": "",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "东方财富 Ulist239 f211/f212 盘口档位核验（2026-11-28）",
+          "canonical": "卖一量",
+          "meaning": "东方财富 Ulist239 个股行情记录中卖一档（最低卖出价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+          "unit": "手",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-28",
+          "status": "verified",
+          "adjudication_id": "20261128-ulist-f212-ask1-volume",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261128_ulist_f211_f212_evidence.md",
+          "evidence_sha256": "20b116a2c346f26e4b5950b2300c4a5978d5d6d33bd3770a45ef0310f78159b3",
+          "metadata_change": {
+            "before": {
+              "canonical": "f212",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "卖一量",
+              "meaning": "东方财富 Ulist239 个股行情记录中卖一档（最低卖出价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+              "unit": "手"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-11-27 保留期内扫描 26 个日期目录、200 条 Ulist 记录；按 meta.data_date、f297、f124 上海日期、腾讯/新浪 as_of_date 与逐记录原始日期锚排除 60 条日期不合格记录，保留 7 个完整日期批次、140 条记录。全部合格 Ulist 与腾讯时间戳均在收盘后。f212 数值比较排除 3 个 `-` 占位值，余下均与腾讯 [20] 精确相等；另有 1 条东方财富官方页面直接观察与 2026-11-27 600519 同记录相符。原始逐行及批次哈希见配套 CSV。",
+            "comparison_count": 137,
+            "matched_count": 137,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "official_page_count": 1,
+            "excluded_count": 63,
+            "stock_count": 20,
+            "observation_count": 200,
+            "capture_batch_count": 26,
+            "eligible_batch_count": 7,
+            "eligible_observation_count": 140,
+            "sentinel_count": 3
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -233593,7 +233767,57 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261128-ulist-f212-ask1-volume",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_ulist_f211_f212.json",
+          "evidence_file": "adjudications/20261128_ulist_f211_f212_evidence.md",
+          "evidence_sha256": "20b116a2c346f26e4b5950b2300c4a5978d5d6d33bd3770a45ef0310f78159b3",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "f212",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f212",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "卖一量",
+              "meaning": "东方财富 Ulist239 个股行情记录中卖一档（最低卖出价对应档位）的挂单量，按该接口返回的盘口快照值解释。横线占位值的语义未由本轮裁定。",
+              "unit": "手"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "东方财富贵州茅台官方行情页在 2026-11-27 16:11:54 显示“卖一”量 2，且同一归档 Ulist 记录的 f124 转换后时间完全相同、f212=2；官方页面直接锚定卖一档角色。另在 7 个日期合格的收盘后批次中，与项目已验证为卖一量（手）的腾讯行情 [20] 有 137 个数值可比项，137/137 精确相等、无数值反例；3 个 Ulist `-` 与腾讯 0 的样本单独排除，不擅自归零。单位“手”由已验证的腾讯单位及多日逐值一致关系推断。源时间戳间隔不一，因此该证据不主张逐时点完全同步或新增跨源映射。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-11-27 保留期内扫描 26 个日期目录、200 条 Ulist 记录；按 meta.data_date、f297、f124 上海日期、腾讯/新浪 as_of_date 与逐记录原始日期锚排除 60 条日期不合格记录，保留 7 个完整日期批次、140 条记录。全部合格 Ulist 与腾讯时间戳均在收盘后。f212 数值比较排除 3 个 `-` 占位值，余下均与腾讯 [20] 精确相等；另有 1 条东方财富官方页面直接观察与 2026-11-27 600519 同记录相符。原始逐行及批次哈希见配套 CSV。",
+            "comparison_count": 137,
+            "matched_count": 137,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "official_page_count": 1,
+            "excluded_count": 63,
+            "stock_count": 20,
+            "observation_count": 200,
+            "capture_batch_count": 26,
+            "eligible_batch_count": 7,
+            "eligible_observation_count": 140,
+            "sentinel_count": 3
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

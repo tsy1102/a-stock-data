@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 229,
+      "aggregate_status_scope_unresolved": 227,
       "collector_output_container": 17,
       "conflict": 4,
       "disproved": 247,
@@ -29,9 +29,9 @@
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 6,
-      "unverified": 667,
-      "verified": 1957,
-      "verified_by_empirical_addendum": 331,
+      "unverified": 665,
+      "verified": 1959,
+      "verified_by_empirical_addendum": 333,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -21612,17 +21612,22 @@
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
-      "canonical": "rise_dist / fall_dist",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "市场源(market_sources)": "unverified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "source_statuses_differ",
+        "unit_incomplete"
+      ]
     },
     {
       "code": "fall_num",
@@ -35422,17 +35427,22 @@
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
-      "canonical": "rise_dist / fall_dist",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "市场源(market_sources)": "unverified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "source_statuses_differ",
+        "unit_incomplete"
+      ]
     },
     {
       "code": "rise_num",
@@ -50418,6 +50428,12 @@
     ],
     "f153": [
       "东财-ulist239(np/get)"
+    ],
+    "kph_market_rise_interval_stock_count_distribution": [
+      "开盘红(Levistock适配)"
+    ],
+    "kph_market_fall_interval_stock_count_distribution": [
+      "开盘红(Levistock适配)"
     ]
   },
   "mappings": [
@@ -301051,15 +301067,16 @@
       "code": "fall_dist",
       "identity": "开盘红(Levistock适配)::fall_dist",
       "path": "fall_dist",
-      "canonical": "rise_dist / fall_dist",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "kph_market_fall_interval_stock_count_distribution",
+      "meaning": "开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+      "unit": "只/区间",
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "2026-11-29 开盘红 KPH market_emotion_kph 涨跌区间计数分布来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -301069,8 +301086,25 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261129-kph-market-emotion-fall-dist"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261129_kph_market_emotion_distribution.md",
+        "evidence_sha256": "b2409057fcfdb261f76bea63e546858c545c9a87fd430b5ae3ba7b5df38d54b0",
+        "sample": {
+          "scope": "2026-10-15 保留边界后全部 3 个非空 KPH market_emotion_kph 请求样本（请求日 2026-10-23、2026-11-04、2026-11-17）；逐响应比较区间值之和加同响应已验证跌停数与同响应已验证下跌总数。KPH 不回显来源实际日期；请求日期仅标识请求，不作 as_of_date。全部逐项值与 raw SHA-256 见审计 CSV。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 3,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -301080,6 +301114,41 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-29 开盘红 KPH market_emotion_kph 涨跌区间计数分布来源内实证",
+          "canonical": "kph_market_fall_interval_stock_count_distribution",
+          "meaning": "开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+          "unit": "只/区间",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-kph-market-emotion-fall-dist",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_kph_market_emotion_distribution.md",
+          "evidence_sha256": "b2409057fcfdb261f76bea63e546858c545c9a87fd430b5ae3ba7b5df38d54b0",
+          "metadata_change": {
+            "before": {
+              "canonical": "rise_dist / fall_dist",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_market_fall_interval_stock_count_distribution",
+              "meaning": "开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+              "unit": "只/区间"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 保留边界后全部 3 个非空 KPH market_emotion_kph 请求样本（请求日 2026-10-23、2026-11-04、2026-11-17）；逐响应比较区间值之和加同响应已验证跌停数与同响应已验证下跌总数。KPH 不回显来源实际日期；请求日期仅标识请求，不作 as_of_date。全部逐项值与 raw SHA-256 见审计 CSV。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 3,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -301095,7 +301164,52 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261129-kph-market-emotion-fall-dist",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_kph_market_emotion_distribution.json",
+          "evidence_file": "adjudications/20261129_kph_market_emotion_distribution.md",
+          "evidence_sha256": "b2409057fcfdb261f76bea63e546858c545c9a87fd430b5ae3ba7b5df38d54b0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "rise_dist / fall_dist",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "rise_dist / fall_dist",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_market_fall_interval_stock_count_distribution",
+              "meaning": "开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+              "unit": "只/区间"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标为精确来源路径 开盘红(Levistock适配)::fall_dist。项目 requirements.txt 固定 levistock==0.1.8；固定适配器代码将 KPH info 的负向整数键 -1..-10 原样转为 fall_dist 的区间键及整数计数。第三方 0.1.8 字段文档把它标为各跌幅区间股票数，但不是 KPH 官方契约。保留边界 2026-10-15 后的三个请求响应均在同一响应内满足 sum(fall_dist)+dt=fall_num：900+7=907、769+10=779、4042+77=4119；锚路径 fall_num 与 dt 已有来源内定案。三批均精确相等、没有反例，足以确认该适配器路径输出下跌区间计数映射的有限角色；证据不定义每个键的区间边界，不证明证券全集或 KPH 来源实际日期，也不建立跨源映射。市场源(market_sources)::fall_dist 没有对应保留 raw 值，本结论不外推。",
+          "sample": {
+            "scope": "2026-10-15 保留边界后全部 3 个非空 KPH market_emotion_kph 请求样本（请求日 2026-10-23、2026-11-04、2026-11-17）；逐响应比较区间值之和加同响应已验证跌停数与同响应已验证下跌总数。KPH 不回显来源实际日期；请求日期仅标识请求，不作 as_of_date。全部逐项值与 raw SHA-256 见审计 CSV。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 3,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",
@@ -302334,15 +302448,16 @@
       "code": "rise_dist",
       "identity": "开盘红(Levistock适配)::rise_dist",
       "path": "rise_dist",
-      "canonical": "rise_dist / fall_dist",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "kph_market_rise_interval_stock_count_distribution",
+      "meaning": "开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+      "unit": "只/区间",
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "2026-11-29 开盘红 KPH market_emotion_kph 涨跌区间计数分布来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -302352,8 +302467,25 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261129-kph-market-emotion-rise-dist"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261129_kph_market_emotion_distribution.md",
+        "evidence_sha256": "b2409057fcfdb261f76bea63e546858c545c9a87fd430b5ae3ba7b5df38d54b0",
+        "sample": {
+          "scope": "2026-10-15 保留边界后全部 3 个非空 KPH market_emotion_kph 请求样本（请求日 2026-10-23、2026-11-04、2026-11-17）；逐响应比较区间值之和加同响应已验证涨停数与同响应已验证上涨总数。KPH 不回显来源实际日期；请求日期仅标识请求，不作 as_of_date。全部逐项值与 raw SHA-256 见审计 CSV。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 3,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -302363,6 +302495,41 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-11-29 开盘红 KPH market_emotion_kph 涨跌区间计数分布来源内实证",
+          "canonical": "kph_market_rise_interval_stock_count_distribution",
+          "meaning": "开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+          "unit": "只/区间",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-kph-market-emotion-rise-dist",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_kph_market_emotion_distribution.md",
+          "evidence_sha256": "b2409057fcfdb261f76bea63e546858c545c9a87fd430b5ae3ba7b5df38d54b0",
+          "metadata_change": {
+            "before": {
+              "canonical": "rise_dist / fall_dist",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_market_rise_interval_stock_count_distribution",
+              "meaning": "开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+              "unit": "只/区间"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 保留边界后全部 3 个非空 KPH market_emotion_kph 请求样本（请求日 2026-10-23、2026-11-04、2026-11-17）；逐响应比较区间值之和加同响应已验证涨停数与同响应已验证上涨总数。KPH 不回显来源实际日期；请求日期仅标识请求，不作 as_of_date。全部逐项值与 raw SHA-256 见审计 CSV。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 3,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -302378,7 +302545,52 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261129-kph-market-emotion-rise-dist",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_kph_market_emotion_distribution.json",
+          "evidence_file": "adjudications/20261129_kph_market_emotion_distribution.md",
+          "evidence_sha256": "b2409057fcfdb261f76bea63e546858c545c9a87fd430b5ae3ba7b5df38d54b0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "rise_dist / fall_dist",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "rise_dist / fall_dist",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_market_rise_interval_stock_count_distribution",
+              "meaning": "开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。",
+              "unit": "只/区间"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标为精确来源路径 开盘红(Levistock适配)::rise_dist。项目 requirements.txt 固定 levistock==0.1.8；固定适配器代码将 KPH info 的正向整数键 1..10 原样转为 rise_dist 的区间键及整数计数。第三方 0.1.8 字段文档把它标为各涨幅区间股票数，但不是 KPH 官方契约。保留边界 2026-10-15 后的三个请求响应均在同一响应内满足 sum(rise_dist)+zt=rise_num：4442+84=4526、4546+121=4667、1289+37=1326；锚路径 rise_num 与 zt 已有来源内定案。三批均精确相等、没有反例，足以确认该适配器路径输出上涨区间计数映射的有限角色；证据不定义每个键的区间边界，不证明证券全集或 KPH 来源实际日期，也不建立跨源映射。市场源(market_sources)::rise_dist 没有对应保留 raw 值，本结论不外推。",
+          "sample": {
+            "scope": "2026-10-15 保留边界后全部 3 个非空 KPH market_emotion_kph 请求样本（请求日 2026-10-23、2026-11-04、2026-11-17）；逐响应比较区间值之和加同响应已验证涨停数与同响应已验证上涨总数。KPH 不回显来源实际日期；请求日期仅标识请求，不作 as_of_date。全部逐项值与 raw SHA-256 见审计 CSV。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 3,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",

@@ -1,0 +1,1149 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "candidate_id": "cc1_c158e80697a3dd6f60fe45b0c1f8aceae1a67bd10f872cd8037be5b687f7b4cb",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.shortline.open_volume_ratio，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_16999a83c810751d9d84093cfa6aee27562ea7ba938f89a68c0f9e6a6617b202",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.shortline.open_volume_hand，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_313f50d100c7535bd1a8547a369b4d882364e633bbd43d1d55ae1b4da9246396",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.shortline.open_turnover_z，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_8250cb11a2fda87c94e94d2957b80a8a067f0d28c054b3188ca88ac5d6ab3c0c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.shortline.open_prev_amount_ratio，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_63f7822ca43df9df09e827485bac3d522e78afd4bccc8464ac52edeb8de4de03",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.shortline.open_amount，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_834f41ee1a64af60344dd3c0e43ec3e41c3673df6cd881a97bc57a4b5bcbaa47",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.quote_snapshot.open_amount_yuan，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_5fa88fa6fc4e7798fb62c070d61e4f05ec19510600b512d4868366df75b73674",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 eltdx.quote_snapshot.open_amount_raw，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_dacb7b70ae562a56981a5dfa5c96f185becfdb14205fab9d93d86fd0095ac85f",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 zhb.stat2.main_net_buy_hands，报告统计 158 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_bf359e22e57ed8c08dd4cc346fe593a61b8f5141c6a41d559bf20235cef40323",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 zhb.stat2.main_net_buy_amount，报告统计 158 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_819da184904c31cfe1431eca6afdb79c513386b4885a93ca65c924b1f589a672",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 zhb.full.main_net_buy_hands，报告统计 158 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_7e087177872c7f18d496ec4736bba810abd6f89e35ee1b4e59d1a5a1ac73bb6f",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation, per_stock_time_series方法线索，右端为 zhb.full.main_net_buy_amount，报告统计 158 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_e35e6da75808855b1ec84fa656f4be825c6f731a0abc1ded7dac2be0bf073811",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[85]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_7809184593d3fdf6a9e44320541058f148c4dadfbc5bfd5c4938d1ebe9ed2b81",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[79]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_9a7f649df66710b3da21cbff85716181aeb2f9d45d1c4696a8a73b785f2aad3a",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[75]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_5f3132622e91dc4d4f330b9af71c1f4e05eb9fc59c48d618bf196ece710e6132",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[71]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_f9c28094ef2767444cec9fadc86463115c302cc0222ad3b7e387171dfbd176bf",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[70]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_44f00f302fea6e7a21e719c45cc5521f8c095601177b6d5ae139e7d634cf1858",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[62]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_37b0e9461b3940d439ed32fec9701de35c1d1eb3ffc15633e5724b89f2fc9eea",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[59]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_bcb06155e5cf0af1ba74060c074afe7c6377f1b90e4f2990f8aed11422f0391a",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[58]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_d0cd333d51857f72120a37197eb3e64e61a30846a9301dba3fec601a6feef9b2",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[57]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_eedb73bc046d3c2758da8558ceae32eb7bb1764497d1ba5a2ac58f7c88e6f5fd",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[45]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_4c9d38d80420ff32467138efb50cce2ea16f2aa72eac30139dcbdff7169630c9",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[44]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_f3842b9248564865ca5c266414c29df679abcd085324ce02cb10098057e21a61",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tencent[37]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_805a925ecde21a7201affadd746cfab4cae020c92d30511474bf4887ff92d59e",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 sina[9]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_5bff551f0e7274fa603d13436d5455ef105cc0b6d86bdd5981889125cd5249fc",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 sina[8]，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_0742f7f881cc425ac22c3de3f3a376f9e70014739e93eece0e4111eb7ab442d9",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 fuyao.snapshot.volume，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_97df8499b7b56f5a3b1237ee928e226e3a26afc198ac990538d1b4fa81dddd4a",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 fuyao.snapshot.turnover，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_a52b444859f887931d41c9082580a6856b4dff75202fc256e5782ddba7832d9b",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 ftshare_rest.volume，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_b119edb8473e46d2e5ce890bf3b9798912071e9065fcc964952b9e589cb7c0ff",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 ftshare_rest.turnover，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_7ea49feb1be662a3e20c904887db9a15510b76920a00da37d48428e37c73d704",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 ftshare_rest.change_rate_ytd，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_51ed190f1c7dd3e4f9a3e0ab11a3b2f8ad0b46ce4236063e1f236d3451d5656c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 ftshare_rest.change_rate_day60，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_ccebc696e6508fa29bf92fa00a1d6eec88f11b3fb38bbc0e6ce655feaa6d1b7a",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 ftshare_rest.change_rate_day20，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_f0d2a9acfd6fabe427a62730db3130f874b11371a0e9d8d1017c95a64e2ba2f5",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 ftshare_rest.change_rate_day120，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_c6262501acea7107ab005267e3cfdeb3e7fcce2068dcc2ab0d4c5b03a95162ea",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.shortline.prev_amount，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_a831aa8f20fe418fef7d6bfc402f358a55f2b8bad49150d2a24d549a24063c7c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.shortline.beta_60d，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_995ffa3d3c807a853da9c095e3ad18bdbfa6b1813451f1d470f1f04c6dc7fd63",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.total_hand，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_0ffc065f29b4e0eb134fe7dd5bd102e43bbf7c42d6b3f3307912ccacf0f020cb",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.outer_disc，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_b5c78f450d56ed283cbbcfd0ac2d0aecb8983a5e99c55b45beb96b0b885d3396",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.inside_dish，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_fa4af2abf9d5bbd35e953ee7090b6f392df60cfae47f10ad66219fe09d624044",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.current_hand，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_b8d8ad4f493001685415b37b0b724ef84f2188f48c42b52eb218cce0098d6b26",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.amount_raw，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_62ba5cf4fc9984e78ab747d09dc0dba90fb7c1b8a57d90cd929ba77a49caaa4b",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.amount，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_2da68a23a0f204b3a28a8b92fd3baa939340d9607dffb75b7850c7e2fd0caf28",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.quote_snapshot.active1，报告统计 200 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_a752d8624b07f6eba26fd53cd05dac0132fab8f0303fb6b23c9173922be6ee59",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.shortline.prev_open_volume_hand，报告统计 199 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_a0cbec3d9526f37b57edb225bb4f5e0b9ea9cddc1674d8cf6804bf549ecb2b36",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 eltdx.shortline.prev_open_amount，报告统计 199 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_9501496b5afa044306b4c7f5d600ba653d00fa801258fb2e3cccafbf444ffb81",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.s_vol，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_e8a1b6337b993043e339c7ee1edb766f26899aba5fe0e9a11899445ad3ab126c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.quote_raw.s_vol，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_46f934249194d0c4f5c8429d1662dc8cdeb66c1ef50b51fbfc94db2e3ce92638",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.quote_raw.b_vol，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_eff00b56d28ca1d2350df13ca5304716562350bf6796a23ee4aa2578d768d5fc",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.quote_raw.amount，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_079bfe8b40efbda64b0fcf1d81ae11dc076adb112ff8ff332f0ab000ab5deb1f",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.quote_full.s_vol，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_bb85cc95cc647fc6feefbea778ccb497afc026e373cb9f16608f897d10f58f09",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.quote_full.b_vol，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_ad91443aa9e7b8bc590785947ee6517b739f0bd6b24f824c7aba47f14b7073c2",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.quote_full.amount_wan，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_cfcde0d6c918ad08964951a17fa04b7c2951e7d13dc5f428159c4da97766c294",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.finance_info.gudongrenshu，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_654355a7a1de74bf246f8730434ececdad8dd087c87640cee90884f7a60fc331",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 tdx.b_vol，报告统计 198 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 10 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_147eca04a1ff36bbe5e66f6617a5d0fa16e933c4c72112607595e0fd6d5a8055",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.change_30k_bar_ref，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_5454a57a32fe5c929fe18f17b528fa276c252f76a0632279d35501d165c0a6a7",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.change_30k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_10d33b36b33f8d3e6c34890992e17cf1732509560a6b560dd974a756b674aef8",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.change_250k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_31786f18e6e4ca19d8a0478f5aca36b4d53e71f5e48264aaebb6bffeaea20006",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.amount_2d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_75aff8aba1426ff408dd5342179ddf850a94334a8e7dbcebc270857a4efe6a59",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.amount_1d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_b657ff18733ae01bfdb8689c1f9371316af8ab998c5f81a639a9d0319f10c702",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.amount，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_d81a3dd15089844e6ddaee45fd9014fe0e04e48b26ad26cf5f0aab4cb658761c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.unknown_2，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_e108a0dec279b51ecda9f675851f755a99414963b245aeffc8b474640039ea42",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.employee_count，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_f62de0b8b0844f436070012eff677490daed70b19438fccf927dc5754af45b2c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.change_ytd，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_d09062e3b70e8c8b94d0e5bf51a194c41ab6b9983ae83b1a97028c9784d8ecd0",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.change_60k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_fb743acc16089093931db069f10034c0eaffd0f5f44509e0ccc6127f8a9b37b2",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.change_60d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_9ce18606f70374d00f37f3ccaa321f5ef1e43ca8b400cf9ee4d9b9c5b87a0d93",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.change_20k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_46e848d870a0311594dd2f77f5cbb123c84c25e6836393d29c71f2b3d4f4dee1",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.change_20d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_7b60428b856ca7f6c8ded6886bc166f5d4de38c05d589fa57ef38c55a420d0e0",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.cash_reserve_wan，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_897be9db35ed1d8019e93b94cc13d2bb0b9fbc59eab17f2e1fc114521746ac0f",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.unknown_2，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_63404c5e34b87a1597c8bb8a0fe1091806a5b36b2f0503d4e43190703b5c6082",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.employee_count，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_870fb4bf8537549100f3fa0453a405fe01cb25fce683305295bd657b9be89c63",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_ytd，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_b80d40eb3f54d8953c20f72688b49328d151cf2df53eec73c703ef93488953b6",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_60k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_e3b1b2b950a1e1428cd967db30de2b14cc0922b76a22e8254df5e4ad24de67f8",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_60d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_c97ef76b94f0c41d94c8fc753818861851aae65ae92ffd5ab4e3e8186afa4ab2",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_30k_bar_ref，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_de29957194ed5dbfaaafd2358bd445fe419ae7557e92d0ebcdb78a54d4ec73d1",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_30k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_9c1a9e1b039e0b88fe392e587ee29de8584abedcab5b1ea7b6481753b062076c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_250k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_fd28506084344f30fc2ba1c18a21cb59b691d27cfd3316242d85c29e3b411736",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_20k_bar，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_43ddc233d73cd8e8138bcdc53602465fb79dd5c4cd024c22eb16ce1957acabee",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.change_20d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_682043799951a26e2a9ad610faa6c61bae4548279778dad1c6e5cc128cf9fe53",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.cash_reserve_wan，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_2a77c0145bda91727eb51afa7cdb3b10ea0fe10429bb50608e7952fb08a079b7",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.amount_2d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_18a7f1bd6b0fcac6c033ea83213f89c1631eb41cf0322dcfcf590fe2441b23c9",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.amount_1d，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_a58c98bec21395eaee4588807d4dba90e1c1d5532c5976a9c6cbcfb9612954d8",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.amount，报告统计 160 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_0045de435693726a681a4267e997abd7d4888e9b4af1bcafb0393cd0cf7cbace",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.main_net_buy_hands_1d，报告统计 159 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_531b1b0932505b5c33bfe29f2049cdab5386348fecf55d5530fd9e5670ffc04e",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat2.main_net_buy_amount_1d，报告统计 159 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_0e8e277a3578bf14291dd7ae168386b1ba3804ef69177c4462060f00f6a80da4",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.main_net_buy_hands_1d，报告统计 159 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_3b3e1a42031510527cb1c9bc208a9a477c3b73c228e7bd71fe96f367686c9cc0",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.main_net_buy_amount_1d，报告统计 159 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_0e13cf3ecfa5118fd04a8a795b0a0bd3c5fe98172faf352990c554eedddc97f3",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.stat.pre_receive_zj，报告统计 144 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_af84f4bad1ffbef559a519dbb6ae2ddffe1992418fcc9e44be6b18c06ae698c0",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.full.pre_receive_zj，报告统计 144 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "candidate_id": "cc1_1dd54bb7d2f901d219189d91861f3464e4c6e917a43cce423771ac9a28063dae",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T00:40:04+08:00",
+      "rationale": "该候选仅包含 robust_correlation方法线索，右端为 zhb.tipinfo.hg_amount_yi，报告统计 48 条配对；未提供字段定义、逐值等价或能区分候选解释的稳定公式。报告中 Ulist f63 的样本日期含 8 个目录日期，但来源日期见证只有 8 日；20261102,20261103 不得作为来源日期已确认的碰撞证据。同源 Push2 数值路径复核也没有证明该候选语义；相关性不能定案或证伪业务含义。本项记为证据不足，f63 继续未知；有新官方定义或可区分的来源内证据后再恢复复核。",
+      "evidence_refs": [
+        "collision_research_20261128/exploratory_with_context/20261128/round34_full_history/20261128_collision_report.json",
+        "research/20261129_ulist239_f63_push2_numeric_crosswalk.csv",
+        "research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv"
+      ],
+      "duplicate_of": null
+    }
+  ]
+}

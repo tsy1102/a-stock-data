@@ -1,13 +1,13 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-11-28",
+    "updated": "2026-11-29",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 230,
+      "aggregate_status_scope_unresolved": 229,
       "collector_output_container": 17,
       "conflict": 4,
       "disproved": 247,
@@ -29,9 +29,9 @@
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 6,
-      "unverified": 668,
-      "verified": 1956,
-      "verified_by_empirical_addendum": 330,
+      "unverified": 667,
+      "verified": 1957,
+      "verified_by_empirical_addendum": 331,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -17256,11 +17256,13 @@
       "status": "unverified",
       "source_statuses": {
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ",
+        "unit_incomplete"
       ]
     },
     {
@@ -50413,6 +50415,9 @@
     ],
     "global_helpers.market_stat_880005.raw_payload": [
       "TDX-eltdx"
+    ],
+    "f153": [
+      "东财-ulist239(np/get)"
     ]
   },
   "mappings": [
@@ -229624,14 +229629,14 @@
       "identity": "东财-ulist239(np/get)::f153",
       "path": "f153",
       "canonical": "f153",
-      "meaning": "",
-      "unit": "",
+      "meaning": "最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份、报告期末日期或公告披露日期）",
+      "unit": "季度序号",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
         "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -229641,8 +229646,24 @@
           "东财-ulist239(np/get)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261129-ulist239-f153-report-quarter-sequence"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261129_ulist239_f153_semantics.md",
+        "evidence_sha256": "74fb356ddd56d2f1ac9a779d15f416481e7ac66f80064abba9ec9e9083d35fb6",
+        "sample": {
+          "scope": "2026-11-05、11-06、11-09、11-10、11-17、11-18、11-27 七个 Ulist f297 日期见证通过的批次；每批 20 只股票；逐行比较 raw_ulist239::data.f153 与已验证 raw_push2::data.f62。Push2 f86 时间戳换算为 Asia/Shanghai 后须等于目录数据日。2026-11-04 的 20 条 Ulist 记录因无 f297 日期锚而排除。",
+          "comparison_count": 140,
+          "matched_count": 140,
+          "counterexample_count": 0,
+          "official_report_count": 1,
+          "excluded_count": 20,
+          "stock_count": 20
+        }
       },
       "reference_evidence": [
         {
@@ -229652,6 +229673,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+          "canonical": "f153",
+          "meaning": "最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份、报告期末日期或公告披露日期）",
+          "unit": "季度序号",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-ulist239-f153-report-quarter-sequence",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_ulist239_f153_semantics.md",
+          "evidence_sha256": "74fb356ddd56d2f1ac9a779d15f416481e7ac66f80064abba9ec9e9083d35fb6",
+          "metadata_change": {
+            "before": {
+              "canonical": "f153",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "f153",
+              "meaning": "最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份、报告期末日期或公告披露日期）",
+              "unit": "季度序号"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-05、11-06、11-09、11-10、11-17、11-18、11-27 七个 Ulist f297 日期见证通过的批次；每批 20 只股票；逐行比较 raw_ulist239::data.f153 与已验证 raw_push2::data.f62。Push2 f86 时间戳换算为 Asia/Shanghai 后须等于目录数据日。2026-11-04 的 20 条 Ulist 记录因无 f297 日期锚而排除。",
+            "comparison_count": 140,
+            "matched_count": 140,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 20,
+            "stock_count": 20
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -229667,7 +229722,51 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261129-ulist239-f153-report-quarter-sequence",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_ulist239_f153_semantics.json",
+          "evidence_file": "adjudications/20261129_ulist239_f153_semantics.md",
+          "evidence_sha256": "74fb356ddd56d2f1ac9a779d15f416481e7ac66f80064abba9ec9e9083d35fb6",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "f153",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f153",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "f153",
+              "meaning": "最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份、报告期末日期或公告披露日期）",
+              "unit": "季度序号"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "collect_ulist239 将东方财富 ulist.np/get 响应 diff 行原样保存在 stocks[证券代码].data，f153 是原始响应键。七个日期合格批次的 20 只股票样本中，Ulist f153 与注册表已 verified 的同提供方 stock/get::f62 逐值精确相等 140/140、无反例；两字段均为 3。Ulist f297 与 Push2 f86（按 Asia/Shanghai 转换）的逐记录日期锚均与目录数据日一致；2026-11-04 因缺少 Ulist f297 且元数据无 Ulist 来源日期而排除。Push2 f62 的已验证释义为最新已发布报告期季度序号；贵州茅台 600519 的 2026 年第三季度正式报告提供值 3 对应第三季度的外部核对。样本与前置锚共同支持 Ulist f153 的来源内语义；本决定不将两条接口路径合并，不创建 mappings，也不将季度序号用作来源行情观测日期。",
+          "sample": {
+            "scope": "2026-11-05、11-06、11-09、11-10、11-17、11-18、11-27 七个 Ulist f297 日期见证通过的批次；每批 20 只股票；逐行比较 raw_ulist239::data.f153 与已验证 raw_push2::data.f62。Push2 f86 时间戳换算为 Asia/Shanghai 后须等于目录数据日。2026-11-04 的 20 条 Ulist 记录因无 f297 日期锚而排除。",
+            "comparison_count": 140,
+            "matched_count": 140,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 20,
+            "stock_count": 20
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

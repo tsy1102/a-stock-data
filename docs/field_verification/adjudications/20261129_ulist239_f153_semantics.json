@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_ulist239_f153_semantics.md",
+  "evidence_sha256": "74fb356ddd56d2f1ac9a779d15f416481e7ac66f80064abba9ec9e9083d35fb6",
+  "decisions": [
+    {
+      "id": "20261129-ulist239-f153-report-quarter-sequence",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f153"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f153",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "f153",
+      "meaning": "最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份、报告期末日期或公告披露日期）",
+      "unit": "季度序号",
+      "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+      "rationale": "collect_ulist239 将东方财富 ulist.np/get 响应 diff 行原样保存在 stocks[证券代码].data，f153 是原始响应键。七个日期合格批次的 20 只股票样本中，Ulist f153 与注册表已 verified 的同提供方 stock/get::f62 逐值精确相等 140/140、无反例；两字段均为 3。Ulist f297 与 Push2 f86（按 Asia/Shanghai 转换）的逐记录日期锚均与目录数据日一致；2026-11-04 因缺少 Ulist f297 且元数据无 Ulist 来源日期而排除。Push2 f62 的已验证释义为最新已发布报告期季度序号；贵州茅台 600519 的 2026 年第三季度正式报告提供值 3 对应第三季度的外部核对。样本与前置锚共同支持 Ulist f153 的来源内语义；本决定不将两条接口路径合并，不创建 mappings，也不将季度序号用作来源行情观测日期。",
+      "sample": {
+        "scope": "2026-11-05、11-06、11-09、11-10、11-17、11-18、11-27 七个 Ulist f297 日期见证通过的批次；每批 20 只股票；逐行比较 raw_ulist239::data.f153 与已验证 raw_push2::data.f62。Push2 f86 时间戳换算为 Asia/Shanghai 后须等于目录数据日。2026-11-04 的 20 条 Ulist 记录因无 f297 日期锚而排除。",
+        "comparison_count": 140,
+        "matched_count": 140,
+        "counterexample_count": 0,
+        "official_report_count": 1,
+        "excluded_count": 20,
+        "stock_count": 20
+      }
+    }
+  ]
+}

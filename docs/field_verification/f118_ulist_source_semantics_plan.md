@@ -1,6 +1,6 @@
 # ulist239 `f107` / `f118` 逐来源核验计划
 
-> 状态：待补足上游有效日期样本与契约证据。本文厘清审查对象和证据门槛；不代表语义已经确认。
+> 状态（2026-11-29）：已取得 7 个 Ulist 日期合格批次的 140 组样本；`f107=f118` 关系复现，但仅观察到值 `5`，且现有锚语义仍依赖该关系，尚不能解释编码。`f107` 与 `f118` 继续保持逐源 `unverified`。最新证据见[同源接口交叉路径审计](research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv)和[轮动第 34 轮](research/20261129_unknown_field_rotation_round34.md)。
 
 ## 当前事实
 
@@ -14,6 +14,12 @@
 | `东财-ulist239(np/get)::f118` | 空 / 空 | `unverified` | `aggregate_status_scope_unresolved` |
 
 `docs/unknown_fields.md` 仍把后两条作为待核项。当前全局 `fields` 聚合记录从 push2 路径继承了 verified 汇总状态；这不能替代 `source_fields` 逐路径证据。旧 `AGENTS.md` 所称“`{2,5}` 枚举及语义待 pin”混合了身份映射、字段含义和样本时间状态，且引用脚本/计划文件不存在，不能继续作为现行事实。
+
+## 2026-11-29 日期合格批次复核
+
+7 个日期合格的 20 股批次中，Ulist `f107` 与 Push2 `f118` 为 **140/140** 精确相等，但两者都只观测到数值 `5`。该结果更新了“缺少有效日期样本”的历史状态，却没有给出枚举 `5` 的官方释义，也不能区分“市场标志”“板块状态”或其他编码候选；Push2 `f118` 当前释义又是沿用这条字段关系，因此不能把它当作独立语义锚。不得据此把 `f107` 或 `f118` 的 Ulist 路径写为已验证。逐行值和来源日期见[交叉路径样本 CSV](research/20261129_eastmoney_ulist239_verified_path_crosswalk_samples.csv)。
+
+2026-11-04 的 Ulist 响应不含 `f297`，元数据也未记录 Ulist 来源日期。该批不满足逐源日期见证，未计入 140 组比较。`f153` 与 Push2 `f62` 的相等值用于另一项有独立已验证语义锚的字段裁决，见[Ulist `f153` 来源内释义](adjudications/20261129_ulist239_f153_semantics.md)；该结论不外推至 `f107`/`f118`。
 
 ## 2026-10-22 本地归档样本复核
 

@@ -435,6 +435,13 @@
     },
     {
       "source": "东财-ulist239(np/get)",
+      "code": "f153",
+      "class": "periodic_or_event",
+      "reason": "记录最新已发布报告期的季度序号，不含年份或报告期末日期；随定期报告披露和来源刷新发生变化。",
+      "registry_status": "verified"
+    },
+    {
+      "source": "东财-ulist239(np/get)",
       "code": "f13",
       "class": "static_reference",
       "registry_status": "verified",

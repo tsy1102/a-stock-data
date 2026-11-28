@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 204 个 code；聚合定义不完整 141 个 code；疑似合并文本 827 条逐源记录。
+> 聚合歧义 204 个 code；聚合定义不完整 141 个 code；疑似合并文本 829 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3302,12 +3302,12 @@
 
 ### `vol_ratio` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `vol_ratio` | tdx_get_quote_full.vol_ratio | 统一行情包装层从 Tencent 槽位透传的量比值；当前 TDX 快照模型不含该字段。其它来源的同名字段按其完整路径独立处理。 | — | `disproved` |
-| 市场源(market_sources) · `vol_ratio` | — | — | — | `unverified` |
+| 市场源(market_sources) · `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | 比值（无量纲；公式未公开） | `verified` |
 | 开盘啦(kpl) · `vol_ratio` | vol_ratio | 量比 | — | `unverified` |
 
 ### `volume` — ambiguous
@@ -4040,6 +4040,7 @@
 | 市场源(market_sources) | `col_06` | kpl_sector_main_net | 开盘啦精选板块主力净额的原始列别名；在该接口中为响应数组 row[6]，并逐值映射到同记录 main_inflow。底层金额单位未确认。 | `verified` |
 | 市场源(market_sources) | `col_07` | kpl_sector_main_buy | 开盘啦精选板块主力买入项的原始列别名；在该接口中为响应数组 row[7]，逐值映射到同记录 main_buy。单位未确认。 | `verified` |
 | 市场源(market_sources) | `col_08` | kpl_sector_main_sell | 开盘啦精选板块主力卖出项的原始列别名；在该接口中为响应数组 row[8]，逐值映射到同记录 main_sell。单位未确认。 | `verified` |
+| 市场源(market_sources) | `col_09` | kpl_sector_volume_ratio | 开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `col_14` | kpl_sector_institution_position_change_amount | 开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。 | `verified` |
 | 市场源(market_sources) | `dates` | plate_rotation_matrix_date_axis | 短线侠板块轮动矩阵列头的日期标签序列（YYYY-MM-DD），按最新至较早排列；plates[*].cells[i] 对应 dates[i]。只描述该矩阵各列标注的日期，不代表运行自然日或采集目录目标日，也不为同一 market_sources 文件中的其他接口提供来源数据日。 | `verified` |
 | 市场源(market_sources) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
@@ -4076,6 +4077,7 @@
 | 市场源(market_sources) | `up_open_num` | cls_market_failed_seal_stock_count | 财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。 | `verified` |
 | 市场源(market_sources) | `up_ratio` | cls_market_seal_rate_pct | 财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。 | `verified` |
 | 市场源(market_sources) | `up_ratio_num` | cls_market_limit_up_stock_count | 财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。 | `verified` |
+| 市场源(market_sources) | `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `zt` | kpl_rise_fall_limit_up_stock_count | KPL RiseFallAnalysis 的市场当日涨停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][0]。与同批 MoodNumCount 计数及项目涨停明细行数 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `zt_natural` | kpl_rise_fall_natural_limit_up_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“自然涨停（非一字板）”类别的股票数；不定义类别的服务端筛选算法。 | `verified` |
 | 开盘啦(kpl) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |

@@ -223,6 +223,8 @@ def get_kpl_plate_strength(
       [0]=板块代码 [1]=名称 [2]=强度 [3]=涨幅 [4]=涨速 [5]=成交额 [6]=主力净额
       [7]=主买 [8]=主卖 [9]=量比 [10]=流通值 [12]=300万大单净额 [13]=总市值
       [14]=机构增仓 [15]=今PE [16]=明PE
+    [9] 的来源内语义及未公开的公式边界见
+    docs/field_verification/adjudications/20261128_kpl_plate_vol_ratio_semantics.md。
     date: 可选目标数据日（YYYY-MM-DD）；非交易时间显式传入，避免依赖接口默认日期。
     """
     p = _base()

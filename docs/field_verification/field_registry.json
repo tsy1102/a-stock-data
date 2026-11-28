@@ -23,16 +23,16 @@
       "project_derived_capture_output": 30,
       "reference_scope_reconciled": 3,
       "reference_status_conflict": 1,
-      "reference_status_missing": 22,
+      "reference_status_missing": 20,
       "registry_status_only_single_source": 331,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 106,
       "status_conflict": 4,
       "status_missing": 41,
       "unresolved": 6,
-      "unverified": 687,
-      "verified": 1941,
-      "verified_by_empirical_addendum": 315,
+      "unverified": 685,
+      "verified": 1943,
+      "verified_by_empirical_addendum": 317,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 724
@@ -12052,20 +12052,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验",
+      "canonical": "kpl_sector_volume_ratio",
+      "meaning": "开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+      "unit": "比值（无量纲；公式未公开）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "col_10",
@@ -42540,7 +42537,7 @@
       "source_statuses": {
         "Levistock历史未归属": "unverified",
         "TDX(双命名源)": "disproved",
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "unverified"
       },
       "aggregation_status": "ambiguous",
@@ -42550,6 +42547,7 @@
         "meaning_differs",
         "meaning_incomplete",
         "source_statuses_differ",
+        "unit_differs",
         "unit_incomplete"
       ]
     },
@@ -50344,6 +50342,9 @@
       "市场源(market_sources)"
     ],
     "kpl_market_fall_stock_count": [
+      "市场源(market_sources)"
+    ],
+    "kpl_sector_volume_ratio": [
       "市场源(market_sources)"
     ]
   },
@@ -279542,21 +279543,76 @@
       "code": "col_09",
       "identity": "市场源(market_sources)::col_09",
       "path": "col_09",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "canonical": "kpl_sector_volume_ratio",
+      "meaning": "开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+      "unit": "比值（无量纲；公式未公开）",
+      "section": "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验",
+      "sections": [
+        "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-market-sources-kpl-plate-col09-vol-ratio-alias"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.md",
+        "evidence_sha256": "b0f9a334fba293d0a2ffccbe57064287b136c8c089f7528b52905957587d75bf",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个含 kpl_plate_strength 行的保留 raw_market_sources.json 批次；比较每条归一化 vol_ratio、raw_columns.col_09 与同一原始数组 __raw_row__[9]。另有 1 个保留目录无精选板块行而排除。接口未登记 as_of_date，批次只用于路径和同响应别名审计，不作为独立来源交易日。",
+          "comparison_count": 500,
+          "matched_count": 500,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 1,
+          "stock_count": 127
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验",
+          "canonical": "kpl_sector_volume_ratio",
+          "meaning": "开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+          "unit": "比值（无量纲；公式未公开）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-28",
+          "status": "verified",
+          "adjudication_id": "20261128-market-sources-kpl-plate-col09-vol-ratio-alias",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.md",
+          "evidence_sha256": "b0f9a334fba293d0a2ffccbe57064287b136c8c089f7528b52905957587d75bf",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_volume_ratio",
+              "meaning": "开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+              "unit": "比值（无量纲；公式未公开）"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个含 kpl_plate_strength 行的保留 raw_market_sources.json 批次；比较每条归一化 vol_ratio、raw_columns.col_09 与同一原始数组 __raw_row__[9]。另有 1 个保留目录无精选板块行而排除。接口未登记 as_of_date，批次只用于路径和同响应别名审计，不作为独立来源交易日。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "stock_count": 127
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -279564,6 +279620,50 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_plate_strength.[*].raw_columns.col_09"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261128-market-sources-kpl-plate-col09-vol-ratio-alias",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.json",
+          "evidence_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.md",
+          "evidence_sha256": "b0f9a334fba293d0a2ffccbe57064287b136c8c089f7528b52905957587d75bf",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_volume_ratio",
+              "meaning": "开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+              "unit": "比值（无量纲；公式未公开）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "公开 KPL 接口逆向资料将精选板块 RealRankingInfo / ZhiShuRanking / ZSType=7 样例的零基第 9 列标为量比；w44 / 5.23.0.4 抓包样例亦在该位置给出 2.42 并标注量比。同仓库客户端将同接口 r[9] 命名为 vol_ratio。本项目适配器将 row[9] 写入 vol_ratio，并将同一位置另存为 raw_columns.col_09。保留期 25 个非空批次的 500 行均验证 col_09 与 __raw_row__[9] 及归一化字段完全相等。官方 KPL 页面未能直接确认字段标签；此决定只登记同一响应中的原始列别名，不建立跨源 mappings，也不将无来源日期的采集批次用于行情碰撞。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个含 kpl_plate_strength 行的保留 raw_market_sources.json 批次；比较每条归一化 vol_ratio、raw_columns.col_09 与同一原始数组 __raw_row__[9]。另有 1 个保留目录无精选板块行而排除。接口未登记 as_of_date，批次只用于路径和同响应别名审计，不作为独立来源交易日。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "stock_count": 127
+          }
         }
       ]
     },
@@ -286714,21 +286814,76 @@
       "code": "vol_ratio",
       "identity": "市场源(market_sources)::vol_ratio",
       "path": "vol_ratio",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "canonical": "kpl_sector_volume_ratio",
+      "meaning": "开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+      "unit": "比值（无量纲；公式未公开）",
+      "section": "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验",
+      "sections": [
+        "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261128-market-sources-kpl-plate-vol-ratio"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.md",
+        "evidence_sha256": "b0f9a334fba293d0a2ffccbe57064287b136c8c089f7528b52905957587d75bf",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个含 kpl_plate_strength 行的保留 raw_market_sources.json 批次；比较每条归一化 vol_ratio、raw_columns.col_09 与同一原始数组 __raw_row__[9]。另有 1 个保留目录无精选板块行而排除。接口未登记 as_of_date，批次只用于路径和同响应别名审计，不作为独立来源交易日。",
+          "comparison_count": 500,
+          "matched_count": 500,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 1,
+          "stock_count": 127
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-28 KPL 精选板块 vol_ratio 来源内语义核验",
+          "canonical": "kpl_sector_volume_ratio",
+          "meaning": "开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+          "unit": "比值（无量纲；公式未公开）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-28",
+          "status": "verified",
+          "adjudication_id": "20261128-market-sources-kpl-plate-vol-ratio",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.md",
+          "evidence_sha256": "b0f9a334fba293d0a2ffccbe57064287b136c8c089f7528b52905957587d75bf",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_volume_ratio",
+              "meaning": "开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+              "unit": "比值（无量纲；公式未公开）"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个含 kpl_plate_strength 行的保留 raw_market_sources.json 批次；比较每条归一化 vol_ratio、raw_columns.col_09 与同一原始数组 __raw_row__[9]。另有 1 个保留目录无精选板块行而排除。接口未登记 as_of_date，批次只用于路径和同响应别名审计，不作为独立来源交易日。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "stock_count": 127
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -286736,6 +286891,50 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_plate_strength.[*].vol_ratio"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261128-market-sources-kpl-plate-vol-ratio",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.json",
+          "evidence_file": "adjudications/20261128_kpl_plate_vol_ratio_semantics.md",
+          "evidence_sha256": "b0f9a334fba293d0a2ffccbe57064287b136c8c089f7528b52905957587d75bf",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_sector_volume_ratio",
+              "meaning": "开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。",
+              "unit": "比值（无量纲；公式未公开）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "公开 KPL 接口逆向资料将精选板块 RealRankingInfo / ZhiShuRanking / ZSType=7 样例的零基第 9 列标为量比；w44 / 5.23.0.4 抓包样例亦在该位置给出 2.42 并标注量比。同仓库客户端将同接口 r[9] 命名为 vol_ratio。本项目适配器使用相同接口参数并将 row[9] 映射到 vol_ratio；保留期 25 个非空批次的 500 行均与同响应 raw_columns.col_09 和 __raw_row__[9] 完全相等。公开逆向资料不是官方 API 合同，且 Chrome 直访开盘啦官方文章时页面无数据并自动跳回首页，官网首页也没有该榜单字段表，因此结论只登记来源内字段标签/角色，不声称官方定义、公式、刷新口径或数据日期。本决定不建立跨源 mappings。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 25 个含 kpl_plate_strength 行的保留 raw_market_sources.json 批次；比较每条归一化 vol_ratio、raw_columns.col_09 与同一原始数组 __raw_row__[9]。另有 1 个保留目录无精选板块行而排除。接口未登记 as_of_date，批次只用于路径和同响应别名审计，不作为独立来源交易日。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "stock_count": 127
+          }
         }
       ]
     },

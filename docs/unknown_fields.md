@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2873；日常来源路径 2729：unverified 567、candidate 0、conflict 5、disproved 240；历史来源路径 144。
+> 注册字段路径 2873；日常来源路径 2729：unverified 565、candidate 0、conflict 5、disproved 240；历史来源路径 144。
 > 另有 139 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 451 |
+| 含义栏为空/占位 | 449 |
 | 含义栏有文本（仍未验证） | 116 |
 
 ### 历史状态证据的解析结果
@@ -24,7 +24,7 @@
 |:--|--:|:--|
 | `aggregate_status_scope_unresolved` | 197 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
-| `reference_status_missing` | 22 | 按注册表原始状态判定代码保留 |
+| `reference_status_missing` | 20 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 250 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 41 | 缺少可用的历史状态记录 |
 
@@ -42,7 +42,7 @@
 
 _无记录。_
 
-## 三、待破解字段（567）
+## 三、待破解字段（565）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -321,7 +321,6 @@ _无记录。_
 | 市场源(market_sources) | `big_order_300w_net` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `circulation_value` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `col_04` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
-| 市场源(market_sources) | `col_09` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `col_10` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `col_11` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `col_12` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
@@ -391,7 +390,6 @@ _无记录。_
 | 市场源(market_sources) | `up_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `up_open_ratio` | up_open_ratio | 高开率 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.2 财联社市场情绪（market_emotion_cls）🆕 |
 | 市场源(market_sources) | `value` | value | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记） |
-| 市场源(market_sources) | `vol_ratio` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `zt_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `zt_time` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `Ad_x` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |

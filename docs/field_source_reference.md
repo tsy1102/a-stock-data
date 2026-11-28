@@ -5398,6 +5398,8 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 | change / change_pct | 派生：涨跌额 / 涨跌幅 |
 | sum_buy_vol / sum_sell_vol | 派生：五档买卖量合计 |
 
+当前项目 `get_snapshots` 的盘口量分别登记为买档 `quote_snapshot.buy_levels[].volume` 与卖档 `quote_snapshot.sell_levels[].volume`；该接口各返回一档，即买一与卖一，`QuoteLevel.volume` 为对应档位的挂单量、单位手。这两条快照路径与独立逐笔模型 `TradeTick.volume` 不合并为裸 `volume`。
+
 #### 12.13.2 财务批量（get_finance_batch，0x0010）文档确认
 
 | 字段 | 含义 | 单位 |
@@ -5590,7 +5592,7 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 | adjust_mode_raw | 复权模式原始值 | - |
 | adjust_mode | 复权模式(none/qfq/hfq) | K线OHLC字段见 §12.13.5 |
 
-**E. 逐笔成交（TradeTick，19 字段）**
+**E. 逐笔成交（TradeTick，19 字段；volume 属性单独说明）**
 
 | eltdx token | 中文名 | 语义/破解(黄金锚对撞) |
 |:---|:---|:---|
@@ -5601,7 +5603,6 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 | trade_datetime | 成交时间 | - |
 | price | 成交价 | - |
 | price_milli | 成交价(毫) | - |
-| volume | 成交量(手) | - |
 | order_count | 委托笔数 | - |
 | status_raw | 状态原始值 | - |
 | side | 买卖方向(buy/sell/neutral) | - |
@@ -5613,6 +5614,8 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 | event_kind | 事件类型 | - |
 | auction_matched_volume | 竞价撮合量 | - |
 | auction_unmatched_signed_volume | 竞价未匹配量(带符号) | - |
+
+E 表 TradeTick 模型的原始数量属性完整路径为 `TradeTick.volume`；该属性与 `quote_snapshot` 中买一、卖一档位量是不同的返回模型字段。
 
 **F. 集合竞价（AuctionSeries / AuctionPoint，竞价点 13 字段）**
 

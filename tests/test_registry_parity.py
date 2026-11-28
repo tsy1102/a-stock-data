@@ -890,7 +890,13 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-11-27 ELTDX metadata review adds category and sort_by; rank is
     # already included in the historical baseline.
     # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
-    assert len(pairs) == 270
+    # The 2026-11-28 volume-path review adds three exact QuoteLevel/TradeTick paths.
+    assert len(pairs) == 273
+    assert {
+        ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
+        ("TDX-eltdx(适配层)", "quote_snapshot.sell_levels[].volume"),
+        ("TDX-eltdx(适配层)", "TradeTick.volume"),
+    } <= pairs
     assert {
         ("沪深交易所", code)
         for code in (

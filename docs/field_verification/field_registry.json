@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 239,
+      "aggregate_status_scope_unresolved": 238,
       "collector_output_container": 15,
       "conflict": 5,
-      "disproved": 239,
+      "disproved": 240,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -26,18 +26,18 @@
       "reference_status_missing": 26,
       "registry_status_only_single_source": 332,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 105,
+      "retired_legacy_path": 106,
       "status_conflict": 4,
       "status_missing": 42,
       "unresolved": 6,
-      "unverified": 696,
-      "verified": 1930,
+      "unverified": 695,
+      "verified": 1933,
       "verified_by_empirical_addendum": 307,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 721
+      "verified_by_source_contract": 724
     },
-    "updated_at": "2026-11-19"
+    "updated_at": "2026-11-28"
   },
   "sources": [
     {
@@ -4931,6 +4931,24 @@
       "status": "verified",
       "source_statuses": {
         "TDX(双命名源)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "TradeTick.volume",
+      "source": "TDX-eltdx(适配层)",
+      "sources": [
+        "TDX-eltdx(适配层)"
+      ],
+      "section": "source contract: ELTDX v3.3.2 TradeTick 客户端返回模型契约（不等同原生 TDX 线协议字段定义） · client.trades.today / history / all_today / all_history -> TradePage.ticks[].TradeTick.volume#docs/METHOD_REFERENCE.md §成交明细：TradeTick.volume、status=8 分类及 trade_amount_yuan 公式 @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+      "canonical": "trade_tick_volume",
+      "meaning": "ELTDX TradeTick 模型中的原始数量属性；真实成交记录中表示成交量，竞价快照记录中不赋予竞价成交量语义。当前项目采集器未采集 TradeTick。",
+      "unit": "真实成交：手；status_raw=8 竞价快照：不解释",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -34081,6 +34099,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "quote_snapshot.buy_levels[].volume",
+      "source": "TDX-eltdx(适配层)",
+      "sources": [
+        "TDX-eltdx(适配层)"
+      ],
+      "section": "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels[].volume -> project quote_snapshot.buy_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+      "canonical": "buy1_vol",
+      "meaning": "ELTDX 行情快照中的买一档盘口挂单量。",
+      "unit": "手",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "quote_snapshot.code",
       "source": "TDX-eltdx(适配层)",
       "sources": [
@@ -34325,6 +34361,24 @@
       "meaning": "卖盘档位",
       "unit": "-",
       "status_raw": "✅",
+      "status": "verified",
+      "source_statuses": {
+        "TDX-eltdx(适配层)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "quote_snapshot.sell_levels[].volume",
+      "source": "TDX-eltdx(适配层)",
+      "sources": [
+        "TDX-eltdx(适配层)"
+      ],
+      "section": "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.sell_levels[].volume -> project quote_snapshot.sell_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+      "canonical": "sell1_vol",
+      "meaning": "ELTDX 行情快照中的卖一档盘口挂单量。",
+      "unit": "手",
+      "status_raw": "",
       "status": "verified",
       "source_statuses": {
         "TDX-eltdx(适配层)": "verified"
@@ -42524,7 +42578,7 @@
         "FTShare REST": "verified",
         "Levistock历史未归属": "unverified",
         "TDX(双命名源)": "verified",
-        "TDX-eltdx(适配层)": "unverified",
+        "TDX-eltdx(适配层)": "disproved",
         "同花顺-fuyao": "disproved"
       },
       "aggregation_status": "ambiguous",
@@ -47008,8 +47062,7 @@
     ],
     "volume": [
       "AxData",
-      "FTShare REST",
-      "TDX-eltdx"
+      "FTShare REST"
     ],
     "current_volume": [
       "AxData"
@@ -50258,6 +50311,15 @@
     ],
     "close_price": [
       "同花顺-fuyao"
+    ],
+    "buy1_vol": [
+      "TDX-eltdx"
+    ],
+    "sell1_vol": [
+      "TDX-eltdx"
+    ],
+    "trade_tick_volume": [
+      "TDX-eltdx"
     ]
   },
   "mappings": [
@@ -139350,19 +139412,22 @@
       "code": "volume",
       "identity": "TDX-eltdx(适配层)::volume",
       "path": "volume",
-      "canonical": "volume",
-      "meaning": "",
+      "canonical": "",
+      "meaning": "已退役的歧义裸路径，不能唯一指向一个字段。当前快照路径已拆分为 quote_snapshot.buy_levels[].volume、quote_snapshot.sell_levels[].volume；TradeTick.volume 是未由本项目采集的独立客户端模型字段。只退役旧裸身份，不否定这些精确路径。",
       "unit": "",
-      "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+      "section": "docs/field_verification/adjudications/20261128_eltdx_volume_paths.md",
       "sections": [
-        "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        "docs/field_verification/adjudications/20261128_eltdx_volume_paths.md"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "eltdx-volume-20261128",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261128_eltdx_volume_paths.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "同花顺-fuyao",
           "TDX(双命名源)",
@@ -139370,7 +139435,7 @@
           "Levistock历史未归属"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -139398,6 +139463,79 @@
         "meaning": "",
         "unit": "",
         "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "volume",
+        "meaning": "",
+        "unit": "",
+        "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+        "sections": [
+          "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "TDX(双命名源)",
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）",
+            "canonical": "volume",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "volume",
+          "sources": [
+            "同花顺-fuyao",
+            "TDX(双命名源)",
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "volume",
+          "meaning": "",
+          "unit": "",
+          "section": "12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "eltdx-volume-20261128",
+        "decision": "disproved",
+        "decision_date": "2026-11-28",
+        "decision_note": "docs/field_verification/adjudications/20261128_eltdx_volume_paths.md",
+        "reason": "保留期 26 个 raw_eltdx 批次中，20 只股票的 1,040 个档位量均位于买一/卖一完整路径，无裸根 volume 或 TradeTick 输出；固定版客户端文档区分 QuoteLevel 与 TradeTick 两类模型字段。因此只退役无法确定归属的旧裸路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261128_eltdx_volume_paths.md",
+          "docs/field_verification/adjudications/20261128_eltdx_volume_paths_source_contract.json",
+          "docs/field_verification/research/20261128_eltdx_quote_level_volume_path_audit.csv",
+          "docs/field_verification/research/20261128_eltdx_quote_level_volume_path_manifest.csv",
+          "docs/field_verification/adjudications/20261115_eltdx_unqualified_helper_paths.md",
+          "docs/field_source_reference.md",
+          "scripts/capture_tcp_collectors.py",
+          "core/eltdx_adapter.py",
+          "requirements.txt"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 26,
+        "raw_file_count": 26,
+        "structured_evidence": "docs/field_verification/research/20261128_eltdx_quote_level_volume_path_audit.csv"
       }
     },
     {
@@ -316391,6 +316529,306 @@
             "path": "getYesterdayZTPool response.data.pool[*].zs -> get_yesterday_limit_pool() -> raw_push2ex.yesterday_limit_pool[*].speed",
             "locator": "stock_common/sc_datasource/_pools.py:327; research/20261127_push2ex_runtime_alias_mapping.md",
             "url": "https://push2ex.eastmoney.com/getYesterdayZTPool"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX-eltdx(适配层)",
+      "code": "quote_snapshot.buy_levels[].volume",
+      "identity": "TDX-eltdx(适配层)::quote_snapshot.buy_levels[].volume",
+      "path": "quote_snapshot.buy_levels[].volume",
+      "canonical": "buy1_vol",
+      "meaning": "ELTDX 行情快照中的买一档盘口挂单量。",
+      "unit": "手",
+      "section": "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels[].volume -> project quote_snapshot.buy_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+      "sections": [
+        "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels[].volume -> project quote_snapshot.buy_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "eltdx-quote-buy-level-volume-20261128"
+        ],
+        "source_contract_adjudication_ids": [
+          "eltdx-quote-buy-level-volume-20261128"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels[].volume -> project quote_snapshot.buy_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+          "canonical": "buy1_vol",
+          "meaning": "ELTDX 行情快照中的买一档盘口挂单量。",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-28：eltdx-quote-buy-level-volume-20261128",
+          "status": "verified",
+          "adjudication_id": "eltdx-quote-buy-level-volume-20261128",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+            "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels[].volume -> project quote_snapshot.buy_levels[].volume",
+            "locator": "docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "buy1_vol",
+              "meaning": "ELTDX 行情快照中的买一档盘口挂单量。",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "eltdx-quote-buy-level-volume-20261128",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_eltdx_volume_paths_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "buy1_vol",
+              "meaning": "ELTDX 行情快照中的买一档盘口挂单量。",
+              "unit": "手"
+            }
+          },
+          "rationale": "项目 collect_eltdx 将 client.quotes.get_snapshots 返回的 QuoteSnapshot 原样序列化到 quote_snapshot；保留期 26 批、520 条股票记录均有该买盘档位路径，数值均为非负数。ELTDX v3.3.2 批量快照契约说明 get_snapshots 只返回买一/卖一一档，并明确定义 QuoteLevel.volume 为档位挂单量、单位手。该裁决仅确认此完整 ELTDX 适配层路径，不把同批 TDX 数值相等当作跨源等价证据，也不把目录日期当作来源实际日期。",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+            "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.buy_levels[].volume -> project quote_snapshot.buy_levels[].volume",
+            "locator": "docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX-eltdx(适配层)",
+      "code": "quote_snapshot.sell_levels[].volume",
+      "identity": "TDX-eltdx(适配层)::quote_snapshot.sell_levels[].volume",
+      "path": "quote_snapshot.sell_levels[].volume",
+      "canonical": "sell1_vol",
+      "meaning": "ELTDX 行情快照中的卖一档盘口挂单量。",
+      "unit": "手",
+      "section": "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.sell_levels[].volume -> project quote_snapshot.sell_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+      "sections": [
+        "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.sell_levels[].volume -> project quote_snapshot.sell_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "eltdx-quote-sell-level-volume-20261128"
+        ],
+        "source_contract_adjudication_ids": [
+          "eltdx-quote-sell-level-volume-20261128"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义） · client.quotes.get_snapshots(codes) -> QuoteSnapshot.sell_levels[].volume -> project quote_snapshot.sell_levels[].volume#docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+          "canonical": "sell1_vol",
+          "meaning": "ELTDX 行情快照中的卖一档盘口挂单量。",
+          "unit": "手",
+          "status_raw": "人工核验上游契约 2026-11-28：eltdx-quote-sell-level-volume-20261128",
+          "status": "verified",
+          "adjudication_id": "eltdx-quote-sell-level-volume-20261128",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+            "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.sell_levels[].volume -> project quote_snapshot.sell_levels[].volume",
+            "locator": "docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "sell1_vol",
+              "meaning": "ELTDX 行情快照中的卖一档盘口挂单量。",
+              "unit": "手"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "eltdx-quote-sell-level-volume-20261128",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_eltdx_volume_paths_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "sell1_vol",
+              "meaning": "ELTDX 行情快照中的卖一档盘口挂单量。",
+              "unit": "手"
+            }
+          },
+          "rationale": "项目 collect_eltdx 将 client.quotes.get_snapshots 返回的 QuoteSnapshot 原样序列化到 quote_snapshot；保留期 26 批、520 条股票记录均有该卖盘档位路径，数值均为非负数。ELTDX v3.3.2 批量快照契约说明 get_snapshots 只返回买一/卖一一档，并明确定义 QuoteLevel.volume 为档位挂单量、单位手。该裁决仅确认此完整 ELTDX 适配层路径，不把同批 TDX 数值相等当作跨源等价证据，也不把目录日期当作来源实际日期。",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 批量行情快照与 QuoteLevel 客户端模型契约（不等同原生 TDX 线协议字段定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+            "path": "client.quotes.get_snapshots(codes) -> QuoteSnapshot.sell_levels[].volume -> project quote_snapshot.sell_levels[].volume",
+            "locator": "docs/methods/7709-批量快照.md §作用、§真实返回样本及 §解析字段：QuoteLevel.volume",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E6%89%B9%E9%87%8F%E5%BF%AB%E7%85%A7.md"
+          }
+        }
+      ]
+    },
+    {
+      "source": "TDX-eltdx(适配层)",
+      "code": "TradeTick.volume",
+      "identity": "TDX-eltdx(适配层)::TradeTick.volume",
+      "path": "TradeTick.volume",
+      "canonical": "trade_tick_volume",
+      "meaning": "ELTDX TradeTick 模型中的原始数量属性；真实成交记录中表示成交量，竞价快照记录中不赋予竞价成交量语义。当前项目采集器未采集 TradeTick。",
+      "unit": "真实成交：手；status_raw=8 竞价快照：不解释",
+      "section": "source contract: ELTDX v3.3.2 TradeTick 客户端返回模型契约（不等同原生 TDX 线协议字段定义） · client.trades.today / history / all_today / all_history -> TradePage.ticks[].TradeTick.volume#docs/METHOD_REFERENCE.md §成交明细：TradeTick.volume、status=8 分类及 trade_amount_yuan 公式 @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+      "sections": [
+        "source contract: ELTDX v3.3.2 TradeTick 客户端返回模型契约（不等同原生 TDX 线协议字段定义） · client.trades.today / history / all_today / all_history -> TradePage.ticks[].TradeTick.volume#docs/METHOD_REFERENCE.md §成交明细：TradeTick.volume、status=8 分类及 trade_amount_yuan 公式 @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "eltdx-trade-tick-volume-20261128"
+        ],
+        "source_contract_adjudication_ids": [
+          "eltdx-trade-tick-volume-20261128"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: ELTDX v3.3.2 TradeTick 客户端返回模型契约（不等同原生 TDX 线协议字段定义） · client.trades.today / history / all_today / all_history -> TradePage.ticks[].TradeTick.volume#docs/METHOD_REFERENCE.md §成交明细：TradeTick.volume、status=8 分类及 trade_amount_yuan 公式 @ eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+          "canonical": "trade_tick_volume",
+          "meaning": "ELTDX TradeTick 模型中的原始数量属性；真实成交记录中表示成交量，竞价快照记录中不赋予竞价成交量语义。当前项目采集器未采集 TradeTick。",
+          "unit": "真实成交：手；status_raw=8 竞价快照：不解释",
+          "status_raw": "人工核验上游契约 2026-11-28：eltdx-trade-tick-volume-20261128",
+          "status": "verified",
+          "adjudication_id": "eltdx-trade-tick-volume-20261128",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 TradeTick 客户端返回模型契约（不等同原生 TDX 线协议字段定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+            "path": "client.trades.today / history / all_today / all_history -> TradePage.ticks[].TradeTick.volume",
+            "locator": "docs/METHOD_REFERENCE.md §成交明细：TradeTick.volume、status=8 分类及 trade_amount_yuan 公式",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/METHOD_REFERENCE.md"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "trade_tick_volume",
+              "meaning": "ELTDX TradeTick 模型中的原始数量属性；真实成交记录中表示成交量，竞价快照记录中不赋予竞价成交量语义。当前项目采集器未采集 TradeTick。",
+              "unit": "真实成交：手；status_raw=8 竞价快照：不解释"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "eltdx-trade-tick-volume-20261128",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-11-28",
+          "decision_file": "adjudications/20261128_eltdx_volume_paths_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "trade_tick_volume",
+              "meaning": "ELTDX TradeTick 模型中的原始数量属性；真实成交记录中表示成交量，竞价快照记录中不赋予竞价成交量语义。当前项目采集器未采集 TradeTick。",
+              "unit": "真实成交：手；status_raw=8 竞价快照：不解释"
+            }
+          },
+          "rationale": "ELTDX v3.3.2 方法参考将 TradeTick.volume 定义为原始数量字段，区分真实成交与 status=8 集合竞价快照，并限定 trade_amount_yuan=price*volume*100 只对真实成交适用。项目保留期 26 份 raw_eltdx 均未包含 TradeTick payload，collect_eltdx 当前也不调用 trades/auctions；因此这是已锁定版本的客户端模型契约登记，不宣称当前项目采集该字段、不推断 status=8 数量含义，也不声称原生 TDX wire 定义或跨源映射。",
+          "source_contract": {
+            "authority": "ELTDX v3.3.2 TradeTick 客户端返回模型契约（不等同原生 TDX 线协议字段定义）",
+            "revision": "eltdx==3.3.2（requirements.txt 固定版本；文档于 2026-11-28 核验）",
+            "path": "client.trades.today / history / all_today / all_history -> TradePage.ticks[].TradeTick.volume",
+            "locator": "docs/METHOD_REFERENCE.md §成交明细：TradeTick.volume、status=8 分类及 trade_amount_yuan 公式",
+            "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/METHOD_REFERENCE.md"
           }
         }
       ]

@@ -184,6 +184,8 @@ def get_kpl_up_down(capture_raw: bool = False) -> Dict[str, Any]:
     qscln 和 q_zrcs 的来源内释义见 docs/field_verification/adjudications/20261127_kpl_turnover_amounts_evidence.md。
     MoodNumCount.list.bl 在当前 w44 请求版本下的实证定义见
     docs/field_verification/adjudications/20261128_kpl_moodnumcount_bl_evidence.md。
+    MoodNumCount.list.SZJS / XDJS / DTJS 的来源内释义及口径边界见
+    docs/field_verification/adjudications/20261128_kpl_moodnumcount_counts_evidence.md。
     下方归一化字段名 broken_ratio 是历史兼容名称，不表示涨停破板率；后者来自独立 RiseFallAnalysis 端点。
     ZTJS 的来源内核验见 docs/field_verification/adjudications/20261124_kpl_market_sentiment_fields.md。
     """

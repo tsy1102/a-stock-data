@@ -1488,6 +1488,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("市场源(market_sources)", "Day"),
+        ("市场源(market_sources)", "DTJS"),
+        ("市场源(market_sources)", "SZJS"),
+        ("市场源(market_sources)", "XDJS"),
         ("市场源(market_sources)", "ZTJS"),
         ("市场源(market_sources)", "bl"),
         ("市场源(market_sources)", "col_02"),
@@ -1579,6 +1582,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     }
     assert set(kpl_strength_fields) == {
         "Day",
+        "DTJS",
+        "SZJS",
+        "XDJS",
         "ZTJS",
         "bl",
         "strength",
@@ -1621,6 +1627,37 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "path": "kpl_up_down.__raw_response__.list.bl",
         }
     ]
+    for code, path, canonical in (
+        (
+            "SZJS",
+            "kpl_up_down.__raw_response__.list.SZJS",
+            "kpl_market_rise_stock_count",
+        ),
+        (
+            "XDJS",
+            "kpl_up_down.__raw_response__.list.XDJS",
+            "kpl_market_fall_stock_count",
+        ),
+        (
+            "DTJS",
+            "kpl_up_down.__raw_response__.list.DTJS",
+            "kpl_rise_fall_limit_down_stock_count",
+        ),
+    ):
+        row = kpl_strength_fields[code]
+        assert row["canonical"] == canonical
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_file"] == (
+            "adjudications/20261128_kpl_moodnumcount_counts_evidence.md"
+        )
+        assert row["status_evidence"]["sample"]["comparison_count"] == 25
+        assert row["status_evidence"]["sample"]["matched_count"] == 25
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261016/raw_market_sources.json",
+                "path": path,
+            }
+        ]
     expected_kpl_paths = {
         "strength": "kpl_plate_strength.[*].strength",
         "col_02": "kpl_plate_strength.[*].raw_columns.col_02",
@@ -1688,7 +1725,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 22
+    assert len(unverified) == 19
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

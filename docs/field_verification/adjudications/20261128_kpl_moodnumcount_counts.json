@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_kpl_moodnumcount_counts_evidence.md",
+  "evidence_sha256": "aa27be0be2d5e8ace50f9349721fe6f18de3046dd6c1bb1f3d844da23c071b39",
+  "decisions": [
+    {
+      "id": "20261128-market-sources-kpl-moodnumcount-szjs",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "SZJS"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_rise_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。",
+      "unit": "只",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 市场涨跌计数来源内实证定案",
+      "rationale": "field_registry.json 的 capture_evidence 将该身份唯一定位到 kpl_up_down.__raw_response__.list.SZJS；sc_kpl.py 请求 MoodNumCount 并将该整数原样映射到 rise_num。完整路径/适配映射逐批审计为 25/25，无反例。开盘啦官方产品说明支持涨跌家数的业务角色，第三方旧版接口表仅作键标签辅助线索；2026-11-27 中国证券报公开值提供一次独立逐值核对。官方 API 未公开该字段键级 schema，结论只覆盖项目当前采集路径，不确认完整市场范围或跨版本恒定性。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后的 26 个保留 raw_market_sources/meta 批次；2026-10-15 旧归档无 MoodNumCount raw 键而排除。2026-10-16 至 2026-11-27 共 25 个完整 MoodNumCount 响应；逐批 raw/meta 哈希与原始、归一化值见 research/20261128_kpl_moodnumcount_counts_audit.csv。接口响应无自身日期字段，不登记 as_of_date。",
+        "comparison_count": 25,
+        "matched_count": 25,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-market-sources-kpl-moodnumcount-xdjs",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "XDJS"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_fall_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.XDJS 返回的市场下跌股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 fall_num 完全一致，最新 2026-11-27 原始值 181 与中国证券报当日公开下跌股票数相同。只确认下跌股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。",
+      "unit": "只",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 市场涨跌计数来源内实证定案",
+      "rationale": "field_registry.json 的 capture_evidence 将该身份唯一定位到 kpl_up_down.__raw_response__.list.XDJS；sc_kpl.py 请求 MoodNumCount 并将该整数原样映射到 fall_num。完整路径/适配映射逐批审计为 25/25，无反例。开盘啦官方产品说明支持涨跌家数的业务角色，第三方旧版接口表仅作键标签辅助线索；2026-11-27 中国证券报公开值提供一次独立逐值核对。官方 API 未公开该字段键级 schema，结论只覆盖项目当前采集路径，不确认完整市场范围或跨版本恒定性。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后的 26 个保留 raw_market_sources/meta 批次；2026-10-15 旧归档无 MoodNumCount raw 键而排除。2026-10-16 至 2026-11-27 共 25 个完整 MoodNumCount 响应；逐批 raw/meta 哈希与原始、归一化值见 research/20261128_kpl_moodnumcount_counts_audit.csv。接口响应无自身日期字段，不登记 as_of_date。",
+        "comparison_count": 25,
+        "matched_count": 25,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-market-sources-kpl-moodnumcount-dtjs",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "DTJS"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_rise_fall_limit_down_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。",
+      "unit": "只",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 市场涨跌计数来源内实证定案",
+      "rationale": "field_registry.json 的 capture_evidence 将该身份唯一定位到 kpl_up_down.__raw_response__.list.DTJS；sc_kpl.py 请求 MoodNumCount 并将该整数原样映射到 dt_num。25 个完整同次采集批次中，该值均与已有来源内定案的 KPL RiseFallAnalysis.info[0][1] / kpl_broken_ratio.dt 完全相等；RiseFallAnalysis 日期标签 25/25 与批次目标数据日一致，但 MoodNumCount 本身不带日期，故不据此建立日期继承。开盘啦官方页面列明跌停股票类别；社区旧版接口表只作键标签辅助线索。该定义限于项目当前采集路径，不确认完整市场范围或跨版本恒定性。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 之后的 26 个保留 raw_market_sources/meta 批次；2026-10-15 旧归档无 MoodNumCount raw 键而排除。2026-10-16 至 2026-11-27 共 25 个完整 MoodNumCount 响应，25/25 与同批已验证的 KPL RiseFallAnalysis.dt 相等；逐批 raw/meta 哈希和日期标签见 research/20261128_kpl_moodnumcount_counts_audit.csv。MoodNumCount 自身无来源日期字段。",
+        "comparison_count": 25,
+        "matched_count": 25,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "stock_count": 0
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 202 个 code；聚合定义不完整 139 个 code；疑似合并文本 821 条逐源记录。
+> 聚合歧义 202 个 code；聚合定义不完整 140 个 code；疑似合并文本 823 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -744,6 +744,15 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `bid_vol1` | bid1_vol | 买1档买盘委托量 | 手 | `verified` |
 | TDX-eltdx(适配层) · `bid_vol1` | bid_vol1 | 买一委托量 | — | `verified` |
+
+### `bl` — incomplete
+
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `bl` | kpl_market_total_turnover_change_pct | KPL MoodNumCount 原始键 list.bl 表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。本记录的 capture_evidence 将该源字段唯一定位到 raw_market_sources.json 的 kpl_up_down.__raw_response__.list.bl；它与规范化路径 kpl_up_down.broken_ratio 是同一响应叶值，不是另一指标。定义限于本项目当前适配器 VerSion=5.23.0.4 / apiv=w44，不外推其他版本。 | %（百分数） | `verified` |
+| 开盘啦(kpl) · `bl` | — | — | — | `unverified` |
 
 ### `brief` — ambiguous
 
@@ -3992,6 +4001,7 @@
 | 巨潮(cninfo) | `url` | announcement_id | 旧字段参考将公告 ID 误列为 url 的历史项目别名；当前解析器将同一官方 announcementId 输出到 announcement_id，附件相对路径另输出为 adjunct_url。此精确 url 路径已退出当前输出。 | `disproved` |
 | 市场源(market_sources) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
 | 市场源(market_sources) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |
+| 市场源(market_sources) | `bl` | kpl_market_total_turnover_change_pct | KPL MoodNumCount 原始键 list.bl 表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。本记录的 capture_evidence 将该源字段唯一定位到 raw_market_sources.json 的 kpl_up_down.__raw_response__.list.bl；它与规范化路径 kpl_up_down.broken_ratio 是同一响应叶值，不是另一指标。定义限于本项目当前适配器 VerSion=5.23.0.4 / apiv=w44，不外推其他版本。 | `verified` |
 | 市场源(market_sources) | `broken_num` | kpl_rise_fall_broken_board_stock_count | KPL RiseFallAnalysis 市场情绪中“炸板”类别的股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][5]。官方说明支持类别名称和计数角色，但未公开类别筛选阈值。 | `verified` |
 | 市场源(market_sources) | `change_type` | change_type | 盘口异动类型请求代码回显。market_sources.stock_changes_8201 采集单元固定回显字符串 8201，项目代码将其标为“火箭发射”；这是查询类别标记，不是上游逐条行情记录独立返回的业务字段。其他 type 代码未由本次证据确认。 | `verified` |
 | 市场源(market_sources) | `col_02` | kpl_sector_strength_value | 开盘啦精选板块强度综合数值；在 kpl_plate_strength 子接口中，原始 row[2] 与解析后的 strength 同值。该指标用于比较板块强度，具体公式与计量单位未公开。 | `verified` |
@@ -4009,6 +4019,7 @@
 | 市场源(market_sources) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 市场源(market_sources) | `institution_add` | kpl_sector_institution_position_change_amount | 开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。 | `verified` |
 | 市场源(market_sources) | `kpl_broken_ratio.broken_ratio` | kpl_rise_fall_limit_up_broken_ratio | 开盘啦 RiseFallAnalysis 的涨停破板率。25个保留期原始响应中，info[0][4] 均与 info[0][5] / (info[0][0] + info[0][5]) × 100 按响应显示精度四舍五入后完全一致。开盘啦官方文章将“今日涨停破板率”作为涨停情绪指标；公式是本项目对保留样本的经验归纳，不声称官方公布了计算公式。此结论只适用于精确路径 kpl_broken_ratio.broken_ratio，不外推到 MoodNumCount.bl。 | `verified` |
+| 市场源(market_sources) | `kpl_up_down.broken_ratio` | kpl_market_total_turnover_change_pct | 开盘啦 MoodNumCount.list.bl 在本项目当前适配器请求版本 VerSion=5.23.0.4 / apiv=w44 下表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。项目保留期内 25 个完整同响应批次均精确符合。第三方旧版本 w43 / 5.22.0.2 示例存在无法按此公式解释的值；本定义限于本项目当前固定版本，不声称是开盘啦公开字段契约或跨版本恒定语义。该完整路径不是 RiseFallAnalysis 涨停破板率路径。 | `verified` |
 | 市场源(market_sources) | `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | `verified` |
 | 市场源(market_sources) | `limit_up_board` | cls_market_limit_up_ladder | 财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。 | `verified` |
 | 市场源(market_sources) | `main_buy` | kpl_sector_main_buy | 开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。 | `verified` |

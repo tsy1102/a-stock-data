@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_kpl_moodnumcount_bl_evidence.md",
+  "evidence_sha256": "69f0239963bf845d715175ba6b0482b6ec88a272d3b95a2bac7ff233f25f89fe",
+  "decisions": [
+    {
+      "id": "20261128-kpl-moodnumcount-turnover-change-percent",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "kpl_up_down.broken_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_total_turnover_change_pct",
+      "meaning": "开盘啦 MoodNumCount.list.bl 在本项目当前适配器请求版本 VerSion=5.23.0.4 / apiv=w44 下表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。项目保留期内 25 个完整同响应批次均精确符合。第三方旧版本 w43 / 5.22.0.2 示例存在无法按此公式解释的值；本定义限于本项目当前固定版本，不声称是开盘啦公开字段契约或跨版本恒定语义。该完整路径不是 RiseFallAnalysis 涨停破板率路径。",
+      "unit": "%（百分数）",
+      "section": "12.17 KPL 涨跌家数与市场总成交额",
+      "rationale": "stock_common/sc_kpl.py::get_kpl_up_down() 精确请求 MoodNumCount 并将同一响应 list.bl 映射到 kpl_up_down.broken_ratio；list.qscln 与 list.q_zrcs 分别映射到已由 20261127 KPL 成交额实证裁决确认的 total_amount_wan 与 prev_amount_wan。2026-10-16 至 2026-11-27 的 25 个完整保留 raw 响应中，bl 均与 (qscln / q_zrcs - 1) × 100 按百分数两位小数舍入后的值完全相等，无合格项目样本反例。最新 2026-11-27 批次的 KPL 涨跌家数与中国证券报当日收盘报道吻合，成交额和变化量级亦一致；公开报道金额精度较粗，差异原样保留。社区旧版 w43 样例的 bl=7.65 与其输入值复算的约 5.03% 不符；其日期和 raw/meta 未提供，且版本不同于项目 w44。该矛盾作为跨版本限制保留，本裁决不推断原因、不外推其他版本、不建立跨源映射，也不与 kpl_broken_ratio.broken_ratio 合并。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE 2026-10-15 之后至 2026-11-27 的全部 25 个完整 MoodNumCount 原始响应；每批 status=ok，逐批仅比较同一 list 响应中的 qscln、q_zrcs、bl。归档 raw/meta 哈希与复算值见 20261128_kpl_moodnumcount_bl_formula_audit.csv。一个无数据日/raw-meta 且使用旧 w43 / 5.22.0.2 版本的第三方示例作为跨版本冲突线索记录，但不纳入当前 w44 样本分母。",
+        "comparison_count": 25,
+        "matched_count": 25,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25,
+        "stock_count": 0
+      }
+    }
+  ]
+}

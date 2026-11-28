@@ -1489,6 +1489,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert {(row["source"], row["code"]) for row in verified} == {
         ("市场源(market_sources)", "Day"),
         ("市场源(market_sources)", "ZTJS"),
+        ("市场源(market_sources)", "bl"),
         ("市场源(market_sources)", "col_02"),
         ("市场源(market_sources)", "col_03"),
         ("市场源(market_sources)", "col_05"),
@@ -1579,6 +1580,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert set(kpl_strength_fields) == {
         "Day",
         "ZTJS",
+        "bl",
         "strength",
         "col_02",
         "col_03",
@@ -1605,6 +1607,20 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "path": path,
             }
         ]
+    moodnumcount_bl = kpl_strength_fields["bl"]
+    assert moodnumcount_bl["canonical"] == "kpl_market_total_turnover_change_pct"
+    assert moodnumcount_bl["status_resolution"] == "verified_by_empirical_addendum"
+    assert moodnumcount_bl["status_evidence"]["evidence_file"] == (
+        "adjudications/20261128_kpl_moodnumcount_bl_evidence.md"
+    )
+    assert moodnumcount_bl["status_evidence"]["sample"]["comparison_count"] == 25
+    assert moodnumcount_bl["status_evidence"]["sample"]["matched_count"] == 25
+    assert moodnumcount_bl["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261016/raw_market_sources.json",
+            "path": "kpl_up_down.__raw_response__.list.bl",
+        }
+    ]
     expected_kpl_paths = {
         "strength": "kpl_plate_strength.[*].strength",
         "col_02": "kpl_plate_strength.[*].raw_columns.col_02",
@@ -1672,7 +1688,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 23
+    assert len(unverified) == 22
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

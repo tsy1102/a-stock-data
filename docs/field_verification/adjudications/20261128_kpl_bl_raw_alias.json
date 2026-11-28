@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_kpl_moodnumcount_bl_evidence.md",
+  "evidence_sha256": "69f0239963bf845d715175ba6b0482b6ec88a272d3b95a2bac7ff233f25f89fe",
+  "decisions": [
+    {
+      "id": "20261128-kpl-moodnumcount-raw-bl",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "bl"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_total_turnover_change_pct",
+      "meaning": "KPL MoodNumCount 原始键 list.bl 表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。本记录的 capture_evidence 将该源字段唯一定位到 raw_market_sources.json 的 kpl_up_down.__raw_response__.list.bl；它与规范化路径 kpl_up_down.broken_ratio 是同一响应叶值，不是另一指标。定义限于本项目当前适配器 VerSion=5.23.0.4 / apiv=w44，不外推其他版本。",
+      "unit": "%（百分数）",
+      "section": "12.17 KPL 涨跌家数与市场总成交额",
+      "rationale": "field_registry.json 中此旧来源字段的 capture_evidence 精确指向 kpl_up_down.__raw_response__.list.bl。项目适配器将相同原始 list.bl 映射到已定案的完整规范化路径 kpl_up_down.broken_ratio；在 25 个保留批次中，该 raw 值与同响应已验证的 qscln、q_zrcs 所得变化率逐批完全匹配。该决定只为这个唯一映射的 KPL 原始字段补齐来源内语义，不建立跨源映射，不扩大到开盘啦(kpl)::bl 或 KPL 其他端点。旧版 w43 的冲突样例仍按主证据文件所述保留为版本边界。",
+      "sample": {
+        "scope": "由该字段 capture_evidence 定位的 MoodNumCount 原始键 list.bl；使用 2026-10-16 至 2026-11-27 的 25 个完整保留响应逐批复算，raw/meta 哈希及值见 20261128_kpl_moodnumcount_bl_formula_audit.csv。",
+        "comparison_count": 25,
+        "matched_count": 25,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 25,
+        "stock_count": 0
+      }
+    }
+  ]
+}

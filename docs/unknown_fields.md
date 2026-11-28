@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2873；日常来源路径 2729：unverified 560、candidate 0、conflict 5、disproved 240；历史来源路径 144。
+> 注册字段路径 2873；日常来源路径 2729：unverified 555、candidate 0、conflict 5、disproved 240；历史来源路径 144。
 > 另有 139 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,14 +15,14 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 449 |
-| 含义栏有文本（仍未验证） | 111 |
+| 含义栏为空/占位 | 448 |
+| 含义栏有文本（仍未验证） | 107 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 196 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 191 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 20 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 246 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
@@ -42,7 +42,7 @@
 
 _无记录。_
 
-## 三、待破解字段（560）
+## 三、待破解字段（555）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -538,9 +538,7 @@ _无记录。_
 | 开盘红 | `open_time` | — | 开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日） |
 | 开盘红(Levistock适配) | `avg_change` | avg_change | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
 | 开盘红(Levistock适配) | `buy_amount` | buy_amount / sell_amount | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
-| 开盘红(Levistock适配) | `dt` | zt / dt | 涨停 / 跌停总数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `fall_dist` | rise_dist / fall_dist | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
-| 开盘红(Levistock适配) | `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `net_inflow` | net_inflow / market_cap | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `net_inflow_5d` | net_inflow_5d | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
@@ -549,20 +547,17 @@ _无记录。_
 | 开盘红(Levistock适配) | `qscln` | szln / qscln | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `reason` | reason | 涨停原因 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `rise_dist` | rise_dist / fall_dist | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
-| 开盘红(Levistock适配) | `rise_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
 | 开盘红(Levistock适配) | `sign` | sign | 市场人气判断文字 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `sjdt` | sjzt / sjdt | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
-| 开盘红(Levistock适配) | `sjzt` | sjzt / sjdt | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `stock_count` | stock_count | 成分股数量 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
 | 开盘红(Levistock适配) | `stzt` | stzt / stdt | ST 涨停 / 跌停 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `szln` | szln / qscln | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
-| 开盘红(Levistock适配) | `zt` | zt / dt | 涨停 / 跌停总数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 新浪(hq.sinajs) | `[58]` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 新浪(hq.sinajs) | `[59]` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 新浪(扩展API) | `ask` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-28",
+  "evidence_file": "docs/field_verification/adjudications/20261128_kph_market_emotion_counts.md",
+  "evidence_sha256": "27ed63dda064a288a16893d3fbf7d58bce3a8a18191863a3c83f65bf7f2f412b",
+  "decisions": [
+    {
+      "id": "20261128-kph-market-emotion-rise-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "rise_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "rise_num / fall_num / flat",
+        "meaning": "上涨 / 下跌 / 平盘家数",
+        "unit": ""
+      },
+      "canonical": "kph_market_rise_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 按请求交易日返回的上涨股票计数。该含义只描述 KPH 路径，不定义其他来源的上涨家数统计范围。",
+      "unit": "只",
+      "section": "2026-11-28 开盘红 KPH market_emotion_kph 市场计数字段来源内实证",
+      "rationale": "项目精确路径为开盘红 KPH 的 Levistock 候选响应 rise_num；固定 levistock==0.1.8 包装层将 KPH info.SZJS 原样映射至该键，项目探针没有将候选响应并入 market_sources 或生产碰撞锚。包装层字段表标作“上涨家数”，但不是 KPH 官方 API schema。保留期 3 个请求样本的值分别为 4526、4667、1326，Chrome 实际打开的 10-23 东方财富新闻、11-04 东方财富新闻和 11-17 财富号页面分别出现相同上涨计数。来源响应不回显 as_of_date，结论限于 KPH 路径按请求日返回的上涨计数角色；不确认证券全集、停牌/平盘及特殊证券处理，也不声明来源日期或跨源等价。详见证据文件及逐批审计 CSV。",
+      "sample": {
+        "scope": "2026-10-15 保留边界之后仅有的 3 个 KPH market_emotion_kph 请求样本，请求日为 2026-10-23、2026-11-04、2026-11-17。三组原始数值 4526/4667/1326 均与按对应请求日打开的公开页面上涨计数一致；raw、validation、meta 哈希及网页访问时间见逐批审计 CSV 和 public_web 记录。来源日期未回显，不将其标作 as_of_date 或正式碰撞样本。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-kph-market-emotion-fall-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "fall_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "rise_num / fall_num / flat",
+        "meaning": "上涨 / 下跌 / 平盘家数",
+        "unit": ""
+      },
+      "canonical": "kph_market_fall_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 按请求交易日返回的下跌股票计数。",
+      "unit": "只",
+      "section": "2026-11-28 开盘红 KPH market_emotion_kph 市场计数字段来源内实证",
+      "rationale": "项目精确路径为开盘红 KPH 的 Levistock 候选响应 fall_num；固定 levistock==0.1.8 包装层将 KPH info.XDJS 原样映射至该键，包装层字段表标作“下跌家数”（该表不是 KPH 官方 API schema）。11-04 与 11-17 两组按请求日对齐的公开页面计数分别为 779、4119，与 KPH 原始值一致。10-23 KPH 为 907，而东方财富新闻页面为 909，相差 2；此组保留在审计表和证据正文，未归因于舍入，也未宣称两者精确等值。因为 KPH 响应没有来源日期且公开报道未说明与 KPH 相同的统计全集，10-23 不计入严格同范围精确比较。结论只确认 KPH 路径返回下跌股票计数，不定义统计范围或与其他平台的数值等价。",
+      "sample": {
+        "scope": "全部 3 个保留期 KPH market_emotion_kph 请求样本均列入审计。11-04、11-17 两组具有可读公开页面且逐值相同，计为 2 组严格数值比较；10-23 的 KPH=907 与公开页面 909 的差异保留为范围未明的不匹配，不归因为舍入，也不用于声称全样本相等。来源日期及统计全集未确认。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-kph-market-emotion-zt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "zt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "zt / dt",
+        "meaning": "涨停 / 跌停总数",
+        "unit": ""
+      },
+      "canonical": "kph_market_limit_up_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。",
+      "unit": "只",
+      "section": "2026-11-28 开盘红 KPH market_emotion_kph 市场计数字段来源内实证",
+      "rationale": "固定 levistock==0.1.8 包装层把 KPH info.ZT 映射为 zt，并说明为涨停总数；项目探针路径及 KPH 主机、历史动作和 Day 参数已由本机固定版本源码核实。三个保留样本的 zt=84/121/37，与相同请求日期已打开的公开页面计数逐值一致；同时三批均满足 zt=sjzt+stzt。结论只确认 KPH 返回的总涨停计数角色；不推断全市场统一证券范围、是否要求收盘封住或其他平台的计数等价。",
+      "sample": {
+        "scope": "保留期 3 个 KPH market_emotion_kph 请求样本；zt=84/121/37，三个请求日期的已打开公开页面均报告相同涨停计数。另有三批内部分拆 zt=sjzt+stzt 全部成立。来源日期未回显，公开页面不是 KPH 官方 schema。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-kph-market-emotion-dt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "dt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "zt / dt",
+        "meaning": "涨停 / 跌停总数",
+        "unit": ""
+      },
+      "canonical": "kph_market_limit_down_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的跌停股票总数。保留样本满足 dt = sjdt + stdt；具体证券全集和跌停判定口径未公开。",
+      "unit": "只",
+      "section": "2026-11-28 开盘红 KPH market_emotion_kph 市场计数字段来源内实证",
+      "rationale": "固定 levistock==0.1.8 包装层把 KPH info.DT 映射为 dt，并说明为跌停总数；三个保留请求样本的 dt=7/10/77，均与相同请求日期已打开的公开页面计数逐值一致。三批 KPH 自身还分别满足 dt=sjdt+stdt。结论只确认 KPH 返回的总跌停计数角色；不定义 KPH 的精确证券全集、判定条件或跨平台等价。",
+      "sample": {
+        "scope": "保留期 3 个 KPH market_emotion_kph 请求样本；dt=7/10/77，三个请求日期的已打开公开页面均报告相同跌停计数。另有三批内部分拆 dt=sjdt+stdt 全部成立。来源日期未回显，公开页面不是 KPH 官方 schema。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261128-kph-market-emotion-sjzt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "sjzt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "sjzt / sjdt",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "kph_market_non_st_limit_up_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。",
+      "unit": "只",
+      "section": "2026-11-28 开盘红 KPH market_emotion_kph 市场计数字段来源内实证",
+      "rationale": "固定 levistock==0.1.8 包装层将 KPH info.SJZT 映射到 sjzt，字段表说明“实际涨停（非 ST）”；包装层仅为第三方标签线索，不作为官方 API 契约。三个保留样本的 zt-sjzt 分别为 2/3/0，逐值等于同响应 stzt；11-04 东方财富财富号公开复盘另明确给出全 A 非 ST 涨停 118，与 KPH sjzt=118 相同。其他两日没有单独打开的非 ST 限停公开值，不外推。结论只确认 KPH 的非 ST 涨停计数角色。",
+      "sample": {
+        "scope": "保留期内 3 个 KPH market_emotion_kph 响应均纳入内部拆分审计；zt-sjzt 与 stzt 三批全部一致。11-04 财富号页面明确报告非 ST 涨停 118，与 KPH sjzt=118 相同；10-23 和 11-17 没有已打开页面明确报告非 ST 子计数，未作为外部数值比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    }
+  ]
+}

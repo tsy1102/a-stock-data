@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 204 个 code；聚合定义不完整 141 个 code；疑似合并文本 834 条逐源记录。
+> 聚合歧义 207 个 code；聚合定义不完整 141 个 code；疑似合并文本 832 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -917,12 +917,12 @@
 
 ### `dt` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `dt` | kpl_rise_fall_limit_down_stock_count | KPL RiseFallAnalysis 的市场当日跌停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][1]。与同批 MoodNumCount.DTJS 对应的 dt_num 24/24 相同。 | 只 | `verified` |
-| 开盘红(Levistock适配) · `dt` | zt / dt | 涨停 / 跌停总数 | — | `unverified` |
+| 开盘红(Levistock适配) · `dt` | kph_market_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的跌停股票总数。保留样本满足 dt = sjdt + stdt；具体证券全集和跌停判定口径未公开。 | 只 | `verified` |
 
 ### `encodeUrl` — incomplete
 
@@ -2487,6 +2487,15 @@
 | 东财-push2(stock/get) · `f92` | f92 | 每股净资产计算值（最新公告归母股东权益剔除其他权益工具后/最新总股本） | 元/股 | `verified` |
 | 东财-ulist239(np/get) · `f92` | f92 | — | — | `verified` |
 
+### `fall_num` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | `unverified` |
+| 开盘红(Levistock适配) · `fall_num` | kph_market_fall_stock_count | 开盘红 KPH market_emotion_kph 按请求交易日返回的下跌股票计数。 | 只 | `verified` |
+
 ### `first_limit_time` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
@@ -3045,6 +3054,15 @@
 | 开盘红 · `reason` | limit_up_reason | 涨停原因；与 KPL reason 367/370 逐字一致，3 组文本差异保留来源原值 | — | `verified` |
 | 开盘红(Levistock适配) · `reason` | reason | 涨停原因 | — | `unverified` |
 
+### `rise_num` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `rise_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | `unverified` |
+| 开盘红(Levistock适配) · `rise_num` | kph_market_rise_stock_count | 开盘红 KPH market_emotion_kph 按请求交易日返回的上涨股票计数。该含义只描述 KPH 路径，不定义其他来源的上涨家数统计范围。 | 只 | `verified` |
+
 ### `rise_speed` — ambiguous
 
 聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
@@ -3093,6 +3111,15 @@
 |:--|:--|:--|:--|:--|
 | FTShare REST · `shares` | shares | 总股本 | 股 | `verified` |
 | 东财-datacenter(英文键) · `shares` | lockup_expiry.shares | 旧未限定短路径已退役。根据实际可流通量是否可用选择实际解禁量或报告总量。 完整路径：lockup_expiry.shares。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
+
+### `sjzt` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `sjzt` | sjzt / sjdt | 待破解 | — | `unverified` |
+| 开盘红(Levistock适配) · `sjzt` | kph_market_non_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。 | 只 | `verified` |
 
 ### `source` — incomplete
 
@@ -3332,12 +3359,12 @@
 
 ### `zt` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `zt` | kpl_rise_fall_limit_up_stock_count | KPL RiseFallAnalysis 的市场当日涨停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][0]。与同批 MoodNumCount 计数及项目涨停明细行数 24/24 相同。 | 只 | `verified` |
-| 开盘红(Levistock适配) · `zt` | zt / dt | 涨停 / 跌停总数 | — | `unverified` |
+| 开盘红(Levistock适配) · `zt` | kph_market_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。 | 只 | `verified` |
 
 ### `zt_seal_amount_1d` — incomplete
 
@@ -4121,9 +4148,8 @@
 | 开盘红 | `turnover` | amount | 成交额；与 KPL amount 370 组、8 个交易日逐值一致 | `verified` |
 | 开盘红 | `turnover_rate` | turnover_real | 实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致 | `verified` |
 | 开盘红(Levistock适配) | `buy_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `dt` | zt / dt | 涨停 / 跌停总数 | `unverified` |
+| 开盘红(Levistock适配) | `dt` | kph_market_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的跌停股票总数。保留样本满足 dt = sjdt + stdt；具体证券全集和跌停判定口径未公开。 | `verified` |
 | 开盘红(Levistock适配) | `fall_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 开盘红(Levistock适配) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 开盘红(Levistock适配) | `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | `verified` |
 | 开盘红(Levistock适配) | `industry_zt` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
@@ -4135,19 +4161,18 @@
 | 开盘红(Levistock适配) | `q_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
 | 开盘红(Levistock适配) | `qscln` | szln / qscln | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `rise_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `rise_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 开盘红(Levistock适配) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
 | 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sjdt` | sjzt / sjdt | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `sjzt` | sjzt / sjdt | 待破解 | `unverified` |
+| 开盘红(Levistock适配) | `sjzt` | kph_market_non_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。 | `verified` |
 | 开盘红(Levistock适配) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
 | 开盘红(Levistock适配) | `stzt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
 | 开盘红(Levistock适配) | `szln` | szln / qscln | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `themes` | themes | 开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。 | `verified` |
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | `unverified` |
-| 开盘红(Levistock适配) | `zt` | zt / dt | 涨停 / 跌停总数 | `unverified` |
+| 开盘红(Levistock适配) | `zt` | kph_market_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。 | `verified` |
 | 新浪(hq.sinajs) | `[12]` | [12]-[19] | 买二~买五 量/价 | `verified` |
 | 新浪(hq.sinajs) | `[32]` | quote_trading_status_code | 新浪实时行情交易状态码。本次保留样本中 00 表示常规交易状态（439/439 条均有正成交量）；03 表示停牌（唯一样本与发行人停牌公告、独立行情标记一致）。只确认已观察的 00、03，不外推未观察代码。 | `verified` |
 | 新浪(扩展API) | `ask` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |

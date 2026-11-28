@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- 按固定 Levistock 0.1.8 的 KPH 原始键映射及保留期 3 个请求样本，来源内定案开盘红 rise_num、fall_num、zt、dt、sjzt 为上涨数、下跌数、涨停总数、跌停总数和非 ST 涨停数；三批 KPH 内部涨停/跌停拆分关系全部成立。10-23 fall_num=907 与公开报道 909 的差异明确保留，不称作舍入；KPH 响应未回显来源日期，统计全集和规则未公开，不新增跨源映射或日期继承。日常未知路径由 560 降至 555。详见[第 28 轮研究](docs/field_verification/research/20261128_unknown_field_rotation_round28.md)、[裁决](docs/field_verification/adjudications/20261128_kph_market_emotion_counts.md)及[逐批审计](docs/field_verification/research/20261128_kph_market_emotion_counts_audit.csv)。
 - 基于东方财富官方“昨日涨停股池”完整页面和 2026-11-27 归档，对 `yfbt`/`ylbc` 及采集键 `y_first_seal`/`y_limit_count` 完成 65/65 逐股字段和日期核验；修正历史合并释义，将封板时间限定为页面所标“昨日封板时间”（不声称首次或最终），连板数字段限定为“昨日连板数”。官方页选择日 11-27、两个字段的页面数据日为 11-26；不将整个混合响应设为同一来源日期，也不建跨源映射。公开网页裁决器现支持按 catalog 精确核验上游键到规范采集键的映射、独立保存 `page_data_date`，并仅在原完整元数据仍为未验证单源字段且无冲突时允许显式修正。
 - 补齐 Push2EX 昨日池适配器输出的精确路径记录：`amplitude_pct` / `speed` 分别直接承接已验证的 `zf` / `zs`；两条适配器别名退出未知字段队列。保留上游 wire key 与项目输出键的区别，不推定响应实际日期、不新增跨源映射。
 - 将开盘啦旧的裸 `broken_ratio` 身份按完整路径拆分：`RiseFallAnalysis.info[0][4]` 在 25 个留存响应中逐批符合涨停破板率公式，来源内定案；`MoodNumCount.list.bl` 仍因无日期公共样例存在未解释冲突而待核。裸路径退役但保留历史 parity，不混用两条接口字段；日常未验证路径保持 594。详见[本轮研究](docs/field_verification/research/20261127_unknown_field_rotation_round11.md)与[逐批证据](docs/field_verification/adjudications/20261127_kpl_broken_ratio_evidence.md)。

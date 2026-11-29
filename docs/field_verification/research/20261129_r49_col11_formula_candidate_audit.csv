@@ -1,0 +1,7 @@
+"candidate","compared_rows","abs_error_median","abs_error_p95","abs_error_max","within_0_01","within_0_05"
+"big_order_to_amount_pct","499","1.309075","4.92778","8.834287","0","5"
+"inflow_to_amount_pct","499","1.376481","4.877204","8.830859","2","6"
+"buy_plus_sell_to_amount_pct","499","1.376481","4.877204","8.830859","2","6"
+"amount_to_circulation_pct","499","1.929586","5.670575","10.778572","1","6"
+"inflow_to_circulation_pct","499","1.227111","5.271543","10.664031","5","15"
+"amount_to_total_value_pct","499","1.760561","5.410522","8.268752","1","4"

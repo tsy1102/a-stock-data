@@ -16,6 +16,7 @@
 
 ## 近期裁决与研究记录
 
+- [未知字段轮动第 49 轮：KPL 精选板块 `col_11` 公开逆向与比率复核](research/20261129_unknown_field_rotation_round49.md)及[六种响应内公式检验](research/20261129_r49_col11_formula_candidate_audit.csv)：25 个保留批次、500 行中 `col_11` 有 220 个负值；六种大单/净流/成交额/市值比例均无法稳定解释。公开逆向资料将同一槽位标为未定义并只提出猜测，不是官方契约；字段继续未知，不重复既有公式搜索。
 - [未知字段轮动第 48 轮：`market_sources.value` 完整路径拆分](research/20261129_unknown_field_rotation_round48.md)及[路径身份裁决](adjudications/20261129_market_sources_value_path_identity.md)：保留边界内 26 个 raw/meta 目录只在 `plate_rotation_matrix.plates[].cells[].value` 与 `plate_rotation_top[].value` 两条路径发现该叶名；退役裸身份并将两条完整路径分别登记为未知。6 个矩阵日期与目标日相同的批次共 60 组 KPL `strength` 比较，54 精确相等、6 不同，且 KPL 响应没有来源日期锚，故不定案。修复碰撞加载器后，全历史 29 日报告实际纳入矩阵单元值路径；主攻目标 3 个、L1/L1-C/L4 和新候选均为 0，86 条方法候选已审阅（85 条证据不足、1 条拒绝）。`plate_rotation_top[].value` 缺行级日期，未借目录日期参与碰撞。日常/全来源未验证数 487/607→488/608。
 
 - [未知字段轮动第 47 轮：市场源板块榜投影身份与东财采集复核](research/20261129_unknown_field_rotation_round47.md)及[plate_rotation_top 容器裁决与逐批哈希审计](adjudications/20261129_market_sources_plate_rotation_top_container.md)：8 个状态合格批次、80 条记录均由 plate_rotation_matrix 按当前采集器代码精确投影，故仅将 plate_rotation_top 根路径退出业务字段队列；叶字段仍独立核验。market_sources.value 保持未知；请求目标日配对的探索比较受 source_as_of_date 缺失和 11 个反例限制，不定案跨源关系。今天的选择性采集无 Eastmoney 错误，11/27 盘后主要 Eastmoney 源均成功；无失败单元需补采。日常/全来源未验证数 488/608→487/607。

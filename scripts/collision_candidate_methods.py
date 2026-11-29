@@ -57,9 +57,17 @@ MAX_FIELD_FRONTIER_CANDIDATES = 1
 MAX_FORMULA_CANDIDATES_PER_TARGET = 2
 HUB_MAX = 6  # 单字段匹配超过此数 → 巧合，降级
 CONST_MAX_DISTINCT = 1  # 不同值 ≤1 → 常量，跳过
-ID_SUFFIX_HINTS = ("market", "code", "date", "name", "thscode", "ticker", "url", "host", "secid")
+ID_SUFFIX_HINTS = ("id", "code", "ticker", "symbol", "url", "host", "secid", "thscode")
 DATE_VALUE_MIN_SAMPLES = 3
 DATE_VALUE_MIN_RATIO = 0.8
+
+
+def _is_identifier_field(field_id: str) -> bool:
+    """Classify identifiers from the field leaf, never from its source path."""
+    field_name = field_id.rsplit(".", 1)[-1]
+    field_name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", field_name)
+    tokens = set(re.findall(r"[a-z0-9]+", field_name.casefold()))
+    return bool(tokens.intersection(ID_SUFFIX_HINTS))
 
 
 def to_num(v):
@@ -289,8 +297,7 @@ def classify(store):
         info["date_value_ratio"] = round(date_value_ratio, 6)
         info["date_value_formats"] = dict(sorted(date_formats.items()))
         info["date_value_examples"] = sorted(set(date_values))[:8]
-        low = fid.lower()
-        info["is_identifier"] = any(h in low for h in ID_SUFFIX_HINTS)
+        info["is_identifier"] = _is_identifier_field(fid)
         if n_total > 0 and n_num >= 0.8 * n_total:
             info["type"] = "num"
         elif distinct <= 30 and n_total > 0:

@@ -241,6 +241,11 @@ def _record_containers(doc, source=None, include_context=False):
             # endpoint. Preserve its collection path so callers can qualify
             # each row by the verified limit_time event timestamp.
             continue
+        if source == "market_sources" and key == "dragon_tiger_today":
+            # This context-only Eastmoney endpoint has a row-level TRADE_DATE.
+            # Keep it path-qualified in _record_containers_with_paths instead
+            # of merging its leaf keys into the mixed market_sources namespace.
+            continue
         if source == "ftshare" and key == "market":
             continue
         if (
@@ -331,6 +336,18 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
                     {
                         f"__kph_limit_ladder_{index}": record
                         for index, record in enumerate(ladder)
+                        if isinstance(record, dict)
+                    },
+                )
+            )
+        dragon_tiger = doc.get("dragon_tiger_today") if isinstance(doc, dict) else None
+        if include_context and isinstance(dragon_tiger, list):
+            containers.append(
+                (
+                    "dragon_tiger_today[]",
+                    {
+                        f"__dragon_tiger_today_{index}": record
+                        for index, record in enumerate(dragon_tiger)
                         if isinstance(record, dict)
                     },
                 )
@@ -572,6 +589,38 @@ def load_snapshots(
                         day_key = sample_date_key(TRADING, kph_ladder_trade_day)
                         sample_date_origin = "record.limit_time_unix_seconds"
                         if kph_ladder_trade_day < snapshot.capture_date:
+                            sample_phase = "closed"
+                    elif (
+                        snapshot.source == "market_sources"
+                        and path_prefix == "dragon_tiger_today[]"
+                    ):
+                        lhb_trade_day = parse_date(rec.get("TRADE_DATE"))
+                        if lhb_trade_day is None:
+                            undated_market_counts[(snapshot.folder, snapshot.source)] += 1
+                            continue
+                        if lhb_trade_day > snapshot.capture_date:
+                            future_market_counts[(snapshot.folder, snapshot.source)] += 1
+                            continue
+                        lhb_trade_day_text = lhb_trade_day.strftime("%Y%m%d")
+                        if (
+                            allowed_trading_dates is not None
+                            and lhb_trade_day_text not in allowed_trading_dates
+                        ):
+                            out_of_window_market_counts[(snapshot.folder, snapshot.source)] += 1
+                            continue
+                        if allowed_trading_dates is None:
+                            try:
+                                is_session = is_trading_session(lhb_trade_day)
+                            except CalendarResolutionError:
+                                calendar_error_counts[(snapshot.folder, snapshot.source)] += 1
+                                continue
+                            if not is_session:
+                                invalid_market_date_counts[(snapshot.folder, snapshot.source)] += 1
+                                continue
+                        sample_day = lhb_trade_day
+                        day_key = sample_date_key(TRADING, lhb_trade_day)
+                        sample_date_origin = "record.TRADE_DATE"
+                        if lhb_trade_day < snapshot.capture_date:
                             sample_phase = "closed"
 
                 raw_code = (

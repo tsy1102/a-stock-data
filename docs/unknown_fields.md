@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2875；日常来源路径 2731：unverified 544、candidate 0、conflict 4、disproved 247；历史来源路径 144。
+> 注册字段路径 2914；日常来源路径 2770：unverified 511、candidate 0、conflict 4、disproved 288；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 437 |
+| 含义栏为空/占位 | 404 |
 | 含义栏有文本（仍未验证） | 107 |
 
 ### 历史状态证据的解析结果
@@ -25,8 +25,8 @@
 | `aggregate_status_scope_unresolved` | 187 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 20 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 239 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
-| `status_missing` | 41 | 缺少可用的历史状态记录 |
+| `registry_status_only_single_source` | 238 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `status_missing` | 9 | 缺少可用的历史状态记录 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（4）
 
@@ -41,7 +41,7 @@
 
 _无记录。_
 
-## 三、待破解字段（544）
+## 三、待破解字段（511）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -269,45 +269,6 @@ _无记录。_
 | 同花顺-fuyao | `zt_seal_amount_1d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `zt_seal_amount_2d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 巨潮(cninfo) | `type` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 市场源(market_sources) | `ACCUM_AMOUNT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BILLBOARD_BUY_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BILLBOARD_DEAL_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BILLBOARD_NET_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BILLBOARD_SELL_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BUY_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BUY_SEAT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `BUY_SEAT_NEW` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `CHANGE_RATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `CHANGE_TYPE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `CLOSE_PRICE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `D10_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `D1_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `D20_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `D2_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `D30_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `D5_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `DEAL_AMOUNT_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `DEAL_NET_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `EXPLAIN` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `EXPLANATION` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `FREE_MARKET_CAP` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `MARKET` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `NET_BS_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SECUCODE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SECURITY_CODE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SECURITY_INNER_CODE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SECURITY_NAME_ABBR` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SECURITY_TYPE_CODE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SELL_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SELL_SEAT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SELL_SEAT_NEW` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SUM_BUY_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `SUM_SELL_AMT` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `TRADE_DATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `TRADE_ID` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `TRADE_MARKET` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `TRADE_MARKET_CODE` | — | — | — | 含义栏为空/占位 | status_missing | — |
-| 市场源(market_sources) | `TURNOVERRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `amplitude` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `big_order_300w_net` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `circulation_value` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
@@ -330,7 +291,14 @@ _无记录。_
 | 市场源(market_sources) | `down_6` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `down_8` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `down_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 市场源(market_sources) | `dragon_tiger_today` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
+| 市场源(market_sources) | `dragon_tiger_today[].BUY_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].BUY_SEAT` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].BUY_SEAT_NEW` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].D20_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].D30_CLOSE_ADJCHRATE` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].SELL_RATIO` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].SELL_SEAT` | — | — | — | 含义栏为空/占位 | status_missing | — |
+| 市场源(market_sources) | `dragon_tiger_today[].SELL_SEAT_NEW` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `dt_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `errcode` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `fall_dist` | rise_dist / fall_dist | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
@@ -365,7 +333,6 @@ _无记录。_
 | 市场源(market_sources) | `suspend_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `szln` | szln / qscln | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 市场源(market_sources) | `total_value` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
-| 市场源(market_sources) | `trade_date` | — | — | — | 含义栏为空/占位 | status_missing | — |
 | 市场源(market_sources) | `ttag` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `turnover_real` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `up_10` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -590,7 +557,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（247）
+## 四、已证伪（默认不重复破解）（288）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -839,7 +806,48 @@ _无记录。_
 | 同花顺-fuyao | `volume` | snapshot.volume | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.volume。本条只处置路径身份，不否定目标字段的语义或单位。 | 股 | 已退役路径身份（不进入默认破解） | retired_legacy_path | Fuyao 行情、估值与竞价裸路径复核（2026-11-15） |
 | 同花顺-fuyao | `weighted_roe` | profitability.index_weighted_avg_roe | 项目生成的 H1 摘要别名：将 profitability.index_weighted_avg_roe 原值复制到 market.h1_indicators.<code>.weighted_roe；不是 Fuyao 上游键。完整源字段释义为加权平均净资产收益率，单位 %。 | % | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | Fuyao H1 摘要路径来源审计（2026-11-20） |
 | 巨潮(cninfo) | `url` | announcement_id | 旧字段参考将公告 ID 误列为 url 的历史项目别名；当前解析器将同一官方 announcementId 输出到 announcement_id，附件相对路径另输出为 adjunct_url。此精确 url 路径已退出当前输出。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 巨潮公告输出路径身份退役（2026-11-24） |
+| 市场源(market_sources) | `ACCUM_AMOUNT` | dragon_tiger_today[].ACCUM_AMOUNT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].ACCUM_AMOUNT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BILLBOARD_BUY_AMT` | dragon_tiger_today[].BILLBOARD_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_BUY_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BILLBOARD_DEAL_AMT` | dragon_tiger_today[].BILLBOARD_DEAL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_DEAL_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BILLBOARD_NET_AMT` | dragon_tiger_today[].BILLBOARD_NET_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_NET_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BILLBOARD_SELL_AMT` | dragon_tiger_today[].BILLBOARD_SELL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_SELL_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BUY_RATIO` | dragon_tiger_today[].BUY_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_RATIO`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BUY_SEAT` | dragon_tiger_today[].BUY_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `BUY_SEAT_NEW` | dragon_tiger_today[].BUY_SEAT_NEW | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT_NEW`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `CHANGE_RATE` | dragon_tiger_today[].CHANGE_RATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_RATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `CHANGE_TYPE` | dragon_tiger_today[].CHANGE_TYPE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_TYPE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `CLOSE_PRICE` | dragon_tiger_today[].CLOSE_PRICE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CLOSE_PRICE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `D10_CLOSE_ADJCHRATE` | dragon_tiger_today[].D10_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D10_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `D1_CLOSE_ADJCHRATE` | dragon_tiger_today[].D1_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D1_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `D20_CLOSE_ADJCHRATE` | dragon_tiger_today[].D20_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D20_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `D2_CLOSE_ADJCHRATE` | dragon_tiger_today[].D2_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D2_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `D30_CLOSE_ADJCHRATE` | dragon_tiger_today[].D30_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D30_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `D5_CLOSE_ADJCHRATE` | dragon_tiger_today[].D5_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D5_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `DEAL_AMOUNT_RATIO` | dragon_tiger_today[].DEAL_AMOUNT_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_AMOUNT_RATIO`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `DEAL_NET_RATIO` | dragon_tiger_today[].DEAL_NET_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_NET_RATIO`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `EXPLAIN` | dragon_tiger_today[].EXPLAIN | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLAIN`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `EXPLANATION` | dragon_tiger_today[].EXPLANATION | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLANATION`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `FREE_MARKET_CAP` | dragon_tiger_today[].FREE_MARKET_CAP | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].FREE_MARKET_CAP`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `MARKET` | dragon_tiger_today[].MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].MARKET`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `NET_BS_AMT` | dragon_tiger_today[].NET_BS_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].NET_BS_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SECUCODE` | dragon_tiger_today[].SECUCODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECUCODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SECURITY_CODE` | dragon_tiger_today[].SECURITY_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_CODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SECURITY_INNER_CODE` | dragon_tiger_today[].SECURITY_INNER_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_INNER_CODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SECURITY_NAME_ABBR` | dragon_tiger_today[].SECURITY_NAME_ABBR | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_NAME_ABBR`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SECURITY_TYPE_CODE` | dragon_tiger_today[].SECURITY_TYPE_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_TYPE_CODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SELL_RATIO` | dragon_tiger_today[].SELL_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_RATIO`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SELL_SEAT` | dragon_tiger_today[].SELL_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SELL_SEAT_NEW` | dragon_tiger_today[].SELL_SEAT_NEW | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT_NEW`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SUM_BUY_AMT` | dragon_tiger_today[].SUM_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SUM_BUY_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `SUM_SELL_AMT` | dragon_tiger_today[].SUM_SELL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SUM_SELL_AMT`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `TRADE_DATE` | dragon_tiger_today[].TRADE_DATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_DATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `TRADE_ID` | dragon_tiger_today[].TRADE_ID | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_ID`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `TRADE_MARKET` | dragon_tiger_today[].TRADE_MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `TRADE_MARKET_CODE` | dragon_tiger_today[].TRADE_MARKET_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET_CODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 市场源(market_sources) | `broken_ratio` | — | 历史未限定叶名，已拆分为两个不同端点的完整路径：kpl_broken_ratio.broken_ratio（RiseFallAnalysis，已定案为涨停破板率）和 kpl_up_down.broken_ratio（MoodNumCount.list.bl，仍待核）。该裸身份不代表任一条路径，已退出默认破解。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `dragon_tiger_today` | dragon_tiger_today | 项目采集器保存 Eastmoney 龙虎榜响应记录的列表容器；业务键在其每条记录内，完整路径形式为 dragon_tiger_today[].FIELD。 | — | 采集器输出容器（不是字段路径） | collector_output_container | — |
+| 市场源(market_sources) | `trade_date` | project_derived_request_trade_date | 项目请求日期输出，由 _last_completed_trading_day() 生成并写入 raw 根级 trade_date；它不是 Eastmoney 响应字段，也不能代替行级 TRADE_DATE。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | — |
 | 新浪(扩展API) | `report_type` | report_type | 项目采集器回显的请求类别，不是新浪原始报表字段：适配器把请求参数 report_type 写入返回包装对象，提供方报表数据位于 report_list。fzb 表示资产负债表请求，lrb 表示利润表请求，llb 表示现金流量表请求。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
 
 ## 已退出来源字段（仅历史证据，不进入默认破解）

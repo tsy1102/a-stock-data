@@ -1,6 +1,6 @@
 # 对撞数值证据规则与结果类别（运行时规则真相源）
 
-> 本文件由 `scripts/collision_rules.py` 自动派生（`.\scripts\run_with_system_python.ps1 scripts\collision_rules.py --emit`），生成日 2026-11-28。
+> 本文件由 `scripts/collision_rules.py` 自动派生（`.\scripts\run_with_system_python.ps1 scripts\collision_rules.py --emit`），生成日 2026-11-29。
 
 > 对撞脚本运行时自动 `print_active_rules()` 查询本规则；以代码常量（`collision_rules.py`）为唯一权威，本文档为其人读镜像。
 
@@ -67,7 +67,7 @@ L1/L1-U 只是独立来源的数值关系候选，必须经过字段身份、单
 
 - 已通过注册表裁决的字段：移出 FOCUS，不再主攻；仅进全历史复核的回归保护池
 - 默认主攻仅取 field_registry.source_fields 中精确登记为 unverified 的运行路径；未登记、candidate、conflict 路径分别进入身份补录或状态复核，不计入主字典未知字段目标
-- 标识符字段（market/code/date/name/tx[1..3]）：排除出数值对撞目标，防 false L1
+- 标识符只按完整字段路径末级名称中的精确 token（id/code/ticker/symbol/url/host/secid/thscode）排除；来源名不参与判断，日期字段进入日期语义核验而非按标识符过滤
 - 恒空、恒零或当前恒定字段进入低信息队列，暂不碰撞；新样本变化后重新评估，不能仅凭恒值断言永远无意义
 - 高比例合法 YYYYMMDD / ISO 日期值进入日期语义队列；不参与比例/公式猜测，先核业务日期角色
 - 20 股 ZHB 锚巧合陷阱：任何新映射若与已确立映射矛盾，判为巧合而非发现，须打印原数据人工核实

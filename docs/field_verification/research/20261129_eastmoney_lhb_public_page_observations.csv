@@ -1,0 +1,46 @@
+data_date,security_code,security_name,full_raw_path,official_page_label,display_unit,raw_value,conversion_factor,page_observed_value,result,notes
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].TRADE_DATE,上榜日,日期,2026-11-27 00:00:00,1,2026-11-27,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].SECURITY_CODE,代码,六位证券代码,001358,1,001358,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].SECURITY_NAME_ABBR,名称,证券简称,兴欣新材,1,兴欣新材,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].CLOSE_PRICE,收盘价,元/股或元/张,33.42,1,33.42,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].CHANGE_RATE,涨跌幅,%,4.0797,1,4.08%,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].BILLBOARD_NET_AMT,龙虎榜净买额(万),万元,33350331.46,0.0001,3335.03,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].BILLBOARD_BUY_AMT,龙虎榜买入额(万),万元,60797802.73,0.0001,6079.78,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].BILLBOARD_SELL_AMT,龙虎榜卖出额(万),万元,27447471.27,0.0001,2744.75,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].BILLBOARD_DEAL_AMT,龙虎榜成交额(万),万元,88245274,0.0001,8824.53,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].ACCUM_AMOUNT,市场总成交额(万),万元,526417517,0.0001,52641.75,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].DEAL_NET_RATIO,净买额占总成交比,%,6.33533846861,1,6.335%,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].DEAL_AMOUNT_RATIO,成交额占总成交比,%,16.763361998837,1,16.76%,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].TURNOVERRATE,换手率,%,31.5837,1,31.58%,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].FREE_MARKET_CAP,流通市值(亿),亿元,1703628213.36,0.00000001,17.04,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].EXPLAIN,解读,文本,买一主买，成功率33.33%,1,买一主买，成功率33.33%,match,official webpage display rounded at its visible precision
+2026-11-27,001358,兴欣新材,market_sources.dragon_tiger_today[].EXPLANATION,上榜原因,文本,日振幅值达到15%的前5只证券,1,日振幅值达到15%的前5只证券,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].TRADE_DATE,上榜日,日期,2026-11-27 00:00:00,1,2026-11-27,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].SECURITY_CODE,代码,六位证券代码,600103,1,600103,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].SECURITY_NAME_ABBR,名称,证券简称,青山纸业,1,青山纸业,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].CLOSE_PRICE,收盘价,元/股或元/张,4.06,1,4.06,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].CHANGE_RATE,涨跌幅,%,-2.1687,1,-2.17%,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].BILLBOARD_NET_AMT,龙虎榜净买额(万),万元,-217755397.11,0.0001,-21775.54,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].BILLBOARD_BUY_AMT,龙虎榜买入额(万),万元,215345531.76,0.0001,21534.55,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].BILLBOARD_SELL_AMT,龙虎榜卖出额(万),万元,433100928.87,0.0001,43310.09,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].BILLBOARD_DEAL_AMT,龙虎榜成交额(万),万元,648446460.63,0.0001,64844.65,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].ACCUM_AMOUNT,市场总成交额(万),万元,3116846421,0.0001,311684.64,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].DEAL_NET_RATIO,净买额占总成交比,%,-6.986401243348,1,-6.986%,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].DEAL_AMOUNT_RATIO,成交额占总成交比,%,20.804568882863,1,20.80%,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].TURNOVERRATE,换手率,%,35.1064,1,35.11%,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].FREE_MARKET_CAP,流通市值(亿),亿元,8982055930.82,0.00000001,89.82,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].EXPLAIN,解读,文本,卖一主卖，成功率35.12%,1,卖一主卖，成功率35.12%,match,official webpage display rounded at its visible precision
+2026-11-27,600103,青山纸业,market_sources.dragon_tiger_today[].EXPLANATION,上榜原因,文本,有价格涨跌幅限制的日换手率达到20%的前五只证券,1,有价格涨跌幅限制的日换手率达到20%的前五只证券,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].TRADE_DATE,上榜日,日期,2026-11-27 00:00:00,1,2026-11-27,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].SECURITY_CODE,代码,六位证券代码,113678,1,113678,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].SECURITY_NAME_ABBR,名称,证券简称,中贝转债,1,中贝转债,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].CLOSE_PRICE,收盘价,元/股或元/张,145.68,1,145.680,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].CHANGE_RATE,涨跌幅,%,20,1,20%,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].BILLBOARD_NET_AMT,龙虎榜净买额(万),万元,5630360,0.0001,563.04,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].BILLBOARD_BUY_AMT,龙虎榜买入额(万),万元,660604390,0.0001,66060.44,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].BILLBOARD_SELL_AMT,龙虎榜卖出额(万),万元,654974030,0.0001,65497.40,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].BILLBOARD_DEAL_AMT,龙虎榜成交额(万),万元,1315578420,0.0001,131557.84,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].ACCUM_AMOUNT,市场总成交额(万),万元,3500507400,0.0001,350050.74,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].DEAL_NET_RATIO,净买额占总成交比,%,0.160844110771,1,0.161%,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].DEAL_AMOUNT_RATIO,成交额占总成交比,%,37.582506467491,1,37.58%,match,official webpage display rounded at its visible precision
+2026-11-27,113678,中贝转债,market_sources.dragon_tiger_today[].EXPLANATION,上榜原因,文本,"非上市首日,当日收盘价涨幅达15%的前五只可转债",1,"非上市首日,当日收盘价涨幅达15%的前五只可转债",match,official webpage display rounded at its visible precision

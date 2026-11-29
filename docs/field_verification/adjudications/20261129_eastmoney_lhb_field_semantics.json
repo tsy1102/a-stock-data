@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_eastmoney_lhb_field_semantics_evidence.md",
+  "evidence_sha256": "d87eb93970e4ee6b575a447ff05a9c41b6a5b9f1a1cf9d673e2227ddfdff235e",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-lhb-trade_date",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].TRADE_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_listing_date",
+      "meaning": "龙虎榜上榜日期（行级事件日期）；本字段表示该证券上榜日期，不等同采集运行日期或目录日期。",
+      "unit": "日期",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网页面的 2026-11-27 数据日期及三条同日证券记录均与响应行 TRADE_DATE 一致。该响应的所有 50 行日期相同；日期资格只认响应行字段。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-security_code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SECURITY_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_security_code",
+      "meaning": "上榜证券的六位证券代码；与官网页面“代码”列对应。",
+      "unit": "六位证券代码文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "三条官网页面记录的证券代码与同一 raw 记录精确一致；字段为证券标识，不作数值分析。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-security_name_abbr",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SECURITY_NAME_ABBR"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_security_name",
+      "meaning": "上榜证券简称；与官网页面“名称”列对应。",
+      "unit": "文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "三条官网页面记录的简称与同一 raw 记录精确一致。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-close_price",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].CLOSE_PRICE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_close_price",
+      "meaning": "上榜证券在该上榜日的收盘价；普通股票以元/股计，可转债以元/张计。",
+      "unit": "元/股；可转债元/张",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "股票及可转债页面样本均与 raw 收盘价在页面显示精度内吻合。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-change_rate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].CHANGE_RATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_change_rate_pct",
+      "meaning": "上榜日证券涨跌幅；官网页面显示为百分数。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "三条页面记录的 raw 值按页面精度舍入后与“涨跌幅”列吻合；不将小数值解释为比例因子。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-billboard_net_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BILLBOARD_NET_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_net_buy_amount",
+      "meaning": "该证券龙虎榜买入额减卖出额后的净买入金额；raw 单位为元，官网以万元显示。",
+      "unit": "元；页面单位万元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“龙虎榜净买额(万)”三条记录在 raw/10000 后按两位小数吻合；同批 buy-sell 等式 50/50 成立。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-billboard_buy_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BILLBOARD_BUY_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_buy_amount",
+      "meaning": "该证券龙虎榜买入金额；raw 单位为元，官网以万元显示。",
+      "unit": "元；页面单位万元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“龙虎榜买入额(万)”三条记录在 raw/10000 后按两位小数吻合。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-billboard_sell_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BILLBOARD_SELL_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_sell_amount",
+      "meaning": "该证券龙虎榜卖出金额；raw 单位为元，官网以万元显示。",
+      "unit": "元；页面单位万元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“龙虎榜卖出额(万)”三条记录在 raw/10000 后按两位小数吻合。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-billboard_deal_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BILLBOARD_DEAL_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_deal_amount",
+      "meaning": "该证券龙虎榜成交金额；raw 单位为元，官网以万元显示。此语义来自对应页面列名，不以买入额加卖出额公式替代。",
+      "unit": "元；页面单位万元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“龙虎榜成交额(万)”三条记录在 raw/10000 后按两位小数吻合。公式 audit 中另有一条原始数据异常，不据其改变页面列义。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-accum_amount",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].ACCUM_AMOUNT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_security_market_total_amount",
+      "meaning": "该证券在全市场的当日成交金额；不是全市场所有证券的合计。raw 单位为元，官网以万元显示。",
+      "unit": "元；页面单位万元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“市场总成交额(万)”三条证券记录均按 raw/10000 在页面显示精度内吻合；并与该行比例分母一致。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-deal_net_ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].DEAL_NET_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_net_amount_to_market_turnover_pct",
+      "meaning": "龙虎榜净买入额占该证券当日全市场成交额的百分比；本批 50/50 符合净额/市场总成交额×100。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“净买额占总成交比”三条记录与 raw 按页面显示精度吻合；公式 50/50、零反例。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-deal_amount_ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].DEAL_AMOUNT_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_deal_amount_to_market_turnover_pct",
+      "meaning": "龙虎榜成交额占该证券当日全市场成交额的百分比；本批 50/50 符合龙虎榜成交额/市场总成交额×100。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "官网“成交额占总成交比”三条记录与 raw 按页面显示精度吻合；公式 50/50、零反例。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-turnoverrate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].TURNOVERRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_turnover_rate_pct",
+      "meaning": "上榜证券当日换手率；官网以百分数显示。可转债样本无值，不能把缺失转为零。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "两条普通股票页面记录与 raw 按两位小数吻合；另一可转债记录原值为空并排除。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "observation_count": 2
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-free_market_cap",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].FREE_MARKET_CAP"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_float_market_cap",
+      "meaning": "上榜证券流通市值；raw 单位为元，官网以亿元显示。",
+      "unit": "元；页面单位亿元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "两条普通股票页面记录按 raw/100000000 后以两位小数吻合；可转债样本原值为空。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "observation_count": 2
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-explain",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].EXPLAIN"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_analysis_text",
+      "meaning": "龙虎榜记录的“解读”文案；它是分析/席位解读文本，不是法定上榜条件。",
+      "unit": "文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "两条有值的官网“解读”记录与 raw 文本精确一致；可转债行无此值，不将缺失转零或空文本。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "observation_count": 2
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-explanation",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].EXPLANATION"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_listing_reason_text",
+      "meaning": "龙虎榜证券的上榜原因/触发条件文字；与官网“上榜原因”列对应。",
+      "unit": "文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "三条官网记录的上榜原因与 raw 文本精确一致，其中覆盖股票与可转债。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; official Eastmoney page label and same-date rendered rows at page precision",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "observation_count": 3
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-sum_buy_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SUM_BUY_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_buy_amount",
+      "meaning": "与同一响应行 `BILLBOARD_BUY_AMT` 逐值相同的买入金额别名字段；保留原始键名，不建立跨源映射。",
+      "unit": "元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "同一响应中的 SUM_BUY_AMT 与 BILLBOARD_BUY_AMT 逐行精确相等，50/50、46 个证券代码、零反例；语义继承自官网已确认的对应金额列。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-sum_sell_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SUM_SELL_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_sell_amount",
+      "meaning": "与同一响应行 `BILLBOARD_SELL_AMT` 逐值相同的卖出金额别名字段；保留原始键名，不建立跨源映射。",
+      "unit": "元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "同一响应中的 SUM_SELL_AMT 与 BILLBOARD_SELL_AMT 逐行精确相等，50/50、46 个证券代码、零反例；语义继承自官网已确认的对应金额列。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-net_bs_amt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].NET_BS_AMT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_net_buy_amount",
+      "meaning": "与同一响应行 `BILLBOARD_NET_AMT` 逐值相同的净买金额别名字段；保留原始键名，不建立跨源映射。",
+      "unit": "元",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "同一响应中的 NET_BS_AMT 与 BILLBOARD_NET_AMT 逐行精确相等，50/50、46 个证券代码、零反例；语义继承自官网已确认的对应金额列。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-market",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].MARKET"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_market_abbreviation",
+      "meaning": "证券所在交易所简称。本批仅观察到 SH、SZ、BJ，并与 SECUCODE 后缀及板块名称相容；不把本样本当作完整市场代码表。",
+      "unit": "交易所代码",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行均为 SH/SZ/BJ，并与 SECUCODE 交易所后缀相符；样本只确认简称角色，不定完整枚举。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-secucode",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SECUCODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_market_suffixed_security_code",
+      "meaning": "Eastmoney 市场后缀证券代码；本批 50/50 等于 SECURITY_CODE + \".\" + MARKET。",
+      "unit": "证券代码文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行满足六位 SECURITY_CODE 加点号和 MARKET 后缀，零反例；不宣称它是交易所原生代码。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-security_inner_code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SECURITY_INNER_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_internal_security_code",
+      "meaning": "Eastmoney 龙虎榜记录携带的证券内部标识；本批对 46 个不同证券代码保持单值映射，未见一个内部标识对应多个证券。",
+      "unit": "内部代码文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50 条记录按证券代码复核，46 个证券一对一内部代码关系稳定；不推断跨期分配或可解码规则。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-trade_id",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].TRADE_ID"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_record_id",
+      "meaning": "接口返回的龙虎榜记录标识。本批 50 条记录各有不同 TRADE_ID；不把其数值大小解释为交易金额、时间或业务排序。",
+      "unit": "记录代码",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行均有 TRADE_ID，50 个值互异；结论限本响应记录键角色，不承诺跨日全局唯一。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-trade_market",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].TRADE_MARKET"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_market_segment_name",
+      "meaning": "上榜证券的交易所/板块名称。该名称与同响应 TRADE_MARKET_CODE 配对；本批观察到 7 种标签。",
+      "unit": "文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行有对应名称；同一 TRADE_MARKET_CODE 在本批只配一个名称。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-trade_market_code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].TRADE_MARKET_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_market_segment_code",
+      "meaning": "上榜证券的交易所/板块分类代码；同响应 TRADE_MARKET_CODE 与 TRADE_MARKET 在本批 7 组一一对应，完整未来代码表仍未知。",
+      "unit": "分类代码文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行有对应标签；本批 7 个代码各对应一个 TRADE_MARKET 名称，反向也无一名多码。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-security_type_code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SECURITY_TYPE_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_security_type_code",
+      "meaning": "证券类别代码。本批 058001001 对应普通股票记录，060 对应可转债记录；此裁决不发布完整证券类别码表。",
+      "unit": "分类代码文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行有证券类别代码；45 条股票记录与 5 条可转债记录分属两个值，结论限本批观察到的类别角色。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-change_type",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].CHANGE_TYPE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_listing_reason_category_code",
+      "meaning": "龙虎榜上榜条件类别编码，与同记录 EXPLANATION 的上榜原因文字并列。分类码的完整官方代码表和各市场细分仍未确认。",
+      "unit": "分类代码文本",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "50/50 行均有 CHANGE_TYPE 和 EXPLANATION；11 个代码关联 18 种理由文字，137012 跨证券类型对应不同文字，故只定类别码角色、不定逐码完整语义。",
+      "sample": {
+        "scope": "2026-11-27 exact dragon_tiger_today[] response; all non-null rows in the single captured response; source-local relationship only",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "observation_count": 50
+      }
+    }
+  ]
+}

@@ -1868,29 +1868,103 @@ def test_cls_shsz_turnover_semantics_are_registered_with_hashed_samples():
         row["amount_comparison"] in {"exact_value", "within_raw_display_rounding_half_step"}
         for row in audit_rows
     )
+    append_audit_path = Path(registry_parity.REPO_ROOT) / (
+        "docs/field_verification/research/20261129_market_sources_raw_append_audit.json"
+    )
+    append_audit = json.loads(append_audit_path.read_text(encoding="utf-8"))
     for row in audit_rows:
         sample_dir = Path(registry_parity.REPO_ROOT) / "docs/field_verification" / row["folder"]
         raw_hash = hashlib.sha256((sample_dir / "raw_market_sources.json").read_bytes()).hexdigest()
         current_meta = json.loads((sample_dir / "meta.json").read_text(encoding="utf-8"))
         market_source = (current_meta.get("sources") or {}).get("market_sources") or {}
-
-        assert row["raw_sha256"] == raw_hash
         # meta.json is intentionally gitignored and its derived validation sections may
-        # be refreshed after this audit. Keep the audit-time hash as provenance, while
-        # verifying the current metadata values that qualify the CLS comparison.
+        # be refreshed after this audit. Keep audit-time values as provenance and check
+        # the live sidecar independently when a reviewed additive capture supersedes it.
         assert len(row["meta_sha256"]) == 64
         assert all(char in "0123456789abcdef" for char in row["meta_sha256"])
-        current_meta_values = {
-            "metadata_data_date": current_meta.get("data_date") or "",
-            "run_capture_date": current_meta.get("capture_date") or "",
-            "run_datetime": current_meta.get("run_datetime") or "",
-            "market_phase": market_source.get("data_market_phase")
-            or current_meta.get("market_phase")
-            or "",
-            "market_source_status": market_source.get("status") or "",
-            "market_source_capture_date": market_source.get("source_capture_date") or "",
-            "market_source_capture_started_at": market_source.get("source_capture_started_at")
-            or "",
-            "market_source_as_of_date": market_source.get("as_of_date") or "",
-        }
-        assert all(row[key] == value for key, value in current_meta_values.items())
+        if row["folder"] == append_audit["capture_directory"].removeprefix(
+            "docs/field_verification/"
+        ):
+            assert row["raw_sha256"] == append_audit["baseline_raw_sha256"]
+            assert raw_hash == append_audit["current_raw_sha256"]
+            assert append_audit["pre_existing_source_data_branches_unchanged"] is True
+            assert append_audit["new_response_path"] == "dragon_tiger_today[]"
+            assert append_audit["new_response_row_count"] == 50
+            assert append_audit["new_derived_root_path"] == "trade_date"
+            assert append_audit["new_derived_root_value"] in {"2026-11-27", "20261127"}
+
+            baseline_context = append_audit["baseline_metadata_context"]
+            baseline_source = baseline_context["market_sources"]
+            historical_meta_values = {
+                "metadata_data_date": baseline_context.get("data_date") or "",
+                "run_capture_date": baseline_context.get("capture_date") or "",
+                "run_datetime": baseline_context.get("run_datetime") or "",
+                "market_phase": baseline_source.get("data_market_phase")
+                or baseline_context.get("market_phase")
+                or "",
+                "market_source_status": baseline_source.get("status") or "",
+                "market_source_capture_date": baseline_source.get("source_capture_date") or "",
+                "market_source_capture_started_at": baseline_source.get("source_capture_started_at")
+                or "",
+                "market_source_as_of_date": baseline_source.get("as_of_date") or "",
+            }
+            assert all(row[key] == value for key, value in historical_meta_values.items())
+
+            current_context = append_audit["current_metadata_context"]
+            current_source = current_context["market_sources"]
+            current_meta_values = {
+                "data_date": current_meta.get("data_date") or "",
+                "capture_date": current_meta.get("capture_date") or "",
+                "run_date": current_meta.get("run_date") or "",
+                "run_datetime": current_meta.get("run_datetime") or "",
+                "market_phase": current_meta.get("market_phase") or "",
+                "market_source_status": market_source.get("status") or "",
+                "market_source_capture_date": market_source.get("source_capture_date") or "",
+                "market_source_capture_started_at": market_source.get("source_capture_started_at")
+                or "",
+                "market_source_as_of_date": market_source.get("as_of_date"),
+                "market_source_data_market_phase": market_source.get("data_market_phase") or "",
+                "market_source_n_error": market_source.get("n_error"),
+            }
+            expected_current_meta_values = {
+                "data_date": current_context.get("data_date"),
+                "capture_date": current_context.get("capture_date"),
+                "run_date": current_context.get("run_date"),
+                "run_datetime": current_context.get("run_datetime"),
+                "market_phase": current_context.get("market_phase"),
+                "market_source_status": current_source.get("status"),
+                "market_source_capture_date": current_source.get("source_capture_date"),
+                "market_source_capture_started_at": current_source.get("source_capture_started_at"),
+                "market_source_as_of_date": current_source.get("as_of_date"),
+                "market_source_data_market_phase": current_source.get("data_market_phase"),
+                "market_source_n_error": current_source.get("n_error"),
+            }
+            assert current_meta_values == expected_current_meta_values
+
+            raw_payload = json.loads((sample_dir / "raw_market_sources.json").read_text())
+            for branch, expected_branch_hash in append_audit[
+                "unchanged_branch_canonical_json_sha256"
+            ].items():
+                canonical_branch = json.dumps(
+                    raw_payload[branch],
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode("utf-8")
+                assert hashlib.sha256(canonical_branch).hexdigest() == expected_branch_hash
+        else:
+            assert row["raw_sha256"] == raw_hash
+            current_meta_values = {
+                "metadata_data_date": current_meta.get("data_date") or "",
+                "run_capture_date": current_meta.get("capture_date") or "",
+                "run_datetime": current_meta.get("run_datetime") or "",
+                "market_phase": market_source.get("data_market_phase")
+                or current_meta.get("market_phase")
+                or "",
+                "market_source_status": market_source.get("status") or "",
+                "market_source_capture_date": market_source.get("source_capture_date") or "",
+                "market_source_capture_started_at": market_source.get("source_capture_started_at")
+                or "",
+                "market_source_as_of_date": market_source.get("as_of_date") or "",
+            }
+            assert all(row[key] == value for key, value in current_meta_values.items())

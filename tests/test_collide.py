@@ -57,6 +57,29 @@ def test_flatten_ignores_error_and_skip_markers_as_fields():
     ]
 
 
+def test_identifier_classifier_uses_field_leaf_without_hiding_date_fields():
+    store = {
+        "market_sources.BILLBOARD_NET_AMT": {"vals": {("600000", "T:20261127"): 123.4}},
+        "market_sources.TRADE_DATE": {
+            "vals": {
+                ("600000", "T:20261125"): "2026-11-25",
+                ("600000", "T:20261126"): "2026-11-26",
+                ("600000", "T:20261127"): "2026-11-27",
+            }
+        },
+        "datacenter.SECURITY_CODE": {"vals": {("600000", "T:20261127"): 600000}},
+        "tdx.quote_raw.tradeId": {"vals": {("600000", "T:20261127"): 900001}},
+    }
+
+    collide.classify(store)
+
+    assert store["market_sources.BILLBOARD_NET_AMT"]["is_identifier"] is False
+    assert store["market_sources.TRADE_DATE"]["is_identifier"] is False
+    assert store["market_sources.TRADE_DATE"]["type"] == "date"
+    assert store["datacenter.SECURITY_CODE"]["is_identifier"] is True
+    assert store["tdx.quote_raw.tradeId"]["is_identifier"] is True
+
+
 def test_flatten_preserves_booleans_but_keeps_structured_values_opt_in():
     out = []
     collide._flatten(

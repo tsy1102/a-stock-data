@@ -143,9 +143,12 @@ CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
         "collector": "market_sources",
         "interface_id": "stock_common.eastmoney_datacenter(RPT_DAILYBILLBOARD_DETAILSNEW)",
         "provider_hint": "Eastmoney",
-        "identity_status": "unconfirmed",
+        "identity_status": "confirmed",
         "data_domain": "trading",
-        "source_date_contract": "request filter is not response evidence; inspect row TRADE_DATE values",
+        "source_date_contract": (
+            "Eastmoney RPT_DAILYBILLBOARD_DETAILSNEW; row TRADE_DATE is the listing/event date; "
+            "request filter and the composite collector directory are not response-date evidence"
+        ),
         "context_only": True,
         "output_paths": [("trade_date",), ("dragon_tiger_today",)],
     },

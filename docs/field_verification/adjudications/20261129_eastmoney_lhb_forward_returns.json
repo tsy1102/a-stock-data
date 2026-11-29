@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_eastmoney_lhb_forward_returns_evidence.md",
+  "evidence_sha256": "b3c352cc1995f20f310c604083e69e6eee436ac422e8de6192a499ee7981923a",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-lhb-d1_close_adjchrate-forward-performance",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].D1_CLOSE_ADJCHRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_post_listing_day_1_adjusted_close_change_rate",
+      "meaning": "东方财富龙虎榜证券上榜后第 1 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "东方财富官方龙虎榜详情页扩展表头明确列出“上榜后1日”；同一报告接口的完整路径 `dragon_tiger_today[].D1_CLOSE_ADJCHRATE` 在 2026-10-15 至 2026-10-20 四个来源日期的留存响应中 有 286 个非空数值。字段名 `CLOSE_ADJCHRATE` 与官方后续表现列及样本期限一致；不据此宣称精确复权基准公式，也不映射到其他来源。证据见 evidence_file。",
+      "sample": {
+        "scope": "Eastmoney RPT_DAILYBILLBOARD_DETAILSNEW rows captured via project adapter; source dates 2026-10-15, 2026-10-16, 2026-10-19, 2026-10-20; official Eastmoney detail page publicly labels the corresponding post-listing N-day column",
+        "comparison_count": 286,
+        "matched_count": 286,
+        "counterexample_count": 0,
+        "observation_count": 286
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-d2_close_adjchrate-forward-performance",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].D2_CLOSE_ADJCHRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_post_listing_day_2_adjusted_close_change_rate",
+      "meaning": "东方财富龙虎榜证券上榜后第 2 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "东方财富官方龙虎榜详情页扩展表头明确列出“上榜后2日”；同一报告接口的完整路径 `dragon_tiger_today[].D2_CLOSE_ADJCHRATE` 在 2026-10-15 至 2026-10-20 四个来源日期的留存响应中 有 286 个非空数值。字段名 `CLOSE_ADJCHRATE` 与官方后续表现列及样本期限一致；不据此宣称精确复权基准公式，也不映射到其他来源。证据见 evidence_file。",
+      "sample": {
+        "scope": "Eastmoney RPT_DAILYBILLBOARD_DETAILSNEW rows captured via project adapter; source dates 2026-10-15, 2026-10-16, 2026-10-19, 2026-10-20; official Eastmoney detail page publicly labels the corresponding post-listing N-day column",
+        "comparison_count": 286,
+        "matched_count": 286,
+        "counterexample_count": 0,
+        "observation_count": 286
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-d5_close_adjchrate-forward-performance",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].D5_CLOSE_ADJCHRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_post_listing_day_5_adjusted_close_change_rate",
+      "meaning": "东方财富龙虎榜证券上榜后第 5 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "东方财富官方龙虎榜详情页扩展表头明确列出“上榜后5日”；同一报告接口的完整路径 `dragon_tiger_today[].D5_CLOSE_ADJCHRATE` 在 2026-10-15 至 2026-10-20 四个来源日期的留存响应中 有 286 个非空数值。字段名 `CLOSE_ADJCHRATE` 与官方后续表现列及样本期限一致；不据此宣称精确复权基准公式，也不映射到其他来源。证据见 evidence_file。",
+      "sample": {
+        "scope": "Eastmoney RPT_DAILYBILLBOARD_DETAILSNEW rows captured via project adapter; source dates 2026-10-15, 2026-10-16, 2026-10-19, 2026-10-20; official Eastmoney detail page publicly labels the corresponding post-listing N-day column",
+        "comparison_count": 286,
+        "matched_count": 286,
+        "counterexample_count": 0,
+        "observation_count": 286
+      }
+    },
+    {
+      "id": "20261129-market-sources-lhb-d10_close_adjchrate-forward-performance",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].D10_CLOSE_ADJCHRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_post_listing_day_10_adjusted_close_change_rate",
+      "meaning": "东方财富龙虎榜证券上榜后第 10 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。",
+      "unit": "%",
+      "section": "Eastmoney Data Center daily LHB details / RPT_DAILYBILLBOARD_DETAILSNEW",
+      "rationale": "东方财富官方龙虎榜详情页扩展表头明确列出“上榜后10日”；同一报告接口的完整路径 `dragon_tiger_today[].D10_CLOSE_ADJCHRATE` 在 2026-10-15 至 2026-10-20 四个来源日期的留存响应中 有 279 个非空数值。字段名 `CLOSE_ADJCHRATE` 与官方后续表现列及样本期限一致；不据此宣称精确复权基准公式，也不映射到其他来源。证据见 evidence_file。",
+      "sample": {
+        "scope": "Eastmoney RPT_DAILYBILLBOARD_DETAILSNEW rows captured via project adapter; source dates 2026-10-15, 2026-10-16, 2026-10-19, 2026-10-20; official Eastmoney detail page publicly labels the corresponding post-listing N-day column",
+        "comparison_count": 279,
+        "matched_count": 279,
+        "counterexample_count": 0,
+        "observation_count": 279
+      }
+    }
+  ]
+}

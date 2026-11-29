@@ -31,6 +31,21 @@ def test_kph_ladder_catalog_does_not_treat_request_date_as_source_date():
     assert "request date is not response-date evidence" in contract
 
 
+def test_lhb_catalog_scopes_eastmoney_identity_and_row_date_contract():
+    spec = capture_catalog.CAPTURE_UNIT_CATALOG["market_sources.dragon_tiger_today"]
+
+    assert spec["interface_id"] == (
+        "stock_common.eastmoney_datacenter(RPT_DAILYBILLBOARD_DETAILSNEW)"
+    )
+    assert spec["provider_hint"] == "Eastmoney"
+    assert spec["identity_status"] == "confirmed"
+    assert "row TRADE_DATE is the listing/event date" in spec["source_date_contract"]
+    assert (
+        "composite collector directory are not response-date evidence"
+        in spec["source_date_contract"]
+    )
+
+
 def test_push2ex_pool_endpoints_are_individually_catalogued():
     expected = {
         "push2ex.limit_up_pool": ("getTopicZTPool", ("limit_up_pool",)),

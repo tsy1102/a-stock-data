@@ -4,72 +4,72 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 210 个 code；聚合定义不完整 139 个 code；疑似合并文本 843 条逐源记录。
+> 聚合歧义 230 个 code；聚合定义不完整 119 个 code；疑似合并文本 914 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
-### `ACCUM_AMOUNT` — incomplete
+### `ACCUM_AMOUNT` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `ACCUM_AMOUNT` | ACCUM_AMOUNT | 累计成交额 | — | `unverified` |
-| 市场源(market_sources) · `ACCUM_AMOUNT` | — | — | — | `unverified` |
+| 市场源(market_sources) · `ACCUM_AMOUNT` | dragon_tiger_today[].ACCUM_AMOUNT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].ACCUM_AMOUNT`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `BILLBOARD_BUY_AMT` — incomplete
+### `BILLBOARD_BUY_AMT` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `BILLBOARD_BUY_AMT` | BILLBOARD_BUY_AMT / SELL_AMT | 买入/卖出资 | 元 | `verified` |
-| 市场源(market_sources) · `BILLBOARD_BUY_AMT` | — | — | — | `unverified` |
+| 市场源(market_sources) · `BILLBOARD_BUY_AMT` | dragon_tiger_today[].BILLBOARD_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_BUY_AMT`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `BILLBOARD_NET_AMT` — incomplete
+### `BILLBOARD_NET_AMT` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `BILLBOARD_NET_AMT` | BILLBOARD_NET_AMT | 龙虎榜净买额 | 元 | `verified` |
-| 市场源(market_sources) · `BILLBOARD_NET_AMT` | — | — | — | `unverified` |
+| 市场源(market_sources) · `BILLBOARD_NET_AMT` | dragon_tiger_today[].BILLBOARD_NET_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_NET_AMT`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `BUY_RATIO` — incomplete
+### `BUY_RATIO` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `BUY_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | — | `unverified` |
-| 市场源(market_sources) · `BUY_RATIO` | — | — | — | `unverified` |
+| 市场源(market_sources) · `BUY_RATIO` | dragon_tiger_today[].BUY_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `BUY_SEAT` — incomplete
+### `BUY_SEAT` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `BUY_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | — | `unverified` |
-| 市场源(market_sources) · `BUY_SEAT` | — | — | — | `unverified` |
+| 市场源(market_sources) · `BUY_SEAT` | dragon_tiger_today[].BUY_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `CHANGE_RATE` — incomplete
+### `CHANGE_RATE` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `CHANGE_RATE` | CLOSE_PRICE / CHANGE_RATE | 收盘价 / 涨跌幅 | 元/% | `verified` |
-| 市场源(market_sources) · `CHANGE_RATE` | — | — | — | `unverified` |
+| 市场源(market_sources) · `CHANGE_RATE` | dragon_tiger_today[].CHANGE_RATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_RATE`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `CHANGE_TYPE` — incomplete
+### `CHANGE_TYPE` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `CHANGE_TYPE` | CHANGE_TYPE | 异动类型代码 | — | `unverified` |
-| 市场源(market_sources) · `CHANGE_TYPE` | — | — | — | `unverified` |
+| 市场源(market_sources) · `CHANGE_TYPE` | dragon_tiger_today[].CHANGE_TYPE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_TYPE`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `CLOSE_PRICE` — incomplete
 
@@ -78,25 +78,25 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `CLOSE_PRICE` | — | — | — | `verified` |
-| 市场源(market_sources) · `CLOSE_PRICE` | — | — | — | `unverified` |
+| 市场源(market_sources) · `CLOSE_PRICE` | dragon_tiger_today[].CLOSE_PRICE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CLOSE_PRICE`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `DEAL_AMOUNT_RATIO` — incomplete
+### `DEAL_AMOUNT_RATIO` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `DEAL_AMOUNT_RATIO` | DEAL_AMOUNT_RATIO | 成交额占比 | — | `unverified` |
-| 市场源(market_sources) · `DEAL_AMOUNT_RATIO` | — | — | — | `unverified` |
+| 市场源(market_sources) · `DEAL_AMOUNT_RATIO` | dragon_tiger_today[].DEAL_AMOUNT_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_AMOUNT_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `DEAL_NET_RATIO` — incomplete
+### `DEAL_NET_RATIO` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `DEAL_NET_RATIO` | DEAL_NET_RATIO | 净额占比 | — | `unverified` |
-| 市场源(market_sources) · `DEAL_NET_RATIO` | — | — | — | `unverified` |
+| 市场源(market_sources) · `DEAL_NET_RATIO` | dragon_tiger_today[].DEAL_NET_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_NET_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `DTJS` — incomplete
 
@@ -116,41 +116,41 @@
 | TDX(双命名源) · `Date` | — | 日期键本身有效，但该旧 registry 身份未限定接口或父对象，无法唯一指向 K 线日、股本记录日、统计数据日或公式结果日。只退役裸路径身份；精确日期含义保存在接口级契约中。 | — | `disproved` |
 | 开盘啦(kpl) · `Date` | — | — | — | `unverified` |
 
-### `EXPLAIN` — incomplete
+### `EXPLAIN` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `EXPLAIN` | EXPLAIN | 待破解 | — | `unverified` |
-| 市场源(market_sources) · `EXPLAIN` | — | — | — | `unverified` |
+| 市场源(market_sources) · `EXPLAIN` | dragon_tiger_today[].EXPLAIN | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLAIN`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `EXPLANATION` — incomplete
+### `EXPLANATION` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `EXPLANATION` | EXPLANATION | 上榜原因 | - | `verified` |
-| 市场源(market_sources) · `EXPLANATION` | — | — | — | `unverified` |
+| 市场源(market_sources) · `EXPLANATION` | dragon_tiger_today[].EXPLANATION | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLANATION`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `FREE_MARKET_CAP` — incomplete
+### `FREE_MARKET_CAP` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `FREE_MARKET_CAP` | FREE_MARKET_CAP | 流通市值 | — | `unverified` |
-| 市场源(market_sources) · `FREE_MARKET_CAP` | — | — | — | `unverified` |
+| 市场源(market_sources) · `FREE_MARKET_CAP` | dragon_tiger_today[].FREE_MARKET_CAP | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].FREE_MARKET_CAP`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `NET_BS_AMT` — incomplete
+### `NET_BS_AMT` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `NET_BS_AMT` | NET_BS_AMT | 净买卖额 | — | `unverified` |
-| 市场源(market_sources) · `NET_BS_AMT` | — | — | — | `unverified` |
+| 市场源(market_sources) · `NET_BS_AMT` | dragon_tiger_today[].NET_BS_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].NET_BS_AMT`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `Name` — incomplete
 
@@ -161,41 +161,41 @@
 | TDX(双命名源) · `Name` | Name | 证券名称 | — | `verified` |
 | 开盘啦(kpl) · `Name` | — | — | — | `unverified` |
 
-### `SECURITY_CODE` — incomplete
+### `SECURITY_CODE` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `SECURITY_CODE` | SECURITY_CODE / SECURITY_NAME_ABBR | 代码 / 名称 | - | `verified` |
-| 市场源(market_sources) · `SECURITY_CODE` | — | — | — | `unverified` |
+| 市场源(market_sources) · `SECURITY_CODE` | dragon_tiger_today[].SECURITY_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_CODE`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `SECURITY_NAME_ABBR` — incomplete
+### `SECURITY_NAME_ABBR` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `SECURITY_NAME_ABBR` | SECURITY_CODE / SECURITY_NAME_ABBR | 代码 / 名称 | - | `verified` |
-| 市场源(market_sources) · `SECURITY_NAME_ABBR` | — | — | — | `unverified` |
+| 市场源(market_sources) · `SECURITY_NAME_ABBR` | dragon_tiger_today[].SECURITY_NAME_ABBR | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_NAME_ABBR`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `SELL_RATIO` — incomplete
+### `SELL_RATIO` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `SELL_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | — | `unverified` |
-| 市场源(market_sources) · `SELL_RATIO` | — | — | — | `unverified` |
+| 市场源(market_sources) · `SELL_RATIO` | dragon_tiger_today[].SELL_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `SELL_SEAT` — incomplete
+### `SELL_SEAT` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `SELL_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | — | `unverified` |
-| 市场源(market_sources) · `SELL_SEAT` | — | — | — | `unverified` |
+| 市场源(market_sources) · `SELL_SEAT` | dragon_tiger_today[].SELL_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `SZJS` — incomplete
 
@@ -206,32 +206,32 @@
 | 市场源(market_sources) · `SZJS` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | 只 | `verified` |
 | 开盘啦(kpl) · `SZJS` | — | — | — | `unverified` |
 
-### `TRADE_DATE` — incomplete
+### `TRADE_DATE` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `TRADE_DATE` | TRADE_DATE | 交易日期 | — | `verified` |
-| 市场源(market_sources) · `TRADE_DATE` | — | — | — | `unverified` |
+| 市场源(market_sources) · `TRADE_DATE` | dragon_tiger_today[].TRADE_DATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_DATE`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `TRADE_MARKET` — incomplete
+### `TRADE_MARKET` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `TRADE_MARKET` | TRADE_MARKET | 待破解 | — | `unverified` |
-| 市场源(market_sources) · `TRADE_MARKET` | — | — | — | `unverified` |
+| 市场源(market_sources) · `TRADE_MARKET` | dragon_tiger_today[].TRADE_MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET`。旧身份不承担字段语义。 | — | `disproved` |
 
-### `TURNOVERRATE` — incomplete
+### `TURNOVERRATE` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-datacenter(英文键) · `TURNOVERRATE` | TURNOVERRATE | 换手率% | % | `verified` |
-| 市场源(market_sources) · `TURNOVERRATE` | — | — | — | `unverified` |
+| 市场源(market_sources) · `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `XDJS` — incomplete
 
@@ -3239,12 +3239,12 @@
 
 ### `trade_date` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | 日期 | `verified` |
-| 市场源(market_sources) · `trade_date` | — | — | — | `unverified` |
+| 市场源(market_sources) · `trade_date` | project_derived_request_trade_date | 项目请求日期输出，由 _last_completed_trading_day() 生成并写入 raw 根级 trade_date；它不是 Eastmoney 响应字段，也不能代替行级 TRADE_DATE。 | — | `disproved` |
 | 财联社(cls) · `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | `unverified` |
 
 ### `tshare` — incomplete
@@ -4073,9 +4073,48 @@
 | 巨潮(cninfo) | `date` | announcement_publish_date | 巨潮公告发布日期；项目将官方 announcementTime 毫秒时间戳按本地时区转换为 YYYY-MM-DD。不是采集目录日期。 | `verified` |
 | 巨潮(cninfo) | `title` | announcement_title | 巨潮公告标题文本；项目清理上游标题中的 HTML 标签后输出。 | `verified` |
 | 巨潮(cninfo) | `url` | announcement_id | 旧字段参考将公告 ID 误列为 url 的历史项目别名；当前解析器将同一官方 announcementId 输出到 announcement_id，附件相对路径另输出为 adjunct_url。此精确 url 路径已退出当前输出。 | `disproved` |
+| 市场源(market_sources) | `ACCUM_AMOUNT` | dragon_tiger_today[].ACCUM_AMOUNT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].ACCUM_AMOUNT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BILLBOARD_BUY_AMT` | dragon_tiger_today[].BILLBOARD_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_BUY_AMT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BILLBOARD_DEAL_AMT` | dragon_tiger_today[].BILLBOARD_DEAL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_DEAL_AMT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BILLBOARD_NET_AMT` | dragon_tiger_today[].BILLBOARD_NET_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_NET_AMT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BILLBOARD_SELL_AMT` | dragon_tiger_today[].BILLBOARD_SELL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_SELL_AMT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BUY_RATIO` | dragon_tiger_today[].BUY_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_RATIO`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BUY_SEAT` | dragon_tiger_today[].BUY_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `BUY_SEAT_NEW` | dragon_tiger_today[].BUY_SEAT_NEW | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT_NEW`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `CHANGE_RATE` | dragon_tiger_today[].CHANGE_RATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_RATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `CHANGE_TYPE` | dragon_tiger_today[].CHANGE_TYPE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_TYPE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `CLOSE_PRICE` | dragon_tiger_today[].CLOSE_PRICE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CLOSE_PRICE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `D10_CLOSE_ADJCHRATE` | dragon_tiger_today[].D10_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D10_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `D1_CLOSE_ADJCHRATE` | dragon_tiger_today[].D1_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D1_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `D20_CLOSE_ADJCHRATE` | dragon_tiger_today[].D20_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D20_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `D2_CLOSE_ADJCHRATE` | dragon_tiger_today[].D2_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D2_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `D30_CLOSE_ADJCHRATE` | dragon_tiger_today[].D30_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D30_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `D5_CLOSE_ADJCHRATE` | dragon_tiger_today[].D5_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D5_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `DEAL_AMOUNT_RATIO` | dragon_tiger_today[].DEAL_AMOUNT_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_AMOUNT_RATIO`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `DEAL_NET_RATIO` | dragon_tiger_today[].DEAL_NET_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_NET_RATIO`。旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `DTJS` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。 | `verified` |
 | 市场源(market_sources) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
+| 市场源(market_sources) | `EXPLAIN` | dragon_tiger_today[].EXPLAIN | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLAIN`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `EXPLANATION` | dragon_tiger_today[].EXPLANATION | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLANATION`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `FREE_MARKET_CAP` | dragon_tiger_today[].FREE_MARKET_CAP | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].FREE_MARKET_CAP`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `MARKET` | dragon_tiger_today[].MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].MARKET`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `NET_BS_AMT` | dragon_tiger_today[].NET_BS_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].NET_BS_AMT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SECUCODE` | dragon_tiger_today[].SECUCODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECUCODE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SECURITY_CODE` | dragon_tiger_today[].SECURITY_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_CODE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SECURITY_INNER_CODE` | dragon_tiger_today[].SECURITY_INNER_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_INNER_CODE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SECURITY_NAME_ABBR` | dragon_tiger_today[].SECURITY_NAME_ABBR | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_NAME_ABBR`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SECURITY_TYPE_CODE` | dragon_tiger_today[].SECURITY_TYPE_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_TYPE_CODE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SELL_RATIO` | dragon_tiger_today[].SELL_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_RATIO`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SELL_SEAT` | dragon_tiger_today[].SELL_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SELL_SEAT_NEW` | dragon_tiger_today[].SELL_SEAT_NEW | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT_NEW`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SUM_BUY_AMT` | dragon_tiger_today[].SUM_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SUM_BUY_AMT`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `SUM_SELL_AMT` | dragon_tiger_today[].SUM_SELL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SUM_SELL_AMT`。旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `SZJS` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | `verified` |
+| 市场源(market_sources) | `TRADE_DATE` | dragon_tiger_today[].TRADE_DATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_DATE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `TRADE_ID` | dragon_tiger_today[].TRADE_ID | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_ID`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `TRADE_MARKET` | dragon_tiger_today[].TRADE_MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `TRADE_MARKET_CODE` | dragon_tiger_today[].TRADE_MARKET_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET_CODE`。旧身份不承担字段语义。 | `disproved` |
+| 市场源(market_sources) | `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `XDJS` | kpl_market_fall_stock_count | 开盘啦 MoodNumCount.list.XDJS 返回的市场下跌股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 fall_num 完全一致，最新 2026-11-27 原始值 181 与中国证券报当日公开下跌股票数相同。只确认下跌股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | `verified` |
 | 市场源(market_sources) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |
 | 市场源(market_sources) | `bl` | kpl_market_total_turnover_change_pct | KPL MoodNumCount 原始键 list.bl 表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。本记录的 capture_evidence 将该源字段唯一定位到 raw_market_sources.json 的 kpl_up_down.__raw_response__.list.bl；它与规范化路径 kpl_up_down.broken_ratio 是同一响应叶值，不是另一指标。定义限于本项目当前适配器 VerSion=5.23.0.4 / apiv=w44，不外推其他版本。 | `verified` |
@@ -4091,6 +4130,37 @@
 | 市场源(market_sources) | `col_14` | kpl_sector_institution_position_change_amount | 开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。 | `verified` |
 | 市场源(market_sources) | `dates` | plate_rotation_matrix_date_axis | 短线侠板块轮动矩阵列头的日期标签序列（YYYY-MM-DD），按最新至较早排列；plates[*].cells[i] 对应 dates[i]。只描述该矩阵各列标注的日期，不代表运行自然日或采集目录目标日，也不为同一 market_sources 文件中的其他接口提供来源数据日。 | `verified` |
 | 市场源(market_sources) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today` | dragon_tiger_today | 项目采集器保存 Eastmoney 龙虎榜响应记录的列表容器；业务键在其每条记录内，完整路径形式为 dragon_tiger_today[].FIELD。 | `disproved` |
+| 市场源(market_sources) | `dragon_tiger_today[].ACCUM_AMOUNT` | eastmoney_lhb_security_market_total_amount | 该证券在全市场的当日成交金额；不是全市场所有证券的合计。raw 单位为元，官网以万元显示。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_BUY_AMT` | eastmoney_lhb_buy_amount | 该证券龙虎榜买入金额；raw 单位为元，官网以万元显示。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_DEAL_AMT` | eastmoney_lhb_deal_amount | 该证券龙虎榜成交金额；raw 单位为元，官网以万元显示。此语义来自对应页面列名，不以买入额加卖出额公式替代。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_NET_AMT` | eastmoney_lhb_net_buy_amount | 该证券龙虎榜买入额减卖出额后的净买入金额；raw 单位为元，官网以万元显示。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_SELL_AMT` | eastmoney_lhb_sell_amount | 该证券龙虎榜卖出金额；raw 单位为元，官网以万元显示。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].CHANGE_RATE` | eastmoney_lhb_change_rate_pct | 上榜日证券涨跌幅；官网页面显示为百分数。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].CLOSE_PRICE` | eastmoney_lhb_close_price | 上榜证券在该上榜日的收盘价；普通股票以元/股计，可转债以元/张计。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].D10_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_10_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 10 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].D1_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_1_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 1 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].D2_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_2_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 2 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].D5_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_5_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 5 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].DEAL_AMOUNT_RATIO` | eastmoney_lhb_deal_amount_to_market_turnover_pct | 龙虎榜成交额占该证券当日全市场成交额的百分比；本批 50/50 符合龙虎榜成交额/市场总成交额×100。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].DEAL_NET_RATIO` | eastmoney_lhb_net_amount_to_market_turnover_pct | 龙虎榜净买入额占该证券当日全市场成交额的百分比；本批 50/50 符合净额/市场总成交额×100。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].EXPLAIN` | eastmoney_lhb_analysis_text | 龙虎榜记录的“解读”文案；它是分析/席位解读文本，不是法定上榜条件。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].EXPLANATION` | eastmoney_lhb_listing_reason_text | 龙虎榜证券的上榜原因/触发条件文字；与官网“上榜原因”列对应。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].FREE_MARKET_CAP` | eastmoney_lhb_float_market_cap | 上榜证券流通市值；raw 单位为元，官网以亿元显示。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].MARKET` | eastmoney_lhb_market_abbreviation | 证券所在交易所简称。本批仅观察到 SH、SZ、BJ，并与 SECUCODE 后缀及板块名称相容；不把本样本当作完整市场代码表。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].NET_BS_AMT` | eastmoney_lhb_net_buy_amount | 与同一响应行 `BILLBOARD_NET_AMT` 逐值相同的净买金额别名字段；保留原始键名，不建立跨源映射。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SECUCODE` | eastmoney_lhb_market_suffixed_security_code | Eastmoney 市场后缀证券代码；本批 50/50 等于 SECURITY_CODE + "." + MARKET。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SECURITY_CODE` | eastmoney_lhb_security_code | 上榜证券的六位证券代码；与官网页面“代码”列对应。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SECURITY_INNER_CODE` | eastmoney_lhb_internal_security_code | Eastmoney 龙虎榜记录携带的证券内部标识；本批对 46 个不同证券代码保持单值映射，未见一个内部标识对应多个证券。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SECURITY_NAME_ABBR` | eastmoney_lhb_security_name | 上榜证券简称；与官网页面“名称”列对应。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SECURITY_TYPE_CODE` | eastmoney_lhb_security_type_code | 证券类别代码。本批 058001001 对应普通股票记录，060 对应可转债记录；此裁决不发布完整证券类别码表。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SUM_BUY_AMT` | eastmoney_lhb_buy_amount | 与同一响应行 `BILLBOARD_BUY_AMT` 逐值相同的买入金额别名字段；保留原始键名，不建立跨源映射。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SUM_SELL_AMT` | eastmoney_lhb_sell_amount | 与同一响应行 `BILLBOARD_SELL_AMT` 逐值相同的卖出金额别名字段；保留原始键名，不建立跨源映射。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].TRADE_DATE` | eastmoney_lhb_listing_date | 龙虎榜上榜日期（行级事件日期）；本字段表示该证券上榜日期，不等同采集运行日期或目录日期。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].TRADE_ID` | eastmoney_lhb_record_id | 接口返回的龙虎榜记录标识。本批 50 条记录各有不同 TRADE_ID；不把其数值大小解释为交易金额、时间或业务排序。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].TRADE_MARKET` | eastmoney_lhb_market_segment_name | 上榜证券的交易所/板块名称。该名称与同响应 TRADE_MARKET_CODE 配对；本批观察到 7 种标签。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].TRADE_MARKET_CODE` | eastmoney_lhb_market_segment_code | 上榜证券的交易所/板块分类代码；同响应 TRADE_MARKET_CODE 与 TRADE_MARKET 在本批 7 组一一对应，完整未来代码表仍未知。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].TURNOVERRATE` | eastmoney_lhb_turnover_rate_pct | 上榜证券当日换手率；官网以百分数显示。可转债样本无值，不能把缺失转为零。 | `verified` |
 | 市场源(market_sources) | `dt` | kpl_rise_fall_limit_down_stock_count | KPL RiseFallAnalysis 的市场当日跌停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][1]。与同批 MoodNumCount.DTJS 对应的 dt_num 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `dt_ever` | kpl_rise_fall_ever_limit_down_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“曾跌停”类别的股票数；不推断该类别的精确触及窗口、筛选阈值或名单规则。 | `verified` |
 | 市场源(market_sources) | `fall_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
@@ -4125,6 +4195,7 @@
 | 市场源(market_sources) | `szln` | szln / qscln | 待破解 | `unverified` |
 | 市场源(market_sources) | `tip` | kpl_market_sentiment_guidance_text | ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。 | `verified` |
 | 市场源(market_sources) | `total_amount_wan` | kpl_market_total_turnover_amount | KPL MoodNumCount.list.qscln 返回的全市场成交金额。保留期内7个来源日期由同响应涨跌家数与公开收盘数据独立确认的批次，均与公开沪深及北交所成交额合计接近；原始整数按万元解释。最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。该结论不外推到更细的证券类别范围。 | `verified` |
+| 市场源(market_sources) | `trade_date` | project_derived_request_trade_date | 项目请求日期输出，由 _last_completed_trading_day() 生成并写入 raw 根级 trade_date；它不是 Eastmoney 响应字段，也不能代替行级 TRADE_DATE。 | `disproved` |
 | 市场源(market_sources) | `up_open_num` | cls_market_failed_seal_stock_count | 财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。 | `verified` |
 | 市场源(market_sources) | `up_open_ratio` | cls_prev_limit_up_next_day_high_open_ratio | 财联社市场情绪响应中的昨日涨停股次日高开比例；高开的精确价格条件、证券范围、过滤规则和分母尚未公开。 | `verified` |
 | 市场源(market_sources) | `up_ratio` | cls_market_seal_rate_pct | 财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。 | `verified` |

@@ -311,6 +311,66 @@ def test_market_sources_request_metadata_is_not_flattened_as_a_field():
     assert not any("requested_trade_date" in field for field in store)
 
 
+def test_market_sources_lhb_rows_keep_full_path_and_row_trade_date():
+    snapshot = Snapshot(
+        source="market_sources",
+        domain=TRADING,
+        sample_date=date(2026, 11, 29),
+        capture_date=date(2026, 11, 29),
+        folder="20261129",
+        path="raw_market_sources.json",
+        document={
+            "trade_date": "2026-11-29",
+            "dragon_tiger_today": [
+                {
+                    "SECURITY_CODE": "600000",
+                    "TRADE_DATE": "2026-11-27 00:00:00",
+                    "BILLBOARD_NET_AMT": 123456.0,
+                },
+                {
+                    "SECURITY_CODE": "600001",
+                    "BILLBOARD_NET_AMT": 456.0,
+                },
+            ],
+        },
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 11, 29, 6, 9),
+        date_origin="folder_inferred",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    diagnostics = []
+
+    load_snapshots(
+        [snapshot],
+        store,
+        diagnostics,
+        include_context=True,
+        allowed_trading_dates={"20261127"},
+    )
+
+    field = "market_sources.dragon_tiger_today[].BILLBOARD_NET_AMT"
+    trade_date = "market_sources.dragon_tiger_today[].TRADE_DATE"
+    key = ("600000", "T:20261127")
+    assert store[field]["vals"] == {key: 123456.0}
+    assert store[trade_date]["vals"] == {key: "2026-11-27 00:00:00"}
+    assert store[field]["sample_meta"][key]["as_of_date_origin"] == "record.TRADE_DATE"
+    assert "market_sources.BILLBOARD_NET_AMT" not in store
+    assert any("1 条市场记录缺少可解析的来源交易日" in item for item in diagnostics)
+
+    without_context = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    load_snapshots(
+        [snapshot],
+        without_context,
+        [],
+        include_context=False,
+        allowed_trading_dates={"20261127"},
+    )
+    assert not any("dragon_tiger_today" in field for field in without_context)
+
+
 def test_clist_pagination_and_board_type_metadata_are_not_fields():
     snapshot = Snapshot(
         source="clist",

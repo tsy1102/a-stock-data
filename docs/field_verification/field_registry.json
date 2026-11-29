@@ -32931,19 +32931,18 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
+      "section": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md",
       "canonical": "",
-      "meaning": "",
+      "meaning": "项目采集输出容器：plate_rotation_top 是 collect_market_sources() 根据 plate_rotation_matrix.plates[].cells[0] 组装的列表投影，仅保留前 10 个板块的 rank/code/name/value/color，不是开盘啦上游独立字段。容器内路径仍按各自完整身份独立核验；本裁决不解释 value 等叶字段含义，也不改变来源或采集路由。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "disproved"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
+        "canonical_incomplete"
       ]
     },
     {
@@ -293527,21 +293526,26 @@
       "identity": "市场源(market_sources)::plate_rotation_top",
       "path": "plate_rotation_top",
       "canonical": "",
-      "meaning": "",
+      "meaning": "项目采集输出容器：plate_rotation_top 是 collect_market_sources() 根据 plate_rotation_matrix.plates[].cells[0] 组装的列表投影，仅保留前 10 个板块的 rank/code/name/value/color，不是开盘啦上游独立字段。容器内路径仍按各自完整身份独立核验；本裁决不解释 value 等叶字段含义，也不改变来源或采集路由。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md",
+      "sections": [
+        "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md"
+      ],
+      "status": "disproved",
+      "status_resolution": "collector_output_container",
       "status_evidence": {
+        "adjudication_evidence_id": "20261129-market-sources-plate-rotation-top-container",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "collector_output_container"
         ]
       },
       "reference_evidence": [],
@@ -293557,6 +293561,63 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "plate_rotation_top",
+        "identity": "市场源(market_sources)::plate_rotation_top",
+        "path": "plate_rotation_top",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plate_rotation_top",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "source_statuses": {
+        "市场源(market_sources)": "disproved"
+      },
+      "adjudication_evidence": {
+        "id": "20261129-market-sources-plate-rotation-top-container",
+        "decision": "disproved",
+        "decision_date": "2026-11-29",
+        "decision_note": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md",
+        "reason": "CAPTURE_UNIT_CATALOG 将 plate_rotation_top 列为 plate_rotation_matrix 采集单元的输出路径；collect_market_sources() 未调用第二个上游 top 接口，而是从矩阵前 10 个板块各取首个 cell，重新组装 rank/code/name/value/color。8 个完整成功采集单元、80 条投影记录均与该代码转换完全一致。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md",
+          "docs/field_verification/research/20261129_r47_plate_rotation_top_container_audit.csv",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/audit_field_completeness.py",
+          "tests/test_capture_field_probe.py"
+        ]
       }
     },
     {

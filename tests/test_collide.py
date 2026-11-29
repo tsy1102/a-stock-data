@@ -995,6 +995,47 @@ def test_cracking_targets_require_exact_unverified_registry_identity():
     assert left_ids == ["ulist239.f63"]
 
 
+def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():
+    context = collide.load_registry_context()
+    unknown_field_id = "market_sources.raw_columns.col_10"
+    verified_field_id = "market_sources.raw_columns.col_02"
+    adjudicated_aliases = {
+        ("market_sources", "raw_columns.col_17"),
+        ("market_sources", "raw_columns.col_18"),
+    }
+
+    assert ("market_sources", "raw_columns.col_10") in context["unverified_targets"]
+    assert ("market_sources", "raw_columns.col_02") in context["verified_target_exclusions"]
+    assert ("market_sources", "raw_columns.col_02") not in context["unverified_targets"]
+    assert adjudicated_aliases <= context["verified_target_exclusions"]
+    assert adjudicated_aliases.isdisjoint(context["unverified_targets"])
+
+    store = {
+        field_id: {
+            "is_identifier": False,
+            "is_constant": False,
+            "is_low_information": False,
+            "type": "num",
+        }
+        for field_id in (
+            unknown_field_id,
+            verified_field_id,
+            "market_sources.raw_columns.col_17",
+            "market_sources.raw_columns.col_18",
+        )
+    }
+    left_ids, _right_ids = collide.select_collision_fields(
+        store,
+        context["verified"] | context["verified_target_exclusions"],
+        context["disproved"],
+        context["anchors"],
+        contract_anchors=context["contract_anchors"],
+        target_identities=context["unverified_targets"],
+    )
+
+    assert left_ids == [unknown_field_id]
+
+
 def test_zhb_merged_field_paths_do_not_bypass_duplicate_registry_owners():
     context = collide.load_registry_context()
 

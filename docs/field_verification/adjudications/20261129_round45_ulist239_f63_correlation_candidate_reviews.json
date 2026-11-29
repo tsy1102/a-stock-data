@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "candidate_id": "cc1_136614ffcc6045265cdb456e53677d23a50c9c35aa81cfdd3dd59cfc28479298",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T12:55:53+08:00",
+      "rationale": "该候选仅由多日横截面相关性生成：f63 与市值/流通市值代理呈中高秩相关，且留一法方向稳定，但这些量共享证券规模排序；该证据不能证明字段语义、等值关系、固定换算或可用公式。当前无精确/固定倍率映射，也无绑定 ulist.np/get::f63 的一手字段契约。本决定仅关闭这五条当前候选的审阅状态为证据不足；不定案 f63，字段继续未知。若出现新端点契约、新时间序列辨别证据或新样本，再重新开启针对 f63 的研究。",
+      "evidence_refs": [
+        "20261129/after_r45_col17_adjudication/20261129_collision_report.json",
+        "research/20261124_ulist239_f63_full_history_formula_audit.csv"
+      ]
+    },
+    {
+      "candidate_id": "cc1_aa4ff77c9108019ebcf9e7f17e9f2342db780ae43f9d9fc8145ef0b3f42ce855",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T12:55:53+08:00",
+      "rationale": "该候选仅由多日横截面相关性生成：f63 与市值/流通市值代理呈中高秩相关，且留一法方向稳定，但这些量共享证券规模排序；该证据不能证明字段语义、等值关系、固定换算或可用公式。当前无精确/固定倍率映射，也无绑定 ulist.np/get::f63 的一手字段契约。本决定仅关闭这五条当前候选的审阅状态为证据不足；不定案 f63，字段继续未知。若出现新端点契约、新时间序列辨别证据或新样本，再重新开启针对 f63 的研究。",
+      "evidence_refs": [
+        "20261129/after_r45_col17_adjudication/20261129_collision_report.json",
+        "research/20261124_ulist239_f63_full_history_formula_audit.csv"
+      ]
+    },
+    {
+      "candidate_id": "cc1_94ab3e881d8527b3283ea5194bd454b4e8bb577024e7d391276147d5ff752f91",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T12:55:53+08:00",
+      "rationale": "该候选仅由多日横截面相关性生成：f63 与市值/流通市值代理呈中高秩相关，且留一法方向稳定，但这些量共享证券规模排序；该证据不能证明字段语义、等值关系、固定换算或可用公式。当前无精确/固定倍率映射，也无绑定 ulist.np/get::f63 的一手字段契约。本决定仅关闭这五条当前候选的审阅状态为证据不足；不定案 f63，字段继续未知。若出现新端点契约、新时间序列辨别证据或新样本，再重新开启针对 f63 的研究。",
+      "evidence_refs": [
+        "20261129/after_r45_col17_adjudication/20261129_collision_report.json",
+        "research/20261124_ulist239_f63_full_history_formula_audit.csv"
+      ]
+    },
+    {
+      "candidate_id": "cc1_6949a0d4a0ec65406eb36d600ad2c2c335ceb59f348882b7316d16cfcb0a8c6c",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T12:55:53+08:00",
+      "rationale": "该候选仅由多日横截面相关性生成：f63 与市值/流通市值代理呈中高秩相关，且留一法方向稳定，但这些量共享证券规模排序；该证据不能证明字段语义、等值关系、固定换算或可用公式。当前无精确/固定倍率映射，也无绑定 ulist.np/get::f63 的一手字段契约。本决定仅关闭这五条当前候选的审阅状态为证据不足；不定案 f63，字段继续未知。若出现新端点契约、新时间序列辨别证据或新样本，再重新开启针对 f63 的研究。",
+      "evidence_refs": [
+        "20261129/after_r45_col17_adjudication/20261129_collision_report.json",
+        "research/20261124_ulist239_f63_full_history_formula_audit.csv"
+      ]
+    },
+    {
+      "candidate_id": "cc1_51b6a52f6a4a5e9999f2ebabddada963d94fa8f3b15cacf396e88465909670d6",
+      "disposition": "insufficient_evidence",
+      "reviewer": "Codex",
+      "reviewed_at": "2026-11-29T12:55:53+08:00",
+      "rationale": "该候选仅由多日横截面相关性生成：f63 与市值/流通市值代理呈中高秩相关，且留一法方向稳定，但这些量共享证券规模排序；该证据不能证明字段语义、等值关系、固定换算或可用公式。当前无精确/固定倍率映射，也无绑定 ulist.np/get::f63 的一手字段契约。本决定仅关闭这五条当前候选的审阅状态为证据不足；不定案 f63，字段继续未知。若出现新端点契约、新时间序列辨别证据或新样本，再重新开启针对 f63 的研究。",
+      "evidence_refs": [
+        "20261129/after_r45_col17_adjudication/20261129_collision_report.json",
+        "research/20261124_ulist239_f63_full_history_formula_audit.csv"
+      ]
+    }
+  ]
+}

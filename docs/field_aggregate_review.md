@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 230 个 code；聚合定义不完整 120 个 code；疑似合并文本 923 条逐源记录。
+> 聚合歧义 230 个 code；聚合定义不完整 120 个 code；疑似合并文本 925 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -4137,6 +4137,8 @@
 | 市场源(market_sources) | `col_08` | kpl_sector_main_sell | 开盘啦精选板块主力卖出项的原始列别名；在该接口中为响应数组 row[8]，逐值映射到同记录 main_sell。单位未确认。 | `verified` |
 | 市场源(market_sources) | `col_09` | kpl_sector_volume_ratio | 开盘啦精选板块榜单原始响应的板块量比列；精确位置为同一响应数组 row[9]，项目将其规范化命名为 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `col_14` | kpl_sector_institution_position_change_amount | 开盘啦精选板块机构增减仓金额的原始行列；仅在 kpl_plate_strength 子接口中，row[14] 与同记录 institution_add 规范字段完全相等。正值表示增仓，负值表示减仓；具体报告期、原始单位、机构范围和算法未确认。 | `verified` |
+| 市场源(market_sources) | `col_17` | strength | 开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。 | `verified` |
+| 市场源(market_sources) | `col_18` | change_pct | 开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。 | `verified` |
 | 市场源(market_sources) | `dates` | plate_rotation_matrix_date_axis | 短线侠板块轮动矩阵列头的日期标签序列（YYYY-MM-DD），按最新至较早排列；plates[*].cells[i] 对应 dates[i]。只描述该矩阵各列标注的日期，不代表运行自然日或采集目录目标日，也不为同一 market_sources 文件中的其他接口提供来源数据日。 | `verified` |
 | 市场源(market_sources) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today` | dragon_tiger_today | 项目采集器保存 Eastmoney 龙虎榜响应记录的列表容器；业务键在其每条记录内，完整路径形式为 dragon_tiger_today[].FIELD。 | `disproved` |

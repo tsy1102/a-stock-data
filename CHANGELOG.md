@@ -8,8 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 - 修复东方财富 Push2EX 跌停池和炸板池把无响应、错误 JSON 或不完整记录静默折叠为缓存空列表的问题。采集元数据现在保留 HTTP 状态、响应码、声明数量和失败原因；只有响应完整或接口明确返回 `rc=205` 无记录时才缓存，并保持公共列表返回兼容。另按声明总量补全分页，并在单元证据中注明无法区分缓存命中与真实网络请求。未调整东财限流阈值。
+- 修复碰撞注册表上下文未把 KPL `kpl_plate_strength.[*].raw_columns.col_N` 捕获证据投影到实际运行路径 `market_sources.raw_columns.col_N` 的遗漏；仅对该来源、端点和证据前缀做精确投影，避免这些已登记未知路径从主攻队列漏出。
 
 ### Added
+- 依据保留期内 25 个完整 KPL 精选板块 Type=1 响应、500 行同响应记录，将 `市场源(market_sources)::col_17` 定为 `strength` 的重复输出槽，将 `::col_18` 定为 `change_pct` 的重复输出槽（两者均 500/500 精确相等）。结论仅适用于 Type=1，不外推到 Type=5 历史区间响应，不推断日期、单位或算法，不建立跨源映射；另按新事件登记扩写后的活动证据哈希。日常/全来源未验证数 502/622→500/620。详见[第 45 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round45.md)及[裁决证据](docs/field_verification/adjudications/20261129_kpl_plate_col17_strength_evidence.md)。
 - 按保留期完整 KPL 响应包和当前适配器错误分支，将 `市场源(market_sources)::errcode` 定案为 KPL 响应信封错误码；保留未知非零编码的解释范围，不创建跨源映射。日常/全来源未验证数 503/623→502/622。详见[第 44 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round44.md)和[裁决证据](docs/field_verification/adjudications/20261129_kpl_response_errcode_evidence.md)。
 - 依据东方财富买卖席位接口、294 行保留期主表、当前 50 行采集样本及官网期限列，来源内定案龙虎榜 `BUY_RATIO`/`SELL_RATIO`、前五席位类别编码及文本别名、`D20_CLOSE_ADJCHRATE`/`D30_CLOSE_ADJCHRATE` 共 8 条路径；没有创建跨源映射。仅解释样本实际观察到的席位编码，不推断完整代码表、20/30 日推进口径或复权公式。日常/全来源未验证数 511/631→503/623。详见[第 43 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round43.md)及[接口证据](docs/field_verification/adjudications/20261129_eastmoney_lhb_ratio_seat_horizon_evidence.md)。
 - 按东方财富官方龙虎榜详情页、当前批次与 2026-10-15 至 10-20 的 294 条历史响应，完整限定 `market_sources.dragon_tiger_today[].FIELD` 路径，退役 39 个裸键，并来源内定案 31 项（包括 D1/D2/D5/D10 上榜后表现）；买卖比例、席位编码和 D20/D30 仍未知。日常待破解 544→511、全来源 664→631；没有建立跨源映射。详见[第 42 轮](docs/field_verification/research/20261129_unknown_field_rotation_round42.md)及[字段证据](docs/field_verification/adjudications/20261129_eastmoney_lhb_field_semantics_evidence.md)。

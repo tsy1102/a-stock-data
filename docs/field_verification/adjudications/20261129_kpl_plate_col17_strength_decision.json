@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_kpl_plate_col17_strength_evidence.md",
+  "evidence_sha256": "e86c7e78281926c90ad1f46084dac7739efaaf4217a399abcd2bd89d879d93cd",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-kpl-col17-strength-duplicate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_17"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "strength",
+      "meaning": "开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。",
+      "unit": "",
+      "section": "2026-11-29 KPL精选板块原始 col_17 与 strength 同值核验",
+      "rationale": "registry capture_evidence 将市场源(market_sources)::col_17 精确限定到 kpl_plate_strength.[*].raw_columns.col_17。项目当前 stock_common/sc_kpl.py::get_kpl_plate_strength 请求 RealRankingInfo、ZhiShuRanking、ZSType=7、Type=1，将 row[2] 解析为 strength 并保留 row[17]。保留边界 2026-10-15 之后 25 个有记录的归档响应共 500 条同响应行中，raw col_17、解析 strength 和 raw col_02 以十进制数值比较 500/500 相等，0 反例、0 缺失，且有 475 个不同值。25 批包含盘后、非交易日、盘前、上午/下午盘中和午休采集；source_as_of_date 均未提供，所以不将批次当作独立行情日或推断数据日。Type=5 历史区间请求是不同响应模式，两个时段探测中 col_17 与各自 col_02 不等；此差异不外推到生产 Type=1，也不纳入 Type=1 定案样本。KPL 官方公开材料没有数组槽位契约；第三方将 row[17] 标记为带问号的 strength_close 仅作线索。本裁决仅确认当前生产 Type=1 路径中的同响应重复关系，不采用第三方命名，不确认其盘中业务公式/窗口、Type=5 语义、来源日期、单位或跨源映射。",
+      "sample": {
+        "scope": "2026-10-15 保留边界后 25 个有记录的 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_17、strength 和 raw_columns.col_02。另有一个 0 行目录，不纳入比较。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    }
+  ]
+}

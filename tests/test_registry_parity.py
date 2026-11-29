@@ -1506,6 +1506,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_08"),
         ("市场源(market_sources)", "institution_add"),
         ("市场源(market_sources)", "col_14"),
+        ("市场源(market_sources)", "col_17"),
+        ("市场源(market_sources)", "col_18"),
         ("市场源(market_sources)", "vol_ratio"),
         ("市场源(market_sources)", "col_09"),
         ("市场源(market_sources)", "strength"),
@@ -1604,6 +1606,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "col_08",
         "institution_add",
         "col_14",
+        "col_17",
+        "col_18",
         "vol_ratio",
         "col_09",
         "qscln",
@@ -1752,6 +1756,25 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "path": path,
             }
         ]
+    for code, canonical in (("col_17", "strength"), ("col_18", "change_pct")):
+        row = kpl_strength_fields[code]
+        assert row["canonical"] == canonical
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["sample"]["comparison_count"] == 500
+        assert row["status_evidence"]["sample"]["matched_count"] == 500
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261016/raw_market_sources.json",
+                "path": f"kpl_plate_strength.[*].raw_columns.{code}",
+            }
+        ]
+    assert kpl_strength_fields["col_17"]["status_evidence"]["evidence_file"] == (
+        "adjudications/20261129_kpl_plate_col17_strength_evidence.md"
+    )
+    assert kpl_strength_fields["col_18"]["status_evidence"]["evidence_file"] == (
+        "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md"
+    )
+
     raw_net_alias = kpl_strength_fields["col_06"]
     assert raw_net_alias["canonical"] == "kpl_sector_main_net"
     assert raw_net_alias["status_resolution"] == "verified_by_empirical_addendum"
@@ -1799,7 +1822,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 16
+    assert len(unverified) == 14
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

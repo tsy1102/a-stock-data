@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+  "evidence_sha256": "93acbc3af2c35fe0fec12cf3dc360da4728cf97bad1d1e345d31265c08c51da8",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-kpl-col18-change-pct-duplicate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_18"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "change_pct",
+      "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+      "unit": "",
+      "section": "2026-11-29 KPL精选板块原始 col_18 与 change_pct 同值核验",
+      "rationale": "registry capture_evidence 将市场源(market_sources)::col_18 精确限定到 kpl_plate_strength.[*].raw_columns.col_18。当前 stock_common/sc_kpl.py::get_kpl_plate_strength 固定请求 RealRankingInfo、ZhiShuRanking、ZSType=7、Type=1，将 row[3] 解析为 change_pct，并在同一 raw_columns 中保留 row[18]。保留边界 2026-10-15 之后 25 个完整采集批次共 500 条响应行中，raw col_18 与同记录 change_pct 使用十进制数值比较 500/500 相同、0 反例、0 缺失，且观察到 479 个不同数值；唯一词面差异为数值零的 0 与 0.0，未使用容差。另行访问 Type=5 历史时段接口仅作请求模式边界检验，不纳入本次 Type=1 决定样本：col_18 随 RStart/REnd 变化，因此本裁决限定于项目当前 Type=1 采集路径。KPL 官方产品说明描述了基础板块强度指标但未发布数组槽位契约；本决定只确认当前项目响应路径中的重复输出关系，不推断 Type=5 语义、百分比公式/窗口、来源日期或跨源映射。",
+      "sample": {
+        "scope": "2026-10-15 保留边界后 25 个完整 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_18 与 change_pct。另有一个 0 行目录，不纳入比较。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    }
+  ]
+}

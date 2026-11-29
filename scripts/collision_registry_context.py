@@ -55,11 +55,34 @@ def _runtime_codes_for_source_identity(
     explicit_runtime_owners=None,
     full_view_owners=None,
     adjudicated_full_view_owners=None,
+    capture_evidence=None,
 ):
     """Map a registry identity to its merged and endpoint-specific runtime paths."""
 
     normalized_code = SLA.normalize_runtime_field_code(alias, code)
     codes = [normalized_code]
+    # ``market_sources`` is a collector aggregate whose record containers are
+    # flattened without their endpoint prefix. Registry rows with capture
+    # evidence from the KPL plate-strength list use the original column token
+    # (for example ``col_17``), while the collision store sees the preserved
+    # raw object path (``raw_columns.col_17``). Project only this exact source,
+    # endpoint, and evidence path so unrelated market_sources endpoints cannot
+    # be conflated by a generic ``col_N`` rewrite.
+    if source == "市场源(market_sources)" and alias == "market_sources":
+        capture_evidence = capture_evidence if isinstance(capture_evidence, list) else []
+        prefix = "kpl_plate_strength.[*]."
+        for item in capture_evidence:
+            if not isinstance(item, dict):
+                continue
+            path = item.get("path")
+            if not isinstance(path, str) or not path.startswith(prefix):
+                continue
+            runtime_path = path[len(prefix) :]
+            if runtime_path.rsplit(".", 1)[-1] != code:
+                continue
+            runtime_path = SLA.normalize_runtime_field_code(alias, runtime_path)
+            if runtime_path not in codes:
+                codes.append(runtime_path)
     prefix = _ZHB_RUNTIME_PATH_PREFIXES.get(source) if alias == "zhb" else None
     if prefix and normalized_code != prefix and not normalized_code.startswith(f"{prefix}."):
         qualified_code = SLA.normalize_runtime_field_code(alias, f"{prefix}.{normalized_code}")
@@ -329,6 +352,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 explicit_runtime_owners,
                 full_view_owners,
                 adjudicated_full_view_owners,
+                candidate.get("capture_evidence"),
             ):
                 alias_identity_owners[(alias, runtime_code)].add((candidate_source, candidate_code))
 
@@ -408,6 +432,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     explicit_runtime_owners,
                     full_view_owners,
                     adjudicated_full_view_owners,
+                    field.get("capture_evidence"),
                 ):
                     runtime_identity = (alias, runtime_code)
                     if alias != "zhb" or len(alias_identity_owners[runtime_identity]) == 1:
@@ -426,6 +451,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     explicit_runtime_owners,
                     full_view_owners,
                     adjudicated_full_view_owners,
+                    field.get("capture_evidence"),
                 ):
                     runtime_identity = (alias, runtime_code)
                     owner_statuses = {
@@ -447,6 +473,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 explicit_runtime_owners,
                 full_view_owners,
                 adjudicated_full_view_owners,
+                field.get("capture_evidence"),
             ):
                 runtime_identity = (alias, runtime_code)
                 context["verified_target_exclusions"].add(runtime_identity)
@@ -525,6 +552,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 explicit_runtime_owners,
                 full_view_owners,
                 adjudicated_full_view_owners,
+                left.get("capture_evidence"),
             )
             for right_alias in right_aliases:
                 right_codes = _runtime_codes_for_source_identity(
@@ -534,6 +562,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     explicit_runtime_owners,
                     full_view_owners,
                     adjudicated_full_view_owners,
+                    right.get("capture_evidence"),
                 )
                 for normalized_left_code in left_codes:
                     for normalized_right_code in right_codes:

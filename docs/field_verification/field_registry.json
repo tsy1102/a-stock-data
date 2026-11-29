@@ -22,16 +22,16 @@
       "official_contract": 31,
       "project_derived_capture_output": 31,
       "reference_scope_reconciled": 3,
-      "reference_status_missing": 19,
+      "reference_status_missing": 17,
       "registry_status_only_single_source": 319,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 150,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 622,
-      "verified": 2000,
-      "verified_by_empirical_addendum": 374,
+      "unverified": 620,
+      "verified": 2002,
+      "verified_by_empirical_addendum": 376,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -12171,20 +12171,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-29 KPL精选板块原始 col_17 与 strength 同值核验",
+      "canonical": "strength",
+      "meaning": "开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "col_18",
@@ -12192,20 +12189,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-29 KPL精选板块原始 col_18 与 change_pct 同值核验",
+      "canonical": "change_pct",
+      "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "color",
@@ -51197,6 +51191,9 @@
       "市场源(market_sources)"
     ],
     "kpl_response_error_code": [
+      "市场源(market_sources)"
+    ],
+    "strength": [
       "市场源(market_sources)"
     ]
   },
@@ -283993,21 +283990,76 @@
       "code": "col_17",
       "identity": "市场源(market_sources)::col_17",
       "path": "col_17",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "strength",
+      "meaning": "开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "section": "2026-11-29 KPL精选板块原始 col_17 与 strength 同值核验",
+      "sections": [
+        "2026-11-29 KPL精选板块原始 col_17 与 strength 同值核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261129-market-sources-kpl-col17-strength-duplicate"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261129_kpl_plate_col17_strength_evidence.md",
+        "evidence_sha256": "e86c7e78281926c90ad1f46084dac7739efaaf4217a399abcd2bd89d879d93cd",
+        "sample": {
+          "scope": "2026-10-15 保留边界后 25 个有记录的 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_17、strength 和 raw_columns.col_02。另有一个 0 行目录，不纳入比较。",
+          "comparison_count": 500,
+          "matched_count": 500,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-29 KPL精选板块原始 col_17 与 strength 同值核验",
+          "canonical": "strength",
+          "meaning": "开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-market-sources-kpl-col17-strength-duplicate",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_kpl_plate_col17_strength_evidence.md",
+          "evidence_sha256": "e86c7e78281926c90ad1f46084dac7739efaaf4217a399abcd2bd89d879d93cd",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "strength",
+              "meaning": "开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 保留边界后 25 个有记录的 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_17、strength 和 raw_columns.col_02。另有一个 0 行目录，不纳入比较。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -284016,6 +284068,50 @@
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_plate_strength.[*].raw_columns.col_17"
         }
+      ],
+      "adjudications": [
+        {
+          "id": "20261129-market-sources-kpl-col17-strength-duplicate",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_kpl_plate_col17_strength_decision.json",
+          "evidence_file": "adjudications/20261129_kpl_plate_col17_strength_evidence.md",
+          "evidence_sha256": "e86c7e78281926c90ad1f46084dac7739efaaf4217a399abcd2bd89d879d93cd",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "strength",
+              "meaning": "开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "registry capture_evidence 将市场源(market_sources)::col_17 精确限定到 kpl_plate_strength.[*].raw_columns.col_17。项目当前 stock_common/sc_kpl.py::get_kpl_plate_strength 请求 RealRankingInfo、ZhiShuRanking、ZSType=7、Type=1，将 row[2] 解析为 strength 并保留 row[17]。保留边界 2026-10-15 之后 25 个有记录的归档响应共 500 条同响应行中，raw col_17、解析 strength 和 raw col_02 以十进制数值比较 500/500 相等，0 反例、0 缺失，且有 475 个不同值。25 批包含盘后、非交易日、盘前、上午/下午盘中和午休采集；source_as_of_date 均未提供，所以不将批次当作独立行情日或推断数据日。Type=5 历史区间请求是不同响应模式，两个时段探测中 col_17 与各自 col_02 不等；此差异不外推到生产 Type=1，也不纳入 Type=1 定案样本。KPL 官方公开材料没有数组槽位契约；第三方将 row[17] 标记为带问号的 strength_close 仅作线索。本裁决仅确认当前生产 Type=1 路径中的同响应重复关系，不采用第三方命名，不确认其盘中业务公式/窗口、Type=5 语义、来源日期、单位或跨源映射。",
+          "sample": {
+            "scope": "2026-10-15 保留边界后 25 个有记录的 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_17、strength 和 raw_columns.col_02。另有一个 0 行目录，不纳入比较。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
       ]
     },
     {
@@ -284023,21 +284119,112 @@
       "code": "col_18",
       "identity": "市场源(market_sources)::col_18",
       "path": "col_18",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "change_pct",
+      "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "section": "2026-11-29 KPL精选板块原始 col_18 与 change_pct 同值核验",
+      "sections": [
+        "2026-11-29 KPL精选板块 col_18 活动证据哈希补录",
+        "2026-11-29 KPL精选板块原始 col_18 与 change_pct 同值核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261129-market-sources-kpl-col18-change-pct-duplicate",
+          "20261129-market-sources-kpl-col18-evidence-hash-followup"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+        "evidence_sha256": "93acbc3af2c35fe0fec12cf3dc360da4728cf97bad1d1e345d31265c08c51da8",
+        "sample": {
+          "scope": "同一证据文档版本：2026-10-15 保留边界后 25 个完整 capture_folder 的 KPL 精选板块 Type=1 响应共 500 行，并附有 2 个 Type=5 区间边界探测；Type=5 探测不计入 Type=1 样本裁决。",
+          "comparison_count": 500,
+          "matched_count": 500,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-29 KPL精选板块原始 col_18 与 change_pct 同值核验",
+          "canonical": "change_pct",
+          "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-market-sources-kpl-col18-change-pct-duplicate",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+          "evidence_sha256": "8127a8cede3db02315846f0d5fbadc7dbc07bdfc60b78c6913068b55378f2fa4",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "change_pct",
+              "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 保留边界后 25 个完整 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_18 与 change_pct。另有一个 0 行目录，不纳入比较。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        },
+        {
+          "section": "2026-11-29 KPL精选板块 col_18 活动证据哈希补录",
+          "canonical": "change_pct",
+          "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-market-sources-kpl-col18-evidence-hash-followup",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+          "evidence_sha256": "93acbc3af2c35fe0fec12cf3dc360da4728cf97bad1d1e345d31265c08c51da8",
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct",
+              "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "change_pct",
+              "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "同一证据文档版本：2026-10-15 保留边界后 25 个完整 capture_folder 的 KPL 精选板块 Type=1 响应共 500 行，并附有 2 个 Type=5 区间边界探测；Type=5 探测不计入 Type=1 样本裁决。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -284045,6 +284232,92 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_plate_strength.[*].raw_columns.col_18"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261129-market-sources-kpl-col18-change-pct-duplicate",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_kpl_plate_col18_duplicate_decision.json",
+          "evidence_file": "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+          "evidence_sha256": "8127a8cede3db02315846f0d5fbadc7dbc07bdfc60b78c6913068b55378f2fa4",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "change_pct",
+              "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "registry capture_evidence 将市场源(market_sources)::col_18 精确限定到 kpl_plate_strength.[*].raw_columns.col_18。当前 stock_common/sc_kpl.py::get_kpl_plate_strength 固定请求 RealRankingInfo、ZhiShuRanking、ZSType=7、Type=1，将 row[3] 解析为 change_pct，并在同一 raw_columns 中保留 row[18]。保留边界 2026-10-15 之后 25 个完整采集批次共 500 条响应行中，raw col_18 与同记录 change_pct 使用十进制数值比较 500/500 相同、0 反例、0 缺失，且观察到 479 个不同数值；唯一词面差异为数值零的 0 与 0.0，未使用容差。另行访问 Type=5 历史时段接口仅作请求模式边界检验，不纳入本次 Type=1 决定样本：col_18 随 RStart/REnd 变化，因此本裁决限定于项目当前 Type=1 采集路径。KPL 官方产品说明描述了基础板块强度指标但未发布数组槽位契约；本决定只确认当前项目响应路径中的重复输出关系，不推断 Type=5 语义、百分比公式/窗口、来源日期或跨源映射。",
+          "sample": {
+            "scope": "2026-10-15 保留边界后 25 个完整 capture_folder 的 market_sources.kpl_plate_strength Type=1 响应，共 500 条同响应行；逐行比较 raw_columns.col_18 与 change_pct。另有一个 0 行目录，不纳入比较。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        },
+        {
+          "id": "20261129-market-sources-kpl-col18-evidence-hash-followup",
+          "action": "append_empirical_source_evidence",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_kpl_plate_col18_evidence_hash_followup.json",
+          "evidence_file": "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+          "evidence_sha256": "93acbc3af2c35fe0fec12cf3dc360da4728cf97bad1d1e345d31265c08c51da8",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "change_pct",
+            "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct",
+              "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "change_pct",
+              "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "首轮来源内裁决写入后，证据文档又补充了 Type=5 两个历史区间的边界核验和对 Type=1 结论范围的说明，导致注册表中首轮事件保存的文件哈希与当前证据正文不一致。这里以唯一的新事件追加当前证据文件版本及其 SHA-256；canonical、释义、单位和 verified 状态均不变。首轮 decision ID 保留在历史中，本次只刷新活动证据指针，不扩大 Type=1 的结论范围。",
+          "sample": {
+            "scope": "同一证据文档版本：2026-10-15 保留边界后 25 个完整 capture_folder 的 KPL 精选板块 Type=1 响应共 500 行，并附有 2 个 Type=5 区间边界探测；Type=5 探测不计入 Type=1 样本裁决。",
+            "comparison_count": 500,
+            "matched_count": 500,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ]
     },

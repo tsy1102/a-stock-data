@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_kpl_plate_col18_duplicate_evidence.md",
+  "evidence_sha256": "93acbc3af2c35fe0fec12cf3dc360da4728cf97bad1d1e345d31265c08c51da8",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-kpl-col18-evidence-hash-followup",
+      "action": "append_empirical_source_evidence",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_18"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "change_pct",
+        "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+        "unit": ""
+      },
+      "canonical": "change_pct",
+      "meaning": "开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。",
+      "unit": "",
+      "section": "2026-11-29 KPL精选板块 col_18 活动证据哈希补录",
+      "rationale": "首轮来源内裁决写入后，证据文档又补充了 Type=5 两个历史区间的边界核验和对 Type=1 结论范围的说明，导致注册表中首轮事件保存的文件哈希与当前证据正文不一致。这里以唯一的新事件追加当前证据文件版本及其 SHA-256；canonical、释义、单位和 verified 状态均不变。首轮 decision ID 保留在历史中，本次只刷新活动证据指针，不扩大 Type=1 的结论范围。",
+      "sample": {
+        "scope": "同一证据文档版本：2026-10-15 保留边界后 25 个完整 capture_folder 的 KPL 精选板块 Type=1 响应共 500 行，并附有 2 个 Type=5 区间边界探测；Type=5 探测不计入 Type=1 样本裁决。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    }
+  ]
+}

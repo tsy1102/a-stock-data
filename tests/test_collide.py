@@ -997,14 +997,21 @@ def test_cracking_targets_require_exact_unverified_registry_identity():
 
 def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():
     context = collide.load_registry_context()
-    unknown_field_id = "market_sources.raw_columns.col_10"
+    unknown_field_id = "market_sources.raw_columns.col_11"
     verified_field_id = "market_sources.raw_columns.col_02"
     adjudicated_aliases = {
+        ("market_sources", "raw_columns.col_04"),
+        ("market_sources", "raw_columns.col_10"),
+        ("market_sources", "raw_columns.col_12"),
+        ("market_sources", "raw_columns.col_13"),
+        ("market_sources", "raw_columns.col_15"),
+        ("market_sources", "raw_columns.col_16"),
         ("market_sources", "raw_columns.col_17"),
         ("market_sources", "raw_columns.col_18"),
     }
 
-    assert ("market_sources", "raw_columns.col_10") in context["unverified_targets"]
+    assert ("market_sources", "raw_columns.col_11") in context["unverified_targets"]
+    assert ("market_sources", "raw_columns.col_10") in context["verified_target_exclusions"]
     assert ("market_sources", "raw_columns.col_02") in context["verified_target_exclusions"]
     assert ("market_sources", "raw_columns.col_02") not in context["unverified_targets"]
     assert adjudicated_aliases <= context["verified_target_exclusions"]
@@ -1020,6 +1027,12 @@ def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():
         for field_id in (
             unknown_field_id,
             verified_field_id,
+            "market_sources.raw_columns.col_04",
+            "market_sources.raw_columns.col_10",
+            "market_sources.raw_columns.col_12",
+            "market_sources.raw_columns.col_13",
+            "market_sources.raw_columns.col_15",
+            "market_sources.raw_columns.col_16",
             "market_sources.raw_columns.col_17",
             "market_sources.raw_columns.col_18",
         )

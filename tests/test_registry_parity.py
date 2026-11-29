@@ -1508,6 +1508,18 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_14"),
         ("市场源(market_sources)", "col_17"),
         ("市场源(market_sources)", "col_18"),
+        ("市场源(market_sources)", "speed"),
+        ("市场源(market_sources)", "col_04"),
+        ("市场源(market_sources)", "circulation_value"),
+        ("市场源(market_sources)", "col_10"),
+        ("市场源(market_sources)", "big_order_300w_net"),
+        ("市场源(market_sources)", "col_12"),
+        ("市场源(market_sources)", "total_value"),
+        ("市场源(market_sources)", "col_13"),
+        ("市场源(market_sources)", "pe_now"),
+        ("市场源(market_sources)", "col_15"),
+        ("市场源(market_sources)", "pe_next"),
+        ("市场源(market_sources)", "col_16"),
         ("市场源(market_sources)", "vol_ratio"),
         ("市场源(market_sources)", "col_09"),
         ("市场源(market_sources)", "strength"),
@@ -1527,6 +1539,39 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_21"),
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_22"),
     }
+    kpl_type1_canonicals = {
+        "speed": "kpl_sector_speed",
+        "col_04": "kpl_sector_speed",
+        "circulation_value": "kpl_sector_circulation_value",
+        "col_10": "kpl_sector_circulation_value",
+        "big_order_300w_net": "kpl_sector_300w_big_order_net",
+        "col_12": "kpl_sector_300w_big_order_net",
+        "total_value": "kpl_sector_total_value",
+        "col_13": "kpl_sector_total_value",
+        "pe_now": "kpl_sector_pe_now",
+        "col_15": "kpl_sector_pe_now",
+        "pe_next": "kpl_sector_pe_next",
+        "col_16": "kpl_sector_pe_next",
+    }
+    kpl_type1_fields = {
+        row["code"]: row
+        for row in verified
+        if row["source"] == "市场源(market_sources)" and row["code"] in kpl_type1_canonicals
+    }
+    assert set(kpl_type1_fields) == set(kpl_type1_canonicals)
+    for code, canonical in kpl_type1_canonicals.items():
+        row = kpl_type1_fields[code]
+        assert row["canonical"] == canonical
+        assert row["unit"] == ""
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_basis"] == "empirical_source_field_semantics"
+        assert row["status_evidence"]["evidence_file"] == (
+            "adjudications/20261129_kpl_plate_type1_columns_evidence.md"
+        )
+        assert row["status_evidence"]["sample"]["comparison_count"] == 500
+        assert row["status_evidence"]["sample"]["matched_count"] == 500
+        assert row["status_evidence"]["sample"]["counterexample_count"] == 0
+
     ask1_vol_field = next(row for row in verified if row["code"] == "ask1_vol")
     assert ask1_vol_field["canonical"] == "ask1_vol"
     assert ask1_vol_field["meaning"] == "卖一量"
@@ -1596,6 +1641,18 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "SZJS",
         "XDJS",
         "ZTJS",
+        "speed",
+        "col_04",
+        "circulation_value",
+        "col_10",
+        "big_order_300w_net",
+        "col_12",
+        "total_value",
+        "col_13",
+        "pe_now",
+        "col_15",
+        "pe_next",
+        "col_16",
         "bl",
         "strength",
         "col_02",
@@ -1822,7 +1879,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 14
+    assert len(unverified) == 2
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

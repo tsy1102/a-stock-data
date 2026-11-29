@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_kpl_plate_type1_columns_evidence.md",
+  "evidence_sha256": "5510e77f4cebd8f1ba41371f6b099f40a597c559136cfe58fbe8a870c666702f",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-kpl-type1-speed",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "speed"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_speed",
+      "meaning": "开盘啦精选板块 Type=1 的涨速字段；接口逆向文档将同一响应 row[4] 标为该标签，本项目适配器将此槽位映射至 speed。具体统计窗口、计算公式、单位及刷新时点未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[4] 标为涨速；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[4]、col_04 与 speed 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[4]、raw_columns.col_04 与适配器规范化字段 speed。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-col-04",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_04"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_speed",
+      "meaning": "开盘啦精选板块 Type=1 原始响应 row[4] 槽位；接口逆向文档将该列标为涨速，本项目另以 raw_columns.col_04 保存，并规范化至 speed。具体统计窗口、计算公式、单位及刷新时点未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[4] 标为涨速；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[4]、col_04 与 speed 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[4]、raw_columns.col_04 与适配器规范化字段 speed。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-circulation-value",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "circulation_value"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_circulation_value",
+      "meaning": "开盘啦精选板块 Type=1 的流通值（流通市值）字段；接口逆向文档将同一响应 row[10] 标为该标签，本项目适配器将此槽位映射至 circulation_value。成分范围、汇总算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[10] 标为流通值（流通市值）；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[10]、col_10 与 circulation_value 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[10]、raw_columns.col_10 与适配器规范化字段 circulation_value。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-col-10",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_10"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_circulation_value",
+      "meaning": "开盘啦精选板块 Type=1 原始响应 row[10] 槽位；接口逆向文档将该列标为流通值（流通市值），本项目另以 raw_columns.col_10 保存，并规范化至 circulation_value。成分范围、汇总算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[10] 标为流通值（流通市值）；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[10]、col_10 与 circulation_value 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[10]、raw_columns.col_10 与适配器规范化字段 circulation_value。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-big-order-300w-net",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "big_order_300w_net"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_300w_big_order_net",
+      "meaning": "开盘啦精选板块 Type=1 的300万大单净额字段；接口逆向文档将同一响应 row[12] 标为该标签，本项目适配器将此槽位映射至 big_order_300w_net。订单分类门槛、聚合算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[12] 标为300万大单净额；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[12]、col_12 与 big_order_300w_net 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[12]、raw_columns.col_12 与适配器规范化字段 big_order_300w_net。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-col-12",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_12"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_300w_big_order_net",
+      "meaning": "开盘啦精选板块 Type=1 原始响应 row[12] 槽位；接口逆向文档将该列标为300万大单净额，本项目另以 raw_columns.col_12 保存，并规范化至 big_order_300w_net。订单分类门槛、聚合算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[12] 标为300万大单净额；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[12]、col_12 与 big_order_300w_net 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[12]、raw_columns.col_12 与适配器规范化字段 big_order_300w_net。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-total-value",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "total_value"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_total_value",
+      "meaning": "开盘啦精选板块 Type=1 的总市值字段；接口逆向文档将同一响应 row[13] 标为该标签，本项目适配器将此槽位映射至 total_value。成分范围、汇总算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[13] 标为总市值；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[13]、col_13 与 total_value 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[13]、raw_columns.col_13 与适配器规范化字段 total_value。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-col-13",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_13"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_total_value",
+      "meaning": "开盘啦精选板块 Type=1 原始响应 row[13] 槽位；接口逆向文档将该列标为总市值，本项目另以 raw_columns.col_13 保存，并规范化至 total_value。成分范围、汇总算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[13] 标为总市值；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[13]、col_13 与 total_value 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[13]、raw_columns.col_13 与适配器规范化字段 total_value。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-pe-now",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "pe_now"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_pe_now",
+      "meaning": "开盘啦精选板块 Type=1 的今PE字段；接口逆向文档将同一响应 row[15] 标为该标签，本项目适配器将此槽位映射至 pe_now。静态/动态/TTM 口径、成分聚合算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[15] 标为今PE；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[15]、col_15 与 pe_now 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[15]、raw_columns.col_15 与适配器规范化字段 pe_now。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-col-15",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_15"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_pe_now",
+      "meaning": "开盘啦精选板块 Type=1 原始响应 row[15] 槽位；接口逆向文档将该列标为今PE，本项目另以 raw_columns.col_15 保存，并规范化至 pe_now。静态/动态/TTM 口径、成分聚合算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[15] 标为今PE；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[15]、col_15 与 pe_now 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[15]、raw_columns.col_15 与适配器规范化字段 pe_now。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-pe-next",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "pe_next"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_pe_next",
+      "meaning": "开盘啦精选板块 Type=1 的明PE字段；接口逆向文档将同一响应 row[16] 标为该标签，本项目适配器将此槽位映射至 pe_next。预测定义与期限、成分聚合算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[16] 标为明PE；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[16]、col_16 与 pe_next 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[16]、raw_columns.col_16 与适配器规范化字段 pe_next。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    },
+    {
+      "id": "20261129-market-sources-kpl-type1-col-16",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "col_16"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "reference_status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_sector_pe_next",
+      "meaning": "开盘啦精选板块 Type=1 原始响应 row[16] 槽位；接口逆向文档将该列标为明PE，本项目另以 raw_columns.col_16 保存，并规范化至 pe_next。预测定义与期限、成分聚合算法、单位及来源数据日期未确认。",
+      "unit": "",
+      "section": "2026-11-29 KPL 精选板块 Type=1 字段来源内语义核验",
+      "rationale": "固定版本的公开 KPL 私有接口逆向文档在 RealRankingInfo / ZhiShuRanking / ZSType=7 Type=1 样例中把 row[16] 标为明PE；同仓库解析器将该列映射为与本项目相同概念的字段。本项目在保留期内 25 个非空批次、500 行均验证 row[16]、col_16 与 pe_next 完全相等，0 个缺失或反例。官方开盘啦网页未给出此 API 的列序合同，所以仅核实该完整 Type=1 来源路径的有限标签/角色，不将上游逆向资料表述为官方定义，不确认单位、算法、日期，不建立 mappings，也不外推到其他接口或来源。",
+      "sample": {
+        "scope": "按 MIN_CAPTURE_DATE=2026-10-15 扫描 26 个日期目录；25 个非空批次共 500 行、127 个不同板块代码，另有 1 个无目标行的目录排除。逐行比较 row[16]、raw_columns.col_16 与适配器规范化字段 pe_next。该接口未登记来源 as_of_date；仅用于同响应路径/槽位审计，不作为独立行情数据日或跨源碰撞样本。",
+        "comparison_count": 500,
+        "matched_count": 500,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 500
+      }
+    }
+  ]
+}

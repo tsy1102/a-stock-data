@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, timedelta
+from uuid import uuid4
 
 import stock_common
 import stock_common.sc_datasource._pools as pools
@@ -96,6 +97,139 @@ def test_limit_up_pool_rejects_a_response_that_ends_before_declared_total(monkey
     assert result["returned_total"] == 1
     assert "pagination ended at 1 of 2 rows" in result["error"]
     assert result["rows"] == []
+
+
+def test_limit_pool_snapshot_keeps_explicit_no_data_response_as_empty(monkeypatch):
+    calls = []
+
+    class FakeResponse:
+        status_code = 200
+
+        def json(self):
+            return {"rc": 205, "data": None}
+
+    def fake_request(url, *, params, headers, timeout, error_out=None):
+        calls.append((url, params, headers, timeout))
+        return FakeResponse()
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools._fetch_limit_down_pool_snapshot("20261127")
+
+    assert len(calls) == 1
+    assert calls[0][0] == "https://push2ex.eastmoney.com/getTopicDTPool"
+    assert calls[0][1]["date"] == "20261127"
+    assert result["complete"] is True
+    assert result["rows"] == []
+    assert result["result_code"] == 205
+    assert result["empty_reason"] == "endpoint_rc_205_no_records_for_requested_date"
+
+
+def test_limit_pool_snapshot_paginates_until_declared_total(monkeypatch):
+    calls = []
+    rows = [{"c": f"{index:06d}", "n": f"股票{index}"} for index in range(101)]
+
+    class FakeResponse:
+        status_code = 200
+
+        def __init__(self, payload):
+            self.payload = payload
+
+        def json(self):
+            return self.payload
+
+    def fake_request(_url, *, params, headers, timeout, error_out=None):
+        calls.append(params["Pageindex"])
+        start = params["Pageindex"] * params["pagesize"]
+        return FakeResponse(
+            {"rc": 0, "data": {"tc": len(rows), "pool": rows[start : start + params["pagesize"]]}}
+        )
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools._fetch_limit_broken_pool_snapshot("20261127")
+
+    assert calls == [0, 1]
+    assert result["complete"] is True
+    assert result["declared_total"] == result["returned_total"] == 101
+    assert result["pages_fetched"] == 2
+    assert len(result["rows"]) == 101
+
+
+def test_limit_pool_snapshot_accepts_explicit_zero_total(monkeypatch):
+    class FakeResponse:
+        status_code = 200
+
+        def json(self):
+            return {"rc": 0, "data": {"tc": 0, "pool": []}}
+
+    monkeypatch.setattr(
+        pools,
+        "_quick_request",
+        lambda _url, *, params, headers, timeout, error_out=None: FakeResponse(),
+    )
+
+    result = pools._fetch_limit_down_pool_snapshot("20261127")
+
+    assert result["complete"] is True
+    assert result["rows"] == []
+    assert result["empty_reason"] == "endpoint_data_tc_zero"
+
+
+def test_limit_pool_snapshot_exposes_request_failure_without_empty_success(monkeypatch):
+    def fake_request(_url, *, params, headers, timeout, error_out=None):
+        assert error_out is not None
+        error_out.update(
+            {
+                "kind": "http_429",
+                "domain": "push2ex.eastmoney.com",
+                "status_code": 429,
+                "message": "rate limited",
+            }
+        )
+        return None
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    result = pools._fetch_limit_broken_pool_snapshot("20261127")
+
+    assert result["complete"] is False
+    assert result["rows"] == []
+    assert result["http_status"] == 429
+    assert "kind=http_429" in result["error"]
+    assert "http_status=429" in result["error"]
+
+
+def test_limit_down_request_failure_is_not_cached(monkeypatch):
+    calls = []
+    unique_day = (date(2099, 1, 1) + timedelta(days=uuid4().int % 365)).strftime("%Y%m%d")
+
+    class FakeResponse:
+        status_code = 200
+
+        def json(self):
+            return {"rc": 0, "data": {"tc": 1, "pool": [{"c": "600000", "n": "甲"}]}}
+
+    def fake_request(_url, *, params, headers, timeout, error_out=None):
+        calls.append(params["date"])
+        if len(calls) == 1:
+            assert error_out is not None
+            error_out.update({"kind": "http_429", "status_code": 429, "message": "rate limited"})
+            return None
+        return FakeResponse()
+
+    monkeypatch.setattr(pools, "_quick_request", fake_request)
+
+    first_evidence = {}
+    first = pools.get_limit_down_pool(unique_day, evidence_out=first_evidence)
+    second_evidence = {}
+    second = pools.get_limit_down_pool(unique_day, evidence_out=second_evidence)
+
+    assert first == []
+    assert first_evidence["complete"] is False
+    assert second_evidence["complete"] is True
+    assert second[0]["code"] == "600000"
+    assert calls == [unique_day, unique_day]
 
 
 def test_push2_audit_skips_explicitly_disabled_route(monkeypatch):

@@ -1049,6 +1049,24 @@ def collect_push2ex(
                     out[output_name] = (
                         {"__error__": "collector returned None"} if result is None else result
                     )
+            elif unit_id in {
+                "push2ex.limit_down_pool",
+                "push2ex.limit_broken_pool",
+            }:
+                adapter_evidence = {}
+                result = adapter(data_date, evidence_out=adapter_evidence)
+                unit_parameters[unit_id].update(adapter_evidence)
+                if adapter_evidence.get("complete") is False:
+                    out[output_name] = {
+                        "__error__": str(
+                            adapter_evidence.get("error")
+                            or "pool response was empty, invalid, or incomplete"
+                        )[:240]
+                    }
+                else:
+                    out[output_name] = (
+                        {"__error__": "collector returned None"} if result is None else result
+                    )
             else:
                 result = adapter(data_date)
                 out[output_name] = (

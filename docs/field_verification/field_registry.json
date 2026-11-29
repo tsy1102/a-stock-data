@@ -22,16 +22,16 @@
       "official_contract": 31,
       "project_derived_capture_output": 31,
       "reference_scope_reconciled": 3,
-      "reference_status_missing": 20,
+      "reference_status_missing": 19,
       "registry_status_only_single_source": 319,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 150,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 623,
-      "verified": 1999,
-      "verified_by_empirical_addendum": 373,
+      "unverified": 622,
+      "verified": 2000,
+      "verified_by_empirical_addendum": 374,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -16142,13 +16142,14 @@
       "status_raw": "",
       "status": "unverified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -51193,6 +51194,9 @@
       "市场源(market_sources)"
     ],
     "eastmoney_lhb_post_listing_day_30_adjusted_close_change_rate": [
+      "市场源(market_sources)"
+    ],
+    "kpl_response_error_code": [
       "市场源(market_sources)"
     ]
   },
@@ -289788,21 +289792,78 @@
       "code": "errcode",
       "identity": "市场源(market_sources)::errcode",
       "path": "errcode",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_response_error_code",
+      "meaning": "开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 \"0\" 作为成功条件；缺失或非 \"0\" 进入错误处理分支。非零编码的具体含义未确认。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "section": "2026-11-29 KPL errcode 响应状态字段来源内核验",
+      "sections": [
+        "2026-11-29 KPL errcode 响应状态字段来源内核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261129-market-sources-kpl-errcode"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261129_kpl_response_errcode_evidence.md",
+        "evidence_sha256": "a23594a8613b386cf3b34d673f2cab76895eb348c7b5d6ad327b59e95094b85b",
+        "sample": {
+          "scope": "2026-10-15 保留边界后 26 个采集目录；market_sources 中三个 KPL 响应路径的 75 个完整 __raw_response__ 对象，逐一比对嵌套 errcode 与扁平 raw_response:errcode；另有 3 个缺少原始响应的包装对象排除。",
+          "comparison_count": 74,
+          "matched_count": 74,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 1,
+          "observation_count": 75,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-11-29 KPL errcode 响应状态字段来源内核验",
+          "canonical": "kpl_response_error_code",
+          "meaning": "开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 \"0\" 作为成功条件；缺失或非 \"0\" 进入错误处理分支。非零编码的具体含义未确认。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-29",
+          "status": "verified",
+          "adjudication_id": "20261129-market-sources-kpl-errcode",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261129_kpl_response_errcode_evidence.md",
+          "evidence_sha256": "a23594a8613b386cf3b34d673f2cab76895eb348c7b5d6ad327b59e95094b85b",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_response_error_code",
+              "meaning": "开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 \"0\" 作为成功条件；缺失或非 \"0\" 进入错误处理分支。非零编码的具体含义未确认。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 保留边界后 26 个采集目录；market_sources 中三个 KPL 响应路径的 75 个完整 __raw_response__ 对象，逐一比对嵌套 errcode 与扁平 raw_response:errcode；另有 3 个缺少原始响应的包装对象排除。",
+            "comparison_count": 74,
+            "matched_count": 74,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "observation_count": 75,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -289818,6 +289879,51 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_up_down.__raw_response__.errcode"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261129-market-sources-kpl-errcode",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-11-29",
+          "decision_file": "adjudications/20261129_kpl_response_errcode_decision.json",
+          "evidence_file": "adjudications/20261129_kpl_response_errcode_evidence.md",
+          "evidence_sha256": "a23594a8613b386cf3b34d673f2cab76895eb348c7b5d6ad327b59e95094b85b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "reference_status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_response_error_code",
+              "meaning": "开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 \"0\" 作为成功条件；缺失或非 \"0\" 进入错误处理分支。非零编码的具体含义未确认。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确目标是市场源(market_sources)::errcode，capture_evidence 将它限定于 kpl_sentiment.__raw_response__.errcode、kpl_up_down.__raw_response__.errcode 与 kpl_broken_ratio.__raw_response__.errcode。stock_common/sc_kpl.py 的 _include_raw_response 及三个对应解析器均以 payload.get('errcode') != '0' 进入错误处理。2026-10-15 保留边界后的 26 个顶层 raw_market_sources 归档中有 75 个保留完整原始响应的目标对象：74 个字符串 '0'、1 个缺少 errcode、没有观察到非零值；存在 errcode 的嵌套值与采集器生成的扁平 raw_response:errcode 一致。另有 3 个目标包装对象缺少 __raw_response__，未纳入值比较。该证据只确认精确 KPL 响应状态键及当前适配器的成功判断，不推断非零代码表、官方错误类型、来源日期、业务行情含义或跨源映射。",
+          "sample": {
+            "scope": "2026-10-15 保留边界后 26 个采集目录；market_sources 中三个 KPL 响应路径的 75 个完整 __raw_response__ 对象，逐一比对嵌套 errcode 与扁平 raw_response:errcode；另有 3 个缺少原始响应的包装对象排除。",
+            "comparison_count": 74,
+            "matched_count": 74,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "observation_count": 75,
+            "stock_count": 0
+          }
         }
       ]
     },

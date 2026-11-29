@@ -156,6 +156,16 @@ def build_capture_unit_evidence(
         status = "ok"
     else:
         status = "empty"
+    if unit_id in {
+        "push2ex.limit_down_pool",
+        "push2ex.limit_broken_pool",
+    }:
+        status_basis = (
+            "adapter-validated HTTP/envelope/data.tc snapshot; this evidence layer does not "
+            "distinguish a cache hit from a wire request"
+        )
+    else:
+        status_basis = "collector payload shape only; adapters may normalize transport failures as empty values"
     return {
         "evidence_schema_version": 1,
         "unit_id": unit_id,
@@ -185,9 +195,7 @@ def build_capture_unit_evidence(
         ),
         "request_parameters": request_parameters or {},
         "status": status,
-        "status_basis": (
-            "collector payload shape only; adapters may normalize transport failures as empty values"
-        ),
+        "status_basis": status_basis,
         "skip_reason": skip_reason,
         "output_paths": [list(path) for path in spec.get("output_paths", [])],
         **evidence,

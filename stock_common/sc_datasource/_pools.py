@@ -70,6 +70,23 @@ def _parse_nonnegative_count(value: Any) -> Optional[int]:
     return None
 
 
+def _pool_request_error(error_out: Dict[str, Any]) -> str:
+    """Render safe request diagnostics without including response bodies or cookies."""
+    labels = {
+        "kind": "kind",
+        "domain": "domain",
+        "status_code": "http_status",
+        "error_type": "error_type",
+        "message": "message",
+    }
+    details = [
+        f"{label}={error_out[key]}"
+        for key, label in labels.items()
+        if error_out.get(key) not in (None, "")
+    ]
+    return "; ".join(details)[:180]
+
+
 def _resolve_pool_target_date(value: Any = None) -> Date:
     """Resolve the requested market-data date without substituting the run date."""
     if isinstance(value, datetime):
@@ -232,80 +249,231 @@ def get_limit_up_pool(
     return rows if isinstance(rows, list) else []
 
 
-@cached(category="limit_broken_pool_v2", ttl_seconds=TTL["limit_pool"], trading_day=True)
-@requires_push2  # V16.0: push2ex 与东财共用风控面，标记审计
-def _get_limit_broken_pool_for_date(date_str: str) -> List[Dict[str, Any]]:
-    """获取东财炸板池数据
-
-    Args:
-        date_str: 日期字符串，格式 YYYYMMDD，省略时按最新行情基准日
-
-    Returns:
-        炸板股票列表
-    """
-    url = "https://push2ex.eastmoney.com/getTopicZBPool"
-    params = {
+def _fetch_simple_limit_pool_snapshot(url: str, date_str: str) -> Dict[str, Any]:
+    """Fetch and validate every Eastmoney pool page before accepting the snapshot."""
+    base_params = {
         "ut": "7eea3edcaed734bea9cbfc24409ed989",
         "dpt": "wz.ztzt",
-        "Pageindex": 0,
         "pagesize": 100,
         "sort": "fbt:asc",
         "date": date_str,
     }
-    try:
-        r = _quick_request(url, params=params, headers={"User-Agent": UA}, timeout=10)
-        if r is None:
-            return []
-        d = r.json()
-        pool = d.get("data", {}).get("pool", [])
-        return _parse_limit_pool(pool)
-    except Exception as _e:
-        _debug_log(f"datasource get_limit_broken_pool: {_e}")
-        return []
+    result_code: Any = None
+    declared_total: Optional[int] = None
+    raw_rows: List[Dict[str, Any]] = []
+    seen_codes: set[str] = set()
+    last_http_status: Optional[int] = None
 
+    for page_index in range(_LIMIT_UP_POOL_MAX_PAGES):
+        params = {**base_params, "Pageindex": page_index}
+        request_error: Dict[str, Any] = {}
+        response = None
+        try:
+            response = _quick_request(
+                url,
+                params=params,
+                headers={"User-Agent": UA},
+                timeout=10,
+                error_out=request_error,
+            )
+            last_http_status = (
+                getattr(response, "status_code", None) if response is not None else None
+            )
+            if response is None:
+                request_detail = _pool_request_error(request_error)
+                detail = f": {request_detail}" if request_detail else ""
+                rejected_status = request_error.get("status_code")
+                if rejected_status is not None:
+                    raise RuntimeError(f"HTTP {rejected_status} response rejected{detail}")
+                raise RuntimeError(f"no HTTP response{detail}")
+            if isinstance(last_http_status, int) and not 200 <= last_http_status < 300:
+                raise RuntimeError(f"HTTP {last_http_status}")
 
-def get_limit_broken_pool(date_str: str = "") -> List[Dict[str, Any]]:
-    """Get the Eastmoney broken-limit list for an explicit or latest market-data date."""
-    target = _resolve_pool_target_date(date_str).strftime("%Y%m%d")
-    return _get_limit_broken_pool_for_date(target)
+            payload = response.json()
+            if not isinstance(payload, dict):
+                raise RuntimeError("response root is not an object")
+            result_code = payload.get("rc")
+            if str(result_code) == "205" and page_index == 0:
+                return {
+                    "rows": [],
+                    "declared_total": 0,
+                    "returned_total": 0,
+                    "pages_fetched": 1,
+                    "page_size": base_params["pagesize"],
+                    "http_status": last_http_status,
+                    "result_code": result_code,
+                    "complete": True,
+                    "empty_reason": "endpoint_rc_205_no_records_for_requested_date",
+                }
+            if result_code is not None and str(result_code) != "0":
+                raise RuntimeError(f"Eastmoney rc={result_code}")
 
+            data = payload.get("data")
+            if not isinstance(data, dict) or not isinstance(data.get("pool"), list):
+                raise RuntimeError("response is missing data.pool list")
+            page_rows = data["pool"]
+            page_total = _parse_nonnegative_count(data.get("tc"))
+            if page_total is None:
+                raise RuntimeError("response is missing a valid data.tc total")
+            if declared_total is None:
+                declared_total = page_total
+            elif page_total != declared_total:
+                raise RuntimeError(
+                    f"data.tc changed during pagination ({declared_total} to {page_total})"
+                )
+            if any(not isinstance(row, dict) for row in page_rows):
+                raise RuntimeError("data.pool contains a non-object row")
+            if len(raw_rows) + len(page_rows) > declared_total:
+                raise RuntimeError(
+                    f"received more rows than data.tc ({len(raw_rows) + len(page_rows)} > {declared_total})"
+                )
+            for row in page_rows:
+                code = str(row.get("c", "")).strip()
+                if not code:
+                    raise RuntimeError("data.pool contains a row without a stock code")
+                if code in seen_codes:
+                    raise RuntimeError(f"duplicate stock {code} across pool pages")
+                seen_codes.add(code)
+                raw_rows.append(row)
 
-@cached(category="limit_down_pool_v2", ttl_seconds=TTL["limit_pool"], trading_day=True)
-@requires_push2  # V16.0: push2ex 与东财共用风控面，标记审计
-def _get_limit_down_pool_for_date(date_str: str) -> List[Dict[str, Any]]:
-    """获取东财跌停池数据
+            if len(raw_rows) == declared_total:
+                snapshot = {
+                    "rows": _parse_limit_pool(raw_rows),
+                    "declared_total": declared_total,
+                    "returned_total": len(raw_rows),
+                    "pages_fetched": page_index + 1,
+                    "page_size": base_params["pagesize"],
+                    "http_status": last_http_status,
+                    "result_code": result_code,
+                    "complete": True,
+                }
+                if declared_total == 0:
+                    snapshot["empty_reason"] = "endpoint_data_tc_zero"
+                return snapshot
+            if not page_rows:
+                raise RuntimeError(
+                    f"pool pagination ended at {len(raw_rows)} of {declared_total} rows"
+                )
+        except Exception as exc:
+            request_detail = _pool_request_error(request_error)
+            error = str(exc)
+            if request_detail and request_detail not in error:
+                error = f"{error}; {request_detail}"
+            error = error[:240]
+            _debug_log(
+                f"datasource Push2EX pool {url.rsplit('/', 1)[-1]} page {page_index}: {error}"
+            )
+            return {
+                "rows": [],
+                "declared_total": declared_total,
+                "returned_total": len(raw_rows),
+                "pages_fetched": page_index + 1,
+                "page_size": base_params["pagesize"],
+                "http_status": last_http_status or request_error.get("status_code"),
+                "result_code": result_code,
+                "complete": False,
+                "error": error,
+            }
 
-    Args:
-        date_str: 日期字符串，格式 YYYYMMDD，省略时按最新行情基准日
-
-    Returns:
-        跌停股票列表
-    """
-    url = "https://push2ex.eastmoney.com/getTopicDTPool"
-    params = {
-        "ut": "7eea3edcaed734bea9cbfc24409ed989",
-        "dpt": "wz.ztzt",
-        "Pageindex": 0,
-        "pagesize": 100,
-        "sort": "fbt:asc",
-        "date": date_str,
+    error = f"pool pagination exceeded {_LIMIT_UP_POOL_MAX_PAGES} pages"
+    _debug_log(f"datasource Push2EX pool {url.rsplit('/', 1)[-1]}: {error}")
+    return {
+        "rows": [],
+        "declared_total": declared_total,
+        "returned_total": len(raw_rows),
+        "pages_fetched": _LIMIT_UP_POOL_MAX_PAGES,
+        "page_size": base_params["pagesize"],
+        "http_status": last_http_status,
+        "result_code": result_code,
+        "complete": False,
+        "error": error,
     }
-    try:
-        r = _quick_request(url, params=params, headers={"User-Agent": UA}, timeout=10)
-        if r is None:
-            return []
-        d = r.json()
-        pool = d.get("data", {}).get("pool", [])
-        return _parse_limit_pool(pool)
-    except Exception as _e:
-        _debug_log(f"datasource get_limit_down_pool: {_e}")
+
+
+def _copy_pool_snapshot_evidence(
+    snapshot: Dict[str, Any], evidence_out: Optional[Dict[str, Any]]
+) -> None:
+    if evidence_out is None:
+        return
+    for key in (
+        "page_size",
+        "declared_total",
+        "returned_total",
+        "pages_fetched",
+        "http_status",
+        "result_code",
+        "empty_reason",
+        "complete",
+        "error",
+    ):
+        if key in snapshot:
+            evidence_out[key] = snapshot[key]
+
+
+def _limit_pool_snapshot_rows(
+    snapshot: Dict[str, Any], evidence_out: Optional[Dict[str, Any]], label: str
+) -> List[Dict[str, Any]]:
+    _copy_pool_snapshot_evidence(snapshot, evidence_out)
+    if snapshot.get("complete") is not True:
+        _debug_log(
+            f"datasource {label} rejected incomplete snapshot: "
+            f"{snapshot.get('error') or 'response completeness was not confirmed'}"
+        )
         return []
+    rows = snapshot.get("rows")
+    return rows if isinstance(rows, list) else []
 
 
-def get_limit_down_pool(date_str: str = "") -> List[Dict[str, Any]]:
-    """Get the Eastmoney limit-down list for an explicit or latest market-data date."""
+def _fetch_limit_broken_pool_snapshot(date_str: str) -> Dict[str, Any]:
+    return _fetch_simple_limit_pool_snapshot(
+        "https://push2ex.eastmoney.com/getTopicZBPool", date_str
+    )
+
+
+def _fetch_limit_down_pool_snapshot(date_str: str) -> Dict[str, Any]:
+    return _fetch_simple_limit_pool_snapshot(
+        "https://push2ex.eastmoney.com/getTopicDTPool", date_str
+    )
+
+
+@cached(
+    category="limit_broken_pool_v3",
+    ttl_seconds=TTL["limit_pool"],
+    trading_day=True,
+    valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
+)
+@requires_push2  # Push2EX 的失败/不完整响应不缓存，并共享东财 Push2 冷却策略。
+def _get_limit_broken_pool_snapshot_for_date(date_str: str) -> Dict[str, Any]:
+    return _fetch_limit_broken_pool_snapshot(date_str)
+
+
+def get_limit_broken_pool(
+    date_str: str = "", *, evidence_out: Optional[Dict[str, Any]] = None
+) -> List[Dict[str, Any]]:
+    """Get a complete Eastmoney broken-limit list and optionally expose response evidence."""
     target = _resolve_pool_target_date(date_str).strftime("%Y%m%d")
-    return _get_limit_down_pool_for_date(target)
+    snapshot = _get_limit_broken_pool_snapshot_for_date(target)
+    return _limit_pool_snapshot_rows(snapshot, evidence_out, "get_limit_broken_pool")
+
+
+@cached(
+    category="limit_down_pool_v3",
+    ttl_seconds=TTL["limit_pool"],
+    trading_day=True,
+    valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
+)
+@requires_push2  # Push2EX 的失败/不完整响应不缓存，并共享东财 Push2 冷却策略。
+def _get_limit_down_pool_snapshot_for_date(date_str: str) -> Dict[str, Any]:
+    return _fetch_limit_down_pool_snapshot(date_str)
+
+
+def get_limit_down_pool(
+    date_str: str = "", *, evidence_out: Optional[Dict[str, Any]] = None
+) -> List[Dict[str, Any]]:
+    """Get a complete Eastmoney limit-down list and optionally expose response evidence."""
+    target = _resolve_pool_target_date(date_str).strftime("%Y%m%d")
+    snapshot = _get_limit_down_pool_snapshot_for_date(target)
+    return _limit_pool_snapshot_rows(snapshot, evidence_out, "get_limit_down_pool")
 
 
 @cached(category="limit_pool", ttl_seconds=TTL["limit_pool"], trading_day=True)

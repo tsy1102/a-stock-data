@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 230 个 code；聚合定义不完整 119 个 code；疑似合并文本 922 条逐源记录。
+> 聚合歧义 230 个 code；聚合定义不完整 120 个 code；疑似合并文本 923 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -941,6 +941,15 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `eps_raw` | eps_raw | 每股收益原始值 | 元/股 | `verified` |
 | TDX-eltdx(适配层) · `eps_raw` | eps_raw | 每股收益原始值；样本对应最近已披露报告期的年初至报告期末累计值，接口未区分基本与稀释口径 | 元/股 | `verified` |
+
+### `errcode` — incomplete
+
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | — | `verified` |
+| 开盘啦(kpl) · `errcode` | — | — | — | `unverified` |
 
 ### `exchange` — incomplete
 
@@ -4171,6 +4180,7 @@
 | 市场源(market_sources) | `dragon_tiger_today[].TURNOVERRATE` | eastmoney_lhb_turnover_rate_pct | 上榜证券当日换手率；官网以百分数显示。可转债样本无值，不能把缺失转为零。 | `verified` |
 | 市场源(market_sources) | `dt` | kpl_rise_fall_limit_down_stock_count | KPL RiseFallAnalysis 的市场当日跌停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][1]。与同批 MoodNumCount.DTJS 对应的 dt_num 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `dt_ever` | kpl_rise_fall_ever_limit_down_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“曾跌停”类别的股票数；不推断该类别的精确触及窗口、筛选阈值或名单规则。 | `verified` |
+| 市场源(market_sources) | `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | `verified` |
 | 市场源(market_sources) | `fall_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
 | 市场源(market_sources) | `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 市场源(market_sources) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |

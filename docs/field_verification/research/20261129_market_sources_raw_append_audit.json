@@ -7,7 +7,7 @@
   "baseline_raw_sha256": "76aaaded01009ed7b2efa970fa7245eedd9320a03017c56aece2f5d4a86e4f89",
   "current_raw_sha256": "e46aa0b81cc6337c2c5e56cde8efe884eaa84d47387909ff5404cb7387b1ba13",
   "baseline_meta_sha256": "87e38abc297cb0fc7133d7c775f952eb994ae8ad745e24208d87bbf0cc34fda9",
-  "current_meta_sha256": "0e864d791e8bb578ce7e55d2e533f81420c56eb46aed2b428bd3ef08831ac2f3",
+  "current_meta_sha256": "0dd2fc62b318c8e8280e393e505b20891a9e032f9889e3ab0d5aeb760acdd157",
   "baseline_metadata_context": {
     "data_date": "20261127",
     "capture_date": "20261128",
@@ -27,7 +27,7 @@
     "data_date": "20261127",
     "capture_date": "20261129",
     "run_date": "20261129",
-    "run_datetime": "2026-11-29 06:09:32",
+    "run_datetime": "2026-11-29 10:29:47",
     "market_phase": "closed",
     "market_sources": {
       "status": "ok",
@@ -100,5 +100,24 @@
     "__source_meta__.levistock_daily_candidate.version_matches_requirement"
   ],
   "historical_audit_hash_policy": "Keep earlier 2026-11-27 audit rows at baseline_raw_sha256; those hashes identify the file version used when the audit was produced. The new Eastmoney LHB evidence cites current_raw_sha256. No earlier source sample values are rewritten.",
-  "purpose": "Explain the known, reviewed hash change caused by an additive context-only collection in the same target-data-date directory."
+  "purpose": "Explain the known, reviewed hash change caused by an additive context-only collection in the same target-data-date directory.",
+  "later_selected_unit_supplement": {
+    "unit_id": "push2ex.limit_down_pool",
+    "collector_started_at": "2026-11-29T10:29:47+08:00",
+    "status": "empty",
+    "status_basis": "adapter-validated HTTP/envelope/data.tc snapshot; this evidence layer does not distinguish a cache hit from a wire request",
+    "request_parameters": {
+      "adapter": "get_limit_down_pool",
+      "date_str": "20261127",
+      "page_size": 100,
+      "declared_total": 0,
+      "returned_total": 0,
+      "pages_fetched": 1,
+      "http_status": 200,
+      "result_code": 0,
+      "complete": true
+    },
+    "network_request_count_status": "not_instrumented",
+    "note": "Separate Eastmoney Push2EX unit; it does not modify raw_market_sources.json or its source_capture_started_at."
+  }
 }

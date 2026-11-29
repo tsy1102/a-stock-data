@@ -109,6 +109,71 @@ def test_push2ex_capture_tracks_all_pool_units_and_keeps_source_date_unconfirmed
     assert units["push2ex.limit_down_pool"]["status"] == "empty"
 
 
+def test_push2ex_empty_pool_records_explicit_response_evidence(monkeypatch):
+    def empty_down(_date, *, evidence_out=None):
+        evidence_out.update(
+            {
+                "complete": True,
+                "http_status": 200,
+                "result_code": 205,
+                "declared_total": 0,
+                "returned_total": 0,
+                "empty_reason": "endpoint_rc_205_no_records_for_requested_date",
+            }
+        )
+        return []
+
+    monkeypatch.setattr(stock_common, "get_limit_down_pool", empty_down)
+
+    result = capture_probe.collect_push2ex(
+        [],
+        data_date="20261127",
+        selected_units={"push2ex.limit_down_pool"},
+        market_phase="closed",
+    )
+
+    unit = result["__capture_units__"]["push2ex.limit_down_pool"]
+    assert result["limit_down_pool"] == []
+    assert unit["status"] == "empty"
+    assert unit["request_parameters"]["http_status"] == 200
+    assert unit["request_parameters"]["result_code"] == 205
+    assert (
+        unit["request_parameters"]["empty_reason"]
+        == "endpoint_rc_205_no_records_for_requested_date"
+    )
+    assert "cache hit from a wire request" in unit["status_basis"]
+
+
+def test_push2ex_down_pool_request_failure_is_recorded_as_failed(monkeypatch):
+    def fail_down(_date, *, evidence_out=None):
+        evidence_out.update(
+            {
+                "complete": False,
+                "http_status": 429,
+                "result_code": None,
+                "error": "no HTTP response: kind=http_429; http_status=429",
+            }
+        )
+        return []
+
+    monkeypatch.setattr(stock_common, "get_limit_down_pool", fail_down)
+
+    result = capture_probe.collect_push2ex(
+        [],
+        data_date="20261127",
+        selected_units={"push2ex.limit_down_pool"},
+        market_phase="closed",
+    )
+
+    unit = result["__capture_units__"]["push2ex.limit_down_pool"]
+    assert result["limit_down_pool"] == {
+        "__error__": "no HTTP response: kind=http_429; http_status=429"
+    }
+    assert unit["status"] == "failed"
+    assert unit["error_count"] == 1
+    assert unit["request_parameters"]["http_status"] == 429
+
+
 def test_push2ex_selected_unit_calls_only_requested_endpoint(monkeypatch):
     calls = []
     monkeypatch.setattr(
@@ -142,8 +207,19 @@ def test_push2ex_endpoint_failure_does_not_skip_sibling_pools(monkeypatch):
         raise RuntimeError("up pool unavailable")
 
     monkeypatch.setattr(stock_common, "get_limit_up_pool", fail_up)
-    monkeypatch.setattr(stock_common, "get_limit_down_pool", lambda _date: [])
-    monkeypatch.setattr(stock_common, "get_limit_broken_pool", lambda _date: [{"code": "600001"}])
+
+    def empty_down(_date, *, evidence_out=None):
+        if evidence_out is not None:
+            evidence_out.update({"complete": True, "http_status": 200, "result_code": 205})
+        return []
+
+    def valid_broken(_date, *, evidence_out=None):
+        if evidence_out is not None:
+            evidence_out.update({"complete": True, "http_status": 200, "result_code": 0})
+        return [{"code": "600001"}]
+
+    monkeypatch.setattr(stock_common, "get_limit_down_pool", empty_down)
+    monkeypatch.setattr(stock_common, "get_limit_broken_pool", valid_broken)
     monkeypatch.setattr(
         stock_common,
         "get_yesterday_limit_pool",

@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2914；日常来源路径 2770：unverified 503、candidate 0、conflict 4、disproved 288；历史来源路径 144。
+> 注册字段路径 2914；日常来源路径 2770：unverified 502、candidate 0、conflict 4、disproved 288；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 396 |
+| 含义栏为空/占位 | 395 |
 | 含义栏有文本（仍未验证） | 107 |
 
 ### 历史状态证据的解析结果
@@ -24,7 +24,7 @@
 |:--|--:|:--|
 | `aggregate_status_scope_unresolved` | 187 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 57 | 历史逐源状态与聚合状态一致，但仍未定案 |
-| `reference_status_missing` | 20 | 按注册表原始状态判定代码保留 |
+| `reference_status_missing` | 19 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 238 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `status_missing` | 1 | 缺少可用的历史状态记录 |
 
@@ -41,7 +41,7 @@
 
 _无记录。_
 
-## 三、待破解字段（503）
+## 三、待破解字段（502）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -292,7 +292,6 @@ _无记录。_
 | 市场源(market_sources) | `down_8` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `down_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `dt_num` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 市场源(market_sources) | `errcode` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `fall_dist` | rise_dist / fall_dist | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 市场源(market_sources) | `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 市场源(market_sources) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |

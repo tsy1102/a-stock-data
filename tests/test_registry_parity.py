@@ -1509,6 +1509,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "vol_ratio"),
         ("市场源(market_sources)", "col_09"),
         ("市场源(market_sources)", "strength"),
+        ("市场源(market_sources)", "errcode"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
         ("开盘啦(kpl_limit_up_detail)", "main_buy"),
@@ -1607,6 +1608,23 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "col_09",
         "qscln",
         "q_zrcs",
+        "errcode",
+    }
+    errcode = kpl_strength_fields["errcode"]
+    assert errcode["canonical"] == "kpl_response_error_code"
+    assert {(item["file"], item["path"]) for item in errcode["capture_evidence"]} == {
+        (
+            "docs/field_verification/20261016/raw_market_sources.json",
+            "kpl_sentiment.__raw_response__.errcode",
+        ),
+        (
+            "docs/field_verification/20261016/raw_market_sources.json",
+            "kpl_up_down.__raw_response__.errcode",
+        ),
+        (
+            "docs/field_verification/20261016/raw_market_sources.json",
+            "kpl_broken_ratio.__raw_response__.errcode",
+        ),
     }
     for code, path, matched_count in (
         ("Day", "kpl_sentiment.__raw_response__.info.[*].Day", 24),
@@ -1781,7 +1799,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 17
+    assert len(unverified) == 16
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

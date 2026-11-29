@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 230 个 code；聚合定义不完整 119 个 code；疑似合并文本 914 条逐源记录。
+> 聚合歧义 230 个 code；聚合定义不完整 119 个 code；疑似合并文本 922 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -4136,11 +4136,16 @@
 | 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_DEAL_AMT` | eastmoney_lhb_deal_amount | 该证券龙虎榜成交金额；raw 单位为元，官网以万元显示。此语义来自对应页面列名，不以买入额加卖出额公式替代。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_NET_AMT` | eastmoney_lhb_net_buy_amount | 该证券龙虎榜买入额减卖出额后的净买入金额；raw 单位为元，官网以万元显示。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_SELL_AMT` | eastmoney_lhb_sell_amount | 该证券龙虎榜卖出金额；raw 单位为元，官网以万元显示。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BUY_RATIO` | eastmoney_lhb_top5_buy_turnover_ratio_pct | 龙虎榜买入额前五席位的买入金额占该证券当日全市场成交额的百分比；不等同全部龙虎榜汇总买入额占比。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BUY_SEAT` | eastmoney_lhb_top5_buy_seat_category_sequence | 龙虎榜买入额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 BUY_SEAT 与文本键 BUY_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].BUY_SEAT_NEW` | eastmoney_lhb_top5_buy_seat_category_sequence | 龙虎榜买入额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 BUY_SEAT 与文本键 BUY_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].CHANGE_RATE` | eastmoney_lhb_change_rate_pct | 上榜日证券涨跌幅；官网页面显示为百分数。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].CLOSE_PRICE` | eastmoney_lhb_close_price | 上榜证券在该上榜日的收盘价；普通股票以元/股计，可转债以元/张计。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].D10_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_10_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 10 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].D1_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_1_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 1 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].D20_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_20_adjusted_close_change_rate | 东方财富龙虎榜证券“上榜后20日”的收盘复权涨跌幅表现值；本裁决确认页面期限角色和接口值属于同一证券/上榜事件，不推断自然日或交易日的推进实现，也不声称精确复权公式。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].D2_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_2_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 2 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].D30_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_30_adjusted_close_change_rate | 东方财富龙虎榜证券“上榜后30日”的收盘复权涨跌幅表现值；本裁决确认页面期限角色和接口值属于同一证券/上榜事件，不推断自然日或交易日的推进实现，也不声称精确复权公式。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].D5_CLOSE_ADJCHRATE` | eastmoney_lhb_post_listing_day_5_adjusted_close_change_rate | 东方财富龙虎榜证券上榜后第 5 个交易日的收盘复权涨跌幅表现值。确认期限和来源字段角色；不额外推断复权基准的计算公式。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].DEAL_AMOUNT_RATIO` | eastmoney_lhb_deal_amount_to_market_turnover_pct | 龙虎榜成交额占该证券当日全市场成交额的百分比；本批 50/50 符合龙虎榜成交额/市场总成交额×100。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].DEAL_NET_RATIO` | eastmoney_lhb_net_amount_to_market_turnover_pct | 龙虎榜净买入额占该证券当日全市场成交额的百分比；本批 50/50 符合净额/市场总成交额×100。 | `verified` |
@@ -4154,6 +4159,9 @@
 | 市场源(market_sources) | `dragon_tiger_today[].SECURITY_INNER_CODE` | eastmoney_lhb_internal_security_code | Eastmoney 龙虎榜记录携带的证券内部标识；本批对 46 个不同证券代码保持单值映射，未见一个内部标识对应多个证券。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].SECURITY_NAME_ABBR` | eastmoney_lhb_security_name | 上榜证券简称；与官网页面“名称”列对应。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].SECURITY_TYPE_CODE` | eastmoney_lhb_security_type_code | 证券类别代码。本批 058001001 对应普通股票记录，060 对应可转债记录；此裁决不发布完整证券类别码表。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SELL_RATIO` | eastmoney_lhb_top5_sell_turnover_ratio_pct | 龙虎榜卖出额前五席位的卖出金额占该证券当日全市场成交额的百分比；不等同全部龙虎榜汇总卖出额占比。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SELL_SEAT` | eastmoney_lhb_top5_sell_seat_category_sequence | 龙虎榜卖出额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 SELL_SEAT 与文本键 SELL_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。 | `verified` |
+| 市场源(market_sources) | `dragon_tiger_today[].SELL_SEAT_NEW` | eastmoney_lhb_top5_sell_seat_category_sequence | 龙虎榜卖出额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 SELL_SEAT 与文本键 SELL_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].SUM_BUY_AMT` | eastmoney_lhb_buy_amount | 与同一响应行 `BILLBOARD_BUY_AMT` 逐值相同的买入金额别名字段；保留原始键名，不建立跨源映射。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].SUM_SELL_AMT` | eastmoney_lhb_sell_amount | 与同一响应行 `BILLBOARD_SELL_AMT` 逐值相同的卖出金额别名字段；保留原始键名，不建立跨源映射。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].TRADE_DATE` | eastmoney_lhb_listing_date | 龙虎榜上榜日期（行级事件日期）；本字段表示该证券上榜日期，不等同采集运行日期或目录日期。 | `verified` |

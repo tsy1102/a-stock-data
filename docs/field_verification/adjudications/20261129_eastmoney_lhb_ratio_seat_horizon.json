@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-11-29",
+  "evidence_file": "docs/field_verification/adjudications/20261129_eastmoney_lhb_ratio_seat_horizon_evidence.md",
+  "evidence_sha256": "694597b51f0720176a983e2d6c9fc52e013fa7a9d7589bf50a060bf467b48cc9",
+  "decisions": [
+    {
+      "id": "20261129-market-sources-lhb-buy_ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BUY_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_top5_buy_turnover_ratio_pct",
+      "meaning": "龙虎榜买入额前五席位的买入金额占该证券当日全市场成交额的百分比；不等同全部龙虎榜汇总买入额占比。",
+      "unit": "%",
+      "rationale": "294/294 条保留期主表行有 BUY_RATIO。对 000048、000823 两条同日事件，买方明细接口按 BUY 降序返回五个席位，五个 TOTAL_BUYRIO 合计乘 100 与主表 BUY_RATIO 一致；五席 BUY 金额合计除以同响应 ACCUM_AMOUNT 再乘 100 也一致，最大误差低于 1e-8 个百分点。全部龙虎榜 BILLBOARD_BUY_AMT/ACCUM_AMOUNT 并不等于该值，故语义限定为明细前五买入席位。仅作该来源字段语义裁决，不建跨源映射。",
+      "sample": {
+        "scope": "2026-10-15 两只证券的 RPT_DAILYBILLBOARD_DETAILSNEW 主表行，与 RPT_BILLBOARD_DAILYDETAILSBUY 按 BUY 降序返回的前五席位明细逐事件对照；完整响应和计算见 20261129_eastmoney_lhb_ratio_seat_horizon_api_samples.json",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "observation_count": 2,
+        "stock_count": 2
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-sell_ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SELL_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_top5_sell_turnover_ratio_pct",
+      "meaning": "龙虎榜卖出额前五席位的卖出金额占该证券当日全市场成交额的百分比；不等同全部龙虎榜汇总卖出额占比。",
+      "unit": "%",
+      "rationale": "294/294 条保留期主表行有 SELL_RATIO。对 000048、000823 两条同日事件，卖方明细接口按 SELL 降序返回五个席位，五个 TOTAL_SELLRIO 合计乘 100 与主表 SELL_RATIO 一致；五席 SELL 金额合计除以同响应 ACCUM_AMOUNT 再乘 100 也一致，最大误差低于 1e-8 个百分点。全部龙虎榜 BILLBOARD_SELL_AMT/ACCUM_AMOUNT 并不等于该值，故语义限定为明细前五卖出席位。仅作该来源字段语义裁决，不建跨源映射。",
+      "sample": {
+        "scope": "2026-10-15 两只证券的 RPT_DAILYBILLBOARD_DETAILSNEW 主表行，与 RPT_BILLBOARD_DAILYDETAILSSELL 按 SELL 降序返回的前五席位明细逐事件对照；完整响应和计算见 20261129_eastmoney_lhb_ratio_seat_horizon_api_samples.json",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "observation_count": 2,
+        "stock_count": 2
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-buy_seat",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BUY_SEAT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_top5_buy_seat_category_sequence",
+      "meaning": "龙虎榜买入额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 BUY_SEAT 与文本键 BUY_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。",
+      "unit": "五位席位类别编码",
+      "rationale": "RPT_BILLBOARD_DAILYDETAILSBUY 按 BUY 降序返回两个事件各五个席位；逐席以 OPERATEDEPT_CODE=0 且名称“机构专用”对应 3，其余样本中非零代码对应 1，生成序列分别与主表 BUY_SEAT 逐位相等，10/10 零反例。完整历史主表中 BUY_SEAT 的观察字符仅 1/3、长度恒为 5；BUY_SEAT 与 BUY_SEAT_NEW 文本化后 294/294 相同。只登记观察到的席位类别编码，不建立跨来源映射。",
+      "sample": {
+        "scope": "2026-10-15 两只证券的 RPT_BILLBOARD_DAILYDETAILSBUY 前五席位金额排序结果逐位与同事件 RPT_DAILYBILLBOARD_DETAILSNEW.BUY_SEAT 对照；另核 294/294 历史旧/新键文本化同值及 2026-11-27 当前 50 行别名同值",
+        "comparison_count": 10,
+        "matched_count": 10,
+        "counterexample_count": 0,
+        "observation_count": 294,
+        "stock_count": 2
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-buy_seat_new",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].BUY_SEAT_NEW"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_top5_buy_seat_category_sequence",
+      "meaning": "龙虎榜买入额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 BUY_SEAT 与文本键 BUY_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。",
+      "unit": "五位席位类别编码",
+      "rationale": "RPT_BILLBOARD_DAILYDETAILSBUY 按 BUY 降序返回两个事件各五个席位；逐席以 OPERATEDEPT_CODE=0 且名称“机构专用”对应 3，其余样本中非零代码对应 1，生成序列分别与主表 BUY_SEAT 逐位相等，10/10 零反例。完整历史主表中 BUY_SEAT 的观察字符仅 1/3、长度恒为 5；BUY_SEAT 与 BUY_SEAT_NEW 文本化后 294/294 相同。只登记观察到的席位类别编码，不建立跨来源映射。",
+      "sample": {
+        "scope": "2026-10-15 两只证券的 RPT_BILLBOARD_DAILYDETAILSBUY 前五席位金额排序结果逐位与同事件 RPT_DAILYBILLBOARD_DETAILSNEW.BUY_SEAT 对照；另核 294/294 历史旧/新键文本化同值及 2026-11-27 当前 50 行别名同值",
+        "comparison_count": 10,
+        "matched_count": 10,
+        "counterexample_count": 0,
+        "observation_count": 294,
+        "stock_count": 2
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-sell_seat",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SELL_SEAT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_top5_sell_seat_category_sequence",
+      "meaning": "龙虎榜卖出额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 SELL_SEAT 与文本键 SELL_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。",
+      "unit": "五位席位类别编码",
+      "rationale": "RPT_BILLBOARD_DAILYDETAILSSELL 按 SELL 降序返回两个事件各五个席位；逐席以 OPERATEDEPT_CODE=0 且名称“机构专用”对应 3，其余样本中非零代码对应 1，生成序列分别与主表 SELL_SEAT 逐位相等，10/10 零反例。完整历史主表中 SELL_SEAT 的观察字符仅 1/3、长度恒为 5；SELL_SEAT 与 SELL_SEAT_NEW 文本化后 294/294 相同。只登记观察到的席位类别编码，不建立跨来源映射。",
+      "sample": {
+        "scope": "2026-10-15 两只证券的 RPT_BILLBOARD_DAILYDETAILSSELL 前五席位金额排序结果逐位与同事件 RPT_DAILYBILLBOARD_DETAILSNEW.SELL_SEAT 对照；另核 294/294 历史旧/新键文本化同值及 2026-11-27 当前 50 行别名同值",
+        "comparison_count": 10,
+        "matched_count": 10,
+        "counterexample_count": 0,
+        "observation_count": 294,
+        "stock_count": 2
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-sell_seat_new",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].SELL_SEAT_NEW"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_top5_sell_seat_category_sequence",
+      "meaning": "龙虎榜卖出额前五席位的类别编码序列，按对应侧金额降序、每位对应一席；本轮观察到 3=机构专用席位（OPERATEDEPT_CODE=0），1=其他非零营业部/专用席位。旧键 SELL_SEAT 与文本键 SELL_SEAT_NEW 在 294/294 历史行文本化后相同；只确认已观察编码，不外推未出现的未来代码。",
+      "unit": "五位席位类别编码",
+      "rationale": "RPT_BILLBOARD_DAILYDETAILSSELL 按 SELL 降序返回两个事件各五个席位；逐席以 OPERATEDEPT_CODE=0 且名称“机构专用”对应 3，其余样本中非零代码对应 1，生成序列分别与主表 SELL_SEAT 逐位相等，10/10 零反例。完整历史主表中 SELL_SEAT 的观察字符仅 1/3、长度恒为 5；SELL_SEAT 与 SELL_SEAT_NEW 文本化后 294/294 相同。只登记观察到的席位类别编码，不建立跨来源映射。",
+      "sample": {
+        "scope": "2026-10-15 两只证券的 RPT_BILLBOARD_DAILYDETAILSSELL 前五席位金额排序结果逐位与同事件 RPT_DAILYBILLBOARD_DETAILSNEW.SELL_SEAT 对照；另核 294/294 历史旧/新键文本化同值及 2026-11-27 当前 50 行别名同值",
+        "comparison_count": 10,
+        "matched_count": 10,
+        "counterexample_count": 0,
+        "observation_count": 294,
+        "stock_count": 2
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-d20_close_adjchrate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].D20_CLOSE_ADJCHRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_post_listing_day_20_adjusted_close_change_rate",
+      "meaning": "东方财富龙虎榜证券“上榜后20日”的收盘复权涨跌幅表现值；本裁决确认页面期限角色和接口值属于同一证券/上榜事件，不推断自然日或交易日的推进实现，也不声称精确复权公式。",
+      "unit": "%",
+      "rationale": "东方财富官方营业部历史交易明细页的表头明确列出“上榜后20日”。2026-10-15 京基智农同一上榜事件的 RPT_OPERATEDEPT_TRADE_DETAILSNEW 四条席位行中，D20_CLOSE_ADJCHRATE 均与主表 RPT_DAILYBILLBOARD_DETAILSNEW 同一行精确相同（4/4）；294 条历史主表行中该字段有 279 个非空观测。该结论只认定页面期限角色和事件级收盘复权涨跌幅表现，不推断日历/交易日推进实现或公式；不建跨源映射。",
+      "sample": {
+        "scope": "东方财富官方营业部历史交易明细页“上榜后20日”列；2026-10-15 京基智农同一上榜事件的 4 条营业部明细与 RPT_DAILYBILLBOARD_DETAILSNEW 主表值逐条比较；历史主表保留期另有 279 个非空值",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "observation_count": 279,
+        "stock_count": 1
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    },
+    {
+      "id": "20261129-market-sources-lhb-d30_close_adjchrate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "dragon_tiger_today[].D30_CLOSE_ADJCHRATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_lhb_post_listing_day_30_adjusted_close_change_rate",
+      "meaning": "东方财富龙虎榜证券“上榜后30日”的收盘复权涨跌幅表现值；本裁决确认页面期限角色和接口值属于同一证券/上榜事件，不推断自然日或交易日的推进实现，也不声称精确复权公式。",
+      "unit": "%",
+      "rationale": "东方财富官方营业部历史交易明细页的表头明确列出“上榜后30日”。2026-10-15 京基智农同一上榜事件的 RPT_OPERATEDEPT_TRADE_DETAILSNEW 四条席位行中，D30_CLOSE_ADJCHRATE 均与主表 RPT_DAILYBILLBOARD_DETAILSNEW 同一行精确相同（4/4）；294 条历史主表行中该字段有 126 个非空观测。该结论只认定页面期限角色和事件级收盘复权涨跌幅表现，不推断日历/交易日推进实现或公式；不建跨源映射。",
+      "sample": {
+        "scope": "东方财富官方营业部历史交易明细页“上榜后30日”列；2026-10-15 京基智农同一上榜事件的 4 条营业部明细与 RPT_DAILYBILLBOARD_DETAILSNEW 主表值逐条比较；历史主表保留期另有 126 个非空值",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "observation_count": 126,
+        "stock_count": 1
+      },
+      "section": "Eastmoney Data Center LHB details / RPT_DAILYBILLBOARD_DETAILSNEW"
+    }
+  ]
+}

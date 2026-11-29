@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 231 个 code；聚合定义不完整 120 个 code；疑似合并文本 938 条逐源记录。
+> 聚合歧义 231 个 code；聚合定义不完整 120 个 code；疑似合并文本 939 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3337,12 +3337,12 @@
 
 ### `value` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `value` | — | — | — | `unverified` |
-| 市场源(market_sources) · `value` | value | 待破解 | — | `unverified` |
+| 市场源(market_sources) · `value` | — | 历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。 | — | `disproved` |
 | 开盘啦(kpl) · `value` | — | — | — | `unverified` |
 
 ### `vol` — ambiguous
@@ -4242,6 +4242,7 @@
 | 市场源(market_sources) | `up_open_ratio` | cls_prev_limit_up_next_day_high_open_ratio | 财联社市场情绪响应中的昨日涨停股次日高开比例；高开的精确价格条件、证券范围、过滤规则和分母尚未公开。 | `verified` |
 | 市场源(market_sources) | `up_ratio` | cls_market_seal_rate_pct | 财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。 | `verified` |
 | 市场源(market_sources) | `up_ratio_num` | cls_market_limit_up_stock_count | 财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。 | `verified` |
+| 市场源(market_sources) | `value` | — | 历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `zt` | kpl_rise_fall_limit_up_stock_count | KPL RiseFallAnalysis 的市场当日涨停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][0]。与同批 MoodNumCount 计数及项目涨停明细行数 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `zt_natural` | kpl_rise_fall_natural_limit_up_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“自然涨停（非一字板）”类别的股票数；不定义类别的服务端筛选算法。 | `verified` |

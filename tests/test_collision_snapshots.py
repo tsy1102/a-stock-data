@@ -311,6 +311,82 @@ def test_market_sources_request_metadata_is_not_flattened_as_a_field():
     assert not any("requested_trade_date" in field for field in store)
 
 
+def test_market_sources_plate_rotation_matrix_cells_use_their_verified_record_dates():
+    snapshot = Snapshot(
+        source="market_sources",
+        domain=TRADING,
+        sample_date=date(2026, 11, 27),
+        capture_date=date(2026, 11, 29),
+        folder="20261127",
+        path="raw_market_sources.json",
+        document={
+            "plate_rotation_matrix": {
+                "dates": ["2026-11-27", "2026-11-26"],
+                "source": "kaipan",
+                "plates": [
+                    {
+                        "rank": 1,
+                        "cells": [
+                            {
+                                "date": "2026-11-27",
+                                "code": "801001",
+                                "name": "芯片",
+                                "value": "165119",
+                            },
+                            {
+                                "date": "2026-11-26",
+                                "code": "801001",
+                                "name": "芯片",
+                                "value": "6849",
+                            },
+                            {
+                                "date": "2026-11-28",
+                                "code": "801001",
+                                "name": "芯片",
+                                "value": "9999",
+                            },
+                        ],
+                    }
+                ],
+            },
+            # This collector projection has no row-level source date. Keep it
+            # out of the historical collision store instead of borrowing the
+            # capture-directory date or flattening it to a bare `value` field.
+            "plate_rotation_top": [
+                {"rank": 1, "code": "801001", "name": "芯片", "value": "165119"}
+            ],
+        },
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 11, 29, 10, 0),
+        date_origin="folder_inferred",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    diagnostics = []
+
+    load_snapshots(
+        [snapshot],
+        store,
+        diagnostics,
+        allowed_trading_dates={"20261126", "20261127"},
+    )
+
+    value_field = "market_sources.plate_rotation_matrix.plates[].cells[].value"
+    assert store[value_field]["vals"] == {
+        ("801001", "T:20261127"): "165119",
+        ("801001", "T:20261126"): "6849",
+    }
+    assert (
+        store[value_field]["sample_meta"][("801001", "T:20261127")]["as_of_date_origin"]
+        == "record.date"
+    )
+    assert "market_sources.value" not in store
+    assert not any("plate_rotation_top" in field for field in store)
+    assert any("1 条市场记录不在所选交易日窗口内" in item for item in diagnostics)
+
+
 def test_market_sources_lhb_rows_keep_full_path_and_row_trade_date():
     snapshot = Snapshot(
         source="market_sources",

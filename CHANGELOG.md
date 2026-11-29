@@ -9,8 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 - 修复东方财富 Push2EX 跌停池和炸板池把无响应、错误 JSON 或不完整记录静默折叠为缓存空列表的问题。采集元数据现在保留 HTTP 状态、响应码、声明数量和失败原因；只有响应完整或接口明确返回 `rc=205` 无记录时才缓存，并保持公共列表返回兼容。另按声明总量补全分页，并在单元证据中注明无法区分缓存命中与真实网络请求。未调整东财限流阈值。
 - 修复碰撞注册表上下文未把 KPL `kpl_plate_strength.[*].raw_columns.col_N` 捕获证据投影到实际运行路径 `market_sources.raw_columns.col_N` 的遗漏；仅对该来源、端点和证据前缀做精确投影，避免这些已登记未知路径从主攻队列漏出。
+- 修复 Registry parity 将 `runtime_path_unregistered` 排除在未验证候选之外的问题；新发现的精确运行路径可保持未知并进入待破解队列，不必为了通过 parity 先伪造定案状态。
+- 修复历史碰撞加载器漏读 `market_sources.plate_rotation_matrix.plates[].cells[]` 的问题：现按 cell 完整路径及其已核实的 `date` 交易日展开；无行级来源日期的 `plate_rotation_top` 不再被压成裸字段或借用目录日。全历史碰撞因此增加一个实际主攻字段，详见第 48 轮报告。
 
 ### Added
+- 将 `市场源(market_sources)::value` 裸身份退役并拆成 `plate_rotation_matrix.plates[].cells[].value`、`plate_rotation_top[].value` 两条完整未知路径；保留 26 份 raw/meta 结构审计和历史请求血缘。KPL `strength` 的 60 组严格同日配对为 54 精确、6 不同，日期锚缺失且有显著差异，故不定案或建立跨源映射。同步让 parity 将新观测到但语义未知的 `runtime_path_unregistered` 路径保留在待破解队列。日常/全来源未验证数 487/607→488/608。详见[第 48 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round48.md)及[路径裁决](docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md)。
 - 依据保留期内 25 个完整 KPL 精选板块 Type=1 响应、500 行同响应记录，将 `市场源(market_sources)::col_17` 定为 `strength` 的重复输出槽，将 `::col_18` 定为 `change_pct` 的重复输出槽（两者均 500/500 精确相等）。结论仅适用于 Type=1，不外推到 Type=5 历史区间响应，不推断日期、单位或算法，不建立跨源映射；另按新事件登记扩写后的活动证据哈希。日常/全来源未验证数 502/622→500/620。详见[第 45 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round45.md)及[裁决证据](docs/field_verification/adjudications/20261129_kpl_plate_col17_strength_evidence.md)。
 - 按保留期完整 KPL 响应包和当前适配器错误分支，将 `市场源(market_sources)::errcode` 定案为 KPL 响应信封错误码；保留未知非零编码的解释范围，不创建跨源映射。日常/全来源未验证数 503/623→502/622。详见[第 44 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round44.md)和[裁决证据](docs/field_verification/adjudications/20261129_kpl_response_errcode_evidence.md)。
 - 依据东方财富买卖席位接口、294 行保留期主表、当前 50 行采集样本及官网期限列，来源内定案龙虎榜 `BUY_RATIO`/`SELL_RATIO`、前五席位类别编码及文本别名、`D20_CLOSE_ADJCHRATE`/`D30_CLOSE_ADJCHRATE` 共 8 条路径；没有创建跨源映射。仅解释样本实际观察到的席位编码，不推断完整代码表、20/30 日推进口径或复权公式。日常/全来源未验证数 511/631→503/623。详见[第 43 轮研究](docs/field_verification/research/20261129_unknown_field_rotation_round43.md)及[接口证据](docs/field_verification/adjudications/20261129_eastmoney_lhb_ratio_seat_horizon_evidence.md)。

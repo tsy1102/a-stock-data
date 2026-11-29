@@ -1487,7 +1487,19 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 50
+    assert len(captured) == 52
+    unregistered_paths = {
+        (row["source"], row["code"])
+        for row in captured
+        if row["status_resolution"] == "runtime_path_unregistered"
+    }
+    assert unregistered_paths == {
+        (
+            "市场源(market_sources)",
+            "plate_rotation_matrix.plates[].cells[].value",
+        ),
+        ("市场源(market_sources)", "plate_rotation_top[].value"),
+    }
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("市场源(market_sources)", "Day"),
@@ -1879,7 +1891,15 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert len(unverified) == 2
+    assert {(row["source"], row["code"]) for row in unverified} == {
+        ("市场源(market_sources)", "col_11"),
+        ("市场源(market_sources)", "ttag"),
+        (
+            "市场源(market_sources)",
+            "plate_rotation_matrix.plates[].cells[].value",
+        ),
+        ("市场源(market_sources)", "plate_rotation_top[].value"),
+    }
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]
@@ -1904,6 +1924,31 @@ def test_historical_meaning_withdrawal_remains_in_unknown_queue(tmp_path: Path):
             "status": "unverified",
             "status_resolution": "historical_meaning_withdrawn_unresolved",
             "canonical": "f59",
+            "meaning": "",
+            "unit": "",
+        }
+    ]
+
+    candidates, problems = registry_parity._validated_unverified_candidates(
+        set(), {(source, code)}, records, str(unknown_fields)
+    )
+
+    assert candidates == {(source, code)}
+    assert problems == []
+
+
+def test_unregistered_runtime_path_remains_in_unknown_queue(tmp_path: Path):
+    source = "市场源(market_sources)"
+    code = "plate_rotation_matrix.plates[].cells[].value"
+    unknown_fields = tmp_path / "unknown_fields.md"
+    unknown_fields.write_text(f"| {source} | `{code}` | 待核 |\n", encoding="utf-8")
+    records = [
+        {
+            "source": source,
+            "code": code,
+            "status": "unverified",
+            "status_resolution": "runtime_path_unregistered",
+            "canonical": "",
             "meaning": "",
             "unit": "",
         }

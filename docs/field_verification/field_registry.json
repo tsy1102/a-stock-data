@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 226,
-      "collector_output_container": 18,
+      "aggregate_status_scope_unresolved": 225,
+      "collector_output_container": 19,
       "conflict": 4,
-      "disproved": 288,
+      "disproved": 290,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -23,9 +23,10 @@
       "project_derived_capture_output": 31,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 319,
+      "registry_status_only_single_source": 318,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 150,
+      "retired_legacy_path": 151,
+      "runtime_path_unregistered": 2,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
@@ -32926,6 +32927,27 @@
       ]
     },
     {
+      "code": "plate_rotation_matrix.plates[].cells[].value",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
       "code": "plate_rotation_top",
       "source": "市场源(market_sources)",
       "sources": [
@@ -32943,6 +32965,27 @@
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete"
+      ]
+    },
+    {
+      "code": "plate_rotation_top[].value",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
       ]
     },
     {
@@ -43105,13 +43148,14 @@
       "status": "unverified",
       "source_statuses": {
         "TDX-eltdx(适配层)": "unverified",
-        "市场源(market_sources)": "unverified",
+        "市场源(market_sources)": "disproved",
         "开盘啦(kpl)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -293522,6 +293566,42 @@
     },
     {
       "source": "市场源(market_sources)",
+      "code": "plate_rotation_matrix.plates[].cells[].value",
+      "identity": "市场源(market_sources)::plate_rotation_matrix.plates[].cells[].value",
+      "path": "plate_rotation_matrix.plates[].cells[].value",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
+      "sections": [
+        "docs/field_verification/research/20261129_unknown_field_rotation_round48.md"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md"
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261127/raw_market_sources.json",
+          "path": "plate_rotation_matrix.plates[].cells[].value"
+        }
+      ],
+      "adjudications": []
+    },
+    {
+      "source": "市场源(market_sources)",
       "code": "plate_rotation_top",
       "identity": "市场源(market_sources)::plate_rotation_top",
       "path": "plate_rotation_top",
@@ -293619,6 +293699,42 @@
           "tests/test_capture_field_probe.py"
         ]
       }
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "plate_rotation_top[].value",
+      "identity": "市场源(market_sources)::plate_rotation_top[].value",
+      "path": "plate_rotation_top[].value",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
+      "sections": [
+        "docs/field_verification/research/20261129_unknown_field_rotation_round48.md"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md"
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261127/raw_market_sources.json",
+          "path": "plate_rotation_top[].value"
+        }
+      ],
+      "adjudications": []
     },
     {
       "source": "市场源(market_sources)",
@@ -297541,52 +297657,97 @@
       "code": "value",
       "identity": "市场源(market_sources)::value",
       "path": "value",
-      "canonical": "value",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。",
       "unit": "",
-      "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+      "section": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
-        "reference_statuses": [],
-        "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
-        "registry_aggregate_sources": [
-          "TDX-eltdx(适配层)",
-          "市场源(market_sources)",
-          "开盘啦(kpl)"
-        ],
+        "adjudication_evidence_id": "market-source-value-20261129",
+        "evidence_basis": "capture_output_provenance_review",
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
-          "canonical": "value",
-          "meaning": "待破解",
-          "unit": "",
-          "status_raw": "",
-          "status": ""
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
-      "registry_aggregate": {
-        "code": "value",
-        "sources": [
-          "TDX-eltdx(适配层)",
-          "市场源(market_sources)",
-          "开盘啦(kpl)"
+      "registry_aggregate": null,
+      "adjudication_evidence": {
+        "id": "market-source-value-20261129",
+        "decision": "disproved",
+        "decision_date": "2026-11-29",
+        "decision_note": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md",
+        "reason": "裸叶名 value 在保留期响应中仅对应矩阵 cell 和 top 列表两条完整路径；两条路径分别登记待核，旧身份不再作为单一字段目标。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md",
+          "docs/field_verification/research/20261129_r48_market_sources_value_path_audit.csv",
+          "docs/field_verification/research/20261129_r47_kpl_strength_matrix_crosswalk.csv",
+          "docs/field_verification/20261127/raw_market_sources.json",
+          "docs/field_verification/20261127/meta.json",
+          "stock_common/sc_plate_rot.py",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py"
         ],
-        "status": "unverified",
-        "status_raw": "",
+        "sample_floor": "20261015",
+        "capture_directory_count": 26,
+        "structured_evidence": "docs/field_verification/research/20261129_r48_market_sources_value_path_audit.csv"
+      },
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "value",
+        "identity": "市场源(market_sources)::value",
+        "path": "value",
         "canonical": "value",
         "meaning": "待破解",
         "unit": "",
-        "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "sections": [
+          "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+            "canonical": "value",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "value",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "value",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
       }
     },
     {

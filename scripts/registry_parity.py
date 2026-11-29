@@ -2203,6 +2203,7 @@ def _validated_unverified_candidates(
         "aggregate_status_scope_unresolved",
         "status_missing",
         "historical_meaning_withdrawn_unresolved",
+        "runtime_path_unregistered",
     }
     candidates: set[tuple[str, str]] = set()
     problems: list[str] = []

@@ -1498,8 +1498,23 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "市场源(market_sources)",
             "plate_rotation_matrix.plates[].cells[].value",
         ),
-        ("市场源(market_sources)", "plate_rotation_top[].value"),
     }
+    top_projection = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)" and row["code"] == "plate_rotation_top[].value"
+    )
+    assert top_projection["status"] == "disproved"
+    assert top_projection["status_resolution"] == "project_derived_capture_output"
+    assert top_projection["canonical"] == "plate_rotation_matrix.plates[].cells[].value"
+    assert top_projection["status_evidence"]["evidence_file"] == (
+        "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md"
+    )
+    assert top_projection["superseded_status_evidence"]["previous_status"] == ("unverified")
+    assert top_projection["superseded_status_evidence"]["previous_status_resolution"] == (
+        "runtime_path_unregistered"
+    )
+    assert top_projection["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("市场源(market_sources)", "Day"),
@@ -1898,7 +1913,6 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "市场源(market_sources)",
             "plate_rotation_matrix.plates[].cells[].value",
         ),
-        ("市场源(market_sources)", "plate_rotation_top[].value"),
     }
     for row in unverified:
         assert row["status"] == "unverified"

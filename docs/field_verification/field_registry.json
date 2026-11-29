@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 225,
       "collector_output_container": 19,
       "conflict": 4,
-      "disproved": 290,
+      "disproved": 291,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -20,17 +20,17 @@
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 63,
       "official_contract": 31,
-      "project_derived_capture_output": 31,
+      "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
       "registry_status_only_single_source": 318,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 151,
-      "runtime_path_unregistered": 2,
+      "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 608,
+      "unverified": 607,
       "verified": 2014,
       "verified_by_empirical_addendum": 388,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -32973,20 +32973,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
-      "canonical": "",
-      "meaning": "",
+      "section": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
+      "canonical": "plate_rotation_matrix.plates[].cells[].value",
+      "meaning": "项目派生的板块 Top10 投影值：采集器从 plate_rotation_matrix.plates[rank].cells[0].value 复制；不是独立上游字段。此路径只说明投影血缘，不定义矩阵 value 的业务含义、单位或算法。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "disproved",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "disproved"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "plate_type",
@@ -293705,24 +293702,29 @@
       "code": "plate_rotation_top[].value",
       "identity": "市场源(market_sources)::plate_rotation_top[].value",
       "path": "plate_rotation_top[].value",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "plate_rotation_matrix.plates[].cells[].value",
+      "meaning": "项目派生的板块 Top10 投影值：采集器从 plate_rotation_matrix.plates[rank].cells[0].value 复制；不是独立上游字段。此路径只说明投影血缘，不定义矩阵 value 的业务含义、单位或算法。",
       "unit": "",
-      "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
+      "section": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
       "sections": [
+        "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
         "docs/field_verification/research/20261129_unknown_field_rotation_round48.md"
       ],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
       "status_evidence": {
+        "adjudication_evidence_id": "20261129-market-sources-top-value-provenance",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": null,
-        "registry_aggregate_sources": [],
-        "values": [
-          "runtime_path_unregistered"
+        "registry_aggregate_status": "disproved",
+        "registry_aggregate_sources": [
+          "市场源(market_sources)"
         ],
-        "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md"
+        "values": [
+          "disproved"
+        ]
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -293734,7 +293736,88 @@
           "path": "plate_rotation_top[].value"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261129-market-sources-top-value-provenance",
+          "action": "project_derived_capture_output",
+          "decision_date": "2026-11-29",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "status": "disproved",
+          "status_resolution": "project_derived_capture_output",
+          "reason": "collect_market_sources() 将 plate_rotation_top 的每行从矩阵排名行 cells[0] 复制生成；当前实现使用同一矩阵响应，旧实现也由 get_plate_rotation_top() 调用相同矩阵适配器并取 cells[0]。保留期 23 个有效批次、230 行的 rank/code/name/value/color 全部精确匹配；此裁定只排除独立上游字段身份，不定义矩阵 value 的含义、单位或来源日期。",
+          "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
+          "evidence_files": [
+            "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
+            "docs/field_verification/research/20261129_r50_plate_rotation_top_value_batch_audit.csv",
+            "docs/field_verification/research/20261129_r50_plate_rotation_top_value_samples.csv",
+            "scripts/capture_field_probe.py",
+            "stock_common/sc_plate_rot.py",
+            "scripts/capture_catalog.py",
+            "tests/test_capture_field_probe.py"
+          ],
+          "structured_evidence": "docs/field_verification/research/20261129_r50_plate_rotation_top_value_batch_audit.csv",
+          "structured_evidence_sha256": "451e52908c6fa6d517e453ffe2d06ed41df2eae4ce9237468831c0d90be410b2",
+          "sample_count": 230,
+          "batch_count": 23
+        }
+      ],
+      "status_raw": "路径来源审计 2026-11-29: project_derived_capture_output",
+      "superseded_status_evidence": {
+        "record_present_before_adjudication": true,
+        "source": "市场源(market_sources)",
+        "code": "plate_rotation_top[].value",
+        "pre_adjudication_git_commit": "a5ab252ac3d90eddeeaa5cd2621910116e0bd1e7",
+        "pre_adjudication_registry_sha256": "5fcbe89fa02ddda61375efaf8361a804f83e37655727adcef6dd8be831b96702",
+        "previous_status": "unverified",
+        "previous_status_resolution": "runtime_path_unregistered",
+        "previous_metadata": {
+          "canonical": "",
+          "meaning": "",
+          "unit": ""
+        },
+        "previous_status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": [
+            "runtime_path_unregistered"
+          ],
+          "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md"
+        },
+        "previous_capture_evidence": [
+          {
+            "file": "docs/field_verification/20261127/raw_market_sources.json",
+            "path": "plate_rotation_top[].value"
+          }
+        ],
+        "snapshot_note": "保留该完整路径裁定前的状态、元数据和采集路径证据；原始归档不变。"
+      },
+      "adjudication_evidence": {
+        "id": "20261129-market-sources-top-value-provenance",
+        "decision": "disproved",
+        "decision_date": "2026-11-29",
+        "decision_note": "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
+        "reason": "collect_market_sources() 将 plate_rotation_top 的每行从矩阵排名行 cells[0] 复制生成；当前实现使用同一矩阵响应，旧实现也由 get_plate_rotation_top() 调用相同矩阵适配器并取 cells[0]。保留期 23 个有效批次、230 行的 rank/code/name/value/color 全部精确匹配；此裁定只排除独立上游字段身份，不定义矩阵 value 的含义、单位或来源日期。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md",
+          "docs/field_verification/research/20261129_r50_plate_rotation_top_value_batch_audit.csv",
+          "docs/field_verification/research/20261129_r50_plate_rotation_top_value_samples.csv",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_plate_rot.py",
+          "scripts/capture_catalog.py",
+          "tests/test_capture_field_probe.py"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 23,
+        "stock_record_count": 230,
+        "structured_evidence": "docs/field_verification/research/20261129_r50_plate_rotation_top_value_batch_audit.csv",
+        "structured_evidence_sha256": "451e52908c6fa6d517e453ffe2d06ed41df2eae4ce9237468831c0d90be410b2",
+        "sample_evidence": "docs/field_verification/research/20261129_r50_plate_rotation_top_value_samples.csv",
+        "sample_evidence_sha256": "7aa775e674fd5aa63982331dde34281faebcbc4c13e589fcb707b328d954386c",
+        "collector_code_sha256": "3458775b6ce5352b8d679b080289dfa79e04dc0e7c6232d5887bf243cbe1b819"
+      }
     },
     {
       "source": "市场源(market_sources)",

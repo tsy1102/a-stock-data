@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from typing import Any
 from unittest.mock import patch
+
+import pytest
 
 from core import stock_cache
 from stock_common import sc_kpl
@@ -89,10 +92,72 @@ def test_kpl_detail_capture_preserves_raw_columns_and_pid_type() -> None:
 
 def test_kpl_plate_strength_capture_preserves_source_columns() -> None:
     row = ["BK0001", "AI", 1, 2, 3, 4, 5, 6, 7, 8, 9, "skip", 10, 11, 12, 13, 14]
-    with patch.object(sc_kpl, "_post", return_value={"errcode": "0", "list": [row]}):
+    with patch.object(sc_kpl, "_post", return_value={"errcode": "0", "list": [row]}) as post:
         result = sc_kpl.get_kpl_plate_strength(capture_raw=True)
 
     assert result[0]["code"] == "BK0001"
     assert result[0]["pe_next"] == 14
     assert result[0]["raw_columns"]["col_12"] == 10
     assert result[0]["__raw_row__"] == row
+    post.assert_called_once()
+    assert post.call_args.args[0] == "hq"
+    assert post.call_args.args[1]["Type"] == 1
+    assert "Date" not in post.call_args.args[1]
+
+
+def test_kpl_plate_strength_explicit_date_uses_historical_endpoint() -> None:
+    row = ["801001", "芯片", 165619, 10.727, 0.743, 1, 2, 3, 4, 1.3, 5, 10.19, 6, 7, 8, 9, 10]
+    date_evidence: dict[str, Any] = {}
+    with patch.object(
+        sc_kpl,
+        "_post",
+        return_value={"errcode": "0", "Day": ["2026-11-27"], "list": [row]},
+    ) as post:
+        result = sc_kpl.get_kpl_plate_strength(
+            top_n=60,
+            date="20261127",
+            capture_raw=True,
+            date_evidence_out=date_evidence,
+        )
+
+    assert result[0]["code"] == "801001"
+    assert result[0]["strength"] == 165619
+    assert result[0]["raw_columns"]["col_11"] == 10.19
+    post.assert_called_once()
+    assert post.call_args.args[0] == "his"
+    params = post.call_args.args[1]
+    assert params["Type"] == 5
+    assert params["Date"] == "2026-11-27"
+    assert params["RStart"] == "0925"
+    assert params["REnd"] == "1500"
+    assert params["st"] == 60
+    assert date_evidence == {
+        "requested_date": "2026-11-27",
+        "response_day": ["2026-11-27"],
+    }
+
+
+def test_kpl_plate_strength_empty_historical_result_does_not_fallback_to_live() -> None:
+    with patch.object(
+        sc_kpl,
+        "_post",
+        return_value={"errcode": "0", "Day": "2026-11-27", "list": []},
+    ) as post:
+        result = sc_kpl.get_kpl_plate_strength(date="2026-11-27")
+
+    assert result == []
+    post.assert_called_once()
+    assert post.call_args.args[0] == "his"
+
+
+def test_kpl_plate_strength_rejects_historical_response_for_wrong_date() -> None:
+    with patch.object(
+        sc_kpl,
+        "_post",
+        return_value={"errcode": "0", "Day": ["2026-12-01"], "list": []},
+    ) as post:
+        with pytest.raises(RuntimeError, match="historical response day mismatch"):
+            sc_kpl.get_kpl_plate_strength(date="2026-11-27")
+
+    post.assert_called_once()
+    assert post.call_args.args[0] == "his"

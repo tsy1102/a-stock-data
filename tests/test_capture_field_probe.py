@@ -337,6 +337,7 @@ def test_market_sources_queries_latest_dragon_tiger_snapshot(monkeypatch):
 
 def test_market_sources_skips_dragon_tiger_by_default(monkeypatch):
     calls = []
+    kpl_dates = []
     monkeypatch.setattr(stock_common, "get_cls_market_emotion", lambda: {})
     kph_dates = []
     monkeypatch.setattr(
@@ -350,7 +351,9 @@ def test_market_sources_skips_dragon_tiger_by_default(monkeypatch):
     monkeypatch.setattr(stock_common, "get_kpl_broken_ratio", lambda **_kwargs: {"zt": 1})
     monkeypatch.setattr(stock_common, "get_kpl_up_down", lambda **_kwargs: {"rise_num": 1})
     monkeypatch.setattr(
-        stock_common, "get_kpl_plate_strength", lambda **_kwargs: [{"code": "BK0001"}]
+        stock_common,
+        "get_kpl_plate_strength",
+        lambda **kwargs: kpl_dates.append(kwargs.get("date")) or [{"code": "BK0001"}],
     )
     monkeypatch.setattr(stock_common, "get_plate_rotation_matrix", _fake_plate_rotation_matrix)
     monkeypatch.setattr(stock_common, "get_plate_rotation_top", lambda: [])
@@ -366,6 +369,7 @@ def test_market_sources_skips_dragon_tiger_by_default(monkeypatch):
     assert "trade_date" not in result
     assert calls == []
     assert kph_dates == ["2026-10-09"]
+    assert kpl_dates == ["2026-10-09"]
     assert result["__source_meta__"]["kph_limit_ladder"]["requested_trade_date"] == "2026-10-09"
 
 
@@ -1715,6 +1719,25 @@ def test_kline_and_fund_flow_failures_keep_transport_details(monkeypatch):
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
 
 
+def test_em_kline_binds_end_date_to_capture_data_date(monkeypatch):
+    calls = []
+
+    def fake_request(url, **kwargs):
+        calls.append((url, kwargs))
+        return SimpleNamespace(json=lambda: {"data": {"dktotal": 1, "klines": ["2026-11-30,1,2"]}})
+
+    monkeypatch.setattr(stock_common, "_quick_request", fake_request)
+
+    result = capture_probe.collect_em_kline_f61([{"code": "600000"}], data_date="20261130")
+
+    assert len(calls) == 1
+    assert calls[0][1]["params"]["end"] == "20261130"
+    assert result["stocks"]["600000"]["klines_all"] == ["2026-11-30,1,2"]
+
+    with pytest.raises(ValueError, match="data_date must be YYYYMMDD"):
+        capture_probe.collect_em_kline_f61([{"code": "600000"}], data_date="2026-11-30")
+
+
 def test_failed_raw_snapshot_does_not_pass_idempotency_check(tmp_path):
     raw_path = tmp_path / "raw_push2.json"
     pool = [{"code": "600000"}, {"code": "000001"}]
@@ -1796,6 +1819,108 @@ def test_incomplete_snapshot_sources_only_selects_sources_needing_supplement(tmp
     ) == {"future_source"}
 
 
+def test_selected_market_unit_capture_preserves_levistock_candidate_metadata(tmp_path, monkeypatch):
+    out_dir = tmp_path / "20261130"
+    out_dir.mkdir()
+    candidate = {
+        "status": "observed",
+        "candidate_id": "cls_sector_industry",
+        "request_count": 1,
+    }
+    prior_raw = {
+        "kpl_plate_strength": [{"code": "BK0001", "strength": 1.0}],
+        "plate_rotation_matrix": {"dates": ["2026-11-30"], "plates": []},
+        "__source_meta__": {
+            "levistock_daily_candidate": candidate,
+            "kpl_plate_strength": {"response_day": ["2026-11-27"]},
+        },
+    }
+    (out_dir / "raw_market_sources.json").write_text(json.dumps(prior_raw), encoding="utf-8")
+    prior_meta = {
+        "date": "20261130",
+        "data_date": "20261130",
+        "data_date_domain": "trading",
+        "market_phase": "closed",
+        "capture_date": "20261130",
+        "run_date": "20261130",
+        "run_datetime": "2026-11-30 16:00:00",
+        "sources": {"market_sources": {"ok": True, "status": "ok"}},
+        "capture_units": {
+            "market_sources.kpl_plate_strength": {
+                "status": "ok",
+                "requested_data_date": "2026-11-30",
+                "source_as_of_date": "2026-11-27",
+            }
+        },
+        "levistock_daily_candidate": candidate,
+    }
+    (out_dir / "meta.json").write_text(json.dumps(prior_meta), encoding="utf-8")
+
+    def fake_market_sources(_pool, **kwargs):
+        assert kwargs["selected_units"] == {"market_sources.kpl_plate_strength"}
+        return {
+            "kpl_plate_strength": [{"code": "BK0001", "strength": 2.0}],
+            "__source_meta__": {"kpl_plate_strength": {"response_day": ["2026-11-30"]}},
+            "__capture_units__": {
+                "market_sources.kpl_plate_strength": {
+                    "status": "ok",
+                    "requested_data_date": "2026-11-30",
+                    "source_as_of_date": "2026-11-30",
+                    "record_count": 1,
+                }
+            },
+        }
+
+    monkeypatch.setattr(capture_probe, "OUT_BASE", str(tmp_path))
+    monkeypatch.setattr(capture_probe, "load_pool", lambda: [])
+    monkeypatch.setattr(
+        capture_probe, "build_collectors", lambda: {"market_sources": fake_market_sources}
+    )
+    monkeypatch.setattr(capture_probe, "_source_required_paths", lambda *_args: [])
+    monkeypatch.setattr(capture_probe, "_refresh_field_evidence_coverage", lambda *_args: None)
+    monkeypatch.setattr(
+        capture_probe,
+        "_validate_capture_data_date",
+        lambda *_args: (date(2026, 11, 30), "trading"),
+    )
+    monkeypatch.setattr(capture_probe, "_is_closed_phase_now", lambda *_args: True)
+    monkeypatch.setattr(capture_probe, "_capture_market_phase", lambda *_args: "closed")
+    monkeypatch.setattr(capture_probe, "_last_trading_day_str", lambda: "20261130")
+    monkeypatch.setattr(capture_probe, "_zhb_collection_policy", lambda *_args: "defer")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "capture_field_probe.py",
+            "--date",
+            "20261130",
+            "--only-unit",
+            "market_sources.kpl_plate_strength",
+        ],
+    )
+
+    axdata_validation = ModuleType("axdata_daily_validation")
+    axdata_validation.run_axdata_daily_validation = lambda **_kwargs: pytest.fail(
+        "selected-unit capture must skip auxiliary AxData validation"
+    )
+    monkeypatch.setitem(sys.modules, "axdata_daily_validation", axdata_validation)
+    monkeypatch.setitem(sys.modules, "scripts.axdata_daily_validation", axdata_validation)
+    candidate_probe = ModuleType("levistock_daily_probe")
+    candidate_probe.run_levistock_daily_probe = lambda **_kwargs: pytest.fail(
+        "selected-unit capture must skip the auxiliary Levistock candidate probe"
+    )
+    monkeypatch.setitem(sys.modules, "levistock_daily_probe", candidate_probe)
+
+    capture_probe.main()
+
+    saved_raw = json.loads((out_dir / "raw_market_sources.json").read_text(encoding="utf-8"))
+    saved_meta = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
+    assert saved_raw["kpl_plate_strength"][0]["strength"] == 2.0
+    assert saved_raw["plate_rotation_matrix"] == prior_raw["plate_rotation_matrix"]
+    assert saved_raw["__source_meta__"]["levistock_daily_candidate"] == candidate
+    assert saved_meta["levistock_daily_candidate"] == candidate
+
+
 def test_kph_snapshot_without_complete_pagination_is_recaptured(tmp_path):
     raw_path = tmp_path / "raw_kph.json"
     raw_path.write_text(
@@ -1850,6 +1975,8 @@ def test_default_repeat_supplements_missing_source_without_recollecting_complete
         lambda: {
             "push2": lambda _pool: calls.append("push2") or {},
             "zhb": lambda _pool: calls.append("zhb") or {"stocks": {}},
+            "em_kline_f61": lambda _pool, *, data_date: calls.append(f"em_kline_f61:{data_date}")
+            or {"stocks": {}},
             "future_source": lambda _pool: calls.append("future_source") or {"value": 1},
         },
     )
@@ -1877,12 +2004,12 @@ def test_default_repeat_supplements_missing_source_without_recollecting_complete
 
     capture_probe.main()
 
-    assert calls == ["future_source"]
+    assert calls == ["em_kline_f61:20260929", "future_source"]
     assert (out_dir / "raw_push2.json").read_text(encoding="utf-8") == push2_raw
     assert (out_dir / "raw_future_source.json").is_file()
     saved_meta = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
     assert saved_meta["collection_mode"] == "missing_source_supplement"
-    assert saved_meta["supplemented_sources"] == ["future_source"]
+    assert saved_meta["supplemented_sources"] == ["em_kline_f61", "future_source"]
     assert saved_meta["sources"]["push2"]["status"] == "ok"
     assert saved_meta["sources"]["push2"]["source_capture_date"] == "20260929"
     assert saved_meta["sources"]["push2"]["source_capture_date_origin"] == "legacy_global_metadata"
@@ -2546,6 +2673,65 @@ def _stub_market_capture_dependencies(monkeypatch):
     monkeypatch.setattr(
         stock_common, "get_kpl_plate_strength", lambda **_kwargs: [{"code": "BK0001"}]
     )
+
+
+def test_market_source_strength_uses_latest_completed_trading_day(monkeypatch):
+    _stub_market_capture_dependencies(monkeypatch)
+    requested_dates = []
+    monkeypatch.setattr(
+        stock_common,
+        "get_kpl_plate_strength",
+        lambda **kwargs: requested_dates.append(kwargs.get("date")) or [{"code": "BK0001"}],
+    )
+
+    capture_probe.collect_market_sources([], include_kpl_detail=False)
+
+    assert requested_dates == ["2026-11-06"]
+
+
+def test_market_source_strength_records_validated_response_date(monkeypatch):
+    _stub_market_capture_dependencies(monkeypatch)
+
+    def collect_strength(**kwargs):
+        kwargs["date_evidence_out"].update(
+            {
+                "requested_date": kwargs["date"],
+                "response_day": [kwargs["date"]],
+            }
+        )
+        return [{"code": "BK0001", "strength": 1.0}]
+
+    monkeypatch.setattr(stock_common, "get_kpl_plate_strength", collect_strength)
+
+    result = capture_probe.collect_market_sources(
+        [], trade_date="20261106", include_kpl_detail=False
+    )
+
+    source_meta = result["__source_meta__"]["kpl_plate_strength"]
+    assert source_meta["requested_trade_date"] == "2026-11-06"
+    assert source_meta["response_day"] == ["2026-11-06"]
+    assert source_meta["source_as_of_date"] == "2026-11-06"
+    unit = result["__capture_units__"]["market_sources.kpl_plate_strength"]
+    assert unit["requested_data_date"] == "2026-11-06"
+    assert unit["source_as_of_date"] == "2026-11-06"
+    assert unit["source_as_of_date_basis"] == "validated_response.Day"
+
+
+def test_market_source_strength_refuses_live_fallback_without_valid_trading_date(monkeypatch):
+    _stub_market_capture_dependencies(monkeypatch)
+    calls = []
+    monkeypatch.setattr(
+        stock_common,
+        "get_kpl_plate_strength",
+        lambda **kwargs: calls.append(kwargs) or [{"code": "BK0001"}],
+    )
+
+    result = capture_probe.collect_market_sources(
+        [], trade_date="not-a-date", include_kpl_detail=False
+    )
+
+    assert calls == []
+    assert "historical date selection failed" in result["kpl_plate_strength"]["__error__"]
 
 
 def test_market_sources_derives_plate_top_from_the_single_matrix_request(monkeypatch):

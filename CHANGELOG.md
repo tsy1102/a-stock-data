@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
+- 定向采集 `market_sources.*` 子接口时，不再用“未运行”占位覆盖未选择的 Levistock 候选证据；同数据日续采会保留原 `meta.json` 候选记录。
+- 东财日 K 采集现在将目录 `data_date` 传给 Push2His 的 `end` 参数；历史补采不会把运行日尚未收盘的 K 线写入前一交易日目录。
+- 修正 KPL 精选板块历史采集：日常市场采集现将目标交易日传入适配器，使用历史 `apphis` `Type=5` 并固定全天时段；此前实时 `Type=1` 会忽略 `Date` 并返回当前 `Day`。逐单元记录已验证的响应日；历史空响应保持为空，不回退到实时数据；直接调用未指定日期时仍可走 `Type=1` 实时路径。
 - 修复东方财富 Push2EX 跌停池和炸板池把无响应、错误 JSON 或不完整记录静默折叠为缓存空列表的问题。采集元数据现在保留 HTTP 状态、响应码、声明数量和失败原因；只有响应完整或接口明确返回 `rc=205` 无记录时才缓存，并保持公共列表返回兼容。另按声明总量补全分页，并在单元证据中注明无法区分缓存命中与真实网络请求。未调整东财限流阈值。
 - 修复碰撞注册表上下文未把 KPL `kpl_plate_strength.[*].raw_columns.col_N` 捕获证据投影到实际运行路径 `market_sources.raw_columns.col_N` 的遗漏；仅对该来源、端点和证据前缀做精确投影，避免这些已登记未知路径从主攻队列漏出。
 - 修复 Registry parity 将 `runtime_path_unregistered` 排除在未验证候选之外的问题；新发现的精确运行路径可保持未知并进入待破解队列，不必为了通过 parity 先伪造定案状态。

@@ -216,6 +216,7 @@ def get_kpl_plate_strength(
     top_n: int = 20,
     capture_raw: bool = False,
     date: Optional[str] = None,
+    date_evidence_out: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """KPL 精选板块强度（RealRankingInfo ZSType=7）——强度/涨幅/主力净额/今明 PE。
 
@@ -225,7 +226,8 @@ def get_kpl_plate_strength(
       [14]=机构增仓 [15]=今PE [16]=明PE
     [9] 的来源内语义及未公开的公式边界见
     docs/field_verification/adjudications/20261128_kpl_plate_vol_ratio_semantics.md。
-    date: 可选目标数据日（YYYY-MM-DD）；非交易时间显式传入，避免依赖接口默认日期。
+    date: 可选目标数据日（YYYY-MM-DD）。传入时走 apphis / Type=5 历史端，并固定 09:25–15:00；
+          响应 Day 必须唯一且与请求日相同。不传时走 apphq / Type=1 实时端。
     """
     p = _base()
     p.update(
@@ -233,22 +235,43 @@ def get_kpl_plate_strength(
             "a": "RealRankingInfo",
             "Order": 1,
             "st": top_n,
-            "Type": 1,
+            "Type": 5 if date else 1,
             "c": "ZhiShuRanking",
             "Index": 0,
             "ZSType": 7,
         }
     )
+    requested_date: Optional[str] = None
     if date:
         from datetime import datetime
 
         normalized_date = str(date).strip().replace("/", "-")
         if len(normalized_date) == 8 and normalized_date.isdigit():
             normalized_date = f"{normalized_date[:4]}-{normalized_date[4:6]}-{normalized_date[6:]}"
-        p["Date"] = datetime.strptime(normalized_date, "%Y-%m-%d").date().isoformat()
-    d = _post("hq", p)
+        requested_date = datetime.strptime(normalized_date, "%Y-%m-%d").date().isoformat()
+        p["Date"] = requested_date
+        p["RStart"] = "0925"
+        p["REnd"] = "1500"
+    d = _post("his" if date else "hq", p)
     if "_err" in d or d.get("errcode") != "0":
         return []
+    if requested_date is not None:
+        response_day = d.get("Day")
+        if date_evidence_out is not None:
+            date_evidence_out.update(
+                {"requested_date": requested_date, "response_day": response_day}
+            )
+        response_days = response_day if isinstance(response_day, list) else [response_day]
+        normalized_days = [
+            str(value).strip().replace("/", "-")
+            for value in response_days
+            if value is not None and str(value).strip()
+        ]
+        if normalized_days != [requested_date]:
+            raise RuntimeError(
+                "KPL historical response day mismatch: "
+                f"requested={requested_date}, response={response_day!r}"
+            )
     out = []
     for row in d.get("list") or []:
         if len(row) < 17:

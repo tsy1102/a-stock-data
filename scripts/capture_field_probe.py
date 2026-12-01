@@ -845,16 +845,20 @@ def collect_market_sources(
     try:
         if trade_date:
             try:
-                kph_trade_date = datetime.strptime(trade_date, "%Y%m%d").date().isoformat()
+                market_trade_date = datetime.strptime(trade_date, "%Y%m%d").date().isoformat()
             except ValueError:
-                kph_trade_date = datetime.strptime(trade_date, "%Y-%m-%d").date().isoformat()
+                market_trade_date = datetime.strptime(trade_date, "%Y-%m-%d").date().isoformat()
         else:
-            kph_trade_date = _last_completed_trading_day().isoformat()
+            market_trade_date = _last_completed_trading_day().isoformat()
     except Exception as exc:
-        kph_trade_date = None
+        market_trade_date = None
         if "market_sources.kph_limit_ladder" in requested_units:
             out["kph_limit_ladder"] = {
                 "__error__": f"KPH trade-date selection failed: {str(exc)[:160]}"
+            }
+        if "market_sources.kpl_plate_strength" in requested_units:
+            out["kpl_plate_strength"] = {
+                "__error__": f"KPL historical date selection failed: {str(exc)[:160]}"
             }
 
     out["__source_meta__"] = {}
@@ -871,21 +875,63 @@ def collect_market_sources(
             "adapter": "levistock.get_zttt",
             "provider_family": "kph",
             "date_domain": "trading_day",
-            "requested_trade_date": kph_trade_date,
-            "date_evidence": "request_parameter" if kph_trade_date else "unavailable",
+            "requested_trade_date": market_trade_date,
+            "date_evidence": "request_parameter" if market_trade_date else "unavailable",
             "collection_path": "existing_market_sources_call",
         }
     capture_one("cls_market_emotion", "get_cls_market_emotion")
-    if kph_trade_date:
-        capture_one("kph_limit_ladder", "get_kph_limit_ladder", kph_trade_date)
+    if market_trade_date:
+        capture_one("kph_limit_ladder", "get_kph_limit_ladder", market_trade_date)
         unit_request_parameters["market_sources.kph_limit_ladder"] = {
             "adapter": "get_kph_limit_ladder",
-            "requested_trade_date": kph_trade_date,
+            "requested_trade_date": market_trade_date,
         }
     capture_one("stock_changes_8201", "get_stock_changes", "8201")
     capture_one("kpl_sentiment", "get_kpl_market_sentiment", capture_raw=True)
     capture_one("kpl_up_down", "get_kpl_up_down", capture_raw=True)
-    capture_one("kpl_plate_strength", "get_kpl_plate_strength", capture_raw=True)
+    if market_trade_date:
+        kpl_date_evidence: Dict[str, Any] = {}
+        capture_one(
+            "kpl_plate_strength",
+            "get_kpl_plate_strength",
+            capture_raw=True,
+            date=market_trade_date,
+            date_evidence_out=kpl_date_evidence,
+        )
+        response_day = kpl_date_evidence.get("response_day")
+        response_days = response_day if isinstance(response_day, list) else [response_day]
+        normalized_response_days = [
+            str(value).strip().replace("/", "-")
+            for value in response_days
+            if value is not None and str(value).strip()
+        ]
+        exact_response_date = (
+            normalized_response_days[0] if normalized_response_days == [market_trade_date] else None
+        )
+        out["__source_meta__"]["kpl_plate_strength"] = {
+            "adapter": "stock_common.get_kpl_plate_strength",
+            "provider_family": "kpl",
+            "date_domain": "trading_day",
+            "requested_trade_date": market_trade_date,
+            "response_day": response_day,
+            "source_as_of_date": exact_response_date,
+            "date_evidence": (
+                "response.Day_exact" if exact_response_date else "response.Day_unconfirmed"
+            ),
+            "collection_path": "existing_market_sources_call",
+        }
+        unit_request_parameters["market_sources.kpl_plate_strength"] = {
+            "adapter": "get_kpl_plate_strength",
+            "requested_trade_date": market_trade_date,
+            "type": 5,
+            "request_start": "0925",
+            "request_end": "1500",
+        }
+    elif "market_sources.kpl_plate_strength" in requested_units:
+        out.setdefault(
+            "kpl_plate_strength",
+            {"__error__": "KPL historical date unavailable; refusing a realtime fallback"},
+        )
     if include_kpl_detail and selected_units is None:
         try:
             out["kpl_limit_up_detail"] = collect_kpl_detail(trade_date or datetime.now().date())
@@ -966,17 +1012,19 @@ def collect_market_sources(
                 skip_reason = "market context is disabled"
             elif unit_id == context_unit_id and context_trade_date is None:
                 skip_reason = "query date unavailable; request was not sent"
-            elif unit_name == "kph_limit_ladder" and kph_trade_date is None:
+            elif unit_name == "kph_limit_ladder" and market_trade_date is None:
                 skip_reason = "KPH trade-date selection failed"
+            elif unit_name == "kpl_plate_strength" and market_trade_date is None:
+                skip_reason = "KPL historical trade-date selection failed"
             else:
                 skip_reason = "not selected by the collector scope"
         started_at, finished_at = unit_capture_times.get(unit_id, (None, None))
         if unit_id == context_unit_id:
             requested_unit_date = context_trade_date or ""
         elif unit_name == "kph_limit_ladder":
-            requested_unit_date = kph_trade_date or ""
+            requested_unit_date = market_trade_date or ""
         else:
-            requested_unit_date = trade_date or ""
+            requested_unit_date = market_trade_date or ""
         payload: Dict[str, Any] = {}
         for output_path in CAPTURE_UNIT_CATALOG.get(unit_id, {}).get("output_paths", []):
             if len(output_path) == 1 and output_path[0] in out:
@@ -993,6 +1041,15 @@ def collect_market_sources(
                 try:
                     source_as_of_date = _parse_capture_date(response_trade_date).isoformat()
                     source_as_of_date_basis = "response.trade_date"
+                except ValueError:
+                    pass
+        elif unit_name == "kpl_plate_strength":
+            source_meta = out.get("__source_meta__", {}).get("kpl_plate_strength", {})
+            response_trade_date = source_meta.get("source_as_of_date")
+            if response_trade_date:
+                try:
+                    source_as_of_date = _parse_capture_date(response_trade_date).isoformat()
+                    source_as_of_date_basis = "validated_response.Day"
                 except ValueError:
                     pass
         unit_evidence[unit_id] = build_capture_unit_evidence(
@@ -1449,9 +1506,11 @@ def _has_populated_capture_value(value: Any, key: str = "") -> bool:
     return value is not None and value != ""
 
 
-def collect_em_kline_f61(pool: list) -> dict:
+def collect_em_kline_f61(pool: list, data_date: Optional[str] = None) -> dict:
     """Compatibility wrapper preserving capture-entry dependency injection."""
-    return _capture_http_collectors.collect_em_kline_f61(pool, _capture_http_dependencies())
+    return _capture_http_collectors.collect_em_kline_f61(
+        pool, _capture_http_dependencies(), data_date=data_date
+    )
 
 
 def collect_em_fund_flow(pool: list) -> dict:
@@ -1884,7 +1943,12 @@ def main() -> None:
                 meta["capture_units"] = dict(_prev["capture_units"])
             if isinstance(_prev.get("axdata_validation"), dict):
                 meta["axdata_validation"] = _prev["axdata_validation"]
-            for _k in ("start", "zhb_data_date", "levistock_validation"):
+            for _k in (
+                "start",
+                "zhb_data_date",
+                "levistock_validation",
+                "levistock_daily_candidate",
+            ):
                 if _prev.get(_k):
                     meta[_k] = _prev[_k]
             if _prev.get("end"):
@@ -2124,20 +2188,14 @@ def main() -> None:
                     selected_units=source_units,
                     market_phase=meta.get("market_phase", "unknown"),
                 )
-                try:
+                if not selected_unit_ids:
                     try:
-                        from levistock_daily_probe import run_levistock_daily_probe
-                    except ModuleNotFoundError:
-                        from scripts.levistock_daily_probe import run_levistock_daily_probe
+                        try:
+                            from levistock_daily_probe import run_levistock_daily_probe
+                        except ModuleNotFoundError:
+                            from scripts.levistock_daily_probe import run_levistock_daily_probe
 
-                    _levistock_probe = (
-                        {
-                            "status": "not_run_selected_unit_scope",
-                            "reason": "sub-interface capture does not run auxiliary candidate probes",
-                            "request_count": 0,
-                        }
-                        if selected_unit_ids
-                        else run_levistock_daily_probe(
+                        _levistock_probe = run_levistock_daily_probe(
                             out_dir=out_dir,
                             data_date=args.date,
                             latest_completed_trade_date=_last_trading_day_str(),
@@ -2149,29 +2207,30 @@ def main() -> None:
                             market_data=data,
                             pool=pool,
                         )
-                    )
-                    meta["levistock_daily_candidate"] = {
-                        key: value for key, value in _levistock_probe.items() if key != "payload"
-                    }
-                    if isinstance(data, dict):
-                        _source_meta = data.setdefault("__source_meta__", {})
-                        if isinstance(_source_meta, dict):
-                            _source_meta["levistock_daily_candidate"] = {
-                                key: value
-                                for key, value in _levistock_probe.items()
-                                if key != "payload"
-                            }
-                except Exception as exc:
-                    # Candidate verification is auxiliary; it cannot invalidate the primary capture.
-                    if isinstance(data, dict):
-                        _source_meta = data.setdefault("__source_meta__", {})
-                        if isinstance(_source_meta, dict):
-                            _source_meta["levistock_daily_candidate"] = {
-                                "status": "failed_open",
-                                "reason": f"probe_integration_error:{type(exc).__name__}",
-                                "request_count": 0,
-                            }
-                    print(f"  ⚠ Levistock 候选核验失败，不影响市场源采集: {exc}", flush=True)
+                        meta["levistock_daily_candidate"] = {
+                            key: value
+                            for key, value in _levistock_probe.items()
+                            if key != "payload"
+                        }
+                        if isinstance(data, dict):
+                            _source_meta = data.setdefault("__source_meta__", {})
+                            if isinstance(_source_meta, dict):
+                                _source_meta["levistock_daily_candidate"] = {
+                                    key: value
+                                    for key, value in _levistock_probe.items()
+                                    if key != "payload"
+                                }
+                    except Exception as exc:
+                        # Candidate verification is auxiliary; it cannot invalidate the primary capture.
+                        if isinstance(data, dict):
+                            _source_meta = data.setdefault("__source_meta__", {})
+                            if isinstance(_source_meta, dict):
+                                _source_meta["levistock_daily_candidate"] = {
+                                    "status": "failed_open",
+                                    "reason": f"probe_integration_error:{type(exc).__name__}",
+                                    "request_count": 0,
+                                }
+                        print(f"  ⚠ Levistock 候选核验失败，不影响市场源采集: {exc}", flush=True)
             elif name == "kpl":
                 data = fn(capture_date=args.date)
             elif name == "kph":
@@ -2225,6 +2284,10 @@ def main() -> None:
                 # This live-snapshot contract must validate against the selected
                 # effective trading date; calling it with only the pool always fails
                 # before sending a request.
+                data = fn(pool, data_date=args.date)
+            elif name == "em_kline_f61":
+                # Bound the K-line window to the capture directory's data date so a
+                # daytime supplement cannot include today's partial bar in yesterday's folder.
                 data = fn(pool, data_date=args.date)
             else:
                 data = fn(pool)

@@ -209,6 +209,7 @@ def test_cctv_news_listing_is_not_mislabeled_as_a_mixed_wscn_source():
         ("kpl", "raw_columns.col_08", "main_inflow"),
         ("kpl", "raw_columns.col_11", "amount"),
         ("kpl", "raw_columns.col_14", "turnover_real"),
+        ("market_sources", "raw_columns.col_11", "raw_columns.col_11"),
         ("sse_e_interaction", "id", "sse_e_interaction[].id"),
         ("sse_e_interaction", "answer_time", "sse_e_interaction[].answer_time"),
         ("zhb", "full.amount", "amount"),

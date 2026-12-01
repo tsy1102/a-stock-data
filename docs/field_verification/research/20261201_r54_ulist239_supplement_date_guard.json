@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-01 10:42:15",
+  "requested_directory_data_date": "20261130",
+  "source": "Eastmoney ulist.np (push2delay)",
+  "source_status_during_trial": "ok",
+  "attempted_stock_count": 20,
+  "response_data_dates_f297": [
+    "20261201"
+  ],
+  "matching_target_date_count": 0,
+  "trial_raw_sha256": "d943ea784d0cc484e7f23faf559611b10df1e9f5e98d16eceb97ad10b599066b",
+  "trial_meta_sha256": "1bb56fb2428ccd1649776219b2deb2bf2891364178ffcd359778a7f1711bd93b",
+  "prior_raw_sha256": "417d9e1a026ea9165cf6051c69d675a602e40057080b7c82f22f170a6f1fb685",
+  "prior_meta_sha256": "dfcd67c0d757f3aacd7ae86dfd18785f469fc0033814475615ba9d6aefcfd0c2",
+  "disposition": "reject trial payload and restore the prior 2026-11-30 capture; all f297 values date the returned snapshot 2026-12-01",
+  "samples_csv": "20261201_r54_ulist239_supplement_date_guard.csv"
+}

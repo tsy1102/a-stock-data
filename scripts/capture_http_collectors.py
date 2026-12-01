@@ -769,7 +769,9 @@ def collect_exchange(pool: list, deps: CaptureHttpDependencies) -> dict:
     return out
 
 
-def collect_em_kline_f61(pool: list, deps: CaptureHttpDependencies) -> dict:
+def collect_em_kline_f61(
+    pool: list, deps: CaptureHttpDependencies, data_date: Optional[str] = None
+) -> dict:
     """东财日K线(**push2his** 域)——f61 换手率为 CYQ 筹码分布唯一源(字典 V17.0.14)。
 
     TDX 0x0010 日K 与腾讯 ifzq 均无换手率 → 仅东财日K有。
@@ -791,6 +793,12 @@ def collect_em_kline_f61(pool: list, deps: CaptureHttpDependencies) -> dict:
     from stock_common import _quick_request
 
     KLINE_FIELDS2 = "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61"
+    end_date = "20500101"
+    if data_date is not None:
+        try:
+            end_date = datetime.strptime(data_date, "%Y%m%d").strftime("%Y%m%d")
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"data_date must be YYYYMMDD, got {data_date!r}") from exc
     out: Dict[str, Any] = {"stocks": {}}
     pause_reason: Optional[str] = None
     consecutive_disconnects = 0
@@ -810,7 +818,7 @@ def collect_em_kline_f61(pool: list, deps: CaptureHttpDependencies) -> dict:
                     "fields2": KLINE_FIELDS2,
                     "klt": "101",
                     "fqt": "0",
-                    "end": "20500101",
+                    "end": end_date,
                     "lmt": "150",
                     "ut": "b2884a393a59ad64002292a3e90d46a5",
                 },

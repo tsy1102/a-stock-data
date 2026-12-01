@@ -1,6 +1,6 @@
 # 上游仓库与兼容性复核
 
-> 复核日期：常规上游兼容性基线为 2026-10-08；项目级历史参考仓库增量复核于 2026-11-02；efinance 东财接口实现复核于 2026-11-05。仓库对应关系以生成文档 [`source_repository_map.md`](source_repository_map.md) 和逐源完整路径登记为准；本文件记录本轮确实影响依赖、采集路径或字段解释的更新结论。GitHub 项目是实现参考、客户端或传输工具时，不据此推断其拥有底层行情，也不把包装库当成独立碰撞来源。
+> 复核日期：常规上游兼容性基线为 2026-10-08；项目级历史参考仓库增量复核于 2026-12-01；efinance 东财接口实现复核于 2026-11-05。仓库对应关系以生成文档 [`source_repository_map.md`](source_repository_map.md) 和逐源完整路径登记为准；本文件记录本轮确实影响依赖、采集路径或字段解释的更新结论。GitHub 项目是实现参考、客户端或传输工具时，不据此推断其拥有底层行情，也不把包装库当成独立碰撞来源。
 
 ## 本轮相关仓库与结论
 
@@ -14,7 +14,7 @@
 | [Micro-sheep/efinance](https://github.com/Micro-sheep/efinance) | 个人维护的东财客户端实现参考；不是本项目运行时依赖，也不代表独立行情提供方或官方字段契约。 | 检查源码快照 `c8fd370a3109b2d14a121e3a32a86e9c8354b01b`：`pyproject.toml` 为 0.5.9，changelog 最新 v0.5.9（2026-07-17）；GitHub Releases 页面可见最新标签为 v0.5.5。实现覆盖 clist、ulist、stock/get、K 线、fflow、datacenter 财务/股东报表、股东明细、slist 和行情快照；Ulist `f124` 映射为更新时间戳、`f297` 映射为最新交易日。与本项目多数已用能力重叠；源码还存在 K 线 `verify=False`、未接入项目级限流的分页并发等不应照搬的策略。 | 不安装、不直接移植代码、不改变行情路由。问号结尾的字段猜测现进入元数据复核且不进默认破解目标；`f124` 正式语义仍按本项目裁决流程处理。完整接口对照见 [`efinance_eastmoney_review_20261105.md`](efinance_eastmoney_review_20261105.md)。 |
 | [FTShare-Lab/FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP) | 仅为已退役集成的历史文档参考；项目已删除运行时客户端、MCP/SDK 调用与每日采集。该仓库没有公开 MCP 服务端实现，不能验证 `market.ft.tech` 的底层数据提供方或官方接口来源。 | 15 条历史字段路径及旧响应镜像保留在注册表/本地归档，FTShare 来源身份被标为历史；不再视为当前项目运行源。 | 不安装、不调用、不采集、不作为碰撞锚；历史样本仅通过显式 `--all` / `--exploratory` 研究。以后如需替代，应直接核验并接入可公开检查的官方源接口。 |
 | [FTShare REST Gateway 接口文档](https://market.ft.tech/gateway/doc/p/pb8eizu3) | 公开 REST Gateway 的 `A股行情列表` 接口。其公开文档能支持返回字段含义与请求契约；该服务的底层数据提供方及与项目现有源的独立性仍未确认。 | 接口每日由 `ftshare_rest` 采集；官方定义的字段登记在 `field_registry.json` 并进入默认碰撞。强多日数值匹配标为 `L1-C`，与独立来源 L1/L1-U 分开，不自动定案。未文档化的观察字段不作为锚。 | 使用公开 REST 接口，不使用私有 MCP/SDK。按 `docs/verify/ftshare_rest_contract.md` 限量、限速；403/429 立即停止当前源，不重试。 |
-| [simonlin1212/a-stock-data](https://github.com/simonlin1212/a-stock-data) | 用户确认的项目早期参考仓库；不是本项目的运行时依赖或自动同步源。 | 最新 release 为 [v3.10.3](https://github.com/simonlin1212/a-stock-data/releases/tag/v3.10.3)（2026-10-30），修复 §10.3 上证 e 互动时间解析：补齐 ISO 日期、月日、纯时分和多种相对写法，统一按北京时间换算，并将无效/越界输入作为未识别时间；v3.10.2 的 `full_valuation()` 修正未找到本项目运行时代码对应项。v3.10.1 的逐笔会话复用、限范围重试和完整性标记已在此前移植；其余 K 线更新仅是文档口径。 | 本地 `_sse_e_interaction.py` 已支持“昨天”等常见相对写法，但缺 ISO/月日/纯时分、明确北京时间和越界保护。本轮补齐这些解析边界并保留不识别时整页 `RuntimeError`；输出字段、调用签名、采集路由和缓存行为不变。增加离线回归覆盖各写法、时区、跨年及错误输入。其余 v3.10.2 不需同步。 |
+| [simonlin1212/a-stock-data](https://github.com/simonlin1212/a-stock-data) | 用户确认的项目早期参考仓库；不是本项目的运行时依赖或自动同步源。 | 最新 release 为 [v3.10.4](https://github.com/simonlin1212/a-stock-data/releases/tag/v3.10.4)（2026-11-03），修复 §1.6 新浪复权因子对 ETF/LOF 的处理：此前只读恒为 1 的 `f`，现读取累计份额折算比例 `s` 和累计每份分红 `u`，前复权为 `raw / s - u`、后复权为 `(raw + u) * s`，增加 `split` / `dividend` 与 `adj_split` / `adj_dividend` 输出，并对异常口径显式报错；个股返回值不变。项目无对应函数或调用点。v3.10.3 的上证 e 互动时间修复已在此前同步；v3.10.2 的 `full_valuation()` 修正仍无本项目运行时代码对应项。 | 本轮只更新上游审查记录，不移植复权函数：本项目未调用 `sina_adjust_factor()` / `apply_adjust()`，也没有对应输出字段或依赖该函数的基金行情路径；现有腾讯前复权历史行情是另一来源和接口。若以后新增基金复权能力，再单独核对上游字段、基金类型、日期/复权口径及价格检查点后决定是否复用。 |
 
 本项目将 `axdata` 保留为客户端/接口采集键，不能将其视为独立数据提供方或独立碰撞锚。当前实际使用 TDX 短线指标和 KPH 历史涨停补充接口；其余 AxData 接口保持静态字段登记，接入前仍需核对实际提供方、字段契约、日期和限流。
 
@@ -23,7 +23,7 @@
 - [LowellLee/kpl](https://github.com/LowellLee/kpl) 与 [Rainynitesky/kaipanla-data-parser](https://github.com/Rainynitesky/kaipanla-data-parser) 是并列的 KPL 接口参考，不是 requirements 依赖，也没有项目锁定的版本号；项目自有请求/解析适配器，不做代码自动同步。
 - `easyquotation` PyPI 最新版为 0.7.7（2025-03-25）；[mpquant/Ashare](https://github.com/mpquant/Ashare) 仍是局部历史 K 线参考。两者均未作为项目运行时依赖或直接导入，不因上游文档/仓库更新而同步代码。
 - [FTShare-Lab/FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP) 对应的私有 MCP 集成已退役；不安装、不调用、不采集，也不作为碰撞锚。
-- 项目早期参考仓库 [simonlin1212/a-stock-data](https://github.com/simonlin1212/a-stock-data) 当前最新仍为 v3.10.3；其 SSE 时间解析已在上一轮同步，v3.10.2 估值修复仍无本项目运行时代码对应项。
+- 项目早期参考仓库 [simonlin1212/a-stock-data](https://github.com/simonlin1212/a-stock-data) 当前最新为 v3.10.4；基金复权修复无本项目对应调用点，暂不移植。其 SSE 时间解析已在上一轮同步，v3.10.2 估值修复仍无本项目运行时代码对应项。
 - 其余源的仓库关系、关系类型与确认状态继续以生成的 [`source_repository_map.md`](source_repository_map.md) 为准。本轮不编辑生成文件，也不把未确认关系扩大为“代码来源确认”。
 
 ## 依赖与维护规则

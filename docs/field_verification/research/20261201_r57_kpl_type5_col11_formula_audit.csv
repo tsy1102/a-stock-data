@@ -1,0 +1,11 @@
+﻿candidate,n,exact_0_01,within_0_05,within_0_5,median_abs_error,pearson
+main_net / amount,60,0,0,0,6.426379,0.163994
+big_order_net / amount,60,0,0,0,7.289565,0.298002
+main_net / gross(main_buy+sell),60,0,1,8,3.676696,0.483483
+big_order_net / gross(main_buy+sell),60,0,0,3,3.596879,0.456170
+turnover amount / circulation_value,60,0,0,1,4.669977,0.581279
+turnover amount / total_value,60,0,0,0,5.233926,0.521453
+main_net / circulation_value,60,0,0,0,7.790901,0.430732
+main_net / total_value,60,0,0,0,7.795308,0.380090
+big_order_net / circulation_value,60,0,0,0,7.801138,0.460089
+big_order_net / total_value,60,0,0,0,7.803429,0.433949

@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "round": 58,
+  "reviewed_on": "2026-12-01",
+  "retention_start": "2026-10-15",
+  "retained_date_directories": 42,
+  "reports_batches_found": 26,
+  "reports_batches_eligible": 26,
+  "reports_batches_invalid": [],
+  "reports_records_scanned": 10301,
+  "candidate_path_count": 39,
+  "candidate_key_occurrences": 0,
+  "candidate_exact_string_value_occurrences": 0,
+  "registry_reports_baseline_before": 101,
+  "registry_reports_baseline_after_scope_fix": 62,
+  "removed_reports_baseline_tokens": [
+    "ACCUM_AMOUNT",
+    "BUY_RATIO",
+    "BUY_SEAT",
+    "CHANGE_TYPE",
+    "DEAL_AMOUNT_RATIO",
+    "DEAL_NET_RATIO",
+    "EXPLAIN",
+    "FIN_BALANCE_GR",
+    "FREE_MARKET_CAP",
+    "NET_BS_AMT",
+    "RQJMG",
+    "RQYL",
+    "RZJME",
+    "RZRQYECZ",
+    "RZYEZB",
+    "SELL_RATIO",
+    "SELL_SEAT",
+    "TRADE_MARKET",
+    "adjunctSize",
+    "adjunctType",
+    "adjunctUrl",
+    "amount",
+    "analyse",
+    "analyse_title",
+    "announcementType",
+    "audio_url",
+    "brief",
+    "hot_rank_chg",
+    "level",
+    "orgId",
+    "reading_num",
+    "secName",
+    "share_num",
+    "shortTitle",
+    "stock_list",
+    "subject_name",
+    "subjects",
+    "topic",
+    "tshare"
+  ],
+  "added_reports_baseline_tokens": [],
+  "other_source_baseline_deltas": {},
+  "other_source_raw_observations": {
+    "ACCUM_AMOUNT": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].ACCUM_AMOUNT",
+          "$.dragon_tiger_today[10].ACCUM_AMOUNT",
+          "$.dragon_tiger_today[11].ACCUM_AMOUNT"
+        ]
+      }
+    },
+    "BUY_RATIO": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].BUY_RATIO",
+          "$.dragon_tiger_today[10].BUY_RATIO",
+          "$.dragon_tiger_today[11].BUY_RATIO"
+        ]
+      }
+    },
+    "BUY_SEAT": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].BUY_SEAT",
+          "$.dragon_tiger_today[10].BUY_SEAT",
+          "$.dragon_tiger_today[11].BUY_SEAT"
+        ]
+      }
+    },
+    "CHANGE_TYPE": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].CHANGE_TYPE",
+          "$.dragon_tiger_today[10].CHANGE_TYPE",
+          "$.dragon_tiger_today[11].CHANGE_TYPE"
+        ]
+      }
+    },
+    "DEAL_AMOUNT_RATIO": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].DEAL_AMOUNT_RATIO",
+          "$.dragon_tiger_today[10].DEAL_AMOUNT_RATIO",
+          "$.dragon_tiger_today[11].DEAL_AMOUNT_RATIO"
+        ]
+      }
+    },
+    "DEAL_NET_RATIO": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].DEAL_NET_RATIO",
+          "$.dragon_tiger_today[10].DEAL_NET_RATIO",
+          "$.dragon_tiger_today[11].DEAL_NET_RATIO"
+        ]
+      }
+    },
+    "EXPLAIN": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].EXPLAIN",
+          "$.dragon_tiger_today[10].EXPLAIN",
+          "$.dragon_tiger_today[11].EXPLAIN"
+        ]
+      }
+    },
+    "FREE_MARKET_CAP": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].FREE_MARKET_CAP",
+          "$.dragon_tiger_today[10].FREE_MARKET_CAP",
+          "$.dragon_tiger_today[11].FREE_MARKET_CAP"
+        ]
+      }
+    },
+    "NET_BS_AMT": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].NET_BS_AMT",
+          "$.dragon_tiger_today[10].NET_BS_AMT",
+          "$.dragon_tiger_today[11].NET_BS_AMT"
+        ]
+      }
+    },
+    "SELL_RATIO": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].SELL_RATIO",
+          "$.dragon_tiger_today[10].SELL_RATIO",
+          "$.dragon_tiger_today[11].SELL_RATIO"
+        ]
+      }
+    },
+    "SELL_SEAT": {
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].SELL_SEAT",
+          "$.dragon_tiger_today[10].SELL_SEAT",
+          "$.dragon_tiger_today[11].SELL_SEAT"
+        ]
+      }
+    },
+    "TRADE_MARKET": {
+      "raw_event_dc.json": {
+        "key_occurrences": 17525,
+        "date_directories": [
+          "20261016",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.convertible_bonds[0].TRADE_MARKET",
+          "$.convertible_bonds[100].TRADE_MARKET",
+          "$.convertible_bonds[101].TRADE_MARKET"
+        ]
+      },
+      "raw_market_sources.json": {
+        "key_occurrences": 50,
+        "date_directories": [
+          "20261127"
+        ],
+        "path_examples": [
+          "$.dragon_tiger_today[0].TRADE_MARKET",
+          "$.dragon_tiger_today[10].TRADE_MARKET",
+          "$.dragon_tiger_today[11].TRADE_MARKET"
+        ]
+      }
+    },
+    "amount": {
+      "raw_eltdx.json": {
+        "key_occurrences": 7587,
+        "date_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.global_helpers.market_stat_880005.bars[0].amount",
+          "$.global_helpers.realtime_rank.rows[0].amount",
+          "$.global_helpers.realtime_rank.rows[0].raw.amount"
+        ]
+      },
+      "raw_kpl.json": {
+        "key_occurrences": 2073,
+        "date_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.stocks.000017.amount",
+          "$.stocks.000021.amount",
+          "$.stocks.000026.amount"
+        ]
+      },
+      "raw_market_sources.json": {
+        "key_occurrences": 2600,
+        "date_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.kph_limit_ladder[0].amount",
+          "$.kph_limit_ladder[100].amount",
+          "$.kph_limit_ladder[101].amount"
+        ]
+      },
+      "raw_push2ex.json": {
+        "key_occurrences": 2467,
+        "date_directories": [
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261127"
+        ],
+        "path_examples": [
+          "$.limit_broken_pool[0].amount",
+          "$.limit_broken_pool[10].amount",
+          "$.limit_broken_pool[11].amount"
+        ]
+      },
+      "raw_tdx.json": {
+        "key_occurrences": 518,
+        "date_directories": [
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.stocks.000007.quote_raw.amount",
+          "$.stocks.000011.quote_raw.amount",
+          "$.stocks.000037.quote_raw.amount"
+        ]
+      },
+      "raw_zhb.json": {
+        "key_occurrences": 1160,
+        "date_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261113",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261120",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.stocks.000007.full.amount",
+          "$.stocks.000007.stat2.amount",
+          "$.stocks.000011.full.amount"
+        ]
+      }
+    },
+    "level": {
+      "raw_cls.json": {
+        "key_occurrences": 1300,
+        "date_directories": [
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.telegraph[0].level",
+          "$.telegraph[10].level",
+          "$.telegraph[11].level"
+        ]
+      }
+    },
+    "reading_num": {
+      "raw_cls.json": {
+        "key_occurrences": 1300,
+        "date_directories": [
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.telegraph[0].reading_num",
+          "$.telegraph[10].reading_num",
+          "$.telegraph[11].reading_num"
+        ]
+      }
+    },
+    "stock_list": {
+      "raw_cls.json": {
+        "key_occurrences": 1300,
+        "date_directories": [
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.telegraph[0].stock_list",
+          "$.telegraph[10].stock_list",
+          "$.telegraph[11].stock_list"
+        ]
+      }
+    },
+    "subjects": {
+      "raw_cls.json": {
+        "key_occurrences": 1300,
+        "date_directories": [
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130"
+        ],
+        "path_examples": [
+          "$.telegraph[0].subjects",
+          "$.telegraph[10].subjects",
+          "$.telegraph[11].subjects"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "This is a source/path identity audit, not a semantic or value-date adjudication.",
+    "All raw_reports archives were scanned only from MIN_CAPTURE_DATE and only when meta.data_date matched the directory and meta.sources.reports.ok was true.",
+    "No reports:: candidate token occurred as an object key or exact string value in the eligible raw_reports records.",
+    "Other-source same-name occurrences are recorded as path observations only; they do not create aliases, mappings, or semantic transfers."
+  ]
+}

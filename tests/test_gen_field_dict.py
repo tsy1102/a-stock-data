@@ -395,3 +395,43 @@ def test_aggregate_review_omits_retired_source_fields():
 
     assert "active-source" in rendered
     assert "retired-source" not in rendered
+
+
+def test_aggregate_review_omits_adjudicated_non_field_paths():
+    registry = {
+        "source_fields": [
+            {
+                "source": "reports",
+                "code": "ACCUM_AMOUNT",
+                "canonical": "",
+                "meaning": "",
+                "unit": "",
+                "status": "disproved",
+                "status_resolution": "not_field_schema_token",
+            },
+            {
+                "source": "reports",
+                "code": "brief",
+                "canonical": "",
+                "meaning": "",
+                "unit": "",
+                "status": "disproved",
+                "status_resolution": "not_field_schema_token",
+            },
+            {
+                "source": "cls",
+                "code": "brief",
+                "canonical": "cls_brief",
+                "meaning": "财联社快讯摘要",
+                "unit": "文本",
+                "status": "verified",
+            },
+        ],
+    }
+
+    rendered = render_field_aggregate_review(registry)
+
+    assert "ACCUM_AMOUNT" not in rendered
+    assert "reports" not in rendered
+    assert "财联社快讯摘要" not in rendered
+    assert "聚合歧义 0 个 code" in rendered

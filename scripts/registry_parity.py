@@ -55,6 +55,24 @@ import apply_collision_adjudications as aca
 import capture_retention
 
 
+def _compatibility_projection_issues(registry: dict, source_records: list[dict]) -> list[str]:
+    """Check that aggregate fields represent only adjudicated field identities."""
+    expected_fields = fra.build_aggregate_fields(source_records)
+
+    def source_map(fields: list[dict]) -> dict[str, set[str]]:
+        result: dict[str, set[str]] = {}
+        for row in fields:
+            result[row["code"]] = set(row.get("sources", []))
+        return result
+
+    issues = []
+    if source_map(registry.get("fields", [])) != source_map(expected_fields):
+        issues.append("fields 与 source_fields 的有效字段来源投影不一致")
+    if registry.get("fields") != expected_fields:
+        issues.append("fields 聚合定义、状态或歧义标记与 source_fields 重建结果不一致")
+    return issues
+
+
 def _normalize_matrix_source(source: str) -> str:
     """Return the display-family name used by the field-matrix projection."""
     return "TDX-eltdx" if source == "TDX-eltdx(适配层)" else source
@@ -91,7 +109,6 @@ def main(argv=None):
     # registry 视图（原生 token）：code -> set(sources)
     try:
         source_records = fra.source_field_records(reg)
-        reg_field_sources = fra.field_source_map(reg)
     except (KeyError, TypeError, ValueError) as exc:
         print(f"parity[native]: FAIL — source_fields 无效: {exc}")
         return 1
@@ -272,12 +289,10 @@ def main(argv=None):
     for warning in pair_warnings:
         print(f"  native WARN: {warning}")
 
-    aggregate_sources = {}
-    for record in reg.get("fields", []):
-        aggregate_sources.setdefault(record["code"], set()).update(record.get("sources", []))
-    if aggregate_sources != reg_field_sources:
-        problems.append("fields 兼容聚合视图与 source_fields 投影不一致")
-        print("  projection FAIL: fields 与 source_fields 不一致")
+    projection_issues = _compatibility_projection_issues(reg, source_records)
+    if projection_issues:
+        problems.extend(projection_issues)
+        print("  projection FAIL: fields 与 source_fields 的有效字段投影不一致")
     else:
         print("  projection PASS: fields 聚合视图与 source_fields 一致")
     expected_aggregates = fra.build_aggregate_fields(source_records)
@@ -341,12 +356,16 @@ def _validated_non_field_schema_pairs(
             # Historical baseline membership preserves parity; these existing
             # retired-path records predate the stricter audit-evidence contract.
             continue
-        if resolution in {
-            "retired_legacy_path",
-            "collector_output_container",
-            "project_derived_capture_output",
-            "mixed_source_capture_passthrough",
-        } or (resolution == "not_field_schema_token" and pair in expected_pairs):
+        if (
+            resolution
+            in {
+                "retired_legacy_path",
+                "collector_output_container",
+                "project_derived_capture_output",
+                "mixed_source_capture_passthrough",
+            }
+            or resolution == "not_field_schema_token"
+        ):
             evidence = row.get("adjudication_evidence")
             evidence_files = evidence.get("evidence_files") if isinstance(evidence, dict) else None
             if (
@@ -375,7 +394,7 @@ def _validated_non_field_schema_pairs(
                             "混合来源回退路径"
                             if resolution == "mixed_source_capture_passthrough"
                             else (
-                                "基线内非字段 token"
+                                "非字段 token"
                                 if resolution == "not_field_schema_token"
                                 else "基线外退役路径"
                             )

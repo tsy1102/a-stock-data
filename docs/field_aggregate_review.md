@@ -4,99 +4,9 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 231 个 code；聚合定义不完整 120 个 code；疑似合并文本 941 条逐源记录。
+> 聚合歧义 186 个 code；聚合定义不完整 115 个 code；疑似合并文本 752 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
-
-### `ACCUM_AMOUNT` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `ACCUM_AMOUNT` | ACCUM_AMOUNT | 累计成交额 | — | `unverified` |
-| 市场源(market_sources) · `ACCUM_AMOUNT` | dragon_tiger_today[].ACCUM_AMOUNT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].ACCUM_AMOUNT`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `BILLBOARD_BUY_AMT` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `BILLBOARD_BUY_AMT` | BILLBOARD_BUY_AMT / SELL_AMT | 买入/卖出资 | 元 | `verified` |
-| 市场源(market_sources) · `BILLBOARD_BUY_AMT` | dragon_tiger_today[].BILLBOARD_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_BUY_AMT`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `BILLBOARD_NET_AMT` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `BILLBOARD_NET_AMT` | BILLBOARD_NET_AMT | 龙虎榜净买额 | 元 | `verified` |
-| 市场源(market_sources) · `BILLBOARD_NET_AMT` | dragon_tiger_today[].BILLBOARD_NET_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_NET_AMT`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `BUY_RATIO` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `BUY_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | — | `unverified` |
-| 市场源(market_sources) · `BUY_RATIO` | dragon_tiger_today[].BUY_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `BUY_SEAT` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `BUY_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | — | `unverified` |
-| 市场源(market_sources) · `BUY_SEAT` | dragon_tiger_today[].BUY_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `CHANGE_RATE` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `CHANGE_RATE` | CLOSE_PRICE / CHANGE_RATE | 收盘价 / 涨跌幅 | 元/% | `verified` |
-| 市场源(market_sources) · `CHANGE_RATE` | dragon_tiger_today[].CHANGE_RATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_RATE`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `CHANGE_TYPE` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `CHANGE_TYPE` | CHANGE_TYPE | 异动类型代码 | — | `unverified` |
-| 市场源(market_sources) · `CHANGE_TYPE` | dragon_tiger_today[].CHANGE_TYPE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_TYPE`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `CLOSE_PRICE` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `CLOSE_PRICE` | — | — | — | `verified` |
-| 市场源(market_sources) · `CLOSE_PRICE` | dragon_tiger_today[].CLOSE_PRICE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CLOSE_PRICE`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `DEAL_AMOUNT_RATIO` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `DEAL_AMOUNT_RATIO` | DEAL_AMOUNT_RATIO | 成交额占比 | — | `unverified` |
-| 市场源(market_sources) · `DEAL_AMOUNT_RATIO` | dragon_tiger_today[].DEAL_AMOUNT_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_AMOUNT_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `DEAL_NET_RATIO` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `DEAL_NET_RATIO` | DEAL_NET_RATIO | 净额占比 | — | `unverified` |
-| 市场源(market_sources) · `DEAL_NET_RATIO` | dragon_tiger_today[].DEAL_NET_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_NET_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `DTJS` — incomplete
 
@@ -107,51 +17,6 @@
 | 市场源(market_sources) · `DTJS` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。 | 只 | `verified` |
 | 开盘啦(kpl) · `DTJS` | — | — | — | `unverified` |
 
-### `Date` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `Date` | — | 日期键本身有效，但该旧 registry 身份未限定接口或父对象，无法唯一指向 K 线日、股本记录日、统计数据日或公式结果日。只退役裸路径身份；精确日期含义保存在接口级契约中。 | — | `disproved` |
-| 开盘啦(kpl) · `Date` | — | — | — | `unverified` |
-
-### `EXPLAIN` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `EXPLAIN` | EXPLAIN | 待破解 | — | `unverified` |
-| 市场源(market_sources) · `EXPLAIN` | dragon_tiger_today[].EXPLAIN | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLAIN`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `EXPLANATION` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `EXPLANATION` | EXPLANATION | 上榜原因 | - | `verified` |
-| 市场源(market_sources) · `EXPLANATION` | dragon_tiger_today[].EXPLANATION | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLANATION`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `FREE_MARKET_CAP` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `FREE_MARKET_CAP` | FREE_MARKET_CAP | 流通市值 | — | `unverified` |
-| 市场源(market_sources) · `FREE_MARKET_CAP` | dragon_tiger_today[].FREE_MARKET_CAP | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].FREE_MARKET_CAP`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `NET_BS_AMT` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `NET_BS_AMT` | NET_BS_AMT | 净买卖额 | — | `unverified` |
-| 市场源(market_sources) · `NET_BS_AMT` | dragon_tiger_today[].NET_BS_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].NET_BS_AMT`。旧身份不承担字段语义。 | — | `disproved` |
-
 ### `Name` — incomplete
 
 聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
@@ -161,42 +26,6 @@
 | TDX(双命名源) · `Name` | Name | 证券名称 | — | `verified` |
 | 开盘啦(kpl) · `Name` | — | — | — | `unverified` |
 
-### `SECURITY_CODE` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `SECURITY_CODE` | SECURITY_CODE / SECURITY_NAME_ABBR | 代码 / 名称 | - | `verified` |
-| 市场源(market_sources) · `SECURITY_CODE` | dragon_tiger_today[].SECURITY_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_CODE`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `SECURITY_NAME_ABBR` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `SECURITY_NAME_ABBR` | SECURITY_CODE / SECURITY_NAME_ABBR | 代码 / 名称 | - | `verified` |
-| 市场源(market_sources) · `SECURITY_NAME_ABBR` | dragon_tiger_today[].SECURITY_NAME_ABBR | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_NAME_ABBR`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `SELL_RATIO` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `SELL_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | — | `unverified` |
-| 市场源(market_sources) · `SELL_RATIO` | dragon_tiger_today[].SELL_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_RATIO`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `SELL_SEAT` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `SELL_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | — | `unverified` |
-| 市场源(market_sources) · `SELL_SEAT` | dragon_tiger_today[].SELL_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT`。旧身份不承担字段语义。 | — | `disproved` |
-
 ### `SZJS` — incomplete
 
 聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
@@ -205,33 +34,6 @@
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `SZJS` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | 只 | `verified` |
 | 开盘啦(kpl) · `SZJS` | — | — | — | `unverified` |
-
-### `TRADE_DATE` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `TRADE_DATE` | TRADE_DATE | 交易日期 | — | `verified` |
-| 市场源(market_sources) · `TRADE_DATE` | dragon_tiger_today[].TRADE_DATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_DATE`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `TRADE_MARKET` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `TRADE_MARKET` | TRADE_MARKET | 待破解 | — | `unverified` |
-| 市场源(market_sources) · `TRADE_MARKET` | dragon_tiger_today[].TRADE_MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET`。旧身份不承担字段语义。 | — | `disproved` |
-
-### `TURNOVERRATE` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `TURNOVERRATE` | TURNOVERRATE | 换手率% | % | `verified` |
-| 市场源(market_sources) · `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | — | `disproved` |
 
 ### `XDJS` — incomplete
 
@@ -672,37 +474,33 @@
 
 ### `amount` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `amount` | amount | 成交额 | 元 | `verified` |
 | TDX-eltdx(适配层) · `amount` | amount | 实时行情快照截至该时点的累计成交额；收盘样本与同一数据日 K 线成交额一致。 | 元 | `verified` |
 | ZHB-tdxstat2 · `amount` | amount | T日总成交额 | 万元 | `verified` |
-| reports · `amount` | amount | 成交额 | — | `verified` |
-| 东财-datacenter(英文键) · `amount` | block_trade.amount | 旧未限定短路径已退役。get_block_trade 的成交金额输出，单位元。 完整路径：block_trade.amount。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 东财-push2ex · `amount` | amount | 成交额 | 元 | `verified` |
 | 市场源(market_sources) · `amount` | amount | 成交额 | — | `verified` |
 | 开盘啦(kpl) · `amount` | amount | 成交额 | 元 | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | 元 | `verified` |
 
-### `amount_1d` — ambiguous
+### `amount_1d` — incomplete
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| TDX(双命名源) · `amount_1d` | amount_1d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.amount_1d，20/20 同股值与 ZHB stat2.amount_1d 和合并对象 full.amount_1d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | — | `disproved` |
 | ZHB-tdxstat2 · `amount_1d` | amount_1d | 前一交易日总成交额 | 万元 | `verified` |
 | 同花顺-fuyao · `amount_1d` | — | — | — | `unverified` |
 
-### `amount_2d` — ambiguous
+### `amount_2d` — incomplete
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| TDX(双命名源) · `amount_2d` | amount_2d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.amount_2d，20/20 同股值与 ZHB stat2.amount_2d 和合并对象 full.amount_2d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | — | `disproved` |
 | ZHB-tdxstat2 · `amount_2d` | amount_2d | 前第二交易日总成交额 | 万元 | `verified` |
 | 同花顺-fuyao · `amount_2d` | — | — | — | `unverified` |
 
@@ -781,15 +579,6 @@
 | 市场源(market_sources) · `bl` | kpl_market_total_turnover_change_pct | KPL MoodNumCount 原始键 list.bl 表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。本记录的 capture_evidence 将该源字段唯一定位到 raw_market_sources.json 的 kpl_up_down.__raw_response__.list.bl；它与规范化路径 kpl_up_down.broken_ratio 是同一响应叶值，不是另一指标。定义限于本项目当前适配器 VerSion=5.23.0.4 / apiv=w44，不外推其他版本。 | %（百分数） | `verified` |
 | 开盘啦(kpl) · `bl` | — | — | — | `unverified` |
 
-### `brief` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `brief` | brief | 摘要 | — | `verified` |
-| 财联社(cls) · `brief` | title / brief | 标题 / 摘要 | — | `verified` |
-
 ### `change` — ambiguous
 
 聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
@@ -812,24 +601,6 @@
 | 东财-push2ex · `change_pct` | change_pct | 当日涨跌幅（百分比）；接口原始值保留比 KPL col_22 更多的小数位，三个有效日期 271 组对照均在 0.02 个百分点内，按两位小数四舍五入后相等。 | % | `verified` |
 | 市场源(market_sources) · `change_pct` | change_pct | 涨跌幅 | — | `verified` |
 | 开盘啦(kpl) · `change_pct` | change_pct | 涨跌幅% | % | `unverified` |
-
-### `change_pct_1d` — ambiguous
-
-聚合问题：meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `change_pct_1d` | change_pct_1d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.change_pct_1d，20/20 同股值与 ZHB stat.change_pct_1d 和合并对象 full.change_pct_1d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | — | `disproved` |
-| ZHB-tdxstat · `change_pct_1d` | change_pct_1d | T-1 日涨跌幅 | % | `verified` |
-
-### `change_pct_2d` — ambiguous
-
-聚合问题：meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `change_pct_2d` | change_pct_2d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.change_pct_2d，20/20 同股值与 ZHB stat.change_pct_2d 和合并对象 full.change_pct_2d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | — | `disproved` |
-| ZHB-tdxstat · `change_pct_2d` | change_pct_2d | T-2 日涨跌幅 | % | `verified` |
 
 ### `change_rate` — ambiguous
 
@@ -857,7 +628,6 @@
 |:--|:--|:--|:--|:--|
 | FTShare REST · `close` | close | 收盘价/最新价 | 元/股 | `verified` |
 | TDX-eltdx(适配层) · `close` | close | 日K收盘价 | 元 | `verified` |
-| 东财-datacenter(英文键) · `close` | block_trade.close | 旧未限定短路径已退役。get_block_trade 的对应证券收盘价输出。 完整路径：block_trade.close。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 东财-热榜(em_hot) · `close` | close / zhangdie | 收盘价 / 涨跌额 | — | `verified` |
 | 新浪(扩展API) · `close` | — | — | — | `unverified` |
 
@@ -868,7 +638,6 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `code` | code | 股票代码 | 6位字符串 | `verified` |
-| TDX-eltdx(适配层) · `code` | shortline.code | 已退役的未限定旧路径身份 | — | `disproved` |
 | ZHB-tdxstat · `code` | code | 代码 | - | `verified` |
 | ZHB-tdxstat2 · `code` | code | 代码 | - | `verified` |
 | ZHB-tipinfo · `code` | code | 股票代码 | 6位字符串 | `verified` |
@@ -915,7 +684,6 @@
 | TDX(双命名源) · `date` | event_date | TDX XDXR（0x000f）权息/股本变迁事件日期；不是采集日期。现有契约未进一步区分公告日、股权登记日或除权除息日。 | - | `verified` |
 | ZHB-tdxstat · `date` | date | 统计日期 | - | `verified` |
 | ZHB-tdxstat2 · `date` | date | 统计日期 | - | `verified` |
-| 东财-datacenter(英文键) · `date` | date_legacy_flat_alias | 旧未限定短路径已退役。旧扁平日期短名混合交易日、持仓日、解禁事件日、股东报告截止日和旧分红事件日；不再作为单一字段身份。 完整路径：margin_trading.date; northbound_hold.date; lockup_expiry.date; block_trade.date; holder_fetch_em.date; EX_DIVIDEND_DATE。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 同花顺-fuyao · `date` | — | — | — | `unverified` |
 | 央视网(新闻联播) · `date` | cctv_news_broadcast_edition_date | 央视网《新闻联播》按日栏目页所对应的节目期次日期。它不表示单条新闻的事件日、单条报道的独立发布时间或本次采集日。 | YYYY-MM-DD | `verified` |
 | 巨潮(cninfo) · `date` | announcement_publish_date | 巨潮公告发布日期；项目将官方 announcementTime 毫秒时间戳按本地时区转换为 YYYY-MM-DD。不是采集目录日期。 | — | `verified` |
@@ -959,15 +727,6 @@
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | — | `verified` |
 | 开盘啦(kpl) · `errcode` | — | — | — | `unverified` |
-
-### `exchange` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `exchange` | shortline.exchange | 已退役的未限定旧路径身份 | — | `disproved` |
-| 同花顺-fuyao · `exchange` | — | — | — | `unverified` |
 
 ### `f1` — incomplete
 
@@ -2524,15 +2283,6 @@
 | 东财-push2ex · `first_limit_time` | limit_pool_first_seal_time | 东财涨停股池个股当日首次封板时间；项目原值为 HHMMSS 数字字符串，左补零后格式化为页面显示的 HH:MM:SS。 | HHMMSS | `verified` |
 | 同花顺-fuyao · `first_limit_time` | first_limit_time | 首次与最后跌停时间，上海时区 `HH:mm`。 | HH:mm | `verified` |
 
-### `fund` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-push2ex · `fund` | fund | 封单额 | 元 | `verified` |
-| 同花顺-fuyao · `fund` | — | — | — | `disproved` |
-
 ### `high` — ambiguous
 
 聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
@@ -2543,15 +2293,6 @@
 | TDX(双命名源) · `high` | high | 最高价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `high` | high | 日K最高价 | 元 | `verified` |
 | 同花顺-fuyao · `high` | — | — | — | `unverified` |
-
-### `high_price` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `high_price` | high_price | 最高价 | — | `verified` |
-| 同花顺-fuyao · `high_price` | snapshot.high_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.high_price。官方接口将 high_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | `disproved` |
 
 ### `hot_rank` — incomplete
 
@@ -2570,16 +2311,6 @@
 |:--|:--|:--|:--|:--|
 | 开盘红 · `industry_id` | industry_id | 行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码 | — | `verified` |
 | 开盘红(Levistock适配) · `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | — | `verified` |
-
-### `int` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `int` | — | — | — | `disproved` |
-| ZHB-tdxstat · `int` | — | — | — | `disproved` |
-| 财联社(cls) · `int` | — | — | — | `unverified` |
 
 ### `ipo_date` — ambiguous
 
@@ -2620,22 +2351,12 @@
 
 ### `last_price` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `last_price` | last_price | 最新价或最新值（AxData TDX 实时快照模型语义；不表示当前项目采集路径） | — | `verified` |
 | TDX-eltdx(适配层) · `last_price` | last_price | 最新价 / 现价 | — | `verified` |
-| 同花顺-fuyao · `last_price` | snapshot.last_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.last_price。官方接口将 last_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | `disproved` |
-
-### `level` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `level` | level | 待破解 | — | `unverified` |
-| 财联社(cls) · `level` | cls_telegraph_display_level_code | 财联社电报记录的网页展示等级代码。当前官方电报页对 A、B 使用红色文本，对 A 额外加粗；其他值走默认文本样式。官方页面脚本没有给出完整代码全集、代码业务名称、重要性排序或分类判定规则。 | 代码 | `verified` |
 
 ### `limit_count` — ambiguous
 
@@ -2647,24 +2368,6 @@
 | 市场源(market_sources) · `limit_count` | limit_count | 连板数 | — | `verified` |
 | 开盘红 · `limit_count` | limit_count | 连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致 | 板 | `verified` |
 | 开盘红(Levistock适配) · `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | 板 | `verified` |
-
-### `limit_down` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `limit_down` | tdx_get_quote_full.limit_down | 项目行情包装层按昨收和证券价格限制规则计算的跌停价（元）；可能在缺值时再由其他行情回退补充，不是 TDX wire 字段。 | 元 | `disproved` |
-| 新浪(扩展API) · `limit_down` | limit_up / limit_down | 涨跌停价 | — | `unverified` |
-
-### `limit_down_price` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `limit_down_price` | tdx_get_quote_full.limit_down_price | Tencent 行情槽位包装出的跌停价（元）；不是 TDX 原始响应字段。官方 TQ DTPrice 是另一接口的独立契约路径。 | 元 | `disproved` |
-| TDX-eltdx(适配层) · `limit_down_price` | limit_down_price | 跌停价 | — | `verified` |
 
 ### `limit_tag` — ambiguous
 
@@ -2685,15 +2388,6 @@
 | 开盘红 · `limit_time` | limit_time | 涨停时间；与 KPL zt_time 370 组、8 个交易日逐值一致 | Unix 秒 | `verified` |
 | 开盘红(Levistock适配) · `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | Unix 秒 | `verified` |
 
-### `limit_up` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `limit_up` | tdx_get_quote_full.limit_up | 项目行情包装层按昨收和证券价格限制规则计算的涨停价（元）；可能在缺值时再由其他行情回退补充，不是 TDX wire 字段。 | 元 | `disproved` |
-| 新浪(扩展API) · `limit_up` | limit_up / limit_down | 涨跌停价 | — | `unverified` |
-
 ### `limit_up_count` — incomplete
 
 聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
@@ -2702,25 +2396,6 @@
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `limit_up_count` | limit_up_count | Helper 返回的目标交易日内，本次请求股票池中已封涨停且关联该题材的股票数；不含仅触板股票，也不是全市场计数。 | 只 | `verified` |
 | 开盘啦(kpl) · `limit_up_count` | — | — | — | `unverified` |
-
-### `list` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 同花顺-fuyao · `list` | — | — | — | `disproved` |
-| 开盘啦(kpl) · `list` | — | — | — | `unverified` |
-| 财联社(cls) · `list` | — | — | — | `unverified` |
-
-### `locked_amount` — ambiguous
-
-聚合问题：canonical_incomplete；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `locked_amount` | — | TDX(双命名源) 的旧错误来源身份；项目已验证的 locked_amount 属于 TDX-eltdx(适配层) 的不同来源/完整路径，不移植到此身份。 | — | `disproved` |
-| TDX-eltdx(适配层) · `locked_amount` | locked_amount | 买一档挂单金额；按 bid1 × bid_vol1 × 100 计算，不等同涨停总封单金额 | 元 | `verified` |
 
 ### `low` — ambiguous
 
@@ -2732,15 +2407,6 @@
 | TDX(双命名源) · `low` | low | 最低价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `low` | low | 日K最低价 | 元 | `verified` |
 | 同花顺-fuyao · `low` | — | — | — | `unverified` |
-
-### `low_price` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `low_price` | low_price | 最低价 | — | `verified` |
-| 同花顺-fuyao · `low_price` | snapshot.low_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.low_price。官方接口将 low_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | `disproved` |
 
 ### `main_buy` — ambiguous
 
@@ -2782,7 +2448,7 @@
 
 ### `market` — ambiguous
 
-聚合问题：meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
@@ -2791,17 +2457,15 @@
 | ZHB-tdxstat2 · `market` | market | 市场 | - | `verified` |
 | reports · `market` | market | 交易所 | — | `verified` |
 | 东财-热榜(em_hot) · `market` | market | 市场 | — | `verified` |
-| 同花顺-fuyao · `market` | market | Fuyao 采集器保存市场级结果的顶层对象容器，包含基准、涨跌停池和异动等独立输出路径；不是单一市场业务指标。各子路径按对应采集单元维护。 | — | `disproved` |
 | 市场源(market_sources) · `market` | market | 市场 | — | `verified` |
 
 ### `market_cap` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `market_cap` | market_cap | 总市值 | 元 | `verified` |
-| 东财-datacenter(英文键) · `market_cap` | northbound_hold.market_cap | 旧未限定短路径已退役。完整北向持股市值路径已按来源契约核验。 完整路径：northbound_hold.market_cap。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 开盘红 · `market_cap` | float_market_value | 流通市值；与 KPL 实际流通字段 369/370 逐值一致；1 组相差约 0.8025%，不按舍入等价处理 | 元 | `verified` |
 
 ### `max_seal` — incomplete
@@ -2820,7 +2484,6 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `name` | name | 证券名称 | — | `verified` |
-| TDX(双命名源) · `name` | tdx_get_quote_full.name | 统一行情包装层中的证券名称字段；TDX 快照 SecurityQuote 不含名称，当前包装值来自回退上下文。raw_eltdx 中的 name 是 global_helpers.realtime_rank.rows[].name 的另一来源/完整路径。 | — | `disproved` |
 | TDX-eltdx(适配层) · `name` | name | 实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name | — | `verified` |
 | 东财-push2ex · `name` | stock_name | 东财涨停股池记录对应的证券简称，对应东方财富官方页面“名称”列。 | — | `verified` |
 | 东财-热榜(em_hot) · `name` | — | — | — | `verified` |
@@ -2837,15 +2500,6 @@
 |:--|:--|:--|:--|:--|
 | 开盘红 · `net_inflow` | main_inflow | 主力净流入；与 KPL main_inflow 370 组、8 个交易日逐值一致 | 元 | `verified` |
 | 开盘红(Levistock适配) · `net_inflow` | net_inflow / market_cap | 待破解 | — | `unverified` |
-
-### `net_profit` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `net_profit` | finance_info.jinglirun | 旧统一层别名，不是独立 TDX 原始路径；当前原始路径为 finance_info.jinglirun | — | `disproved` |
-| 同花顺-fuyao · `net_profit` | net_profit | 合并净利润（含少数股东损益） | 原币元 | `verified` |
 
 ### `open` — ambiguous
 
@@ -2868,15 +2522,6 @@
 | TDX(双命名源) · `open_amount` | open_amount | 个股集合竞价成交金额快照值 | 元 | `verified` |
 | TDX-eltdx(适配层) · `open_amount` | open_amount | 开盘金额 | 元 | `verified` |
 
-### `open_price` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `open_price` | open_price | 今开价 | — | `verified` |
-| 同花顺-fuyao · `open_price` | snapshot.open_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.open_price。官方接口将 open_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | 元 | `disproved` |
-
 ### `open_time` — ambiguous
 
 聚合问题：canonical_incomplete；meaning_differs；聚合状态：`conflict`。
@@ -2885,15 +2530,6 @@
 |:--|:--|:--|:--|:--|
 | 开盘红 · `open_time` | — | 开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验 | — | `unverified` |
 | 开盘红(Levistock适配) · `open_time` | limit_time / open_time | 待破解 | — | `unverified` |
-
-### `pb` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `pb` | tdx_get_quote_full.pb | 统一行情包装层的市净率值；当前 TDX 快照模型没有 PB 字段，包装层可由 ZHB/Tencent 回退填充。官方 TQ PB_MRQ 是另一接口路径，不自动映射。 | 倍 | `disproved` |
-| 开盘啦(kpl) · `pb` | pb | 市净率 | 倍 | `unverified` |
 
 ### `pct` — ambiguous
 
@@ -2904,45 +2540,16 @@
 | 东财-热榜(em_hot) · `pct` | pct | 涨跌幅 | % | `verified` |
 | 财联社(cls) · `pct` | cls_telegraph_related_security_change_pct | 财联社电报关联证券的日涨跌幅，按百分数原值返回（例如 9.98 表示 9.98%）。来源接口未提供逐响应 as_of_date；本裁决不把文章时间、采集时间或目录数据日用作该字段日期，三个指数日终差异仍未解释。 | % | `verified` |
 
-### `pe_lyr` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `pe_lyr` | tdx_get_quote_full.pe_lyr | 统一行情包装层从 Tencent 静态 PE 槽位透传的值；当前 TDX 快照模型无该字段。官方 TQ MorePE 的口径按证券类型变化，不自动映射。 | 倍 | `disproved` |
-| ZHB-tdxstat · `pe_lyr` | pe_lyr | 静态市盈率（LYR/上一完整年度业绩口径）；180 组、9 个来源日期与已验证静态 PE 参照相符，最大差 0.006 倍；精度差异不证明跨源逐值相同。 | 倍 | `verified` |
-
-### `pe_static` — ambiguous
-
-聚合问题：canonical_incomplete；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `pe_static` | — | 已删除的重复包装输出键；代码自 2026-09-04 起只保留 pe_lyr，当前 TDX adapter/raw 也没有 pe_static 原始路径。 | — | `disproved` |
-| 开盘啦(kpl) · `pe_static` | pe_static | 静态市盈率（LYR）：总市值 ÷ 上一年度净利润。 | 倍 | `verified` |
-
 ### `pe_ttm` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `pe_ttm` | pe_ttm | 滚动市盈率（TTM） | — | `verified` |
-| TDX(双命名源) · `pe_ttm` | pe_ttm | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.pe_ttm，20/20 同股值与 ZHB stat.pe_ttm 和合并对象 full.pe_ttm 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | — | `disproved` |
 | TDX-eltdx(适配层) · `pe_ttm` | pe_ttm | 滚动市盈率 | 倍 | `verified` |
 | ZHB-tdxstat · `pe_ttm` | pe_ttm | 市盈率（TTM） | 倍 | `verified` |
-| 同花顺-fuyao · `pe_ttm` | valuation.pe_ttm | 旧无分组根路径身份；当前完整采集路径为 valuation.pe_ttm。接口响应把该叶字段放在 data.item[]，项目采集输出则将 item 保存在 stocks.<代码>.valuation。本记录只退役裸叶来源路径。 | 倍 | `disproved` |
 | 开盘啦(kpl) · `pe_ttm` | pe_ttm | 滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。 | 倍 | `verified` |
-
-### `performance` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 同花顺-fuyao · `performance` | — | — | — | `disproved` |
-| 市场源(market_sources) · `performance` | cls_prev_limit_up_next_day_avg_return | 财联社市场情绪响应中的昨日涨停股次日平均涨跌幅/表现值；精确证券范围、过滤规则和计算口径尚未公开。 | 百分比文本（保留接口 % 字符串） | `verified` |
 
 ### `plate_code` — ambiguous
 
@@ -2971,15 +2578,6 @@
 | 市场源(market_sources) · `plates` | plates | 相关板块列表 | — | `unverified` |
 | 财联社(cls) · `plates` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | `unverified` |
 
-### `pre_close` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `pre_close` | pre_close | 前收盘价或上一期值（AxData TDX 实时快照模型语义；不表示当前项目采集路径） | — | `verified` |
-| TDX-eltdx(适配层) · `pre_close` | shortline.pre_close | 已退役的未限定旧路径身份 | — | `disproved` |
-
 ### `pre_close_price` — ambiguous
 
 聚合问题：meaning_differs；聚合状态：`conflict`。
@@ -3000,13 +2598,12 @@
 
 ### `price` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `price` | price | 现价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `price` | price | 实时行情快照最新价；收盘阶段与该数据日收盘价一致。 | 元 | `verified` |
-| 东财-datacenter(英文键) · `price` | block_trade.price | 旧未限定短路径已退役。get_block_trade 的大宗交易成交价输出。 完整路径：block_trade.price。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 东财-push2ex · `price` | price | 现价；接口原始数值以 0.001 元为单位，除以 1,000 后与同数据日 KPL col_21 的三个有效日期 271 组对照逐值相等。 | 0.001元 | `verified` |
 | 东财-热榜(em_hot) · `price` | price | 现价 | 元 | `verified` |
 | 市场源(market_sources) · `price` | price | 现价 | — | `verified` |
@@ -3052,15 +2649,6 @@
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `rank_change` | rank_change | 排名变化，正数表示上升，负数表示下降；上游缺失时为 `null`。 | — | `verified` |
 | 财联社(cls) · `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | `unverified` |
-
-### `reading_num` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `reading_num` | reading_num / share_num | 阅读数/分享数 | — | `unverified` |
-| 财联社(cls) · `reading_num` | reading_num | 阅读数 | — | `verified` |
 
 ### `reason` — ambiguous
 
@@ -3131,15 +2719,6 @@
 | 东财-push2ex · `sector` | sector | 涨停池记录中的所属行业板块标签文本；项目直接映射自同源 Push2EX 字段 hybk。 | - | `verified` |
 | 市场源(market_sources) · `sector` | — | — | — | `unverified` |
 
-### `shares` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| FTShare REST · `shares` | shares | 总股本 | 股 | `verified` |
-| 东财-datacenter(英文键) · `shares` | lockup_expiry.shares | 旧未限定短路径已退役。根据实际可流通量是否可用选择实际解禁量或报告总量。 完整路径：lockup_expiry.shares。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
-
 ### `sjzt` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
@@ -3178,15 +2757,6 @@
 | 市场源(market_sources) · `status` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `status` | — | — | — | `unverified` |
 
-### `stock_list` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `stock_list` | stock_list | 待破解 | — | `unverified` |
-| 财联社(cls) · `stock_list` | cls_telegraph_related_stocks | 财联社电报记录附加的关联证券列表，每项含证券代码和名称；`pct` 子路径已确认表示关联证券日涨跌幅、单位为百分数，但来源逐响应 as_of_date 仍未确认，不得用文章时间、采集时间或目录数据日替代。空列表仅表示该记录未返回关联项，不据此推断正文没有提及证券。 | — | `verified` |
-
 ### `stock_name` — incomplete
 
 聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
@@ -3195,15 +2765,6 @@
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `stock_name` | stock_name | 个股异动分析记录关联的股票名称。 | — | `verified` |
 | 开盘啦(kpl) · `stock_name` | — | — | — | `unverified` |
-
-### `subjects` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `subjects` | subjects / subject_name | 主题分类 | — | `unverified` |
-| 财联社(cls) · `subjects` | cls_telegraph_subjects | 财联社电报条目关联的主题/题材标签列表；每项含官方主题 ID 与名称。该裁决不外推完整分类体系或标签互斥规则。 | — | `verified` |
 
 ### `themes` — ambiguous
 
@@ -3262,17 +2823,7 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | 日期 | `verified` |
-| 市场源(market_sources) · `trade_date` | project_derived_request_trade_date | 项目请求日期输出，由 _last_completed_trading_day() 生成并写入 raw 根级 trade_date；它不是 Eastmoney 响应字段，也不能代替行级 TRADE_DATE。 | — | `disproved` |
 | 财联社(cls) · `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | `unverified` |
-
-### `tshare` — incomplete
-
-聚合问题：unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| reports · `tshare` | tshare | 总市值 | — | `verified` |
-| 东财-push2ex · `tshare` | tshare | 总市值 | 元 | `verified` |
 
 ### `turnover` — ambiguous
 
@@ -3281,20 +2832,10 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `turnover` | turnover | 成交额 | 元 | `verified` |
-| 同花顺-fuyao · `turnover` | snapshot.turnover | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.turnover。本条只处置路径身份，不否定目标字段的语义或单位。 | 元 | `disproved` |
 | 开盘啦(kpl) · `turnover` | — | — | — | `unverified` |
 | 开盘红 · `turnover` | amount | 成交额；与 KPL amount 370 组、8 个交易日逐值一致 | 元 | `verified` |
 | 开盘红(Levistock适配) · `turnover` | turnover / turnover_rate | 成交额 / 换手率% | — | `unverified` |
 | 新浪(扩展API) · `turnover` | turnover | 换手率原始值（万分比；换算为百分数时原值除以100） | 万分比 | `verified` |
-
-### `turnover_pct` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX(双命名源) · `turnover_pct` | tdx_get_quote_full.turnover_pct | 统一行情包装层的换手率值；当前 easy_tdx 快照模型不含该字段，值由 ZHB/Tencent 回退提供。官方 TQ fHSL 是另一接口路径，不自动映射。 | % | `disproved` |
-| 开盘啦(kpl) · `turnover_pct` | turnover_pct | 换手率% | % | `unverified` |
 
 ### `turnover_rate` — ambiguous
 
@@ -3316,13 +2857,12 @@
 | 市场源(market_sources) · `turnover_real` | — | — | — | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `turnover_real` | turnover_real | 实际换手率；与 KPH turnover_rate 两日逐值一致 | % | `verified` |
 
-### `type` — ambiguous
+### `type` — incomplete
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-datacenter(英文键) · `type` | lockup_expiry.type | 旧未限定短路径已退役。解禁适配器的规范化类别文本。 完整路径：lockup_expiry.type。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 巨潮(cninfo) · `type` | — | — | — | `unverified` |
 | 新浪(研报列表) · `type` | sina_research_report_category | 新浪研报列表中“报告类型”列的分类文本。 | 分类文本 | `verified` |
 
@@ -3335,46 +2875,32 @@
 | TDX(双命名源) · `updated_date` | updated_date | 财报更新日期 | YYYYMMDD | `verified` |
 | TDX-eltdx(适配层) · `updated_date` | updated_date | 财务数据更新日期 | 日期字符串（样本格式 YYYY-MM-DD） | `verified` |
 
-### `value` — incomplete
+### `vol` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `value` | — | — | — | `unverified` |
-| 市场源(market_sources) · `value` | — | 历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。 | — | `disproved` |
-| 开盘啦(kpl) · `value` | — | — | — | `unverified` |
-
-### `vol` — ambiguous
-
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `vol` | vol | 行情快照累计成交量（总成交量） | 手 | `verified` |
-| 东财-datacenter(英文键) · `vol` | block_trade.vol | 旧未限定短路径已退役。get_block_trade 的成交股数输出，单位股。 完整路径：block_trade.vol。多目标别名只用于说明路径拆分，不表示这些字段同义。 | — | `disproved` |
 | 开盘啦(kpl) · `vol` | — | — | — | `unverified` |
 
 ### `vol_ratio` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| TDX(双命名源) · `vol_ratio` | tdx_get_quote_full.vol_ratio | 统一行情包装层从 Tencent 槽位透传的量比值；当前 TDX 快照模型不含该字段。其它来源的同名字段按其完整路径独立处理。 | — | `disproved` |
 | 市场源(market_sources) · `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | 比值（无量纲；公式未公开） | `verified` |
 | 开盘啦(kpl) · `vol_ratio` | vol_ratio | 量比 | — | `unverified` |
 
 ### `volume` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `volume` | volume | 成交量 | 股 | `verified` |
 | TDX(双命名源) · `volume` | volume | 成交量，按 AxData TDX 快照模型的源端行情口径返回；不表示当前项目采集路径 | — | `verified` |
-| TDX-eltdx(适配层) · `volume` | — | 已退役的歧义裸路径，不能唯一指向一个字段。当前快照路径已拆分为 quote_snapshot.buy_levels[].volume、quote_snapshot.sell_levels[].volume；TradeTick.volume 是未由本项目采集的独立客户端模型字段。只退役旧裸身份，不否定这些精确路径。 | — | `disproved` |
-| 同花顺-fuyao · `volume` | snapshot.volume | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.volume。本条只处置路径身份，不否定目标字段的语义或单位。 | 股 | `disproved` |
 
 ### `zong_zi_chan_raw_float` — ambiguous
 
@@ -3443,7 +2969,6 @@
 | FTShare REST | `change_rate` | change_rate | 日涨跌幅；0.03 表示 3% | `verified` |
 | FTShare REST | `close` | close | 收盘价/最新价 | `verified` |
 | FTShare REST | `symbol_id` | symbol_id | FTShare A股行情列表返回中的六位证券代码字符串；与同一记录 symbol 去除交易所后缀后的数字部分相同。结论限于该接口及已观察 A 股样本，不推定为跨接口通用证券 ID。 | `verified` |
-| TDX(双命名源) | `Date` | — | 日期键本身有效，但该旧 registry 身份未限定接口或父对象，无法唯一指向 K 线日、股本记录日、统计数据日或公式结果日。只退役裸路径身份；精确日期含义保存在接口级契约中。 | `disproved` |
 | TDX(双命名源) | `ErrorId` | ErrorId | get_stock_info 官方样例响应中的 ErrorId 键；示例值为 0，完整错误码表及成功/失败映射未说明 | `verified` |
 | TDX(双命名源) | `Inside` | Inside | 内盘；板块指数时表示跌停家数 | `verified` |
 | TDX(双命名源) | `IsT0Fund` | IsT0Fund | 是否是 T+0 基金 | `verified` |
@@ -3452,77 +2977,39 @@
 | TDX(双命名源) | `Outside` | Outside | 外盘；板块指数时表示涨停家数 | `verified` |
 | TDX(双命名源) | `ShapeValue` | ShapeValue | 短期形态+中期形态+长期形态编号 | `verified` |
 | TDX(双命名源) | `Yield` | Yield | 应计利息(债券)/占款天数(回购) | `verified` |
-| TDX(双命名源) | `amount_1d` | amount_1d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.amount_1d，20/20 同股值与 ZHB stat2.amount_1d 和合并对象 full.amount_1d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | `disproved` |
-| TDX(双命名源) | `amount_2d` | amount_2d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.amount_2d，20/20 同股值与 ZHB stat2.amount_2d 和合并对象 full.amount_2d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | `disproved` |
 | TDX(双命名源) | `amount_wan` | amount_wan | TDX 行情快照成交金额；由原始 amount 以元计值除以 10000 得到，输出单位为万元。 | `verified` |
 | TDX(双命名源) | `average_price` | average_price | 均价；源端有值时返回（AxData TDX 实时快照模型语义；不表示当前项目采集路径） | `verified` |
 | TDX(双命名源) | `b_vol` | b_vol | 外盘成交量（主动买入侧）；板块指数时表示涨停家数。 | `verified` |
 | TDX(双命名源) | `baoliu2` | report_period_end_month | 财务记录对应的报告期末月份；本轮实测 6 对应 2026-06-30、9 对应 2026-09-30，其他月份和年份未验证 | `verified` |
-| TDX(双命名源) | `bvps` | — | 旧英文别名登记，不是当前 TDX adapter 的原始响应路径；项目 0x0010 的 meigujingzichan 及 TQ FN4/J_mgjzc 是各自独立路径，本裁决不建立别名。 | `disproved` |
 | TDX(双命名源) | `category_name` | category_name | ELTDX CapitalChangeRecord 中 XDXR 事件类别的可读名称；与 category_raw/category 类别编号区分。具体类别码表不在本次确认范围内。 | `verified` |
 | TDX(双命名源) | `change_amt` | change_amt | TDX 行情快照涨跌额，即最新价减昨收价；价格单位为元/股。 | `verified` |
-| TDX(双命名源) | `change_pct_1d` | change_pct_1d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.change_pct_1d，20/20 同股值与 ZHB stat.change_pct_1d 和合并对象 full.change_pct_1d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | `disproved` |
-| TDX(双命名源) | `change_pct_2d` | change_pct_2d | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.change_pct_2d，20/20 同股值与 ZHB stat.change_pct_2d 和合并对象 full.change_pct_2d 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | `disproved` |
 | TDX(双命名源) | `circulating_shares` | circulating_shares | 流通股本；由 liu_tong_gu_ben_raw_float（万股）乘 10000 得到 | `verified` |
 | TDX(双命名源) | `date` | event_date | TDX XDXR（0x000f）权息/股本变迁事件日期；不是采集日期。现有契约未进一步区分公告日、股权登记日或除权除息日。 | `verified` |
 | TDX(双命名源) | `dividend_history.bonus_ratio` | rights_issue_ratio | 配股股数与原股数之比；旧兼容键名 bonus_ratio 实际映射到 peigu，不是送股比例。 | `verified` |
 | TDX(双命名源) | `dividend_history.bonus_rmb` | cash_dividend_per_share | 现金派息金额；项目适配器已按每股归一。 | `verified` |
 | TDX(双命名源) | `dividend_history.date` | dividend_event_date | TDX XDXR 权息/股本变迁事件日期；现有契约未进一步限定公告日、登记日或除权除息日。 | `verified` |
 | TDX(双命名源) | `dividend_history.transfer_ratio` | stock_bonus_transfer_ratio | 每股对应的送转股数；上游键 songzhuangu，不缩窄为单独转增。 | `verified` |
-| TDX(双命名源) | `entrust_ratio` | tdx_get_quote_full.entrust_ratio | 统一行情包装层的委比值；当前 easy_tdx SecurityQuote 模型不含该字段，值只能来自包装层回退，不是本项目当前 TDX 原始快照字段。 | `disproved` |
 | TDX(双命名源) | `eps` | eps_raw | 每股收益原始值（上游契约及现有可区分样本未确认基本/稀释子口径、报告期选择规则或小数精度/舍入规则） | `verified` |
-| TDX(双命名源) | `float_capital` | reminders.latest_indicators.float_capital | 项目从 TDX F10「最新提示」中的“实际流通A股(万股)”文本解析并组装出的字段；不是 TDX 上游返回键。通达信 Quant 的 ActiveCapital 属于另一接口路径，不据名称相近建立别名。 | `disproved` |
-| TDX(双命名源) | `float_mcap_yi` | tdx_get_quote_full.float_mcap_yi | 统一行情包装层的流通市值值（亿元）；来自 Tencent 行情回退，不是 TDX 原始快照字段。官方 TQ Ltsz 为另一接口路径，不自动映射。 | `disproved` |
 | TDX(双命名源) | `get_gpjy_value.<GPxx>[].Date` | get_gpjy_value.<GPxx>[].Date | 个股交易/事件指标序列记录日期 | `verified` |
 | TDX(双命名源) | `get_market_data.Date` | get_market_data.Date | K线记录日期；具体粒度由 period 指定 | `verified` |
-| TDX(双命名源) | `gross_margin` | get_gross_margin_and_roe.gross_margin | 项目财务 helper 输出：优先解析 TDX F10“营业毛利率”，缺失时可按营业收入与营业成本计算或走新浪回退；不是单一 TDX 原始字段。官方 FN202“销售毛利率”是另一精确接口路径，未据此合并。 | `disproved` |
 | TDX(双命名源) | `gudongrenshu` | gudongrenshu | 股东户数；样本对应发行人报告期末普通股股东总数，按来源计数口径记录。 | `verified` |
-| TDX(双命名源) | `huobi_zijin` | — | 旧文档伪字段名，不是当前 TDX 0x0010 或行情原始响应键；TQ CashZJ 是另一精确接口代码，不自动映射。 | `disproved` |
 | TDX(双命名源) | `inside_volume` | inside_volume | 内盘量（指数场景为跌停家数；AxData TDX 快照模型路径，官方概念为 Inside） | `verified` |
 | TDX(双命名源) | `ipodate` | ipodate | ipo_date 的无下划线兼容别名，表示证券上市日期；不是报告或采集日期。 | `verified` |
 | TDX(双命名源) | `jing_zichan` | jingzichan | 净资产 / 股东权益 | `verified` |
 | TDX(双命名源) | `jingzichan` | jingzichan | 净资产 / 股东权益 | `verified` |
 | TDX(双命名源) | `last_price` | last_price | 最新价或最新值（AxData TDX 实时快照模型语义；不表示当前项目采集路径） | `verified` |
-| TDX(双命名源) | `latest_indicators` | reminders.latest_indicators | 项目从 TDX F10「最新提示」文本按标签和模式解析后组装的指标容器，不是上游独立响应字段；当前归档位置为 stocks.<code>.reminders.latest_indicators。此裁决只确认输出路径来源，不确认子项语义、报告期或单位。 | `disproved` |
-| TDX(双命名源) | `limit_down` | tdx_get_quote_full.limit_down | 项目行情包装层按昨收和证券价格限制规则计算的跌停价（元）；可能在缺值时再由其他行情回退补充，不是 TDX wire 字段。 | `disproved` |
-| TDX(双命名源) | `limit_down_price` | tdx_get_quote_full.limit_down_price | Tencent 行情槽位包装出的跌停价（元）；不是 TDX 原始响应字段。官方 TQ DTPrice 是另一接口的独立契约路径。 | `disproved` |
-| TDX(双命名源) | `limit_up` | tdx_get_quote_full.limit_up | 项目行情包装层按昨收和证券价格限制规则计算的涨停价（元）；可能在缺值时再由其他行情回退补充，不是 TDX wire 字段。 | `disproved` |
-| TDX(双命名源) | `locked_amount` | — | TDX(双命名源) 的旧错误来源身份；项目已验证的 locked_amount 属于 TDX-eltdx(适配层) 的不同来源/完整路径，不移植到此身份。 | `disproved` |
-| TDX(双命名源) | `long_term_debt` | — | 旧文档伪路径；项目没有 TDX long_term_debt 原始字段。现存 changqifuzhai 等负债项不能改释为长期借款或长期债务。 | `disproved` |
-| TDX(双命名源) | `market_snapshot` | — | 当前 TDX registry 中的未限定名称不是响应字段；TDX Quant 文档中的 market snapshot 是接口/方法概念，其他来源出现的同名容器必须按其来源及父级路径登记。 | `disproved` |
-| TDX(双命名源) | `mcap_yi` | tdx_get_quote_full.mcap_yi | 统一行情包装层的总市值值（亿元）；来自 Tencent 行情回退，不是 TDX 原始快照字段。官方 TQ Zsz 为另一接口路径，不自动映射。 | `disproved` |
-| TDX(双命名源) | `meigugongji` | — | 旧拼音伪路径，不是当前 TDX 0x0010 返回键；TQ J_mggjj 是另一接口精确字段，不证明本路径存在。 | `disproved` |
-| TDX(双命名源) | `meiguweifenpei` | — | 旧拼音伪路径，不是当前 TDX 0x0010 返回键；TQ J_mgwfp 是另一接口精确字段，不证明本路径存在。 | `disproved` |
-| TDX(双命名源) | `more_info` | — | 接口方法名的旧缩写 token，不是响应字段；官方接口名为 get_more_info_batch，返回键需逐个登记。 | `disproved` |
-| TDX(双命名源) | `name` | tdx_get_quote_full.name | 统一行情包装层中的证券名称字段；TDX 快照 SecurityQuote 不含名称，当前包装值来自回退上下文。raw_eltdx 中的 name 是 global_helpers.realtime_rank.rows[].name 的另一来源/完整路径。 | `disproved` |
-| TDX(双命名源) | `net_profit` | finance_info.jinglirun | 旧统一层别名，不是独立 TDX 原始路径；当前原始路径为 finance_info.jinglirun | `disproved` |
 | TDX(双命名源) | `net_profit_yuan` | net_profit_yuan | 净利润金额；由 jing_li_run_raw_float（千元）乘 1000 得到 | `verified` |
 | TDX(双命名源) | `outside_volume` | outside_volume | 外盘量（指数场景为涨停家数；AxData TDX 快照模型路径，官方概念为 Outside） | `verified` |
-| TDX(双命名源) | `pb` | tdx_get_quote_full.pb | 统一行情包装层的市净率值；当前 TDX 快照模型没有 PB 字段，包装层可由 ZHB/Tencent 回退填充。官方 TQ PB_MRQ 是另一接口路径，不自动映射。 | `disproved` |
-| TDX(双命名源) | `pe_lyr` | tdx_get_quote_full.pe_lyr | 统一行情包装层从 Tencent 静态 PE 槽位透传的值；当前 TDX 快照模型无该字段。官方 TQ MorePE 的口径按证券类型变化，不自动映射。 | `disproved` |
-| TDX(双命名源) | `pe_static` | — | 已删除的重复包装输出键；代码自 2026-09-04 起只保留 pe_lyr，当前 TDX adapter/raw 也没有 pe_static 原始路径。 | `disproved` |
-| TDX(双命名源) | `pe_ttm` | pe_ttm | 旧版 tdx_get_quote_full() 返回键；2026-10-15 只见于 quote_full.pe_ttm，20/20 同股值与 ZHB stat.pe_ttm 和合并对象 full.pe_ttm 精确相同；同股 quote_raw 不含该键。当前 TDX 专用采集改用 tdx_get_quote_raw()，本审计仅撤销该历史样本对 TDX 原始字段归属的支持，不裁定业务语义；未来 raw 若出现该键须重新审查。 | `disproved` |
 | TDX(双命名源) | `pre_close` | pre_close | 前收盘价或上一期值（AxData TDX 实时快照模型语义；不表示当前项目采集路径） | `verified` |
-| TDX(双命名源) | `quote_full.amount_1d` | quote_full.amount_1d | 历史复合采集回退值；保留期仅在 2026-10-15 记录中出现，逐值来自 ZHB。该路径不是通达信行情适配器字段。 | `disproved` |
-| TDX(双命名源) | `quote_full.amount_2d` | quote_full.amount_2d | 历史复合采集回退值；保留期仅在 2026-10-15 记录中出现，逐值来自 ZHB。该路径不是通达信行情适配器字段。 | `disproved` |
-| TDX(双命名源) | `quote_full.change_pct` | quote_full.change_pct | 涨跌幅；当前字段探针按 (price - last_close) / last_close * 100 派生，并非通达信行情适配器原始键。2026-10-15 的历史复合采集值来自 ZHB 回退。 | `disproved` |
-| TDX(双命名源) | `quote_full.pe_ttm` | quote_full.pe_ttm | 历史复合采集回退值；保留期仅在 2026-10-15 记录中出现，逐值来自 ZHB。该路径不是通达信行情适配器字段。 | `disproved` |
 | TDX(双命名源) | `reserve2` | report_period_end_month | 财务记录对应的报告期末月份；本轮实测 6 对应 2026-06-30、9 对应 2026-09-30，其他月份和年份未验证 | `verified` |
 | TDX(双命名源) | `rise_speed` | rise_speed | 涨速百分比指标；具体计算窗口及与官方协议槽位的对应关系未确认（AxData TDX 快照模型语义，不证明当前项目采集路径） | `verified` |
-| TDX(双命名源) | `roe` | get_gross_margin_and_roe.roe | 项目财务 helper 输出：优先解析 TDX F10“加权净资产收益率”，缺失时可能经财务公式或新浪数据回退；不是单一 TDX 原始字段。官方 FN281/J_jyl 属于各自接口的独立路径，未建立别名。 | `disproved` |
 | TDX(双命名源) | `s_vol` | s_vol | 内盘成交量（主动卖出侧）；板块指数时表示跌停家数。 | `verified` |
-| TDX(双命名源) | `shiyebianma` | — | 旧拼音/错字伪路径，不是当前 TDX 返回键；项目中的 industry 字段为独立路径，不据此建立别名。 | `disproved` |
-| TDX(双命名源) | `short_term_debt` | — | 旧文档伪路径；项目没有 TDX short_term_debt 原始字段，liudongfuzhai 表示流动负债而非短期借款/短期债务。 | `disproved` |
 | TDX(双命名源) | `total_assets_yuan` | total_assets_yuan | 总资产金额；由 zong_zi_chan_raw_float（千元）乘 1000 得到 | `verified` |
-| TDX(双命名源) | `total_capital` | reminders.latest_indicators.total_capital | 项目从 TDX F10「最新提示」中的“总股本(万股)”文本解析并组装出的字段；不是 TDX 上游返回键。通达信 Quant 的 J_zgb 属于另一接口路径，不据名称相近建立别名。 | `disproved` |
 | TDX(双命名源) | `total_shares` | total_shares | 总股本；由 zong_gu_ben_raw_float（万股）乘 10000 得到 | `verified` |
 | TDX(双命名源) | `trading_status` | trading_status | 行情记录交易状态标志（0x8020 表示停牌；其他值表示正常交易或集合竞价） | `verified` |
-| TDX(双命名源) | `turnover_pct` | tdx_get_quote_full.turnover_pct | 统一行情包装层的换手率值；当前 easy_tdx 快照模型不含该字段，值由 ZHB/Tencent 回退提供。官方 TQ fHSL 是另一接口路径，不自动映射。 | `disproved` |
 | TDX(双命名源) | `unknown_2` | unknown_2 | 个股行情快照中的舍入残差（约为 0）；指数行情快照中的集合竞价成交金额/100 | `verified` |
 | TDX(双命名源) | `unknown_3` | unknown_3 | 个股集合竞价成交金额原始解码值（金额/100）；指数场景为负值或无意义 | `verified` |
 | TDX(双命名源) | `updateddate` | updateddate | updated_date 的无下划线兼容别名，表示该证券财务记录的更新日期；不等同报告期末、公告披露日、采集日或来源级数据日期。 | `verified` |
-| TDX(双命名源) | `ushort` | — | 协议/编程类型 token，不是 JSON 响应字段或 TDX 采集路径。 | `disproved` |
-| TDX(双命名源) | `vol_ratio` | tdx_get_quote_full.vol_ratio | 统一行情包装层从 Tencent 槽位透传的量比值；当前 TDX 快照模型不含该字段。其它来源的同名字段按其完整路径独立处理。 | `disproved` |
 | TDX(双命名源) | `volume` | volume | 成交量，按 AxData TDX 快照模型的源端行情口径返回；不表示当前项目采集路径 | `verified` |
 | TDX(双命名源) | `vzangsu` | vzangsu | 量涨速（官方未说明单位、计算窗口和算法） | `verified` |
 | TDX(双命名源) | `zhuying_lirun` | zhuyinglirun | 营业成本；当前实证范围为非金融发行人合并利润表 2026 年第三季度年初至报告期末值。 | `verified` |
@@ -3553,8 +3040,6 @@
 | TDX-eltdx(适配层) | `event_kind` | event_kind | 成交记录事件分类标签：trade、auction_snapshot 或 opening_match | `verified` |
 | TDX-eltdx(适配层) | `extra_meta_raw` | extra_meta_raw | 0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。 | `verified` |
 | TDX-eltdx(适配层) | `extra_pair_raw` | extra_pair_raw | 0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。 | `verified` |
-| TDX-eltdx(适配层) | `fa_qi_ren_fa_ren_gu_raw_float` | finance_batch[].fa_qi_ren_fa_ren_gu_raw_float | 未限定旧叶名；当前完整采集路径为 finance_batch[].fa_qi_ren_fa_ren_gu_raw_float，此无前缀身份不是独立输出字段。 | `disproved` |
-| TDX-eltdx(适配层) | `fa_ren_gu_raw_float` | finance_batch[].fa_ren_gu_raw_float | 未限定旧叶名；当前完整采集路径为 finance_batch[].fa_ren_gu_raw_float，此无前缀身份不是独立输出字段。 | `disproved` |
 | TDX-eltdx(适配层) | `finance_batch[].zhu_ying_li_run_raw_float` | finance_batch[].zhu_ying_li_run_raw_float | 营业成本原始值（保留样本对应报告营业成本；上游标签“主营利润”冲突） | `verified` |
 | TDX-eltdx(适配层) | `finance_batch[].zong_xian_jin_liu_raw_float` | finance_batch[].zong_xian_jin_liu_raw_float | 总现金流（经营、投资、筹资活动净额之和，不含汇率影响） | `verified` |
 | TDX-eltdx(适配层) | `finance_info_raw` | finance_info_raw | 0x0010 财务基础信息记录的原始主体；解码后为 136 字节，JSON 中以十六进制字符串保存 | `verified` |
@@ -3563,7 +3048,6 @@
 | TDX-eltdx(适配层) | `index` | index | ELTDX v3.3.2 TradeTick 当前返回页内的成交记录序号；与 absolute_index 的服务端全局序号区分。 | `verified` |
 | TDX-eltdx(适配层) | `ipo_date_raw` | ipo_date_raw | 上市日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
 | TDX-eltdx(适配层) | `jing_li_run_raw_float` | jing_li_run_raw_float | 归属于上市公司股东的净利润原始值；样本对应报告期累计值 | `verified` |
-| TDX-eltdx(适配层) | `kline_day` | — | 当前采集输出容器：stocks.<code>.kline_day 是 KlineSeries.bars 列表；完整性审计从容器内提取 kline_day[]. 子字段。容器自身不是业务叶字段。 | `disproved` |
 | TDX-eltdx(适配层) | `last_close_price_milli` | last_close_price_milli | 前一根K线收盘价的千分之一元值；返回序列首条无前收盘字段 | `verified` |
 | TDX-eltdx(适配层) | `last_price` | last_price | 最新价 / 现价 | `verified` |
 | TDX-eltdx(适配层) | `leader_code` | leader_code | Helper 在目标交易日选出的该题材最高连板成分股完整证券代码；同高度时遵循连板天梯的封单金额降序、完整代码升序顺序。 | `verified` |
@@ -3606,11 +3090,9 @@
 | TDX-eltdx(适配层) | `price` | price | 实时行情快照最新价；收盘阶段与该数据日收盘价一致。 | `verified` |
 | TDX-eltdx(适配层) | `price_milli` | price_milli | ELTDX v3.3.2 TradeTick 成交价格的千分值；通常 price = price_milli / 1000。 | `verified` |
 | TDX-eltdx(适配层) | `rank` | rank | 实时排行行或题材强度排行行在各自结果序列中的 1 起始名次 | `verified` |
-| TDX-eltdx(适配层) | `raw_payload` | global_helpers.market_stat_880005.raw_payload | 已退役的未限定旧路径身份；当前精确路径为 global_helpers.market_stat_880005.raw_payload。 | `disproved` |
 | TDX-eltdx(适配层) | `realtime_rank.rows[].raw.tail_raw` | realtime_rank.rows[].raw.tail_raw | 0x054b CategoryQuoteRecord 的扩展原始字段；固定版上游仅说明其为扩展原始内容，未公开业务含义或解码方式。 | `verified` |
 | TDX-eltdx(适配层) | `request_count` | request_count | K线请求条数元数据；单页结果记录请求条数，自动分页合并结果将其更新为合并后的K线总条数。 | `verified` |
 | TDX-eltdx(适配层) | `rise_speed_raw` | rise_speed_raw | 分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开 | `verified` |
-| TDX-eltdx(适配层) | `rows` | — | 当前/历史采集输出容器：列表容器出现在 global_helpers.limit_ladder.rows、global_helpers.theme_strength_rank.rows、global_helpers.realtime_rank.rows，以及历史别名 global_helpers.stock_theme_strength_rank.rows。各容器内子字段独立登记。 | `disproved` |
 | TDX-eltdx(适配层) | `seal_amount` | seal_amount | 当前买一档挂单金额；不代表涨停总封单金额 | `verified` |
 | TDX-eltdx(适配层) | `server_time_raw` | server_time_raw | 分类行情记录的服务器行情时间原始值；编码格式、时区和日期口径未公开 | `verified` |
 | TDX-eltdx(适配层) | `short_turnover_raw` | short_turnover_raw | 分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开 | `verified` |
@@ -3630,11 +3112,9 @@
 | TDX-eltdx(适配层) | `side` | side | 成交方向或状态标签：buy、sell、neutral 或状态名；完整数值状态码映射未确认 | `verified` |
 | TDX-eltdx(适配层) | `status_or_sort_raw` | status_or_sort_raw | 0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。 | `verified` |
 | TDX-eltdx(适配层) | `status_raw` | status_raw | 成交明细方向或状态的原始值；具体状态码映射未在本裁决中扩展 | `verified` |
-| TDX-eltdx(适配层) | `tail_raw` | — | 已退役的歧义旧裸路径身份；当前完整路径为 quote_snapshot.tail_raw 与 realtime_rank.rows[].raw.tail_raw。只退役裸身份，不合并两个完整路径。 | `disproved` |
 | TDX-eltdx(适配层) | `time` | time | 日K时间戳；按上海时区记录，本批样本时间为15:00 | `verified` |
 | TDX-eltdx(适配层) | `time_label` | time_label | ELTDX v3.3.2 TradeTick 的成交时间文本；09:25 正式撮合接口中固定为 09:25。该字段不含来源日期。 | `verified` |
 | TDX-eltdx(适配层) | `time_minutes` | time_minutes | ELTDX v3.3.2 TradeTick 的分钟数时间属性，与 time_label 一同描述逐笔记录时间；文档未明确分钟起算基准或 wire 编码。 | `verified` |
-| TDX-eltdx(适配层) | `time_raw` | quote_snapshot.time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.time_raw。 | `disproved` |
 | TDX-eltdx(适配层) | `topic_id` | topic_id | 题材 ID；由参与聚合股票的 F10 题材关系提供，可为空；ID 缺失时 Helper 回退到题材名称作为分组键。 | `verified` |
 | TDX-eltdx(适配层) | `topic_name` | topic_name | 题材名称；取自参与聚合股票的 F10 题材关系，作为聚合组的可读名称。 | `verified` |
 | TDX-eltdx(适配层) | `total_seal_amount` | total_seal_amount | Helper 返回的目标交易日内，本次请求股票池中该题材封板成分股当前买一金额之和；单股金额缺失按 0，聚合值保留 6 位小数。共享题材股票会计入各自题材。 | `verified` |
@@ -3642,10 +3122,7 @@
 | TDX-eltdx(适配层) | `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | `verified` |
 | TDX-eltdx(适配层) | `trade_datetime` | trade_datetime | ELTDX v3.3.2 TradeTick 的成交事件时间。历史 0x0fc6 接口按指定交易日返回成交时间；当日 0x0fc5 原始响应不带日期，因此 TradePage.trading_date 为空，trade_datetime 可为 None。它表示事件时间，不是采集时间，也不能单独代表来源数据日。文档未注明时区。 | `verified` |
 | TDX-eltdx(适配层) | `trading_date` | trading_date | ELTDX v3.3.2 AuctionSeries 的历史请求日期元数据；当日请求返回 None。该字段记录请求日期角色，不证明服务器实际返回值对应的来源数据日，也不表示采集运行日期或事件日期。 | `verified` |
-| TDX-eltdx(适配层) | `unknown_after_outer_raw` | quote_snapshot.unknown_after_outer_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.unknown_after_outer_raw。 | `disproved` |
-| TDX-eltdx(适配层) | `unknown_after_time_raw` | quote_snapshot.unknown_after_time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.unknown_after_time_raw。 | `disproved` |
 | TDX-eltdx(适配层) | `updated_date_raw` | updated_date_raw | 财务数据更新日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
-| TDX-eltdx(适配层) | `volume` | — | 已退役的歧义裸路径，不能唯一指向一个字段。当前快照路径已拆分为 quote_snapshot.buy_levels[].volume、quote_snapshot.sell_levels[].volume；TradeTick.volume 是未由本项目采集的独立客户端模型字段。只退役旧裸身份，不否定这些精确路径。 | `disproved` |
 | TDX-eltdx(适配层) | `volume_wire_value` | volume_wire_value | 协议解码后的成交量值；普通A股单位为股，已验证的可转债品种单位为手 | `verified` |
 | TDX-eltdx(适配层) | `zhu_ying_li_run_raw_float` | zhu_ying_li_run_raw_float | 营业成本原始值（保留样本对应报告营业成本；上游标签“主营利润”冲突） | `verified` |
 | TDX-eltdx(适配层) | `zong_xian_jin_liu_raw_float` | zong_xian_jin_liu_raw_float | 总现金流；样本中对应经营、投资、筹资三类活动净现金流量之和，不含汇率变动影响 | `verified` |
@@ -3656,7 +3133,6 @@
 | ZHB-tdxstat | `[5]` | [5] | 连涨/连跌天数 | `verified` |
 | ZHB-tdxstat | `[9]` | [9] | 市盈率（静态/LYR） | `verified` |
 | ZHB-tdxstat | `change_30d` | change_20d | 与同来源同路径 change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
-| ZHB-tdxstat | `change_60d_alt` | change_60d | 历史解析键；当前解析器将 tdxstat.cfg 第[20]列输出为 change_60d，change_60d_alt 不再是独立输出路径。 | `disproved` |
 | ZHB-tdxstat | `change_ytd` | change_ytd | 年初至今涨跌幅（YTD，%）；历史对照支持该字段类别，但复权基准未证实与其他来源相同。 | `verified` |
 | ZHB-tdxstat | `pe_lyr` | pe_lyr | 静态市盈率（LYR/上一完整年度业绩口径）；180 组、9 个来源日期与已验证静态 PE 参照相符，最大差 0.006 倍；精度差异不证明跨源逐值相同。 | `verified` |
 | ZHB-tdxstat | `stat.change_30d` | stat.change_20d | 与同来源同路径 stat.change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
@@ -3704,20 +3180,10 @@
 | ZHB-tipinfo | `tipinfo.equity_incentive_date` | tipinfo.equity_incentive_date | 股权激励预案/草案公告日 | `verified` |
 | ZHB-tipinfo | `tipinfo.shareholder_change_date` | tipinfo.shareholder_change_date | 股东持股变动记录关联日期；可为交易日、区间截止日或权益变动协议签署日 | `verified` |
 | ZHB-tipinfo | `tipinfo.shareholder_change_shares_wan` | tipinfo.shareholder_change_shares_wan | 股东持股变动数量；正值为增持/转入，负值为减持/转出 | `verified` |
-| reports | `BUY_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | `unverified` |
-| reports | `BUY_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | `unverified` |
 | reports | `NextTwoYear` | predictThisYearEps / NextYear / NextTwoYear | 今年/明年/后年 EPS 预测 | `verified` |
 | reports | `NextYear` | predictThisYearEps / NextYear / NextTwoYear | 今年/明年/后年 EPS 预测 | `verified` |
-| reports | `RQJMG` | RZJME / RQJMG | 融资净买入 / 融券净卖出 | `unverified` |
-| reports | `RZJME` | RZJME / RQJMG | 融资净买入 / 融券净卖出 | `unverified` |
-| reports | `SELL_RATIO` | BUY_RATIO / SELL_RATIO | 买入/卖出占比 | `unverified` |
-| reports | `SELL_SEAT` | BUY_SEAT / SELL_SEAT | 买入/卖出前5席位数 | `unverified` |
 | reports | `actualLastTwoYearEps` | actualLastYearEps | 保留期内全部非空样本与同条 actualLastYearEps 完全重复；不能作为独立的前两年实际 EPS 字段（当前接口响应行为） | `disproved` |
 | reports | `actualLastYearEps` | 上一年度实际每股收益 | 东方财富 report/list 研报记录中对应报告发布日期之前一完整会计年度的实际 EPS，单位元/股。该字段为东方财富研报口径；不等同发行人按加权平均普通股数披露的法定基本/稀释 EPS。股本变化可能导致历史每股值采用不同分母；本裁决不确认统一分母算法。 | `verified` |
-| reports | `adjunctSize` | adjunctSize / adjunctType | 附件大小/类型 | `unverified` |
-| reports | `adjunctType` | adjunctSize / adjunctType | 附件大小/类型 | `unverified` |
-| reports | `analyse` | analyse / analyse_title | 待破解 | `unverified` |
-| reports | `analyse_title` | analyse / analyse_title | 待破解 | `unverified` |
 | reports | `attachSize` | 研报 PDF 附件大小 | 东方财富研报记录所链接 PDF 附件的大小；当前接口整数值等于所测 PDF Content-Length 字节数除以 1,024 后向下取整。 | `verified` |
 | reports | `attachType` | 研报附件类型代码 | 东方财富 report/list 研报记录中的附件类型代码。保留样本只观察到代码 0；三条按股票和 infoCode 精确绑定的东方财富详情页均链接至 PDF 原文，支持本样本中 0 对应 PDF 附件。其他未观察或未解码的代码不作推断。 | `verified` |
 | reports | `author` | report_author_id_name_list | 研报作者列表；每项由作者 ID 和姓名组成，原始格式为“ID.姓名”。 | `verified` |
@@ -3731,16 +3197,10 @@
 | reports | `newIssuePrice` | 首次公开发行价格 | 该股票首次公开发行（IPO）的发行价格；逐值对应东方财富 F10 ISSUE_PRICE。 | `verified` |
 | reports | `newListingDate` | 上市日期 | 该股票在交易所上市交易的日期；逐值对应东方财富 F10 LISTING_DATE。空值表示 reportapi 记录未返回日期，不表示股票没有上市。 | `verified` |
 | reports | `newPeIssueA` | 首次公开发行市盈率 | 该股票首次公开发行时的发行市盈率；逐值对应东方财富 F10 AFTER_ISSUE_PE。 | `verified` |
-| reports | `orgId` | secName / orgId | 证券名 / 机构ID | `unverified` |
 | reports | `predictNextTwoYearPe` | predictNextTwoYearPe | 东方财富 report/list 研报记录中，currentYear 后第 2 年的预测市盈率。 | `verified` |
 | reports | `predictNextYearPe` | predictNextYearPe | 东方财富 report/list 研报记录中，currentYear 后第 1 年的预测市盈率。 | `verified` |
 | reports | `predictThisYearPe` | predictThisYearPe | 东方财富 report/list 研报记录中，与响应 currentYear 同年度的预测市盈率。 | `verified` |
-| reports | `reading_num` | reading_num / share_num | 阅读数/分享数 | `unverified` |
 | reports | `sRatingCode` | sRatingCode | 机构原始评级类别代码；须结合机构和同记录 sRatingName 解释，未确立跨机构代码表。 | `verified` |
-| reports | `secName` | secName / orgId | 证券名 / 机构ID | `unverified` |
-| reports | `share_num` | reading_num / share_num | 阅读数/分享数 | `unverified` |
-| reports | `subject_name` | subjects / subject_name | 主题分类 | `unverified` |
-| reports | `subjects` | subjects / subject_name | 主题分类 | `unverified` |
 | 东财-clist | `f104` | f104 / f105 | 上涨 / 下跌家数 | `verified` |
 | 东财-clist | `f105` | f104 / f105 | 上涨 / 下跌家数 | `verified` |
 | 东财-clist | `f109` | f109 / f160 | 涨跌幅 | `verified` |
@@ -3774,37 +3234,12 @@
 | 东财-datacenter(英文键) | `SELL` | BUY / SELL | 买入额 / 卖出额 | `verified` |
 | 东财-datacenter(英文键) | `SELLER_NAME` | BUYER_NAME / SELLER_NAME | 买方 / 卖方营业部 | `verified` |
 | 东财-datacenter(英文键) | `SELL_AMT` | BILLBOARD_BUY_AMT / SELL_AMT | 买入/卖出资 | `verified` |
-| 东财-datacenter(英文键) | `able_shares` | lockup_expiry.able_shares | 旧未限定短路径已退役。解禁适配器归一输出；来源可能为 TDX F10 或 Eastmoney 回退。 完整路径：lockup_expiry.able_shares。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
 | 东财-datacenter(英文键) | `block_trade.amount` | block_trade_amount | 大宗交易成交金额；页面按万元显示，接口适配器输出元。 | `verified` |
-| 东财-datacenter(英文键) | `block_trade.premium_pct` | block_trade_premium_pct | 项目计算折溢率 round((成交价/收盘价-1)*100, 2)；收盘价为 0 时返回 0。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
 | 东财-datacenter(英文键) | `block_trade.vol` | block_trade_volume | 大宗交易成交股数；页面按万股显示，接口适配器输出股。 | `verified` |
-| 东财-datacenter(英文键) | `bonus_ratio` | BONUS_RATIO | 旧未限定短路径已退役。旧 Eastmoney RPT_SHAREBONUS_DET 原始键；当前分红 getter 已切换 TDX，另见 TDX dividend_history.bonus_ratio，二者不映射。 完整路径：BONUS_RATIO。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `bonus_rmb` | PRETAX_BONUS_RMB | 旧未限定短路径已退役。旧 Eastmoney RPT_SHAREBONUS_DET 原始键；当前分红 getter 已切换 TDX，另见 TDX dividend_history.bonus_rmb，二者不映射。 完整路径：PRETAX_BONUS_RMB。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `change_num` | HOLDER_NUM_CHANGE | 旧未限定短路径已退役。旧 RPT_HOLDERNUMLATEST 上游列；当前 holder_change 的变化户数由相邻报告期项目计算。 完整路径：HOLDER_NUM_CHANGE。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `change_ratio` | change_ratio_legacy_flat_alias | 旧未限定短路径已退役。同名曾混合北向持仓行对应证券涨跌幅与旧股东户数环比字段，语义不同，分别保留。 完整路径：northbound_hold.change_ratio; HOLDER_NUM_RATIO。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `date` | date_legacy_flat_alias | 旧未限定短路径已退役。旧扁平日期短名混合交易日、持仓日、解禁事件日、股东报告截止日和旧分红事件日；不再作为单一字段身份。 完整路径：margin_trading.date; northbound_hold.date; lockup_expiry.date; block_trade.date; holder_fetch_em.date; EX_DIVIDEND_DATE。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `free_shares` | lockup_expiry.free_shares | 旧未限定短路径已退役。完整输出路径；由适配器将来源万股值换算为股，不是 Eastmoney 原始键。 完整路径：lockup_expiry.free_shares。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
 | 东财-datacenter(英文键) | `holder_fetch_em.date` | holder_report_date | 股东户数统计截止日；是报告期截止日期，不是采集日。 | `verified` |
-| 东财-datacenter(英文键) | `holder_num` | holder_num_legacy_flat_alias | 旧未限定短路径已退役。当前 RPT_F10_EH_HOLDERNUM 使用 HOLDER_TOTAL_NUM；旧 RPT_HOLDERNUMLATEST 原始键为 HOLDER_NUM。 完整路径：holder_fetch_em.holder_num; HOLDER_NUM。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.able_shares` | lockup_actual_tradable_shares | 实际可流通解禁数量，Eastmoney 输入万股转股；来源或数值不可用时为空。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.date` | lockup_event_date | 事件日期由 TDX F10/Eastmoney 字段解析并规范化；不等同采集日。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.free_shares` | lockup_total_shares | 报告解禁总量；统一适配器将来源万股转为股。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.ratio` | lockup_ratio_pct | 解禁比例；0 到 1 的输入按小数转百分数，输出保留两位小数。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.shares` | lockup_shares_selected | 适配器按 able_shares 可用性选择实际可流通解禁量，否则使用报告解禁总量；万股转股。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.shares_is_actual` | lockup_shares_is_actual | 项目标记 shares 是否取实际可流通解禁量；不是上游原始字段。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `lockup_expiry.type` | lockup_event_type | 解禁类型的统一适配器输出，输入可能来自 TDX F10 或 Eastmoney FREE_SHARES_TYPE。 这是项目归一化/计算的采集输出，不是提供方原始字段。 | `disproved` |
-| 东财-datacenter(英文键) | `margin_trading` | margin_trading | collect_datacenter 在 stocks.<code>.margin_trading 写入 list/dict，是对象容器。 这是序列化对象边界，不是业务字段。 | `disproved` |
 | 东财-datacenter(英文键) | `margin_trading.date` | margin_trade_date | 融资融券交易明细所属交易日；取原始 DATE 的前 10 位，不是采集运行日。 | `verified` |
-| 东财-datacenter(英文键) | `northbound_hold` | northbound_hold | collect_datacenter 在 stocks.<code>.northbound_hold 写入 list/dict，是对象容器。 这是序列化对象边界，不是业务字段。 | `disproved` |
-| 东财-datacenter(英文键) | `northbound_hold.change_shares` | northbound_hold.change_shares | 直接核验的 600519、601288 两条 2026-09-30 响应均未提供 CHANGE_SHARES；旧适配器将缺失填为 0，本路径是项目占位输出，不代表持股未变化。 | `disproved` |
 | 东财-datacenter(英文键) | `northbound_hold.hold_ratio` | northbound_hold.hold_ratio | 北向持股比例（当前接口样本优先键为 FREE_SHARES_RATIO；回退键命中时分母口径随实际上游键确定），数值为百分数刻度。 | `verified` |
-| 东财-datacenter(英文键) | `plan` | ASSIGN_PROGRESS | 旧未限定短路径已退役。历史 RPT_SHAREBONUS_DET 字段；当前 getter 不再调用该端点。 完整路径：ASSIGN_PROGRESS。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `premium_pct` | premium_pct | 项目计算折溢率 round((成交价/收盘价-1)*100, 2)；收盘价为 0 时返回 0。 | `disproved` |
-| 东财-datacenter(英文键) | `shares` | lockup_expiry.shares | 旧未限定短路径已退役。根据实际可流通量是否可用选择实际解禁量或报告总量。 完整路径：lockup_expiry.shares。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `shares_is_actual` | lockup_expiry.shares_is_actual | 旧未限定短路径已退役。完整输出路径；适配器根据路线和 ABLE_FREE_SHARES 可用性生成的布尔标记。 完整路径：lockup_expiry.shares_is_actual。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
-| 东财-datacenter(英文键) | `transfer_ratio` | TRANSFER_RATIO | 旧未限定短路径已退役。旧 Eastmoney RPT_SHAREBONUS_DET 原始键；当前 TDX 的送转值另登记为 TDX::dividend_history.transfer_ratio，不建立映射。 完整路径：TRANSFER_RATIO。多目标别名只用于说明路径拆分，不表示这些字段同义。 | `disproved` |
 | 东财-em_kline_f61 | `dktotal` | daily_kline_record_count | Eastmoney 日 K 查询结果中，服务端报告的可用历史日 K 记录总数。结论限于项目当前请求：klt=101（日线）、fqt=0（不复权）、未传 beg、end=20500101、lmt=150；不等于本次返回 klines 数量，也不外推为上市以来全部交易日数或其他请求参数下的总记录数。 | `verified` |
-| 东财-em_kline_f61 | `n_klines` | n_klines | 项目派生的 K 线返回条目数：collect_em_kline_f61 对响应 data.klines 计算 len(klines) 后写入；不是 Eastmoney 响应字段。当前请求 lmt=150，完整成功样本均返回 150 条。 | `disproved` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AFTER_ISSUE_PE` | ipo_record_after_issue_pe | 该 IPO 记录的发行市盈率。官方新股页在原始值存在时直接使用该值显示；原始值为空时页面可回退到预测值。此定义只适用于原始字段，不包括页面回退计算值。具体估值时点未由该字段模板说明。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AMPLITUDE` | ipo_first_day_amplitude_pct | 该 IPO 证券上市首日振幅；以 `(首日最高价 - 首日最低价) / 前收 × 100` 对照首日 K 线，6/6 在 0.005 个百分点内吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_DATE` | ipo_record_subscription_date | 该 IPO 记录所列的申购日期，是发行事件日期；不是采集日、来源数据日或上市日期。 | `verified` |
@@ -3928,7 +3363,6 @@
 | 东财-push2ex | `zt_days` | limit_up_stat_days | 东财涨停股池“涨停统计”组合中的天数分量（对应原始 zttj.days；自然日/交易日口径、起算点及回看窗口未公开）。 | `verified` |
 | 东财-push2ex | `zttj.ct` | zttj.days / zttj.ct | N天M板 | `verified` |
 | 东财-push2ex | `zttj.days` | zttj.days / zttj.ct | N天M板 | `verified` |
-| 东财-slist | `n_boards` | n_boards | 项目派生的板块列表条目数：collect_slist 读取 Eastmoney 响应 data.diff，并以 len(diff) 生成此键；不是提供方响应字段。 | `disproved` |
 | 东财-ulist239(np/get) | `f1` | quote_price_precision_digits | 该证券实时行情报价的显示小数位数；在 fltt=1 响应中用于将价格整数还原为 fltt=2 报价。 | `verified` |
 | 东财-ulist239(np/get) | `f11` | 5分钟涨跌幅 | 东方财富行情中心官方字段映射定义的5分钟涨跌幅，按百分比展示。精确计算公式、窗口边界及复权细节未由本证据确认。 | `verified` |
 | 东财-ulist239(np/get) | `f111` | registration_system_listing_bitmask | 东方财富 ulist.np/get 返回的证券上市制度标记位掩码。保留样本支持 bit17（131072）表示注册制试点/注册制板块上市批次，bit19（524288）表示注册制改革前进入当前上市板块的存量批次。该定义描述 Eastmoney 当前证券分类中的上市批次标记，不等同于发行人最早一次公开发行所经历的审批方式；920508 殷图网联先在新三板精选层挂牌、后平移至北交所，是此边界的实例。bit10、bit21、bit3、bit6、bit11、bit18 等其他观察位含义未定。未观察 2023-04 全面注册制后沪深主板新 IPO，不外推 bit17 在该类证券中的编码。 | `verified` |
@@ -3984,59 +3418,27 @@
 | 东财-资金流(em_fund_flow) | `f144` | fund_mid_buy | 东方财富个股资金流分类口径下，当日中单类别流入/买入金额；此分类不表示投资者账户身份。 | `verified` |
 | 东财-资金流(em_fund_flow) | `f145` | fund_mid_sell | 东方财富个股资金流分类口径下，当日中单类别流出/卖出金额；此分类不表示投资者账户身份。 | `verified` |
 | 东财-资金流(em_fund_flow) | `f146` | fund_mid_today | 东方财富个股资金流分类口径下，当日中单净流入金额，等于中单流入减中单流出；此分类不表示投资者账户身份。 | `verified` |
-| 同花顺-fuyao | `anomaly_list` | market.anomaly_list | 项目列表容器：适配器从个股异动端点提取 data.item[]，采集器将记录列表写入 market.anomaly_list；该路径名不是独立的 Fuyao 上游字段。 | `disproved` |
-| 同花顺-fuyao | `assets_debt_ratio` | solvency.assets_debt_ratio | 旧无分组根路径身份；当前完整字段路径为 solvency.assets_debt_ratio，裸叶不是当前解析响应的根级独立字段。 | `disproved` |
-| 同花顺-fuyao | `auction.auction_price` | auction_final.auction_price | 已退役的旧采集路径 auction.auction_price；当前完整运行路径为 auction_final.auction_price。旧“开盘价”释义已撤回；目标字段是竞价价格。本记录只处置路径身份，不创建跨源映射。 | `disproved` |
 | 同花顺-fuyao | `auction_final.auction_volume_ratio` | auction_final.auction_volume_ratio | 竞价量比（官方未说明分母、计算窗口和公式）。 | `verified` |
-| 同花顺-fuyao | `auction_pct` | auction_final.auction_pct | 已退役的旧无分组来源路径；当前完整采集路径为 auction_final.auction_pct。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
 | 同花顺-fuyao | `basic_eps` | basic_eps | 基本每股收益（元/股）。 | `verified` |
-| 同花顺-fuyao | `calculate_operating_income_yoy_growth_ratio` | growth.calculate_operating_income_yoy_growth_ratio | 旧登记将 营业收入同比增长率 的 index_id 叶名当作来源根路径；当前响应中该根路径不存在，实际字段位于 growth.calculate_operating_income_yoy_growth_ratio。此记录仅退役旧路径身份，不改变嵌套字段的语义裁决。 | `disproved` |
-| 同花顺-fuyao | `calculate_operating_profit_yoy_growth_ratio` | growth.calculate_operating_profit_yoy_growth_ratio | 旧登记把 index_id 叶名当作来源根字段；当前响应和解析器不输出 fin_indicators.calculate_operating_profit_yoy_growth_ratio 根路径。对应指标实际位于 growth.calculate_operating_profit_yoy_growth_ratio；此记录只退役旧路径身份，不否定嵌套字段语义。 | `disproved` |
-| 同花顺-fuyao | `calculate_parent_holder_net_profit_yoy_growth_ratio` | growth.calculate_parent_holder_net_profit_yoy_growth_ratio | 旧登记将 归母净利润同比增长率 的 index_id 叶名当作来源根路径；当前响应中该根路径不存在，实际字段位于 growth.calculate_parent_holder_net_profit_yoy_growth_ratio。此记录仅退役旧路径身份，不改变嵌套字段的语义裁决。 | `disproved` |
 | 同花顺-fuyao | `cash-flow.cash_meet_invest_ratio` | cash-flow.cash_meet_invest_ratio | 现金满足投资比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `cash-flow.cash_operating_index` | cash-flow.cash_operating_index | 现金营运指数；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `cash-flow.net_profit_cash_content` | cash-flow.net_profit_cash_content | 净利润现金含量；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `cash-flow.operating_cash_flow_net_divide_income` | cash-flow.operating_cash_flow_net_divide_income | 销售现金比率；接口值按百分数表达。 | `verified` |
-| 同花顺-fuyao | `cash_meet_invest_ratio` | cash-flow.cash_meet_invest_ratio | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.cash_meet_invest_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `cash_operating_index` | cash-flow.cash_operating_index | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.cash_operating_index。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `cash_ratio` | solvency.cash_ratio | 旧登记的无分组叶名身份；当前完整路径为 solvency.cash_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
 | 同花顺-fuyao | `continue_day_text` | continue_day_text | 连板文本，例如 `首板`、`5天4板`。 | `verified` |
-| 同花顺-fuyao | `count_captured` | market.limit_*_pool.count_captured | 项目对当前响应页 item 数组求长度得到的采集条数；不等于提供方分页总条数，也不保证等于完整结果集。 | `disproved` |
 | 同花顺-fuyao | `currency` | currency | 财务报表金额的币种代码；A 股恒为 CNY。 | `verified` |
-| 同花顺-fuyao | `current_assets_turnover_ratio` | operation.current_assets_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.current_assets_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `current_ratio` | solvency.current_ratio | 旧登记的无分组叶名身份；当前完整路径为 solvency.current_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `date_ms` | date_ms | 项目按 probe_trading_day 生成的 Asia/Shanghai 零点毫秒 Unix 时间戳，作为涨停、跌停及炸板池接口的 date_ms 请求参数；该根字段不是 Fuyao 响应字段，也不能代替来源实际数据日。 | `disproved` |
-| 同花顺-fuyao | `ded_weighted_roe` | profitability.index_deduct_weighted_avg_roe | 项目生成的 H1 摘要别名：将 profitability.index_deduct_weighted_avg_roe 原值复制到 market.h1_indicators.<code>.ded_weighted_roe；不是 Fuyao 上游键。完整源字段释义为扣非加权净资产收益率，单位 %。 | `disproved` |
-| 同花顺-fuyao | `earned_interest_multiple` | solvency.earned_interest_multiple | 旧登记的无分组叶名身份；当前完整路径为 solvency.earned_interest_multiple。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
 | 同花顺-fuyao | `ex_date_ms` | ex_date_ms | 除权除息日，Asia/Shanghai 00:00:00 毫秒 Unix 时间戳。 | `verified` |
-| 同花顺-fuyao | `fin_report` | fin_report | 项目财务指标采集器记录成功返回非空指标所用的 report 请求期标签；它不是指标响应中的独立上游字段，也不单独证明指标实际所属报告期。 | `disproved` |
-| 同花顺-fuyao | `financials` | stocks.<ticker>.financials | 采集器按股票归并 income_q、income_a、balance_q、cashflow_q 四个报表输出数组的对象容器；不是可独立解释或赋予单一单位的财务指标。叶路径语义按各自接口字段维护。 | `disproved` |
 | 同花顺-fuyao | `first_seal_time` | first_seal_time | 炸板股票当日首次封板时间，上海时区 HH:mm；上游缺失时为 null。 | `verified` |
 | 同花顺-fuyao | `fiscal_period` | fiscal_period | `FY` / `Q1` / `Q2` / `Q3` / `Q4`。 | `verified` |
-| 同花顺-fuyao | `fixed_asset_invest_expansion_ratio` | growth.fixed_asset_invest_expansion_ratio | 旧登记将 ability/index_id 叶名误作 fin_indicators 根级路径；当前响应与解析器不输出该无分组根键，实际路径为 fin_indicators.growth.fixed_asset_invest_expansion_ratio。此记录只退役旧路径身份，不否定嵌套字段语义。 | `disproved` |
 | 同花顺-fuyao | `growth.calculate_operating_income_yoy_growth_ratio` | growth.calculate_operating_income_yoy_growth_ratio | 该股票所选财报期营业收入相较上年同期的同比增长率；按百分数值返回。2026H1 样本按（本期营业收入－上年同期营业收入）／abs（上年同期营业收入）×100 复算吻合。 | `verified` |
 | 同花顺-fuyao | `growth.calculate_operating_profit_yoy_growth_ratio` | growth.calculate_operating_profit_yoy_growth_ratio | 该股票所选财报期营业利润相较上年同期的同比增长率；按百分数值返回。2026H1 样本按（本期营业利润－上年同期营业利润）／abs（上年同期营业利润）×100 复算吻合。 | `verified` |
 | 同花顺-fuyao | `growth.calculate_parent_holder_net_profit_yoy_growth_ratio` | growth.calculate_parent_holder_net_profit_yoy_growth_ratio | 该股票所选财报期归属于母公司股东、所有者或上市公司股东的净利润相较上年同期的同比增长率；按百分数值返回。2026H1 样本按（本期归母净利润－上年同期归母净利润）／abs（上年同期归母净利润）×100 复算吻合。 | `verified` |
 | 同花顺-fuyao | `growth.fixed_asset_invest_expansion_ratio` | growth.fixed_asset_invest_expansion_ratio | 固定资产账面价值同比变动率，按百分数值返回；2026H1正式报告横向实证支持合并口径固定资产账面价值变化率。具体上游计算和基期修订策略未获接口契约确认。 | `verified` |
 | 同花顺-fuyao | `growth.total_assets_growth_ratio` | growth.total_assets_growth_ratio | 总资产增长率；接口值按百分数表达。2026H1样本中按本期末合并总资产相对上期末未调整合并总资产复算；中华企业报告使用调整后比较基数，差异另行保留。 | `verified` |
-| 同花顺-fuyao | `h1_indicators` | market.h1_indicators | 项目按股票代码组装的 H1 指标摘要对象容器；不是 Fuyao 响应中的单一业务字段。 | `disproved` |
-| 同花顺-fuyao | `h1_indicators_ready` | market.h1_indicators_ready | 项目生成的 H1 可用性哨兵；取首只股票的当年中报指标请求是否返回，不是 Fuyao 原始字段，也不保证每只股票都完整返回。 | `disproved` |
-| 同花顺-fuyao | `high_price` | snapshot.high_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.high_price。官方接口将 high_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | `disproved` |
-| 同花顺-fuyao | `index_deduct_weighted_avg_roe` | profitability.index_deduct_weighted_avg_roe | 旧登记的无分组叶名身份；当前完整路径为 profitability.index_deduct_weighted_avg_roe。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `index_weighted_avg_roe` | profitability.index_weighted_avg_roe | 旧无分组根路径身份；当前完整字段路径为 profitability.index_weighted_avg_roe，裸叶不是当前解析响应的根级独立字段。 | `disproved` |
 | 同花顺-fuyao | `indicators` | a-share/financials/indicators | 财务能力分组中的指标条目数组容器；每个条目以 index_id 标识指标并以 value 保存对应值，不是单一财务指标。项目适配器读取该数组后展平为 {ability: {index_id: value}}，采集输出路径为 stocks.<ticker>.fin_indicators.<ability>.<index_id>。 | `verified` |
-| 同花顺-fuyao | `inventory_turnover_ratio` | operation.inventory_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.inventory_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
 | 同花顺-fuyao | `keyword_list` | keyword_list | 关键词列表；无关键词时返回空数组。 | `verified` |
-| 同花顺-fuyao | `last_price` | snapshot.last_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.last_price。官方接口将 last_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | `disproved` |
 | 同花顺-fuyao | `last_seal_time` | last_seal_time | 炸板股票当日最后一次封板时间，上海时区 HH:mm；上游缺失时为 null。 | `verified` |
 | 同花顺-fuyao | `limit_up_reason` | limit_up_reason | 涨停原因；上游空字符串会标准化为 `null`。 | `verified` |
-| 同花顺-fuyao | `long_term_debt_equity_ratio` | operation.long_term_debt_equity_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.long_term_debt_equity_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `low_price` | snapshot.low_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.low_price。官方接口将 low_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | `disproved` |
-| 同花顺-fuyao | `market` | market | Fuyao 采集器保存市场级结果的顶层对象容器，包含基准、涨跌停池和异动等独立输出路径；不是单一市场业务指标。各子路径按对应采集单元维护。 | `disproved` |
 | 同花顺-fuyao | `name` | name | A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。 | `verified` |
-| 同花顺-fuyao | `net_profit_cash_content` | cash-flow.net_profit_cash_content | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.net_profit_cash_content。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `open_price` | snapshot.open_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.open_price。官方接口将 open_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | `disproved` |
-| 同花顺-fuyao | `operating_cash_flow_net_divide_income` | cash-flow.operating_cash_flow_net_divide_income | 旧登记的无分组叶名身份；当前完整路径为 cash-flow.operating_cash_flow_net_divide_income。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
 | 同花顺-fuyao | `operation.current_assets_turnover_ratio` | operation.current_assets_turnover_ratio | 流动资产周转率；官方文档说明周转率通常按“次”展示。 | `verified` |
 | 同花顺-fuyao | `operation.inventory_turnover_ratio` | operation.inventory_turnover_ratio | 存货周转率；官方文档说明周转率通常按“次”展示。 | `verified` |
 | 同花顺-fuyao | `operation.long_term_debt_equity_ratio` | operation.long_term_debt_equity_ratio | 长期负债权益比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
@@ -4044,44 +3446,24 @@
 | 同花顺-fuyao | `operation.total_assets_turnover_ratio` | operation.total_assets_turnover_ratio | 总资产周转率；官方文档说明周转率通常按“次”展示。 | `verified` |
 | 同花顺-fuyao | `pay_dividends_profits_interest_cash` | pay_dividends_profits_interest_cash | 分配股利、利润或偿付利息支付的现金（原币元）。 | `verified` |
 | 同花顺-fuyao | `pay_fixed_assets_etc_cash` | pay_fixed_assets_etc_cash | 购建固定资产、无形资产和其他长期资产支付的现金（原币元）。 | `verified` |
-| 同花顺-fuyao | `pb_mrq` | valuation.pb_mrq | 已退役的旧无分组来源路径；当前完整采集路径为 valuation.pb_mrq。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
-| 同花顺-fuyao | `pcf_ttm` | valuation.pcf_ttm | 已退役的旧无分组来源路径；当前完整采集路径为 valuation.pcf_ttm。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
-| 同花顺-fuyao | `pe_mrq` | valuation.pe_mrq | 旧无分组根路径身份；当前完整采集路径为 valuation.pe_mrq。接口响应把该叶字段放在 data.item[]，项目采集输出则将 item 保存在 stocks.<代码>.valuation。本记录只退役裸叶来源路径。 | `disproved` |
-| 同花顺-fuyao | `pe_ttm` | valuation.pe_ttm | 旧无分组根路径身份；当前完整采集路径为 valuation.pe_ttm。接口响应把该叶字段放在 data.item[]，项目采集输出则将 item 保存在 stocks.<代码>.valuation。本记录只退役裸叶来源路径。 | `disproved` |
 | 同花顺-fuyao | `period` | period | 财务报表序列的年报/季报查询类型（annual/quarterly），响应中回显请求参数；不是具体财年或报告期末。 | `verified` |
 | 同花顺-fuyao | `period_end_ms` | period_end_ms | 报告期末（Asia/Shanghai 零点毫秒戳）。 | `verified` |
-| 同花顺-fuyao | `prev_price` | snapshot.prev_price | 旧无分组根路径身份；当前完整采集路径为 snapshot.prev_price。官方接口将 prev_price 列在 data.item[]，项目采集输出将 item 保存在 stocks.<代码>.snapshot。本记录只退役裸叶来源路径。 | `disproved` |
-| 同花顺-fuyao | `price_change` | snapshot.price_change | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.price_change。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
-| 同花顺-fuyao | `price_change_ratio_pct` | snapshot.price_change_ratio_pct | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.price_change_ratio_pct。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
-| 同花顺-fuyao | `probe_trading_day` | probe_trading_day | 项目调用 last_completed_trading_day() 后生成的请求日期标签，并用于构造 date_ms；不是 Fuyao 响应字段，也不单独证明响应的实际数据日期。 | `disproved` |
 | 同花顺-fuyao | `profitability.index_deduct_weighted_avg_roe` | profitability.index_deduct_weighted_avg_roe | 扣非加权净资产收益率；接口值按百分数表达。 | `verified` |
 | 同花顺-fuyao | `profitability.index_weighted_avg_roe` | profitability.index_weighted_avg_roe | 加权平均净资产收益率；接口值按百分数表达。年化与非年化比较按发行人报告明确披露的口径归一。 | `verified` |
 | 同花顺-fuyao | `profitability.sale_gross_margin` | profitability.sale_gross_margin | 销售毛利率；可比样本按（合并营业收入－合并营业成本）/合并营业收入×100%复算。 | `verified` |
 | 同花顺-fuyao | `profitability.sale_net_interest_ratio` | profitability.sale_net_interest_ratio | 销售净利率；可比样本按合并净利润/合并营业收入×100%复算。 | `verified` |
 | 同花顺-fuyao | `profitability.total_assets_net_ratio` | profitability.total_assets_net_ratio | 总资产收益率；接口值按百分数表达。2026H1样本中按当期合并净利润除以本期末与上期末未调整合并总资产的均值复算；该样本关系不外推为所有期间的通用算法。 | `verified` |
-| 同花顺-fuyao | `ps_ttm` | valuation.ps_ttm | 已退役的旧无分组来源路径；当前完整采集路径为 valuation.ps_ttm。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
-| 同花顺-fuyao | `quick_ratio` | solvency.quick_ratio | 旧登记的无分组叶名身份；当前完整路径为 solvency.quick_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
 | 同花顺-fuyao | `rank_change` | rank_change | 排名变化，正数表示上升，负数表示下降；上游缺失时为 `null`。 | `verified` |
 | 同花顺-fuyao | `rank_trend` | rank_trend | 排名趋势：`up` / `down` / `flat` / `unknown`。 | `verified` |
-| 同花顺-fuyao | `receive_account_turnover_ratio` | operation.receive_account_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.receive_account_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
 | 同花顺-fuyao | `report_date_ms` | report_date_ms | 财务报表披露日，即该报表公开披露的日期；不是报告期末 | `verified` |
-| 同花顺-fuyao | `revenue_ttm` | revenue_ttm | 项目回算的营业收入 TTM 近似兜底值：最近上一年度 Q4 累计 operating_income + 本期累计 operating_income − 上年同期累计 operating_income。不是 Fuyao 原始响应字段；与东财 Push2 f104 的营业总收入 TTM 口径不同，仅在统一输出缺少值时填入。 | `disproved` |
-| 同花顺-fuyao | `sale_gross_margin` | profitability.sale_gross_margin | 旧无分组根路径身份；当前完整字段路径为 profitability.sale_gross_margin，裸叶不是当前解析响应的根级独立字段。 | `disproved` |
-| 同花顺-fuyao | `sale_net_interest_ratio` | profitability.sale_net_interest_ratio | 旧无分组根路径身份；当前完整字段路径为 profitability.sale_net_interest_ratio，裸叶不是当前解析响应的根级独立字段。 | `disproved` |
 | 同花顺-fuyao | `solvency.assets_debt_ratio` | solvency.assets_debt_ratio | 资产负债率；可比样本按合并负债合计/合并资产总计×100%复算。 | `verified` |
 | 同花顺-fuyao | `solvency.cash_ratio` | solvency.cash_ratio | 现金比率；接口值按百分数表达。 | `verified` |
 | 同花顺-fuyao | `solvency.current_ratio` | solvency.current_ratio | 流动比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `solvency.earned_interest_multiple` | solvency.earned_interest_multiple | 已获利息倍数；官方文档说明已获利息倍数按“倍”展示。 | `verified` |
 | 同花顺-fuyao | `solvency.quick_ratio` | solvency.quick_ratio | 速动比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `total` | total | 涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。 | `verified` |
-| 同花顺-fuyao | `total_assets_growth_ratio` | growth.total_assets_growth_ratio | 旧登记的无分组叶名身份；当前完整路径为 growth.total_assets_growth_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `total_assets_net_ratio` | profitability.total_assets_net_ratio | 旧登记的无分组叶名身份；当前完整路径为 profitability.total_assets_net_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `total_assets_turnover_ratio` | operation.total_assets_turnover_ratio | 旧登记的无分组叶名身份；当前完整路径为 operation.total_assets_turnover_ratio。此记录只退役 fin_indicators.<leaf> 根路径，不否定分组路径。 | `disproved` |
-| 同花顺-fuyao | `turnover` | snapshot.turnover | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.turnover。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
 | 同花顺-fuyao | `turnover_ratio_pct` | turnover_ratio_pct | 换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。 | `verified` |
 | 同花顺-fuyao | `valuation.pcf_ttm` | valuation.pcf_ttm | 市现率 PCF_TTM（总市值 / 经营现金流 TTM） | `verified` |
-| 同花顺-fuyao | `volume` | snapshot.volume | 已退役的旧无分组来源路径；当前完整采集路径为 snapshot.volume。本条只处置路径身份，不否定目标字段的语义或单位。 | `disproved` |
-| 同花顺-fuyao | `weighted_roe` | profitability.index_weighted_avg_roe | 项目生成的 H1 摘要别名：将 profitability.index_weighted_avg_roe 原值复制到 market.h1_indicators.<code>.weighted_roe；不是 Fuyao 上游键。完整源字段释义为加权平均净资产收益率，单位 %。 | `disproved` |
 | 央视网(新闻联播) | `date` | cctv_news_broadcast_edition_date | 央视网《新闻联播》按日栏目页所对应的节目期次日期。它不表示单条新闻的事件日、单条报道的独立发布时间或本次采集日。 | `verified` |
 | 巨潮(cninfo) | `adjunct_url` | announcement_attachment_path | 巨潮公告附件的相对 URL 路径；当前核验样本指向 PDF 文件。 | `verified` |
 | 巨潮(cninfo) | `announcement_id` | announcement_id | 巨潮公告记录的标识符；是 ID，不是 URL。 | `verified` |
@@ -4090,49 +3472,9 @@
 | 巨潮(cninfo) | `ask_time` | ask_time | 互动易问答记录的发布时间戳；由 pubDate Unix 毫秒转换为本机本地时区的分钟字符串 | `verified` |
 | 巨潮(cninfo) | `date` | announcement_publish_date | 巨潮公告发布日期；项目将官方 announcementTime 毫秒时间戳按本地时区转换为 YYYY-MM-DD。不是采集目录日期。 | `verified` |
 | 巨潮(cninfo) | `title` | announcement_title | 巨潮公告标题文本；项目清理上游标题中的 HTML 标签后输出。 | `verified` |
-| 巨潮(cninfo) | `url` | announcement_id | 旧字段参考将公告 ID 误列为 url 的历史项目别名；当前解析器将同一官方 announcementId 输出到 announcement_id，附件相对路径另输出为 adjunct_url。此精确 url 路径已退出当前输出。 | `disproved` |
-| 市场源(market_sources) | `ACCUM_AMOUNT` | dragon_tiger_today[].ACCUM_AMOUNT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].ACCUM_AMOUNT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BILLBOARD_BUY_AMT` | dragon_tiger_today[].BILLBOARD_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_BUY_AMT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BILLBOARD_DEAL_AMT` | dragon_tiger_today[].BILLBOARD_DEAL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_DEAL_AMT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BILLBOARD_NET_AMT` | dragon_tiger_today[].BILLBOARD_NET_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_NET_AMT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BILLBOARD_SELL_AMT` | dragon_tiger_today[].BILLBOARD_SELL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BILLBOARD_SELL_AMT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BUY_RATIO` | dragon_tiger_today[].BUY_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_RATIO`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BUY_SEAT` | dragon_tiger_today[].BUY_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `BUY_SEAT_NEW` | dragon_tiger_today[].BUY_SEAT_NEW | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].BUY_SEAT_NEW`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `CHANGE_RATE` | dragon_tiger_today[].CHANGE_RATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_RATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `CHANGE_TYPE` | dragon_tiger_today[].CHANGE_TYPE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CHANGE_TYPE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `CLOSE_PRICE` | dragon_tiger_today[].CLOSE_PRICE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].CLOSE_PRICE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `D10_CLOSE_ADJCHRATE` | dragon_tiger_today[].D10_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D10_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `D1_CLOSE_ADJCHRATE` | dragon_tiger_today[].D1_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D1_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `D20_CLOSE_ADJCHRATE` | dragon_tiger_today[].D20_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D20_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `D2_CLOSE_ADJCHRATE` | dragon_tiger_today[].D2_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D2_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `D30_CLOSE_ADJCHRATE` | dragon_tiger_today[].D30_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D30_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `D5_CLOSE_ADJCHRATE` | dragon_tiger_today[].D5_CLOSE_ADJCHRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].D5_CLOSE_ADJCHRATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `DEAL_AMOUNT_RATIO` | dragon_tiger_today[].DEAL_AMOUNT_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_AMOUNT_RATIO`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `DEAL_NET_RATIO` | dragon_tiger_today[].DEAL_NET_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].DEAL_NET_RATIO`。旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `DTJS` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。 | `verified` |
 | 市场源(market_sources) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
-| 市场源(market_sources) | `EXPLAIN` | dragon_tiger_today[].EXPLAIN | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLAIN`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `EXPLANATION` | dragon_tiger_today[].EXPLANATION | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].EXPLANATION`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `FREE_MARKET_CAP` | dragon_tiger_today[].FREE_MARKET_CAP | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].FREE_MARKET_CAP`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `MARKET` | dragon_tiger_today[].MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].MARKET`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `NET_BS_AMT` | dragon_tiger_today[].NET_BS_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].NET_BS_AMT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SECUCODE` | dragon_tiger_today[].SECUCODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECUCODE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SECURITY_CODE` | dragon_tiger_today[].SECURITY_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_CODE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SECURITY_INNER_CODE` | dragon_tiger_today[].SECURITY_INNER_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_INNER_CODE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SECURITY_NAME_ABBR` | dragon_tiger_today[].SECURITY_NAME_ABBR | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_NAME_ABBR`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SECURITY_TYPE_CODE` | dragon_tiger_today[].SECURITY_TYPE_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SECURITY_TYPE_CODE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SELL_RATIO` | dragon_tiger_today[].SELL_RATIO | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_RATIO`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SELL_SEAT` | dragon_tiger_today[].SELL_SEAT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SELL_SEAT_NEW` | dragon_tiger_today[].SELL_SEAT_NEW | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SELL_SEAT_NEW`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SUM_BUY_AMT` | dragon_tiger_today[].SUM_BUY_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SUM_BUY_AMT`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `SUM_SELL_AMT` | dragon_tiger_today[].SUM_SELL_AMT | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].SUM_SELL_AMT`。旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `SZJS` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | `verified` |
-| 市场源(market_sources) | `TRADE_DATE` | dragon_tiger_today[].TRADE_DATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_DATE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `TRADE_ID` | dragon_tiger_today[].TRADE_ID | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_ID`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `TRADE_MARKET` | dragon_tiger_today[].TRADE_MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `TRADE_MARKET_CODE` | dragon_tiger_today[].TRADE_MARKET_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET_CODE`。旧身份不承担字段语义。 | `disproved` |
-| 市场源(market_sources) | `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `XDJS` | kpl_market_fall_stock_count | 开盘啦 MoodNumCount.list.XDJS 返回的市场下跌股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 fall_num 完全一致，最新 2026-11-27 原始值 181 与中国证券报当日公开下跌股票数相同。只确认下跌股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | `verified` |
 | 市场源(market_sources) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |
 | 市场源(market_sources) | `big_order_300w_net` | kpl_sector_300w_big_order_net | 开盘啦精选板块 Type=1 的300万大单净额字段；接口逆向文档将同一响应 row[12] 标为该标签，本项目适配器将此槽位映射至 big_order_300w_net。订单分类门槛、聚合算法、单位及来源数据日期未确认。 | `verified` |
@@ -4158,7 +3500,6 @@
 | 市场源(market_sources) | `col_18` | change_pct | 开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。 | `verified` |
 | 市场源(market_sources) | `dates` | plate_rotation_matrix_date_axis | 短线侠板块轮动矩阵列头的日期标签序列（YYYY-MM-DD），按最新至较早排列；plates[*].cells[i] 对应 dates[i]。只描述该矩阵各列标注的日期，不代表运行自然日或采集目录目标日，也不为同一 market_sources 文件中的其他接口提供来源数据日。 | `verified` |
 | 市场源(market_sources) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
-| 市场源(market_sources) | `dragon_tiger_today` | dragon_tiger_today | 项目采集器保存 Eastmoney 龙虎榜响应记录的列表容器；业务键在其每条记录内，完整路径形式为 dragon_tiger_today[].FIELD。 | `disproved` |
 | 市场源(market_sources) | `dragon_tiger_today[].ACCUM_AMOUNT` | eastmoney_lhb_security_market_total_amount | 该证券在全市场的当日成交金额；不是全市场所有证券的合计。raw 单位为元，官网以万元显示。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_BUY_AMT` | eastmoney_lhb_buy_amount | 该证券龙虎榜买入金额；raw 单位为元，官网以万元显示。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_DEAL_AMT` | eastmoney_lhb_deal_amount | 该证券龙虎榜成交金额；raw 单位为元，官网以万元显示。此语义来自对应页面列名，不以买入额加卖出额公式替代。 | `verified` |
@@ -4216,8 +3557,6 @@
 | 市场源(market_sources) | `pe_now` | kpl_sector_pe_now | 开盘啦精选板块 Type=1 的今PE字段；接口逆向文档将同一响应 row[15] 标为该标签，本项目适配器将此槽位映射至 pe_now。静态/动态/TTM 口径、成分聚合算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `performance` | cls_prev_limit_up_next_day_avg_return | 财联社市场情绪响应中的昨日涨停股次日平均涨跌幅/表现值；精确证券范围、过滤规则和计算口径尚未公开。 | `verified` |
 | 市场源(market_sources) | `plate_rotation_matrix.plates[].cells[].value` | duanxianxia_kaipan_plate_strength_score | 短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。 | `verified` |
-| 市场源(market_sources) | `plate_rotation_top` | — | 项目采集输出容器：plate_rotation_top 是 collect_market_sources() 根据 plate_rotation_matrix.plates[].cells[0] 组装的列表投影，仅保留前 10 个板块的 rank/code/name/value/color，不是开盘啦上游独立字段。容器内路径仍按各自完整身份独立核验；本裁决不解释 value 等叶字段含义，也不改变来源或采集路由。 | `disproved` |
-| 市场源(market_sources) | `plate_rotation_top[].value` | plate_rotation_matrix.plates[].cells[].value | 项目派生的板块 Top10 投影值：采集器从 plate_rotation_matrix.plates[rank].cells[0].value 复制；不是独立上游字段。此路径只说明投影血缘，不定义矩阵 value 的业务含义、单位或算法。 | `disproved` |
 | 市场源(market_sources) | `popular` | popular | 开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。 | `verified` |
 | 市场源(market_sources) | `prev_amount_wan` | kpl_previous_session_market_total_turnover_amount | KPL MoodNumCount.list.q_zrcs 返回的前一交易日全市场成交金额。7个来源日期可独立确认的批次均能与其前一交易日公开全市场成交额或相邻 KPL MoodNumCount.list.qscln 对应；两项公开整数成交额与字段值的差异未解释，保留为来源口径或精度残差。原始整数按万元解释。 | `verified` |
 | 市场源(market_sources) | `profit_ratio` | cls_prev_limit_up_next_day_positive_close_ratio | 财联社市场情绪响应中，昨日涨停股次日收盘上涨的比例；精确证券范围、过滤规则、分母和显示/取整规则尚未公开。 | `verified` |
@@ -4239,12 +3578,10 @@
 | 市场源(market_sources) | `tip` | kpl_market_sentiment_guidance_text | ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。 | `verified` |
 | 市场源(market_sources) | `total_amount_wan` | kpl_market_total_turnover_amount | KPL MoodNumCount.list.qscln 返回的全市场成交金额。保留期内7个来源日期由同响应涨跌家数与公开收盘数据独立确认的批次，均与公开沪深及北交所成交额合计接近；原始整数按万元解释。最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。该结论不外推到更细的证券类别范围。 | `verified` |
 | 市场源(market_sources) | `total_value` | kpl_sector_total_value | 开盘啦精选板块 Type=1 的总市值字段；接口逆向文档将同一响应 row[13] 标为该标签，本项目适配器将此槽位映射至 total_value。成分范围、汇总算法、单位及来源数据日期未确认。 | `verified` |
-| 市场源(market_sources) | `trade_date` | project_derived_request_trade_date | 项目请求日期输出，由 _last_completed_trading_day() 生成并写入 raw 根级 trade_date；它不是 Eastmoney 响应字段，也不能代替行级 TRADE_DATE。 | `disproved` |
 | 市场源(market_sources) | `up_open_num` | cls_market_failed_seal_stock_count | 财联社市场情绪接口在全市场收盘统计中所列封板未遂股票数（项目旧注释称“炸板”）；不据此推定该计数的特殊证券过滤规则。 | `verified` |
 | 市场源(market_sources) | `up_open_ratio` | cls_prev_limit_up_next_day_high_open_ratio | 财联社市场情绪响应中的昨日涨停股次日高开比例；高开的精确价格条件、证券范围、过滤规则和分母尚未公开。 | `verified` |
 | 市场源(market_sources) | `up_ratio` | cls_market_seal_rate_pct | 财联社市场情绪接口的全市场封板率；财联社官方涨停分析明确将该比率标注为不含ST股、退市股。7个批次与同日公布比例吻合，且数值均与涨停数除以涨停数加封板未遂数后的整数百分点一致；精确过滤集合和服务端舍入算法未由接口契约确认。 | `verified` |
 | 市场源(market_sources) | `up_ratio_num` | cls_market_limit_up_stock_count | 财联社市场情绪接口在全市场收盘统计中所列涨停股票数；与同日财联社官方涨停分析公布的涨停数在7个可用批次中逐值一致。 | `verified` |
-| 市场源(market_sources) | `value` | — | 历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。 | `disproved` |
 | 市场源(market_sources) | `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `zt` | kpl_rise_fall_limit_up_stock_count | KPL RiseFallAnalysis 的市场当日涨停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][0]。与同批 MoodNumCount 计数及项目涨停明细行数 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `zt_natural` | kpl_rise_fall_natural_limit_up_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“自然涨停（非一字板）”类别的股票数；不定义类别的服务端筛选算法。 | `verified` |

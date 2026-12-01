@@ -130,3 +130,69 @@ def test_aggregate_projection_preserves_consistent_verified_meaning():
     assert aggregate["status"] == "verified"
     assert aggregate["aggregation_status"] == "consistent"
     assert aggregate["aggregation_issues"] == []
+
+
+def test_aggregate_projection_ignores_adjudicated_non_field_identities():
+    aggregate = registry_api.build_aggregate_fields(
+        [
+            {
+                "source": "reports",
+                "code": "brief",
+                "canonical": "wrong_source_path",
+                "meaning": "旧混合章节的错误来源释义",
+                "unit": "",
+                "status": "disproved",
+                "status_resolution": "not_field_schema_token",
+            },
+            {
+                "source": "cls",
+                "code": "brief",
+                "canonical": "cls_brief",
+                "meaning": "财联社快讯摘要",
+                "unit": "文本",
+                "status": "verified",
+            },
+        ]
+    )
+
+    assert aggregate == [
+        {
+            "code": "brief",
+            "source": "cls",
+            "sources": ["cls"],
+            "section": "",
+            "canonical": "cls_brief",
+            "meaning": "财联社快讯摘要",
+            "unit": "文本",
+            "status_raw": "",
+            "status": "verified",
+            "source_statuses": {"cls": "verified"},
+            "aggregation_status": "consistent",
+            "aggregation_issues": [],
+        }
+    ]
+
+
+def test_aggregate_projection_omits_codes_with_only_non_field_identities():
+    assert (
+        registry_api.build_aggregate_fields(
+            [
+                {
+                    "source": "reports",
+                    "code": "schema_token",
+                    "status": "disproved",
+                    "status_resolution": "not_field_schema_token",
+                }
+            ]
+        )
+        == []
+    )
+
+
+def test_non_field_identity_predicate_requires_disproved_status():
+    assert registry_api.is_disproved_non_field_identity(
+        {"status": "disproved", "status_resolution": "not_field_schema_token"}
+    )
+    assert not registry_api.is_disproved_non_field_identity(
+        {"status": "unverified", "status_resolution": "not_field_schema_token"}
+    )

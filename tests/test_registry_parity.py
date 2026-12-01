@@ -9,6 +9,26 @@ from pathlib import Path
 from scripts import registry_parity
 
 
+def test_compatibility_projection_excludes_adjudicated_non_field_identities():
+    source_records = [
+        {"source": "tdx", "code": "real.value", "status": "verified"},
+        {
+            "source": "reports",
+            "code": "route-token",
+            "status": "disproved",
+            "status_resolution": "not_field_schema_token",
+        },
+    ]
+    valid_registry = {"fields": registry_parity.fra.build_aggregate_fields(source_records)}
+
+    assert registry_parity._compatibility_projection_issues(valid_registry, source_records) == []
+
+    stale_registry = {
+        "fields": valid_registry["fields"] + [{"code": "route-token", "sources": ["reports"]}]
+    }
+    assert registry_parity._compatibility_projection_issues(stale_registry, source_records)
+
+
 def test_financial_comparison_group_label_is_not_a_field_matrix_key():
     assert registry_parity.gm.clean_field("**上年同期财务比较值**") == ""
     assert registry_parity.gm.clean_field("Gemini 历史清单（19 项）") == ""
@@ -223,6 +243,61 @@ def test_non_field_token_in_baseline_requires_auditable_decision(monkeypatch):
     excluded_pairs, problems = registry_parity._validated_non_field_schema_pairs(
         [row], {("source-a", "market-enum-value")}
     )
+
+    assert excluded_pairs == set()
+    assert any("非字段 token" in problem for problem in problems)
+
+
+def test_non_field_token_outside_baseline_requires_auditable_decision(monkeypatch):
+    evidence_paths = {
+        "docs/field_verification/non_field_token.md",
+        "scripts/capture_reports.py",
+    }
+    monkeypatch.setattr(
+        registry_parity,
+        "_repo_file_exists",
+        lambda path: path in evidence_paths,
+    )
+    row = {
+        "source": "source-a",
+        "code": "misattributed-field",
+        "status": "disproved",
+        "status_resolution": "not_field_schema_token",
+        "adjudication_evidence": {
+            "decision": "disproved",
+            "decision_note": "docs/field_verification/non_field_token.md",
+            "reason": "The exact path is not emitted by this source.",
+            "evidence_files": [
+                "docs/field_verification/non_field_token.md",
+                "scripts/capture_reports.py",
+            ],
+        },
+        "superseded_status_evidence": {"status": "unverified"},
+    }
+
+    excluded_pairs, problems = registry_parity._validated_non_field_schema_pairs([row], set())
+
+    assert excluded_pairs == {("source-a", "misattributed-field")}
+    assert problems == []
+
+
+def test_non_field_token_outside_baseline_rejects_missing_evidence(monkeypatch):
+    monkeypatch.setattr(registry_parity, "_repo_file_exists", lambda _: False)
+    row = {
+        "source": "source-a",
+        "code": "misattributed-field",
+        "status": "disproved",
+        "status_resolution": "not_field_schema_token",
+        "adjudication_evidence": {
+            "decision": "disproved",
+            "decision_note": "docs/field_verification/missing.md",
+            "reason": "The exact path is not emitted by this source.",
+            "evidence_files": ["scripts/capture_reports.py"],
+        },
+        "superseded_status_evidence": {"status": "unverified"},
+    }
+
+    excluded_pairs, problems = registry_parity._validated_non_field_schema_pairs([row], set())
 
     assert excluded_pairs == set()
     assert any("非字段 token" in problem for problem in problems)
@@ -938,8 +1013,11 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     )
     assert registry["field_matrix"]["cls_telegraph_display_level_code"] == ["财联社(cls)"]
     reports_level = records_by_pair[("reports", "level")]
-    assert reports_level["status"] == "unverified"
-    assert reports_level["canonical"] == "level"
+    assert reports_level["status"] == "disproved"
+    assert reports_level["status_resolution"] == "not_field_schema_token"
+    assert reports_level["canonical"] == ""
+    assert reports_level["meaning"] == ""
+    assert reports_level["unit"] == ""
     assert "财联社(cls)" not in registry["field_matrix"].get("level", [])
     issue_way_explanation = records_by_pair[
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ISSUE_WAY_EXPLAIN")

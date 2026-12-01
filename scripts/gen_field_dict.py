@@ -340,6 +340,7 @@ def render_field_aggregate_review(registry: dict[str, Any]) -> str:
         record
         for record in records
         if source_statuses.get(str(record.get("source")), "active") not in historical_statuses
+        and not fra.is_disproved_non_field_identity(record)
     ]
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in records:

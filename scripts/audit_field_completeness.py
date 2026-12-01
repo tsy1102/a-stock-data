@@ -203,7 +203,6 @@ SECTION_MAP = [
             "12.3.1.1",
             "12.3.1.2",
             "12.9.1 push2 stock/get",
-            "12.9.2",
             "12.8.7 东财 push2 资金流",
             "12.3.4 资金流四档",
         ],
@@ -292,16 +291,17 @@ SECTION_MAP = [
     ("百度(baidu)", ["12.8.16 百度"]),
     ("沪深交易所", ["12.8.17 沪深交易所"]),
     ("巨潮(cninfo)", ["12.8.15 巨潮"]),
-    # V17.1.x 补：reports(东财 reportapi) 与 em_kline_f61(日K线端点) 此前无任何 SECTION_MAP 条目，
-    # 导致 reg 恒 0、审计永久报「无 raw 捕获」假象——实为工具缺陷，非未采集。
+    # reports(东财 reportapi) 只映射其专属 12.8.4 / 12.8.4.1 章节。
+    # §12.9.2 是 push2ex、DataCenter、同花顺热榜、财联社、巨潮等多个接口的混合附录；
+    # 将整个章节映射给 reports 会把 39 个其他接口 token 错登记成 reportapi 字段。
+    # em_kline_f61(日K线端点) 此前无 SECTION_MAP 条目，曾导致审计误报无 raw 捕获。
     (
         "reports",
         [
             "12.8.4 东财 reportapi",
             "12.8.4.1 东财 reportapi 全量 51 字段表",  # V17.1.x 全量登记
-            "12.9.2 其他接口实测发现",
         ],
-    ),  # §12.9.2 含「reportapi 研报（实测 51 字段）」全表
+    ),
     ("东财-em_kline_f61", ["12.3.3 日K线"]),
     ("东财-datacenter(英文键)", ["12.8.3.1 datacenter 北向持股"]),
     ("东财-热榜(em_hot)", ["em_hot", "热榜"]),

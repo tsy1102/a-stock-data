@@ -41,6 +41,15 @@ UNRESOLVED_MEANING_MARKERS = frozenset(
         "-",
     }
 )
+NON_FIELD_STATUS_RESOLUTIONS = frozenset(
+    {
+        "not_field_schema_token",
+        "collector_output_container",
+        "retired_legacy_path",
+        "project_derived_capture_output",
+        "mixed_source_capture_passthrough",
+    }
+)
 
 
 def load_registry(path: str = REGISTRY) -> dict:
@@ -173,13 +182,22 @@ def source_field_semantic_issues(record: dict) -> List[str]:
     return sorted(issues)
 
 
+def is_disproved_non_field_identity(record: dict) -> bool:
+    """Return whether this exact source record is adjudicated as a non-field path."""
+    return (
+        record.get("status") == "disproved"
+        and record.get("status_resolution") in NON_FIELD_STATUS_RESOLUTIONS
+    )
+
+
 def build_aggregate_fields(source_records: List[dict]) -> List[dict]:
     """Build the legacy-by-code view without erasing source-level distinctions.
 
     ``source_fields`` remains authoritative. The compatibility ``fields`` view
     groups rows by their short code, so this function marks semantic divergence
     and incomplete metadata explicitly and never reports an ambiguous aggregate
-    as verified.
+    as verified. Exact source identities adjudicated as non-fields remain in
+    ``source_fields`` for audit/parity but do not contribute to field aggregates.
     """
     by_code: Dict[str, List[dict]] = defaultdict(list)
     for record in source_records:
@@ -187,6 +205,8 @@ def build_aggregate_fields(source_records: List[dict]) -> List[dict]:
         code = record.get("code")
         if not isinstance(source, str) or not source or not isinstance(code, str) or not code:
             raise ValueError("source records require non-empty source and code")
+        if is_disproved_non_field_identity(record):
+            continue
         by_code[code].append(record)
 
     aggregates: List[dict] = []

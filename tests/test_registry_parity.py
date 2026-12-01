@@ -1493,12 +1493,25 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         for row in captured
         if row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert unregistered_paths == {
-        (
-            "市场源(market_sources)",
-            "plate_rotation_matrix.plates[].cells[].value",
-        ),
-    }
+    assert unregistered_paths == set()
+    matrix_strength = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] == "plate_rotation_matrix.plates[].cells[].value"
+    )
+    assert matrix_strength["status"] == "verified"
+    assert matrix_strength["status_resolution"] == "verified_by_empirical_addendum"
+    assert matrix_strength["status_evidence"]["evidence_file"] == (
+        "research/20261201_unknown_field_rotation_round56.md"
+    )
+    assert matrix_strength["status_evidence"]["adjudication_ids"] == [
+        "20261201-market-sources-matrix-kaipan-strength-score"
+    ]
+    assert any(
+        item.get("id") == "20261201-market-sources-matrix-kaipan-strength-score"
+        for item in matrix_strength["adjudications"]
+    )
     top_projection = next(
         row
         for row in captured
@@ -1550,6 +1563,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "vol_ratio"),
         ("市场源(market_sources)", "col_09"),
         ("市场源(market_sources)", "strength"),
+        ("市场源(market_sources)", "plate_rotation_matrix.plates[].cells[].value"),
         ("市场源(market_sources)", "errcode"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
@@ -1697,6 +1711,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "qscln",
         "q_zrcs",
         "errcode",
+        "plate_rotation_matrix.plates[].cells[].value",
     }
     errcode = kpl_strength_fields["errcode"]
     assert errcode["canonical"] == "kpl_response_error_code"
@@ -1909,10 +1924,6 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert {(row["source"], row["code"]) for row in unverified} == {
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "ttag"),
-        (
-            "市场源(market_sources)",
-            "plate_rotation_matrix.plates[].cells[].value",
-        ),
     }
     for row in unverified:
         assert row["status"] == "unverified"

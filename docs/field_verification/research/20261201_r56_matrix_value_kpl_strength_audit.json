@@ -1,0 +1,54 @@
+{
+  "target": "市场源(market_sources)::plate_rotation_matrix.plates[].cells[].value",
+  "comparison": "same-date matrix value vs date-anchored KPL Type=5 row[2] strength",
+  "observations": 18,
+  "dates": [
+    "2026-11-27",
+    "2026-11-30"
+  ],
+  "exact": 8,
+  "within_0_5pct": 9,
+  "within_1pct": 12,
+  "within_2pct": 15,
+  "max_absolute_relative_error_pct": "5.621207282018524433088470137",
+  "mean_absolute_relative_error_pct": "1.103702334585276512816446702",
+  "spearman_rank_correlation_by_date": {
+    "2026-11-27": 1.0,
+    "2026-11-30": 1.0
+  },
+  "input_evidence": {
+    "2026-11-27": {
+      "matrix_raw_sha256": "e46aa0b81cc6337c2c5e56cde8efe884eaa84d47387909ff5404cb7387b1ba13",
+      "kpl_evidence_sha256": {
+        "type5_response": "3e9e2090cc05610df7b693eaacd7445a0c85d160aae81f4e2fe44c772bd70563"
+      },
+      "date_evidence": "saved R54 Type=5 raw response; response_day exact",
+      "matrix_dates_count": 20,
+      "matrix_date_present": true,
+      "kpl_response_day": [
+        "2026-11-27"
+      ]
+    },
+    "2026-11-30": {
+      "matrix_raw_sha256": "e9647a83559f98826908c15a9cb377a156bedb16d628be77d1b33f3020950577",
+      "kpl_evidence_sha256": {
+        "market_sources_raw": "e9647a83559f98826908c15a9cb377a156bedb16d628be77d1b33f3020950577",
+        "meta": "b6985031eff9cfb138e99a8db391833b8c9428c4897a240cf1d4c6e027890fa1"
+      },
+      "date_evidence": "selected-unit raw/meta; response.Day_exact",
+      "matrix_dates_count": 20,
+      "matrix_date_present": true,
+      "kpl_response_day": [
+        "2026-11-30"
+      ]
+    }
+  },
+  "audit_csv": "20261201_r56_matrix_value_kpl_strength_audit.csv",
+  "official_reference": "https://www.kaipanla.com/article/38493",
+  "third_party_endpoint_reference": "https://github.com/627-hub/duanxianxia-skill/blob/master/SKILL.md",
+  "limitations": [
+    "This is a small two-date, top-10-overlap audit, not a proof of numeric equivalence.",
+    "The endpoint guide is third-party reverse engineering, not a provider API contract.",
+    "Official Kaipanla describes the multidimensional strength metric but does not publish its formula or this aggregator mapping."
+  ]
+}

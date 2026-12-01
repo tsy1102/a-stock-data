@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 231 个 code；聚合定义不完整 120 个 code；疑似合并文本 940 条逐源记录。
+> 聚合歧义 231 个 code；聚合定义不完整 120 个 code；疑似合并文本 941 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -4215,6 +4215,7 @@
 | 市场源(market_sources) | `pe_next` | kpl_sector_pe_next | 开盘啦精选板块 Type=1 的明PE字段；接口逆向文档将同一响应 row[16] 标为该标签，本项目适配器将此槽位映射至 pe_next。预测定义与期限、成分聚合算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `pe_now` | kpl_sector_pe_now | 开盘啦精选板块 Type=1 的今PE字段；接口逆向文档将同一响应 row[15] 标为该标签，本项目适配器将此槽位映射至 pe_now。静态/动态/TTM 口径、成分聚合算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `performance` | cls_prev_limit_up_next_day_avg_return | 财联社市场情绪响应中的昨日涨停股次日平均涨跌幅/表现值；精确证券范围、过滤规则和计算口径尚未公开。 | `verified` |
+| 市场源(market_sources) | `plate_rotation_matrix.plates[].cells[].value` | duanxianxia_kaipan_plate_strength_score | 短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。 | `verified` |
 | 市场源(market_sources) | `plate_rotation_top` | — | 项目采集输出容器：plate_rotation_top 是 collect_market_sources() 根据 plate_rotation_matrix.plates[].cells[0] 组装的列表投影，仅保留前 10 个板块的 rank/code/name/value/color，不是开盘啦上游独立字段。容器内路径仍按各自完整身份独立核验；本裁决不解释 value 等叶字段含义，也不改变来源或采集路由。 | `disproved` |
 | 市场源(market_sources) | `plate_rotation_top[].value` | plate_rotation_matrix.plates[].cells[].value | 项目派生的板块 Top10 投影值：采集器从 plate_rotation_matrix.plates[rank].cells[0].value 复制；不是独立上游字段。此路径只说明投影血缘，不定义矩阵 value 的业务含义、单位或算法。 | `disproved` |
 | 市场源(market_sources) | `popular` | popular | 开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。 | `verified` |

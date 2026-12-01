@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-11-29",
+    "updated": "2026-12-01",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
@@ -26,13 +26,12 @@
       "registry_status_only_single_source": 318,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 151,
-      "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 607,
-      "verified": 2014,
-      "verified_by_empirical_addendum": 388,
+      "unverified": 606,
+      "verified": 2015,
+      "verified_by_empirical_addendum": 389,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -32933,19 +32932,16 @@
         "市场源(market_sources)"
       ],
       "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "duanxianxia_kaipan_plate_strength_score",
+      "meaning": "短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "plate_rotation_top",
@@ -51226,6 +51222,9 @@
       "市场源(market_sources)"
     ],
     "kpl_sector_pe_next": [
+      "市场源(market_sources)"
+    ],
+    "duanxianxia_kaipan_plate_strength_score": [
       "市场源(market_sources)"
     ]
   },
@@ -293566,26 +293565,75 @@
       "code": "plate_rotation_matrix.plates[].cells[].value",
       "identity": "市场源(market_sources)::plate_rotation_matrix.plates[].cells[].value",
       "path": "plate_rotation_matrix.plates[].cells[].value",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "duanxianxia_kaipan_plate_strength_score",
+      "meaning": "短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。",
       "unit": "",
       "section": "docs/field_verification/research/20261129_unknown_field_rotation_round48.md",
       "sections": [
+        "2026-12-01 短线侠开盘啦板块矩阵强度语义核验",
         "docs/field_verification/research/20261129_unknown_field_rotation_round48.md"
       ],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "runtime_path_unregistered"
+          "verified"
         ],
-        "evidence_file": "docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md"
+        "evidence_file": "research/20261201_unknown_field_rotation_round56.md",
+        "adjudication_ids": [
+          "20261201-market-sources-matrix-kaipan-strength-score"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_sha256": "45a35324e02f6f77708c67cb45af87891c8dba257921c5e1b38e2c36fdd3e822",
+        "sample": {
+          "scope": "2026-11-27、2026-11-30；矩阵单元日期与 KPL Type=5 response.Day 精确相同；18 个重叠板块均按同日强度排序保持一致（每日期 Spearman=1.0），故此处 matched_count 统计的是宽义强度语义/排序一致性，不是原始数值等价。8/18 数值精确相等、15/18 在 2% 内、3/18 超过 2% 的数值差异已在证据报告中单列，不建立逐值映射。逐批输入哈希及完整行见 research/20261201_r56_matrix_value_kpl_strength_audit.json 和 research/20261201_r56_matrix_value_kpl_strength_audit.csv。每日日榜 1 个矩阵板块未出现在对应 KPL 响应中，共排除 2 项。",
+          "comparison_count": 18,
+          "matched_count": 18,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-12-01 短线侠开盘啦板块矩阵强度语义核验",
+          "canonical": "duanxianxia_kaipan_plate_strength_score",
+          "meaning": "短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-01",
+          "status": "verified",
+          "adjudication_id": "20261201-market-sources-matrix-kaipan-strength-score",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261201_unknown_field_rotation_round56.md",
+          "evidence_sha256": "45a35324e02f6f77708c67cb45af87891c8dba257921c5e1b38e2c36fdd3e822",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "duanxianxia_kaipan_plate_strength_score",
+              "meaning": "短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "2026-11-27、2026-11-30；矩阵单元日期与 KPL Type=5 response.Day 精确相同；18 个重叠板块均按同日强度排序保持一致（每日期 Spearman=1.0），故此处 matched_count 统计的是宽义强度语义/排序一致性，不是原始数值等价。8/18 数值精确相等、15/18 在 2% 内、3/18 超过 2% 的数值差异已在证据报告中单列，不建立逐值映射。逐批输入哈希及完整行见 research/20261201_r56_matrix_value_kpl_strength_audit.json 和 research/20261201_r56_matrix_value_kpl_strength_audit.csv。每日日榜 1 个矩阵板块未出现在对应 KPL 响应中，共排除 2 项。",
+            "comparison_count": 18,
+            "matched_count": 18,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -293595,7 +293643,49 @@
           "path": "plate_rotation_matrix.plates[].cells[].value"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261201-market-sources-matrix-kaipan-strength-score",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-01",
+          "decision_file": "adjudications/20261201_matrix_value_empirical_semantics.json",
+          "evidence_file": "research/20261201_unknown_field_rotation_round56.md",
+          "evidence_sha256": "45a35324e02f6f77708c67cb45af87891c8dba257921c5e1b38e2c36fdd3e822",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "duanxianxia_kaipan_plate_strength_score",
+              "meaning": "短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器将 from=kaipan 接口数值直接解析为矩阵单元 value；第三方公开接口逆向文档把该模式标为开盘啦强度分，开盘啦官方产品资料定义了板块强度的多维指标语义。再以矩阵自身逐单元 date 和 KPL Type=5 response.Day 精确日期锚对齐 2026-11-27、11-30 样本：18 个共同板块两日的排序 Spearman 均为 1.0，8 个值完全相等、15 个相对差不超过 2%，同时保留 3 个超过 2% 的数值反例（最大 5.62%）。这些反例阻止原始值等价映射，但不推翻官方支持的板块强度类别释义。此裁决仅确认该完整路径的宽义语义，不确认 market_sources 聚合提供方、精确算法、计量单位、来源独立性或与 KPL 原始 strength 的逐值映射；不创建 mappings。",
+          "sample": {
+            "scope": "2026-11-27、2026-11-30；矩阵单元日期与 KPL Type=5 response.Day 精确相同；18 个重叠板块均按同日强度排序保持一致（每日期 Spearman=1.0），故此处 matched_count 统计的是宽义强度语义/排序一致性，不是原始数值等价。8/18 数值精确相等、15/18 在 2% 内、3/18 超过 2% 的数值差异已在证据报告中单列，不建立逐值映射。逐批输入哈希及完整行见 research/20261201_r56_matrix_value_kpl_strength_audit.json 和 research/20261201_r56_matrix_value_kpl_strength_audit.csv。每日日榜 1 个矩阵板块未出现在对应 KPL 响应中，共排除 2 项。",
+            "comparison_count": 18,
+            "matched_count": 18,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

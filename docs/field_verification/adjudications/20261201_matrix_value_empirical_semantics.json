@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-01",
+  "evidence_file": "docs/field_verification/research/20261201_unknown_field_rotation_round56.md",
+  "evidence_sha256": "45a35324e02f6f77708c67cb45af87891c8dba257921c5e1b38e2c36fdd3e822",
+  "decisions": [
+    {
+      "id": "20261201-market-sources-matrix-kaipan-strength-score",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "plate_rotation_matrix.plates[].cells[].value"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "duanxianxia_kaipan_plate_strength_score",
+      "meaning": "短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。",
+      "unit": "",
+      "section": "2026-12-01 短线侠开盘啦板块矩阵强度语义核验",
+      "rationale": "项目适配器将 from=kaipan 接口数值直接解析为矩阵单元 value；第三方公开接口逆向文档把该模式标为开盘啦强度分，开盘啦官方产品资料定义了板块强度的多维指标语义。再以矩阵自身逐单元 date 和 KPL Type=5 response.Day 精确日期锚对齐 2026-11-27、11-30 样本：18 个共同板块两日的排序 Spearman 均为 1.0，8 个值完全相等、15 个相对差不超过 2%，同时保留 3 个超过 2% 的数值反例（最大 5.62%）。这些反例阻止原始值等价映射，但不推翻官方支持的板块强度类别释义。此裁决仅确认该完整路径的宽义语义，不确认 market_sources 聚合提供方、精确算法、计量单位、来源独立性或与 KPL 原始 strength 的逐值映射；不创建 mappings。",
+      "sample": {
+        "scope": "2026-11-27、2026-11-30；矩阵单元日期与 KPL Type=5 response.Day 精确相同；18 个重叠板块均按同日强度排序保持一致（每日期 Spearman=1.0），故此处 matched_count 统计的是宽义强度语义/排序一致性，不是原始数值等价。8/18 数值精确相等、15/18 在 2% 内、3/18 超过 2% 的数值差异已在证据报告中单列，不建立逐值映射。逐批输入哈希及完整行见 research/20261201_r56_matrix_value_kpl_strength_audit.json 和 research/20261201_r56_matrix_value_kpl_strength_audit.csv。每日日榜 1 个矩阵板块未出现在对应 KPL 响应中，共排除 2 项。",
+        "comparison_count": 18,
+        "matched_count": 18,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2
+      }
+    }
+  ]
+}

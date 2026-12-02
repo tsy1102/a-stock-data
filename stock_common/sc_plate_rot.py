@@ -112,7 +112,7 @@ def get_plate_rotation_matrix(
     """板块轮动矩阵（N 天 × TopN 板块）。
 
     Args:
-        source: 'ths'（涨幅%）/ 'kaipan'（强度分）
+        source: 'ths'（涨幅%）/ 'kaipan'（已核实为强度分值；具体公式和单位未公开）
         days: 回溯天数（10/20/30/50）
         top_n: 返回前 N 名板块
 
@@ -121,6 +121,7 @@ def get_plate_rotation_matrix(
           'dates': ['2026-08-07', '2026-08-06', ...],   # newest first
           'source': 'kaipan',
           'plates': [{'rank': 1, 'cells': [{'date','code','name','value','color'}...]}...]
+          ``value`` 的解释按 source 区分；kaipan 模式表示板块强度分值。
         }
     """
     d = _post("/api/getPlateRotatData", {"from": source, "days": days})

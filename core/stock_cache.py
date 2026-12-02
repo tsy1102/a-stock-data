@@ -899,9 +899,8 @@ def set_cache(
                 cache_ttl = min(ttl, _ZHB_UNVERIFIED_CACHE_TTL_SECONDS)
     key = _build_key(category, func_name, *args, **kwargs)
     now = time.time()
-    # V9.0: trading_day 模式 — 过期时间设为下一个交易日 15:00
-    # V16.2 修复: min(now+ttl, 交易日截止) —— 盘中 ttl 仍生效（如 stock_quote 30min），
-    # 修复原实现 trading_day 覆盖 ttl 导致实时数据盘中冻结到收盘的问题
+    # trading_day 模式以“下一个数据交易日 09:30”为过期边界，并再受 TTL 上限约束。
+    # 因此盘中短 TTL 仍可刷新，不会把动态行情冻结到收盘。
     expires_at = _calc_trading_day_expiry() if trading_day else now + cache_ttl
     if trading_day:
         expires_at = min(expires_at, now + cache_ttl)
@@ -1191,7 +1190,8 @@ def cached(
         ttl_seconds: 覆盖 TTL，None 则用 TTL[category]
         use_args: True=缓存 key 包含函数参数（区分不同股票代码），False=仅函数名
         valid_if: 可选校验函数，接收函数返回值，True=写入缓存，False=跳过
-        trading_day: True=按交易日过期（下一个交易日 15:00），False=固定 TTL（默认）
+        trading_day: True=不晚于下一个数据交易日 09:30 过期，并受 TTL 上限约束；
+                     False=固定 TTL（默认）
         cross_verify: True=启用交叉验证（两次获取一致才标记为已验证，未验证不返回缓存）
     """
     _ttl = ttl_seconds if ttl_seconds is not None else TTL.get(category, TTL["default"])

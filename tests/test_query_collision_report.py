@@ -1,10 +1,13 @@
 import copy
+import gzip
+import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
 from scripts import collision_candidate_reviews, collision_reporting
+from scripts import query_collision_report as query_report_module
 from scripts.query_collision_report import (
     ReportQueryError,
     list_report_sections,
@@ -245,6 +248,62 @@ def test_query_is_read_only_and_does_not_mark_candidates_reviewed(tmp_path):
     assert result["candidate_review"]["status"] == "pending"
     assert result["candidate_review"]["pending_count"] == 2
     assert report_path.read_bytes() == original
+
+
+def test_query_reads_gzip_report_and_hashes_uncompressed_evidence(tmp_path):
+    original_path = _write_report(tmp_path)
+    raw = original_path.read_bytes()
+    compressed_path = original_path.with_suffix(original_path.suffix + ".gz")
+    compressed_path.write_bytes(gzip.compress(raw, mtime=0))
+
+    result = query_collision_report(
+        compressed_path,
+        sections=["method_candidate_inventory"],
+        output_format="json",
+    )
+
+    assert result["report_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert result["report"].endswith("collision_report.json.gz")
+
+
+def test_query_accepts_hash_pinned_legacy_report_with_omitted_empty_sections(tmp_path, monkeypatch):
+    report = _report()
+    legacy_sections = query_report_module._LEGACY_COMPLETENESS_EMPTY_SECTIONS[
+        "b9e997fafea31dcf85c11368bb0399e0a68462ba97b74ef83206db9aadfeb414"
+    ]
+    stored = report["report_completeness"]
+    for path in legacy_sections:
+        if path[0] == "source_relation_review":
+            report.pop(path[0])
+            stored["top_level_sections"].pop(path[0], None)
+            stored["sections"].pop(".".join(path), None)
+            stored["sections"].pop(path[0], None)
+            continue
+        parent = report
+        for key in path[:-1]:
+            parent = parent[key]
+        parent.pop(path[-1])
+        stored["sections"].pop(".".join(path))
+        stored["sections"]["candidate_triage"]["json_record_count"] -= 1
+        stored["top_level_sections"]["candidate_triage"]["record_count"] -= 1
+    report["report_completeness"] = stored
+    report_path = _write_report(tmp_path, report)
+    raw = report_path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    monkeypatch.setitem(
+        query_report_module._LEGACY_COMPLETENESS_EMPTY_SECTIONS,
+        digest,
+        legacy_sections,
+    )
+
+    result = query_collision_report(
+        report_path,
+        sections=["method_candidate_inventory"],
+        output_format="json",
+    )
+
+    assert result["report_sha256"] == digest
+    assert result["report_completeness"] == "complete"
 
 
 def test_query_requires_a_bounded_selection_and_rejects_unknown_sections(tmp_path):

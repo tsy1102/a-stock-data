@@ -2,6 +2,16 @@
 
 `collide.py` 只发现候选，不直接改变主字典。报告完整性与全量候选审阅按 [`COLLISION_REPORT_REVIEW.md`](COLLISION_REPORT_REVIEW.md) 执行。只有经过逐项证据复核的决定，才能通过此流程写入逐源字段注册表。数值命中本身不是语义定案。用户要求运行采集并碰撞时，授权包含对达到现行规则的候选完成本流程；执行者应自行完成预览、应用和验证，无需再次请求进入定案。未达到门槛的候选保持原状态，并记录证据缺口。
 
+## 证据文本与规范哈希
+
+需要为裁决证据文本计算 SHA-256 时，使用规范 LF 摘要，避免 PowerShell `Export-Csv` / `Set-Content` 行尾与 Git 规范化造成摘要差异：
+
+```powershell
+.\scripts\run_with_system_python.ps1 scripts\evidence_hash.py 'path\to\evidence.md'
+```
+
+Python 代码可调用 `canonical_text_file_sha256()`。读取既有证据时，校验器通过 `text_file_sha256_candidates()` 接受字节、LF 和 CRLF 表示；行尾差异不应单独作为改写或恢复原证据的理由。
+
 ## 先选择定案范围
 
 - **确认单一来源字段语义**：使用“单源上游契约核验”或“单源实证定案”。该结论只确认精确 `(source, 完整 code path)` 的来源内含义；不要求 L1/L1-U、跨源独立性、重复数据日或跨源 `mappings`。达到相应证据门槛后，应直接定案，即使上游标签冲突的根因仍未查明，也应把根因单列为未决问题。

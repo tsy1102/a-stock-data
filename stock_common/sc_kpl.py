@@ -220,14 +220,15 @@ def get_kpl_plate_strength(
 ) -> List[Dict[str, Any]]:
     """KPL 精选板块强度（RealRankingInfo ZSType=7）——强度/涨幅/主力净额/今明 PE。
 
-    字典 §12.17：list 19 元素数组：
+    Type=1 字典 §12.17：list 19 元素数组：
       [0]=板块代码 [1]=名称 [2]=强度 [3]=涨幅 [4]=涨速 [5]=成交额 [6]=主力净额
       [7]=主买 [8]=主卖 [9]=量比 [10]=流通值 [12]=300万大单净额 [13]=总市值
       [14]=机构增仓 [15]=今PE [16]=明PE
     [9] 的来源内语义及未公开的公式边界见
     docs/field_verification/adjudications/20261128_kpl_plate_vol_ratio_semantics.md。
     date: 可选目标数据日（YYYY-MM-DD）。传入时走 apphis / Type=5 历史端，并固定 09:25–15:00；
-          响应 Day 必须唯一且与请求日相同。不传时走 apphq / Type=1 实时端。
+          响应 Day 必须唯一且与请求日相同。Type=1 的字段语义裁决不适用于 Type=5，故历史模式
+          只返回 code/name 和可选原始列。不传时走 apphq / Type=1 实时端并返回已登记的字段名。
     """
     p = _base()
     p.update(
@@ -276,24 +277,26 @@ def get_kpl_plate_strength(
     for row in d.get("list") or []:
         if len(row) < 17:
             continue
-        result = {
-            "code": row[0],
-            "name": row[1],
-            "strength": _optional_float(row[2]),
-            "change_pct": _optional_float(row[3]),
-            "speed": _optional_float(row[4]),
-            "amount": _optional_float(row[5]),
-            "main_inflow": _optional_float(row[6]),
-            "main_buy": _optional_float(row[7]),
-            "main_sell": _optional_float(row[8]),
-            "vol_ratio": _optional_float(row[9]),
-            "circulation_value": _optional_float(row[10]),
-            "big_order_300w_net": _optional_float(row[12]),
-            "total_value": _optional_float(row[13]),
-            "institution_add": _optional_float(row[14]),
-            "pe_now": _optional_float(row[15]),
-            "pe_next": _optional_float(row[16]),
-        }
+        result = {"code": row[0], "name": row[1]}
+        if requested_date is None:
+            result.update(
+                {
+                    "strength": _optional_float(row[2]),
+                    "change_pct": _optional_float(row[3]),
+                    "speed": _optional_float(row[4]),
+                    "amount": _optional_float(row[5]),
+                    "main_inflow": _optional_float(row[6]),
+                    "main_buy": _optional_float(row[7]),
+                    "main_sell": _optional_float(row[8]),
+                    "vol_ratio": _optional_float(row[9]),
+                    "circulation_value": _optional_float(row[10]),
+                    "big_order_300w_net": _optional_float(row[12]),
+                    "total_value": _optional_float(row[13]),
+                    "institution_add": _optional_float(row[14]),
+                    "pe_now": _optional_float(row[15]),
+                    "pe_next": _optional_float(row[16]),
+                }
+            )
         if capture_raw:
             result["raw_columns"] = {
                 f"col_{index:02d}": value for index, value in enumerate(row) if index not in (0, 1)

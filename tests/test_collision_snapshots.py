@@ -139,6 +139,80 @@ def test_audited_batch_witness_opens_only_its_exact_ineligible_subtree():
     assert any("按已审计批次日期见证仅开放精确竞价子树" in item for item in diagnostics)
 
 
+def test_kpl_type5_history_is_excluded_from_type1_field_collisions():
+    snapshot = Snapshot(
+        source="market_sources",
+        domain=TRADING,
+        sample_date=date(2026, 11, 27),
+        capture_date=date(2026, 11, 30),
+        folder="20261130",
+        path="raw_market_sources.json",
+        document={
+            "kpl_plate_strength": [
+                {"code": "801001", "name": "测试板块", "raw_columns": {"col_17": 9}}
+            ],
+            "__source_meta__": {
+                "kpl_plate_strength": {
+                    "collision_eligible": False,
+                    "collision_exclusion_reason": (
+                        "Type=5 historical response; Type=1 field adjudications do not apply"
+                    ),
+                }
+            },
+        },
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 11, 30, 16, 0),
+        date_origin="source_as_of",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    diagnostics = []
+
+    load_snapshots([snapshot], store, diagnostics, allowed_trading_dates={"20261127"})
+
+    assert not store
+    assert any("market_sources/kpl_plate_strength: 已排除正式碰撞" in item for item in diagnostics)
+
+
+def test_legacy_kpl_history_without_collision_marker_fails_closed():
+    document = {
+        "kpl_plate_strength": [
+            {"code": "801001", "name": "测试板块", "raw_columns": {"col_17": 9}}
+        ],
+        "__source_meta__": {
+            "kpl_plate_strength": {
+                "adapter": "stock_common.get_kpl_plate_strength",
+                "requested_trade_date": "2026-11-27",
+                "response_day": "2026-11-27",
+            }
+        },
+    }
+    snapshot = Snapshot(
+        source="market_sources",
+        domain=TRADING,
+        sample_date=date(2026, 11, 27),
+        capture_date=date(2026, 11, 30),
+        folder="20261130",
+        path="raw_market_sources.json",
+        document=document,
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 11, 30, 16, 0),
+        date_origin="source_as_of",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    diagnostics = []
+
+    load_snapshots([snapshot], store, diagnostics, allowed_trading_dates={"20261127"})
+
+    assert not store
+    assert any("历史快照未明确声明" in item for item in diagnostics)
+
+
 def test_etf_record_date_counts_as_explicit_source_date_in_field_coverage():
     result = build_field_coverage(
         [_etf_snapshot()],

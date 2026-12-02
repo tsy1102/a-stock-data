@@ -268,7 +268,7 @@ class TestCanonicalDataAPI(unittest.TestCase):
             with patch.object(dp, "_should_use_zhb_for_realtime", return_value=False) as route:
                 with patch("core.tdx_client.tdx_get_quote_full", return_value={"change_pct": 2.5}):
                     self.assertEqual(_accessors.get_change_pct("600519"), 2.5)
-                route.assert_called_once_with()
+        route.assert_called_once_with()
 
     def test_get_canonical_stock_data_returns_dataclass(self):
         with _offline_canonical_sources():
@@ -335,6 +335,28 @@ class TestCanonicalDataAPI(unittest.TestCase):
                             self.assertEqual(cdata.time_anchor, "t_day")
                             self.assertTrue(cdata.collected_at)
                             self.assertEqual(cdata.field_sources["price"], "zhb:cache")
+
+
+class TestZtStreakInfo(unittest.TestCase):
+    def test_normalizes_zhb_values_and_rejects_fractional_streak(self):
+        payload = {
+            "zt_lianban": 2.5,
+            "zt_type": None,
+            "zt_seal_amount": "1250.5",
+            "zt_seal_amount_1d": "invalid",
+            "zt_seal_amount_2d": 900,
+        }
+        with mock.patch(
+            "stock_common.sc_datasource.get_zhb_single_stock_data", return_value=payload
+        ) as fetch:
+            result = dp.get_zt_streak_info("600000")
+
+        fetch.assert_called_once_with("600000")
+        self.assertEqual(result["zt_lianban"], 0)
+        self.assertEqual(result["zt_type"], -1)
+        self.assertEqual(result["zt_seal_amount"], 1250.5)
+        self.assertEqual(result["zt_seal_amount_1d"], 0.0)
+        self.assertEqual(result["zt_seal_amount_2d"], 900.0)
 
 
 if __name__ == "__main__":

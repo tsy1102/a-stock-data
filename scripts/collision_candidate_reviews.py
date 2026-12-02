@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import copy
 import datetime as dt
+import gzip
 import hashlib
 import json
 import os
 import re
 import tempfile
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -831,9 +833,18 @@ def _resolve_evidence_refs(
         if not candidate_path.is_file():
             raise ValueError(f"evidence file does not exist: {relative.as_posix()}")
         content = candidate_path.read_bytes()
-        digest = hashlib.sha256(content).hexdigest()
+        digest_content = content
+        is_gzipped_json = candidate_path.name.lower().endswith(".json.gz")
+        if is_gzipped_json:
+            try:
+                content = gzip.decompress(content)
+            except (OSError, EOFError, zlib.error) as exc:
+                raise ValueError(
+                    f"evidence JSON archive is invalid: {relative.as_posix()}"
+                ) from exc
+        digest = hashlib.sha256(digest_content).hexdigest()
         resolved.append({"path": relative.as_posix(), "sha256": digest})
-        if candidate_path.suffix.lower() == ".json":
+        if candidate_path.suffix.lower() == ".json" or is_gzipped_json:
             try:
                 report = json.loads(content.decode("utf-8"))
             except (UnicodeError, json.JSONDecodeError) as exc:

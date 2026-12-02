@@ -2095,12 +2095,18 @@ def get_zt_streak_info(code: str) -> Dict[str, Any]:
         from stock_common.sc_datasource import get_zhb_single_stock_data
 
         z = get_zhb_single_stock_data(code) or {}
+        raw_streak = _safe_float(z.get("zt_lianban"))
+        streak = int(raw_streak) if math.isfinite(raw_streak) and raw_streak.is_integer() else 0
+        try:
+            zt_type = int(z.get("zt_type", -1) if z.get("zt_type") is not None else -1)
+        except (TypeError, ValueError, OverflowError):
+            zt_type = -1
         return {
-            "zt_lianban": int(z.get("zt_lianban", 0) or 0),
-            "zt_type": int(z.get("zt_type", -1) if z.get("zt_type") is not None else -1),
-            "zt_seal_amount": float(z.get("zt_seal_amount", 0) or 0),
-            "zt_seal_amount_1d": float(z.get("zt_seal_amount_1d", 0) or 0),
-            "zt_seal_amount_2d": float(z.get("zt_seal_amount_2d", 0) or 0),
+            "zt_lianban": streak,
+            "zt_type": zt_type,
+            "zt_seal_amount": _safe_float(z.get("zt_seal_amount")),
+            "zt_seal_amount_1d": _safe_float(z.get("zt_seal_amount_1d")),
+            "zt_seal_amount_2d": _safe_float(z.get("zt_seal_amount_2d")),
         }
     except Exception as _e:
         _debug_log(f"data_provider get_zt_streak_info ({code}): {_e}")

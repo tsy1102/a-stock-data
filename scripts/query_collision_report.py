@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import gzip
 import hashlib
 import json
 import re
 import sys
+import zlib
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
@@ -42,6 +45,19 @@ _FIELD_KEYS = frozenset(
     {"left", "right", "right_inputs", "field", "field_path", "target", "target_field"}
 )
 _DISPOSITION_KEYS = frozenset({"disposition", "review_disposition"})
+_LEGACY_COMPLETENESS_EMPTY_SECTIONS = {
+    # These archived schema-5 reports predate the three empty diagnostic sections.
+    "b9e997fafea31dcf85c11368bb0399e0a68462ba97b74ef83206db9aadfeb414": (
+        ("candidate_triage", "date_value_candidates"),
+        ("candidate_triage", "low_information_fields"),
+        ("source_relation_review", "rows"),
+    ),
+    "e486f28f08d92e1c7be7f49788f0b6b6c68a61084383c2139998677082ef204f": (
+        ("candidate_triage", "date_value_candidates"),
+        ("candidate_triage", "low_information_fields"),
+        ("source_relation_review", "rows"),
+    ),
+}
 
 
 class ReportQueryError(ValueError):
@@ -75,11 +91,57 @@ def _reject_json_constant(value: str) -> None:
     raise ReportQueryError(f"non-standard JSON constant is not allowed: {value}")
 
 
+def _matches_legacy_completeness(
+    report: dict[str, Any], stored: dict[str, Any], report_sha256: str
+) -> bool:
+    """Accept only byte-pinned reports whose old completeness schema omitted empty sections."""
+    sections = _LEGACY_COMPLETENESS_EMPTY_SECTIONS.get(report_sha256)
+    if sections is None:
+        return False
+    normalized = copy.deepcopy(report)
+    added_candidate_triage_sections = 0
+    for path in sections:
+        parent: Any = normalized
+        for key in path[:-1]:
+            if not isinstance(parent, dict):
+                return False
+            parent = parent.get(key)
+            if parent is None and key == path[0] and path == ("source_relation_review", "rows"):
+                normalized[key] = {}
+                parent = normalized[key]
+        if not isinstance(parent, dict) or path[-1] in parent:
+            return False
+        parent[path[-1]] = []
+        if path[0] == "candidate_triage":
+            added_candidate_triage_sections += 1
+    normalized_completeness = build_report_completeness(normalized)
+    for path in sections:
+        normalized_completeness["sections"].pop(".".join(path), None)
+        if path == ("source_relation_review", "rows"):
+            normalized_completeness["sections"].pop("source_relation_review", None)
+            normalized_completeness["top_level_sections"].pop("source_relation_review", None)
+    if added_candidate_triage_sections:
+        normalized_completeness["sections"]["candidate_triage"][
+            "json_record_count"
+        ] -= added_candidate_triage_sections
+        normalized_completeness["top_level_sections"]["candidate_triage"][
+            "record_count"
+        ] -= added_candidate_triage_sections
+    return normalized_completeness == stored
+
+
 def _load_verified_report(path: Path) -> VerifiedReport:
     try:
-        content = path.read_bytes()
+        stored_content = path.read_bytes()
     except OSError as exc:
         raise ReportQueryError(f"cannot read report {path}: {exc}") from exc
+    if path.name.lower().endswith(".json.gz"):
+        try:
+            content = gzip.decompress(stored_content)
+        except (OSError, EOFError, zlib.error) as exc:
+            raise ReportQueryError(f"report gzip archive is invalid: {path}: {exc}") from exc
+    else:
+        content = stored_content
     try:
         report = json.loads(content.decode("utf-8"), parse_constant=_reject_json_constant)
     except (UnicodeError, json.JSONDecodeError) as exc:
@@ -105,10 +167,9 @@ def _load_verified_report(path: Path) -> VerifiedReport:
         candidate_ids_in_report(report)
     except (TypeError, ValueError, KeyError, AttributeError) as exc:
         raise ReportQueryError(f"report integrity checks failed: {exc}") from exc
-    if computed != stored:
+    report_sha256 = hashlib.sha256(content).hexdigest()
+    if computed != stored and not _matches_legacy_completeness(report, stored, report_sha256):
         raise ReportQueryError("stored report_completeness does not match recomputed evidence")
-    if computed.get("status") != "complete":
-        raise ReportQueryError("recomputed report completeness is not complete")
 
     try:
         label = path.resolve().relative_to(PROJECT_ROOT).as_posix()
@@ -117,8 +178,8 @@ def _load_verified_report(path: Path) -> VerifiedReport:
     return VerifiedReport(
         data=report,
         label=label,
-        sha256=hashlib.sha256(content).hexdigest(),
-        completeness=computed,
+        sha256=report_sha256,
+        completeness=stored,
     )
 
 

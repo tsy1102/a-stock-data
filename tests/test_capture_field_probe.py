@@ -2711,6 +2711,8 @@ def test_market_source_strength_records_validated_response_date(monkeypatch):
     assert source_meta["requested_trade_date"] == "2026-11-06"
     assert source_meta["response_day"] == ["2026-11-06"]
     assert source_meta["source_as_of_date"] == "2026-11-06"
+    assert source_meta["collision_eligible"] is False
+    assert "Type=5" in source_meta["collision_exclusion_reason"]
     unit = result["__capture_units__"]["market_sources.kpl_plate_strength"]
     assert unit["requested_data_date"] == "2026-11-06"
     assert unit["source_as_of_date"] == "2026-11-06"

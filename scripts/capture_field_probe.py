@@ -911,6 +911,10 @@ def collect_market_sources(
         out["__source_meta__"]["kpl_plate_strength"] = {
             "adapter": "stock_common.get_kpl_plate_strength",
             "provider_family": "kpl",
+            "collision_eligible": False,
+            "collision_exclusion_reason": (
+                "Type=5 historical response; Type=1 field adjudications do not apply"
+            ),
             "date_domain": "trading_day",
             "requested_trade_date": market_trade_date,
             "response_day": response_day,

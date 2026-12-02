@@ -715,6 +715,7 @@ def test_legacy_field_semantics_decision_validates_exact_paths_and_report_hash(t
     report_bytes = b'{"schema_version":3,"candidate":"stored evidence"}'
     report_path.write_bytes(gzip.compress(report_bytes))
     report_digest = hashlib.sha256(report_bytes).hexdigest()
+    assert registry_parity._read_report_text(report_path) == report_bytes.decode("utf-8")
     source = "TDX(双命名源)"
     code = "price"
     identity = f"{source}::{code}"

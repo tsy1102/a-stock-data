@@ -2120,19 +2120,30 @@ async def generate_sector_report(output_path):
             if _tip:
                 L(f"  来源提示: {_tip[:160]}")
 
-        # KPL 板块接口的请求日不是来源日期证明；字段映射/单位未定案，只展示接口原始值。
-        _plates = await asyncio.to_thread(get_kpl_plate_strength, top_n=8, date=_market_data_date)
+        # Type=5 历史响应 Day 在适配器内与请求日精确校验；Type=1 字段语义不延伸到 Type=5。
+        _plate_date_evidence: dict[str, Any] = {}
+        _plates = await asyncio.to_thread(
+            get_kpl_plate_strength,
+            top_n=8,
+            date=_market_data_date,
+            capture_raw=True,
+            date_evidence_out=_plate_date_evidence,
+        )
         if _plates:
+            _response_day = _plate_date_evidence.get("response_day") or "未提供"
             L(
-                f"\n  🧭 开盘啦 ZSType=7 板块榜（请求数据日 {_market_data_date}；字段含义/单位未定案，仅展示接口原始值）:"
+                f"\n  🧭 开盘啦 ZSType=7 历史板块榜（请求日 {_market_data_date} / "
+                f"响应 Day {_response_day}，已核对一致；Type=5 语义不继承 Type=1，原始列仅作观察）:"
             )
             for _plate in _plates[:8]:
                 _name = str(_plate.get("name") or "").strip()
                 if not _name:
                     continue
                 _parts = [_name]
-                if _plate.get("strength") is not None:
-                    _parts.append(f"col_02={_plate['strength']}")
+                _raw_columns = _plate.get("raw_columns")
+                _col_02 = _raw_columns.get("col_02") if isinstance(_raw_columns, dict) else None
+                if _col_02 not in (None, ""):
+                    _parts.append(f"原始 col_02={_col_02}")
                 L("    " + " | ".join(_parts))
     except Exception as _e:
         _debug_log(f"mak kpl verified sentiment/plate strength: {_e}")
@@ -2858,8 +2869,8 @@ async def generate_sector_report(output_path):
 
             _pr_top = get_plate_rotation_top("kaipan", 20, 5)
             if _pr_top:
-                L("\n  🧭 外部轮动对照（短线侠板块轮动接口，kaipan 请求口径；指标值 top5）:")
-                L("| 排名 | 数据日期 | 板块代码 | 板块名称 | 指标值 | 方向 |")
+                L("\n  🧭 外部板块强度对照（短线侠板块轮动接口，kaipan 请求口径；强度分值 top5）:")
+                L("| 排名 | 数据日期 | 板块代码 | 板块名称 | 强度分值 | 方向 |")
                 L("|---|---|---|---|---:|---|")
                 for _p in _pr_top:
                     L(

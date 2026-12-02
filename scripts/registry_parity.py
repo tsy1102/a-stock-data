@@ -1616,6 +1616,12 @@ def _uncompressed_report_sha256(path: Path, mtime_ns: int, size: int) -> str:
     return digest.hexdigest()
 
 
+def _read_report_text(path: Path) -> str:
+    opener = gzip.open if path.suffix.lower() == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as handle:
+        return handle.read()
+
+
 def _resolve_adjudication_files(
     pair: tuple[str, str],
     adjudication: dict,
@@ -1854,8 +1860,7 @@ def _validated_empirical_source_semantics_adjudications(
                     raise OSError(
                         f"supplemental evidence does not exist: {supplemental_evidence_rel}"
                     )
-                report_bytes = report_path.read_bytes() if report_path else b""
-                report_text = report_bytes.decode("utf-8")
+                report_text = _read_report_text(report_path) if report_path else ""
             except (OSError, UnicodeDecodeError) as exc:
                 problems.append(f"{pair[0]}::{pair[1]} 旧格式 E3 证据无法读取: {exc}")
                 continue

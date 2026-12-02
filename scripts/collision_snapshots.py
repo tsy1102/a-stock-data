@@ -500,6 +500,26 @@ def load_snapshots(
                     f"记录数={auction_meta.get('item_count', 0)}"
                 )
             diagnostics.append(diagnostic)
+        kpl_unit_meta = (
+            doc.get("__source_meta__", {}).get("kpl_plate_strength")
+            if snapshot.source == "market_sources" and isinstance(doc.get("__source_meta__"), dict)
+            else None
+        )
+        has_kpl_rows = bool(doc.get("kpl_plate_strength"))
+        if has_kpl_rows and (
+            not isinstance(kpl_unit_meta, dict)
+            or kpl_unit_meta.get("collision_eligible") is not True
+        ):
+            reason = (
+                kpl_unit_meta.get("collision_exclusion_reason")
+                if isinstance(kpl_unit_meta, dict)
+                else None
+            ) or "历史快照未明确声明符合当前 Type=1 字段语义，默认排除"
+            diagnostics.append(
+                f"{snapshot.folder}/market_sources/kpl_plate_strength: 已排除正式碰撞；{reason}"
+            )
+            doc = dict(doc)
+            doc.pop("kpl_plate_strength", None)
         for path_prefix, container in _record_containers_with_paths(
             doc, snapshot.source, include_context=include_context
         ):

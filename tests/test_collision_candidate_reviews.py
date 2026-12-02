@@ -1,4 +1,5 @@
 import copy
+import gzip
 import hashlib
 import json
 
@@ -402,6 +403,36 @@ def test_decision_rejects_path_traversal_and_unrelated_report(tmp_path):
 
     with pytest.raises(ValueError, match="inside field_verification"):
         reviews.prepare_review_decision(decision, verification_dir=verification_dir)
+
+
+def test_gzipped_report_reference_preserves_uncompressed_hash(tmp_path):
+    verification_dir = tmp_path / "field_verification"
+    report_dir = verification_dir / "20261020"
+    report_dir.mkdir(parents=True)
+    candidate = _candidate()
+    identifier = reviews.candidate_id(candidate, "method_pair")
+    report = {"method_candidate_inventory": [{**candidate, "candidate_id": identifier}]}
+    raw = json.dumps(report, ensure_ascii=False).encode("utf-8")
+    compressed = gzip.compress(raw, mtime=0)
+    (report_dir / "report.json.gz").write_bytes(compressed)
+    decision = {
+        "schema_version": 1,
+        "candidate_id": identifier,
+        "disposition": "accepted_for_adjudication",
+        "reviewer": "tester",
+        "reviewed_at": "2026-10-21T10:00:00+08:00",
+        "rationale": "The compressed archival report contains the reviewed candidate.",
+        "evidence_refs": ["20261020/report.json.gz"],
+    }
+
+    prepared, _ = reviews.prepare_review_decision(decision, verification_dir=verification_dir)
+
+    assert prepared["resolved_evidence_refs"] == [
+        {
+            "path": "20261020/report.json.gz",
+            "sha256": hashlib.sha256(compressed).hexdigest(),
+        }
+    ]
 
 
 def test_duplicate_group_batch_expands_to_independent_auditable_decisions():

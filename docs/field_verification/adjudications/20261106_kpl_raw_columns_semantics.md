@@ -3,7 +3,7 @@
 ## 范围与报告完整性
 
 本轮只读取样本保留起点 2026-10-15 及之后的数据。全量碰撞报告使用 15 个交易日窗口；报告 `schema_version=5`、`report_completeness.status=complete`，含 3 条 L1、1 条 actionable L1、2 条映射复验、104 条 L4、31 条近似筛查、6,728 条方法候选、0 条公式候选。完整方法候选细节缺失数为 0。
-- 报告：[`20261106_collision_report.json`](../20261106/20261106_collision_report_first_pass.json)，SHA-256 `96f1c11241fcc8f96c8294be05aa30b865a1b3e202b469276cb1dcfbe45ac9d5`。
+- 首轮候选发现快照（其中唯一 actionable L1 后经正式审阅拒绝）：[`20261106_collision_report_first_pass.json`](../20261106/20261106_collision_report_first_pass.json)，当前 SHA-256 `e486f28f08d92e1c7be7f49788f0b6b6c68a61084383c2139998677082ef204f`。11 月 6 日后续窗口见 [`20261106_collision_report_pre_review.json`](../20261106/20261106_collision_report_pre_review.json)。
 - 唯一 actionable L1：`cc1_0a6b557a1296d4cd58efc086bbb6ce3e41add012c13e363625b0fdc0c4139f04`，`kpl.raw_columns.col_15` ↔ `kph.limit_count`，来源日期对齐 9 日、420 对、精确命中 92.62%。
 - 完整公共网页备忘录：[`20261106_kpl_raw_fields.md`](public_web/20261106_kpl_raw_fields.md)。
 - 相关 12 条候选的正式处置：[`20261106_kpl_candidate_review.json`](20261106_kpl_candidate_review.json)，其中 9 条拒绝、3 条因 Eastmoney 来源日期缺失保持 `needs_external_evidence`。
@@ -80,7 +80,7 @@ Tencent 原始样本只在 `meta.sources.tencent.as_of_date` 与 KPL `trade_date
 - `kpl.raw_columns.col_21` ↔ `push2ex.price` 与 `kpl.raw_columns.col_22` ↔ `push2ex.change_pct`：仍不登记原值映射；前者需要 ×1,000，后者按两位小数舍入才对应，现有映射枚举无法表达转换关系。
 - `col_21` ↔ Tencent `[3]` 与 `col_22` ↔ Tencent `[32]` 的 11 组同日样本用于确定来源内语义，不足以覆盖完整 L1 跨源关系阈值；本次不添加 `mappings`。
 - 两条已登记映射复验通过；另有 `push2ex.limit_count ↔ kpl.raw_columns.col_15` 通过独立三日明确日期证据登记。31 条近似线索没有改变精确映射；其余 6,728 个方法组合未支持新的精确关系。
-- 候选审阅已追加到独立台账并保留报告哈希；L1 与 8 条相关 KPL/KPH 方法候选逐项拒绝，3 条历史 push2ex 关系改为待外部日期证据，不写入 mappings。
+- 候选审阅已追加到独立台账；L1 与 8 条相关 KPL/KPH 方法候选逐项拒绝，3 条历史 push2ex 关系改为待外部日期证据，不写入 mappings。首轮报告的候选发现结果不等于最终裁决，跨源映射以正式审阅结果为准。
 
 ## 限制
 

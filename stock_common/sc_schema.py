@@ -30,29 +30,21 @@ from typing import Any, Dict, Tuple
 
 
 class TimeAnchor(Enum):
-    """时间锚点：标记数据属于哪个交易日。
+    """兼容性时间标签；不代替来源实际数据日期。
 
-    V12.6 修正：
-      - ZHB 数据永远是 T-1（上一交易日）
-      - HTTP 实时数据是 T_NOW（运行当日）
-      - 物理上同一字段在不同源会有不同 TimeAnchor
+    同一来源在不同运行时段可能返回不同交易日，实际观测日期须从字段级日期元数据、
+    原始响应日期或来源契约确认，不能仅由 ZHB/HTTP/TDX 来源类别推断。
     """
 
     T_DAY = "t_day"  # 脚本意义上的"今日"（用户期望的当日数据）
-    T_MINUS_1 = "t-1"  # 上一交易日（ZHB 特征）
+    T_MINUS_1 = "t-1"  # 上一已完成交易日（仅表示标签，不推断来源或实际日期）
     T_OPEN = "t_open"  # 当日开盘价
     T_YEAR_START = "ytd"  # 年初至今
     UNKNOWN = "unknown"
 
 
 class DataSource(Enum):
-    """数据源标识。
-
-    V12.6 修正：
-      - ZHB 永远是上一交易日数据
-      - HTTP 实时接口返回当日实时数据
-      - TDX 通过 TCP 协议获取数据（盘中实时）
-    """
+    """数据源类别标签，不承诺上游响应的数据日期或盘中/盘后口径。"""
 
     ZHB = "zhb"
     TDX = "tdx"
@@ -87,13 +79,13 @@ class FieldSpec:
 
     FIELD_SPECS 只登记需要这些元数据的源字段，不是 CanonicalStockData 的完整字段表。
     `is_real_time` 与 `zhb_t_minus_1_acceptable` 用于测试契约查询，不直接决定运行时路由。
-    `normalize_at_boundary` 等元数据 API 可查询已登记字段的单位与时间锚点。
+    `time_anchor` 是兼容性标签，不等同于某次响应的实际数据日期；实际日期按字段级来源元数据确认。
     """
 
     name: str  # 字段英文名（与 ZHB / HTTP 接口对齐）
     description: str  # 字段中文说明
     source_preference: Tuple[DataSource, ...]  # 数据源优先级（按顺序尝试）
-    time_anchor: TimeAnchor  # 字段的时间锚点（T_MINUS_1 表示 T-1 数据）
+    time_anchor: TimeAnchor  # 兼容性时间标签；不作为该字段实际观测日期
     unit: Unit  # 字段单位
     is_real_time: bool  # 是否需要实时数据（True=HTTP 必走，False=ZHB 够用）
     zhb_t_minus_1_acceptable: bool  # T-1 数据是否影响判断（True=可用 ZHB，False=必须 HTTP）
@@ -585,7 +577,7 @@ class NormalizedQuote:
     """
 
     code: str  # 6 位股票代码
-    data_date: str  # YYYYMMDD 格式（ZHB 包名 / TDX 数据日期）
+    data_date: str  # YYYYMMDD 格式；须按该快照对应的来源日期证据填写
     price: float  # 元
     change_pct: float  # 百分点
     source: DataSource  # 数据源

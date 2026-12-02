@@ -121,8 +121,10 @@ def test_kpl_plate_strength_explicit_date_uses_historical_endpoint() -> None:
         )
 
     assert result[0]["code"] == "801001"
-    assert result[0]["strength"] == 165619
+    assert "strength" not in result[0]
+    assert "main_inflow" not in result[0]
     assert result[0]["raw_columns"]["col_11"] == 10.19
+    assert result[0]["raw_columns"]["col_02"] == 165619
     post.assert_called_once()
     assert post.call_args.args[0] == "his"
     params = post.call_args.args[1]

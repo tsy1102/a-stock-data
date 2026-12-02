@@ -103,7 +103,7 @@ from stock_common.sc_report_runner import (
     unique_trading_flow_rows as _unique_trading_flow_rows,
 )
 
-from core.data_provider import get_main_net_buy_async  # V16.4.1: 删 9 个未使用 async 包装
+from core.data_provider import get_main_net_buy_async, get_zt_streak_info
 
 _SHT_MARKET_DATA_LOCK = threading.Lock()
 _SHT_MARKET_DATA_CACHE: dict[tuple[str, str, str, str], Any] = {}
@@ -2617,9 +2617,7 @@ async def generate_report_async(
         try:
             _zhb_snapshot_date = str(get_zhb_data_date() or "")
             if _zhb_snapshot_date.replace("-", "") == _quote_data_date.replace("-", ""):
-                from stock_common.sc_datasource import get_zhb_single_stock_data
-
-                _zdata = get_zhb_single_stock_data(code) or {}
+                _zdata = get_zt_streak_info(code)
                 _raw_zt_lb = _zdata.get("zt_lianban")
                 if _raw_zt_lb is not None and str(_raw_zt_lb).strip() != "":
                     _zt_lb_value = float(_raw_zt_lb)

@@ -1,7 +1,7 @@
 # 脚本应用接口与字段来源字典(Script Data Dictionary)
 
 > **创建日期**: 2026-07-28
-> **更新日期**: 2026-11-25（同步最新字段裁决、五大报告的数据消费边界与日期缓存口径）
+> **更新日期**: 2026-12-01（同步最新字段裁决、统一层日期标签边界及 KPL Type=1/Type=5 隔离）
 > **基于**: [field_dict.md](../docs/field_dict.md)(§12 多源字典 + §12.15 源优先级矩阵 O37 修订版 + **V17.0 拼音规律破解/口径实锤**)
 > **目的**: 明确每个脚本的**每个字段**从哪个源/接口获取、走哪个中间层函数、**完整 fallback 链**、**跨脚本获取逻辑差异**——与 field_dict 形成"双字典"对照
 > **使用原则**: 脚本调整前必查; 优先采用字典已确定的中间层函数
@@ -38,7 +38,7 @@
 
 | 层级 | 实现位置 | 说明 |
 |:---|:---|:---|
-| **L1 ZHB 静态** | core/zhb_client `_parse_tdxstat`/`_parse_tdxstat2`/tipinfo; 入口 sc_datasource `get_zhb_single_stock_data` | T-1 快照; **tdxstat2 21 列全映射(V17.0)**; [4]/[6]/[8] 分别为 T/T-1/T-2 日涨跌停封单额（万元；涨停为正、跌停为负）；短线报告仅在 ZHB 文件日与行情数据日一致时显示 [4]，不得把历史槽位当作当前封单；**[11]=change_mtd 本月至今涨跌幅(基准=上月末收盘, V17.0.5 铁证——键名已由 change_5k_bar 改名)**; [13]=881 行业/880 概念双段; **⚠️ [9]/[10]/[14]/[15]=竞价量/竞价额(今/昨, 键名 main_net_buy_hands/amount 历史遗留——非主力资金流)** |
+| **L1 ZHB 静态** | core/zhb_client `_parse_tdxstat`/`_parse_tdxstat2`/tipinfo; 入口 sc_datasource `get_zhb_single_stock_data` | 实际快照日期按压缩包文件名及来源证据确认，不由 ZHB 类型固定推为 T-1；**tdxstat2 21 列全映射(V17.0)**; [4]/[6]/[8] 分别为 T/T-1/T-2 日涨跌停封单额（万元；涨停为正、跌停为负）；短线报告仅在 ZHB 文件日与行情数据日一致时显示 [4]，不得把历史槽位当作当前封单；**[11]=change_mtd 本月至今涨跌幅(基准=上月末收盘, V17.0.5 铁证——键名已由 change_5k_bar 改名)**; [13]=881 行业/880 概念双段; **⚠️ [9]/[10]/[14]/[15]=竞价量/竞价额(今/昨, 键名 main_net_buy_hands/amount 历史遗留——非主力资金流)** |
 | **L1.5 THS SDK** | stock_common/sc_ths.py(同花顺官方 C 库 TCP——正式账号无限频) | 独有: PB/ROE TTM/主力净流入盘中/两融/户均持股/市值——候选级补全 |
 | **L2 TDX TCP** | core/tdx_client(easy_tdx 适配) | 0x0010 金额**单位角**(O19 /10 得元); F10/boards/K线; **prefetch 命中时 canonical 跳过 TDX(V17.0)** |
 | **L3 腾讯** | sc_datasource `get_tencent_quote` / tdx_client `_tencent_batch_fallback`(60/批) | O21 平盘 `is not None` 不回退; [67]/[68]=52周高低(V17.0 实证); **tx75 正名=近180交易日涨跌幅(V17.0.7 证伪"主力净流入")→ 已改名 change_180td_pct 并删除主力兜底分支** |
@@ -62,7 +62,7 @@
 | 财务 | net_profit/revenue/roe/eps | TDX F10/0x0010 | THS ROE TTM/新浪三表 |
 | 股本 | total_shares/float_shares/mcap | 腾讯实时合并 | **gb_info Zgb/Ltgb/FreeLtgb(V17.0 定位)**/sc_capital_cache |
 | 历史涨跌幅 | change_5d-60d/ytd | ZHB(**全部交易日口径**, V17.0 实锤) | 腾讯 52周 |
-| 情绪/轮动 | KPL `strong/ztjs/df_num/lbgd`、板块榜原始值 | MAK A 展示已核实 KPL 字段；CLS 聚合情绪字段不作报告结论 | `strong` 是 0–100 情绪分值，不是百分比/概率；KPL `day` 只是响应标签。板块强度单位/公式未知，只展示来源值；短线侠 `kaipan` 是独立接口，不与 KPL/KPH 合并 |
+| 情绪/轮动 | KPL `strong/ztjs/df_num/lbgd`、板块榜原始值 | MAK A 展示已核实 KPL 字段；CLS 聚合情绪字段不作报告结论 | `strong` 是 0–100 情绪分值，不是百分比/概率；KPL `day` 只是响应标签。KPL 板块语义裁决限 Type=1；日常采集保留 Type=5 原始列并从 Type=1 正式碰撞中排除，MAK A 只显示 Type=5 原始 `col_02`。短线侠 `kaipan` 的 `value` 已确认是板块强度分值，公式和单位未知；它与 KPL/KPH 是独立接口 |
 
 ---
 
@@ -134,9 +134,9 @@
 | KPH（开盘红） | get_kph_limit_ladder | mak B+ |
 | 巨潮 | **get_strategic_announcements(新增 keywords 参数, V17.0 下沉 mak 异动公告)**/cninfo_irm | mak/sht/med/lng |
 | 新浪 | get_sina_financial_report/get_sina_balance_sheet | val 04/med/lng |
-| KPL（开盘啦） | `get_kpl_market_sentiment`、`get_kpl_plate_strength` | MAK A 展示情绪分值、涨停家数、大幅回撤个股数、连板高度及板块榜；KPL 响应日期只作标签，不能单独证明实际数据日；板块 `strength` 只显示源值。`get_kpl_broken_ratio` 与 `get_kpl_limit_up_detail` 保留研究/采集用途，不把未定案 RiseFallAnalysis 字段用于报告计数。MAK B 关闭 Push2，仅把 KPL 统计作为单源对照，不用它回填涨停池名单数 |
+| KPL（开盘啦） | `get_kpl_market_sentiment`、`get_kpl_plate_strength` | MAK A 的板块历史查询走 Type=5，要求响应 `Day` 与请求交易日一致；该查询仅展示原始 `col_02`，不得套用 Type=1 的 `strength` 等字段语义，采集样本也不进入这些 Type=1 路径的正式碰撞。Type=1 实时字段裁决仍限于其登记接口。KPL 情绪响应 `Day` 只作标签，不能单独证明实际数据日。`get_kpl_broken_ratio` 与 `get_kpl_limit_up_detail` 保留研究/采集用途，不把未定案 RiseFallAnalysis 字段用于报告计数。MAK B 关闭 Push2，仅把 KPL 统计作为单源对照，不用它回填涨停池名单数 |
 | THS | get_ths_market_snapshot/get_ths_pb | val 04 PB(仅盘中核对——盘后跳过) |
-| duanxianxia（短线侠） | get_plate_rotation_top/get_plate_rotation_matrix | mak D 外部对照；显示接口返回日期和指标值，`kaipan` 参数不等同于直接调用 KPL |
+| duanxianxia（短线侠） | get_plate_rotation_top/get_plate_rotation_matrix | MAK D 外部对照；`kaipan` 的 `value` 显示为板块强度分值，公式和单位未知；该来源与 KPL/KPH 分开核验 |
 | ZHB 快照辅助 | get_zhb_full_market_snapshot/get_zhb_market_stat2_snapshot/zhb_field_safe | mak/val 全市场 |
 
 ---
@@ -180,7 +180,7 @@
 | C 板块-异动 | ZHB 旁路优先 `_build_sectors_from_zhb`、TDX 兜底(防 push2 风控) |
 | 异动公告 | **get_abnormal_announcements → get_strategic_announcements(keywords=["异常波动"], V17.0 下沉带缓存+TDX 兜底)** |
 
-MAK/SHT 涨停池显式以 `latest_market_data_date` 查询 THS 并作为汇总缓存键；MAK/SHT 当前关闭 Push2。THS 名单接口未返回独立实际数据日，报告须标为目标日期请求的来源响应观察，不称为已确认的实际数据日。KPL 板块榜接收该请求日期，KPL 情绪接口仍以响应 `Day` 标签识别样本；请求日期或响应标签都不单独证明来源实际数据日。SHT 的前一交易日晋级观察也须保留 THS 名单实际日期未核实的说明。
+MAK/SHT 涨停池显式以 `latest_market_data_date` 查询 THS 并作为汇总缓存键；MAK/SHT 当前关闭 Push2。THS 名单接口未返回独立实际数据日，报告须标为目标日期请求的来源响应观察，不称为已确认的实际数据日。KPL 板块 Type=5 查询接收目标日，只接受 `Day` 唯一且与请求日期精确相同的结果，并将其记录为该响应的来源日期证据；字段语义仍只保留原始列，碰撞不套用 Type=1 注册路径。KPL 情绪接口的 `Day` 仍只作响应标签，不能独立证明实际数据日。SHT 的前一交易日晋级观察也须保留 THS 名单实际日期未核实的说明。
 
 ### 5.2 get_val_report.py（当前 27 策略全市场）
 

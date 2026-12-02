@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.2",
+  "status": "probe_skipped",
+  "data_date": "2026-12-01",
+  "capture_directory_date": "2026-12-01",
+  "latest_completed_trade_date": "2026-12-01",
+  "data_date_domain": "mixed",
+  "market_phase": "closed",
+  "evaluated_at": "2026-12-02T08:56:15+08:00",
+  "eligibility_reason": null,
+  "queue": {
+    "status": "ok",
+    "interface_count": 257,
+    "field_occurrence_count": 3343,
+    "field_occurrences_below_e3": 3343,
+    "interface_relation_status_counts": {
+      "direct_call": 1,
+      "family_candidate_only": 88,
+      "no_project_route": 141,
+      "same_endpoint_candidate": 21,
+      "same_provider_different_endpoint": 5,
+      "stream_only": 1
+    },
+    "active_probe_allowlist": [
+      "tencent_realtime_snapshot"
+    ],
+    "other_candidates": "static review only until route, parameters, date basis, and request safety are approved"
+  },
+  "passive_evidence": {
+    "axdata_shortline_vs_eltdx": {
+      "status": "not_run",
+      "reason": "required_source_not_successful:axdata",
+      "requests_added": 0
+    },
+    "kph_limit_up_history_vs_kpl_detail": {
+      "status": "compared",
+      "target_trade_date": "2026-12-01",
+      "matched_trade_date": "2026-12-01",
+      "kph_trade_date": "2026-12-01",
+      "kpl_trade_date": "2026-12-01",
+      "kph_rows": 58,
+      "kpl_rows": 65,
+      "paired_stocks": 58,
+      "field_comparisons": {
+        "limit_time": {
+          "equal": 58,
+          "different": 0,
+          "missing": 0
+        },
+        "seal_amount": {
+          "equal": 58,
+          "different": 0,
+          "missing": 0
+        },
+        "seal_money": {
+          "equal": 58,
+          "different": 0,
+          "missing": 0
+        },
+        "net_inflow": {
+          "equal": 58,
+          "different": 0,
+          "missing": 0
+        },
+        "turnover": {
+          "equal": 58,
+          "different": 0,
+          "missing": 0
+        },
+        "turnover_rate": {
+          "equal": 58,
+          "different": 0,
+          "missing": 0
+        }
+      },
+      "requests_added": 0
+    }
+  },
+  "endpoint_identities": {
+    "stock_shortline_indicators_tdx": {
+      "status": "observing",
+      "interface_id": "stock_shortline_indicators_tdx",
+      "reference_source": "eltdx",
+      "evidence_dates": [],
+      "confirmed_fields": [],
+      "unresolved_fields": [],
+      "reason": "contract_changed_reopened",
+      "minimum_data_dates": 3,
+      "minimum_symbols_per_date": 18,
+      "minimum_fields": 5,
+      "matched_data_dates": 0,
+      "minimum_matched_symbols": 0
+    },
+    "kph_limit_up_history": {
+      "status": "observing",
+      "interface_id": "kph_limit_up_history",
+      "reference_source": "kpl",
+      "evidence_dates": [],
+      "confirmed_fields": [],
+      "unresolved_fields": [
+        "__identity__",
+        "industry_id",
+        "industry_limit_up_count",
+        "limit_count",
+        "limit_tag",
+        "market_cap",
+        "name",
+        "open_time",
+        "reason",
+        "themes"
+      ],
+      "reason": "contract_changed_reopened",
+      "minimum_data_dates": 3,
+      "minimum_symbols_per_date": 18,
+      "minimum_fields": 5,
+      "matched_data_dates": 0,
+      "minimum_matched_symbols": 0
+    }
+  },
+  "probe": {
+    "status": "endpoint_redundant_until_scheduled_recheck",
+    "request_count": 0,
+    "interface_id": "tencent_realtime_snapshot",
+    "family": "tencent",
+    "source_identity": {
+      "status": "partially_redundant",
+      "interface_id": "tencent_realtime_snapshot",
+      "reference_source": "project_tencent",
+      "minimum_data_dates": 3,
+      "minimum_distinct_symbols": 3,
+      "minimum_information_fields_per_sample": 5,
+      "matched_data_dates": 3,
+      "matched_symbols": 3,
+      "evidence_dates": [
+        "2026-11-18",
+        "2026-11-24",
+        "2026-11-25"
+      ],
+      "value_equivalent_fields": [
+        "amount",
+        "change",
+        "change_pct",
+        "float_market_value",
+        "high",
+        "last_price",
+        "limit_down_price",
+        "limit_up_price",
+        "low",
+        "open",
+        "pb",
+        "pe_dynamic",
+        "pre_close",
+        "total_market_value",
+        "turnover_rate",
+        "volume"
+      ],
+      "confirmed_fields": [
+        "amount",
+        "change",
+        "change_pct",
+        "float_market_value",
+        "high",
+        "last_price",
+        "limit_down_price",
+        "limit_up_price",
+        "low",
+        "open",
+        "pb",
+        "pre_close",
+        "total_market_value",
+        "turnover_rate",
+        "volume"
+      ],
+      "semantic_unresolved_fields": [
+        "pe_dynamic"
+      ],
+      "unresolved_fields": [
+        "pe_dynamic"
+      ],
+      "last_probe_data_date": "2026-11-25",
+      "last_mismatch": {
+        "data_date": "2026-11-16",
+        "code": "002242",
+        "fields": [
+          "float_market_value",
+          "total_market_value"
+        ],
+        "reason": "value_mismatch"
+      },
+      "reason": "minimum_exact_samples_matched",
+      "next_recheck_in_data_dates": 16
+    }
+  }
+}

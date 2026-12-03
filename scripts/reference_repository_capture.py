@@ -400,6 +400,14 @@ def _rate_limited(error: str | None, status_code: int | None = None) -> bool:
     return any(marker in message for marker in _RATE_LIMIT_MARKERS)
 
 
+def _local_provider_cooldown(error: str | None, status_code: int | None = None) -> bool:
+    """Identify a pre-request local cooldown, distinct from an upstream 403/429."""
+    if status_code in {403, 429}:
+        return False
+    message = str(error or "").lower()
+    return "provider_cooldown" in message or "cooldown_remaining_seconds" in message
+
+
 def _persistent_rate_limit(error: str | None, status_code: int | None = None) -> bool:
     """Whether a failed request should remain stopped when a capture resumes.
 
@@ -409,10 +417,9 @@ def _persistent_rate_limit(error: str | None, status_code: int | None = None) ->
     """
     if status_code in {403, 429}:
         return True
-    message = str(error or "").lower()
-    if "provider_cooldown" in message or "cooldown_remaining_seconds" in message:
+    if _local_provider_cooldown(error, status_code):
         return False
-    return _rate_limited(message, status_code)
+    return _rate_limited(error, status_code)
 
 
 class _DailyReferenceCapture:
@@ -647,10 +654,14 @@ class _DailyReferenceCapture:
         except Exception as exc:
             error = f"{type(exc).__name__}: {exc}"[:500]
             status_code = getattr(exc, "status_code", None)
-            status = "rate_limited" if _rate_limited(error, status_code) else "failed"
+            status = (
+                "provider_cooldown"
+                if _local_provider_cooldown(error, status_code)
+                else "rate_limited" if _rate_limited(error, status_code) else "failed"
+            )
             if source_code == "eastmoney":
                 self.interface_fail_streak[interface_stop_key] += 1
-                if status == "rate_limited":
+                if status in {"rate_limited", "provider_cooldown"}:
                     self.stopped_interfaces[interface_stop_key] = error
                 elif self.interface_fail_streak[interface_stop_key] >= 3:
                     self.stopped_interfaces[interface_stop_key] = (
@@ -658,7 +669,7 @@ class _DailyReferenceCapture:
                     )
             else:
                 self.source_fail_streak[source_code] += 1
-            if source_code != "eastmoney" and status == "rate_limited":
+            if source_code != "eastmoney" and status in {"rate_limited", "provider_cooldown"}:
                 self.stopped_sources[source_code] = error
             elif source_code != "eastmoney" and self.source_fail_streak[source_code] >= 3:
                 self.stopped_sources[source_code] = (

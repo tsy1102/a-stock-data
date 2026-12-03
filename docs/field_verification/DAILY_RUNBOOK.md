@@ -16,6 +16,8 @@
 
    **完整默认采集还会执行 AxData 与 efinance 的全接口参考采样。** AxData 固定交叉表中的 257 个接口逐项记录；适用于 A 股股票池的逐股接口覆盖当前完整 20 只股票，动态参数接口从这些股票的上游结果取样并去重，市场级接口按市场范围采样，非 A 股类别标为不适用，WebSocket 流标为不支持。若适配器实际下载全市场列表后再按代码筛选，应将股票池代码合并到一次批量筛选中；`stock_basic_info_exchange` 即按 20 只代码发起一次接口请求，避免重复下载三所名录。efinance 固定版本的 18 条东财路线逐条直采；逐股路线覆盖 20 只股票，批量/市场路线按接口自身范围采集并记录命中股票数。所有请求按各自源经项目限流器串行执行；参考采样器按 Eastmoney 接口范围记录失败，不把一个端点的本地冷却扩大成全 Eastmoney 源熔断；真实 HTTP 403/429 和共享风险组冷却仍由 `sc_network` 按端点/风险组执行。下次独立运行会重新核对持久冷却状态，已过期的本地 `provider_cooldown` 不会把来源永久停到数据日结束。请求结果写入 `reference_repository_capture.jsonl.gz`，接口状态写入 `reference_repository_capture_summary.json`。这会显著延长完整采集时间；不在 `--only`、`--only-unit` 或 `--dry-run` 下运行。它只用于接口和字段研究，不进入正式碰撞，也不据此确认来源日期、字段语义或停采关系。既有 Levistock 验证按原规则执行。
 
+   定向续采 efinance 路线可使用固定仓库函数名或 `daily_sample` 名称；`market_realtime_quotes_page_N` 事件名会续采其父路线并复用已成功的分页。汇总中的 `provider_cooldown` 表示请求前被本地冷却拦截，不等同于 HTTP 403/429；单路线碰到冷却时记录缺口，待冷却到期后再按需续采，不立即循环重试。
+
 3. **核对采集归档。** 检查 `docs/field_verification/<data_date>/meta.json` 中的 `data_date`、运行时间、市场阶段、逐源采集时间、`as_of_date`、ZHB 日期、来源状态、失败/deferred 和 raw 覆盖。目录名与 `meta.data_date` 不一致的行情快照会被碰撞器拒绝。盘前采集上一交易日时，来源日期早于采集自然日仍可能是已收盘样本；以来源级资格和报告诊断为准。
 
    `etf` 是复合来源：`raw_etf.json` 中 `etf_sh[].date` 是上交所按日归档日期，当前采集器的 `etf_sz[].date` 是深交所“当前规模”列的统计日期；两者可不同，碰撞和覆盖按每条记录的 `date` 归日，不用目录名或单个来源级日期替代。2026-11-20 日期修正前的 SZ 行取页面 `metadata.subname`，缺少列头日期依据，不能作为 `shares_10k` 的来源日期；只有带 `__source_meta__.date_basis=szse_current_scale_column_header` 的 SZ 行才进入日期碰撞，详情见[裁决](adjudications/20261120_szse_etf_scale_data_date.md)。

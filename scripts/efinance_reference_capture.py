@@ -8,7 +8,11 @@ import json
 import re
 from typing import Any, Callable, Mapping
 
-from scripts.reference_repository_capture import _rate_limited
+from scripts.reference_repository_capture import (
+    _local_provider_cooldown,
+    _persistent_rate_limit,
+    _rate_limited,
+)
 
 
 def _efinance_request_cache_key(
@@ -371,9 +375,13 @@ def _request_event(
     except Exception as exc:
         error = _redact_error(f"{type(exc).__name__}: {exc}")
         status_code = getattr(exc, "status_code", None)
-        status = "rate_limited" if _rate_limited(error, status_code) else "failed"
+        status = (
+            "provider_cooldown"
+            if _local_provider_cooldown(error, status_code)
+            else "rate_limited" if _rate_limited(error, status_code) else "failed"
+        )
         capture.efinance_fail_streak[event_id] += 1
-        if status == "rate_limited":
+        if status in {"rate_limited", "provider_cooldown"}:
             capture.stopped_interfaces[interface_stop_key] = error
         elif capture.efinance_fail_streak[event_id] >= 3:
             capture.stopped_interfaces[interface_stop_key] = (
@@ -505,7 +513,21 @@ def _efinance_route_summaries(
     }
     for spec in EFINANCE_ENDPOINTS:
         function = str(spec.get("function") or "")
-        if only_functions is not None and function not in only_functions:
+        daily_sample = str(spec.get("daily_sample") or "")
+        # Targeted resumes are initiated from either registry function IDs or
+        # the stable daily_sample names stored in capture summaries. Market
+        # clist resumes may also name a specific page event; retry the parent
+        # route so successful cached pages are reused and only failed pages run.
+        selected = (
+            only_functions is None or function in only_functions or daily_sample in only_functions
+        )
+        if (
+            not selected
+            and daily_sample == "market_realtime_quotes"
+            and any(key.startswith(f"{daily_sample}_page_") for key in (only_functions or set()))
+        ):
+            selected = True
+        if not selected:
             previous_item = previous.get(function)
             if previous_item is not None:
                 result.append(dict(previous_item))
@@ -524,7 +546,6 @@ def _efinance_route_summaries(
                     }
                 )
             continue
-        daily_sample = str(spec.get("daily_sample") or "")
         if daily_sample == "market_realtime_quotes":
             events = _sample_market_realtime_quotes(capture, spec, codes)
             result.append(_summarize_direct(spec, events, codes))
@@ -934,6 +955,16 @@ def _summarize_direct(
     spec: Mapping[str, Any], events: list[dict[str, Any]], codes: list[str]
 ) -> dict[str, Any]:
     success = [event for event in events if event.get("status") in {"ok", "ok_empty"}]
+    provider_cooldown_skip_count = sum(
+        _local_provider_cooldown(str(event.get("error") or ""), event.get("status_code"))
+        for event in events
+    )
+    upstream_rate_limit_count = sum(
+        _rate_limited(str(event.get("error") or ""), event.get("status_code"))
+        and _persistent_rate_limit(str(event.get("error") or ""), event.get("status_code"))
+        for event in events
+    )
+    transport_or_other_failure_count = sum(event.get("status") == "failed" for event in events)
     code_scoped_events = [event for event in events if event.get("code")]
     successful_sampled_codes = {
         str(event.get("code")) for event in success if event.get("code") in set(codes)
@@ -953,8 +984,12 @@ def _summarize_direct(
         status = "sampled"
     elif success:
         status = "partial"
-    elif any(event.get("status") == "rate_limited" for event in events):
+    elif upstream_rate_limit_count:
         status = "rate_limited"
+    elif transport_or_other_failure_count:
+        status = "failed"
+    elif provider_cooldown_skip_count:
+        status = "provider_cooldown"
     else:
         status = "failed"
     return {
@@ -969,6 +1004,8 @@ def _summarize_direct(
         "unmatched_codes": unmatched_codes,
         "missing_request_codes": missing_request_codes,
         "sample_event_ids": [event.get("event_id") for event in events],
+        "upstream_rate_limit_count": upstream_rate_limit_count,
+        "provider_cooldown_skip_count": provider_cooldown_skip_count,
         "data_date_qualification": "exploratory; verify source business date before collision use",
         "independent_source_evidence": False,
     }

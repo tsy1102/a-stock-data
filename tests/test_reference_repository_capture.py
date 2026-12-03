@@ -174,6 +174,114 @@ def test_targeted_efinance_route_resume_does_not_probe_other_interfaces(tmp_path
     assert selected["matched_stock_count"] == len(stock_codes)
 
 
+def test_targeted_efinance_resume_accepts_daily_sample_name_after_cooldown(tmp_path):
+    stock_codes = ["000007", "600519", "920508"]
+    first_calls = []
+
+    def cooldown_requester(interface_id, params, source_code):
+        first_calls.append((interface_id, dict(params), source_code))
+        if interface_id == "efinance:quote_history":
+            raise RuntimeError("provider_cooldown")
+        return _fake_reference_requester(stock_codes)[0](interface_id, params, source_code)
+
+    first = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261203",
+        market_phase="closed",
+        pool=[{"code": code} for code in stock_codes],
+        requester=cooldown_requester,
+        only_efinance_routes={"get_quote_history_single"},
+    )
+    assert first["status"] == "partial"
+    assert len(first_calls) == 1
+
+    requester, calls = _fake_reference_requester(stock_codes)
+    resumed = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261203",
+        market_phase="closed",
+        pool=[{"code": code} for code in stock_codes],
+        requester=requester,
+        only_efinance_routes={"quote_history"},
+    )
+
+    assert resumed["status"] == "partial"
+    assert calls
+    assert all(call[0] == "efinance:quote_history" for call in calls)
+    summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    selected = next(
+        item
+        for item in summary["efinance_routes"]
+        if item["function"] == "get_quote_history_single"
+    )
+    assert summary["resumed_efinance_routes"] == ["quote_history"]
+    assert selected["status"] == "sampled"
+    assert selected["successful_stock_request_count"] == len(stock_codes)
+
+
+def test_targeted_efinance_page_event_name_selects_parent_market_route(tmp_path):
+    stock_codes = ["000007", "600519"]
+    requester, calls = _fake_reference_requester(stock_codes)
+
+    capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261203",
+        market_phase="closed",
+        pool=[{"code": code} for code in stock_codes],
+        requester=requester,
+        only_efinance_routes={"market_realtime_quotes_page_5"},
+    )
+
+    assert calls
+    assert all(call[0] == "efinance:market_realtime_quotes_page_1" for call in calls)
+    summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    selected = next(
+        item
+        for item in summary["efinance_routes"]
+        if item["function"] == "get_realtime_quotes_by_fs"
+    )
+    assert selected["status"] == "sampled"
+
+
+def test_efinance_summary_distinguishes_local_cooldown_from_upstream_rate_limit():
+    from scripts.efinance_reference_capture import _summarize_direct
+
+    spec = {"function": "get_base_info", "daily_sample": "base_info"}
+    local_cooldown = _summarize_direct(
+        spec,
+        [
+            {
+                "event_id": "base_info",
+                "status": "rate_limited",  # legacy event written before classification split
+                "status_code": None,
+                "error": "_ReferenceRequestError: provider_cooldown",
+                "code": "600519",
+            }
+        ],
+        ["600519"],
+    )
+    upstream_limit = _summarize_direct(
+        spec,
+        [
+            {
+                "event_id": "base_info",
+                "status": "rate_limited",
+                "status_code": 429,
+                "error": "HTTP 429 Too Many Requests",
+                "code": "600519",
+            }
+        ],
+        ["600519"],
+    )
+
+    assert local_cooldown["status"] == "provider_cooldown"
+    assert local_cooldown["provider_cooldown_skip_count"] == 1
+    assert local_cooldown["upstream_rate_limit_count"] == 0
+    assert upstream_limit["status"] == "rate_limited"
+    assert upstream_limit["provider_cooldown_skip_count"] == 0
+    assert upstream_limit["upstream_rate_limit_count"] == 1
+
+
 def test_market_quote_sample_uses_complete_share_market_filter_and_stable_order(tmp_path):
     from scripts.efinance_reference_capture import (
         EFINANCE_ENDPOINTS,

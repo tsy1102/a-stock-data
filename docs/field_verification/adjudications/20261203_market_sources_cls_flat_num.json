@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-03",
+  "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_cls_flat_num_evidence.md",
+  "evidence_sha256": "f174ffc41189e4841607d9d6af54e43cd1f005489a26438e59d83473c3827918",
+  "decisions": [
+    {
+      "id": "20261203-market-sources-cls-flat-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.flat_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_flat_stock_count",
+      "meaning": "CLS 映射的 market_emotion_cls 响应中，up_down_dis.flat_num 表示的平盘证券家数。该定义确认精确路径的基本字段角色，不确认第三方适配器的官方来源身份、统计证券全集、停牌或 ST 纳入规则、平盘阈值、与 suspend_num 的包含关系或普遍来源日期。",
+      "unit": "只",
+      "section": "2026-12-03 CLS 平盘计数路径核验",
+      "rationale": "项目固定使用 levistock==0.1.8；其 market_emotion_cls 字段说明将精确上游路径 up_down_dis.flat_num 标为持平家数，项目适配器原样保留 body.up_down_dis。保留期 30 个 raw/meta 目录中有 28 个成功调用该子接口的响应快照，flat_num 均为非负整数且跨快照变化；两次 selected_units 运行未调用该 CLS 单元，已排除。2026-11-04 18:23:03 闭市 raw 值为 126；财联社官方网页在 18:36 发布的同日收市报道称另有 126 只平盘，构成一次精确同日公开核对。28 个快照不代表来源实际数据日均已确认。该证据足以确认平盘证券计数的基本角色，不足以确认来源全集或停牌分类细节；不创建跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 30 个同时包含 raw_market_sources.json 与 meta.json 的归档目录；28 个当批实际调用且成功的 market_sources.cls_market_emotion 响应，2 个仅补采其他 selected_units 的归档排除。28 个 flat_num 均为非负 JSON 整数。唯一公开逐值比较为 2026-11-04 18:23:03 闭市 raw flat_num=126 对照财联社 18:36 发布、注明当日 126 只平盘的官方报道；不将目录日期当作普遍来源日期。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 1,
+        "excluded_count": 2,
+        "observation_count": 30,
+        "stock_count": 0
+      }
+    }
+  ]
+}

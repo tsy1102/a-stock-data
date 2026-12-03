@@ -1572,19 +1572,18 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         for row in captured
         if row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert unregistered_paths == {
-        (
-            "市场源(market_sources)",
-            "cls_market_emotion.up_down_dis.flat_num",
-        )
-    }
+    assert unregistered_paths == set()
     cls_flat = next(
         row
         for row in captured
         if row["source"] == "市场源(market_sources)"
         and row["code"] == "cls_market_emotion.up_down_dis.flat_num"
     )
-    assert cls_flat["status"] == "unverified"
+    assert cls_flat["status"] == "verified"
+    assert cls_flat["status_resolution"] == "verified_by_empirical_addendum"
+    assert cls_flat["status_evidence"]["adjudication_ids"] == [
+        "20261203-market-sources-cls-flat-num"
+    ]
     assert cls_flat["capture_evidence"] == [
         {
             "file": "docs/field_verification/20261202/raw_market_sources.json",
@@ -1666,6 +1665,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "kpl_up_down.rise_num"),
         ("市场源(market_sources)", "kpl_up_down.fall_num"),
         ("市场源(market_sources)", "errcode"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.flat_num"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
         ("开盘啦(kpl_limit_up_detail)", "main_buy"),
@@ -1684,6 +1684,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     market_count_decisions = {
         "cls_market_emotion.up_down_dis.rise_num": "cls_market_emotion_rise_stock_count",
         "cls_market_emotion.up_down_dis.fall_num": "cls_market_emotion_fall_stock_count",
+        "cls_market_emotion.up_down_dis.flat_num": "cls_market_emotion_flat_stock_count",
         "kpl_up_down.rise_num": "kpl_market_rise_stock_count",
         "kpl_up_down.fall_num": "kpl_market_fall_stock_count",
     }
@@ -1819,6 +1820,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "ZTJS",
         "cls_market_emotion.up_down_dis.rise_num",
         "cls_market_emotion.up_down_dis.fall_num",
+        "cls_market_emotion.up_down_dis.flat_num",
         "kpl_up_down.rise_num",
         "kpl_up_down.fall_num",
         "speed",
@@ -2063,7 +2065,6 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert {(row["source"], row["code"]) for row in unverified} == {
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "ttag"),
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.flat_num"),
     }
     for row in unverified:
         assert row["status"] == "unverified"

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-04",
+  "decisions": [
+    {
+      "id": "20261204-market-sources-plate-cell-date",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "plate_rotation_matrix.plates[].cells[].date"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "plate_rotation_matrix_cell_date_label",
+      "meaning": "板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。",
+      "unit": "YYYY-MM-DD",
+      "rationale": "上级精确路径 市场源(market_sources)::dates 已核实为短线侠板块轮动矩阵列头日期标签。适配器从 getPlateRotatData 返回的 HTML 表头提取 dates，并按索引将 dates[i] 写入每个板块 cells[i].date。保留期共有 27 个完整矩阵批次、5,400 个单元—日期轴配对，逐值 5,400/5,400 相同；其中 4 个最新批次另有逐单元清单和原始/元数据哈希。两批最新矩阵标签早于目录目标日，故释义限定为矩阵列日期标签，不据此推断来源通用数据日。官方功能页未公开接口字段 schema，提供方身份仍为 unconfirmed；裁决只确认项目适配器输出路径的语义。完整依据见 docs/field_verification/adjudications/20261204_market_sources_plate_cell_date_evidence.md。",
+      "source_contract": {
+        "authority": "短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema）",
+        "revision": "保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a",
+        "path": "POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date",
+        "locator": "stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md",
+        "url": "https://v.duanxianxia.com/api/getPlateRotatData"
+      }
+    }
+  ]
+}

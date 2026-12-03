@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
@@ -30,11 +30,11 @@
       "status_missing": 1,
       "unresolved": 6,
       "unverified": 566,
-      "verified": 2017,
+      "verified": 2018,
       "verified_by_empirical_addendum": 395,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 726
+      "verified_by_source_contract": 727
     },
     "updated_at": "2026-12-01"
   },
@@ -29477,6 +29477,24 @@
       ]
     },
     {
+      "code": "plate_rotation_matrix.plates[].cells[].date",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "source contract: 短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema） · POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date#stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md @ 保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a",
+      "canonical": "plate_rotation_matrix_cell_date_label",
+      "meaning": "板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。",
+      "unit": "YYYY-MM-DD",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "plate_rotation_matrix.plates[].cells[].value",
       "source": "市场源(market_sources)",
       "sources": [
@@ -46383,6 +46401,9 @@
       "市场源(market_sources)"
     ],
     "cls_market_emotion_flat_stock_count": [
+      "市场源(market_sources)"
+    ],
+    "plate_rotation_matrix_cell_date_label": [
       "市场源(market_sources)"
     ]
   },
@@ -328010,6 +328031,106 @@
             "excluded_count": 3,
             "observation_count": 29,
             "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "plate_rotation_matrix.plates[].cells[].date",
+      "identity": "市场源(market_sources)::plate_rotation_matrix.plates[].cells[].date",
+      "path": "plate_rotation_matrix.plates[].cells[].date",
+      "canonical": "plate_rotation_matrix_cell_date_label",
+      "meaning": "板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。",
+      "unit": "YYYY-MM-DD",
+      "section": "source contract: 短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema） · POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date#stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md @ 保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a",
+      "sections": [
+        "source contract: 短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema） · POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date#stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md @ 保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-market-sources-plate-cell-date"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-market-sources-plate-cell-date"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema） · POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date#stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md @ 保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a",
+          "canonical": "plate_rotation_matrix_cell_date_label",
+          "meaning": "板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。",
+          "unit": "YYYY-MM-DD",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-market-sources-plate-cell-date",
+          "status": "verified",
+          "adjudication_id": "20261204-market-sources-plate-cell-date",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema）",
+            "revision": "保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a",
+            "path": "POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date",
+            "locator": "stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md",
+            "url": "https://v.duanxianxia.com/api/getPlateRotatData"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "plate_rotation_matrix_cell_date_label",
+              "meaning": "板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。",
+              "unit": "YYYY-MM-DD"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-market-sources-plate-cell-date",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_market_sources_plate_cell_date_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "plate_rotation_matrix_cell_date_label",
+              "meaning": "板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。",
+              "unit": "YYYY-MM-DD"
+            }
+          },
+          "rationale": "上级精确路径 市场源(market_sources)::dates 已核实为短线侠板块轮动矩阵列头日期标签。适配器从 getPlateRotatData 返回的 HTML 表头提取 dates，并按索引将 dates[i] 写入每个板块 cells[i].date。保留期共有 27 个完整矩阵批次、5,400 个单元—日期轴配对，逐值 5,400/5,400 相同；其中 4 个最新批次另有逐单元清单和原始/元数据哈希。两批最新矩阵标签早于目录目标日，故释义限定为矩阵列日期标签，不据此推断来源通用数据日。官方功能页未公开接口字段 schema，提供方身份仍为 unconfirmed；裁决只确认项目适配器输出路径的语义。完整依据见 docs/field_verification/adjudications/20261204_market_sources_plate_cell_date_evidence.md。",
+          "source_contract": {
+            "authority": "短线侠板块轮动接口的项目适配器输出契约（官网未发布正式字段 schema）",
+            "revision": "保留期样本审计截至 2026-12-03；stock_common/sc_plate_rot.py SHA-256 d0bf5ab72f437fe342e4404ae3a0d30d1b78f436f771a8b80ae5a1751ad2078a",
+            "path": "POST /api/getPlateRotatData (from=kaipan) HTML 表头 -> plate_rotation_matrix.dates -> plate_rotation_matrix.plates[].cells[].date",
+            "locator": "stock_common/sc_plate_rot.py::_parse_dates 与 get_plate_rotation_matrix 中 cells[i].date = dates[i]；日期轴语义见 20261128_market_sources_dates_evidence.md",
+            "url": "https://v.duanxianxia.com/api/getPlateRotatData"
           }
         }
       ]

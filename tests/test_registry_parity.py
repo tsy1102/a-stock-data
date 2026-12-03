@@ -970,7 +970,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-11-28 volume-path review adds three exact QuoteLevel/TradeTick paths.
     # The 2026-11-28 ELTDX realtime-rank review adds CategoryQuoteRecord.tail_raw.
     # The ELTDX market-stat review adds the exact KlineSeries.raw_payload path.
-    assert len(pairs) == 275
+    # The 2026-12-04 plate-cell date decision registers one exact adapter output path.
+    assert len(pairs) == 276
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
         ("TDX-eltdx(适配层)", "quote_snapshot.sell_levels[].volume"),

@@ -34,9 +34,11 @@ import json
 import os
 import shutil
 import socket
+import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
+from types import ModuleType
 from unittest import mock
 
 import pytest
@@ -131,6 +133,17 @@ def _no_real_network(monkeypatch, request):
         if not (real_network_enabled or ci_real_network_enabled):
             pytest.skip("real_network test: set REAL_NETWORK=1 to enable")
         return
+
+    # The Rust-backed eltdx client can open raw TDX sockets without using
+    # Python's patched socket methods. Replace it for every offline test.
+    blocked_eltdx = ModuleType("eltdx")
+
+    class _NetworkDisabledTdxClient:
+        def __init__(self, *_args, **_kwargs):
+            raise OSError("network mock: native TDX client disabled")
+
+    setattr(blocked_eltdx, "TdxClient", _NetworkDisabledTdxClient)
+    monkeypatch.setitem(sys.modules, "eltdx", blocked_eltdx)
 
     class _FakeResp:
         def __init__(self, text_body="", status_code=200):

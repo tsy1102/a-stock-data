@@ -21,6 +21,20 @@ capture_probe = module_from_spec(_probe_spec)
 _probe_spec.loader.exec_module(capture_probe)
 
 
+@pytest.fixture(autouse=True)
+def _mock_full_reference_sampler(monkeypatch):
+    """Keep main-entrypoint tests offline after full reference sampling was added."""
+    reference_capture = ModuleType("reference_repository_capture")
+    reference_capture.capture_daily_reference_interfaces = lambda **_kwargs: {
+        "status": "skipped_by_test",
+        "inventory_count": 0,
+        "gateway_observed_call_count": 0,
+        "file": None,
+    }
+    monkeypatch.setitem(sys.modules, "reference_repository_capture", reference_capture)
+    monkeypatch.setitem(sys.modules, "scripts.reference_repository_capture", reference_capture)
+
+
 def _fake_kpl_detail(pid_type=1, capture_raw=False):
     if pid_type != 1:
         return []

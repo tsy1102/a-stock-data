@@ -366,8 +366,20 @@ def append_candidate_triage_report(
         f"{summary.get('targets_with_multiple_candidates', 0)} 个；"
         f"有官方契约锚强匹配 {summary.get('targets_with_official_contract_anchor_matches', 0)} 个、"
         f"诊断命中 {summary.get('targets_with_official_contract_anchor_diagnostics', 0)} 个，"
-        f"日期值候选 {summary.get('date_value_target_count', 0)} 个。"
+        f"日期值候选 {summary.get('date_value_target_count', 0)} 个；"
+        f"有证据依据的暂缓目标 {summary.get('deferred_target_count', 0)} 个。"
     )
+    deferred_targets = triage.get("deferred_targets", [])
+    if deferred_targets:
+        lines.append("\n### 暂缓目标与重开条件\n")
+        for review in deferred_targets:
+            if not isinstance(review, dict):
+                continue
+            conditions = "；".join(review.get("reopen_when", []))
+            lines.append(
+                f"- `{review.get('field_id', 'unknown')}`（{review.get('reviewed_on', '日期未知')}）："
+                f"{review.get('rationale', '未提供理由')} 重开条件：{conditions}"
+            )
     lines.append(
         f"- 方法候选生成 {summary.get('candidate_pairs_generated', 0)} 条；"
         f"全局详细项保留 {summary.get('global_details_retained', 0)}/"

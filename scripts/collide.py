@@ -115,6 +115,7 @@ from scripts.collision_candidate_methods import (
 from scripts import collision_auxiliary_evidence as CAE
 from scripts import collision_candidate_reviews as CCR
 from scripts import collision_research_state as CRS
+from scripts import collision_target_reviews as CTR
 from scripts import field_name_candidates as FNC
 from scripts import field_registry_api as FRA
 from scripts import reference_repository_review as RRR
@@ -1182,6 +1183,13 @@ def run(args):
     else:
         left_ids, safe_right_ids = [], []
         diagnostics.append("注册表或来源谱系未通过完整性校验；本轮不执行字段对撞")
+    target_reviews, target_review_warnings, _target_reviews_valid = CTR.load_reviews()
+    diagnostics.extend(target_review_warnings)
+    left_ids, deferred_target_reviews = CTR.filter_targets(left_ids, target_reviews)
+    if deferred_target_reviews:
+        diagnostics.append(
+            f"字段级搁置目标={len(deferred_target_reviews)}；详情及重开条件见候选覆盖报告"
+        )
     if args.exploratory and registry_context["safe_to_run"]:
         # The exploratory inventory is retained for diagnostics, but the pair
         # loop below still enforces provider-local scope and does not compare
@@ -1452,6 +1460,8 @@ def run(args):
         formula_by_left,
         sample_by_left,
     )
+    candidate_triage["deferred_targets"] = deferred_target_reviews
+    candidate_triage["summary"]["deferred_target_count"] = len(deferred_target_reviews)
     for target in candidate_triage["targets"]:
         field_id = target["left"]
         info = store[field_id]

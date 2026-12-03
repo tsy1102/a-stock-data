@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "field_id": "ulist239.f63",
+      "status": "deferred",
+      "reviewed_on": "2026-12-04",
+      "rationale": "重新开放后用 2026-12-03 新采的 20 股样本对 68 个同提供方官方契约锚进行复核，精确匹配、诊断和方法候选均为 0；来源日期仅有 2 日，尚不能分辨语义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261204_ulist239_f63_recheck.md",
+          "sha256": "c0ccde1b59eb6ff7bdafba8b41141f0c65146c846e3c86950db698dee4d86074"
+        }
+      ],
+      "reopen_when": [
+        "官方 Eastmoney 接口契约或精确 endpoint 字段表明确覆盖 /api/qt/ulist.np/get 的 f63，并能核对项目原始路径、含义和单位。",
+        "至少 3 个已确认来源日期、包含留出股票的样本产生可复现的同提供方锚、公式或同义字段候选。",
+        "找到精确到来源路径的独立权威定义或数据，并记录可证伪的逐值核验方案。"
+      ]
+    }
+  ]
+}

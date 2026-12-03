@@ -17,7 +17,7 @@
 | 生成的字段导航 | [field_dict.md](../field_dict.md)、[unknown_fields.md](../unknown_fields.md) |
 | 碰撞阈值与状态机 | scripts/collision_rules.py；[COLLISION_RULES.md](COLLISION_RULES.md) 是生成镜像 |
 | 日期与样本资格 | scripts/collision_dates.py、[temporal_policy.json](temporal_policy.json)、[EVIDENCE_COVERAGE.md](EVIDENCE_COVERAGE.md) |
-| 候选历史与人工复核 | collision_research_state.json.gz、collision_candidate_reviews.json |
+| 候选历史与人工复核 | collision_research_state.json.gz、collision_candidate_reviews.json、collision_target_reviews.json |
 | 官方网页证据 | [PUBLIC_WEB_VERIFICATION.md](PUBLIC_WEB_VERIFICATION.md) |
 
 字段状态以注册表为准；候选和研究进度须读取当前台账及对应研究记录。历史报告只证明其生成时的观察，不代表当前状态。

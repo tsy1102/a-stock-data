@@ -46,3 +46,10 @@ def test_loopback_socket_connect_remains_available():
 def test_external_connect_ex_is_blocked():
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         assert sock.connect_ex(("203.0.113.9", 443)) == errno.EACCES
+
+
+def test_native_tdx_client_is_blocked_in_offline_tests():
+    import eltdx
+
+    with pytest.raises(OSError, match="network mock: native TDX client disabled"):
+        eltdx.TdxClient(hosts=["218.75.126.9:7709"], probe_hosts=False)

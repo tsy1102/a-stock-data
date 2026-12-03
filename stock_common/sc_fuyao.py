@@ -448,6 +448,16 @@ def get_fuyao_anomaly(code: Optional[str] = None) -> List[Dict[str, Any]]:
     return _items(_fuyao_raw(EP_ANOMALY_LIST))
 
 
+def get_fuyao_anomaly_snapshot(codes: list[str]) -> dict[str, Any] | None:
+    """Return a successful batch response including its timestamp and empty item lists."""
+    if not 1 <= len(codes) <= 50:
+        raise ValueError("anomaly snapshot requires 1 to 50 stock codes")
+    params = {"thscodes": ",".join(fuyao_to_thscode(code) for code in codes)}
+    response = _fuyao_raw(EP_ANOMALY_STOCK, params)
+    data = response.get("data") if response and response.get("code") == 0 else None
+    return data if isinstance(data, dict) and isinstance(data.get("item"), list) else None
+
+
 @cached("fuyao_indicators", trading_day=True)
 def get_fuyao_fin_indicators(thscode: str, report: str) -> Optional[Dict[str, Any]]:
     """五类财务指标（report=YYYY-N 季报制，盘后可查；trading_day 缓存——报告期数据稳定）。

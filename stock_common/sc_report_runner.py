@@ -12,7 +12,6 @@ V12.4 核心框架：
 from __future__ import annotations
 
 import os
-import sys
 import time
 import argparse
 import asyncio
@@ -21,6 +20,7 @@ from datetime import datetime, date
 from typing import Any, Callable, Coroutine, Optional, cast
 
 from stock_common import parse_args, clean_codes, create_async_session, _debug_log
+from stock_common.sc_utils import get_script_dir
 
 try:
     from core.tdx_client import cleanup_tdx
@@ -197,6 +197,8 @@ def format_52w_reference(
 class BaseReportRunner:
     """策略报告运行框架基类"""
 
+    include_depth = True
+
     def __init__(self, script_name: str, report_type: str, description: str):
         """
         Args:
@@ -216,10 +218,7 @@ class BaseReportRunner:
 
     def run(self) -> Any:
         """主运行入口：执行 CLI 解析、生命周期 Banner、流水线计算、GD上传及耗时汇总。"""
-        self.args = parse_args(self.description)
-        mod = sys.modules.get(self.__class__.__module__)
-        mod_file = getattr(mod, '__file__', None) if mod else None
-        base_dir = os.path.dirname(os.path.abspath(mod_file)) if mod_file else os.getcwd()
+        self.args = parse_args(self.description, include_depth=self.include_depth)
 
         os.makedirs(self.args.output, exist_ok=True)
 
@@ -248,7 +247,7 @@ class BaseReportRunner:
         # （self._gd_per_stock=True），则此处不再二次全量上传，避免重复上传。
         if not getattr(self, "_gd_per_stock", False):
             try:
-                self._handle_gd_upload(base_dir, results)
+                self._handle_gd_upload(get_script_dir(), results)
             except Exception as e:
                 print(f"  ⚠️ GD 上传异常（不影响报告生成结果）: {e}", flush=True)
                 _debug_log(f"{self.script_name} gd upload error: {e}")
@@ -276,6 +275,7 @@ class BaseReportRunner:
         snapshot_data: Any = None,
         pre_gd_init: bool = False,
         prefetch_async_fn: Optional[Callable[..., Coroutine[Any, Any, Any]]] = None,
+        prefetch_label: str = "批量行情预取",
     ) -> dict[str, Any]:
         """V17.0 R4: 批量流水线骨架(med/lng/sht 原 execute_pipeline 90 行×3 收敛)。
 
@@ -290,6 +290,7 @@ class BaseReportRunner:
             prefetch_async_fn: 可选异步钩子(async (session, codes)->int, V17.0.7)——
                          session 建立后调度后台预取流水线(sht datacenter 五类),
                          与 worker 并行推进; 失败不阻塞批量
+            prefetch_label: 同步预取结果的控制台标签
         返回: {"results": [{code,status,error,path}...], "time_str": ts, "report_type": report_type}
         """
         ts = self.report_ts
@@ -300,10 +301,7 @@ class BaseReportRunner:
         _gd_drive = _gd_folder = None
         if pre_gd_init and init_gd is not None and not getattr(args, "no_upload", False):
             try:
-                mod = sys.modules.get(self.__class__.__module__)
-                mod_file = getattr(mod, '__file__', None) if mod else None
-                base_dir = os.path.dirname(os.path.abspath(mod_file)) if mod_file else os.getcwd()
-                _gd_drive, _gd_proxy_set, _gd_parent, _gd_skip = init_gd(base_dir)
+                _gd_drive, _gd_proxy_set, _gd_parent, _gd_skip = init_gd(get_script_dir())
                 if _gd_drive and not _gd_skip and _gd_parent:
                     _gd_folder = _gd_parent
                     self._gd_per_stock = True
@@ -319,7 +317,7 @@ class BaseReportRunner:
             if prefetch_fn is not None:
                 try:
                     _pre = prefetch_fn(codes) or {}
-                    print(f"  📡 批量行情预取: {len(_pre)}/{len(codes)} 只命中", flush=True)
+                    print(f"  📡 {prefetch_label}: {len(_pre)}/{len(codes)} 只命中", flush=True)
                 except Exception as _e:
                     _debug_log(f"{self.script_name} batch prefetch: {_e}")
             for code in codes:

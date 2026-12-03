@@ -32,6 +32,23 @@ def get_zhb_industry_map() -> Dict[str, str]:
         return {}
 
 
+def get_zhb_stock_names() -> Dict[str, str]:
+    """Names from the currently loaded statistics package, with no per-symbol fallback."""
+    from core.zhb_client import get_zhb
+
+    archive = get_zhb()
+    return dict(archive.stock_name_map) if archive is not None else {}
+
+
+def get_zhb_local_stat_tables(
+    day: _date, *, with_valuation: bool = False
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Read historical statistics from the exact-date local package only."""
+    from core.zhb_client import read_local_zhb_stat_tables
+
+    return read_local_zhb_stat_tables(day, with_valuation=with_valuation)
+
+
 def get_zhb_data_date() -> str:
     """V9.6: 获取 zhb 数据的日期（YYYYMMDD），用于报告中标注数据时效性。"""
     try:
@@ -307,6 +324,8 @@ __all__ = [
     'get_zhb_dividend_yield',
     'get_zhb_full_market_snapshot',
     'get_zhb_industry_map',
+    'get_zhb_local_stat_tables',
+    'get_zhb_stock_names',
     'get_zhb_main_net_buy',
     'get_zhb_market_snapshot',
     'get_zhb_market_stat2_snapshot',

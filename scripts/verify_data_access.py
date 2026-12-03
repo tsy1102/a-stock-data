@@ -64,6 +64,11 @@ PRODUCTION_ROOT_FILES = [
     "get_med_report.py",
     "get_lng_report.py",
     "get_sht_report.py",
+    "get_sht_research_report.py",
+    "get_med_research_report.py",
+    "get_lng_research_report.py",
+    "get_val_research_report.py",
+    "get_mak_research_report.py",
 ]
 
 # core/*.py 纳入检查, 但 core/tdx_client.py 豁免(原始客户端合法出口)
@@ -95,6 +100,8 @@ RAW_HTTP_LIBS = {
 
 # Tier1/Tier2 入口(用于 ADVISORY: 生产脚本应至少引用其一)
 TIER_ENTRYPOINTS = {
+    "research_report_data",
+    "market_research_data",
     "data_provider",
     "sc_datasource",
     "sc_fuyao",

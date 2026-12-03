@@ -237,6 +237,9 @@ def parse_args():
     )
     parser.add_argument("--no-upload", action="store_true", help="跳过 Google Drive 上传")
     parser.add_argument(
+        "--research", action="store_true", help="为个股、策略和市场报告选择新版研究报告"
+    )
+    parser.add_argument(
         "--concurrency",
         type=int,
         default=_MAX_CONCURRENCY,
@@ -387,7 +390,11 @@ def _effective_concurrency(requested: int, no_upload: bool) -> int:
 def _plan_task_batches(tasks_info: list, concurrency: int) -> list[list]:
     """Keep market scans and the first quote-cache warmup serial, then batch stock reports."""
     concurrency = min(max(int(concurrency), 1), _MAX_CONCURRENCY)
-    market_scripts = {"get_val_report.py", "get_mak_report.py"}
+    market_scripts = {
+        f"get_{kind}{suffix}"
+        for kind in ("val", "mak")
+        for suffix in ("_report.py", "_research_report.py")
+    }
     market_tasks = [task for task in tasks_info if task[0] in market_scripts]
     stock_tasks = [task for task in tasks_info if task[0] not in market_scripts]
     batches = [[task] for task in market_tasks]
@@ -439,29 +446,31 @@ async def main_async():
     # 策略：每个脚本类型 = 单独指定的股票 + --all的股票（合并去重）
     # 例如：--sht 111111 --all 555555 → 短线处理[111111, 555555]，其他类型处理[555555]
     # 例如：--med 222222 --all 555555 → 中线处理[222222, 555555]，其他类型处理[555555]
-    sht_codes = list(set(args.sht + args.all)) if args.all else args.sht
-    med_codes = list(set(args.med + args.all)) if args.all else args.med
-    lng_codes = list(set(args.lng + args.all)) if args.all else args.lng
+    sht_codes = list(dict.fromkeys(args.sht + args.all))
+    med_codes = list(dict.fromkeys(args.med + args.all))
+    lng_codes = list(dict.fromkeys(args.lng + args.all))
 
     # 构造所有待运行的任务
     # V10.0: 调整顺序为 val → mak → sht → med → lng → ful，
     #        让全市场扫描产生的缓存被后续单股分析脚本复用
     tasks_info = []
+    suffix = "_research_report.py" if args.research else "_report.py"
 
     # 第一阶段：全市场扫描（产生大量缓存）
     if args.val:
-        tasks_info.append(("get_val_report.py", [], output_dir, args.no_upload, "全市场选股"))
+        tasks_info.append((f"get_val{suffix}", [], output_dir, args.no_upload, "全市场选股"))
     if args.mak:
-        tasks_info.append(("get_mak_report.py", [], output_dir, args.no_upload, "异动扫描"))
+        label = "市场观察" if args.research else "异动扫描"
+        tasks_info.append((f"get_mak{suffix}", [], output_dir, args.no_upload, label))
 
     # 第二阶段：单股分析（复用前面产生的缓存）
-    for script, codes, label in [
-        ("get_sht_report.py", sht_codes, "短线"),
-        ("get_med_report.py", med_codes, "中线"),
-        ("get_lng_report.py", lng_codes, "长线"),
+    for horizon, codes, label in [
+        ("sht", sht_codes, "短线"),
+        ("med", med_codes, "中线"),
+        ("lng", lng_codes, "长线"),
     ]:
         if codes:
-            tasks_info.append((script, codes, output_dir, args.no_upload, label))
+            tasks_info.append((f"get_{horizon}{suffix}", codes, output_dir, args.no_upload, label))
 
     # V16.1: FUL 已下线（引擎迁移至 sc_technical/sc_risk，能力并入 sht/med/lng）
     if args.ful:
@@ -519,6 +528,9 @@ async def main_async():
     print(f"{'=' * 60}", flush=True)
 
     all_ok = _all_tasks_succeeded(results_raw, len(tasks_info))
+
+    if args.research:
+        sys.exit(0 if all_ok else 1)
 
     # V7.5 新增：自动运行历史快照分析
     try:

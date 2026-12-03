@@ -354,7 +354,6 @@ class ZhbData:
         return self.stock_name_map.get(code)
 
     @property
-    @property
     def unified_name_map(self) -> Dict[str, str]:
         """V15.1 统一简称字典（向后兼容别名），现由 stock_name_map 全面替代。
 
@@ -1907,6 +1906,28 @@ def _ensure_cache_dir() -> None:
 
 def _get_cache_path(date_str: str) -> str:
     return os.path.join(_ZHB_CACHE_DIR, f"zhb_{date_str}.zip")
+
+
+def read_local_zhb_stat_tables(
+    day: date, *, with_valuation: bool = False
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Read the two statistics tables from one exact-date cached package."""
+    from scripts.capture_retention import MIN_CAPTURE_DATE
+
+    if day < MIN_CAPTURE_DATE:
+        return {}, {}
+    key = day.strftime("%Y%m%d")
+    archive = ZhbData()
+    archive.date = key
+    try:
+        with zipfile.ZipFile(_get_cache_path(key)) as package:
+            archive.raw_files["tdxstat2.cfg"] = package.read("tdxstat2.cfg")
+            if with_valuation and "tdxstat.cfg" in package.namelist():
+                archive.raw_files["tdxstat.cfg"] = package.read("tdxstat.cfg")
+    except (OSError, KeyError, RuntimeError, zipfile.BadZipFile) as exc:
+        _debug_log(f"zhb: cannot read local statistics for {key}: {type(exc).__name__}")
+        return {}, {}
+    return archive._parse_tdxstat(), archive._parse_tdxstat2()
 
 
 def _save_to_cache(date_str: str, data: bytes) -> None:

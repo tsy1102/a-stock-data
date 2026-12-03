@@ -438,7 +438,7 @@ def clean_codes(raw_list: Any, verbose: bool = False) -> List[str]:
     return clean
 
 
-def parse_args(report_type: str = "unknown") -> argparse.Namespace:
+def parse_args(report_type: str = "unknown", *, include_depth: bool = True) -> argparse.Namespace:
     """命令行参数解析（参数化版本，兼容6个报告脚本）。
 
     V8.5新增：--depth参数，支持lite/medium/deep三档分析深度。
@@ -461,12 +461,13 @@ def parse_args(report_type: str = "unknown") -> argparse.Namespace:
         help="报告输出目录（默认: 脚本目录下的 reports/）",
     )
     parser.add_argument("--no-upload", action="store_true", help="跳过 Google Drive 上传")
-    parser.add_argument(
-        "--depth",
-        choices=["lite", "medium", "deep"],
-        default="deep",
-        help="分析深度: lite=快速(30秒)/medium=标准(5分钟)/deep=深度(15分钟，默认)",
-    )
+    if include_depth:
+        parser.add_argument(
+            "--depth",
+            choices=["lite", "medium", "deep"],
+            default="deep",
+            help="分析深度: lite=快速(30秒)/medium=标准(5分钟)/deep=深度(15分钟，默认)",
+        )
     return parser.parse_args()
 
 

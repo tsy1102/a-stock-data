@@ -6,7 +6,7 @@
 
 - 按 [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) §1 路由任务；采集与碰撞遵循 [`docs/field_verification/DAILY_RUNBOOK.md`](docs/field_verification/DAILY_RUNBOOK.md)。
 - 用户当前要求决定任务范围；涉及字段、日期、架构或运行行为时，以相应真源、代码、配置和测试核实。只读取完成任务所需材料；大体积 registry、raw 和历史报告按需查询，但不得以缩小阅读范围为由跳过受影响契约检查。只处理影响本次结论或操作的冲突；无关冲突记录后继续。
-- 项目字段身份、状态和动态调查进度按 `docs/PROJECT_CONTEXT.md` §2–3 与 [`docs/field_verification/README.md`](docs/field_verification/README.md) 核实；不要从旧报告推断当前状态。
+- 字段身份与状态以 [`field_registry.json`](docs/field_verification/field_registry.json) 为真源；动态碰撞和候选状态按需读取当前 [`collision_state.json`](docs/field_verification/collision_state.json)、[`collision_research_state.json.gz`](docs/field_verification/collision_research_state.json.gz)、[`collision_candidate_reviews.json`](docs/field_verification/collision_candidate_reviews.json) 及对应研究记录。[字段验证索引](docs/field_verification/README.md)不复制逐轮结论；不得从旧报告推断当前状态。
 - 样本保留边界以 [`scripts/capture_retention.py`](scripts/capture_retention.py) 的 `MIN_CAPTURE_DATE` 为准。边界前 raw、ZHB 压缩包和解析缓存不得作为当前样本；裁决材料引用的报告与元数据按其规则保留。操作细节见每日运行卡。
 
 ### 自主执行与任务收尾

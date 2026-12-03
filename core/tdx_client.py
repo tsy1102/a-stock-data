@@ -38,7 +38,7 @@ import core._tdx_handshake_patch  # noqa: F401  植入 2026-09 新式动态单�
 
 import math
 import time
-from datetime import datetime
+from datetime import date, datetime, time as clock_time, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple, cast
 
 import requests
@@ -983,6 +983,8 @@ def _tencent_batch_fallback(
     codes: List[str],
     use_l2_cache: bool = True,
     cache_category: Optional[str] = None,
+    *,
+    closed_through: date | None = None,
 ) -> Dict[str, Dict[str, Any]]:
     """腾讯批量行情 → {code: {name, price, change_pct, ...}}。
 
@@ -993,13 +995,17 @@ def _tencent_batch_fallback(
     if not codes:
         return {}
     global _TENCENT_BATCH_CACHE_DATE
-    _today = datetime.now().strftime("%Y%m%d")
-    if _TENCENT_BATCH_CACHE_DATE != _today:
-        _TENCENT_BATCH_CACHE.clear()
-        _TENCENT_BATCH_CACHE_DATE = _today
+    if closed_through is None:
+        _today = datetime.now().strftime("%Y%m%d")
+        if _TENCENT_BATCH_CACHE_DATE != _today:
+            _TENCENT_BATCH_CACHE.clear()
+            _TENCENT_BATCH_CACHE_DATE = _today
+        batch_cache = _TENCENT_BATCH_CACHE
+    else:
+        batch_cache = {}
     result: Dict[str, Dict[str, Any]] = {}
     # 收集未命中的代码
-    missing = [c for c in codes if c not in _TENCENT_BATCH_CACHE]
+    missing = [c for c in codes if c not in batch_cache]
     # V17.3.13: 跨进程共享——先读 val 预热写入的 L2 腾讯批量原始快照(覆盖整轮 60min TTL)，
     # 命中即免网络；val 自身用 use_l2_cache=False 跳过(保证全市场取数盘中实时，并落盘供 mak 复用)。
     if use_l2_cache and missing:
@@ -1009,10 +1015,15 @@ def _tencent_batch_fallback(
             _l2_map = read_tencent_batch_l2(
                 missing, category=cache_category or TENCENT_BATCH_CACHE_CATEGORY
             )
+            requested = set(missing)
             for _c, _l2 in _l2_map.items():
-                if _c in missing and _l2:
-                    _TENCENT_BATCH_CACHE[_c] = _l2
-                    missing.remove(_c)
+                if (
+                    _c in requested
+                    and _l2
+                    and (closed_through is None or _eligible_tencent_close(_l2, closed_through))
+                ):
+                    batch_cache[_c] = _l2
+            missing = [c for c in missing if c not in batch_cache]
         except Exception:
             pass
     if missing:
@@ -1020,10 +1031,15 @@ def _tencent_batch_fallback(
         for _start in range(0, len(missing), _BATCH):
             _chunk = missing[_start : _start + _BATCH]
             prefixed = [f"{_market_prefix(c)}{c}" for c in _chunk]
+            eligible_before = len(batch_cache)
             try:
                 r = _http_get("https://qt.gtimg.cn/q=" + ",".join(prefixed), timeout=15)
+                if closed_through is not None and (r is None or r.status_code != 200):
+                    _debug_log("tdx tencent close batch: stop after unavailable batch")
+                    break
                 if r is None:
                     continue
+                conflicted: set[str] = set()
                 for line in r.text.strip().split(";"):
                     if "=" not in line or '"' not in line:
                         continue
@@ -1037,6 +1053,10 @@ def _tencent_batch_fallback(
                         )
                         continue
                     cv = key[2:]
+                    if closed_through is not None and (
+                        key not in prefixed or vals[2] != cv or cv in conflicted
+                    ):
+                        continue
                     # V16.3 O16: 北交所老号段僵尸数据丢弃（43/83/87 已迁 920，成交量 0 定格）
                     # V16.3 O22: float 解析包进 per-code 保护（原在批级 try 外——
                     # 单只坏字段（如 "--"）丢整批 60 只）
@@ -1102,9 +1122,33 @@ def _tencent_batch_fallback(
                                 _field_as_of_timestamps[_field_name] = _quote_time_text
                                 _field_sources[_field_name] = "tencent:qt.gtimg"
 
+                    if closed_through is not None:
+                        close_quote = {
+                            "name": vals[_TENCENT_FIELD_INDEX["name"]],
+                            "price": _bprice,
+                            "change_pct": _change_pct,
+                            "amount_wan": _field_optional_float("amount_wan"),
+                            "pe_ttm": _field_optional_float("pe_ttm"),
+                            "dividend_yield": _field_optional_float("dividend_yield"),
+                            "roe_deduct_ttm": _field_optional_float("roe_deduct_ttm"),
+                            "limit_up": _field_optional_float("limit_up"),
+                            "limit_down": _field_optional_float("limit_down_price"),
+                            "_as_of_date": _quote_date,
+                            "_as_of_timestamp": _quote_time_text,
+                            "_quote_timestamp_status": "verified" if _quote_time else "invalid",
+                        }
+                        if _eligible_tencent_close(close_quote, closed_through):
+                            prior = batch_cache.get(cv)
+                            if prior is not None and prior != close_quote:
+                                del batch_cache[cv]
+                                conflicted.add(cv)
+                            else:
+                                batch_cache[cv] = close_quote
+                        continue
+
                     _volume_divisor = _tencent_volume_divisor(cv)
                     try:
-                        _TENCENT_BATCH_CACHE[cv] = {
+                        quote = {
                             "name": vals[_TENCENT_FIELD_INDEX["name"]],
                             "price": _bprice,
                             "change_pct": _change_pct,
@@ -1224,10 +1268,16 @@ def _tencent_batch_fallback(
                             "b_vol": _field_float("b_vol") / _volume_divisor,
                             "bid1_vol": _field_float("bid1_vol"),
                         }
+                        batch_cache[cv] = quote
                     except (ValueError, TypeError):
                         pass
             except Exception as _e:
                 _debug_log(f"tdx tencent_quote_batch parse error (batch {_start}): {_e}")
+            if closed_through is not None and len(batch_cache) == eligible_before:
+                _debug_log(
+                    "tdx tencent close batch: stop after batch without eligible observations"
+                )
+                break
             # V16.0: 批间加 100ms 间隔，消除全市场 133 批 0 间隔连打模式
             if _start + _BATCH < len(missing):
                 time.sleep(0.1)
@@ -1240,16 +1290,50 @@ def _tencent_batch_fallback(
         # Do not refresh TTL for L2 hits: persisting every requested code would make a
         # previously cached quote slide forward on every report run.
         _persist_codes = missing
-        _new = {_c: _TENCENT_BATCH_CACHE[_c] for _c in _persist_codes if _c in _TENCENT_BATCH_CACHE}
+        _new = {_c: batch_cache[_c] for _c in _persist_codes if _c in batch_cache}
         if _new:
             persist_tencent_batch_l2(_new, category=_category)
     except Exception:
         pass
     # 组装结果（含缓存命中）
     for c in codes:
-        if c in _TENCENT_BATCH_CACHE:
-            result[c] = _TENCENT_BATCH_CACHE[c]
+        if c in batch_cache:
+            result[c] = batch_cache[c]
     return result
+
+
+def _eligible_tencent_close(row: Dict[str, Any], target: date) -> bool:
+    stamp = row.get("_as_of_timestamp")
+    if not isinstance(stamp, str) or row.get("_quote_timestamp_status") != "verified":
+        return False
+    try:
+        local = datetime.fromisoformat(stamp)
+    except ValueError:
+        return False
+    now = datetime.now(timezone(timedelta(hours=8)))
+    return (
+        local.tzinfo is None
+        and local.date() == target
+        and local.time() >= clock_time(15)
+        and local <= now.replace(tzinfo=None)
+        and row.get("_as_of_date") == target.isoformat()
+        and all(
+            isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value)
+            for value in (row.get("price"), row.get("amount_wan"), row.get("change_pct"))
+        )
+        and row["price"] > 0
+        and row["amount_wan"] >= 0
+    )
+
+
+def tdx_get_tencent_closing_quotes(codes: List[str], target: date) -> Dict[str, Dict[str, Any]]:
+    """Only accept row timestamps on the requested day at or after the closing cutoff."""
+    now = datetime.now(timezone(timedelta(hours=8)))
+    if target > now.date() or (target == now.date() and now.time() < clock_time(15)):
+        return {}
+    return _tencent_batch_fallback(
+        list(dict.fromkeys(codes)), cache_category="tencent_close_v2", closed_through=target
+    )
 
 
 # ═══════════════════════════════════════
@@ -1349,17 +1433,29 @@ def _tdx_connect_with_timeout(host: str, port: int = 7709, timeout_s: float = 5.
     return _tdx_call_with_timeout(_build, timeout_s=timeout_s, label=f"tdx connect {host}:{port}")
 
 
-def tdx_get_security_bars(code: str, count: int = 800) -> Tuple[List[str], List[List[str]]]:
+def tdx_get_security_bars(
+    code: str, count: int = 800, *, closed_through: date | None = None
+) -> Tuple[List[str], List[List[str]]]:
     """获取日 K 线 → (keys, rows)，V7.5: 进程内缓存 + 全局锁。
 
     eltdx/easy_tdx 适配器统一返回 DataFrame；此函数负责保持历史 keys/rows 输出契约。
+    指定 closed_through 时使用独立的收盘缓存，避免当日盘中缓存冒充收盘数据。
     """
     global _TDX_CLIENT, _TDX_AVAILABLE, _TDX_SKIP_BARS  # V17.0.10c: 截断重试置空换台; V17.2.x: 超时降级标志
     # V17.2.x(2026-09-11): TDX 已降级（bars 超时）→ 直接返回空，由调用方处理缺失数据，
     # 不再触碰 _TDX_CALL_LOCK / 重建适配器（避免 5s 超时 + 32s 重建 的 per-stock 级联击穿 720s 硬墙）。
     if _TDX_SKIP_BARS:
         return [], []
-    cache_key = f"D:{code}:{count}"
+    cache_period, cutoff = "D", None
+    if closed_through is not None:
+        now = datetime.now(timezone(timedelta(hours=8)))
+        if closed_through > now.date() or (
+            closed_through == now.date() and now.time() < clock_time(15)
+        ):
+            return [], []
+        cutoff = closed_through.isoformat()
+        cache_period = f"DC{closed_through:%Y%m%d}"
+    cache_key = f"{cache_period}:{code}:{count}"
     cached = _TDX_KLINE_CACHE.get(cache_key)
     if cached is not None:
         return cached
@@ -1367,7 +1463,7 @@ def tdx_get_security_bars(code: str, count: int = 800) -> Tuple[List[str], List[
     try:
         from stock_common.sc_kline_cache import get_cached_kline, set_cached_kline
 
-        disk_cached = get_cached_kline("D", code, count)
+        disk_cached = get_cached_kline(cache_period, code, count)
         if disk_cached is not None:
             _TDX_KLINE_CACHE[cache_key] = disk_cached
             return disk_cached
@@ -1380,7 +1476,7 @@ def tdx_get_security_bars(code: str, count: int = 800) -> Tuple[List[str], List[
         # V14.3 P3: 再次检查磁盘缓存（防止并发首次进入）
         try:
 
-            disk_cached = get_cached_kline("D", code, count)
+            disk_cached = get_cached_kline(cache_period, code, count)
             if disk_cached is not None:
                 _TDX_KLINE_CACHE[cache_key] = disk_cached
                 return disk_cached
@@ -1442,6 +1538,8 @@ def tdx_get_security_bars(code: str, count: int = 800) -> Tuple[List[str], List[
                 for _, row in bars.iterrows():
                     # 统一适配器的 `datetime` 列为 'YYYY-MM-DD HH:MM'，取前 10 位日期。
                     dt = str(row.get('datetime', ''))
+                    if cutoff is not None and (not dt or dt[:10] > cutoff):
+                        continue
                     rows.append(
                         [
                             dt[:10],
@@ -1455,12 +1553,14 @@ def tdx_get_security_bars(code: str, count: int = 800) -> Tuple[List[str], List[
                     )
                 result = (keys, rows)
                 _tdx_reset_empty_streak()  # V16.2: K线成功 → 清零连续空响应计数
-                _TDX_KLINE_CACHE[cache_key] = result
+                cacheable = cutoff is None or any(row[0] == cutoff for row in rows)
+                if cacheable:
+                    _TDX_KLINE_CACHE[cache_key] = result
                 # V14.3 P3: 写入跨进程磁盘缓存
-                if rows:
+                if rows and cacheable:
                     try:
 
-                        set_cached_kline("D", code, count, result)
+                        set_cached_kline(cache_period, code, count, result)
                     except Exception:
                         pass
                 return result

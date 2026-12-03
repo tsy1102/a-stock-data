@@ -141,6 +141,100 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
     assert any(event.get("kind") == "request" for event in events)
 
 
+def test_targeted_efinance_route_resume_does_not_probe_other_interfaces(tmp_path):
+    stock_codes = ["000007", "600519", "920508"]
+    requester, calls = _fake_reference_requester(stock_codes)
+
+    result = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261203",
+        market_phase="closed",
+        pool=[{"code": code} for code in stock_codes],
+        requester=requester,
+        only_efinance_routes={"get_realtime_quotes_by_fs"},
+    )
+
+    assert result["status"] == "partial"
+    assert result["inventory_count"] == 257
+    assert result["gateway_observed_call_count"] == 0
+    assert calls
+    assert all(call[0].startswith("efinance:") for call in calls)
+    assert all(call[0] == "efinance:market_realtime_quotes_page_1" for call in calls)
+
+    summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    assert summary["capture_scope"] == "targeted_resume"
+    assert summary["resumed_efinance_routes"] == ["get_realtime_quotes_by_fs"]
+    assert all(item["status"] == "not_run_in_targeted_resume" for item in summary["interfaces"])
+    selected = next(
+        item
+        for item in summary["efinance_routes"]
+        if item["function"] == "get_realtime_quotes_by_fs"
+    )
+    assert selected["status"] == "sampled"
+    assert selected["matched_stock_count"] == len(stock_codes)
+
+
+def test_market_quote_sample_uses_complete_share_market_filter_and_stable_order(tmp_path):
+    from scripts.efinance_reference_capture import (
+        EFINANCE_ENDPOINTS,
+        _sample_market_realtime_quotes,
+    )
+
+    stock_codes = ["000007", "600519", "920508"]
+    requester, calls = _fake_reference_requester(stock_codes)
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+    capture.pool_codes = stock_codes
+    spec = next(
+        item for item in EFINANCE_ENDPOINTS if item["function"] == "get_realtime_quotes_by_fs"
+    )
+
+    events = _sample_market_realtime_quotes(capture, spec, stock_codes)
+
+    assert len(events) == 1
+    assert calls[0][1]["fs"] == "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048"
+    assert calls[0][1]["fid"] == "f12"
+
+
+def test_efinance_resume_cache_key_includes_request_parameters(tmp_path):
+    from scripts.efinance_reference_capture import _request_event
+
+    requester, calls = _fake_reference_requester(["600519"])
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+
+    _request_event(
+        capture,
+        "one_route",
+        code="600519",
+        url="https://example.invalid/quote",
+        params={"fields": "f2,f12"},
+    )
+    _request_event(
+        capture,
+        "one_route",
+        code="600519",
+        url="https://example.invalid/quote",
+        params={"fields": "f2,f63"},
+    )
+
+    assert len(calls) == 2
+    assert calls[0][1]["fields"] == "f2,f12"
+    assert calls[1][1]["fields"] == "f2,f63"
+
+
 def test_exchange_stock_basic_info_batches_codes_into_one_adapter_request(tmp_path):
     stock_codes = ["600519", "601288", "000001"]
     requester, calls = _fake_reference_requester(stock_codes)

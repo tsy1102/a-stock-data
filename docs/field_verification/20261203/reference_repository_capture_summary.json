@@ -3,7 +3,13 @@
   "status": "partial",
   "data_date": "2026-12-03",
   "market_phase": "closed",
-  "captured_at": "2026-12-03T19:18:36+08:00",
+  "captured_at": "2026-12-03T20:37:52+08:00",
+  "capture_scope": "targeted_resume",
+  "resumed_sources": [],
+  "resumed_interface_ids": [],
+  "resumed_efinance_routes": [
+    "get_realtime_quotes_by_fs"
+  ],
   "crosswalk_sha256": "0cfa3f3ef09cff29a2f302f704dd3ccf895c725badf6c0d0bc522246289f2723",
   "interface_count": 257,
   "interface_status_counts": {
@@ -19,11 +25,14 @@
   "efinance_route_count": 18,
   "efinance_status_counts": {
     "failed": 1,
+    "partial": 1,
     "rate_limited": 8,
-    "sampled": 9
+    "sampled": 8
   },
-  "gateway_observed_call_count": 567,
+  "gateway_observed_call_count": 572,
   "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
+  "source_stop_reasons": {},
+  "interface_stop_reasons": {},
   "interfaces": [
     {
       "interface_id": "cls_limit_up_pool",
@@ -7027,21 +7036,13 @@
       "project_route": "direct pinned-route sample",
       "daily_sample": "market_realtime_quotes",
       "scope_note": "Market-scope clist route; page through the pinned A-share fs filter until all target codes are found or the result set is exhausted.",
-      "status": "sampled",
-      "sample_count": 30,
-      "successful_sample_count": 30,
+      "status": "partial",
+      "sample_count": 5,
+      "successful_sample_count": 4,
       "target_stock_count": 20,
       "successful_stock_request_count": 0,
-      "matched_stock_count": 10,
+      "matched_stock_count": 2,
       "matched_codes": [
-        "600309",
-        "600519",
-        "600675",
-        "600825",
-        "601288",
-        "688327",
-        "688553",
-        "688589",
         "920118",
         "920508"
       ],
@@ -7055,7 +7056,15 @@
         "002242",
         "300031",
         "300788",
-        "301190"
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589"
       ],
       "missing_request_codes": [],
       "sample_event_ids": [
@@ -7063,32 +7072,7 @@
         "market_realtime_quotes_page_2",
         "market_realtime_quotes_page_3",
         "market_realtime_quotes_page_4",
-        "market_realtime_quotes_page_5",
-        "market_realtime_quotes_page_6",
-        "market_realtime_quotes_page_7",
-        "market_realtime_quotes_page_8",
-        "market_realtime_quotes_page_9",
-        "market_realtime_quotes_page_10",
-        "market_realtime_quotes_page_11",
-        "market_realtime_quotes_page_12",
-        "market_realtime_quotes_page_13",
-        "market_realtime_quotes_page_14",
-        "market_realtime_quotes_page_15",
-        "market_realtime_quotes_page_16",
-        "market_realtime_quotes_page_17",
-        "market_realtime_quotes_page_18",
-        "market_realtime_quotes_page_19",
-        "market_realtime_quotes_page_20",
-        "market_realtime_quotes_page_21",
-        "market_realtime_quotes_page_22",
-        "market_realtime_quotes_page_23",
-        "market_realtime_quotes_page_24",
-        "market_realtime_quotes_page_25",
-        "market_realtime_quotes_page_26",
-        "market_realtime_quotes_page_27",
-        "market_realtime_quotes_page_28",
-        "market_realtime_quotes_page_29",
-        "market_realtime_quotes_page_30"
+        "market_realtime_quotes_page_5"
       ],
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false

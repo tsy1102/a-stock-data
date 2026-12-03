@@ -3,11 +3,35 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+import hashlib
 import json
 import re
 from typing import Any, Callable, Mapping
 
 from scripts.reference_repository_capture import _rate_limited
+
+
+def _efinance_request_cache_key(
+    *,
+    event_id: str,
+    code: Any,
+    url: str,
+    method: str,
+    params: Any,
+    body: Any,
+) -> str:
+    """Bind resumed samples to the exact endpoint and request parameters."""
+    identity = {
+        "event_id": event_id,
+        "code": code,
+        "url": url,
+        "method": method.upper(),
+        "params": _redact_mapping(params),
+        "body": _redact_mapping(body),
+    }
+    serialized = json.dumps(identity, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+
 
 EFINANCE_PINNED_COMMIT = "c8fd370a3109b2d14a121e3a32a86e9c8354b01b"
 EFINANCE_ENDPOINTS: list[dict[str, Any]] = [
@@ -244,7 +268,14 @@ def _request_event(
     body: Mapping[str, Any] | None = None,
     payload_selector: Callable[[Any], Any] | None = None,
 ) -> dict[str, Any]:
-    key = f"{event_id}|{code or ''}"
+    key = _efinance_request_cache_key(
+        event_id=event_id,
+        code=code,
+        url=url,
+        method=method,
+        params=params,
+        body=body,
+    )
     previous = capture.efinance_request_cache.get(key)
     if previous and (
         previous.get("status") in {"ok", "ok_empty"} or previous.get("run_id") == capture.run_id
@@ -418,7 +449,7 @@ def _sample_market_realtime_quotes(
     fields = "f12,f14,f3,f2,f15,f16,f17,f4,f8,f10,f9,f5,f6,f18,f20,f21,f13,f124,f297"
     page_size = 200
     max_pages = 200
-    fs = "m:0 t:6,m:0 t:80,m:1 t:2,m:1 t:23,m:0 t:81 s:2048"
+    fs = "m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048"
     events: list[dict[str, Any]] = []
     matched: set[str] = set()
     page_count = 1
@@ -462,10 +493,37 @@ def _sample_market_realtime_quotes(
     return events
 
 
-def _efinance_route_summaries(capture: Any) -> list[dict[str, Any]]:
+def _efinance_route_summaries(
+    capture: Any, only_functions: set[str] | None = None
+) -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
     codes = list(capture.pool_codes)
+    previous = {
+        str(item.get("function")): item
+        for item in capture.previous_summary.get("efinance_routes", [])
+        if isinstance(item, Mapping) and item.get("function")
+    }
     for spec in EFINANCE_ENDPOINTS:
+        function = str(spec.get("function") or "")
+        if only_functions is not None and function not in only_functions:
+            previous_item = previous.get(function)
+            if previous_item is not None:
+                result.append(dict(previous_item))
+            else:
+                result.append(
+                    {
+                        **dict(spec),
+                        "status": "not_run_in_targeted_resume",
+                        "sample_count": 0,
+                        "successful_sample_count": 0,
+                        "target_stock_count": len(codes),
+                        "matched_stock_count": 0,
+                        "matched_codes": [],
+                        "unmatched_codes": list(codes),
+                        "sample_event_ids": [],
+                    }
+                )
+            continue
         daily_sample = str(spec.get("daily_sample") or "")
         if daily_sample == "market_realtime_quotes":
             events = _sample_market_realtime_quotes(capture, spec, codes)
@@ -916,9 +974,11 @@ def _summarize_direct(
     }
 
 
-def capture_efinance_interfaces(capture: Any) -> list[dict[str, Any]]:
+def capture_efinance_interfaces(
+    capture: Any, only_functions: set[str] | None = None
+) -> list[dict[str, Any]]:
     """Capture unique efinance stock routes and link exact project raw reuse."""
-    return _efinance_route_summaries(capture)
+    return _efinance_route_summaries(capture, only_functions=only_functions)
 
 
 __all__ = ["EFINANCE_ENDPOINTS", "EFINANCE_PINNED_COMMIT", "capture_efinance_interfaces"]

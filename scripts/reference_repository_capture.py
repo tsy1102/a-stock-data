@@ -426,6 +426,8 @@ class _DailyReferenceCapture:
         crosswalk_sha256: str,
         requester: Callable[[str, dict[str, Any], str], list[dict[str, Any]]] | None,
         only_sources: set[str] | None = None,
+        only_interface_ids: set[str] | None = None,
+        only_efinance_routes: set[str] | None = None,
         previous_summary: Mapping[str, Any] | None = None,
     ) -> None:
         self.out_dir = out_dir
@@ -434,6 +436,12 @@ class _DailyReferenceCapture:
         self.interfaces = {str(item["interface_id"]): item for item in interfaces}
         self.requester = requester
         self.only_sources = only_sources
+        self.only_efinance_routes = only_efinance_routes
+        self.only_interface_ids = (
+            set()
+            if only_efinance_routes is not None and only_interface_ids is None
+            else only_interface_ids
+        )
         self.previous_summary = dict(previous_summary or {})
         self.gateway = _ProjectNetworkGateway()
         self.crosswalk_sha256 = crosswalk_sha256
@@ -480,7 +488,18 @@ class _DailyReferenceCapture:
                     if event.get("kind") == "efinance_request":
                         event_id = str(event.get("event_id") or "")
                         if event_id:
-                            event_key = f"{event_id}|{event.get('code') or ''}"
+                            from scripts.efinance_reference_capture import (
+                                _efinance_request_cache_key,
+                            )
+
+                            event_key = _efinance_request_cache_key(
+                                event_id=event_id,
+                                code=event.get("code"),
+                                url=str(event.get("url") or ""),
+                                method=str(event.get("method") or "GET"),
+                                params=event.get("params"),
+                                body=event.get("body"),
+                            )
                             self.efinance_request_cache[event_key] = event
                             self.efinance_events.append(event)
                         # Eastmoney endpoint cooldowns are enforced by sc_network at
@@ -904,7 +923,9 @@ class _DailyReferenceCapture:
         for interface in interfaces:
             interface_id = str(interface.get("interface_id") or "")
             source_code = str(interface.get("source_code") or "unknown")
-            if self.only_sources is not None and source_code not in self.only_sources:
+            if (
+                self.only_interface_ids is not None and interface_id not in self.only_interface_ids
+            ) or (self.only_sources is not None and source_code not in self.only_sources):
                 interface_summaries.append(
                     previous_interfaces.get(
                         interface_id,
@@ -917,11 +938,17 @@ class _DailyReferenceCapture:
                 )
             else:
                 interface_summaries.append(self._capture_interface(interface))
-        if self.only_sources is None or "eastmoney" in self.only_sources:
+        if (
+            self.only_efinance_routes is not None
+            or self.only_sources is None
+            or "eastmoney" in self.only_sources
+        ):
             try:
                 from scripts.efinance_reference_capture import capture_efinance_interfaces
 
-                self.efinance_summaries = capture_efinance_interfaces(self)
+                self.efinance_summaries = capture_efinance_interfaces(
+                    self, only_functions=self.only_efinance_routes
+                )
             except Exception as exc:
                 self.efinance_summaries = [
                     {
@@ -1045,8 +1072,20 @@ class _DailyReferenceCapture:
             "data_date": self.data_date,
             "market_phase": self.market_phase,
             "captured_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-            "capture_scope": "full_inventory" if self.only_sources is None else "targeted_resume",
+            "capture_scope": (
+                "targeted_resume"
+                if self.only_sources is not None
+                or self.only_interface_ids is not None
+                or self.only_efinance_routes is not None
+                else "full_inventory"
+            ),
             "resumed_sources": sorted(self.only_sources) if self.only_sources is not None else [],
+            "resumed_interface_ids": (
+                sorted(self.only_interface_ids) if self.only_interface_ids is not None else []
+            ),
+            "resumed_efinance_routes": (
+                sorted(self.only_efinance_routes) if self.only_efinance_routes is not None else []
+            ),
             "crosswalk_sha256": self.crosswalk_sha256,
             "interface_count": len(summaries),
             "interface_status_counts": dict(
@@ -1091,6 +1130,8 @@ def capture_daily_reference_interfaces(
     pool: list[dict[str, Any]],
     requester: Callable[[str, dict[str, Any], str], list[dict[str, Any]]] | None = None,
     only_sources: set[str] | None = None,
+    only_interface_ids: set[str] | None = None,
+    only_efinance_routes: set[str] | None = None,
 ) -> dict[str, Any]:
     """Capture each applicable AxData interface for the complete A-share pool.
 
@@ -1123,6 +1164,8 @@ def capture_daily_reference_interfaces(
             and previous.get("market_phase") == market_phase
             and previous.get("status") == "complete"
             and only_sources is None
+            and only_interface_ids is None
+            and only_efinance_routes is None
         ):
             return {
                 "status": "already_captured",
@@ -1170,6 +1213,8 @@ def capture_daily_reference_interfaces(
         crosswalk_sha256=digest,
         requester=requester,
         only_sources=only_sources,
+        only_interface_ids=only_interface_ids,
+        only_efinance_routes=only_efinance_routes,
         previous_summary=previous_summary,
     )
     capture.pool_codes = codes

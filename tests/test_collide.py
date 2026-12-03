@@ -889,6 +889,68 @@ def test_known_mirror_sources_do_not_count_as_independent_evidence():
     assert collide.evidence_source_family("tencent[4]") != "push2"
 
 
+def test_collision_pair_scope_excludes_cross_provider_value_pairs():
+    assert collide.collision_pair_scope("tdx.unknown", "eltdx.contract", contract_anchor=True) == (
+        "same_provider_contract"
+    )
+    assert (
+        collide.collision_pair_scope("tdx.unknown", "fuyao.contract", contract_anchor=True)
+        == "different_provider_family"
+    )
+    assert (
+        collide.collision_pair_scope("kph.limit_count", "kpl.limit_count", contract_anchor=True)
+        == "different_provider_family"
+    )
+    assert collide.collision_pair_scope("market_sources.unknown", "tdx.contract") == (
+        "unconfirmed_provider"
+    )
+
+
+def test_source_relation_allows_same_closed_capture_batch_without_l1_date_qualification():
+    key = ("600000", "T:20261203")
+    info = {
+        "temporal_class": "daily_market",
+        "is_low_information": False,
+        "sample_meta": {
+            key: {
+                "phase": "closed",
+                "domain": "equity",
+                "as_of_date": "20261203",
+                "as_of_date_origin": "capture_folder",
+                "capture_folder": "20261203",
+                "capture_date": "20261203",
+                "captured_at": "2026-12-03T15:05:00+08:00",
+                "status": "ok",
+            }
+        },
+    }
+
+    assert not collide._eligible_for_l1(info, key)
+    assert collide._eligible_for_source_relation(info, key)
+
+
+def test_source_relation_does_not_use_intraday_or_unknown_phase_batch_samples():
+    key = ("600000", "T:20261203")
+    info = {
+        "temporal_class": "daily_market",
+        "is_low_information": False,
+        "sample_meta": {
+            key: {
+                "phase": "intraday",
+                "domain": "equity",
+                "as_of_date": "20261203",
+                "as_of_date_origin": "capture_folder",
+                "capture_folder": "20261203",
+                "capture_date": "20261203",
+                "captured_at": "2026-12-03T11:00:00+08:00",
+                "status": "ok",
+            }
+        },
+    }
+
+    assert not collide._eligible_for_source_relation(info, key)
+
+
 def test_unknown_source_lineage_is_not_independent_evidence():
     assert collide.evidence_source_family("unregistered_source.some_field") is None
     assert not collide.are_independent_sources("unregistered_source.some_field", "tencent[4]")
@@ -1850,13 +1912,27 @@ def test_range_disjoint_unit_conversion_pairs_remain_eligible_for_analysis(monke
     assert result["ratio"] == 10_000
 
 
-def test_known_mapping_control_evaluates_range_disjoint_unit_conversions(monkeypatch):
+def test_known_mapping_control_excludes_cross_provider_pairs(monkeypatch):
     left, right = _daily_fields(["20260924", "20260928", "20260929"], ratio=10_000)
     right["src"] = "tencent"
     monkeypatch.setattr(collide, "are_independent_sources", lambda _left, _right: True)
     store = {"tdx.zongguben": left, "tencent[73]": right}
     collide.classify(store)
     mappings = {("tdx", "zongguben", "tencent", "[73]")}
+
+    positive = collide._known_mapping_candidate_controls(store, mappings)["positive_control"]
+
+    assert positive["eligible_numeric_pairs"] == 0
+    assert positive["cross_or_unconfirmed_provider_pairs"] == 1
+
+
+def test_known_mapping_control_evaluates_same_provider_routes(monkeypatch):
+    monkeypatch.setattr(collide, "_SOURCE_LINEAGE", collide.SLA.load_source_lineage())
+    left, right = _daily_fields(["20260924", "20260928", "20260929"], ratio=10_000)
+    right["src"] = "eltdx"
+    store = {"tdx.zongguben": left, "eltdx.zongguben": right}
+    collide.classify(store)
+    mappings = {("tdx", "zongguben", "eltdx", "zongguben")}
 
     positive = collide._known_mapping_candidate_controls(store, mappings)["positive_control"]
 
@@ -2116,22 +2192,46 @@ def test_local_field_coverage_uses_current_registry_status_over_stale_cache(tmp_
     assert any("已按当前逐源注册表状态校正" in item for item in index["diagnostics"])
 
 
-def test_candidate_triage_uses_actual_independent_anchor_comparisons():
+def test_candidate_triage_reports_provider_local_contract_scope():
     triage = collide.build_candidate_triage(
         ["unknown.target"],
         {},
-        {"unknown.target": {"independent_pairs": 2}},
+        {"unknown.target": {"contract_anchor_pairs": 2}},
         {},
-        {"records": {}, "summary": {"coverage_detail_files": 1}},
+        {
+            "records": {
+                "Foo.target": {
+                    "source": "Foo",
+                    "code": "target",
+                    "runtime_aliases": {"unknown"},
+                    "source_as_of_days": set(),
+                    "candidate_days": set(),
+                }
+            },
+            "summary": {"coverage_detail_files": 1},
+        },
         {},
         {},
-        {"unknown.target": {"family-a": 2, "family-b": 1}},
     )
 
     target = triage["targets"][0]
-    assert target["coverage"]["independent_anchor_families"] == ["family-a", "family-b"]
-    assert target["coverage"]["independent_anchor_pairs"] == 3
-    assert triage["summary"]["targets_with_independent_anchor_coverage"] == 1
+    assert target["status"] == "no_current_method_signal"
+    assert target["pair_counts"]["contract_anchor_pairs"] == 2
+    assert triage["summary"]["targets_with_same_provider_contract_comparisons"] == 1
+
+
+def test_candidate_triage_routes_unpaired_fields_to_source_local_semantics():
+    triage = collide.build_candidate_triage(
+        ["unknown.target"],
+        {},
+        {},
+        {},
+        {"records": {}, "summary": {"coverage_detail_files": 0}},
+        {},
+        {},
+    )
+
+    assert triage["targets"][0]["status"] == "source_local_semantics_required"
 
 
 def test_candidate_triage_markdown_renders_evidence_and_control_summaries():
@@ -2165,7 +2265,7 @@ def test_candidate_triage_markdown_renders_evidence_and_control_summaries():
                 "left": "unknown.field",
                 "status": "multiple_method_candidates_need_discrimination",
                 "candidate_count": 2,
-                "pair_counts": {"independent_pairs": 3},
+                "pair_counts": {"contract_anchor_pairs": 3},
                 "top_candidates": [
                     {
                         "right": "anchor.field",
@@ -2180,8 +2280,6 @@ def test_candidate_triage_markdown_renders_evidence_and_control_summaries():
                 },
                 "coverage": {
                     "status": "available",
-                    "independent_anchor_families": ["family-a"],
-                    "independent_anchor_pairs": 3,
                     "source_as_of_days": ["T:20261019"],
                 },
             }
@@ -2227,6 +2325,7 @@ def test_candidate_triage_markdown_renders_evidence_and_control_summaries():
     assert "600000" in rendered
     assert "已证伪负向对照" in rendered
     assert "完整明细 3 条" in rendered
+    assert "同提供方契约对照/候选数" in rendered
 
 
 def test_report_completeness_reconciles_full_candidate_inventory_and_markdown_caps():
@@ -2578,9 +2677,12 @@ def test_official_contract_anchor_rule_is_in_runtime_banner_and_generated_docs()
     assert "L1-L4 是兼容类别而非晋级阶梯" in output.getvalue()
     assert "## 三、官方契约语义锚候选 L1-C" in rendered
     assert "不计独立来源覆盖" in rendered
-    assert "官方契约语义锚分支（参与碰撞，不代表来源独立）" in output.getvalue()
-    assert "Fuyao" in output.getvalue()
+    assert "来源范围 : 数值破解仅用同提供方官方契约锚" in output.getvalue()
+    assert "不同提供方字段不生成对撞候选" in output.getvalue()
     assert "不自动定案" in output.getvalue()
+    assert "### 聚合仓库/客户端参考证据层" in rendered
+    assert "fNN" in " ".join(collision_rules.REFERENCE_REPOSITORY_RULES)
+    assert "聚合仓库 : AxData/efinance" in output.getvalue()
 
 
 def test_ftshare_rest_source_status_separates_active_contract_and_retired_mcp():

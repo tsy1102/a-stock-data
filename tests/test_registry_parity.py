@@ -1566,13 +1566,31 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 52
+    assert len(captured) == 57
     unregistered_paths = {
         (row["source"], row["code"])
         for row in captured
         if row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert unregistered_paths == set()
+    assert unregistered_paths == {
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.up_down_dis.flat_num",
+        )
+    }
+    cls_flat = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] == "cls_market_emotion.up_down_dis.flat_num"
+    )
+    assert cls_flat["status"] == "unverified"
+    assert cls_flat["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261202/raw_market_sources.json",
+            "path": "cls_market_emotion.up_down_dis.flat_num",
+        }
+    ]
     matrix_strength = next(
         row
         for row in captured
@@ -1643,6 +1661,10 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_09"),
         ("市场源(market_sources)", "strength"),
         ("市场源(market_sources)", "plate_rotation_matrix.plates[].cells[].value"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.rise_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.fall_num"),
+        ("市场源(market_sources)", "kpl_up_down.rise_num"),
+        ("市场源(market_sources)", "kpl_up_down.fall_num"),
         ("市场源(market_sources)", "errcode"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
@@ -1659,6 +1681,40 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_21"),
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_22"),
     }
+    market_count_decisions = {
+        "cls_market_emotion.up_down_dis.rise_num": "cls_market_emotion_rise_stock_count",
+        "cls_market_emotion.up_down_dis.fall_num": "cls_market_emotion_fall_stock_count",
+        "kpl_up_down.rise_num": "kpl_market_rise_stock_count",
+        "kpl_up_down.fall_num": "kpl_market_fall_stock_count",
+    }
+    for code, canonical in market_count_decisions.items():
+        row = next(
+            row
+            for row in verified
+            if row["source"] == "市场源(market_sources)" and row["code"] == code
+        )
+        assert row["canonical"] == canonical
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_basis"] == "empirical_source_field_semantics"
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261202/raw_market_sources.json",
+                "path": code,
+            }
+        ]
+    market_count_paths = set(market_count_decisions) | {
+        "rise_num",
+        "fall_num",
+        "flat",
+        "flat_num",
+    }
+    assert not any(
+        isinstance(mapping.get(side), dict)
+        and mapping[side].get("source") == "市场源(market_sources)"
+        and mapping[side].get("code") in market_count_paths
+        for mapping in registry.get("mappings", [])
+        for side in ("from", "to")
+    )
     kpl_type1_canonicals = {
         "speed": "kpl_sector_speed",
         "col_04": "kpl_sector_speed",
@@ -1752,15 +1808,19 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         }
     ]
 
-    kpl_strength_fields = {
+    market_sources_verified_fields = {
         row["code"]: row for row in verified if row["source"] == "市场源(market_sources)"
     }
-    assert set(kpl_strength_fields) == {
+    assert set(market_sources_verified_fields) == {
         "Day",
         "DTJS",
         "SZJS",
         "XDJS",
         "ZTJS",
+        "cls_market_emotion.up_down_dis.rise_num",
+        "cls_market_emotion.up_down_dis.fall_num",
+        "kpl_up_down.rise_num",
+        "kpl_up_down.fall_num",
         "speed",
         "col_04",
         "circulation_value",
@@ -1792,7 +1852,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "errcode",
         "plate_rotation_matrix.plates[].cells[].value",
     }
-    errcode = kpl_strength_fields["errcode"]
+    errcode = market_sources_verified_fields["errcode"]
     assert errcode["canonical"] == "kpl_response_error_code"
     assert {(item["file"], item["path"]) for item in errcode["capture_evidence"]} == {
         (
@@ -1812,7 +1872,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("Day", "kpl_sentiment.__raw_response__.info.[*].Day", 24),
         ("ZTJS", "kpl_up_down.__raw_response__.list.ZTJS", 25),
     ):
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["status_resolution"] == "verified_by_empirical_addendum"
         assert row["status_evidence"]["evidence_file"] == (
             "adjudications/20261127_market_sources_kpl_mirrors.md"
@@ -1836,7 +1896,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "kpl_previous_session_market_total_turnover_amount",
         ),
     ):
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["canonical"] == canonical
         assert row["unit"] == "万元（MoodNumCount 原始整数）"
         assert row["status_resolution"] == "verified_by_empirical_addendum"
@@ -1851,7 +1911,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "path": path,
             }
         ]
-    moodnumcount_bl = kpl_strength_fields["bl"]
+    moodnumcount_bl = market_sources_verified_fields["bl"]
     assert moodnumcount_bl["canonical"] == "kpl_market_total_turnover_change_pct"
     assert moodnumcount_bl["status_resolution"] == "verified_by_empirical_addendum"
     assert moodnumcount_bl["status_evidence"]["evidence_file"] == (
@@ -1882,7 +1942,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "kpl_rise_fall_limit_down_stock_count",
         ),
     ):
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["canonical"] == canonical
         assert row["status_resolution"] == "verified_by_empirical_addendum"
         assert row["status_evidence"]["evidence_file"] == (
@@ -1903,7 +1963,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "col_05": "kpl_plate_strength.[*].raw_columns.col_05",
     }
     for code, path in expected_kpl_paths.items():
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["status_resolution"] == "verified_by_empirical_addendum"
         assert row["status_evidence"]["evidence_file"] == (
             "adjudications/20261124_kpl_plate_strength_empirical_semantics.md"
@@ -1920,7 +1980,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "vol_ratio": "kpl_plate_strength.[*].vol_ratio",
         "col_09": "kpl_plate_strength.[*].raw_columns.col_09",
     }.items():
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["canonical"] == "kpl_sector_volume_ratio"
         assert row["status_resolution"] == "verified_by_empirical_addendum"
         assert row["status_evidence"]["evidence_file"] == (
@@ -1935,7 +1995,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             }
         ]
     for code, canonical in (("col_17", "strength"), ("col_18", "change_pct")):
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["canonical"] == canonical
         assert row["status_resolution"] == "verified_by_empirical_addendum"
         assert row["status_evidence"]["sample"]["comparison_count"] == 500
@@ -1946,14 +2006,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "path": f"kpl_plate_strength.[*].raw_columns.{code}",
             }
         ]
-    assert kpl_strength_fields["col_17"]["status_evidence"]["evidence_file"] == (
+    assert market_sources_verified_fields["col_17"]["status_evidence"]["evidence_file"] == (
         "adjudications/20261129_kpl_plate_col17_strength_evidence.md"
     )
-    assert kpl_strength_fields["col_18"]["status_evidence"]["evidence_file"] == (
+    assert market_sources_verified_fields["col_18"]["status_evidence"]["evidence_file"] == (
         "adjudications/20261129_kpl_plate_col18_duplicate_evidence.md"
     )
 
-    raw_net_alias = kpl_strength_fields["col_06"]
+    raw_net_alias = market_sources_verified_fields["col_06"]
     assert raw_net_alias["canonical"] == "kpl_sector_main_net"
     assert raw_net_alias["status_resolution"] == "verified_by_empirical_addendum"
     assert raw_net_alias["status_evidence"]["sample"]["comparison_count"] == 460
@@ -1965,7 +2025,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         }
     ]
     for code in ("col_07", "col_08"):
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["status_resolution"] == "verified_by_empirical_addendum"
         assert row["status_evidence"]["evidence_file"] == (
             "adjudications/20261126_kpl_sector_buy_sell_semantics.md"
@@ -1983,7 +2043,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "institution_add": "kpl_plate_strength.[*].institution_add",
         "col_14": "kpl_plate_strength.[*].raw_columns.col_14",
     }.items():
-        row = kpl_strength_fields[code]
+        row = market_sources_verified_fields[code]
         assert row["canonical"] == "kpl_sector_institution_position_change_amount"
         assert row["unit"] == ""
         assert row["status_resolution"] == "verified_by_empirical_addendum"
@@ -2003,6 +2063,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert {(row["source"], row["code"]) for row in unverified} == {
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "ttag"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.flat_num"),
     }
     for row in unverified:
         assert row["status"] == "unverified"

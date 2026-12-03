@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 186 个 code；聚合定义不完整 115 个 code；疑似合并文本 752 条逐源记录。
+> 聚合歧义 184 个 code；聚合定义不完整 115 个 code；疑似合并文本 753 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2265,15 +2265,6 @@
 | 市场源(market_sources) · `fall_dist` | rise_dist / fall_dist | 待破解 | — | `unverified` |
 | 开盘红(Levistock适配) · `fall_dist` | kph_market_fall_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | 只/区间 | `verified` |
 
-### `fall_num` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | `unverified` |
-| 开盘红(Levistock适配) · `fall_num` | kph_market_fall_stock_count | 开盘红 KPH market_emotion_kph 按请求交易日返回的下跌股票计数。 | 只 | `verified` |
-
 ### `first_limit_time` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
@@ -2669,15 +2660,6 @@
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `rise_dist` | rise_dist / fall_dist | 待破解 | — | `unverified` |
 | 开盘红(Levistock适配) · `rise_dist` | kph_market_rise_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | 只/区间 | `verified` |
-
-### `rise_num` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `rise_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | — | `unverified` |
-| 开盘红(Levistock适配) · `rise_num` | kph_market_rise_stock_count | 开盘红 KPH market_emotion_kph 按请求交易日返回的上涨股票计数。该含义只描述 KPH 路径，不定义其他来源的上涨家数统计范围。 | 只 | `verified` |
 
 ### `rise_speed` — ambiguous
 
@@ -3482,6 +3464,8 @@
 | 市场源(market_sources) | `broken_num` | kpl_rise_fall_broken_board_stock_count | KPL RiseFallAnalysis 市场情绪中“炸板”类别的股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][5]。官方说明支持类别名称和计数角色，但未公开类别筛选阈值。 | `verified` |
 | 市场源(market_sources) | `change_type` | change_type | 盘口异动类型请求代码回显。market_sources.stock_changes_8201 采集单元固定回显字符串 8201，项目代码将其标为“火箭发射”；这是查询类别标记，不是上游逐条行情记录独立返回的业务字段。其他 type 代码未由本次证据确认。 | `verified` |
 | 市场源(market_sources) | `circulation_value` | kpl_sector_circulation_value | 开盘啦精选板块 Type=1 的流通值（流通市值）字段；接口逆向文档将同一响应 row[10] 标为该标签，本项目适配器将此槽位映射至 circulation_value。成分范围、汇总算法、单位及来源数据日期未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.fall_num` | cls_market_emotion_fall_stock_count | CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.rise_num` | cls_market_emotion_rise_stock_count | CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `col_02` | kpl_sector_strength_value | 开盘啦精选板块强度综合数值；在 kpl_plate_strength 子接口中，原始 row[2] 与解析后的 strength 同值。该指标用于比较板块强度，具体公式与计量单位未公开。 | `verified` |
 | 市场源(market_sources) | `col_03` | change_pct | 板块涨跌幅；在 kpl_plate_strength 子接口中，原始 row[3] 与同记录已登记字段 change_pct 同值。 | `verified` |
 | 市场源(market_sources) | `col_04` | kpl_sector_speed | 开盘啦精选板块 Type=1 原始响应 row[4] 槽位；接口逆向文档将该列标为涨速，本项目另以 raw_columns.col_04 保存，并规范化至 speed。具体统计窗口、计算公式、单位及刷新时点未确认。 | `verified` |
@@ -3542,11 +3526,11 @@
 | 市场源(market_sources) | `dt_ever` | kpl_rise_fall_ever_limit_down_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“曾跌停”类别的股票数；不推断该类别的精确触及窗口、筛选阈值或名单规则。 | `verified` |
 | 市场源(market_sources) | `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | `verified` |
 | 市场源(market_sources) | `fall_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
-| 市场源(market_sources) | `fall_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
-| 市场源(market_sources) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 市场源(market_sources) | `institution_add` | kpl_sector_institution_position_change_amount | 开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。 | `verified` |
 | 市场源(market_sources) | `kpl_broken_ratio.broken_ratio` | kpl_rise_fall_limit_up_broken_ratio | 开盘啦 RiseFallAnalysis 的涨停破板率。25个保留期原始响应中，info[0][4] 均与 info[0][5] / (info[0][0] + info[0][5]) × 100 按响应显示精度四舍五入后完全一致。开盘啦官方文章将“今日涨停破板率”作为涨停情绪指标；公式是本项目对保留样本的经验归纳，不声称官方公布了计算公式。此结论只适用于精确路径 kpl_broken_ratio.broken_ratio，不外推到 MoodNumCount.bl。 | `verified` |
 | 市场源(market_sources) | `kpl_up_down.broken_ratio` | kpl_market_total_turnover_change_pct | 开盘啦 MoodNumCount.list.bl 在本项目当前适配器请求版本 VerSion=5.23.0.4 / apiv=w44 下表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。项目保留期内 25 个完整同响应批次均精确符合。第三方旧版本 w43 / 5.22.0.2 示例存在无法按此公式解释的值；本定义限于本项目当前固定版本，不声称是开盘啦公开字段契约或跨版本恒定语义。该完整路径不是 RiseFallAnalysis 涨停破板率路径。 | `verified` |
+| 市场源(market_sources) | `kpl_up_down.fall_num` | kpl_market_fall_stock_count | 开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。 | `verified` |
+| 市场源(market_sources) | `kpl_up_down.rise_num` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。 | `verified` |
 | 市场源(market_sources) | `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | `verified` |
 | 市场源(market_sources) | `limit_up_board` | cls_market_limit_up_ladder | 财联社市场情绪接口返回的涨停梯队结构，含一板、二板、三板、高度板分组的股票数及各组晋级率。7个批次中各组count之和等于同日官方涨停股数，二板及以上count之和等于官方连板股数；相邻样本支持continuous_rate表示梯队晋级率。高度板精确门槛和晋级率精确取整/过滤算法尚未确认。 | `verified` |
 | 市场源(market_sources) | `main_buy` | kpl_sector_main_buy | 开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。 | `verified` |
@@ -3563,7 +3547,6 @@
 | 市场源(market_sources) | `q_zrcs` | kpl_previous_session_market_total_turnover_amount | KPL MoodNumCount.list.q_zrcs 返回该响应对应市场日前一交易日的全市场成交金额。8个有独立来源日期见证的保留批次均支持该关系；原始整数按万元解释。部分相邻批次间以同一 KPL 源的前一日 qscln 对照，公开金额对照的差异按原显示精度保留，不推断未验证的证券范围或残差成因。 | `verified` |
 | 市场源(market_sources) | `qscln` | kpl_market_total_turnover_amount | KPL MoodNumCount.list.qscln 返回的全市场成交金额。8个有独立来源日期见证的保留批次与公开收盘成交额支持该释义；原始整数按万元解释。历史样本最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。2026-11-27公开披露精度较粗，原始值与披露量级相符，不称作精确相等。结论不外推到更细证券类别范围。 | `verified` |
 | 市场源(market_sources) | `rise_dist` | rise_dist / fall_dist | 待破解 | `unverified` |
-| 市场源(market_sources) | `rise_num` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
 | 市场源(market_sources) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
 | 市场源(market_sources) | `shsz_balance` | cls_shsz_turnover_amount | 财联社市场情绪响应中的沪深两市成交额字段，保留接口原貌的金额文本（本轮收盘样本以“万亿”表示）；26个可用批次均与财联社同日收盘报道的金额相符。 | `verified` |
 | 市场源(market_sources) | `shsz_balance_change_px` | cls_shsz_turnover_change_amount | 财联社市场情绪响应中的沪深两市成交额较上一交易日的有符号变化金额文本；正值表示放量，负值表示缩量。 | `verified` |

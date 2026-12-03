@@ -1,0 +1,536 @@
+import gzip
+import json
+from pathlib import Path
+
+from scripts.reference_repository_capture import (
+    _DailyReferenceCapture,
+    _base_params,
+    _persistent_rate_limit,
+    capture_daily_reference_interfaces,
+)
+
+
+def _fake_reference_requester(stock_codes):
+    calls = []
+
+    def requester(interface_id, params, source_code):
+        calls.append((interface_id, dict(params), source_code))
+        if interface_id.startswith("efinance:"):
+            event_id = interface_id.removeprefix("efinance:")
+            body = params.get("__body__") or {}
+            if event_id.startswith("market_realtime_quotes_page_"):
+                return [{"f12": code, "f14": f"Name{code}"} for code in stock_codes]
+            if event_id == "report_dates":
+                return [{"REPORT_DATE": "2026-09-30"}]
+            if event_id == "top10_holder_dates":
+                return [{"BaoGaoQi": "2026-09-30"}]
+            if event_id.startswith("index_members_"):
+                return [{"StockCode": code} for code in stock_codes]
+            if event_id == "latest_ipo_info":
+                return [{"SECURITY_CODE": "688001"}]
+            if event_id in {"company_performance", "latest_holder_number", "daily_billboard"}:
+                return [{"SECURITY_CODE": code} for code in stock_codes]
+            candidates = []
+            for key in ("id", "keyword"):
+                value = params.get(key)
+                if isinstance(value, str) and len(value) == 6 and value.isdigit():
+                    candidates.append(value)
+            secid = params.get("secid")
+            if isinstance(secid, str) and "." in secid:
+                candidates.append(secid.rsplit(".", 1)[-1])
+            secids = params.get("secids")
+            if isinstance(secids, str):
+                candidates.extend(item.rsplit(".", 1)[-1] for item in secids.split(","))
+            fc = body.get("fc")
+            if isinstance(fc, str) and len(fc) >= 6:
+                candidates.append(fc[:6])
+            selected = [code for code in dict.fromkeys(candidates) if code in stock_codes]
+            if selected:
+                return [{"code": code, "SECURITY_CODE": code} for code in selected]
+            if event_id.startswith("top10_holder_detail"):
+                return [{"holder": "sample"}]
+            return [{"sample": event_id}]
+
+        dynamic_fields = {
+            "cls_sector_industry": {"plate_code": "BK001"},
+            "eastmoney_stock_sector_belong": {"sector_code": "BK001"},
+            "kph_sector_ranking": {"plate_id": "PLATE001"},
+            "concept_related_boards_tdx": {"concept_code": f"C{params.get('code', '000001')}"},
+            "cninfo_announcements": {
+                "url": f"https://example.invalid/{params.get('code', '000001')}.pdf"
+            },
+            "stock_irm_cninfo": {"question_id": f"Q{params.get('code', '000001')}"},
+        }
+        if interface_id in dynamic_fields:
+            return [dynamic_fields[interface_id]]
+        code = params.get("code")
+        if interface_id == "stock_basic_info_exchange" and isinstance(code, str):
+            codes = [item.strip() for item in code.split(",") if item.strip()]
+            return [{"code": item} for item in codes]
+        if not code:
+            code = params.get("stock") or params.get("symbol")
+        digits = "".join(char for char in str(code or "") if char.isdigit())[-6:]
+        return [{"code": digits}] if digits else [{"sample": interface_id}]
+
+    return requester, calls
+
+
+def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_without_network(
+    tmp_path,
+):
+    stock_codes = [
+        "000001",
+        "000002",
+        "000063",
+        "000333",
+        "000651",
+        "000725",
+        "000858",
+        "002415",
+        "002594",
+        "300059",
+        "300124",
+        "300750",
+        "600000",
+        "600036",
+        "600276",
+        "600519",
+        "601318",
+        "603986",
+        "688001",
+        "920001",
+    ]
+    requester, calls = _fake_reference_requester(stock_codes)
+    result = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261202",
+        market_phase="after_close",
+        pool=[{"code": code} for code in stock_codes],
+        requester=requester,
+    )
+
+    assert result["status"] == "complete"
+    assert result["inventory_count"] == 257
+    assert result["efinance_route_count"] == 18
+    assert result["gateway_observed_call_count"] == 0
+    assert calls
+
+    summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    stock_routes = [item for item in summary["interfaces"] if item.get("scope") == "stock_pool"]
+    batched_route = next(
+        item for item in stock_routes if item["interface_id"] == "stock_basic_info_exchange"
+    )
+    per_stock_routes = [item for item in stock_routes if item is not batched_route]
+    assert stock_routes
+    assert all(item["planned_request_count"] == 20 for item in per_stock_routes)
+    assert all(item["successful_request_count"] == 20 for item in per_stock_routes)
+    assert all(item["sampled_codes"] == stock_codes for item in per_stock_routes)
+    assert batched_route["sampling_basis"] == "batched_stock_code_filter"
+    assert batched_route["planned_request_count"] == 1
+    assert batched_route["successful_request_count"] == 1
+    assert batched_route["sampled_codes"] == stock_codes
+    assert all(
+        item.get("independent_source_evidence") is False for item in summary["efinance_routes"]
+    )
+
+    with gzip.open(
+        tmp_path / "reference_repository_capture.jsonl.gz", "rt", encoding="utf-8"
+    ) as stream:
+        events = [json.loads(line) for line in stream]
+    assert any(event.get("kind") == "efinance_request" for event in events)
+    assert any(event.get("kind") == "request" for event in events)
+
+
+def test_exchange_stock_basic_info_batches_codes_into_one_adapter_request(tmp_path):
+    stock_codes = ["600519", "601288", "000001"]
+    requester, calls = _fake_reference_requester(stock_codes)
+    interface = {
+        "interface_id": "stock_basic_info_exchange",
+        "source_code": "exchange",
+        "category": "基础数据",
+        "parameters": [{"name": "code", "required": True, "type": "string"}],
+    }
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[interface],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+    capture.pool_codes = stock_codes
+
+    summary = capture._capture_interface(interface)
+
+    assert summary["status"] == "collected"
+    assert summary["planned_request_count"] == 1
+    assert summary["successful_request_count"] == 1
+    assert summary["sampled_codes"] == stock_codes
+    assert calls == [
+        (
+            "stock_basic_info_exchange",
+            {"code": ",".join(stock_codes)},
+            "exchange",
+        )
+    ]
+
+
+def test_axdata_request_receives_source_adapter_with_request_protocol(tmp_path, monkeypatch):
+    from stock_common.sc_datasource import _axdata
+
+    interface = {
+        "interface_id": "cls_limit_up_pool",
+        "source_code": "cls",
+        "category": "涨停池",
+        "parameters": [],
+    }
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[interface],
+        crosswalk_sha256="test",
+        requester=None,
+    )
+
+    class SourceAdapter:
+        last_meta = {"source_url": "https://example.invalid/cls"}
+
+        def supports(self, interface_name):
+            return interface_name == "cls_limit_up_pool"
+
+        def request(self, interface_name, params):
+            raise AssertionError("request_interface owns the adapter call")
+
+    provider_adapter = SourceAdapter()
+    capture.provider_adapters["cls"] = provider_adapter
+    received = {}
+
+    def fake_get_axdata_records(interface_name, *, params, adapter):
+        received.update(
+            {"interface_name": interface_name, "params": dict(params), "adapter": adapter}
+        )
+        return [{"code": "600000"}]
+
+    monkeypatch.setattr(_axdata, "get_axdata_records", fake_get_axdata_records)
+
+    event = capture._execute_request("cls_limit_up_pool", {}, None)
+
+    assert received["interface_name"] == "cls_limit_up_pool"
+    assert received["adapter"] is provider_adapter
+    assert event["status"] == "ok"
+    assert event["records"] == [{"code": "600000"}]
+    assert event["response_meta"] == {"source_url": "https://example.invalid/cls"}
+
+
+def test_resume_keeps_eastmoney_cooldown_at_endpoint_scope(tmp_path):
+    partial = Path(tmp_path) / ".reference_repository_capture.jsonl.partial"
+    events = [
+        {
+            "kind": "request",
+            "interface_id": "cls_limit_up_pool",
+            "source_code": "cls",
+            "params": {},
+            "status": "blocked_source",
+            "error": "three consecutive interface failures; source sampling stopped",
+            "data_date": "2026-12-03",
+            "market_phase": "closed",
+        },
+        {
+            "kind": "request",
+            "interface_id": "eastmoney_limit_up_pool",
+            "source_code": "eastmoney",
+            "params": {},
+            "status": "blocked_source",
+            "error": "HTTP 429 provider cooldown",
+            "data_date": "2026-12-03",
+            "market_phase": "closed",
+        },
+        {
+            "kind": "efinance_request",
+            "event_id": "get_quote_history_single",
+            "source_code": "eastmoney",
+            "code": "600000",
+            "status": "blocked_source",
+            "error": "provider_cooldown",
+            "data_date": "2026-12-03",
+            "market_phase": "closed",
+        },
+    ]
+    partial.write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
+
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[],
+        crosswalk_sha256="test",
+        requester=None,
+    )
+
+    assert capture.stopped_sources == {}
+    assert _persistent_rate_limit("HTTP 429") is True
+    assert _persistent_rate_limit("provider_cooldown") is False
+
+
+def test_eastmoney_cooldown_is_scoped_to_the_failed_interface(tmp_path):
+    def requester(interface_id, _params, _source_code):
+        if interface_id == "eastmoney_push2delay_route":
+            raise RuntimeError("HTTP 429 provider cooldown")
+        return [{"ok": True}]
+
+    interfaces = [
+        {"interface_id": "eastmoney_push2delay_route", "source_code": "eastmoney"},
+        {"interface_id": "eastmoney_datacenter_route", "source_code": "eastmoney"},
+    ]
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=interfaces,
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+
+    blocked = capture._execute_request("eastmoney_push2delay_route", {}, "600000")
+    healthy = capture._execute_request("eastmoney_datacenter_route", {}, "600000")
+
+    assert blocked["status"] == "rate_limited"
+    assert healthy["status"] == "ok"
+    assert capture.stopped_sources == {}
+    assert "eastmoney:eastmoney_push2delay_route" in capture.stopped_interfaces
+
+
+def test_stopped_efinance_route_does_not_log_per_stock_synthetic_skips(tmp_path):
+    from scripts.efinance_reference_capture import _request_event
+
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[],
+        crosswalk_sha256="test",
+        requester=None,
+    )
+    capture.stopped_interfaces["eastmoney:efinance:quote_history"] = "provider_cooldown"
+    partial = tmp_path / ".reference_repository_capture.jsonl.partial"
+
+    result = _request_event(
+        capture,
+        "quote_history",
+        code="600000",
+        url="https://push2.eastmoney.com/api/qt/stock/kline/get",
+    )
+
+    assert result["status"] == "blocked_interface"
+    assert not partial.exists()
+
+
+def test_daily_params_respect_exchange_date_and_tdx_anchor_contracts():
+    trade_date_params, trade_date_unresolved = _base_params(
+        {
+            "interface_id": "stock_historical_list_exchange",
+            "parameters": [
+                {"name": "trade_date", "required": False},
+                {"name": "start_date", "required": False},
+                {"name": "end_date", "required": False},
+            ],
+        },
+        None,
+        "2026-12-03",
+    )
+    assert trade_date_params == {"trade_date": "20261203"}
+    assert trade_date_unresolved == []
+
+    none_adjust_params, _ = _base_params(
+        {
+            "interface_id": "stock_kline_daily_tdx",
+            "parameters": [
+                {"name": "adjust", "required": False, "default": "none"},
+                {"name": "anchor_date", "required": False},
+            ],
+        },
+        "600000",
+        "2026-12-03",
+    )
+    fixed_qfq_params, _ = _base_params(
+        {
+            "interface_id": "stock_kline_daily_tdx",
+            "parameters": [
+                {"name": "adjust", "required": False, "default": "fixed_qfq"},
+                {"name": "anchor_date", "required": False},
+            ],
+        },
+        "600000",
+        "2026-12-03",
+    )
+    assert none_adjust_params == {"adjust": "none"}
+    assert fixed_qfq_params["anchor_date"] == "20261203"
+
+
+def test_targeted_resume_preserves_unselected_interface_summaries(tmp_path):
+    calls = []
+
+    def requester(interface_id, _params, source_code):
+        calls.append((interface_id, source_code))
+        return [{"ok": True}]
+
+    previous_summary = {
+        "interfaces": [
+            {
+                "interface_id": "sina_previous",
+                "source_code": "sina",
+                "status": "collected",
+                "planned_request_count": 1,
+            }
+        ],
+        "efinance_routes": [{"function": "previous", "status": "sampled"}],
+    }
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[
+            {"interface_id": "sina_previous", "source_code": "sina", "parameters": []},
+            {"interface_id": "cninfo_retry", "source_code": "cninfo", "parameters": []},
+        ],
+        crosswalk_sha256="test",
+        requester=requester,
+        only_sources={"cninfo"},
+        previous_summary=previous_summary,
+    )
+
+    result = capture.run()
+
+    assert calls == [("cninfo_retry", "cninfo")]
+    assert result["inventory_count"] == 2
+    assert result["efinance_route_count"] == 1
+    saved = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    assert saved["capture_scope"] == "targeted_resume"
+    assert saved["resumed_sources"] == ["cninfo"]
+    by_id = {row["interface_id"]: row for row in saved["interfaces"]}
+    assert by_id["sina_previous"]["status"] == "collected"
+    assert by_id["cninfo_retry"]["status"] == "collected"
+
+
+def test_stock_derived_dynamic_interfaces_sample_the_pool_and_deduplicate_shared_selectors(
+    tmp_path,
+):
+    stock_codes = [f"{index:06d}" for index in range(1, 21)]
+    requester, calls = _fake_reference_requester(stock_codes)
+    interfaces = [
+        {
+            "interface_id": "cninfo_announcements",
+            "source_code": "cninfo",
+            "category": "公告数据",
+            "parameters": [{"name": "code", "required": True, "type": "string"}],
+        },
+        {
+            "interface_id": "cninfo_announcement_detail",
+            "source_code": "cninfo",
+            "category": "公告数据",
+            "parameters": [{"name": "url", "required": True, "type": "string"}],
+        },
+        {
+            "interface_id": "eastmoney_stock_sector_belong",
+            "source_code": "eastmoney",
+            "category": "板块数据",
+            "parameters": [{"name": "code", "required": True, "type": "string"}],
+        },
+        {
+            "interface_id": "eastmoney_sector_constituents",
+            "source_code": "eastmoney",
+            "category": "板块数据",
+            "parameters": [{"name": "sector_code", "required": True, "type": "string"}],
+        },
+    ]
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-02",
+        market_phase="after_close",
+        interfaces=interfaces,
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+    capture.pool_codes = stock_codes
+
+    announcement = capture._capture_interface(interfaces[1])
+    constituents = capture._capture_interface(interfaces[3])
+
+    assert announcement["status"] == "collected"
+    assert announcement["planned_request_count"] == 20
+    assert announcement["sampled_codes"] == stock_codes
+    assert constituents["planned_request_count"] == 1
+    assert constituents["sampled_codes"] == stock_codes
+    assert constituents["sampling_basis"] == "stock_derived_selector"
+    assert len([call for call in calls if call[0] == "cninfo_announcements"]) == 20
+    assert len([call for call in calls if call[0] == "cninfo_announcement_detail"]) == 20
+    assert len([call for call in calls if call[0] == "eastmoney_stock_sector_belong"]) == 20
+    assert len([call for call in calls if call[0] == "eastmoney_sector_constituents"]) == 1
+
+
+def test_sina_stock_alias_uses_all_pool_codes_and_target_date(tmp_path):
+    stock_codes = [f"{index:06d}" for index in range(1, 21)]
+    calls = []
+
+    def requester(interface_id, params, _source_code):
+        calls.append((interface_id, dict(params)))
+        return [{"sample": True}]
+
+    interface = {
+        "interface_id": "stock_intraday_sina",
+        "source_code": "sina",
+        "category": "股票行情",
+        "parameters": [
+            {"name": "symbol", "required": False, "default": "sz000001"},
+            {"name": "date", "required": False, "default": "20260703"},
+            {"name": "page", "required": False, "default": 1},
+            {"name": "limit", "required": False, "default": 60},
+        ],
+    }
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-02",
+        market_phase="after_close",
+        interfaces=[interface],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+    capture.pool_codes = stock_codes
+
+    summary = capture._capture_interface(interface)
+
+    assert summary["status"] == "collected"
+    assert [params["symbol"] for _, params in calls] == [f"sz{code}" for code in stock_codes]
+    assert {params["date"] for _, params in calls} == {"20261202"}
+
+
+def test_efinance_request_logs_redact_static_query_tokens(tmp_path):
+    from scripts.efinance_reference_capture import _request_event
+
+    requester, _ = _fake_reference_requester(["600000"])
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-02",
+        market_phase="after_close",
+        interfaces=[],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+    event = _request_event(
+        capture,
+        "token_redaction",
+        code=None,
+        url="https://example.invalid/data",
+        params={"token": "secret-token", "ut": "secret-ut", "client": "WEB"},
+    )
+
+    assert event["params"] == {
+        "token": "<redacted>",
+        "ut": "<redacted>",
+        "client": "WEB",
+    }
+    assert (
+        "secret-token" not in (tmp_path / ".reference_repository_capture.jsonl.partial").read_text()
+    )
+    assert "secret-ut" not in (tmp_path / ".reference_repository_capture.jsonl.partial").read_text()

@@ -4,6 +4,8 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from scripts import field_registry_api as FRA
 from scripts import source_lineage_api as SLA
 from scripts import temporal_policy as TP
@@ -46,9 +48,9 @@ def test_audited_batch_value_witness_confirms_only_its_proven_date():
         "validated": True,
         "date": "20261119",
         "item_count": 20,
-        "target_anchor_field_id": "fuyao.auction_final.open_price",
-        "witness_field_id": "sina[1]",
-        "witness_date_field_id": "sina[30]",
+        "target_anchor_field_id": "tdx.quote_raw.price",
+        "witness_field_id": "eltdx[3]",
+        "witness_date_field_id": "eltdx[30]",
         "evidence_file": "research/audit.json",
         "evidence_sha256": "a" * 64,
     }
@@ -84,7 +86,7 @@ def test_audited_batch_value_witness_confirms_only_its_proven_date():
     assert not TP.l1_date_eligible(info, malformed_metadata)
 
 
-def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatch):
+def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_provider_scope(monkeypatch):
     project_root = Path(TP.__file__).resolve().parents[1]
     temp_root = project_root / ".tmp"
     temp_root.mkdir(exist_ok=True)
@@ -92,11 +94,11 @@ def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatc
         capture_dir = Path(temp) / "20261126"
         capture_dir.mkdir()
         tdx_path = capture_dir / "raw_tdx.json"
-        tencent_path = capture_dir / "raw_tencent.json"
+        eltdx_path = capture_dir / "raw_eltdx.json"
         meta_path = capture_dir / "meta.json"
         stocks = {f"600{i:03d}": {"quote_raw": {"price": 10.0 + i}} for i in range(20)}
         tdx_path.write_text(json.dumps({"stocks": stocks}), encoding="utf-8")
-        tencent_path.write_text(json.dumps({"stocks": {}}), encoding="utf-8")
+        eltdx_path.write_text(json.dumps({"stocks": {}}), encoding="utf-8")
         meta_path.write_text("{}", encoding="utf-8")
 
         def sha(path):
@@ -121,8 +123,8 @@ def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatc
             "source_capture_started_at": "2026-11-26 16:37:39",
             "raw_tdx_path": tdx_path.relative_to(project_root).as_posix(),
             "raw_tdx_sha256_lf": sha(tdx_path),
-            "raw_tencent_path": tencent_path.relative_to(project_root).as_posix(),
-            "raw_tencent_sha256_lf": sha(tencent_path),
+            "raw_eltdx_path": eltdx_path.relative_to(project_root).as_posix(),
+            "raw_eltdx_sha256_lf": sha(eltdx_path),
             "meta_path": meta_path.relative_to(project_root).as_posix(),
             "meta_sha256_lf": sha(meta_path),
         }
@@ -148,8 +150,8 @@ def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatc
             "_registry_identity_index",
             lambda _registry: {
                 ("TDX(双命名源)", "price"): {"status": "verified"},
-                ("腾讯(qt.gtimg)", "[3]"): {"status": "verified"},
-                ("腾讯(qt.gtimg)", "[30]"): {"status": "verified"},
+                ("TDX-eltdx(适配层)", "[3]"): {"status": "verified"},
+                ("TDX-eltdx(适配层)", "[30]"): {"status": "verified"},
             },
         )
         monkeypatch.setattr(TP.FRA, "load_registry", lambda: {})
@@ -157,12 +159,42 @@ def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatc
         monkeypatch.setattr(
             TP.SLA,
             "runtime_aliases_for_source",
-            lambda source, _lineage: ["tdx"] if source == "TDX(双命名源)" else ["tencent"],
+            lambda source, _lineage: ["tdx"] if source == "TDX(双命名源)" else ["eltdx"],
         )
         monkeypatch.setattr(
             TP.SLA,
             "runtime_family",
-            lambda source, _lineage: "tdx_family" if source == "tdx" else "tencent_family",
+            lambda source, _lineage: "tdx_family" if source in {"tdx", "eltdx"} else None,
+        )
+        witness_config = {
+            "runtime_source": "tdx",
+            "source": "TDX(双命名源)",
+            "target_date_anchor_code": "price",
+            "witness_source": "TDX-eltdx(适配层)",
+            "witness_code": "[3]",
+            "witness_date_code": "[30]",
+            "witness_runtime_source": "eltdx",
+            "batch_kind": "tdx_quote_snapshot",
+            "min_batch_records": 20,
+            "evidence_file": "research/test_tdx_quote_batch.json",
+            "evidence_sha256": "a" * 64,
+            "target_raw_path_key": "raw_tdx_path",
+            "target_raw_sha256_key": "raw_tdx_sha256_lf",
+            "witness_raw_path_key": "raw_eltdx_path",
+            "witness_raw_sha256_key": "raw_eltdx_sha256_lf",
+            "meta_sha256_key": "meta_sha256_lf",
+            "eligible_subpaths": ["quote_raw"],
+            "target_anchor_runtime_path": "quote_raw.price",
+            "exact_column": "exact_match",
+            "date_column": "source_date",
+            "unique_column": "unique_date",
+            "candidate_dates_column": "candidate_dates",
+            "reason": "same-provider route fixture",
+        }
+        monkeypatch.setattr(
+            TP,
+            "load_policy",
+            lambda _path: {"audited_batch_value_witnesses": [witness_config]},
         )
         folder_meta = {
             "data_date": "20261126",
@@ -218,6 +250,21 @@ def test_tdx_audited_quote_batch_witness_checks_exact_batch_and_scope(monkeypatc
             )
             is None
         )
+
+        monkeypatch.setattr(
+            TP.SLA,
+            "runtime_family",
+            lambda source, _lineage: "tdx_family" if source == "tdx" else "eastmoney_family",
+        )
+        with pytest.raises(TP.TemporalPolicyError, match="同一已确认提供方族"):
+            TP.resolve_audited_batch_value_date_witness(
+                "tdx",
+                "20261126",
+                tdx_path,
+                folder_meta,
+                date(2026, 11, 26),
+                {"stocks": stocks},
+            )
 
 
 def test_periodic_fields_need_a_value_level_effective_date():
@@ -674,13 +721,13 @@ def test_report_explains_semantic_only_l1_without_claiming_date_confirmation():
     assert "`unknown.name` ↔ `ftshare_rest.name`" in markdown
 
 
-def _cross_source_value_witness_fixture(tmp_path, *, values_match=True, all_zero=False):
+def _same_provider_route_value_witness_fixture(tmp_path, *, values_match=True, all_zero=False):
     tmp_path.mkdir(parents=True, exist_ok=True)
     evidence_path = tmp_path / "witness.json"
     evidence_path.write_text('{"audit": true}', encoding="utf-8")
     evidence_sha256 = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
     target_source = "Target Source"
-    anchor_source = "Anchor Source"
+    anchor_source = "Anchor TDX Route"
     target_code = "field"
     anchor_code = "[10]"
     thresholds = {
@@ -721,7 +768,7 @@ def _cross_source_value_witness_fixture(tmp_path, *, values_match=True, all_zero
                         "reason": "test target volatility",
                     }
                 ],
-                "cross_source_value_witnesses": [witness],
+                "same_provider_route_value_witnesses": [witness],
             }
         ),
         encoding="utf-8",
@@ -739,16 +786,16 @@ def _cross_source_value_witness_fixture(tmp_path, *, values_match=True, all_zero
     lineage = {
         "sources": {
             target_source: {"runtime_aliases": ["tdx"]},
-            anchor_source: {"runtime_aliases": ["tencent"]},
+            anchor_source: {"runtime_aliases": ["eltdx"]},
         },
         "runtime_sources": {
             "tdx": {
                 "independence_status": "confirmed",
                 "independence_family": "tdx",
             },
-            "tencent": {
+            "eltdx": {
                 "independence_status": "confirmed",
-                "independence_family": "tencent",
+                "independence_family": "tdx",
             },
         },
     }
@@ -782,8 +829,8 @@ def _cross_source_value_witness_fixture(tmp_path, *, values_match=True, all_zero
             "vals": target_values,
             "sample_meta": target_meta,
         },
-        "tencent[10]": {
-            "src": "tencent",
+        "eltdx[10]": {
+            "src": "eltdx",
             "vals": anchor_values,
             "sample_meta": anchor_meta,
         },
@@ -791,8 +838,8 @@ def _cross_source_value_witness_fixture(tmp_path, *, values_match=True, all_zero
     return policy_path, registry, lineage, store
 
 
-def test_cross_source_value_witness_confirms_only_exact_multiday_nonzero_samples(tmp_path):
-    policy_path, registry, lineage, store = _cross_source_value_witness_fixture(tmp_path)
+def test_same_provider_route_value_witness_confirms_only_exact_multiday_nonzero_samples(tmp_path):
+    policy_path, registry, lineage, store = _same_provider_route_value_witness_fixture(tmp_path)
 
     summary = TP.apply_store_policies(
         store, policy_path=policy_path, registry=registry, lineage=lineage
@@ -801,23 +848,25 @@ def test_cross_source_value_witness_confirms_only_exact_multiday_nonzero_samples
     target = store["tdx.field"]
     assert summary["status"] == "ok"
     assert (
-        summary["cross_source_value_witnesses"]["by_witness"]["tdx.field <- tencent[10]"]["status"]
+        summary["same_provider_route_value_witnesses"]["by_witness"]["tdx.field <- eltdx[10]"][
+            "status"
+        ]
         == "thresholds_met"
     )
     assert all(
-        metadata["as_of_date_origin"] == "cross_source_value_witness"
+        metadata["as_of_date_origin"] == "same_provider_route_value_witness"
         for metadata in target["sample_meta"].values()
     )
     assert all(TP.l1_date_eligible(target, metadata) for metadata in target["sample_meta"].values())
-    relation = TP.relation_date_evidence(target, store["tencent[10]"], {"T:20261016", "T:20261019"})
-    assert relation["alignment_status"] == "cross_source_dates_inferred"
-    assert relation["left"]["date_status"] == "cross_source_date_inferred"
+    relation = TP.relation_date_evidence(target, store["eltdx[10]"], {"T:20261016", "T:20261019"})
+    assert relation["alignment_status"] == "same_provider_route_dates_inferred"
+    assert relation["left"]["date_status"] == "same_provider_route_date_inferred"
 
 
-def test_cross_source_value_witness_does_not_promote_mismatches_or_zero_only_pairs(
+def test_same_provider_route_value_witness_does_not_promote_mismatches_or_zero_only_pairs(
     tmp_path,
 ):
-    policy_path, registry, lineage, mismatched_store = _cross_source_value_witness_fixture(
+    policy_path, registry, lineage, mismatched_store = _same_provider_route_value_witness_fixture(
         tmp_path / "mismatch", values_match=False
     )
     mismatch_summary = TP.apply_store_policies(
@@ -827,9 +876,9 @@ def test_cross_source_value_witness_does_not_promote_mismatches_or_zero_only_pai
         lineage=lineage,
     )
     assert (
-        mismatch_summary["cross_source_value_witnesses"]["by_witness"]["tdx.field <- tencent[10]"][
-            "status"
-        ]
+        mismatch_summary["same_provider_route_value_witnesses"]["by_witness"][
+            "tdx.field <- eltdx[10]"
+        ]["status"]
         == "thresholds_not_met"
     )
     assert all(
@@ -837,14 +886,14 @@ def test_cross_source_value_witness_does_not_promote_mismatches_or_zero_only_pai
         for metadata in mismatched_store["tdx.field"]["sample_meta"].values()
     )
 
-    zero_path, zero_registry, zero_lineage, zero_store = _cross_source_value_witness_fixture(
+    zero_path, zero_registry, zero_lineage, zero_store = _same_provider_route_value_witness_fixture(
         tmp_path / "zero", all_zero=True
     )
     zero_summary = TP.apply_store_policies(
         zero_store, policy_path=zero_path, registry=zero_registry, lineage=zero_lineage
     )
     assert (
-        zero_summary["cross_source_value_witnesses"]["by_witness"]["tdx.field <- tencent[10]"][
+        zero_summary["same_provider_route_value_witnesses"]["by_witness"]["tdx.field <- eltdx[10]"][
             "status"
         ]
         == "thresholds_not_met"
@@ -852,4 +901,19 @@ def test_cross_source_value_witness_does_not_promote_mismatches_or_zero_only_pai
     assert all(
         metadata["as_of_date_origin"] == "meta_data_date"
         for metadata in zero_store["tdx.field"]["sample_meta"].values()
+    )
+
+
+def test_same_provider_route_date_witness_rejects_cross_provider_pairs(tmp_path):
+    policy_path, registry, lineage, store = _same_provider_route_value_witness_fixture(tmp_path)
+    lineage["runtime_sources"]["eltdx"]["independence_family"] = "tencent"
+
+    summary = TP.apply_store_policies(
+        store, policy_path=policy_path, registry=registry, lineage=lineage
+    )
+
+    assert summary["status"] == "invalid"
+    assert all(
+        metadata["as_of_date_origin"] == "meta_data_date"
+        for metadata in store["tdx.field"]["sample_meta"].values()
     )

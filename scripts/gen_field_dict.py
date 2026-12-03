@@ -132,7 +132,7 @@ def render_field_dict(registry: dict[str, Any]) -> str:
         "## 状态与锚点规则",
         "",
         "- 普通来源的 `verified` 字段要成为独立来源碰撞锚，还要求含义非空且非占位、含义/单位无冲突或对齐歧义、来源独立性已确认，并且运行时来源与完整路径精确匹配。",
-        "- `source_role=documented_contract_anchor` 且字段证据为 `official_contract` 时，官方文档可直接确认该来源字段含义；其多日强匹配单列 `L1-C`，不声称上游来源独立，也不自动定案。",
+        "- `source_role=documented_contract_anchor` 且字段证据为 `official_contract` 时，官方文档可直接确认该来源字段含义；同提供方范围内的多日强匹配单列 `L1-C`，不作为跨提供方证据，也不自动定案。",
         "- `verified` 字段无论锚点元数据是否完整，都会退出破解目标；含义/单位缺口进入元数据复核视图，运行时身份歧义在碰撞诊断中单独列出，均未解决前不作锚。规范名别名差异本身不阻止锚。",
         "- `unverified`、`candidate` 是默认破解目标；`conflict` 可作为待复核目标但不能作锚，碰撞候选不能替代证据冲突复核。",
         "- `disproved` 单独归档，不进入默认破解队列。",

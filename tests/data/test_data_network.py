@@ -141,6 +141,8 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2ex.eastmoney.com"))
         self.assertEqual(self._ban_state["eastmoney_push2"]["reason"], "repeated_remote_disconnect")
+        self.assertEqual(self._ban_state["eastmoney_push2"]["level"], 1)
+        self.assertGreaterEqual(self._ban_state["eastmoney_push2"]["until"] - time.time(), 299)
 
     def test_repeated_disconnects_from_one_endpoint_do_not_confirm_family_ban(self):
         self.sn._record_em_disconnect("push2delay.eastmoney.com")
@@ -428,6 +430,32 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertIs(result, response)
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         circuit._on_success.assert_called_once_with()
+
+    def test_quick_request_supports_head_for_cninfo_detail_checks(self):
+        import unittest.mock as _mock
+
+        circuit = _mock.Mock(state="closed")
+        response = _mock.Mock(status_code=200)
+        with (
+            _mock.patch.object(self.sn, "_resolve_host_with_timeout"),
+            _mock.patch.object(self.sn, "_em_wait_process_interval"),
+            _mock.patch.object(self.sn._HTTP_SESSION, "head", return_value=response) as request,
+            _mock.patch.object(self.sn, "get_domain_circuit_breaker", return_value=circuit),
+        ):
+            result = self.sn._do_request(
+                "https://www.cninfo.com.cn/new/disclosure/detail",
+                {"announcementId": "test"},
+                None,
+                5,
+                1,
+                None,
+                "HEAD",
+                True,
+            )
+
+        self.assertIs(result, response)
+        self.assertEqual(request.call_args.kwargs["allow_redirects"], True)
+        self.assertEqual(request.call_args.kwargs["params"], {"announcementId": "test"})
 
 
 class TestRateLimitFailureStopsRequests(unittest.TestCase):

@@ -11,8 +11,8 @@ def append_source_coverage_report(markdown, source_coverage):
     lines = [markdown.rstrip(), "", "## 来源字段覆盖与碰撞参与", ""]
     lines.append(
         "_窗口字段值样本是经日期筛选、重复折叠和快照择优后载入的非空值；"
-        "右侧比较次数另受字段类型及来源规则筛选。官方契约字段须有逐字段审定证据，"
-        "契约语义本身不证明底层数据来源独立。_"
+        "数值对照只允许同提供方的官方契约锚，跨提供方字段对已排除。"
+        "官方契约字段须有逐字段审定证据；契约语义本身不证明数据源独立。_"
     )
     lines.extend(
         [
@@ -57,8 +57,8 @@ def append_source_identity_report(report_md, result):
     lines = [report_md.rstrip(), "", "## 来源身份状态（不参与字段语义定案）", ""]
     if isinstance(result, dict) and result.get("active_runtime_source") == "ftshare_rest":
         lines.append(
-            "_FTShare 公共 REST 接口已进入日常采集；官方字段契约作为语义锚，"
-            "底层数据提供方仍未确认。与其匹配的强候选列在 L1-C，不混入独立来源 L1。_"
+            "_FTShare 公共 REST 接口已进入日常采集；官方字段契约仅与同一运行源内的目标作语义锚，"
+            "底层数据提供方仍未确认。强匹配列在 L1-C，不混入独立来源 L1。_"
         )
         lines.append("_旧私有托管 MCP 采集器已退役，历史样本仅供 `--all` / `--exploratory` 追溯。_")
     else:
@@ -68,25 +68,50 @@ def append_source_identity_report(report_md, result):
 
 
 def append_source_relation_review_report(markdown: str, review: dict[str, Any]) -> str:
-    """Render measured path overlap without turning it into a provider claim."""
+    """Render same-provider route overlap without turning it into a semantic claim."""
     rows = review.get("rows", []) if isinstance(review, dict) else []
-    lines = [markdown.rstrip(), "", "## 来源/接口重叠审阅（不自动停采）", ""]
+    lines = [markdown.rstrip(), "", "## 同提供方接口/字段路径重叠审阅（不自动停采）", ""]
     lines.append(
-        "此处按**完整规范路径**和来源实际日期对齐比较已采值，单独呈现同家族、不同仓库或血缘未明来源的重叠。"
-        "数值一致只说明观测范围内的路径等价候选，不证明底层提供方相同、字段语义相同或整条路由可删除。"
+        "此处只比较来源谱系已确认属于同一提供方的不同运行源。先对齐同名完整路径；另将同股票、"
+        "同样本键、同来源日期和同阶段下不同字段名的精确非零值作为异名路线候选。异名候选排除日期值、"
+        "空值和零值，避免把常见占位或同值异义误认为字段映射。跨提供方和血缘未确认的来源对已排除。"
+        "来源日期未确认时，仅同一采集目录、同一阶段且采集时间相差不超过阈值的结果可显示为同批次线索，"
+        "不计为日期确认。"
+        "样本值相等只说明观测范围内的路线重叠，不证明字段语义相同或整条路由可删除。"
         "只有接口字段覆盖、唯一字段、备用关系和复验策略均核实后，才可调整采集路由。"
     )
+    cross_path_candidate_count = sum(row.get("cross_path_value_candidate_count", 0) for row in rows)
+    strong_cross_path_match_count = sum(
+        row.get("strong_cross_path_value_match_count", 0) for row in rows
+    )
+    unambiguous_strong_cross_path_match_count = sum(
+        row.get("unambiguous_strong_cross_path_value_match_count", 0) for row in rows
+    )
+    capture_batch_only_match_count = sum(
+        row.get("capture_batch_only_exact_match_count", 0) for row in rows
+    )
+    budget_limited_pair_count = review.get("cross_path_budget_limited_source_pair_count", 0)
+    truncated_pair_candidates = sum(
+        row.get("cross_path_candidate_observations_truncated", 0) for row in rows
+    )
     lines.append(
-        f"来源对 {review.get('source_pair_count', 0)} 组；保留详情 "
+        f"同提供方可比较来源对 {review.get('eligible_same_provider_pair_count', 0)} 组；"
+        f"排除不同提供方 {review.get('excluded_different_provider_pair_count', 0)} 组；"
+        f"排除血缘未确认 {review.get('excluded_unconfirmed_provider_pair_count', 0)} 组；"
+        f"有路径重叠的来源对 {review.get('source_pair_count', 0)} 组；保留详情 "
         f"{review.get('source_pair_details_retained', 0)} 组；"
         f"路径身份歧义 {review.get('ambiguous_path_count', 0)} 项；"
+        f"异名路径精确值候选 {cross_path_candidate_count} 组、强样本匹配 {strong_cross_path_match_count} 组，"
+        f"其中无多重映射歧义 {unambiguous_strong_cross_path_match_count} 组；"
+        f"另有同批次但来源日期未确认的全等样本 {capture_batch_only_match_count} 组；"
+        f"因计算预算未评估 {budget_limited_pair_count} 组、候选匹配记录截断 {truncated_pair_candidates} 条；"
         "采集自动停用：否。"
     )
     lines.extend(
         [
             "",
-            "| 来源 A / 仓库 | 来源 B / 仓库 | 血缘关系 | 观测关系 | 共同路径 | 强匹配路径 | 失配路径/失配样本/近似样本/未对齐样本 | A/B 独有路径 | 强匹配完整路径样例 |",
-            "|:--|:--|:--|:--|--:|--:|--:|:--|:--|",
+            "| 来源 A / 仓库 | 来源 B / 仓库 | 血缘关系 | 同名路径观测 | 共同/强路径 | 失配路径/失配样本/近似样本/未对齐样本 | 异名值观测 | 候选/强值/无歧义强匹配 | 异名路径样例 | A/B 独有路径 | 强匹配完整路径样例 |",
+            "|:--|:--|:--|:--|--:|--:|:--|--:|:--|:--|:--|",
         ]
     )
     for row in rows[:50]:
@@ -101,31 +126,61 @@ def append_source_relation_review_report(markdown: str, review: dict[str, Any]) 
         right_repos = (
             ", ".join(item.get("url", "") for item in row.get("right_repositories", [])[:2]) or "—"
         )
+        cross_path_examples = []
+        for item in row.get("cross_path_value_candidates", [])[:2]:
+            if item.get("strong_path_evidence"):
+                strength = "强值匹配"
+            elif (
+                item.get("date_qualification") == "same_capture_batch_only"
+                and item.get("mismatch_count") == 0
+            ):
+                strength = "同批全等/日期未确认"
+            else:
+                strength = "候选"
+            if item.get("ambiguous_path_mapping"):
+                strength += "/多重映射"
+            cross_path_examples.append(
+                f"`{item.get('left_code', '')}` ↔ `{item.get('right_code', '')}` "
+                f"({strength} {item.get('exact_sample_count', 0)}/"
+                f"{item.get('common_sample_count', 0)}, {item.get('distinct_security_count', 0)} 股)"
+            )
         lines.append(
             f"| `{row.get('left_source', '')}` / {left_repos} | "
             f"`{row.get('right_source', '')}` / {right_repos} | "
             f"{row.get('lineage_relation', '')} | {row.get('observed_relation', '')} | "
-            f"{row.get('shared_field_path_count', 0)} | "
-            f"{row.get('strong_matching_field_path_count', 0)} | "
+            f"{row.get('shared_field_path_count', 0)}/{row.get('strong_matching_field_path_count', 0)} | "
             f"{row.get('mismatched_field_path_count', 0)}/"
             f"{row.get('mismatch_sample_count', 0)}/"
             f"{row.get('rounding_near_match_sample_count', 0)}/"
             f"{row.get('context_skipped_sample_count', 0)} | "
+            f"{row.get('cross_path_value_relation', 'none')} | "
+            f"{row.get('cross_path_value_candidate_count', 0)}/"
+            f"{row.get('strong_cross_path_value_match_count', 0)}/"
+            f"{row.get('unambiguous_strong_cross_path_value_match_count', 0)} | "
+            f"{'; '.join(cross_path_examples) or '—'} | "
             f"{row.get('left_unique_field_path_count', 0)}/{row.get('right_unique_field_path_count', 0)} | "
             f"{', '.join(f'`{code}`' for code in strong_codes[:3]) or '—'} |"
         )
     if len(rows) > 50:
         lines.append(f"\n_显示前 50 / 共 {len(rows)} 组；完整来源对与路径数据在 JSON。_")
     if not rows:
-        lines.append("| _没有同完整路径的可比来源对_ | — | — | — | 0 | 0 | 0/0/0/0 | 0/0 | — |")
+        lines.append(
+            "| _没有达到路径/异名值候选门槛的同提供方来源对_ | — | — | — | 0/0 | 0/0/0/0 | — | 0/0 | — | 0/0 | — |"
+        )
     thresholds = review.get("thresholds", {})
     lines.append(
-        "\n强匹配路径不得有值失配、未对齐样本或低信息常量，并达到每条路径至少 "
+        "\n同名路径强匹配不得有值失配、未对齐样本或低信息常量，并达到每条路径至少 "
         f"{thresholds.get('minimum_informative_samples_per_field_path', 0)} 个信息样本、"
         f"{thresholds.get('minimum_distinct_sample_key_dates_per_field_path', 0)} 个不同样本日期、"
         f"{thresholds.get('minimum_distinct_securities_per_field_path', 0)} 只证券；"
-        "宽松舍入窗口只列为独立近似样本数，不计强匹配；该筛选只产生路由复核候选，"
-        "不取代现有接口专用退出和复验规则。\n"
+        "异名路径强匹配还须有来源日期确认，至少满足同样本数、3 个数据日期和 3 只证券，且所有可比信息样本完全相等。"
+        "近似舍入只作为独立线索，不计强匹配；该筛选只产生路由复核候选，"
+        "不取代现有接口专用退出和复验规则。"
+        f"来源上下文上限 {thresholds.get('maximum_cross_path_contexts_per_source', 0)}，"
+        f"每路值索引上限 {thresholds.get('maximum_cross_path_value_postings_per_source', 0)}；"
+        f"未确认日期的同批次比较要求采集时间间隔 ≤"
+        f"{thresholds.get('maximum_capture_batch_time_gap_seconds', 0)} 秒。"
+        "达到预算上限的来源对会明确标为未评估，不能据此认定无重叠。\n"
     )
     return "\n".join(lines) + "\n"
 
@@ -137,8 +192,8 @@ def append_contract_anchor_candidates(report_md, candidates):
         "",
         f"## 官方契约锚候选 L1-C（{len(candidates)}）",
         "",
-        "_L1-C 使用逐字段审定的官方接口契约语义作锚，并满足多日数值匹配门槛；"
-        "仅当该接口底层数据来源独立性未确认时才列入此处，不属于独立来源 L1，也不自动定案。_",
+        "_L1-C 使用逐字段审定的同提供方官方接口契约语义作锚，并满足多日数值匹配门槛；"
+        "该配对不作为独立来源证据，也不自动定案。_",
         "",
     ]
     if candidates:
@@ -168,8 +223,8 @@ def append_temporal_evidence_report(report_md, l1_relations, l1_contract_relatio
         "都有来源或记录级日期；`semantic_only_date_unconfirmed` 只支持缓变/静态字段的语义关系，"
         "不证明数据新鲜度或具体有效日期；`same_source_dates_inferred` 表示字段通过同一来源、"
         "同一证券行内已验证日期锚继承日期，不能外推到其他响应或来源；"
-        "`cross_source_dates_inferred` 表示日期通过独立、"
-        "已确认日期的来源对同股同日精确值交叉推断，并不代表目标源自身提供了日期。"
+        "`same_provider_route_dates_inferred` 表示日期仅在已确认同一提供方族的两条路线之间，"
+        "按同股同日精确值推断；不代表目标接口自身提供了日期，也不能外推到其他提供方。"
         "未分类字段按来源日期严格门控。_"
     )
     lines.append("")
@@ -179,7 +234,7 @@ def append_temporal_evidence_report(report_md, l1_relations, l1_contract_relatio
         f"{policy_summary.get('unclassified_fields', 0)}。L1/L1-C 日期证据："
         f"来源日期已确认 {counts['source_dates_confirmed']} 条，"
         f"同源行日期见证推断 {counts['same_source_dates_inferred']} 条，"
-        f"跨源值见证推断 {counts['cross_source_dates_inferred']} 条，"
+        f"同提供方路线值见证推断 {counts['same_provider_route_dates_inferred']} 条，"
         f"仅语义证据且日期未确认 {counts['semantic_only_date_unconfirmed']} 条，"
         f"其他日期未确认 {counts['date_unconfirmed']} 条。"
     )
@@ -209,7 +264,7 @@ def append_temporal_evidence_report(report_md, l1_relations, l1_contract_relatio
                 f"{data.get('field_samples_updated', 0)} |"
             )
     witness_rows = (
-        policy_summary.get("cross_source_value_witnesses", {}).get("by_witness", {})
+        policy_summary.get("same_provider_route_value_witnesses", {}).get("by_witness", {})
         if isinstance(policy_summary, dict)
         else {}
     )
@@ -335,19 +390,17 @@ def append_candidate_triage_report(
         "single_method_candidate_needs_external_check": "单候选，需外部证据",
         "source_lineage_gap": "来源血缘缺口",
         "field_coverage_identity_unmapped": "覆盖字段未映射到运行路径",
-        "independent_source_coverage_gap": "独立来源覆盖缺口",
         "joint_sample_coverage_gap": "共同样本不足",
         "no_current_method_signal": "当前方法未发现信号",
-        "no_eligible_comparison": "无可用独立对比",
+        "source_local_semantics_required": "优先核本源契约、字段名与公开定义",
     }
     lines.append("\n### 优先处理字段\n")
     lines.append(
-        "| 未知字段 | 核验入口 | 当前诊断 | 官方锚强/诊断 | 独立对比/候选数 | 独立锚家族/本源日期 | 建议复核股票 | 最强候选线索 |"
+        "| 未知字段 | 核验入口 | 当前诊断 | 官方锚强/诊断 | 同提供方契约对照/候选数 | 本源日期 | 建议复核股票 | 最强候选线索 |"
     )
     lines.append("|:--|:--|:--|--:|--:|:--|:--|:--|")
     for target in targets[:50]:
         coverage = target.get("coverage", {})
-        families = coverage.get("independent_anchor_families", [])
         dates = coverage.get("source_as_of_days", [])
         candidate_names = [
             (
@@ -369,13 +422,12 @@ def append_candidate_triage_report(
         )
         pair_counts = target.get("pair_counts", {})
         comparisons = (
-            f"{pair_counts.get('independent_pairs', 0)} / {target.get('candidate_count', 0)}"
+            f"{pair_counts.get('contract_anchor_pairs', 0)} / {target.get('candidate_count', 0)}"
         )
-        anchor_text = f"{len(families)} 家族 / {coverage.get('independent_anchor_pairs', 0)} 对"
         coverage_text = (
-            f"{anchor_text} / 本源 {len(dates)} 日"
+            f"本源 {len(dates)} 日"
             if coverage.get("status") == "available"
-            else f"{anchor_text} / 本源详情不可用"
+            else "本源日期详情不可用"
         )
         label = status_labels.get(target.get("status"), target.get("status", "未知"))
         route_labels = {
@@ -467,9 +519,10 @@ def append_candidate_triage_report(
     negative = controls.get("negative_control", {})
     lines.append("\n### 已知映射与已证伪关系的候选校准\n")
     lines.append(
-        f"- 已登记正向对照：当前窗口有 {positive.get('eligible_numeric_pairs', 0)} 组独立数值关系可评估，"
+        f"- 同提供方已登记正向对照：当前窗口有 {positive.get('eligible_numeric_pairs', 0)} 组数值关系可评估，"
         f"{positive.get('with_method_signal', 0)} 组被方法候选识别；样本不足 "
-        f"{positive.get('insufficient_numeric_samples', 0)} 组。此计数仅检查方法覆盖，不是准确率。"
+        f"{positive.get('insufficient_numeric_samples', 0)} 组；跨提供方或血缘未确认的映射跳过 "
+        f"{positive.get('cross_or_unconfirmed_provider_pairs', 0)} 组。此计数仅检查方法覆盖，不是准确率。"
     )
     lines.append(
         f"- 已证伪负向对照：数值关系 {negative.get('numeric_refuted_pairs', 0)} 组，"
@@ -655,6 +708,18 @@ def build_report_completeness(report_data: dict[str, Any]) -> dict[str, Any]:
             triage.get("approximate_matches"),
             50,
             "独立舍入近似研究线索；不计入 L1/L1-U 或候选审阅状态",
+        )
+    reference_review = report_data.get("reference_repository_review")
+    if isinstance(reference_review, dict):
+        section_specs["reference_repository_review.axdata.routes"] = (
+            ((reference_review.get("axdata") or {}).get("routes")),
+            None,
+            "AxData 接口到项目路线的完整参考审阅清单；不作为独立来源",
+        )
+        section_specs["reference_repository_review.efinance.endpoints"] = (
+            ((reference_review.get("efinance") or {}).get("endpoints")),
+            None,
+            "efinance 端点到项目路线的完整参考审阅清单；不作为独立来源",
         )
 
     issues = []
@@ -982,7 +1047,7 @@ def build_report_md(
         f"> **规则**：L1 每日需≥{min_daily_l1} 组有效配对，并至少有"
         f"{min_informative_daily_l1} 组信息配对；双方同时为 0 或同时缺失不计命中率，"
         f"一侧为 0、另一侧非 0 按失配计。信息配对命中率≥{hit_rate_l1_ratio:.0%}，"
-        f"且覆盖至少 {multi_day_min} 个独立交易日/自然事件日；同一来源族不作为跨源证据；"
+        f"且覆盖至少 {multi_day_min} 个独立交易日/自然事件日；同提供方不同路线的对照不增加独立提供方证据；"
         "盘中快照不计入 L1。JSON `daily_sample_counts` 与 `daily_informative_sample_counts`"
         "分别保留每日有效配对数和 L1 信息配对数。"
         "（详见 `COLLISION_RULES.md`）。本引擎只发现、不写字典；"

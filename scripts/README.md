@@ -37,3 +37,5 @@ run_with_system_python.ps1 选择 Python 3.12，并将临时文件指向仓库 .
 | upload_reports_to_gd.py | 补传本地报告到 Google Drive |
 
 详细字段治理、网络和补采约束分别见字段验证文档、适配器及网络层；本索引不复述动态限流值、样本数量或每日源状态。
+
+完整默认采集还会经 `scripts/reference_repository_capture.py` 逐接口采样 AxData 与固定 efinance 参考快照；逐股接口覆盖完整 20 股池，市场和动态依赖接口按自身参数范围取样。该任务会显著延长采集时间，结果单独压缩归档，仅供研究；`--only`、`--only-unit` 和 `--dry-run` 不运行这组额外请求。时段、限流和证据边界见[每日运行卡](../docs/field_verification/DAILY_RUNBOOK.md)。

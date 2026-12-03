@@ -291,7 +291,7 @@ def test_probe_allows_latest_trade_date_on_holiday_or_before_open(tmp_path, monk
     assert comparison["dictionary_dynamic_pe_check"]["status"] == "different_or_missing"
 
 
-def test_same_day_unselected_passive_sources_preserve_existing_evidence(tmp_path, monkeypatch):
+def test_same_day_unselected_sources_keep_only_active_passive_evidence(tmp_path, monkeypatch):
     output = _capture_dir(tmp_path)
     monkeypatch.setattr(validation, "STATE_PATH", tmp_path / "state.json")
     monkeypatch.setattr(validation, "_static_queue_summary", lambda: {"status": "test"})
@@ -313,9 +313,17 @@ def test_same_day_unselected_passive_sources_preserve_existing_evidence(tmp_path
     result = _run_validation(output, only="zhb")
 
     assert result["status"] == "already_recorded"
-    assert result["passive_evidence"] == prior_passive
+    assert result["passive_evidence"] == {
+        "axdata_shortline_vs_eltdx": prior_passive["axdata_shortline_vs_eltdx"]
+    }
+    assert "retired_passive_evidence" not in result
     persisted = json.loads((output / validation.EVIDENCE_FILENAME).read_text(encoding="utf-8"))
-    assert persisted["passive_evidence"] == prior_passive
+    assert set(persisted["passive_evidence"]) == {"axdata_shortline_vs_eltdx"}
+    assert persisted["retired_passive_evidence"]["kph_limit_up_history_vs_kpl_detail"] == {
+        "status": "historical_only",
+        "original_evidence": prior_passive["kph_limit_up_history_vs_kpl_detail"],
+        "note": "Retained from an earlier comparison policy; excluded from active route evidence.",
+    }
 
 
 def test_same_day_retries_after_zero_request_counterpart_skip(tmp_path, monkeypatch):
@@ -445,68 +453,33 @@ def test_passive_shortline_compare_requires_matching_source_dates(tmp_path):
     assert result["requests_added"] == 0
 
 
-def test_passive_kph_kpl_compare_uses_explicit_trade_dates_and_confirmed_mappings(tmp_path):
-    output = tmp_path / "20261009"
-    output.mkdir()
-    kph = {
-        "trade_date": "2026-10-09",
-        "pagination": {
-            "page_size": 50,
-            "pages_fetched": 1,
-            "returned_rows": 1,
-            "complete": True,
-        },
-        "stocks": {
-            "600519": {
-                "limit_time": 1791530000,
-                "seal_amount": 1.0,
-                "seal_money": 2.0,
-                "net_inflow": 3.0,
-                "turnover": 4.0,
-                "turnover_rate": 0.5,
-            }
-        },
-    }
-    kpl = {
-        "trade_date": "2026-10-09",
-        "stocks": {
-            "600519": {
-                "zt_time": 1791530000,
-                "seal_amount": 1.0,
-                "max_seal": 2.0,
-                "main_inflow": 3.0,
-                "amount": 4.0,
-                "turnover_real": 0.5,
-            }
-        },
-    }
-    (output / "raw_kph.json").write_text(json.dumps(kph), encoding="utf-8")
-    (output / "raw_kpl.json").write_text(json.dumps(kpl), encoding="utf-8")
-
-    result = validation._kph_kpl_passive_evidence(output, "2026-10-09")
-
-    assert result["status"] == "compared"
-    assert result["paired_stocks"] == 1
-    assert all(counts["equal"] == 1 for counts in result["field_comparisons"].values())
-
-
-def test_passive_kph_kpl_compare_requires_complete_pagination(tmp_path):
+def test_base_evidence_does_not_compare_separate_kph_and_kpl_products(tmp_path):
     output = tmp_path / "20261009"
     output.mkdir()
     (output / "raw_kph.json").write_text(
-        json.dumps({"trade_date": "2026-10-09", "stocks": {"600519": {}}}),
+        json.dumps({"trade_date": "2026-10-09", "stocks": {"600519": {"x": 1}}}),
         encoding="utf-8",
     )
     (output / "raw_kpl.json").write_text(
-        json.dumps({"trade_date": "2026-10-09", "stocks": {"600519": {}}}),
+        json.dumps({"trade_date": "2026-10-09", "stocks": {"600519": {"x": 1}}}),
         encoding="utf-8",
     )
 
-    result = validation._kph_kpl_passive_evidence(output, "2026-10-09")
+    result = validation._base_evidence(
+        "20261009",
+        "20261009",
+        "trading",
+        "closed",
+        None,
+        output,
+        {},
+        datetime(2026, 10, 9, 16),
+        {"kph": {"ok": True}, "kpl": {"ok": True}},
+        {"kph", "kpl"},
+    )
 
-    assert result["status"] == "sample_incomplete"
-    assert result["reason"] == "kph_pagination_unconfirmed"
-    assert result["requests_added"] == 0
+    assert set(result["passive_evidence"]) == {"axdata_shortline_vs_eltdx"}
+    assert result["passive_evidence"]["axdata_shortline_vs_eltdx"]["status"] == "not_run"
 
 
 def test_daily_lock_reclaims_stale_file_and_rejects_a_live_lock(tmp_path, monkeypatch):

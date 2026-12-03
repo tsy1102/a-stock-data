@@ -15,8 +15,14 @@ def get_axdata_records(
     *,
     params: Mapping[str, Any] | None = None,
     fields: str | Sequence[str] | None = None,
+    adapter: Any | None = None,
 ) -> list[dict[str, Any]]:
-    """Return one normalized AxData response without persistence or retries."""
+    """Return one normalized AxData response without persistence or retries.
+
+    ``adapter`` is an optional AxData request adapter injection point. It lets
+    the reference-interface sampler route every child HTTP request through the
+    project's shared limiter and TLS policy without changing normal callers.
+    """
     if not isinstance(interface, str) or not interface.strip():
         raise ValueError("AxData interface must be a non-empty string")
 
@@ -27,6 +33,7 @@ def get_axdata_records(
         params=params,
         fields=fields,
         persist=False,
+        adapter=adapter,
     )
     records = getattr(response, "records", None)
     if not isinstance(records, list):

@@ -1,14 +1,15 @@
-"""Observed overlap between runtime sources for exact, normalized field paths.
+"""Observed overlap between runtime routes inside a confirmed provider family.
 
-This report is deliberately observational: matching values can identify a route
-worth reviewing for redundancy, but cannot establish provider identity, field
-meaning, or permission to suppress collection.
+This report is deliberately observational and runs only after provider lineage
+confirms both routes belong to one family. Matching values can identify path
+overlap worth reviewing, but cannot establish field meaning, complete route
+substitutability, or permission to suppress collection.
 """
 
 from __future__ import annotations
 
-from collections import defaultdict
-from datetime import date
+from collections import Counter, defaultdict
+from datetime import date, datetime
 from itertools import combinations
 import math
 import re
@@ -22,6 +23,11 @@ MIN_DISTINCT_DATES = 3
 MIN_DISTINCT_SECURITIES = 3
 MAX_SOURCE_PAIRS = 100
 MAX_FIELD_PATHS_PER_PAIR = 40
+MAX_CROSS_PATH_CANDIDATES_PER_PAIR = 25
+MAX_CROSS_PATH_CONTEXTS_PER_SOURCE = 50_000
+MAX_CROSS_PATH_VALUE_POSTINGS_PER_SOURCE = 150_000
+MAX_CROSS_PATH_CANDIDATE_PAIRS_PER_SOURCE_PAIR = 5_000
+MAX_CAPTURE_BATCH_TIME_GAP_SECONDS = 600
 
 
 def _as_number(value: Any) -> float | None:
@@ -79,8 +85,6 @@ def _same_observed_value(left: Any, right: Any, is_close: Callable[..., bool]) -
 def _sample_context_matches(left_meta: dict, right_meta: dict) -> bool:
     if left_meta.get("domain") != right_meta.get("domain"):
         return False
-    # Compare the actual dates, not the metadata mechanism: two sources can
-    # establish the same date through different, independently confirmed rules.
     left_source_day = _date_token(left_meta.get("as_of_date"))
     right_source_day = _date_token(right_meta.get("as_of_date"))
     if not left_source_day or left_source_day != right_source_day:
@@ -89,7 +93,43 @@ def _sample_context_matches(left_meta: dict, right_meta: dict) -> bool:
         return False
     if left_meta.get("phase") != right_meta.get("phase"):
         return False
-    return True
+    left_confirmed = left_meta.get("as_of_date_origin") in SOURCE_CONFIRMED_DATE_ORIGINS
+    right_confirmed = right_meta.get("as_of_date_origin") in SOURCE_CONFIRMED_DATE_ORIGINS
+    if left_confirmed and right_confirmed:
+        return True
+    if left_confirmed != right_confirmed:
+        return False
+    if (
+        not left_meta.get("capture_folder")
+        or left_meta.get("capture_folder") != right_meta.get("capture_folder")
+        or _date_token(left_meta.get("capture_date")) != _date_token(right_meta.get("capture_date"))
+    ):
+        return False
+    try:
+        left_captured_at = datetime.fromisoformat(str(left_meta.get("captured_at")))
+        right_captured_at = datetime.fromisoformat(str(right_meta.get("captured_at")))
+        capture_gap = abs((left_captured_at - right_captured_at).total_seconds())
+    except (TypeError, ValueError):
+        return False
+    return capture_gap <= MAX_CAPTURE_BATCH_TIME_GAP_SECONDS
+
+
+def _sample_context_identity(key: Any, meta: dict) -> tuple[Any, ...]:
+    """Build a route join key that keeps confirmed dates distinct from batch-only dates."""
+    base = (
+        key,
+        meta.get("domain"),
+        _date_token(meta.get("as_of_date")),
+        meta.get("phase"),
+    )
+    if meta.get("as_of_date_origin") in SOURCE_CONFIRMED_DATE_ORIGINS:
+        return (*base, "source_date")
+    return (
+        *base,
+        "capture_batch",
+        meta.get("capture_folder"),
+        _date_token(meta.get("capture_date")),
+    )
 
 
 def _compare_field_path(
@@ -113,6 +153,7 @@ def _compare_field_path(
         and left_meta[key].get("as_of_date")
         and left_meta[key].get("phase") in {"closed", "calendar"}
     }
+
     right_eligible_keys = {
         key
         for key in right_values
@@ -237,6 +278,220 @@ def _compare_field_path(
     }
 
 
+def _cross_path_value_key(value: Any, info: dict) -> tuple[str, Any] | None:
+    """Return a conservative scalar key for same-provider path discovery.
+
+    Dates, zeroes, and blank values are excluded: common dates can have different
+    business meanings, while zeroes and blanks create large accidental joins.
+    This key discovers exact numeric/text matches only; it never normalizes units.
+    """
+    if isinstance(value, bool) or _missing(value) or info.get("is_date_value_candidate"):
+        return None
+    number = _as_number(value)
+    if number is not None:
+        if not math.isfinite(number) or number == 0:
+            return None
+        return ("number", number)
+    text = str(value).strip()
+    if not text:
+        return None
+    return ("text", text)
+
+
+def _cross_path_value_candidates(
+    left_paths: dict[str, list[tuple[str, dict]]],
+    right_paths: dict[str, list[tuple[str, dict]]],
+    sample_eligible: Callable[[dict, Any], bool],
+    is_close: Callable[..., bool],
+) -> tuple[list[dict[str, Any]], int, str | None, int]:
+    """Find exact value matches between differently named paths in one provider.
+
+    Candidate discovery joins only the same security/sample key, confirmed source
+    date, domain, and phase. It is a route-overlap hint, not a semantic mapping.
+    """
+    shared_codes = left_paths.keys() & right_paths.keys()
+
+    def eligible_contexts(paths):
+        contexts = set()
+        for code, entries in paths.items():
+            if code in shared_codes:
+                continue
+            if len(entries) != 1:
+                continue
+            _field_id, info = entries[0]
+            for key in info.get("vals", {}):
+                meta = info.get("sample_meta", {}).get(key)
+                if not (
+                    sample_eligible(info, key)
+                    and isinstance(meta, dict)
+                    and isinstance(meta.get("domain"), str)
+                    and meta.get("domain")
+                    and _date_token(meta.get("as_of_date"))
+                    and meta.get("phase") in {"closed", "calendar"}
+                ):
+                    continue
+                contexts.add(_sample_context_identity(key, meta))
+                if len(contexts) > MAX_CROSS_PATH_CONTEXTS_PER_SOURCE:
+                    return None
+        return contexts
+
+    left_contexts = eligible_contexts(left_paths)
+    right_contexts = eligible_contexts(right_paths)
+    if left_contexts is None or right_contexts is None:
+        return [], 0, "source_context_limit", 0
+    common_contexts = left_contexts & right_contexts
+    del left_contexts, right_contexts
+    if not common_contexts:
+        return [], 0, None, 0
+
+    left_index: dict[tuple[Any, ...], dict[tuple[str, Any], list[tuple[str, dict]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    right_index: dict[tuple[Any, ...], dict[tuple[str, Any], list[tuple[str, dict]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+
+    def index_paths(paths, index):
+        postings = 0
+        for code, entries in paths.items():
+            if code in shared_codes:
+                continue
+            if len(entries) != 1:
+                continue
+            field_id, info = entries[0]
+            if info.get("is_low_information"):
+                continue
+            values = info.get("vals", {})
+            sample_meta = info.get("sample_meta", {})
+            for key, value in values.items():
+                meta = sample_meta.get(key)
+                if not (
+                    sample_eligible(info, key)
+                    and isinstance(meta, dict)
+                    and _date_token(meta.get("as_of_date"))
+                    and meta.get("phase") in {"closed", "calendar"}
+                ):
+                    continue
+                value_key = _cross_path_value_key(value, info)
+                if value_key is None:
+                    continue
+                context_key = _sample_context_identity(key, meta)
+                if context_key not in common_contexts:
+                    continue
+                index[context_key][value_key].append((code, (field_id, info)))
+                postings += 1
+                if postings > MAX_CROSS_PATH_VALUE_POSTINGS_PER_SOURCE:
+                    return False
+        return True
+
+    if not index_paths(left_paths, left_index) or not index_paths(right_paths, right_index):
+        return [], 0, "value_posting_limit", 0
+
+    support: dict[tuple[str, str], dict[str, Any]] = {}
+    ambiguous_value_buckets = 0
+    truncated_candidate_observations = 0
+    common_index_contexts = left_index.keys() & right_index.keys()
+    for context_key in sorted(
+        common_index_contexts,
+        key=lambda item: (
+            str(item[0][1]),
+            str(item[0][0]),
+            str(item[1]),
+            str(item[2]),
+            str(item[3]),
+        ),
+    ):
+        left_values = left_index[context_key]
+        right_values = right_index[context_key]
+        for value_key in sorted(left_values.keys() & right_values.keys(), key=repr):
+            left_entries = left_values[value_key]
+            right_entries = right_values[value_key]
+            if len(left_entries) != 1 or len(right_entries) != 1:
+                ambiguous_value_buckets += 1
+                continue
+            left_code, _left = left_entries[0]
+            right_code, _right = right_entries[0]
+            if left_code == right_code:
+                continue
+            pair = (left_code, right_code)
+            if pair not in support:
+                if len(support) >= MAX_CROSS_PATH_CANDIDATE_PAIRS_PER_SOURCE_PAIR:
+                    truncated_candidate_observations += 1
+                    continue
+                support[pair] = {"count": 0, "dates": set(), "securities": set()}
+            pair_support = support[pair]
+            pair_support["count"] += 1
+            pair_support["dates"].add(str(context_key[0][1]))
+            pair_support["securities"].add(str(context_key[0][0]).split("#event:", 1)[0])
+
+    candidate_rows = []
+    for (left_code, right_code), pair_support in support.items():
+        if (
+            pair_support["count"] < MIN_INFORMATIVE_PAIRS
+            or len(pair_support["dates"]) < MIN_DISTINCT_DATES
+            or len(pair_support["securities"]) < MIN_DISTINCT_SECURITIES
+        ):
+            continue
+        left_entries = left_paths[left_code]
+        right_entries = right_paths[right_code]
+        if len(left_entries) != 1 or len(right_entries) != 1:
+            continue
+        left_id, left_info = left_entries[0]
+        right_id, right_info = right_entries[0]
+        result = _compare_field_path(
+            left_id,
+            right_id,
+            left_info,
+            right_info,
+            sample_eligible,
+            is_close,
+        )
+        if (
+            result["informative_sample_count"] < MIN_INFORMATIVE_PAIRS
+            or len(result["distinct_sample_key_dates"]) < MIN_DISTINCT_DATES
+            or result["distinct_security_count"] < MIN_DISTINCT_SECURITIES
+        ):
+            continue
+        result.update(
+            {
+                "left_code": left_code,
+                "right_code": right_code,
+                "date_qualification": (
+                    "source_date_confirmed"
+                    if result["source_date_confirmed"]
+                    else "same_capture_batch_only"
+                ),
+                "observed_relation": (
+                    "exact_cross_path_match_on_observed_scope"
+                    if result["strong_path_evidence"]
+                    else "partial_cross_path_value_match"
+                ),
+                "discovery_match_count": pair_support["count"],
+            }
+        )
+        candidate_rows.append(result)
+
+    candidate_rows.sort(
+        key=lambda row: (
+            row["strong_path_evidence"],
+            row["exact_sample_count"] / max(1, row["common_sample_count"]),
+            row["informative_sample_count"],
+            -row["mismatch_count"],
+            row["left_code"],
+            row["right_code"],
+        ),
+        reverse=True,
+    )
+    left_match_counts = Counter(row["left_code"] for row in candidate_rows)
+    right_match_counts = Counter(row["right_code"] for row in candidate_rows)
+    for row in candidate_rows:
+        row["ambiguous_path_mapping"] = (
+            left_match_counts[row["left_code"]] > 1 or right_match_counts[row["right_code"]] > 1
+        )
+    del left_index, right_index, common_contexts, support
+    return candidate_rows, ambiguous_value_buckets, None, truncated_candidate_observations
+
+
 def build_source_relation_review(
     store: dict[str, dict],
     source_of: Callable[[str], str],
@@ -246,7 +501,7 @@ def build_source_relation_review(
     is_close: Callable[..., bool],
     repositories_for_source: Callable[[str], list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
-    """Summarize exact-path overlap while keeping route and semantic claims apart."""
+    """Compare same-path and differently named value overlap within provider families."""
     by_source: dict[str, dict[str, list[tuple[str, dict]]]] = defaultdict(lambda: defaultdict(list))
     for field_id, info in store.items():
         source = source_of(field_id)
@@ -255,12 +510,22 @@ def build_source_relation_review(
 
     rows = []
     ambiguous_path_count = 0
+    eligible_same_provider_pair_count = 0
+    excluded_different_provider_pair_count = 0
+    excluded_unconfirmed_provider_pair_count = 0
     for left_source, right_source in combinations(sorted(by_source), 2):
+        left_family = family_of(left_source)
+        right_family = family_of(right_source)
+        if not left_family or not right_family:
+            excluded_unconfirmed_provider_pair_count += 1
+            continue
+        if left_family != right_family:
+            excluded_different_provider_pair_count += 1
+            continue
+        eligible_same_provider_pair_count += 1
         left_paths = by_source[left_source]
         right_paths = by_source[right_source]
         shared_codes = sorted(set(left_paths) & set(right_paths))
-        if not shared_codes:
-            continue
         field_rows = []
         ambiguous_codes = []
         for code in shared_codes:
@@ -284,8 +549,25 @@ def build_source_relation_review(
             if field_result["common_sample_count"] or field_result["context_skipped_count"]:
                 field_rows.append(field_result)
 
+        (
+            cross_path_rows,
+            cross_path_ambiguous,
+            cross_path_skip_reason,
+            cross_path_truncated_pairs,
+        ) = _cross_path_value_candidates(
+            left_paths,
+            right_paths,
+            sample_eligible,
+            is_close,
+        )
+
         comparable_paths = [row for row in field_rows if row["common_sample_count"]]
-        if not comparable_paths and not any(row["context_skipped_count"] for row in field_rows):
+        if (
+            not comparable_paths
+            and not any(row["context_skipped_count"] for row in field_rows)
+            and not cross_path_rows
+            and not cross_path_skip_reason
+        ):
             continue
         mismatched_paths = [row for row in comparable_paths if row["mismatch_count"]]
         near_match_paths = [
@@ -294,8 +576,6 @@ def build_source_relation_review(
         strong_paths = [row for row in comparable_paths if row["strong_path_evidence"]]
         left_unique_paths = sorted(set(left_paths) - set(right_paths))
         right_unique_paths = sorted(set(right_paths) - set(left_paths))
-        left_family = family_of(left_source)
-        right_family = family_of(right_source)
         if left_family and right_family and left_family == right_family:
             lineage_relation = "same_confirmed_provider_family"
         elif left_family and right_family:
@@ -369,9 +649,49 @@ def build_source_relation_review(
                 "field_paths": field_rows[:MAX_FIELD_PATHS_PER_PAIR],
                 "ambiguous_field_paths": ambiguous_codes[:MAX_FIELD_PATHS_PER_PAIR],
                 "field_path_details_truncated": max(0, len(field_rows) - MAX_FIELD_PATHS_PER_PAIR),
+                "cross_path_value_candidate_count": len(cross_path_rows),
+                "strong_cross_path_value_match_count": sum(
+                    row["strong_path_evidence"] for row in cross_path_rows
+                ),
+                "unambiguous_strong_cross_path_value_match_count": sum(
+                    row["strong_path_evidence"] and not row["ambiguous_path_mapping"]
+                    for row in cross_path_rows
+                ),
+                "capture_batch_only_exact_match_count": sum(
+                    row["date_qualification"] == "same_capture_batch_only"
+                    and row["mismatch_count"] == 0
+                    for row in cross_path_rows
+                ),
+                "cross_path_value_relation": (
+                    "strong_exact_values"
+                    if any(row["strong_path_evidence"] for row in cross_path_rows)
+                    else (
+                        "capture_batch_exact_values"
+                        if any(
+                            not row["source_date_confirmed"] and row["mismatch_count"] == 0
+                            for row in cross_path_rows
+                        )
+                        else (
+                            "partial_exact_values"
+                            if cross_path_rows
+                            else (
+                                f"not_evaluated_{cross_path_skip_reason}"
+                                if cross_path_skip_reason
+                                else "none"
+                            )
+                        )
+                    )
+                ),
+                "cross_path_value_candidates": cross_path_rows[:MAX_CROSS_PATH_CANDIDATES_PER_PAIR],
+                "cross_path_value_candidate_details_truncated": max(
+                    0, len(cross_path_rows) - MAX_CROSS_PATH_CANDIDATES_PER_PAIR
+                ),
+                "ambiguous_cross_path_value_bucket_count": cross_path_ambiguous,
+                "cross_path_candidate_observations_truncated": cross_path_truncated_pairs,
+                "cross_path_skip_reason": cross_path_skip_reason,
                 "interpretation": (
-                    "观测等价只表示所列完整路径与日期范围内的值一致；"
-                    "不证明仓库关系、底层提供方相同或字段语义相同。"
+                    "同名路径或异名路径值匹配只表示所列同提供方样本范围内的观测关系；"
+                    "提供方族身份来自已核实的来源谱系；数值一致不证明字段语义相同、接口完整可替代或可以停采。"
                 ),
             }
         )
@@ -393,15 +713,31 @@ def build_source_relation_review(
         "source_pair_details_retained": min(len(rows), MAX_SOURCE_PAIRS),
         "source_pair_details_truncated": max(0, len(rows) - MAX_SOURCE_PAIRS),
         "ambiguous_path_count": ambiguous_path_count,
+        "comparison_scope": "same_confirmed_provider_family_only",
+        "eligible_same_provider_pair_count": eligible_same_provider_pair_count,
+        "excluded_different_provider_pair_count": excluded_different_provider_pair_count,
+        "excluded_unconfirmed_provider_pair_count": excluded_unconfirmed_provider_pair_count,
         "thresholds": {
             "minimum_informative_samples_per_field_path": MIN_INFORMATIVE_PAIRS,
             "minimum_distinct_sample_key_dates_per_field_path": MIN_DISTINCT_DATES,
             "minimum_distinct_securities_per_field_path": MIN_DISTINCT_SECURITIES,
+            "minimum_cross_path_exact_matches": MIN_INFORMATIVE_PAIRS,
+            "cross_path_dates_are_excluded": True,
+            "cross_path_zero_values_are_excluded": True,
+            "maximum_cross_path_contexts_per_source": MAX_CROSS_PATH_CONTEXTS_PER_SOURCE,
+            "maximum_cross_path_value_postings_per_source": MAX_CROSS_PATH_VALUE_POSTINGS_PER_SOURCE,
+            "maximum_cross_path_candidate_pairs_per_source_pair": MAX_CROSS_PATH_CANDIDATE_PAIRS_PER_SOURCE_PAIR,
+            "maximum_capture_batch_time_gap_seconds": MAX_CAPTURE_BATCH_TIME_GAP_SECONDS,
         },
+        "cross_path_budget_limited_source_pair_count": sum(
+            row.get("cross_path_skip_reason") is not None for row in rows
+        ),
         "automatic_collection_suppression": False,
         "rows": rows[:MAX_SOURCE_PAIRS],
         "interpretation": (
-            "本节为接口/字段路径关系审阅队列。只有完成接口级覆盖核对、保留唯一字段并设置复验后，"
-            "才能调整采集路由；本报告不自动停采。"
+            "本节先按已确认的同一提供方族分组，再比较同名完整路径及同股票、样本键、来源日期和阶段下的"
+            "异名路径精确值重叠；跨提供方与来源血缘未确认的配对已排除。异名值仅生成路线字段候选，"
+            "不代表业务释义。只有完成接口级覆盖核对、保留唯一字段并设置复验后，"
+            "才能判断重复、互补或可替代并调整采集路由；本报告不自动停采，也不裁定字段语义。"
         ),
     }

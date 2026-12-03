@@ -604,9 +604,10 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         context["diagnostics"].append(
             f"{context['unconfirmed_verified']} 条 verified 源字段来源未确认独立性，作为已知字段跳过重解但不作锚"
         )
-    if context["contract_anchors"]:
+    if context["official_contract_anchors"]:
         context["diagnostics"].append(
-            f"{len(context['contract_anchors'])} 条官方契约语义锚可参与对撞；底层来源独立性未确认，强候选标为 L1-C"
+            f"{len(context['official_contract_anchors'])} 条逐字段审定的官方契约锚；"
+            "只允许与同提供方目标字段对照，强候选标为 L1-C"
         )
     if context["ambiguous_verified"]:
         context["diagnostics"].append(
@@ -634,8 +635,8 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
             f"{context['unresolved_verified_metadata']} 条 verified 源字段元数据未达锚点条件"
             f"（{issue_summary}）；已退出破解目标，但保留在元数据补全队列且不作碰撞锚"
         )
-    if not context["anchors"] and not context["contract_anchors"]:
-        context["diagnostics"].append("没有可用的已确认独立锚；默认模式不会把未知字段互相定案")
+    if not context["official_contract_anchors"]:
+        context["diagnostics"].append("没有可用的逐字段官方契约锚；未知字段不跨提供方组成数值候选")
     return context
 
 

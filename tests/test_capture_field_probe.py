@@ -56,6 +56,40 @@ def test_startup_scope_label_shows_selected_sources_and_context_mode():
     assert capture_probe._startup_scope_label([], False) == "源范围: 默认源集合 | 市场上下文: 跳过"
 
 
+def test_dry_run_does_not_probe_network(monkeypatch, capsys):
+    import core.tdx_client as tdx_client
+    import core.zhb_client as zhb_client
+
+    def reject_request(*_args, **_kwargs):
+        pytest.fail("dry-run must not contact a provider")
+
+    monkeypatch.setattr(stock_common, "_quick_request", reject_request)
+    monkeypatch.setattr(tdx_client, "_check_tdx", reject_request)
+    monkeypatch.setattr(zhb_client, "get_zhb", reject_request)
+    monkeypatch.setattr(zhb_client, "is_data_fresh", reject_request)
+
+    capture_probe.dry_run([{"code": "600000"}])
+
+    output = capsys.readouterr().out
+    assert "网络请求=0" in output
+    assert "未探测" in output
+
+
+@pytest.mark.parametrize("option", ["--refresh-pool", "--refresh-pool-only"])
+def test_dry_run_rejects_pool_refresh_before_network_or_write(monkeypatch, option):
+    monkeypatch.setattr(sys, "argv", ["capture_field_probe.py", "--dry-run", option])
+    monkeypatch.setattr(
+        capture_probe,
+        "refresh_dynamic_layer",
+        lambda **_kwargs: pytest.fail("dry-run must reject pool refresh before side effects"),
+    )
+
+    with pytest.raises(SystemExit) as exc_info:
+        capture_probe.main()
+
+    assert exc_info.value.code == 2
+
+
 def test_push2ex_capture_tracks_all_pool_units_and_keeps_source_date_unconfirmed(monkeypatch):
     calls = []
 
@@ -2845,9 +2879,22 @@ def test_axdata_public_adapter_is_read_only_single_call_and_validates_records(mo
     assert calls == [
         (
             "kph_limit_up_history",
-            {"params": {"trade_date": "2026-09-29"}, "fields": None, "persist": False},
+            {
+                "params": {"trade_date": "2026-09-29"},
+                "fields": None,
+                "persist": False,
+                "adapter": None,
+            },
         )
     ]
+
+    provider_adapter = object()
+    assert get_axdata_records(
+        "kph_limit_up_history",
+        params={"trade_date": "2026-09-29"},
+        adapter=provider_adapter,
+    ) == [{"symbol": "600000"}]
+    assert calls[-1][1]["adapter"] is provider_adapter
 
     monkeypatch.setattr(
         axdata_core,

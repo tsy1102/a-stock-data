@@ -1,16 +1,16 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 225,
+      "aggregate_status_scope_unresolved": 222,
       "collector_output_container": 19,
       "conflict": 4,
-      "disproved": 330,
+      "disproved": 334,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -23,15 +23,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 318,
+      "registry_status_only_single_source": 317,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 151,
+      "retired_legacy_path": 155,
+      "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 571,
-      "verified": 2011,
-      "verified_by_empirical_addendum": 389,
+      "unverified": 568,
+      "verified": 2015,
+      "verified_by_empirical_addendum": 393,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -10164,6 +10165,63 @@
       ]
     },
     {
+      "code": "cls_market_emotion.up_down_dis.fall_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "canonical": "cls_market_emotion_fall_stock_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.flat_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.rise_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "canonical": "cls_market_emotion_rise_stock_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "code",
       "source": null,
       "sources": [
@@ -20245,28 +20303,21 @@
     },
     {
       "code": "fall_num",
-      "source": null,
+      "source": "开盘红(Levistock适配)",
       "sources": [
-        "市场源(market_sources)",
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kph_market_fall_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 按请求交易日返回的下跌股票计数。",
+      "unit": "只",
       "status_raw": "",
-      "status": "conflict",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
         "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "ambiguous",
-      "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
-        "source_statuses_differ",
-        "unit_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "faqiren_faren_gu",
@@ -20723,9 +20774,8 @@
     },
     {
       "code": "flat",
-      "source": null,
+      "source": "开盘红(Levistock适配)",
       "sources": [
-        "市场源(market_sources)",
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
@@ -20735,32 +20785,10 @@
       "status_raw": "",
       "status": "unverified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
         "开盘红(Levistock适配)": "unverified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "flat_num",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "float_a_shares",
@@ -24225,6 +24253,42 @@
       "canonical": "kpl_market_total_turnover_change_pct",
       "meaning": "开盘啦 MoodNumCount.list.bl 在本项目当前适配器请求版本 VerSion=5.23.0.4 / apiv=w44 下表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。项目保留期内 25 个完整同响应批次均精确符合。第三方旧版本 w43 / 5.22.0.2 示例存在无法按此公式解释的值；本定义限于本项目当前固定版本，不声称是开盘啦公开字段契约或跨版本恒定语义。该完整路径不是 RiseFallAnalysis 涨停破板率路径。",
       "unit": "%（百分数）",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "kpl_up_down.fall_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "canonical": "kpl_market_fall_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "kpl_up_down.rise_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "canonical": "kpl_market_rise_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+      "unit": "只",
       "status_raw": "",
       "status": "verified",
       "source_statuses": {
@@ -32150,28 +32214,21 @@
     },
     {
       "code": "rise_num",
-      "source": null,
+      "source": "开盘红(Levistock适配)",
       "sources": [
-        "市场源(market_sources)",
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kph_market_rise_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 按请求交易日返回的上涨股票计数。该含义只描述 KPH 路径，不定义其他来源的上涨家数统计范围。",
+      "unit": "只",
       "status_raw": "",
-      "status": "conflict",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
         "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "ambiguous",
-      "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
-        "source_statuses_differ",
-        "unit_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "rise_speed",
@@ -46320,6 +46377,12 @@
       "市场源(market_sources)"
     ],
     "duanxianxia_kaipan_plate_strength_score": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_rise_stock_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_fall_stock_count": [
       "市场源(market_sources)"
     ]
   },
@@ -288659,25 +288722,29 @@
       "code": "fall_num",
       "identity": "市场源(market_sources)::fall_num",
       "path": "fall_num",
-      "canonical": "rise_num / fall_num / flat",
-      "meaning": "上涨 / 下跌 / 平盘家数",
+      "canonical": "",
+      "meaning": "未限定的 fall_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.fall_num 和 kpl_up_down.fall_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::fall_num。",
       "unit": "",
-      "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "2026-12-03 复合市场源涨跌计数路径拆分"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261203-market-sources-retire-fall-num",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "开盘红(Levistock适配)",
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -288703,6 +288770,76 @@
         "meaning": "上涨 / 下跌 / 平盘家数",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "rise_num / fall_num / flat",
+        "meaning": "上涨 / 下跌 / 平盘家数",
+        "unit": "",
+        "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "sections": [
+          "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+            "canonical": "rise_num / fall_num / flat",
+            "meaning": "上涨 / 下跌 / 平盘家数",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "fall_num",
+          "sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "rise_num / fall_num / flat",
+          "meaning": "上涨 / 下跌 / 平盘家数",
+          "unit": "",
+          "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261203-market-sources-retire-fall-num",
+        "decision": "disproved",
+        "decision_date": "2026-12-03",
+        "decision_note": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "reason": "未限定身份无法唯一对应一个运行路径。 未限定的 fall_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.fall_num 和 kpl_up_down.fall_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::fall_num。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+          "docs/field_verification/research/20261203_market_sources_count_path_audit.csv",
+          "docs/field_verification/research/20261203_market_sources_count_path_occurrences.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_kpl.py",
+          "docs/field_verification/adjudications/20261128_kpl_moodnumcount_counts_evidence.md",
+          "docs/field_verification/research/20261128_kpl_moodnumcount_counts_audit.csv",
+          "docs/field_verification/20261202/meta.json",
+          "docs/field_verification/20261202/raw_market_sources.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 29,
+        "raw_file_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261203_market_sources_count_path_audit.csv"
       }
     },
     {
@@ -288710,25 +288847,29 @@
       "code": "flat",
       "identity": "市场源(market_sources)::flat",
       "path": "flat",
-      "canonical": "rise_num / fall_num / flat",
-      "meaning": "上涨 / 下跌 / 平盘家数",
+      "canonical": "",
+      "meaning": "未限定的 flat 旧身份；其历史字典引用来自开盘红 KPH，但该路径应留在 开盘红(Levistock适配)::flat。保留期 market_sources raw 没有根级 flat；CLS 输出 flat_num 与本路径是否同义仍未确认。",
       "unit": "",
-      "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "2026-12-03 复合市场源涨跌计数路径拆分"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261203-market-sources-retire-flat",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "开盘红(Levistock适配)",
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -288754,6 +288895,76 @@
         "meaning": "上涨 / 下跌 / 平盘家数",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "rise_num / fall_num / flat",
+        "meaning": "上涨 / 下跌 / 平盘家数",
+        "unit": "",
+        "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "sections": [
+          "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+            "canonical": "rise_num / fall_num / flat",
+            "meaning": "上涨 / 下跌 / 平盘家数",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "flat",
+          "sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "rise_num / fall_num / flat",
+          "meaning": "上涨 / 下跌 / 平盘家数",
+          "unit": "",
+          "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261203-market-sources-retire-flat",
+        "decision": "disproved",
+        "decision_date": "2026-12-03",
+        "decision_note": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "reason": "没有证据证明 market_sources::flat 是当前字段或可映射到 CLS flat_num。 未限定的 flat 旧身份；其历史字典引用来自开盘红 KPH，但该路径应留在 开盘红(Levistock适配)::flat。保留期 market_sources raw 没有根级 flat；CLS 输出 flat_num 与本路径是否同义仍未确认。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+          "docs/field_verification/research/20261203_market_sources_count_path_audit.csv",
+          "docs/field_verification/research/20261203_market_sources_count_path_occurrences.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_kpl.py",
+          "docs/field_verification/adjudications/20261128_kpl_moodnumcount_counts_evidence.md",
+          "docs/field_verification/research/20261128_kpl_moodnumcount_counts_audit.csv",
+          "docs/field_verification/20261202/meta.json",
+          "docs/field_verification/20261202/raw_market_sources.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 29,
+        "raw_file_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261203_market_sources_count_path_audit.csv"
       }
     },
     {
@@ -288762,21 +288973,27 @@
       "identity": "市场源(market_sources)::flat_num",
       "path": "flat_num",
       "canonical": "",
-      "meaning": "",
+      "meaning": "未限定的 flat_num 旧身份；保留期 raw 实际路径为 cls_market_emotion.up_down_dis.flat_num。该完整路径另行登记并保持待核；根级旧身份不作为它的字段别名。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "sections": [
+        "2026-12-03 复合市场源涨跌计数路径拆分"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261203-market-sources-retire-flat-num",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -288792,6 +289009,63 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "flat_num",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261203-market-sources-retire-flat-num",
+        "decision": "disproved",
+        "decision_date": "2026-12-03",
+        "decision_note": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "reason": "项目采集的是 CLS 子接口中的完整路径，而非根级 flat_num。 未限定的 flat_num 旧身份；保留期 raw 实际路径为 cls_market_emotion.up_down_dis.flat_num。该完整路径另行登记并保持待核；根级旧身份不作为它的字段别名。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+          "docs/field_verification/research/20261203_market_sources_count_path_audit.csv",
+          "docs/field_verification/research/20261203_market_sources_count_path_occurrences.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_kpl.py",
+          "docs/field_verification/adjudications/20261128_kpl_moodnumcount_counts_evidence.md",
+          "docs/field_verification/research/20261128_kpl_moodnumcount_counts_audit.csv",
+          "docs/field_verification/20261202/meta.json",
+          "docs/field_verification/20261202/raw_market_sources.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 29,
+        "raw_file_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261203_market_sources_count_path_audit.csv"
       }
     },
     {
@@ -292595,25 +292869,29 @@
       "code": "rise_num",
       "identity": "市场源(market_sources)::rise_num",
       "path": "rise_num",
-      "canonical": "rise_num / fall_num / flat",
-      "meaning": "上涨 / 下跌 / 平盘家数",
+      "canonical": "",
+      "meaning": "未限定的 rise_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.rise_num 和 kpl_up_down.rise_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::rise_num。",
       "unit": "",
-      "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "2026-12-03 复合市场源涨跌计数路径拆分"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261203-market-sources-retire-rise-num",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "开盘红(Levistock适配)",
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -292639,6 +292917,76 @@
         "meaning": "上涨 / 下跌 / 平盘家数",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "rise_num / fall_num / flat",
+        "meaning": "上涨 / 下跌 / 平盘家数",
+        "unit": "",
+        "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "sections": [
+          "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+            "canonical": "rise_num / fall_num / flat",
+            "meaning": "上涨 / 下跌 / 平盘家数",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "rise_num",
+          "sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "rise_num / fall_num / flat",
+          "meaning": "上涨 / 下跌 / 平盘家数",
+          "unit": "",
+          "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261203-market-sources-retire-rise-num",
+        "decision": "disproved",
+        "decision_date": "2026-12-03",
+        "decision_note": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+        "reason": "未限定身份无法唯一对应一个运行路径。 未限定的 rise_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.rise_num 和 kpl_up_down.rise_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::rise_num。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+          "docs/field_verification/research/20261203_market_sources_count_path_audit.csv",
+          "docs/field_verification/research/20261203_market_sources_count_path_occurrences.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_kpl.py",
+          "docs/field_verification/adjudications/20261128_kpl_moodnumcount_counts_evidence.md",
+          "docs/field_verification/research/20261128_kpl_moodnumcount_counts_audit.csv",
+          "docs/field_verification/20261202/meta.json",
+          "docs/field_verification/20261202/raw_market_sources.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 29,
+        "raw_file_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261203_market_sources_count_path_audit.csv"
       }
     },
     {
@@ -326910,6 +327258,569 @@
         "unit": "",
         "section": ""
       }
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.rise_num",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.rise_num",
+      "path": "cls_market_emotion.up_down_dis.rise_num",
+      "canonical": "cls_market_emotion_rise_stock_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "sections": [
+        "2026-12-03 复合市场源涨跌计数路径拆分"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261203-market-sources-cls-market-emotion-up-down-dis-rise-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 rise_num 与 up_2+up_4+up_6+up_8+up_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+          "comparison_count": 27,
+          "matched_count": 27,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+          "canonical": "cls_market_emotion_rise_stock_count",
+          "meaning": "CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-03",
+          "status": "verified",
+          "adjudication_id": "20261203-market-sources-cls-market-emotion-up-down-dis-rise-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_stock_count",
+              "meaning": "CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 rise_num 与 up_2+up_4+up_6+up_8+up_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+            "comparison_count": 27,
+            "matched_count": 27,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.rise_num"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261203-market-sources-cls-market-emotion-up-down-dis-rise-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-03",
+          "decision_file": "adjudications/20261203_market_sources_count_paths.json",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_stock_count",
+              "meaning": "CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径是 market_sources.cls_market_emotion.up_down_dis.rise_num；27/27 与同响应上涨分档合计一致。2026-12-02 闭市 raw 值 3803 与界面新闻注明 Wind、截至 2026-12-02 的公开市场复盘 3803 只上涨一致。这只确认该精确路径的上涨家数角色；market_sources 子接口 provider_hint=CLS、identity_status=unconfirmed，且 source_as_of_date 为空，因此不声称提供方身份或通用日期/范围口径。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 rise_num 与 up_2+up_4+up_6+up_8+up_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+            "comparison_count": 27,
+            "matched_count": 27,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.fall_num",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.fall_num",
+      "path": "cls_market_emotion.up_down_dis.fall_num",
+      "canonical": "cls_market_emotion_fall_stock_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "sections": [
+        "2026-12-03 复合市场源涨跌计数路径拆分"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261203-market-sources-cls-market-emotion-up-down-dis-fall-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 fall_num 与 down_2+down_4+down_6+down_8+down_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+          "comparison_count": 27,
+          "matched_count": 27,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+          "canonical": "cls_market_emotion_fall_stock_count",
+          "meaning": "CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-03",
+          "status": "verified",
+          "adjudication_id": "20261203-market-sources-cls-market-emotion-up-down-dis-fall-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_stock_count",
+              "meaning": "CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 fall_num 与 down_2+down_4+down_6+down_8+down_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+            "comparison_count": 27,
+            "matched_count": 27,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.fall_num"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261203-market-sources-cls-market-emotion-up-down-dis-fall-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-03",
+          "decision_file": "adjudications/20261203_market_sources_count_paths.json",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_stock_count",
+              "meaning": "CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径是 market_sources.cls_market_emotion.up_down_dis.fall_num；27/27 与同响应下跌分档合计一致。2026-12-02 闭市 raw 值 1598 与界面新闻注明 Wind、截至 2026-12-02 的公开市场复盘 1598 只下跌一致。这只确认该精确路径的下跌家数角色；market_sources 子接口 provider_hint=CLS、identity_status=unconfirmed，且 source_as_of_date 为空，因此不声称提供方身份或通用日期/范围口径。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 fall_num 与 down_2+down_4+down_6+down_8+down_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+            "comparison_count": 27,
+            "matched_count": 27,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.flat_num",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.flat_num",
+      "path": "cls_market_emotion.up_down_dis.flat_num",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "sections": [
+        "2026-12-03 复合市场源涨跌计数路径拆分"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.flat_num"
+        }
+      ],
+      "adjudications": []
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "kpl_up_down.rise_num",
+      "identity": "市场源(market_sources)::kpl_up_down.rise_num",
+      "path": "kpl_up_down.rise_num",
+      "canonical": "kpl_market_rise_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "sections": [
+        "2026-12-03 复合市场源涨跌计数路径拆分"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261203-market-sources-kpl-up-down-rise-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.SZJS 及归一化 rise_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+          "comparison_count": 26,
+          "matched_count": 26,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 3,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+          "canonical": "kpl_market_rise_stock_count",
+          "meaning": "开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-03",
+          "status": "verified",
+          "adjudication_id": "20261203-market-sources-kpl-up-down-rise-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_rise_stock_count",
+              "meaning": "开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.SZJS 及归一化 rise_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+            "comparison_count": 26,
+            "matched_count": 26,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 3,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "kpl_up_down.rise_num"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261203-market-sources-kpl-up-down-rise-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-03",
+          "decision_file": "adjudications/20261203_market_sources_count_paths.json",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_rise_stock_count",
+              "meaning": "开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "capture_catalog 与 collect_market_sources 将该结果保存在 kpl_up_down；get_kpl_up_down() 将同响应 list.SZJS 映射到 rise_num。26/26 个合格归档 raw 值与适配值完全相等；语义沿用已验证 KPL SZJS 上涨计数，不把它映射到 CLS 或 KPH。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.SZJS 及归一化 rise_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+            "comparison_count": 26,
+            "matched_count": 26,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 3,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "kpl_up_down.fall_num",
+      "identity": "市场源(market_sources)::kpl_up_down.fall_num",
+      "path": "kpl_up_down.fall_num",
+      "canonical": "kpl_market_fall_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "sections": [
+        "2026-12-03 复合市场源涨跌计数路径拆分"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261203-market-sources-kpl-up-down-fall-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+        "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.XDJS 及归一化 fall_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+          "comparison_count": 26,
+          "matched_count": 26,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 3,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+          "canonical": "kpl_market_fall_stock_count",
+          "meaning": "开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-03",
+          "status": "verified",
+          "adjudication_id": "20261203-market-sources-kpl-up-down-fall-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_fall_stock_count",
+              "meaning": "开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.XDJS 及归一化 fall_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+            "comparison_count": 26,
+            "matched_count": 26,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 3,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "kpl_up_down.fall_num"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261203-market-sources-kpl-up-down-fall-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-03",
+          "decision_file": "adjudications/20261203_market_sources_count_paths.json",
+          "evidence_file": "adjudications/20261203_market_sources_market_count_paths.md",
+          "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_fall_stock_count",
+              "meaning": "开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "capture_catalog 与 collect_market_sources 将该结果保存在 kpl_up_down；get_kpl_up_down() 将同响应 list.XDJS 映射到 fall_num。26/26 个合格归档 raw 值与适配值完全相等；语义沿用已验证 KPL XDJS 下跌计数，不把它映射到 CLS 或 KPH。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.XDJS 及归一化 fall_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+            "comparison_count": 26,
+            "matched_count": 26,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 3,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
     }
   ],
   "source_field_addenda": [

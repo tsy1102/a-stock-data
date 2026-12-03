@@ -1557,25 +1557,9 @@ def collect_news_wscn_cctv(pool: list) -> dict:
 
 
 def dry_run(pool: list) -> None:
-    print(f"[dry-run] pool={len(pool)} 只")
-    from core.zhb_client import get_zhb, is_data_fresh
-
-    zhb = get_zhb()
-    print(f"  ZHB     : date={zhb.date if zhb else 'N/A'} fresh={is_data_fresh()}")
-    from core.tdx_client import _check_tdx
-
-    print(f"  TDX     : {_check_tdx()}")
-    from stock_common import _quick_request
-
-    r = _quick_request("https://qt.gtimg.cn/q=sh600519", timeout=8)
-    print(f"  腾讯    : {'OK' if r is not None else 'FAIL'}")
-    r = _quick_request(
-        "https://push2.eastmoney.com/api/qt/stock/get",
-        params={"secid": "1.600519", "fltt": "2", "invt": "2"},
-        headers={"Referer": "https://quote.eastmoney.com/"},
-        timeout=8,
-    )
-    print(f"  push2   : {'OK' if r is not None else 'FAIL'}")
+    """Print a local-only preview without probing any provider endpoints."""
+    print(f"[dry-run] pool={len(pool)} 只 | 网络请求=0")
+    print("  网络连通性: 未探测；dry-run 不访问外部服务")
 
 
 def _startup_scope_label(selected_sources: list[str], include_context: bool) -> str:
@@ -1610,13 +1594,16 @@ def _source_provenance_entry(
     return {"source_provenance": provenance}
 
 
-def _refresh_closed_snapshot_validations(out_dir, data_date, pool, snapshot_meta):
+def _refresh_closed_snapshot_validations(
+    out_dir, data_date, pool, snapshot_meta, include_reference_interfaces=False
+):
     return CAPA._refresh_closed_snapshot_validations(
         out_dir=out_dir,
         data_date=data_date,
         pool=pool,
         snapshot_meta=snapshot_meta,
         latest_trading_day_str=_last_trading_day_str,
+        include_reference_interfaces=include_reference_interfaces,
     )
 
 
@@ -1759,7 +1746,11 @@ def main() -> None:
         help="强制覆盖重采: 清空既有同数据日目标源 raw_*.json 与 meta 记录后重新采集; "
         "默认重复运行仅补不完整来源；盘后完整快照幂等跳过, 盘中→盘后刷新为收盘数据",
     )
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="仅本地预览，不联网、不写入；不能与股票池刷新选项同用",
+    )
     ap.add_argument(
         "--only",
         default="",
@@ -1793,6 +1784,9 @@ def main() -> None:
         "仅采 quote_snapshot+shortline+连板天梯(对撞真正消费项), 大幅加速每日字段对撞采集",
     )
     args = ap.parse_args()
+
+    if args.dry_run and (args.refresh_pool or args.refresh_pool_only):
+        ap.error("--dry-run 不联网且不写入，不能与 --refresh-pool 或 --refresh-pool-only 同用")
 
     date_was_explicit = bool(args.date)
     if not args.date:
@@ -2053,11 +2047,14 @@ def main() -> None:
                     data_date=args.date,
                     pool=pool,
                     snapshot_meta=snapshot_meta,
+                    include_reference_interfaces=(
+                        not args.only and not selected_unit_ids and not args.dry_run
+                    ),
                 )
                 _refresh_field_evidence_coverage(out_dir, snapshot_meta)
                 print(
                     f"⏭ 数据日 {args.date} 已存在完整(盘后)采集物 (raw {len(_existing_raws)} 个, 源: {sorted(_have)}), "
-                    f"主采集幂等跳过；只刷新每日验证摘要，已有候选样本不会重复请求。",
+                    f"主采集幂等跳过；刷新每日验证摘要和未完成的参考仓库接口采样，已成功的参考请求会复用。",
                     flush=True,
                 )
                 return
@@ -2701,6 +2698,35 @@ def main() -> None:
             "error": str(exc)[:300],
         }
         print(f"  ⚠ AxData 验证流程失败，不影响原始采集: {exc}", flush=True)
+
+    if not args.only and not selected_unit_ids and not args.dry_run:
+        try:
+            try:
+                from reference_repository_capture import capture_daily_reference_interfaces
+            except ModuleNotFoundError:
+                from scripts.reference_repository_capture import capture_daily_reference_interfaces
+
+            meta["reference_repository_capture"] = capture_daily_reference_interfaces(
+                out_dir=out_dir,
+                data_date=args.date,
+                market_phase=meta.get("market_phase", "unknown"),
+                pool=pool,
+            )
+            reference_status = meta["reference_repository_capture"].get("status")
+            print(
+                "  参考仓库接口采样: "
+                f"{reference_status} | 接口 {meta['reference_repository_capture'].get('inventory_count', 0)} | "
+                f"网关可观测调用 {meta['reference_repository_capture'].get('gateway_observed_call_count', 0)} | "
+                f"{meta['reference_repository_capture'].get('file') or ''}",
+                flush=True,
+            )
+        except Exception as exc:
+            # Reference sampling is supplemental; failures must preserve the core capture.
+            meta["reference_repository_capture"] = {
+                "status": "failed_open",
+                "error": f"{type(exc).__name__}: {exc}"[:300],
+            }
+            print(f"  ⚠ 参考仓库接口采样失败，不影响原始采集: {exc}", flush=True)
 
     # Levistock is a multi-provider client, not an independent source family. The
     # validator reuses captured CLS/KPH data; the bounded candidate probe is recorded

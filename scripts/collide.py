@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""collide.py — 全源全字段通用对撞引擎（每日增量、按字典状态跟进）
+"""collide.py — 来源内契约破解与同提供方接口比对
 
 设计目标
 --------
 取代原先"针对个别字段"的定向脚本（crack_zhb_col22 / crack_ulist_residuals）。
-本引擎对 **全部采集数据** 做完整的跨源对撞：
+本引擎对 **全部合格采集数据** 做来源范围受控的研究：
 
   1. 加载 docs/field_verification/<date>/raw_*.json（默认近 N 天窗口，--all 全历史）
   2. 统一适配各源异构结构（fN 字典 / 位置列表 / 嵌套名典 / 标量），归一为
      ``(source, field_token) -> {(code, date): value}``
-   3. 读取 field_registry.json 的逐源状态和来源谱系：
-      - verified 精确路径从主攻目标剔除；只有独立性已确认的 verified 路径可作锚
-      - 默认只对未验证字段与 verified 锚碰撞；未知×未知仅由 --exploratory 显式开启
-   4. 对候选字段与允许的独立来源字段做两两对撞，严格套用 collision_rules 四铁律：
+  3. 读取 field_registry.json 的逐源状态和来源谱系：
+      - verified 精确路径从主攻目标剔除
+      - 数值破解只使用同一提供方内经审定的官方契约锚；不同提供方不组成字段配对
+      - 同一提供方的不同运行客户端按同名路径和同股同日同阶段异名值进入接口关系审阅
+   4. 对来源内官方契约锚候选套用 collision_rules 数值门槛：
      - 类型感知（数值 / 枚举 / 字符串）
      - 精度对齐（舍入感知容差）
      - 比值族（单位换算 L1-U）：CV≤1e-4 且比值∈{10^k}
@@ -36,7 +37,7 @@ field_dict.md、field_matrix.md 与 unknown_fields.md 均由 registry 生成。�
     python scripts/collide.py --date 20260913 # 指定报告日期戳
     python scripts/collide.py --limit 20      # 仅取前 20 个左字段（自测用）
     python scripts/collide.py --min-hit 0.95  # 自定义 L1 命中率阈值（默认 0.9）
-    python scripts/collide.py --exploratory  # 额外探索未知字段关系；结果不自动定案
+    python scripts/collide.py --exploratory  # 展示同提供方同名/异名路径关系；不跨提供方配对
 """
 
 from __future__ import annotations
@@ -115,6 +116,7 @@ from scripts import collision_candidate_reviews as CCR
 from scripts import collision_research_state as CRS
 from scripts import field_name_candidates as FNC
 from scripts import field_registry_api as FRA
+from scripts import reference_repository_review as RRR
 from scripts import temporal_policy as TP
 
 
@@ -410,7 +412,13 @@ def collide_pair(L, R, *, contract_anchor=False, official_contract_anchor=False)
     if official_contract_anchor:
         evidence_basis = "official_contract_anchor_and_value_comparison"
     elif contract_anchor:
-        evidence_basis = "official_contract_anchor_provider_unconfirmed"
+        left_family = evidence_source_family(left_source)
+        right_family = evidence_source_family(right_source)
+        evidence_basis = (
+            "official_contract_anchor_same_provider_value_comparison"
+            if left_family is not None and left_family == right_family
+            else "official_contract_anchor_provider_unconfirmed"
+        )
     else:
         evidence_basis = "independent_cross_source_value_comparison"
 
@@ -624,7 +632,6 @@ def build_candidate_triage(
     coverage_index,
     formula_by_left,
     sample_by_left,
-    pair_family_counts=None,
 ):
     return CCT.build_candidate_triage(
         left_ids,
@@ -636,7 +643,6 @@ def build_candidate_triage(
         sample_by_left,
         _coverage_records_for_target,
         _method_candidate_summary,
-        pair_family_counts,
     )
 
 
@@ -659,8 +665,9 @@ def _known_mapping_candidate_controls(store, known_mappings):
             counts["missing_or_ambiguous_runtime_pairs"] += 1
             continue
         left_id, right_id = left_ids[0], right_ids[0]
-        if not are_independent_sources(left_id, right_id):
-            counts["same_or_unconfirmed_family_pairs"] += 1
+        pair_scope = collision_pair_scope(left_id, right_id, contract_anchor=True)
+        if pair_scope not in {"same_provider_contract", "same_runtime_contract"}:
+            counts["cross_or_unconfirmed_provider_pairs"] += 1
             continue
         left, right = store[left_id], store[right_id]
         if left.get("type") != "num" or right.get("type") != "num":
@@ -682,19 +689,19 @@ def _known_mapping_candidate_controls(store, known_mappings):
             counts["without_method_signal"] += 1
     return {
         "positive_control": {
-            "control": "observed, independently mapped numeric pairs in the current window",
+            "control": "observed, same-provider mapped numeric pairs in the current window",
             "eligible_numeric_pairs": counts["eligible_numeric_pairs"],
             "with_method_signal": counts["with_method_signal"],
             "without_method_signal": counts["without_method_signal"],
             "insufficient_numeric_samples": counts["insufficient_numeric_samples"],
-            "same_or_unconfirmed_family_pairs": counts["same_or_unconfirmed_family_pairs"],
+            "cross_or_unconfirmed_provider_pairs": counts["cross_or_unconfirmed_provider_pairs"],
             "missing_or_ambiguous_runtime_pairs": counts["missing_or_ambiguous_runtime_pairs"],
             "non_numeric_pairs": counts["non_numeric_pairs"],
             "incompatible_type_pairs": counts["incompatible_type_pairs"],
             "range_disjoint_pairs": counts["range_disjoint_pairs"],
             "interpretation": (
-                "数值区间不相交只作诊断，仍会检查比值和仿射关系；覆盖率用于检查候选方法能否找回已登记映射，"
-                "不是准确率或定案条件。"
+                "仅使用同一已确认提供方或同一运行源内的既有映射做正向校准；跨提供方和血缘未确认映射不比较。"
+                "数值区间不相交只作诊断；覆盖率不是准确率或定案条件。"
             ),
         }
     }
@@ -895,6 +902,16 @@ def are_independent_sources(left_fid, right_fid):
     return CRCX.are_independent_sources(left_fid, right_fid, _SOURCE_LINEAGE)
 
 
+def collision_pair_scope(left_fid, right_fid, *, contract_anchor=False):
+    """Return the provider-local comparison scope for one candidate pair."""
+    return SLA.collision_pair_scope(
+        alias_src(left_fid),
+        alias_src(right_fid),
+        _SOURCE_LINEAGE,
+        contract_anchor=contract_anchor,
+    )
+
+
 def code_of(fid):
     return CRCX.code_of(fid, SLA.normalize_runtime_field_code)
 
@@ -983,6 +1000,29 @@ def load_state():
 
 def save_state(st):
     return _save_collision_state(STATE_PATH, st)
+
+
+def _eligible_for_source_relation(info, key):
+    """Allow confirmed-date samples or same closed capture-batch route checks.
+
+    Batch-only route matches stay in the source-relation report and never qualify
+    as L1/L1-C field evidence because their source date remains unconfirmed.
+    """
+    if _eligible_for_l1(info, key):
+        return True
+    if info.get("is_low_information"):
+        return False
+    sample_meta = info.get("sample_meta", {}).get(key, {})
+    return (
+        isinstance(sample_meta, dict)
+        and sample_meta.get("phase") in {"closed", "calendar"}
+        and bool(sample_meta.get("as_of_date"))
+        and bool(sample_meta.get("domain"))
+        and bool(sample_meta.get("capture_folder"))
+        and bool(sample_meta.get("capture_date"))
+        and bool(sample_meta.get("captured_at"))
+        and sample_meta.get("status") in {"ok", "partial"}
+    )
 
 
 def run(args):
@@ -1094,14 +1134,17 @@ def run(args):
         alias_src,
         code_of,
         lambda source: SLA.runtime_family(source, _SOURCE_LINEAGE),
-        _eligible_for_l1,
+        _eligible_for_source_relation,
         is_close,
         repositories_for_runtime_source,
     )
     diagnostics.append(
         "来源关系审阅队列: "
-        f"{source_relation_review['source_pair_count']} 组有同完整路径的来源对；"
-        "仅作观测等价/互补线索，不自动认定同源或停采"
+        f"{source_relation_review['source_pair_count']} 组同提供方来源对有同名路径或异名值候选；"
+        f"异名路径精确值候选 {sum(row.get('cross_path_value_candidate_count', 0) for row in source_relation_review['rows'])} 组；"
+        f"排除不同提供方 {source_relation_review['excluded_different_provider_pair_count']} 组、"
+        f"血缘未确认 {source_relation_review['excluded_unconfirmed_provider_pair_count']} 组；"
+        "只作接口观测等价/互补线索，不自动认定字段语义或停采"
     )
     diagnostics.append(
         "字段时效分类: "
@@ -1129,8 +1172,9 @@ def run(args):
         left_ids, safe_right_ids = [], []
         diagnostics.append("注册表或来源谱系未通过完整性校验；本轮不执行字段对撞")
     if args.exploratory and registry_context["safe_to_run"]:
-        # Opt-in only: useful for candidate discovery, but unknown×unknown must
-        # never be mistaken for a verified anchor.
+        # The exploratory inventory is retained for diagnostics, but the pair
+        # loop below still enforces provider-local scope and does not compare
+        # unrelated vendors.
         _, right_ids = select_collision_fields(
             store,
             target_exclusions,
@@ -1140,12 +1184,21 @@ def run(args):
             contract_anchors=contract_anchors,
             target_identities=registry_context["unverified_targets"],
         )
-        diagnostics.append("已启用探索模式：未知字段间也会生成候选；须独立复核后才能定案")
+        diagnostics.append(
+            "已启用探索模式：扩大同提供方字段检查范围；不同提供方不会互相生成数值候选"
+        )
     elif registry_context["safe_to_run"]:
         right_ids = safe_right_ids
     else:
         right_ids = []
     official_contract_anchor_ids = set(official_contract_anchors)
+    provider_contract_anchor_ids = set(contract_anchors) | official_contract_anchor_ids
+    if not args.exploratory:
+        right_ids = [
+            fid
+            for fid in right_ids
+            if (alias_src(fid), code_of(fid)) in provider_contract_anchor_ids
+        ]
     right_ids.sort(
         key=lambda fid: (
             (alias_src(fid), code_of(fid)) not in official_contract_anchor_ids,
@@ -1175,8 +1228,9 @@ def run(args):
         f"对撞模式：{'exploratory' if args.exploratory else 'verified_anchor_only'}；"
         f"待破解字段={len(left_ids)}，verified 锚资格字段={len(verified)}，"
         f"verified 目标排除身份={len(target_exclusions)}，"
-        f"可用独立锚={len(anchors)}，官方契约字段={len(official_contract_verified)}，"
-        f"L1-C 契约锚={len(contract_anchors)}，"
+        f"登记独立锚={len(anchors)}（不作跨提供方配对），"
+        f"官方契约字段={len(official_contract_verified)}，"
+        f"同提供方契约锚={len(provider_contract_anchor_ids)}，"
         f"right 字段={len(right_ids)}"
     )
 
@@ -1184,7 +1238,7 @@ def run(args):
         left_ids = left_ids[: args.limit]
     print(
         f"[collide] 主攻目标(left)={len(left_ids)}，"
-        f"{'探索字段(right)' if args.exploratory else '已确认独立锚/官方契约锚(right)'}={len(right_ids)}",
+        f"{'探索字段(right)' if args.exploratory else '同提供方官方契约锚(right)'}={len(right_ids)}",
         file=sys.stderr,
     )
 
@@ -1198,13 +1252,13 @@ def run(args):
     method_candidate_counts = Counter()
     pair_stats_by_left = defaultdict(Counter)
     pair_evaluations_by_source = defaultdict(Counter)
-    anchor_family_counts_by_left = defaultdict(Counter)
     method_candidate_count = 0
     method_candidate_sequence = 0
     refuted_candidate_controls = Counter()
     refuted_candidate_examples = []
     skipped_same_family = 0
     skipped_unknown_lineage = 0
+    skipped_different_provider_family = 0
     contract_anchor_pair_count = 0
     skipped_duplicate_unknown_pairs = 0
     exploratory_pair_count = 0
@@ -1216,6 +1270,10 @@ def run(args):
             right_identity = (alias_src(ri), code_of(ri))
             right_is_independent_anchor = right_identity in anchors
             right_is_contract_anchor = right_identity in contract_anchors
+            right_is_official_contract_anchor = right_identity in official_contract_anchor_ids
+            contract_anchor_for_scope = (
+                right_is_contract_anchor or right_is_official_contract_anchor
+            )
             right_is_anchor = right_is_independent_anchor or right_is_contract_anchor
             if not args.exploratory and not right_is_anchor:
                 continue
@@ -1224,11 +1282,20 @@ def run(args):
                 continue
             left_family = evidence_source_family(li)
             right_family = evidence_source_family(ri)
-            if (left_family is None or right_family is None) and not right_is_contract_anchor:
+            pair_scope = collision_pair_scope(
+                li,
+                ri,
+                contract_anchor=contract_anchor_for_scope,
+            )
+            if pair_scope == "different_provider_family":
+                skipped_different_provider_family += 1
+                pair_stats_by_left[li]["different_provider_family_skips"] += 1
+                continue
+            if pair_scope == "unconfirmed_provider":
                 skipped_unknown_lineage += 1
                 pair_stats_by_left[li]["unknown_lineage_skips"] += 1
                 continue
-            if left_family is not None and left_family == right_family:
+            if pair_scope == "same_provider_non_contract":
                 skipped_same_family += 1
                 pair_stats_by_left[li]["same_family_skips"] += 1
                 continue
@@ -1239,24 +1306,19 @@ def run(args):
                 continue
             pair_evaluations_by_source[norm_src_of(li)]["as_target"] += 1
             pair_evaluations_by_source[norm_src_of(ri)]["as_right_field"] += 1
-            if right_is_contract_anchor and not right_is_independent_anchor:
+            if contract_anchor_for_scope:
                 pair_evaluations_by_source[norm_src_of(ri)]["l1c_anchor"] += 1
             if pair_reason == "range_disjoint":
                 pair_stats_by_left[li]["range_disjoint_evaluated"] += 1
-            if right_is_contract_anchor and not right_is_independent_anchor:
+            if contract_anchor_for_scope:
                 contract_anchor_pair_count += 1
                 pair_stats_by_left[li]["contract_anchor_pairs"] += 1
-            else:
-                pair_stats_by_left[li]["independent_pairs"] += 1
-            right_is_official_contract_anchor = right_identity in official_contract_anchor_ids
             if right_is_official_contract_anchor:
                 pair_stats_by_left[li]["official_contract_anchor_pairs"] += 1
-            if right_is_independent_anchor and right_family is not None:
-                anchor_family_counts_by_left[li][right_family] += 1
             res = collide_pair(
                 L,
                 R,
-                contract_anchor=right_is_contract_anchor,
+                contract_anchor=contract_anchor_for_scope,
                 official_contract_anchor=right_is_official_contract_anchor,
             )
             if args.exploratory and mark_exploratory_candidate(res, right_is_anchor):
@@ -1270,7 +1332,7 @@ def run(args):
                     if near_match is not None:
                         near_match["anchor_basis"] = (
                             "official_contract"
-                            if right_is_contract_anchor
+                            if contract_anchor_for_scope
                             else "independent_source"
                         )
                         near_match["source_independence_confirmed"] = bool(
@@ -1376,7 +1438,6 @@ def run(args):
         field_coverage_index,
         formula_by_left,
         sample_by_left,
-        anchor_family_counts_by_left,
     )
     for target in candidate_triage["targets"]:
         field_id = target["left"]
@@ -1453,9 +1514,13 @@ def run(args):
             "仅用于网页/来源证据复核，不计入 L1/L1-U 或自动定案"
         )
     if skipped_same_family:
-        diagnostics.append(f"跳过同一来源家族字段对：{skipped_same_family}")
+        diagnostics.append(f"跳过同提供方非契约数值字段对：{skipped_same_family}")
     if skipped_unknown_lineage:
-        diagnostics.append(f"跳过来源独立性未确认的字段对：{skipped_unknown_lineage}")
+        diagnostics.append(
+            f"跳过来源提供方未确认且非同运行源契约的字段对：{skipped_unknown_lineage}"
+        )
+    if skipped_different_provider_family:
+        diagnostics.append(f"排除不同提供方之间的数值字段对：{skipped_different_provider_family}")
     if skipped_duplicate_unknown_pairs:
         diagnostics.append(f"探索模式去重未知字段对：{skipped_duplicate_unknown_pairs}")
     if exploratory_pair_count:
@@ -1464,7 +1529,8 @@ def run(args):
         )
     if contract_anchor_pair_count:
         diagnostics.append(
-            f"官方契约锚参与字段对撞 {contract_anchor_pair_count} 对；底层来源独立性未确认，强匹配单列 L1-C"
+            f"同提供方官方契约锚数值对照 {contract_anchor_pair_count} 对；"
+            "不视为独立来源证据，强匹配单列 L1-C"
         )
 
     # 6) hub 巧合排除：单字段匹配过多 → 降级
@@ -1645,6 +1711,7 @@ def run(args):
         folder_window.trading_dates,
         include_retired_sources=bool(args.all or args.exploratory),
     )
+    reference_repository_review = RRR.build_reference_repository_review(daily_aggregate_evidence)
     name_candidate_report = FNC.build_field_name_candidates(
         store, list(store), REG_PATH, _SOURCE_LINEAGE
     )
@@ -1681,7 +1748,9 @@ def run(args):
             "adjudication_progress_values": [value for value, _ in CR.ADJUDICATION_PROGRESS],
         },
         "anchor_policy": (
-            "verified_independent_and_official_contract" if not args.exploratory else "exploratory"
+            "same_provider_official_contract_only"
+            if not args.exploratory
+            else "same_provider_exploratory"
         ),
         "include_context": bool(args.include_context),
         "window_selection": window_selection,
@@ -1694,12 +1763,20 @@ def run(args):
         "temporal_policy": temporal_policy_summary,
         "source_coverage": source_coverage,
         "source_relation_review": source_relation_review,
+        "reference_repository_review": reference_repository_review,
+        "comparison_scope_policy": {
+            "field_pair_scope": "same_confirmed_provider_contract_anchor_only",
+            "source_relation_scope": "same_confirmed_provider_family_only",
+            "cross_provider_value_pairs": "excluded",
+            "aggregator_repositories": "interface_scoped_reference_evidence_only",
+        },
         "right_field_count": len(right_ids),
         "exploratory_pair_count": exploratory_pair_count,
         "contract_anchor_pair_count": contract_anchor_pair_count,
         "skipped_pairs": {
             "same_family": skipped_same_family,
             "unknown_lineage": skipped_unknown_lineage,
+            "different_provider_family": skipped_different_provider_family,
             "duplicate_unknown_exploration": skipped_duplicate_unknown_pairs,
         },
         "routine_collision_suppression": {
@@ -1795,6 +1872,9 @@ def run(args):
         rendered = append_source_coverage_report(rendered, report_data.get("source_coverage", []))
         rendered = CREP.append_source_relation_review_report(
             rendered, report_data.get("source_relation_review", {})
+        )
+        rendered = RRR.append_reference_repository_review_report(
+            rendered, report_data.get("reference_repository_review", {})
         )
         rendered = CAE.append_daily_aggregate_report(rendered, daily_aggregate_evidence)
         rendered = FNC.append_field_name_candidate_report(rendered, name_candidate_report)

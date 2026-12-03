@@ -156,6 +156,36 @@ def test_kph_and_kpl_remain_distinct_products_and_runtime_source_families():
     assert "market_sources" in legacy_kpl_label["anchor_note"]
 
 
+def test_collision_scope_keeps_provider_clients_separate_from_cross_provider_pairs():
+    lineage = lineage_api.load_source_lineage()
+
+    assert lineage_api.collision_pair_scope("tdx", "eltdx", lineage) == (
+        "same_provider_non_contract"
+    )
+    assert (
+        lineage_api.collision_pair_scope("tdx", "eltdx", lineage, contract_anchor=True)
+        == "same_provider_contract"
+    )
+    assert (
+        lineage_api.collision_pair_scope("tdx", "fuyao", lineage, contract_anchor=True)
+        == "different_provider_family"
+    )
+    assert (
+        lineage_api.collision_pair_scope("kph", "kpl", lineage, contract_anchor=True)
+        == "different_provider_family"
+    )
+    assert (
+        lineage_api.collision_pair_scope(
+            "market_sources", "market_sources", lineage, contract_anchor=True
+        )
+        == "same_runtime_contract"
+    )
+    assert (
+        lineage_api.collision_pair_scope("market_sources", "kpl", lineage, contract_anchor=True)
+        == "unconfirmed_provider"
+    )
+
+
 def test_sina_research_listing_has_its_own_runtime_identity_within_sina_family():
     lineage = lineage_api.load_source_lineage()
 

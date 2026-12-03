@@ -258,25 +258,16 @@ def build_candidate_triage(
     sample_by_left,
     coverage_records_for_target,
     method_candidate_summary,
-    pair_family_counts=None,
 ):
-    pair_family_counts = pair_family_counts or {}
     rows = []
     for left_id in left_ids:
         pair_counts = pair_stats.get(left_id, Counter())
         target_candidates = method_candidates_by_left.get(left_id, [])
         target_coverage = coverage_records_for_target(left_id, coverage_index)
-        target_coverage["independent_anchor_families"] = sorted(
-            family for family, count in pair_family_counts.get(left_id, {}).items() if count
-        )
-        target_coverage["independent_anchor_pairs"] = sum(
-            pair_family_counts.get(left_id, {}).values()
-        )
         formulas = formula_by_left.get(left_id, [])
         next_sample = sample_by_left.get(left_id)
         count = candidate_counts.get(left_id, 0)
-        independent_comparisons = pair_counts.get("independent_pairs", 0)
-        independent_family_count = len(target_coverage["independent_anchor_families"])
+        same_provider_contract_comparisons = pair_counts.get("contract_anchor_pairs", 0)
         if formulas:
             status = "formula_candidate_needs_independent_review"
             priority = 0
@@ -286,24 +277,21 @@ def build_candidate_triage(
         elif count == 1:
             status = "single_method_candidate_needs_external_check"
             priority = 2
-        elif pair_counts.get("unknown_lineage_skips", 0) and not independent_comparisons:
+        elif pair_counts.get("unknown_lineage_skips", 0):
             status = "source_lineage_gap"
             priority = 3
         elif target_coverage["source_count"] == 0 and target_coverage["status"] == "available":
             status = "field_coverage_identity_unmapped"
             priority = 4
-        elif independent_family_count == 0 and target_coverage["status"] == "available":
-            status = "independent_source_coverage_gap"
-            priority = 5
         elif pair_counts.get("insufficient_numeric_samples", 0):
             status = "joint_sample_coverage_gap"
-            priority = 6
-        elif independent_comparisons:
+            priority = 5
+        elif same_provider_contract_comparisons:
             status = "no_current_method_signal"
-            priority = 7
+            priority = 6
         else:
-            status = "no_eligible_comparison"
-            priority = 8
+            status = "source_local_semantics_required"
+            priority = 7
         rows.append(
             {
                 "left": left_id,
@@ -323,7 +311,7 @@ def build_candidate_triage(
         key=lambda item: (
             item["priority"],
             -item["candidate_count"],
-            -len(item["coverage"]["independent_anchor_families"]),
+            -item["pair_counts"].get("contract_anchor_pairs", 0),
             item["left"],
         )
     )
@@ -338,8 +326,8 @@ def build_candidate_triage(
             and row["next_sample"].get("status") == "prioritize_recheck"
             for row in rows
         ),
-        "targets_with_independent_anchor_coverage": sum(
-            bool(row["coverage"]["independent_anchor_families"]) for row in rows
+        "targets_with_same_provider_contract_comparisons": sum(
+            row["pair_counts"].get("contract_anchor_pairs", 0) > 0 for row in rows
         ),
         "coverage_detail_status": coverage_index.get("summary", {}).get(
             "detail_status", "unavailable"

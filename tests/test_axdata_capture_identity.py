@@ -9,20 +9,13 @@ def _write_snapshot(
     data_date,
     *,
     shortline_mismatch=False,
-    kph_extra=False,
     shortline_schema_change=False,
     shortline_data_date=None,
-    kph_data_date=None,
-    kpl_data_date=None,
 ):
     shortline_data_date = shortline_data_date or data_date
-    kph_data_date = kph_data_date or data_date
-    kpl_data_date = kpl_data_date or data_date
     codes = [f"{index:06d}" for index in range(1, 21)]
     axdata_stocks = {}
     eltdx_stocks = {}
-    kph_stocks = {}
-    kpl_stocks = {}
     for code_index, code in enumerate(codes, start=1):
         shortline = {"stats_date": shortline_data_date}
         reference_shortline = {"stats_date": shortline_data_date}
@@ -39,38 +32,16 @@ def _write_snapshot(
         axdata_stocks[code] = {"data": shortline}
         eltdx_stocks[code] = {"shortline": reference_shortline}
 
-        kph_row = {
-            "limit_time": code_index,
-            "seal_amount": code_index * 2,
-            "seal_money": code_index * 3,
-            "net_inflow": code_index * 4,
-            "turnover": code_index * 5,
-            "turnover_rate": code_index * 6,
-        }
-        if kph_extra:
-            kph_row["unmapped_candidate"] = code_index * 7
-        kph_stocks[code] = kph_row
-        kpl_stocks[code] = {
-            "zt_time": kph_row["limit_time"],
-            "seal_amount": kph_row["seal_amount"],
-            "max_seal": kph_row["seal_money"],
-            "main_inflow": kph_row["net_inflow"],
-            "amount": kph_row["turnover"],
-            "turnover_real": kph_row["turnover_rate"],
-        }
-
     output_dir.mkdir(parents=True, exist_ok=True)
     documents = {
         "raw_axdata.json": {"stocks": axdata_stocks},
         "raw_eltdx.json": {"stocks": eltdx_stocks},
-        "raw_kph.json": {"trade_date": kph_data_date, "stocks": kph_stocks},
-        "raw_kpl.json": {"trade_date": kpl_data_date, "stocks": kpl_stocks},
     }
     for filename, document in documents.items():
         (output_dir / filename).write_text(json.dumps(document), encoding="utf-8")
     return {
         source: {"ok": True, "status": "ok", "as_of_date": data_date}
-        for source in ("axdata", "eltdx", "kph", "kpl")
+        for source in ("axdata", "eltdx")
     }
 
 
@@ -98,10 +69,7 @@ def test_only_proven_axdata_route_skips_capture_and_routine_collisions(tmp_path,
         plan["endpoints"]["stock_shortline_indicators_tdx"]["identity_validation_action"]
         == "suppress"
     )
-    kph = plan["endpoints"]["kph_limit_up_history"]
-    assert kph["action"] == "collect"
-    assert kph["identity_validation_action"] == "sample"
-    assert kph["allow_redundancy_suppression"] is False
+    assert set(plan["endpoints"]) == {"stock_shortline_indicators_tdx"}
     assert validation.get_axdata_collision_suppressions().keys() == {"axdata"}
 
 
@@ -114,51 +82,7 @@ def test_confirmed_identity_for_same_or_older_date_skips_duplicate_capture(tmp_p
     assert shortline["action"] == "skip"
     assert shortline["identity_validation_action"] == "suppress"
     assert shortline["reason"] == "identity_validation_already_confirmed_for_date"
-    kph = plan["endpoints"]["kph_limit_up_history"]
-    assert kph["action"] == "collect"
-    assert kph["reason"] == "independent_provider_comparison_only"
-
-
-def test_legacy_kph_redundancy_state_cannot_disable_independent_capture(tmp_path, monkeypatch):
-    state_path, _ = _confirm_both_routes(tmp_path, monkeypatch)
-    state = json.loads(state_path.read_text(encoding="utf-8"))
-    identity = state["capture_endpoint_identities"]["kph_limit_up_history"]
-    identity["status"] = "operationally_redundant"
-    state_path.write_text(json.dumps(state), encoding="utf-8")
-
-    plan = validation.get_axdata_capture_identity_plan("2026-10-13")
-
-    kph = plan["endpoints"]["kph_limit_up_history"]
-    assert kph["action"] == "collect"
-    assert kph["identity"]["status"] == "observing"
-    assert validation.get_axdata_collision_suppressions().keys() == {"axdata"}
-
-
-def test_kph_unknown_fields_keep_the_route_active(tmp_path, monkeypatch):
-    state_path = tmp_path / ".tmp" / "axdata_state.json"
-    monkeypatch.setattr(validation, "STATE_PATH", state_path)
-    dates = ["2026-10-08", "2026-10-09", "2026-10-12"]
-    for data_date in dates:
-        output_dir = tmp_path / data_date.replace("-", "")
-        source_meta = _write_snapshot(output_dir, data_date, kph_extra=True)
-        summaries = validation.update_axdata_capture_identities(
-            out_dir=output_dir,
-            data_date=data_date,
-            source_meta=source_meta,
-        )
-
-    assert summaries["stock_shortline_indicators_tdx"]["status"] == "operationally_redundant"
-    assert summaries["kph_limit_up_history"]["status"] == "observing"
-    assert "unmapped_candidate" in summaries["kph_limit_up_history"]["unresolved_fields"]
-    plan = validation.get_axdata_capture_identity_plan("2026-10-13")
-    assert plan["endpoints"]["stock_shortline_indicators_tdx"]["action"] == "skip"
-    assert (
-        plan["endpoints"]["stock_shortline_indicators_tdx"]["identity_validation_action"]
-        == "suppress"
-    )
-    assert plan["endpoints"]["kph_limit_up_history"]["action"] == "collect"
-    assert plan["endpoints"]["kph_limit_up_history"]["identity_validation_action"] == "sample"
-    assert validation.get_axdata_collision_suppressions().keys() == {"axdata"}
+    assert set(plan["endpoints"]) == {"stock_shortline_indicators_tdx"}
 
 
 def test_scheduled_full_route_recheck_reopens_on_value_mismatch(tmp_path, monkeypatch):
@@ -173,7 +97,6 @@ def test_scheduled_full_route_recheck_reopens_on_value_mismatch(tmp_path, monkey
     assert plan["endpoints"]["stock_shortline_indicators_tdx"]["identity"]["status"] == (
         "rechecking"
     )
-    assert plan["endpoints"]["kph_limit_up_history"]["identity"]["status"] == "observing"
 
     output_dir = tmp_path / "20261013"
     source_meta = _write_snapshot(output_dir, "2026-10-13", shortline_mismatch=True)
@@ -186,8 +109,6 @@ def test_scheduled_full_route_recheck_reopens_on_value_mismatch(tmp_path, monkey
     assert shortline["status"] == "observing"
     assert shortline["reason"] == "value_mismatch_reopened"
     assert "indicator_1" in shortline["last_mismatch"]["fields"]
-    kph = summaries["kph_limit_up_history"]
-    assert kph["status"] == "observing"
     assert validation.get_axdata_collision_suppressions() == {}
 
 
@@ -219,11 +140,6 @@ def test_scheduled_recheck_requires_three_new_exact_data_dates(tmp_path, monkeyp
     assert shortline["matched_data_dates"] == 3
     assert shortline["evidence_dates"] == ["2026-10-13", "2026-10-14", "2026-10-15"]
     assert shortline["minimum_matched_symbols"] == 20
-    kph = summaries["kph_limit_up_history"]
-    assert kph["status"] == "observing"
-    assert kph["reason"] == "field_values_match_but_independent_provider_routes_remain_active"
-    assert kph["matched_data_dates"] == 3
-    assert kph["evidence_dates"] == ["2026-10-13", "2026-10-14", "2026-10-15"]
 
 
 def test_due_route_remains_suppressed_until_capture_plan_starts_recheck(tmp_path, monkeypatch):
@@ -238,7 +154,7 @@ def test_due_route_remains_suppressed_until_capture_plan_starts_recheck(tmp_path
     assert plan["endpoints"]["stock_shortline_indicators_tdx"]["identity"]["status"] == (
         "rechecking"
     )
-    assert plan["endpoints"]["kph_limit_up_history"]["identity"]["status"] == "observing"
+    assert set(plan["endpoints"]) == {"stock_shortline_indicators_tdx"}
     assert validation.get_axdata_collision_suppressions().keys() == {"axdata"}
 
 
@@ -274,8 +190,6 @@ def test_shared_effective_trade_date_is_used_when_capture_date_is_newer(tmp_path
         output_dir,
         "2026-10-14",
         shortline_data_date="2026-10-13",
-        kph_data_date="2026-10-13",
-        kpl_data_date="2026-10-14",
     )
 
     shortline_sample = validation._shortline_capture_sample(output_dir, "2026-10-14")
@@ -289,7 +203,7 @@ def test_shared_effective_trade_date_is_used_when_capture_date_is_newer(tmp_path
         out_dir=output_dir,
         data_date="2026-10-14",
         source_meta=source_meta,
-        requested_sources={"axdata", "eltdx", "kph", "kpl"},
+        requested_sources={"axdata", "eltdx"},
     )
 
     assert shortline_sample is not None
@@ -299,11 +213,10 @@ def test_shared_effective_trade_date_is_used_when_capture_date_is_newer(tmp_path
     assert passive["status"] == "compared"
     assert passive["matched_trade_date"] == "2026-10-13"
     assert passive["paired_stocks"] == 20
-    assert validation._kph_capture_sample(output_dir, "2026-10-14") is None
     state = json.loads(state_path.read_text(encoding="utf-8"))
     samples = state["capture_endpoint_identities"]["stock_shortline_indicators_tdx"]["samples"]
     assert [sample["date"] for sample in samples] == ["2026-10-13"]
-    assert summaries["kph_limit_up_history"]["matched_data_dates"] == 0
+    assert set(summaries) == {"stock_shortline_indicators_tdx"}
 
 
 def test_partial_source_pair_updates_passive_evidence_without_active_probe(tmp_path, monkeypatch):
@@ -377,10 +290,9 @@ def test_partial_capture_rate_limit_blocks_only_the_route_that_ran(tmp_path, mon
 
     assert summaries["stock_shortline_indicators_tdx"]["status"] == ("blocked_until_manual_review")
     assert summaries["stock_shortline_indicators_tdx"]["reason"] == ("rate_limit_or_ban_observed")
-    assert summaries["kph_limit_up_history"]["status"] == "observing"
     plan = validation.get_axdata_capture_identity_plan("2026-10-14")
     assert plan["endpoints"]["stock_shortline_indicators_tdx"]["action"] == "skip"
-    assert plan["endpoints"]["kph_limit_up_history"]["action"] == "collect"
+    assert set(plan["endpoints"]) == {"stock_shortline_indicators_tdx"}
 
 
 def test_rate_limit_block_survives_contract_change_and_keeps_prior_collision_exit(
@@ -424,8 +336,8 @@ def test_partial_capture_does_not_reopen_unselected_endpoint_on_contract_change(
 ):
     state_path, _ = _confirm_both_routes(tmp_path, monkeypatch)
     state = json.loads(state_path.read_text(encoding="utf-8"))
-    unselected = state["capture_endpoint_identities"]["kph_limit_up_history"]
-    unselected["contract_fingerprint"] = "stale-contract"
+    legacy_identity = {"status": "observing", "contract_fingerprint": "stale-contract"}
+    state["capture_endpoint_identities"]["kph_limit_up_history"] = legacy_identity
     state_path.write_text(json.dumps(state), encoding="utf-8")
 
     output_dir = tmp_path / "20261012"
@@ -438,9 +350,10 @@ def test_partial_capture_does_not_reopen_unselected_endpoint_on_contract_change(
     )
 
     updated = json.loads(state_path.read_text(encoding="utf-8"))
-    unselected_after = updated["capture_endpoint_identities"]["kph_limit_up_history"]
-    assert unselected_after["contract_fingerprint"] == "stale-contract"
-    assert unselected_after["status"] == "observing"
+    assert updated["capture_endpoint_identities"]["kph_limit_up_history"] == legacy_identity
+    assert set(validation.get_axdata_capture_identity_plan("2026-10-13")["endpoints"]) == {
+        "stock_shortline_indicators_tdx"
+    }
 
 
 def _write_redundant_skip_snapshot(
@@ -541,4 +454,4 @@ def test_twenty_reference_only_dates_reopen_redundant_routes_for_recheck(tmp_pat
     plan = validation.get_axdata_capture_identity_plan(current.isoformat())
     assert all(item["action"] == "collect" for item in plan["endpoints"].values())
     assert plan["endpoints"]["stock_shortline_indicators_tdx"]["identity"]["status"] == "rechecking"
-    assert plan["endpoints"]["kph_limit_up_history"]["identity"]["status"] == "observing"
+    assert set(plan["endpoints"]) == {"stock_shortline_indicators_tdx"}

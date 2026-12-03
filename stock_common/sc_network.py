@@ -335,6 +335,10 @@ _EM_COOLDOWN_MULTIPLIER = 3
 _EM_COOLDOWN_MAX = 20 * 3600
 _EM_COOLDOWN_ESCALATION_WINDOW = 24 * 3600
 _EM_DISCONNECT_CONFIRMATION_WINDOW = 10 * 60
+# A peer-close has no HTTP status and may come from the upstream or the local
+# route. Independent endpoint failures justify a short shared pause, not a
+# long escalating ban window. Explicit HTTP 429 keeps its separate backoff.
+_EM_REMOTE_DISCONNECT_FAMILY_MAX = _EM_COOLDOWN_BASE
 
 
 def _em_now() -> float:
@@ -449,12 +453,21 @@ def _read_banned_file_unlocked() -> Dict[str, Dict[str, Any]]:
                 "last_incident": float(last_incident_number),
                 "reason": reason,
             }
-            # Older versions treated one peer-closed connection as a confirmed
-            # family-wide ban. That observation has no HTTP status and cannot
-            # distinguish throttling from a transient upstream close. Preserve a
-            # short compatibility pause, then allow the new endpoint-scoped policy
-            # to gather another independent signal.
-            if scope == "eastmoney_push2" and reason == "remote_disconnect":
+            # Older versions used the HTTP-429 exponential window for confirmed
+            # cross-endpoint peer-closes. A peer-close has no status and cannot
+            # distinguish throttling from a transient upstream/local-route close;
+            # cap old shared states at the new bounded disconnect window.
+            if scope == "eastmoney_push2" and reason == "repeated_remote_disconnect":
+                last_disconnect = float(last_incident_number)
+                bounded_until = last_disconnect + _EM_REMOTE_DISCONNECT_FAMILY_MAX
+                migrated_until = min(float(until_number), bounded_until)
+                if migrated_until != float(until_number) or entry["level"] != 1:
+                    entry["until"] = migrated_until
+                    entry["level"] = 1
+                    migrated = True
+            # Older versions treated one peer-close as a confirmed family-wide
+            # ban. Preserve only a short compatibility pause for that weak signal.
+            elif scope == "eastmoney_push2" and reason == "remote_disconnect":
                 entry["until"] = min(float(until_number), now + _EM_COOLDOWN_BASE)
                 entry["level"] = 1
                 entry["last_incident"] = 0.0
@@ -575,15 +588,29 @@ def _mark_em_banned(
                         _write_banned_file_unlocked(data)
             else:
                 last_incident = float(previous["last_incident"]) if previous else 0.0
-                if escalate and previous and now - last_incident <= _EM_COOLDOWN_ESCALATION_WINDOW:
+                if (
+                    reason != "repeated_remote_disconnect"
+                    and escalate
+                    and previous
+                    and previous.get("reason") == reason
+                    and now - last_incident <= _EM_COOLDOWN_ESCALATION_WINDOW
+                ):
                     level = int(previous["level"]) + 1
                 duration = float(_EM_COOLDOWN_BASE)
+                multiplier = (
+                    1 if reason == "repeated_remote_disconnect" else _EM_COOLDOWN_MULTIPLIER
+                )
+                max_duration = (
+                    _EM_REMOTE_DISCONNECT_FAMILY_MAX
+                    if reason == "repeated_remote_disconnect"
+                    else _EM_COOLDOWN_MAX
+                )
                 for _ in range(level - 1):
                     duration = min(
-                        duration * _EM_COOLDOWN_MULTIPLIER,
-                        _EM_COOLDOWN_MAX,
+                        duration * multiplier,
+                        max_duration,
                     )
-                    if duration >= _EM_COOLDOWN_MAX:
+                    if duration >= max_duration:
                         break
                 if retry_after_seconds is not None:
                     # Honor the server hint when present; otherwise use staged local backoff.
@@ -654,6 +681,7 @@ def _record_em_disconnect(ft_domain: str) -> None:
             endpoint_scope,
             reason="repeated_remote_disconnect",
             shared_push2=True,
+            escalate=False,
         )
 
 
@@ -1719,6 +1747,17 @@ def _do_request(
                     verify=verify,
                     proxies=cast(Dict[str, str], _no_proxy),
                     stream=stream,
+                )
+            elif method == "HEAD":
+                r = _HTTP_SESSION.head(
+                    url,
+                    params=params,
+                    headers=_req_headers,
+                    timeout=timeout,
+                    verify=verify,
+                    proxies=cast(Dict[str, str], _no_proxy),
+                    stream=stream,
+                    allow_redirects=True,
                 )
             else:
                 _record_request_failure(

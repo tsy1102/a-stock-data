@@ -4,10 +4,12 @@
 > 目标：先用可追溯证据确认 AxData 接口、项目采集路径和主字典字段的真实对应关系，再决定字典去重、补缺及采集逻辑调整。
 > 执行边界：本计划阶段不改生产采集逻辑，不把字段名相同直接当作语义相同，也不把 AxData 的接口目录当作已启用采集器目录。
 
+> **实施状态（2026-12-03）：**已新增独立的每日参考采样器 [`scripts/reference_repository_capture.py`](../scripts/reference_repository_capture.py)。完整默认采集会逐项采样固定交叉表中的 257 个 AxData 接口；A 股逐股接口覆盖当前 20 股池，市场范围和动态参数接口按其契约采样；非 A 股资产标为不适用，实时流不请求。所有源通过项目限流策略串行采集，结果单独压缩归档并进入碰撞报告的参考证据摘要；这不是生产采集器，也不形成字段裁决或来源替代结论。旧计划中的静态映射和历史样本仍作为当时证据保留。
+
 ## 一、现状与已取得的实测证据
 
 - 项目依赖固定为 `axdata==0.1.4`。核对到的 AxData 上游 main 最新提交为 [`f8ce3cee9897`](https://github.com/electkismet/AxData/commit/f8ce3cee989717d79c7ad8f73b42f93c6dbd87e8)。上游清单定义 256 个 `source_request` 接口，另有 1 个 WebSocket 实时流；接口目录、可请求能力和实际采集器是不同层次。详见 [AxData 接口资产清单](https://github.com/electkismet/AxData/blob/f8ce3cee989717d79c7ad8f73b42f93c6dbd87e8/docs/data-interface-inventory.md)。
-- 项目生产代码目前明确直接调用 AxData 的接口只有 `stock_shortline_indicators_tdx`。这不表示 AxData 的其他接口都被项目源完整替代；要逐项查实际端点、项目调用函数和字段口径。
+- 项目生产数据路径明确直接调用 AxData 的接口只有 `stock_shortline_indicators_tdx`；新参考采样器会在完整默认采集中直接调用交叉表中全部适用接口，但不参与报告数据生产。两者必须区分，不能把参考采样当作生产接口已启用或替代关系已成立。
 - [AxData 接口交叉映射表](axdata_interface_crosswalk.md) 与 [逐字段 JSON](axdata_interface_crosswalk.json) 已列出 257 项、目录字段和基于字段名的候选交集。该表是核验索引，不是语义等价结论。
 - 午间完成一次单股票实时样本：2026-10-09 12:35:28（AxData）和 12:35:33（项目），代码 `000001`。AxData 的 `stock_realtime_snapshot_tdx` 返回 41 个字段，项目 `core.tdx_client.tdx_get_quote_full` 返回 25 个字段。
 - 该样本 4 个顶层同名字段为 `open`、`high`、`low`、`change_pct`；前三个值完全相同，`change_pct` 分别为 `-0.764007` 与 `-0.7640067911714759`，差异符合 AxData 保留 6 位小数的结果。另有可检验的别名/换算候选：`last_price` ↔ `price`、`pre_close` ↔ `last_close`、`change` ↔ `change_amt`、`ask1_price` ↔ `ask1`、`bid1_price` ↔ `bid1`；`amount` 与 `amount_wan` 相差 10,000 倍；`volume` 等于项目 `b_vol + s_vol`，且 `inside_volume` / `outside_volume` 分别与 `s_vol` / `b_vol` 数值相等。
@@ -27,7 +29,7 @@
 | CNINFO | 32 | 0 | 485 | `巨潮(cninfo)`；`collect_cninfo` | 公告、公司资料等按接口、字段、报告期/公告日逐项对照 |
 | Eastmoney | 13 | 0 | 199 | `东财-push2(stock/get)`、`东财-资金流(em_fund_flow)`、`东财-ulist239(np/get)`、`东财-push2ex`、`东财-datacenter(英文键)`、`东财-slist`、`东财-clist`、`东财-em_kline_f61`、`东财-热榜(em_hot)`、`reports`，以及历史登记 `东财-push2_full`；候选路径见各 `collect_*` | `push2_full` 已不在当前日常采集器中；`slist/clist` 已在 V17.2.13 接入真实 producer（当前代码与注释均确认）。清单里的候选函数名不能替代实际 wiring 检查；push2 的已知封禁状态单独处理 |
 | Exchange | 3 | 0 | 40 | `沪深交易所`；候选 `collect_exchange` | 核实当前是否实际接线、接口权限、公开数据日期与字段范围 |
-| KPH | 9 | 0 | 133 | 无独立同族字典源；仅有未确认的 `market_sources` 聚合候选 | KPH 不等于项目 `开盘啦(kpl)`；不得仅凭名称相似或聚合字段命中宣称替代 |
+| KPH | 9 | 0 | 133 | `开盘红(kph)` 精确路径；历史 AxData/Levistock 路线按来源族拆开核验 | KPH 与 KPL 是不同来源；只审查 KPH 内已确认路线，不与 KPL 配对 |
 | Sina | 60 | 0 | 683 | `新浪(hq.sinajs)`、`新浪(扩展API)`；`collect_sina`、`collect_research_sina` | 按 API/端点和返回路径拆分行情、研报及其他功能，不把同厂接口视作同一字段 |
 | TDX | 90 | 1 | 1,149（其中流接口 9） | `TDX(双命名源)`、`TDX-eltdx(适配层)`、`ZHB-tdxstat`、`ZHB-tdxstat2`、`ZHB-tipinfo`；`collect_tdx`、`collect_eltdx`、`collect_tdx_f10`、`collect_tdx_f10_more`、`collect_zhb`、`collect_axdata` | 只有 `stock_shortline_indicators_tdx` 是当前明确的 AxData 调用；逐一核实其余 TDX 请求接口及 1 个流接口，区分在线 TDX、ELTDX 适配和本地 ZHB 缓存 |
 | TDX Ext | 31 | 0 | 474 | 当前没有同族主字典源或直接采集器；`collect_etf` 仅为相关候选 | 逐项判断能否映射 ETF 现有字段；没有真实路由时明确记为未接入，不能把相关函数当成已覆盖 |
@@ -195,6 +197,6 @@
 
 ### 每日被动对照与待审队列
 
-- AxData 短线与 ELTDX 的已有 raw 按双方相同的有效 `stats_date` 对照，并取不晚于最近已完成交易日的最新共同日期；KPH 历史涨停与 KPL 明细仅在两端 `trade_date` 相同、为有效交易日且不晚于最近已完成交易日时，按已记录的六组字段映射统计逐值一致/差异/缺失。被动比较均为零新增请求；身份样本仅在对应源对本次被选中且均采集成功时累计。
+- 当前被动对照只保留 AxData 短线与 ELTDX：两条路径均登记为通达信提供方，按相同且有效的 `stats_date` 对齐，用于审查通达信内部路线覆盖与值差异，不据此认定未知字段语义。KPH（开盘红）与 KPL（开盘啦）分属不同产品和来源族，禁止在每日验证、碰撞候选或接口替代审计中互相配对；旧证据只保留在历史归档，不进入当前汇总。被动比较不增加请求。
 - 每日证据携带当前机器交叉表中的接口数、字段出现项数和 E3 以下字段数。尚未核准请求参数、底层源族、日期语义或限流方法的候选保留静态待审状态，不由自动队列盲目调用。
 - 证据写入被 Git 忽略的每日采集目录，本机轮换状态在被忽略的 `.tmp/` 中。后续汇总仍应以原始 AxData 交叉表、每日证据和完整交易日 raw 为依据；不以一次样本自动修改主字典。

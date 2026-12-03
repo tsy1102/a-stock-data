@@ -184,6 +184,33 @@ def runtime_family(alias: str, lineage: dict[str, Any]) -> str | None:
     return family if isinstance(family, str) and family else None
 
 
+def collision_pair_scope(
+    left_alias: str,
+    right_alias: str,
+    lineage: dict[str, Any],
+    *,
+    contract_anchor: bool = False,
+) -> str:
+    """Classify whether a field pair is in the same-provider collision scope.
+
+    Ordinary semantic candidates are not formed across providers. Within a
+    confirmed provider family, only an explicitly adjudicated contract anchor
+    may take part in numeric field cracking. Exact-path parity between runtime
+    clients is handled by the separate source-relation review. A contract
+    anchor may also compare within its own runtime identity when provider
+    lineage is not confirmed.
+    """
+    left_family = runtime_family(left_alias, lineage)
+    right_family = runtime_family(right_alias, lineage)
+    if left_family and right_family:
+        if left_family != right_family:
+            return "different_provider_family"
+        return "same_provider_contract" if contract_anchor else "same_provider_non_contract"
+    if contract_anchor and left_alias == right_alias:
+        return "same_runtime_contract"
+    return "unconfirmed_provider"
+
+
 def source_aliases(source: str, lineage: dict[str, Any]) -> list[str]:
     record = lineage.get("sources", {}).get(source, {})
     if not record.get("anchor_eligible"):

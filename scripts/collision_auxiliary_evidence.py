@@ -8,6 +8,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
+PASSIVE_EVIDENCE_LANES = ("axdata_shortline_vs_eltdx",)
+ACTIVE_ENDPOINT_IDENTITIES = {"stock_shortline_indicators_tdx"}
+
 
 def _read_json(path: Path) -> tuple[dict[str, Any] | None, str | None]:
     try:
@@ -37,7 +40,7 @@ def _nonnegative_int(value: Any) -> int | None:
 
 def _counter_fields(passive: dict[str, Any]) -> dict[str, dict[str, int]]:
     totals: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
-    for lane in ("axdata_shortline_vs_eltdx", "kph_limit_up_history_vs_kpl_detail"):
+    for lane in PASSIVE_EVIDENCE_LANES:
         result = passive.get(lane)
         if not isinstance(result, dict):
             continue
@@ -58,7 +61,7 @@ def _passive_lane_summary(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict):
         return {"status": "unavailable"}
     result: dict[str, Any] = {"status": value.get("status", "unknown")}
-    for key in ("paired_stocks", "kph_rows", "kpl_rows", "target_trade_date"):
+    for key in ("paired_stocks", "matched_trade_date"):
         if value.get(key) is not None:
             result[key] = value[key]
     field_comparisons = value.get("field_comparisons")
@@ -158,6 +161,8 @@ def _axdata_record(
     endpoint_identities = {}
     if isinstance(raw_endpoint_identities, dict):
         for interface_id, identity_record in raw_endpoint_identities.items():
+            if interface_id not in ACTIVE_ENDPOINT_IDENTITIES:
+                continue
             if not isinstance(identity_record, dict):
                 continue
             endpoint_identities[str(interface_id)] = {
@@ -208,7 +213,7 @@ def _axdata_record(
         },
         "passive_evidence": {
             lane: _passive_lane_summary(passive.get(lane))
-            for lane in ("axdata_shortline_vs_eltdx", "kph_limit_up_history_vs_kpl_detail")
+            for lane in PASSIVE_EVIDENCE_LANES
             if isinstance(passive.get(lane), dict)
         },
         "endpoint_identities": endpoint_identities,
@@ -225,8 +230,9 @@ def _axdata_record(
             int(request_count > 0),
             sum(
                 1
-                for lane in passive.values()
-                if isinstance(lane, dict) and lane.get("status") not in {None, "not_run"}
+                for lane in PASSIVE_EVIDENCE_LANES
+                if isinstance(passive.get(lane), dict)
+                and passive[lane].get("status") not in {None, "not_run"}
             ),
             evaluated_at,
             folder.name,
@@ -266,6 +272,102 @@ def _ftshare_record(folder: Any, allowed_dates: set[str]) -> dict[str, Any] | No
         "status": result.get("status", "unknown"),
         "endpoint_status_counts": dict(Counter(endpoint_statuses.values())),
         "endpoint_statuses": endpoint_statuses,
+    }
+
+
+def _reference_repository_capture_record(
+    folder: Any, allowed_dates: set[str], diagnostics: list[str]
+) -> dict[str, Any] | None:
+    folder_path = Path(folder.path)
+    summary_path = folder_path / "reference_repository_capture_summary.json"
+    meta = folder.meta if isinstance(folder.meta, dict) else {}
+    summary = None
+    if summary_path.is_file():
+        summary, error = _read_json(summary_path)
+        if error:
+            diagnostics.append(f"{folder.name}/reference_repository_capture_summary.json: {error}")
+    if summary is None:
+        candidate = meta.get("reference_repository_capture")
+        if isinstance(candidate, dict):
+            summary = candidate
+    if not isinstance(summary, dict):
+        return None
+    data_date = _date_key(summary.get("data_date"))
+    if data_date is None:
+        diagnostics.append(f"{folder.name}: reference repository capture lacks data_date")
+        return None
+    if data_date not in allowed_dates:
+        return None
+    interfaces = summary.get("interfaces")
+    interfaces = interfaces if isinstance(interfaces, list) else []
+    efinance_routes = summary.get("efinance_routes")
+    efinance_routes = efinance_routes if isinstance(efinance_routes, list) else []
+    interface_statuses = Counter(
+        str(item.get("status", "unknown")) for item in interfaces if isinstance(item, dict)
+    )
+    efinance_statuses = Counter(
+        str(item.get("status", "unknown")) for item in efinance_routes if isinstance(item, dict)
+    )
+    interface_samples = [
+        {
+            key: item.get(key)
+            for key in (
+                "interface_id",
+                "source_code",
+                "scope",
+                "status",
+                "target_stock_count",
+                "planned_request_count",
+                "successful_request_count",
+                "sampled_codes",
+                "missing_parameter_counts",
+            )
+            if item.get(key) is not None
+        }
+        for item in interfaces
+        if isinstance(item, dict)
+    ]
+    efinance_samples = [
+        {
+            key: item.get(key)
+            for key in (
+                "function",
+                "endpoint",
+                "status",
+                "sample_count",
+                "successful_sample_count",
+                "target_stock_count",
+                "successful_stock_request_count",
+                "matched_stock_count",
+                "matched_codes",
+                "missing_request_codes",
+            )
+            if item.get(key) is not None
+        }
+        for item in efinance_routes
+        if isinstance(item, dict)
+    ]
+    return {
+        "data_date": data_date,
+        "capture_folder": folder.name,
+        "market_phase": summary.get("market_phase"),
+        "status": summary.get("status", "unknown"),
+        "captured_at": summary.get("captured_at"),
+        "axdata_interface_count": summary.get("interface_count", len(interfaces)),
+        "axdata_interface_status_counts": dict(sorted(interface_statuses.items())),
+        "axdata_interface_samples": interface_samples,
+        "efinance_route_count": summary.get("efinance_route_count", len(efinance_routes)),
+        "efinance_route_status_counts": dict(sorted(efinance_statuses.items())),
+        "efinance_route_samples": efinance_samples,
+        "gateway_observed_call_count": summary.get("gateway_observed_call_count"),
+        "request_count_scope": summary.get("request_count_scope"),
+        "artifact_file": summary_path.name if summary_path.is_file() else None,
+        "_rank": (
+            int(summary.get("status") == "complete"),
+            sum(interface_statuses.values()) + sum(efinance_statuses.values()),
+            str(summary.get("captured_at") or ""),
+            folder.name,
+        ),
     }
 
 
@@ -310,10 +412,14 @@ def build_daily_aggregate_evidence(
     diagnostics: list[str] = []
     axdata_raw = []
     ftshare_raw = []
+    reference_capture_raw = []
     for folder in folders:
         axdata = _axdata_record(folder, allowed_dates, diagnostics)
         if axdata is not None:
             axdata_raw.append(axdata)
+        reference_capture = _reference_repository_capture_record(folder, allowed_dates, diagnostics)
+        if reference_capture is not None:
+            reference_capture_raw.append(reference_capture)
         if include_retired_sources:
             ftshare = _ftshare_record(folder, allowed_dates)
             if ftshare is not None:
@@ -323,6 +429,10 @@ def build_daily_aggregate_evidence(
     ftshare_records, ftshare_duplicates = _select_per_date(
         ftshare_raw,
         ranking_key="capture_date",
+    )
+    reference_capture_records, reference_capture_duplicates = _select_per_date(
+        reference_capture_raw,
+        ranking_key="_rank",
     )
     passive_totals = _aggregate_field_totals(axdata_records)
     for record in axdata_records:
@@ -357,8 +467,9 @@ def build_daily_aggregate_evidence(
         "schema_version": 1,
         "policy": (
             "Read-only evidence; AxData aggregate/framework records are not independent field "
-            "anchors and do not promote dictionary status. Retired FTShare records are included "
-            "only for explicitly selected historical research."
+            "anchors and do not promote dictionary status. Only the TDX shortline versus ELTDX "
+            "route audit is retained; cross-provider KPH/KPL comparisons are excluded. Retired "
+            "FTShare records are included only for explicitly selected historical research."
         ),
         "axdata": {
             "status": "observed" if axdata_records else "no_daily_evidence",
@@ -376,6 +487,13 @@ def build_daily_aggregate_evidence(
             "queue": latest_queue,
             "passive_field_comparison_totals": passive_totals,
             "daily_records": axdata_records,
+        },
+        "reference_repository_capture": {
+            "status": "observed" if reference_capture_records else "no_daily_capture",
+            "data_date_count": len(reference_capture_records),
+            "duplicate_capture_records_deduplicated": reference_capture_duplicates,
+            "evidence_role": "exploratory_route_sampling_only; no collision or adjudication use",
+            "daily_records": reference_capture_records,
         },
         "diagnostics": diagnostics[:100],
     }
@@ -436,14 +554,13 @@ def append_daily_aggregate_report(report_md: str, evidence: dict[str, Any]) -> s
     lines.extend(
         [
             "",
-            "| 数据日 | 轮验状态 | 探针状态 / 请求数 | 来源身份状态 | 短线配对 | KPH/KPL 配对 | 证据文件 |",
-            "|:--|:--|:--|:--|--:|--:|:--|",
+            "| 数据日 | 轮验状态 | 探针状态 / 请求数 | 来源身份状态 | 短线配对 | 证据文件 |",
+            "|:--|:--|:--|:--|--:|:--|",
         ]
     )
     for item in daily_axdata:
         passive = item.get("passive_evidence") or {}
         shortline = passive.get("axdata_shortline_vs_eltdx") or {}
-        kph_kpl = passive.get("kph_limit_up_history_vs_kpl_detail") or {}
         probe = item.get("probe") or {}
         raw_identity = probe.get("source_identity")
         identity = raw_identity if isinstance(raw_identity, dict) else {}
@@ -469,18 +586,48 @@ def append_daily_aggregate_report(report_md: str, evidence: dict[str, Any]) -> s
             f"{probe.get('status', '未请求')} / {probe.get('request_count', 0)} "
             f"(字段相同/不同 {probe.get('equal_fields', '—')}/{probe.get('different_fields', '—')}) | "
             f"{_cell(identity_status)} | {shortline.get('paired_stocks', '—')} | "
-            f"{kph_kpl.get('paired_stocks', '—')} | "
             f"{item.get('artifact_kind', 'meta_summary')} |"
         )
     if not daily_axdata:
-        lines.append("| — | 当前窗口没有 AxData 日轮验证据 | — | — | — | — | — |")
+        lines.append("| — | 当前窗口没有 AxData 日轮验证据 | — | — | — | — |")
+    lines.append("")
+    raw_reference = evidence.get("reference_repository_capture")
+    reference_capture = raw_reference if isinstance(raw_reference, dict) else {}
+    daily_reference = reference_capture.get("daily_records")
+    daily_reference = daily_reference if isinstance(daily_reference, list) else []
+    lines.extend(
+        [
+            "### AxData 与 efinance 全接口参考采样",
+            "",
+            "> 逐接口响应保存在各采集日的 `reference_repository_capture.jsonl.gz`；以下只汇总采样完整度。此证据层不创建跨源碰撞、不确认字段语义，也不改变主字典或日常采集开关。",
+            "",
+            "| 数据日 | 阶段 | 总状态 | AxData 接口状态 | efinance 路由状态 | 网关可观测调用 | 摘要文件 |",
+            "|:--|:--|:--|:--|:--|--:|:--|",
+        ]
+    )
+    for item in daily_reference:
+        ax_counts = item.get("axdata_interface_status_counts") or {}
+        ef_counts = item.get("efinance_route_status_counts") or {}
+        ax_text = ", ".join(f"{key}: {value}" for key, value in sorted(ax_counts.items())) or "—"
+        ef_text = ", ".join(f"{key}: {value}" for key, value in sorted(ef_counts.items())) or "—"
+        lines.append(
+            f"| {item.get('data_date')} | {_cell(item.get('market_phase'))} | "
+            f"{_cell(item.get('status'))} | {item.get('axdata_interface_count', 0)} / {_cell(ax_text)} | "
+            f"{item.get('efinance_route_count', 0)} / {_cell(ef_text)} | "
+            f"{_cell(item.get('gateway_observed_call_count'))} | "
+            f"`{_cell(item.get('artifact_file'))}` |"
+        )
+    if not daily_reference:
+        lines.append("| — | — | 当前窗口没有全接口参考采样摘要 | — | — | — | — |")
     lines.append("")
     raw_passive_totals = axdata.get("passive_field_comparison_totals")
     passive_totals = raw_passive_totals if isinstance(raw_passive_totals, dict) else {}
     differing_fields = [
         (key, counts)
         for key, counts in passive_totals.items()
-        if isinstance(counts, dict) and counts.get("different", 0)
+        if key.startswith(tuple(f"{lane}:" for lane in PASSIVE_EVIDENCE_LANES))
+        and isinstance(counts, dict)
+        and counts.get("different", 0)
     ]
     if differing_fields:
         lines.append("被动逐字段比较中的差异计数（跨本窗口唯一数据日累加，不含原始值）：")

@@ -30,6 +30,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 STATE_PATH = PROJECT_ROOT / ".tmp" / "axdata_daily_validation_state.json"
 _STATIC_QUEUE_CACHE: Optional[dict[str, Any]] = None
 EVIDENCE_FILENAME = "axdata_validation.json"
+PRESERVED_PASSIVE_EVIDENCE_LANES = {"axdata_shortline_vs_eltdx"}
 JSON_REPLACE_MAX_ATTEMPTS = 3
 JSON_REPLACE_RETRY_DELAY_SECONDS = 0.05
 ACTIVE_INTERFACE = "tencent_realtime_snapshot"
@@ -69,14 +70,6 @@ IDENTITY_INFORMATION_FIELDS = frozenset(TENCENT_RAW_INDEXES) - {
 }
 IDENTITY_REDUNDANT_STATUSES = {"partially_redundant", "operationally_redundant"}
 SHORTLINE_META_FIELDS = {"stats_date", "trade_date", "as_of_date", "exchange"}
-KPH_KPL_FIELD_PAIRS = {
-    "limit_time": "zt_time",
-    "seal_amount": "seal_amount",
-    "seal_money": "max_seal",
-    "net_inflow": "main_inflow",
-    "turnover": "amount",
-    "turnover_rate": "turnover_real",
-}
 CAPTURE_SHORTLINE_META_FIELDS = SHORTLINE_META_FIELDS | {
     "code",
     "symbol",
@@ -99,19 +92,6 @@ CAPTURE_ENDPOINTS: dict[str, dict[str, Any]] = {
             "adapter": "stock_common.get_shortline_indicators_result",
             "reference_path": "eltdx.stocks.*.shortline",
             "meta_fields": sorted(SHORTLINE_META_FIELDS),
-        },
-    },
-    "kph_limit_up_history": {
-        "source": "kph",
-        # KPH (开盘红) and KPL (开盘啦) are separate products and API sources.
-        # KPL is only a passive field-comparison reference; it never suppresses KPH capture.
-        "reference_source": "kpl",
-        "source_aliases": ["kph"],
-        "allow_redundancy_suppression": False,
-        "contract": {
-            "adapter": "stock_common.sc_datasource.get_kph_limit_up_history",
-            "reference_path": "kpl.stocks.*",
-            "field_pairs": KPH_KPL_FIELD_PAIRS,
         },
     },
 }
@@ -397,15 +377,6 @@ def get_axdata_capture_identity_plan(
         if status == "blocked_until_manual_review":
             action, reason = "skip", "blocked_until_manual_review"
             identity_validation_action = "blocked"
-        elif not endpoint.get("allow_redundancy_suppression", True):
-            if status in {"operationally_redundant", "rechecking", "partially_redundant"}:
-                identity["status"] = "observing"
-                identity["reason"] = "independent_provider_routes_must_remain_active"
-                identity["eligible_data_dates_since_probe"] = 0
-                identity.pop("status_before_recheck", None)
-                changed = True
-            action, reason = "collect", "independent_provider_comparison_only"
-            identity_validation_action = "sample"
         elif status == "operationally_redundant":
             if force_reprobe or (
                 _capture_identity_days_since_probe(identity) >= CAPTURE_IDENTITY_RECHECK_DATES
@@ -433,7 +404,6 @@ def get_axdata_capture_identity_plan(
             "identity_validation_action": identity_validation_action,
             "source": endpoint["source"],
             "reference_source": endpoint["reference_source"],
-            "allow_redundancy_suppression": endpoint.get("allow_redundancy_suppression", True),
             "reason": reason,
             "identity": _capture_identity_summary(identity),
         }
@@ -449,8 +419,6 @@ def get_axdata_collision_suppressions() -> dict[str, dict[str, Any]]:
         return {}
     suppressions: dict[str, dict[str, Any]] = {}
     for interface_id, endpoint in CAPTURE_ENDPOINTS.items():
-        if not endpoint.get("allow_redundancy_suppression", True):
-            continue
         identities = state.get("capture_endpoint_identities")
         identity = identities.get(interface_id) if isinstance(identities, dict) else None
         if not isinstance(identity, dict):
@@ -573,85 +541,6 @@ def _shortline_capture_sample(out_dir: Path, latest_allowed_date: str) -> Option
     }
 
 
-def _kph_capture_sample(out_dir: Path, latest_allowed_date: str) -> Optional[dict[str, Any]]:
-    kph = _read_json(out_dir / "raw_kph.json") or {}
-    kpl = _read_json(out_dir / "raw_kpl.json") or {}
-    kph_date = _date_key(kph.get("trade_date"))
-    kpl_date = _date_key(kpl.get("trade_date"))
-    cutoff = _date_key(latest_allowed_date) or latest_allowed_date
-    kph_stocks = kph.get("stocks")
-    kpl_stocks = kpl.get("stocks")
-    if (
-        not kph_date
-        or kph_date != kpl_date
-        or kph_date > cutoff
-        or not _is_trading_date(kph_date)
-        or not isinstance(kph_stocks, dict)
-        or not isinstance(kpl_stocks, dict)
-    ):
-        return None
-    paired_codes = sorted(
-        code
-        for code in set(kph_stocks) & set(kpl_stocks)
-        if isinstance(kph_stocks[code], dict) and isinstance(kpl_stocks[code], dict)
-    )
-    if not paired_codes:
-        return None
-    ax_fields = {field for row in kph_stocks.values() if isinstance(row, dict) for field in row}
-    field_pairs = {}
-    for ax_field, reference_field in KPH_KPL_FIELD_PAIRS.items():
-        equal = different = missing = 0
-        for code in paired_codes:
-            left = kph_stocks[code].get(ax_field)
-            right = kpl_stocks[code].get(reference_field)
-            if left is None or right is None:
-                missing += 1
-            elif _value_equal(left, right):
-                equal += 1
-            else:
-                different += 1
-        field_pairs[ax_field] = {"equal": equal, "different": different, "missing": missing}
-
-    confirmed_fields = sorted(
-        field
-        for field, counts in field_pairs.items()
-        if counts["equal"] >= CAPTURE_IDENTITY_MIN_SYMBOLS_PER_DATE
-        and counts["different"] == 0
-        and counts["missing"] == 0
-    )
-    unresolved_fields = sorted(ax_fields - set(confirmed_fields))
-    different_fields = sorted(field for field, counts in field_pairs.items() if counts["different"])
-    valid = (
-        len(paired_codes) >= CAPTURE_IDENTITY_MIN_SYMBOLS_PER_DATE
-        and len(confirmed_fields) >= CAPTURE_IDENTITY_MIN_FIELDS
-        and not unresolved_fields
-    )
-    reason = (
-        "exact_full_route_match"
-        if valid
-        else (
-            "field_value_mismatch"
-            if different_fields
-            else (
-                "unmapped_or_incomplete_axdata_fields"
-                if unresolved_fields
-                else "insufficient_matched_symbols_or_fields"
-            )
-        )
-    )
-    return {
-        "date": kph_date,
-        "latest_allowed_data_date": cutoff,
-        "schema_fingerprint": _schema_fingerprint(ax_fields),
-        "matched_symbols": len(paired_codes),
-        "confirmed_fields": confirmed_fields,
-        "unresolved_fields": unresolved_fields,
-        "different_fields": different_fields,
-        "qualifies": valid,
-        "reason": reason,
-    }
-
-
 def _finish_capture_identity(identity: dict[str, Any], samples: list[dict[str, Any]]) -> None:
     was_rechecking = identity.get("status") == "rechecking" or bool(
         identity.get("status_before_recheck")
@@ -669,10 +558,7 @@ def _finish_capture_identity(identity: dict[str, Any], samples: list[dict[str, A
         identity["status"] = "observing"
         identity["reason"] = "samples_do_not_cover_full_axdata_schema"
         return
-    interface_id = identity.get("interface_id")
-    endpoint = CAPTURE_ENDPOINTS.get(interface_id) if isinstance(interface_id, str) else None
-    may_suppress = endpoint.get("allow_redundancy_suppression", True) if endpoint else True
-    identity["status"] = "operationally_redundant" if may_suppress else "observing"
+    identity["status"] = "operationally_redundant"
     if was_rechecking:
         identity.setdefault("initial_evidence_dates", identity.get("evidence_dates", []))
         identity["samples"] = samples[-CAPTURE_IDENTITY_MIN_DATES:]
@@ -682,12 +568,9 @@ def _finish_capture_identity(identity: dict[str, Any], samples: list[dict[str, A
     identity["last_probe_data_date"] = evidence_dates[-1]
     identity["last_counted_data_date"] = evidence_dates[-1]
     identity["eligible_data_dates_since_probe"] = 0
-    if may_suppress:
-        identity["reason"] = (
-            "scheduled_recheck_matched" if was_rechecking else "minimum_exact_samples_matched"
-        )
-    else:
-        identity["reason"] = "field_values_match_but_independent_provider_routes_remain_active"
+    identity["reason"] = (
+        "scheduled_recheck_matched" if was_rechecking else "minimum_exact_samples_matched"
+    )
     identity.pop("status_before_recheck", None)
     identity["recheck_samples"] = []
 
@@ -830,11 +713,7 @@ def update_axdata_capture_identities(
             continue
         if reference_date != target_date:
             continue
-        sample = (
-            _shortline_capture_sample(output_dir, target_date)
-            if interface_id == "stock_shortline_indicators_tdx"
-            else _kph_capture_sample(output_dir, target_date)
-        )
+        sample = _shortline_capture_sample(output_dir, target_date)
         previous = json.dumps(identity, ensure_ascii=True, sort_keys=True, default=str)
         _record_capture_identity_sample(identity, sample)
         changed = changed or previous != json.dumps(
@@ -966,80 +845,6 @@ def _shortline_passive_evidence(
         "paired_stocks": len(paired_codes),
         "paired_codes": paired_codes,
         "field_comparisons": field_stats,
-        "requests_added": 0,
-    }
-
-
-def _kph_kpl_passive_evidence(
-    out_dir: Path,
-    latest_allowed_date: str,
-    *,
-    source_meta: Optional[dict[str, Any]] = None,
-    requested_sources: Optional[set[str]] = None,
-    market_phase: Optional[str] = None,
-) -> dict[str, Any]:
-    issue = _passive_capture_issue({"kph", "kpl"}, source_meta, requested_sources, market_phase)
-    if issue:
-        return {"status": "not_run", "reason": issue, "requests_added": 0}
-    kph_payload = _read_json(out_dir / "raw_kph.json") or {}
-    kpl_payload = _read_json(out_dir / "raw_kpl.json") or {}
-    pagination = kph_payload.get("pagination")
-    if not isinstance(pagination, dict) or pagination.get("complete") is not True:
-        return {
-            "status": "sample_incomplete",
-            "reason": "kph_pagination_unconfirmed",
-            "target_trade_date": _date_key(latest_allowed_date) or latest_allowed_date,
-            "kph_trade_date": _date_key(kph_payload.get("trade_date")),
-            "kpl_trade_date": _date_key(kpl_payload.get("trade_date")),
-            "requests_added": 0,
-        }
-    kph_date = _date_key(kph_payload.get("trade_date"))
-    kpl_date = _date_key(kpl_payload.get("trade_date"))
-    cutoff = _date_key(latest_allowed_date) or latest_allowed_date
-    kph_stocks = kph_payload.get("stocks")
-    kpl_stocks = kpl_payload.get("stocks")
-    if (
-        not kph_date
-        or kph_date != kpl_date
-        or kph_date > cutoff
-        or not _is_trading_date(kph_date)
-        or not isinstance(kph_stocks, dict)
-        or not isinstance(kpl_stocks, dict)
-    ):
-        return {
-            "status": "date_or_sample_unavailable",
-            "target_trade_date": cutoff,
-            "kph_trade_date": kph_date,
-            "kpl_trade_date": kpl_date,
-            "requests_added": 0,
-        }
-
-    stats = {field: {"equal": 0, "different": 0, "missing": 0} for field in KPH_KPL_FIELD_PAIRS}
-    paired = sorted(
-        code
-        for code in set(kph_stocks) & set(kpl_stocks)
-        if isinstance(kph_stocks[code], dict) and isinstance(kpl_stocks[code], dict)
-    )
-    for code in paired:
-        kph_row, kpl_row = kph_stocks[code], kpl_stocks[code]
-        for kph_field, kpl_field in KPH_KPL_FIELD_PAIRS.items():
-            left, right = kph_row.get(kph_field), kpl_row.get(kpl_field)
-            if left is None or right is None:
-                stats[kph_field]["missing"] += 1
-            elif _value_equal(left, right):
-                stats[kph_field]["equal"] += 1
-            else:
-                stats[kph_field]["different"] += 1
-    return {
-        "status": "compared",
-        "target_trade_date": cutoff,
-        "matched_trade_date": kph_date,
-        "kph_trade_date": kph_date,
-        "kpl_trade_date": kpl_date,
-        "kph_rows": len(kph_stocks),
-        "kpl_rows": len(kpl_stocks),
-        "paired_stocks": len(paired),
-        "field_comparisons": stats,
         "requests_added": 0,
     }
 
@@ -1839,13 +1644,6 @@ def _base_evidence(
             requested_sources=requested_sources,
             market_phase=market_phase,
         ),
-        "kph_limit_up_history_vs_kpl_detail": _kph_kpl_passive_evidence(
-            output_dir,
-            latest_completed_trade_date,
-            source_meta=source_meta,
-            requested_sources=requested_sources,
-            market_phase=market_phase,
-        ),
     }
     return {
         "schema_version": "1.2",
@@ -2159,15 +1957,41 @@ def run_axdata_daily_validation(
             previous_passive = existing.get("passive_evidence")
             if isinstance(current_passive, dict):
                 if isinstance(previous_passive, dict):
-                    merged_passive = dict(previous_passive)
+                    merged_passive = {
+                        name: item
+                        for name, item in previous_passive.items()
+                        if name in PRESERVED_PASSIVE_EVIDENCE_LANES
+                    }
+                    retired_passive = existing.get("retired_passive_evidence")
+                    retired_passive = (
+                        dict(retired_passive) if isinstance(retired_passive, dict) else {}
+                    )
+                    for name, item in previous_passive.items():
+                        if name not in PRESERVED_PASSIVE_EVIDENCE_LANES:
+                            retired_passive.setdefault(
+                                name,
+                                {
+                                    "status": "historical_only",
+                                    "original_evidence": item,
+                                    "note": "Retained from an earlier comparison policy; excluded from active route evidence.",
+                                },
+                            )
+                    if retired_passive:
+                        existing["retired_passive_evidence"] = retired_passive
                     for name, item in current_passive.items():
                         # An incremental capture may not select either side of a
                         # passive comparison; keep its last evaluated evidence.
-                        if not (isinstance(item, dict) and item.get("status") == "not_run"):
+                        if name in PRESERVED_PASSIVE_EVIDENCE_LANES and not (
+                            isinstance(item, dict) and item.get("status") == "not_run"
+                        ):
                             merged_passive[name] = item
                     existing["passive_evidence"] = merged_passive
                 else:
-                    existing["passive_evidence"] = current_passive
+                    existing["passive_evidence"] = {
+                        name: item
+                        for name, item in current_passive.items()
+                        if name in PRESERVED_PASSIVE_EVIDENCE_LANES
+                    }
             existing["endpoint_identities"] = endpoint_identities
             _write_json(evidence_path, existing)
             return _summary(existing, evidence_path)

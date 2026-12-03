@@ -295,6 +295,107 @@ def test_cooldown_escalates_only_after_previous_pause_expires(monkeypatch, tmp_p
     assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_COOLDOWN_MAX
 
 
+def test_cooldown_escalation_does_not_cross_signal_types(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    now = [1_000.0]
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
+
+    sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", shared_push2=True)
+    now[0] = 1_301.0
+    sc_network._mark_em_banned(
+        "push2delay.eastmoney.com",
+        reason="repeated_remote_disconnect",
+        shared_push2=True,
+    )
+
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["reason"] == "repeated_remote_disconnect"
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_COOLDOWN_BASE
+
+
+def test_remote_disconnect_family_uses_a_fixed_short_pause(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    now = [1_000.0]
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
+
+    sc_network._mark_em_banned(
+        "push2.eastmoney.com",
+        reason="repeated_remote_disconnect",
+        shared_push2=True,
+    )
+    now[0] = 1_301.0
+    sc_network._mark_em_banned(
+        "push2delay.eastmoney.com",
+        reason="repeated_remote_disconnect",
+        shared_push2=True,
+    )
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_COOLDOWN_BASE
+
+    state["eastmoney_push2"].update(
+        {
+            "until": now[0] - 1,
+            "level": 99,
+            "last_incident": now[0] - 10,
+            "reason": "repeated_remote_disconnect",
+        }
+    )
+    ban_file.write_text(json.dumps(state), encoding="utf-8")
+    now[0] += 1
+    sc_network._mark_em_banned(
+        "push2delay.eastmoney.com",
+        reason="repeated_remote_disconnect",
+        shared_push2=True,
+        escalate=False,
+    )
+    state = json.loads(ban_file.read_text(encoding="utf-8"))
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_REMOTE_DISCONNECT_FAMILY_MAX
+
+
+def test_persisted_long_disconnect_family_state_is_migrated_to_fixed_short_pause(
+    monkeypatch, tmp_path
+):
+    ban_file = tmp_path / "em_banned_state"
+    now = [10_000.0]
+    last_incident = now[0] - 60
+    ban_file.write_text(
+        json.dumps(
+            {
+                "eastmoney_push2": {
+                    "until": last_incident + 6 * 3600 + 45 * 60,
+                    "level": 5,
+                    "last_incident": last_incident,
+                    "reason": "repeated_remote_disconnect",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
+
+    state = sc_network._read_banned_file_unlocked()
+
+    assert (
+        state["eastmoney_push2"]["until"]
+        == last_incident + sc_network._EM_REMOTE_DISCONNECT_FAMILY_MAX
+    )
+    assert state["eastmoney_push2"]["level"] == 1
+    assert state["eastmoney_push2"]["reason"] == "repeated_remote_disconnect"
+    assert json.loads(ban_file.read_text(encoding="utf-8")) == state
+
+
 def test_retry_after_seconds_and_http_date_are_parsed_and_used(monkeypatch, tmp_path):
     ban_file = tmp_path / "em_banned_state"
     monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))

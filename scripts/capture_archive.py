@@ -226,6 +226,7 @@ def _refresh_closed_snapshot_validations(
     pool: List[Dict[str, Any]],
     snapshot_meta: Dict[str, Any],
     latest_trading_day_str,
+    include_reference_interfaces: bool = False,
 ) -> None:
     """Refresh daily evidence from a complete snapshot without recapturing sources."""
     market_path = os.path.join(out_dir, "raw_market_sources.json")
@@ -261,6 +262,26 @@ def _refresh_closed_snapshot_validations(
             "request_count": 0,
         }
         print(f"  ⚠ AxData 每日验证刷新失败: {exc}", flush=True)
+
+    if include_reference_interfaces:
+        try:
+            try:
+                from reference_repository_capture import capture_daily_reference_interfaces
+            except ModuleNotFoundError:
+                from scripts.reference_repository_capture import capture_daily_reference_interfaces
+
+            snapshot_meta["reference_repository_capture"] = capture_daily_reference_interfaces(
+                out_dir=out_dir,
+                data_date=data_date,
+                market_phase=snapshot_meta.get("market_phase", "unknown"),
+                pool=pool,
+            )
+        except Exception as exc:
+            snapshot_meta["reference_repository_capture"] = {
+                "status": "failed_open",
+                "error": f"{type(exc).__name__}: {exc}"[:300],
+            }
+            print(f"  ⚠ 参考仓库接口采样失败，不影响已有 raw: {exc}", flush=True)
 
     if market_data is not None:
         try:

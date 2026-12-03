@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-03",
+  "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+  "evidence_sha256": "0fef4cbc4ceff1ac1a9875291c34fd99ba12e6c9b33f75d382c7fcfd004586a9",
+  "decisions": [
+    {
+      "id": "20261203-market-sources-cls-market-emotion-up-down-dis-rise-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.rise_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_rise_stock_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "rationale": "采集路径是 market_sources.cls_market_emotion.up_down_dis.rise_num；27/27 与同响应上涨分档合计一致。2026-12-02 闭市 raw 值 3803 与界面新闻注明 Wind、截至 2026-12-02 的公开市场复盘 3803 只上涨一致。这只确认该精确路径的上涨家数角色；market_sources 子接口 provider_hint=CLS、identity_status=unconfirmed，且 source_as_of_date 为空，因此不声称提供方身份或通用日期/范围口径。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 rise_num 与 up_2+up_4+up_6+up_8+up_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+        "comparison_count": 27,
+        "matched_count": 27,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261203-market-sources-cls-market-emotion-up-down-dis-fall-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.fall_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_fall_stock_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "rationale": "采集路径是 market_sources.cls_market_emotion.up_down_dis.fall_num；27/27 与同响应下跌分档合计一致。2026-12-02 闭市 raw 值 1598 与界面新闻注明 Wind、截至 2026-12-02 的公开市场复盘 1598 只下跌一致。这只确认该精确路径的下跌家数角色；market_sources 子接口 provider_hint=CLS、identity_status=unconfirmed，且 source_as_of_date 为空，因此不声称提供方身份或通用日期/范围口径。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，按当批 CLS 子接口实际成功状态筛选的 27 个 CLS response snapshots；对同响应 fall_num 与 down_2+down_4+down_6+down_8+down_10 复算。另对 2026-12-02 闭市快照做一次公开收市数据核对。",
+        "comparison_count": 27,
+        "matched_count": 27,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261203-market-sources-kpl-up-down-rise-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "kpl_up_down.rise_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_rise_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "rationale": "capture_catalog 与 collect_market_sources 将该结果保存在 kpl_up_down；get_kpl_up_down() 将同响应 list.SZJS 映射到 rise_num。26/26 个合格归档 raw 值与适配值完全相等；语义沿用已验证 KPL SZJS 上涨计数，不把它映射到 CLS 或 KPH。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.SZJS 及归一化 rise_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+        "comparison_count": 26,
+        "matched_count": 26,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 3,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261203-market-sources-kpl-up-down-fall-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "kpl_up_down.fall_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_fall_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。",
+      "unit": "只",
+      "section": "2026-12-03 复合市场源涨跌计数路径拆分",
+      "rationale": "capture_catalog 与 collect_market_sources 将该结果保存在 kpl_up_down；get_kpl_up_down() 将同响应 list.XDJS 映射到 fall_num。26/26 个合格归档 raw 值与适配值完全相等；语义沿用已验证 KPL XDJS 下跌计数，不把它映射到 CLS 或 KPH。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 29 个 raw/meta 目录中，26 个当批 KPL up/down 子接口具有成功状态、原始 list.XDJS 及归一化 fall_num；逐条比较同响应 raw 与输出。排除两个 selected_units 未采该子接口的目录，以及 2026-10-15 只有适配值、无原始 list 字段的目录。",
+        "comparison_count": 26,
+        "matched_count": 26,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 3,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    }
+  ]
+}

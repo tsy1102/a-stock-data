@@ -12,7 +12,9 @@
 
    需要刷新动态股票池时加 `--refresh-pool`；需要龙虎榜/人气榜等市场上下文时加 `--include-context`，也可用 `--only exchange` 或 `--only em_hot` 单独选择。此命令只采集字段样本，不运行五大报告，也不启动碰撞。采集的日期参数、同日重跑行为和来源清单见 `scripts/README.md`。
 
-   复合来源 `market_sources`、`fuyao` 与 `push2ex` 可用 `--only-unit '<unit-id,unit-id>'` 精确补采子接口；成功且质量未退化时只更新所选 raw 路径并保留同源其他路径，失败/空结果或质量退化时保留旧 raw 并记录本次证据，不支持与 `--overwrite` 同用。Fuyao 财务报表按 income/balance/cashflow API 分开，涨停/跌停/炸板池也分别记录；财务指标与 H1 摘要因共用同一接口而合并为一个单元。Push2EX 涨停、跌停、炸板和昨日涨停池按端点分别记录。例：`--date 20261113 --only-unit 'fuyao.income_statements,fuyao.limit_up_pool'` 或 `--date 20261116 --only push2ex --only-unit push2ex.yesterday_limit_pool`。2026-11-27 官方页面逐值核验确认当日归档的 `y_first_seal`/`y_limit_count` 显示的是 2026-11-26 的“昨日封板时间”/“昨日连板数”；仅适用于该接口单元的这两个字段和已审计批次，不把混合响应中的行情字段整体改记为 11-26，也不生成通用 `source_as_of_date`。其他批次仍须按各自证据核日期。此入口不运行额外的 AxData 或 Levistock 辅助核验；每日默认范围仅新增昨日涨停池端点，其余频率不变。
+   复合来源 `market_sources`、`fuyao` 与 `push2ex` 可用 `--only-unit '<unit-id,unit-id>'` 精确补采子接口；成功且质量未退化时只更新所选 raw 路径并保留同源其他路径，失败/空结果或质量退化时保留旧 raw 并记录本次证据，不支持与 `--overwrite` 同用。Fuyao 财务报表按 income/balance/cashflow API 分开，涨停/跌停/炸板池也分别记录；财务指标与 H1 摘要因共用同一接口而合并为一个单元。Push2EX 涨停、跌停、炸板和昨日涨停池按端点分别记录。例：`--date 20261113 --only-unit 'fuyao.income_statements,fuyao.limit_up_pool'` 或 `--date 20261116 --only push2ex --only-unit push2ex.yesterday_limit_pool`。2026-11-27 官方页面逐值核验确认当日归档的 `y_first_seal`/`y_limit_count` 显示的是 2026-11-26 的“昨日封板时间”/“昨日连板数”；仅适用于该接口单元的这两个字段和已审计批次，不把混合响应中的行情字段整体改记为 11-26，也不生成通用 `source_as_of_date`。其他批次仍须按各自证据核日期。
+
+   **完整默认采集还会执行 AxData 与 efinance 的全接口参考采样。** AxData 固定交叉表中的 257 个接口逐项记录；适用于 A 股股票池的逐股接口覆盖当前完整 20 只股票，动态参数接口从这些股票的上游结果取样并去重，市场级接口按市场范围采样，非 A 股类别标为不适用，WebSocket 流标为不支持。若适配器实际下载全市场列表后再按代码筛选，应将股票池代码合并到一次批量筛选中；`stock_basic_info_exchange` 即按 20 只代码发起一次接口请求，避免重复下载三所名录。efinance 固定版本的 18 条东财路线逐条直采；逐股路线覆盖 20 只股票，批量/市场路线按接口自身范围采集并记录命中股票数。所有请求按各自源经项目限流器串行执行；参考采样器按 Eastmoney 接口范围记录失败，不把一个端点的本地冷却扩大成全 Eastmoney 源熔断；真实 HTTP 403/429 和共享风险组冷却仍由 `sc_network` 按端点/风险组执行。下次独立运行会重新核对持久冷却状态，已过期的本地 `provider_cooldown` 不会把来源永久停到数据日结束。请求结果写入 `reference_repository_capture.jsonl.gz`，接口状态写入 `reference_repository_capture_summary.json`。这会显著延长完整采集时间；不在 `--only`、`--only-unit` 或 `--dry-run` 下运行。它只用于接口和字段研究，不进入正式碰撞，也不据此确认来源日期、字段语义或停采关系。既有 Levistock 验证按原规则执行。
 
 3. **核对采集归档。** 检查 `docs/field_verification/<data_date>/meta.json` 中的 `data_date`、运行时间、市场阶段、逐源采集时间、`as_of_date`、ZHB 日期、来源状态、失败/deferred 和 raw 覆盖。目录名与 `meta.data_date` 不一致的行情快照会被碰撞器拒绝。盘前采集上一交易日时，来源日期早于采集自然日仍可能是已收盘样本；以来源级资格和报告诊断为准。
 
@@ -48,7 +50,7 @@
    |---|---|
    | DNS `dns_resolution_failure` / `not_attempted`、TLS 错误、普通超时或连接错误 | 这些情况本身不能证明请求到达东财或被 IP 封禁；按请求层有限重试策略记录并继续其他来源。DNS 失败不增加 Push2 冷却计数。 |
    | 东财 HTTP 429 | 429 明确表示请求频率受限；带 `Retry-After` 时按服务端提示冷却（本地上限 20 小时），无提示时首次暂停 5 分钟，24 小时内重复信号按 3 倍退避、最高 20 小时。Push2 429 冷却共享 Push2 家族；其他东财端点的 429 只暂停对应端点组。并发请求不重复延长活动冷却，除非响应明确给出更晚的 `Retry-After`。 |
-   | 单次无 HTTP 响应的 Push2 远端断连（如 `RemoteDisconnected`） | 只能证明连接被对端/中间链路关闭，不能单凭一次断连定性为 IP 封禁。暂停发生断连的本地端点组 5 分钟；同一端点再次断连只重新暂停 5 分钟、不递增；同一 Push2 家族中两个不同本地节奏组在 10 分钟内都出现断连，才升级为共享家族冷却并按重复信号退避。未升级时，采集器可按既有顺序尝试独立配置的备用端点；已确认的共享冷却期间不得切换子域继续探测。 |
+   | 单次无 HTTP 响应的 Push2 远端断连（如 `RemoteDisconnected`） | 只能证明连接被对端/中间链路关闭，不能单凭一次断连定性为 IP 封禁。暂停发生断连的本地端点组 5 分钟；同一端点再次断连只重新暂停 5 分钟、不递增。同一家族中两个不同本地节奏组在 10 分钟内都断连，才触发共享家族冷却 5 分钟；弱断连不沿用历史等级、不累加时长，也不与 HTTP 429 共用递增级别。共享冷却有效期内不得切换子域继续探测；冷却结束后由后续正常任务复验。 |
    | 同一端点组连续 3 次 HTTP 403 | 按端点组开启局部冷却；不要将它自动解释为全 Push2 IP 封禁。继续其他未受限端点或独立来源。 |
    | 本地 `provider_cooldown` / 旧版 `ip_banned`、`circuit_open`、`blocked_until_manual_review` | 这是本地保护器跳过或持久状态，不等同于本次 HTTP 收到封禁响应；按记录中的 `cooldown_scope` 识别影响范围，不叠加采集器级重试。独立 DataCenter、Tencent、Sina 等来源可以继续。 |
    | HTTP 408/5xx | 先让请求层按适配器策略完成有限重试；采集结束后仅在来源策略允许时考虑单源补采。 |

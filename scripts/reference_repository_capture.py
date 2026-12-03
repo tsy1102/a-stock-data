@@ -1,0 +1,1182 @@
+"""Daily, rate-limited samples for pinned interface-reference repositories.
+
+The output is exploratory evidence. It is deliberately kept outside the field
+collision and registry write paths.
+"""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import threading
+from typing import Any, Callable, Mapping
+from urllib.error import URLError
+
+from scripts.axdata_crosswalk_summary import read_summary
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CROSSWALK_PATH = PROJECT_ROOT / "docs" / "axdata_interface_crosswalk.json"
+CROSSWALK_SUMMARY_PATH = PROJECT_ROOT / "docs" / "axdata_interface_crosswalk_summary.json"
+CAPTURE_FILENAME = "reference_repository_capture.jsonl.gz"
+PARTIAL_FILENAME = ".reference_repository_capture.jsonl.partial"
+SUMMARY_FILENAME = "reference_repository_capture_summary.json"
+SAMPLE_CODE_LIMIT = 20
+PAGE_LIMIT = 100
+DATE_LOOKBACK_DAYS = 90
+
+NON_STOCK_PREFIXES = (
+    "bond_",
+    "fund_",
+    "futures_",
+    "fx_",
+    "option_",
+    "etf_",
+    "index_",
+    "macro_",
+)
+NON_STOCK_CATEGORY_TOKENS = ("债券", "基金", "期货", "期权", "外汇", "指数")
+
+DYNAMIC_PARAMETERS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "plate_code": (
+        "cls_sector_industry",
+        ("plate_code", "sector_code", "board_code", "code", "thscode", "板块代码", "概念代码"),
+    ),
+    "sector_code": (
+        "eastmoney_stock_sector_belong",
+        ("sector_code", "plate_code", "board_code", "code", "f12", "板块代码", "行业代码"),
+    ),
+    "plate_id": (
+        "kph_sector_ranking",
+        ("plate_id", "sector_id", "board_id", "code", "板块ID", "板块代码"),
+    ),
+    "concept_code": (
+        "concept_related_boards_tdx",
+        ("concept_code", "board_code", "code", "板块代码", "概念代码"),
+    ),
+    "url": (
+        "cninfo_announcements",
+        ("url", "download_url", "downloadurl", "pdf_url", "file_url", "公告链接"),
+    ),
+    "question_id": (
+        "stock_irm_cninfo",
+        ("question_id", "questionid", "id", "问题编号", "问题ID"),
+    ),
+}
+
+# These AxData routes use a stock-code selector named `symbol` or `stock`.
+# The same parameter names are also used for non-code selectors elsewhere, so
+# keep the mapping scoped to exact interface IDs.
+STOCK_CODE_PARAMETER_NAMES: dict[str, str] = {
+    "stock_financial_report_sina": "stock",
+    "stock_intraday_sina": "symbol",
+    "stock_restricted_release_queue_sina": "symbol",
+}
+
+# The exchange adapter downloads complete exchange listings and applies its
+# `code` filter locally. Pass the selected pool as one comma-separated filter
+# so a market snapshot is fetched once instead of once per stock.
+BATCH_STOCK_CODE_INTERFACES = frozenset({"stock_basic_info_exchange"})
+
+_RATE_LIMIT_MARKERS = (
+    "403",
+    "429",
+    "forbidden",
+    "too many requests",
+    "rate limit",
+    "rate_limited",
+    "cooldown",
+    "banned",
+    "ban detected",
+)
+
+
+class _ReferenceRequestError(URLError):
+    def __init__(self, reason: str, *, status_code: int | None = None) -> None:
+        super().__init__(reason)
+        self.status_code = status_code
+
+
+class _ResponseHeaders(dict[str, str]):
+    def get_content_charset(self) -> str | None:
+        content_type = self.get("Content-Type", self.get("content-type", ""))
+        match = re.search(r"charset\s*=\s*['\"]?([^; '\"]+)", content_type, re.I)
+        return match.group(1) if match else None
+
+
+class _UrllibCompatibleResponse:
+    """Small urllib response facade around the project requests.Response."""
+
+    def __init__(self, response: Any) -> None:
+        self._content = bytes(response.content)
+        self._offset = 0
+        self.status = int(response.status_code)
+        self.code = self.status
+        self.url = str(response.url)
+        self.headers = _ResponseHeaders(
+            {str(key): str(value) for key, value in response.headers.items()}
+        )
+
+    def read(self, size: int = -1) -> bytes:
+        if size is None or size < 0:
+            value = self._content[self._offset :]
+            self._offset = len(self._content)
+            return value
+        value = self._content[self._offset : self._offset + size]
+        self._offset += len(value)
+        return value
+
+    def getcode(self) -> int:
+        return self.status
+
+    def close(self) -> None:
+        self._offset = len(self._content)
+
+    def __enter__(self) -> _UrllibCompatibleResponse:
+        return self
+
+    def __exit__(self, *_args: object) -> None:
+        self.close()
+
+
+class _ProjectNetworkGateway:
+    """Serialize each provider's HTTP calls through the project's limiter."""
+
+    def __init__(self) -> None:
+        self._locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
+        self.request_counts: Counter[str] = Counter()
+
+    @staticmethod
+    def _request_parts(request: Any) -> tuple[str, str, dict[str, str], Any]:
+        if isinstance(request, str):
+            return request, "GET", {}, None
+        url = str(getattr(request, "full_url", "") or getattr(request, "url", ""))
+        method = str(request.get_method()) if hasattr(request, "get_method") else "GET"
+        headers = dict(request.header_items()) if hasattr(request, "header_items") else {}
+        data = getattr(request, "data", None)
+        if not url:
+            raise _ReferenceRequestError("request has no URL")
+        return url, method, headers, data
+
+    def opener(self, source_code: str) -> Callable[..., _UrllibCompatibleResponse]:
+        def _open(request: Any, timeout: Any = 15.0) -> _UrllibCompatibleResponse:
+            url, method, headers, data = self._request_parts(request)
+            response = self.request(
+                source_code,
+                url,
+                headers=headers,
+                timeout=timeout,
+                method=method,
+                data=data,
+            )
+            return _UrllibCompatibleResponse(response)
+
+        return _open
+
+    def request(
+        self,
+        source_code: str,
+        url: str,
+        *,
+        params: Mapping[str, Any] | None = None,
+        headers: Mapping[str, str] | None = None,
+        timeout: Any = 15.0,
+        method: str = "GET",
+        data: Any = None,
+    ) -> Any:
+        import stock_common.sc_network as sc_network
+
+        with self._locks[source_code]:
+            if source_code == "kph":
+                sc_network._kph_wait_process_interval()
+            error: dict[str, Any] = {}
+            response = sc_network._quick_request(
+                url,
+                params=dict(params) if params is not None else None,
+                headers=dict(headers) if headers is not None else None,
+                timeout=timeout,
+                max_retries=1,
+                data=data,
+                method=method,
+                verify=True,
+                error_out=error,
+            )
+            self.request_counts[source_code] += 1
+        if response is None:
+            message = str(
+                error.get("message") or error.get("kind") or "request returned no response"
+            )
+            status_code = error.get("status_code") or error.get("http_status")
+            try:
+                status_code = int(status_code) if status_code is not None else None
+            except (TypeError, ValueError):
+                status_code = None
+            raise _ReferenceRequestError(
+                f"{message} (HTTP {status_code})" if status_code else message,
+                status_code=status_code,
+            )
+        status_code = int(getattr(response, "status_code", 0) or 0)
+        if status_code >= 400:
+            raise _ReferenceRequestError(f"HTTP {status_code}", status_code=status_code)
+        return response
+
+
+def _date_key(value: Any) -> str:
+    digits = re.sub(r"\D", "", str(value or ""))
+    if len(digits) < 8:
+        raise ValueError(f"invalid data date: {value!r}")
+    parsed = datetime.strptime(digits[:8], "%Y%m%d").date()
+    return parsed.isoformat()
+
+
+def _load_crosswalk() -> tuple[dict[str, Any], str, str]:
+    raw = CROSSWALK_PATH.read_bytes()
+    crosswalk = json.loads(raw.decode("utf-8"))
+    if not isinstance(crosswalk, dict) or not isinstance(crosswalk.get("interfaces"), list):
+        raise ValueError("AxData interface crosswalk is malformed")
+    summary = read_summary(CROSSWALK_SUMMARY_PATH)
+    digest = hashlib.sha256(raw).hexdigest()
+    if summary is None or summary.get("source_sha256") != digest:
+        raise ValueError("AxData interface crosswalk summary is stale")
+    return crosswalk, digest, str(summary.get("source_basis_sha256") or "")
+
+
+def _pool_codes(pool: list[dict[str, Any]]) -> list[str]:
+    result: list[str] = []
+    for item in pool:
+        code = str(item.get("code") or "").strip()
+        if re.fullmatch(r"\d{6}", code) and code not in result:
+            result.append(code)
+    return result[:SAMPLE_CODE_LIMIT]
+
+
+def _parameter_schema(interface: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    parameters = interface.get("parameters")
+    return {
+        str(item.get("name")): dict(item)
+        for item in parameters or []
+        if isinstance(item, Mapping) and item.get("name")
+    }
+
+
+def _stock_code_parameter_name(interface: Mapping[str, Any]) -> str | None:
+    schema = _parameter_schema(interface)
+    if "code" in schema:
+        return "code"
+    interface_id = str(interface.get("interface_id") or "")
+    parameter = STOCK_CODE_PARAMETER_NAMES.get(interface_id)
+    return parameter if parameter in schema else None
+
+
+def _stock_symbol(code: str) -> str:
+    """Format an A-share code as Sina expects it for symbol-named stock APIs."""
+    if code.startswith(("4", "8", "92")):
+        market = "bj"
+    elif code.startswith(("5", "6", "9")):
+        market = "sh"
+    else:
+        market = "sz"
+    return f"{market}{code}"
+
+
+def _scope(interface: Mapping[str, Any]) -> tuple[str, str | None]:
+    interface_id = str(interface.get("interface_id") or "")
+    source_code = str(interface.get("source_code") or "")
+    category = str(interface.get("category") or "")
+    if interface.get("catalog_kind") == "stream":
+        return "unsupported_stream", "stream APIs are not sampled as daily stock records"
+    if source_code == "tdx_ext" or interface_id.startswith(NON_STOCK_PREFIXES):
+        return (
+            "not_applicable_to_stock_pool",
+            "interface targets non-A-share instruments or macro data",
+        )
+    if any(token in category for token in NON_STOCK_CATEGORY_TOKENS):
+        return "not_applicable_to_stock_pool", f"category {category!r} is outside the A-share pool"
+    if _stock_code_parameter_name(interface) is not None:
+        return "stock_pool", None
+    return "market_scope", None
+
+
+def _as_int(value: Any, default: int) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _base_params(
+    interface: Mapping[str, Any], code: str | None, data_date: str
+) -> tuple[dict[str, Any], list[str]]:
+    schema = _parameter_schema(interface)
+    parsed_date = datetime.strptime(data_date, "%Y-%m-%d").date()
+    start_date = (parsed_date - timedelta(days=DATE_LOOKBACK_DAYS)).strftime("%Y%m%d")
+    end_date = parsed_date.strftime("%Y%m%d")
+    params: dict[str, Any] = {}
+    unresolved: list[str] = []
+    stock_code_parameter = _stock_code_parameter_name(interface)
+    interface_id = str(interface.get("interface_id") or "")
+    for name, item in schema.items():
+        if interface_id == "stock_historical_list_exchange" and name in {
+            "start_date",
+            "end_date",
+        }:
+            # AxData accepts either one trade_date or a start/end interval.
+            # For a daily sample, send one explicit date to avoid conflicting selectors.
+            continue
+        if interface_id == "stock_kline_daily_tdx" and name == "anchor_date":
+            # anchor_date is valid only for adjust=fixed_qfq; the default adjust=none
+            # must not acquire an implicit anchor from the daily sample date.
+            if params.get("adjust", item.get("default")) != "fixed_qfq":
+                continue
+        required = item.get("required") is True
+        default = item.get("default")
+        kind = str(item.get("type") or "").lower()
+        value: Any = default
+        if name == stock_code_parameter and code:
+            value = _stock_symbol(code) if name in {"stock", "symbol"} else code
+        elif name in {"trade_date", "date", "stats_date", "anchor_date"}:
+            value = parsed_date.isoformat() if kind == "date" else end_date
+        elif name == "start_date":
+            value = start_date
+        elif name == "end_date":
+            value = end_date
+        elif name == "limit":
+            value = min(PAGE_LIMIT, max(1, _as_int(item.get("maximum"), PAGE_LIMIT)))
+        elif name == "page":
+            value = 1
+        elif name == "offset":
+            value = 0
+        elif name in {"count", "days", "minutes", "seconds"} and required:
+            value = 5 if name in {"days", "minutes", "seconds"} else PAGE_LIMIT
+        if name in DYNAMIC_PARAMETERS and required and (value is None or value == ""):
+            unresolved.append(name)
+            continue
+        if value is not None and value != "":
+            params[name] = value
+        elif required:
+            unresolved.append(name)
+    return params, sorted(set(unresolved))
+
+
+def _normalized_key(value: Any) -> str:
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", str(value).lower())
+
+
+def _candidate_values(
+    records: list[dict[str, Any]], keys: tuple[str, ...], parameter: str
+) -> list[str]:
+    wanted = {_normalized_key(key) for key in keys}
+    values: list[str] = []
+
+    def visit(value: Any, depth: int = 0) -> None:
+        if depth > 4:
+            return
+        if isinstance(value, Mapping):
+            for key, item in value.items():
+                if _normalized_key(key) in wanted and item not in (None, ""):
+                    text = str(item).strip()
+                    if parameter == "url" and not text.lower().startswith(("http://", "https://")):
+                        continue
+                    if text not in values:
+                        values.append(text)
+                if isinstance(item, (Mapping, list, tuple)):
+                    visit(item, depth + 1)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                visit(item, depth + 1)
+
+    visit(records)
+    return values
+
+
+def _rate_limited(error: str | None, status_code: int | None = None) -> bool:
+    if status_code in {403, 429}:
+        return True
+    message = str(error or "").lower()
+    return any(marker in message for marker in _RATE_LIMIT_MARKERS)
+
+
+def _persistent_rate_limit(error: str | None, status_code: int | None = None) -> bool:
+    """Whether a failed request should remain stopped when a capture resumes.
+
+    A locally reported provider cooldown is temporary state, not a new upstream
+    response. Re-check it through the network client on resume so expired
+    cooldowns do not suppress the source for the rest of the data date.
+    """
+    if status_code in {403, 429}:
+        return True
+    message = str(error or "").lower()
+    if "provider_cooldown" in message or "cooldown_remaining_seconds" in message:
+        return False
+    return _rate_limited(message, status_code)
+
+
+class _DailyReferenceCapture:
+    def __init__(
+        self,
+        *,
+        out_dir: Path,
+        data_date: str,
+        market_phase: str,
+        interfaces: list[dict[str, Any]],
+        crosswalk_sha256: str,
+        requester: Callable[[str, dict[str, Any], str], list[dict[str, Any]]] | None,
+        only_sources: set[str] | None = None,
+        previous_summary: Mapping[str, Any] | None = None,
+    ) -> None:
+        self.out_dir = out_dir
+        self.data_date = data_date
+        self.market_phase = market_phase
+        self.interfaces = {str(item["interface_id"]): item for item in interfaces}
+        self.requester = requester
+        self.only_sources = only_sources
+        self.previous_summary = dict(previous_summary or {})
+        self.gateway = _ProjectNetworkGateway()
+        self.crosswalk_sha256 = crosswalk_sha256
+        self.pool_codes: list[str] = []
+        self.run_id = datetime.now().astimezone().isoformat(timespec="microseconds")
+        self.partial_path = out_dir / PARTIAL_FILENAME
+        self.final_path = out_dir / CAPTURE_FILENAME
+        self.summary_path = out_dir / SUMMARY_FILENAME
+        self.provider_adapters: dict[str, Any] = {}
+        self.request_cache: dict[str, dict[str, Any]] = {}
+        self.source_fail_streak: Counter[str] = Counter()
+        self.interface_fail_streak: Counter[str] = Counter()
+        self.stopped_sources: dict[str, str] = {}
+        self.stopped_interfaces: dict[str, str] = {}
+        self.interface_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        self.efinance_events: list[dict[str, Any]] = []
+        self.efinance_request_cache: dict[str, dict[str, Any]] = {}
+        self.efinance_summaries: list[dict[str, Any]] = []
+        self.efinance_fail_streak: Counter[str] = Counter()
+        self._load_partial()
+
+    @staticmethod
+    def _cache_key(interface_id: str, params: Mapping[str, Any]) -> str:
+        return (
+            f"{interface_id}|{json.dumps(params, ensure_ascii=True, sort_keys=True, default=str)}"
+        )
+
+    def _load_partial(self) -> None:
+        if not self.partial_path.exists():
+            return
+        try:
+            with self.partial_path.open("r", encoding="utf-8") as stream:
+                for line in stream:
+                    try:
+                        event = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if not isinstance(event, dict):
+                        continue
+                    if event.get("data_date") != self.data_date:
+                        continue
+                    if event.get("market_phase") != self.market_phase:
+                        continue
+                    if event.get("kind") == "efinance_request":
+                        event_id = str(event.get("event_id") or "")
+                        if event_id:
+                            event_key = f"{event_id}|{event.get('code') or ''}"
+                            self.efinance_request_cache[event_key] = event
+                            self.efinance_events.append(event)
+                        # Eastmoney endpoint cooldowns are enforced by sc_network at
+                        # endpoint/risk-group scope. A prior Push2Delay event must not
+                        # suppress independent DataCenter, Push2EX or other Eastmoney routes.
+                        continue
+                    if event.get("kind") != "request":
+                        continue
+                    interface_id = str(event.get("interface_id") or "")
+                    params = event.get("params")
+                    if not interface_id or not isinstance(params, dict):
+                        continue
+                    key = self._cache_key(interface_id, params)
+                    self.request_cache[key] = event
+                    self.interface_events[interface_id].append(event)
+                    source = str(event.get("source_code") or "")
+                    if (
+                        source
+                        and source != "eastmoney"
+                        and _persistent_rate_limit(
+                            str(event.get("error") or ""), event.get("status_code")
+                        )
+                    ):
+                        self.stopped_sources.setdefault(
+                            source, str(event.get("error") or "prior rate-limit block")
+                        )
+        except OSError:
+            return
+
+    def _append(self, event: dict[str, Any]) -> None:
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        with self.partial_path.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write(json.dumps(event, ensure_ascii=False, separators=(",", ":"), default=str))
+            stream.write("\n")
+            stream.flush()
+
+    def _provider_adapter(self, source_code: str) -> Any:
+        if source_code in self.provider_adapters:
+            return self.provider_adapters[source_code]
+        from axdata_core.source_adapter_factory import adapter_for_source_code
+
+        if source_code == "tdx":
+            options: dict[str, Any] = {
+                "source_server_count": 1,
+                "connections_per_server": 1,
+                "pool_size": 1,
+                "f10_workers": 1,
+                "f10_topic_workers": 1,
+                "f10_topic_refill_workers": 1,
+                "f10_topic_refill_rounds": 1,
+            }
+        else:
+            options = {"opener": self.gateway.opener(source_code)}
+        adapter = adapter_for_source_code(source_code, options=options)
+        self.provider_adapters[source_code] = adapter
+        return adapter
+
+    def _execute_request(
+        self,
+        interface_id: str,
+        params: dict[str, Any],
+        code: str | None,
+        *,
+        dependency_for: str | None = None,
+    ) -> dict[str, Any]:
+        interface = self.interfaces[interface_id]
+        source_code = str(interface.get("source_code") or "unknown")
+        interface_stop_key = f"{source_code}:{interface_id}"
+        key = self._cache_key(interface_id, params)
+        existing = self.request_cache.get(key)
+        if existing and (
+            existing.get("status") in {"ok", "ok_empty"} or existing.get("run_id") == self.run_id
+        ):
+            return existing
+        if source_code in self.stopped_sources:
+            event: dict[str, Any] = {
+                "kind": "request",
+                "interface_id": interface_id,
+                "source_code": source_code,
+                "code": code,
+                "params": params,
+                "status": "blocked_source",
+                "error": self.stopped_sources[source_code],
+                "records": [],
+                "record_count": 0,
+                "dependency_for": dependency_for,
+                "requests_added": 0,
+                "run_id": self.run_id,
+                "data_date": self.data_date,
+                "market_phase": self.market_phase,
+            }
+            self._append(event)
+            self.interface_events[interface_id].append(event)
+            self.request_cache[key] = event
+            return event
+        if interface_stop_key in self.stopped_interfaces:
+            event = {
+                "kind": "request",
+                "interface_id": interface_id,
+                "source_code": source_code,
+                "code": code,
+                "params": params,
+                "status": "blocked_interface",
+                "error": self.stopped_interfaces[interface_stop_key],
+                "records": [],
+                "record_count": 0,
+                "dependency_for": dependency_for,
+                "requests_added": 0,
+                "run_id": self.run_id,
+                "data_date": self.data_date,
+                "market_phase": self.market_phase,
+            }
+            self._append(event)
+            self.interface_events[interface_id].append(event)
+            self.request_cache[key] = event
+            return event
+
+        started = datetime.now().astimezone().isoformat(timespec="seconds")
+        request_count_before = self.gateway.request_counts[source_code]
+        error: str | None = None
+        status_code: int | None = None
+        records: list[dict[str, Any]] = []
+        response_meta: dict[str, Any] = {}
+        try:
+            if self.requester is not None:
+                records = self.requester(interface_id, params, source_code)
+            else:
+                if source_code == "tdx":
+                    import stock_common.sc_network as sc_network
+                    from core.config import TDX_MIN_INTERVAL
+
+                    sc_network._tdx_wait_process_interval(TDX_MIN_INTERVAL)
+                from stock_common.sc_datasource._axdata import get_axdata_records
+
+                provider_adapter = self._provider_adapter(source_code)
+                records = get_axdata_records(interface_id, params=params, adapter=provider_adapter)
+                meta = getattr(provider_adapter, "last_meta", None)
+                if isinstance(meta, dict):
+                    response_meta = dict(meta)
+            status = "ok" if records else "ok_empty"
+            if source_code == "eastmoney":
+                self.interface_fail_streak[interface_stop_key] = 0
+            else:
+                self.source_fail_streak[source_code] = 0
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"[:500]
+            status_code = getattr(exc, "status_code", None)
+            status = "rate_limited" if _rate_limited(error, status_code) else "failed"
+            if source_code == "eastmoney":
+                self.interface_fail_streak[interface_stop_key] += 1
+                if status == "rate_limited":
+                    self.stopped_interfaces[interface_stop_key] = error
+                elif self.interface_fail_streak[interface_stop_key] >= 3:
+                    self.stopped_interfaces[interface_stop_key] = (
+                        "three consecutive interface failures; Eastmoney interface sampling stopped"
+                    )
+            else:
+                self.source_fail_streak[source_code] += 1
+            if source_code != "eastmoney" and status == "rate_limited":
+                self.stopped_sources[source_code] = error
+            elif source_code != "eastmoney" and self.source_fail_streak[source_code] >= 3:
+                self.stopped_sources[source_code] = (
+                    "three consecutive interface failures; source sampling stopped"
+                )
+        finished = datetime.now().astimezone().isoformat(timespec="seconds")
+        event = {
+            "kind": "request",
+            "interface_id": interface_id,
+            "source_code": source_code,
+            "code": code,
+            "params": params,
+            "status": status,
+            "status_code": status_code,
+            "error": error,
+            "record_count": len(records),
+            "records": records,
+            "response_meta": response_meta,
+            "request_started_at": started,
+            "request_finished_at": finished,
+            "requests_added": self.gateway.request_counts[source_code] - request_count_before,
+            "dependency_for": dependency_for,
+            "data_date": self.data_date,
+            "market_phase": self.market_phase,
+            "run_id": self.run_id,
+        }
+        self._append(event)
+        self.interface_events[interface_id].append(event)
+        self.request_cache[key] = event
+        return event
+
+    def _dependency_values(self, parameter: str, code: str | None) -> list[str]:
+        spec = DYNAMIC_PARAMETERS.get(parameter)
+        if spec is None:
+            return []
+        producer_id, candidate_keys = spec
+        producer = self.interfaces.get(producer_id)
+        if producer is None:
+            return []
+        producer_source = str(producer.get("source_code") or "")
+        if producer_source in self.stopped_sources:
+            return []
+        producer_params, unresolved = _base_params(producer, code, self.data_date)
+        if unresolved:
+            return []
+        event = self._execute_request(
+            producer_id, producer_params, code, dependency_for=f"parameter:{parameter}"
+        )
+        if event.get("status") not in {"ok", "ok_empty"}:
+            return []
+        values = _candidate_values(event.get("records", []), candidate_keys, parameter)
+        return values[:SAMPLE_CODE_LIMIT]
+
+    def _make_params(
+        self,
+        interface: dict[str, Any],
+        code: str | None,
+    ) -> tuple[dict[str, Any], str | None]:
+        params, unresolved = _base_params(interface, code, self.data_date)
+        for parameter in list(unresolved):
+            values = self._dependency_values(parameter, code)
+            if values:
+                params[parameter] = values[0]
+                unresolved.remove(parameter)
+        if unresolved:
+            return params, ",".join(unresolved)
+        return params, None
+
+    def _capture_interface(self, interface: dict[str, Any]) -> dict[str, Any]:
+        interface_id = str(interface.get("interface_id") or "")
+        source_code = str(interface.get("source_code") or "unknown")
+        scope, reason = _scope(interface)
+        if scope != "stock_pool" and scope != "market_scope":
+            return {
+                "interface_id": interface_id,
+                "source_code": source_code,
+                "scope": scope,
+                "status": scope,
+                "reason": reason,
+                "requests_added": 0,
+                "sampled_codes": [],
+            }
+        schema = _parameter_schema(interface)
+        has_stock_code = _stock_code_parameter_name(interface) is not None
+        required_dynamic = [
+            name
+            for name, item in schema.items()
+            if name in DYNAMIC_PARAMETERS
+            and item.get("required") is True
+            and item.get("default") in (None, "")
+        ]
+        plans: list[tuple[str | None, dict[str, Any], list[str], list[str]]] = []
+        if has_stock_code and interface_id in BATCH_STOCK_CODE_INTERFACES:
+            parameter = _stock_code_parameter_name(interface)
+            assert parameter is not None
+            codes = self.pool_codes[:SAMPLE_CODE_LIMIT]
+            params, missing_text = self._make_params(interface, codes[0] if codes else None)
+            params[parameter] = ",".join(codes)
+            plans.append(
+                (
+                    None,
+                    params,
+                    missing_text.split(",") if missing_text else [],
+                    codes,
+                )
+            )
+        elif has_stock_code:
+            for stock_code in self.pool_codes:
+                params, missing_text = self._make_params(interface, stock_code)
+                plans.append(
+                    (
+                        stock_code,
+                        params,
+                        missing_text.split(",") if missing_text else [],
+                        [stock_code],
+                    )
+                )
+        elif required_dynamic:
+            parameter = required_dynamic[0]
+            producer_id = DYNAMIC_PARAMETERS[parameter][0]
+            producer = self.interfaces.get(producer_id, {})
+            producer_is_stock_scoped = _stock_code_parameter_name(producer) is not None
+            contexts: list[str | None] = (
+                list(self.pool_codes) if producer_is_stock_scoped else [None]
+            )
+            seen_values: dict[str, int] = {}
+            for context in contexts:
+                values = self._dependency_values(parameter, context)
+                values = values[:1] if producer_is_stock_scoped else values[:SAMPLE_CODE_LIMIT]
+                if not values:
+                    params, unresolved_parameters = _base_params(interface, None, self.data_date)
+                    unresolved_parameters = sorted(set(unresolved_parameters or [parameter]))
+                    plans.append(
+                        (
+                            context,
+                            params,
+                            unresolved_parameters,
+                            [context] if context else [],
+                        )
+                    )
+                    continue
+                for value in values:
+                    if value in seen_values:
+                        if context:
+                            plans[seen_values[value]][3].append(context)
+                        continue
+                    params, unresolved_parameters = _base_params(interface, None, self.data_date)
+                    params[parameter] = value
+                    dynamic_missing_parameters = [
+                        name for name in unresolved_parameters if name != parameter
+                    ]
+                    for other in required_dynamic[1:]:
+                        other_values = self._dependency_values(other, context)
+                        if other_values:
+                            params[other] = other_values[0]
+                        else:
+                            dynamic_missing_parameters.append(other)
+                    plans.append(
+                        (
+                            context,
+                            params,
+                            sorted(set(dynamic_missing_parameters)),
+                            [context] if context else [],
+                        )
+                    )
+                    seen_values[value] = len(plans) - 1
+                    if not producer_is_stock_scoped and len(plans) >= SAMPLE_CODE_LIMIT:
+                        break
+                if not producer_is_stock_scoped and len(plans) >= SAMPLE_CODE_LIMIT:
+                    break
+            if not plans:
+                params, unresolved_parameters = _base_params(interface, None, self.data_date)
+                plans.append((None, params, sorted(set(unresolved_parameters)), []))
+        else:
+            params, unresolved_parameters = _base_params(interface, None, self.data_date)
+            plans.append((None, params, sorted(set(unresolved_parameters)), []))
+        before_requests = sum(self.gateway.request_counts.values())
+        statuses: list[str] = []
+        sampled_codes: list[str] = []
+        missing_parameters: dict[str, int] = Counter()
+        for planned_code, params, missing_parameters_for_request, covered_codes in plans:
+            missing = ",".join(missing_parameters_for_request)
+            if missing:
+                event: dict[str, Any] = {
+                    "kind": "request",
+                    "interface_id": interface_id,
+                    "source_code": source_code,
+                    "code": planned_code,
+                    "params": params,
+                    "status": "blocked_missing_parameters",
+                    "error": f"unresolved_required_parameters:{missing}",
+                    "records": [],
+                    "record_count": 0,
+                    "requests_added": 0,
+                    "data_date": self.data_date,
+                    "market_phase": self.market_phase,
+                }
+                self._append(event)
+                self.interface_events[interface_id].append(event)
+                statuses.append(str(event["status"]))
+                missing_parameters[missing] += 1
+                continue
+            event = self._execute_request(interface_id, params, planned_code)
+            statuses.append(str(event.get("status") or "failed"))
+            if event.get("status") in {"ok", "ok_empty"}:
+                sampled_codes.extend(covered_codes)
+            if (
+                source_code in self.stopped_sources
+                or f"{source_code}:{interface_id}" in self.stopped_interfaces
+            ):
+                # Stop only the relevant provider or endpoint scope after repeated failure.
+                break
+        successful = sum(status in {"ok", "ok_empty"} for status in statuses)
+        if statuses and successful == len(plans):
+            status = "collected"
+        elif successful:
+            status = "partial"
+        elif any(item == "blocked_missing_parameters" for item in statuses):
+            status = "blocked_missing_parameters"
+        elif source_code in self.stopped_sources:
+            status = "blocked_source"
+        elif f"{source_code}:{interface_id}" in self.stopped_interfaces:
+            status = "blocked_interface"
+        else:
+            status = "failed"
+        return {
+            "interface_id": interface_id,
+            "source_code": source_code,
+            "category": interface.get("category"),
+            "display_name_zh": interface.get("display_name_zh"),
+            "scope": scope,
+            "status": status,
+            "planned_codes": list(self.pool_codes) if has_stock_code or required_dynamic else [],
+            "sampled_codes": list(dict.fromkeys(sampled_codes)),
+            "sampling_basis": (
+                "batched_stock_code_filter"
+                if interface_id in BATCH_STOCK_CODE_INTERFACES
+                else (
+                    "direct_stock_code"
+                    if has_stock_code
+                    else "stock_derived_selector" if required_dynamic else "market_scope"
+                )
+            ),
+            "target_stock_count": len(self.pool_codes) if has_stock_code or required_dynamic else 0,
+            "planned_request_count": len(plans),
+            "successful_request_count": successful,
+            "missing_parameter_counts": dict(missing_parameters),
+            "requests_added": sum(self.gateway.request_counts.values()) - before_requests,
+            "request_count_scope": "project_gateway_calls; excludes provider-internal retries and TDX adapter socket calls",
+            "date_qualification": "exploratory_only; verify actual source dates before collision use",
+        }
+
+    def run(self) -> dict[str, Any]:
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        interfaces = [item for item in self.interfaces.values() if isinstance(item, dict)]
+        previous_interfaces = {
+            str(item.get("interface_id")): item
+            for item in self.previous_summary.get("interfaces", [])
+            if isinstance(item, dict) and item.get("interface_id")
+        }
+        interface_summaries: list[dict[str, Any]] = []
+        for interface in interfaces:
+            interface_id = str(interface.get("interface_id") or "")
+            source_code = str(interface.get("source_code") or "unknown")
+            if self.only_sources is not None and source_code not in self.only_sources:
+                interface_summaries.append(
+                    previous_interfaces.get(
+                        interface_id,
+                        {
+                            "interface_id": interface_id,
+                            "source_code": source_code,
+                            "status": "not_run_in_targeted_resume",
+                        },
+                    )
+                )
+            else:
+                interface_summaries.append(self._capture_interface(interface))
+        if self.only_sources is None or "eastmoney" in self.only_sources:
+            try:
+                from scripts.efinance_reference_capture import capture_efinance_interfaces
+
+                self.efinance_summaries = capture_efinance_interfaces(self)
+            except Exception as exc:
+                self.efinance_summaries = [
+                    {
+                        "status": "failed_open",
+                        "error": f"{type(exc).__name__}: {exc}"[:300],
+                    }
+                ]
+        else:
+            self.efinance_summaries = [
+                item
+                for item in self.previous_summary.get("efinance_routes", [])
+                if isinstance(item, dict)
+            ]
+        self._finalize(interface_summaries)
+        counts = Counter(row.get("status", "unknown") for row in interface_summaries)
+        status = (
+            "complete"
+            if all(
+                row.get("status")
+                in {
+                    "collected",
+                    "not_applicable_to_stock_pool",
+                    "unsupported_stream",
+                }
+                for row in interface_summaries
+            )
+            and all(
+                row.get("status")
+                in {
+                    "sampled",
+                    "sampled_via_axdata_same_endpoint_path",
+                    "covered_by_project_raw",
+                    "not_applicable_to_stock_pool",
+                }
+                for row in self.efinance_summaries
+            )
+            else "partial"
+        )
+        source_counts: Counter[str] = Counter()
+        for events in self.interface_events.values():
+            for event in events:
+                source_counts[str(event.get("source_code") or "unknown")] += int(
+                    event.get("requests_added", 0) or 0
+                )
+        for event in self.efinance_events:
+            source_counts["eastmoney"] += int(event.get("requests_added", 0) or 0)
+        return {
+            "status": status,
+            "file": self.final_path.name,
+            "summary_file": self.summary_path.name,
+            "inventory_count": len(interface_summaries),
+            "interface_status_counts": dict(sorted(counts.items())),
+            "efinance_route_count": len(self.efinance_summaries),
+            "efinance_status_counts": dict(
+                sorted(
+                    Counter(row.get("status", "unknown") for row in self.efinance_summaries).items()
+                )
+            ),
+            "gateway_observed_call_count": sum(
+                int(event.get("requests_added", 0) or 0)
+                for events in self.interface_events.values()
+                for event in events
+            )
+            + sum(int(event.get("requests_added", 0) or 0) for event in self.efinance_events),
+            "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
+            "request_count_by_source": dict(sorted(source_counts.items())),
+            "efinance_routes": self.efinance_summaries,
+            "source_stop_reasons": self.stopped_sources,
+            "interface_stop_reasons": self.stopped_interfaces,
+            "collision_candidate_pairs_added": 0,
+            "registry_changes": 0,
+        }
+
+    def _finalize(self, summaries: list[dict[str, Any]]) -> None:
+        with self.partial_path.open("a", encoding="utf-8", newline="\n") as stream:
+            for summary in summaries:
+                stream.write(
+                    json.dumps(
+                        {"kind": "interface_summary", **summary},
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    )
+                )
+                stream.write("\n")
+            for summary in self.efinance_summaries:
+                stream.write(
+                    json.dumps(
+                        {"kind": "efinance_summary", **summary},
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    )
+                )
+                stream.write("\n")
+        temporary = self.final_path.with_name(f".{self.final_path.name}.tmp")
+        with self.partial_path.open("rb") as source, temporary.open("wb") as raw_target:
+            with gzip.GzipFile(fileobj=raw_target, mode="wb", mtime=0) as compressed:
+                while chunk := source.read(1024 * 1024):
+                    compressed.write(chunk)
+        temporary.replace(self.final_path)
+        complete = all(
+            summary.get("status")
+            in {
+                "collected",
+                "not_applicable_to_stock_pool",
+                "unsupported_stream",
+            }
+            for summary in summaries
+        ) and all(
+            summary.get("status")
+            in {
+                "sampled",
+                "sampled_via_axdata_same_endpoint_path",
+                "covered_by_project_raw",
+                "not_applicable_to_stock_pool",
+            }
+            for summary in self.efinance_summaries
+        )
+        capture_summary = {
+            "schema_version": 1,
+            "status": "complete" if complete else "partial",
+            "data_date": self.data_date,
+            "market_phase": self.market_phase,
+            "captured_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "capture_scope": "full_inventory" if self.only_sources is None else "targeted_resume",
+            "resumed_sources": sorted(self.only_sources) if self.only_sources is not None else [],
+            "crosswalk_sha256": self.crosswalk_sha256,
+            "interface_count": len(summaries),
+            "interface_status_counts": dict(
+                sorted(Counter(row.get("status", "unknown") for row in summaries).items())
+            ),
+            "efinance_route_count": len(self.efinance_summaries),
+            "efinance_status_counts": dict(
+                sorted(
+                    Counter(row.get("status", "unknown") for row in self.efinance_summaries).items()
+                )
+            ),
+            "gateway_observed_call_count": sum(
+                int(event.get("requests_added", 0) or 0)
+                for events in self.interface_events.values()
+                for event in events
+            )
+            + sum(int(event.get("requests_added", 0) or 0) for event in self.efinance_events),
+            "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
+            "source_stop_reasons": self.stopped_sources,
+            "interface_stop_reasons": self.stopped_interfaces,
+            "interfaces": summaries,
+            "efinance_routes": self.efinance_summaries,
+            "policy": (
+                "AxData/efinance are interface-reference clients, not independent providers. "
+                "Samples are exploratory and cannot create collision pairs, registry promotions, "
+                "or collection suppression without source-date qualification and review."
+            ),
+        }
+        summary_tmp = self.summary_path.with_name(f".{self.summary_path.name}.tmp")
+        summary_tmp.write_text(
+            json.dumps(capture_summary, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        summary_tmp.replace(self.summary_path)
+        self.partial_path.unlink(missing_ok=True)
+
+
+def capture_daily_reference_interfaces(
+    *,
+    out_dir: str | Path,
+    data_date: str,
+    market_phase: str,
+    pool: list[dict[str, Any]],
+    requester: Callable[[str, dict[str, Any], str], list[dict[str, Any]]] | None = None,
+    only_sources: set[str] | None = None,
+) -> dict[str, Any]:
+    """Capture each applicable AxData interface for the complete A-share pool.
+
+    This is invoked only by full daily captures. Selective ``--only`` and
+    ``--only-unit`` runs keep their requested network scope.
+    """
+    target_date = _date_key(data_date)
+    output_dir = Path(out_dir)
+    final_path = output_dir / CAPTURE_FILENAME
+    summary_path = output_dir / SUMMARY_FILENAME
+    try:
+        crosswalk, digest, _basis_digest = _load_crosswalk()
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        return {"status": "failed", "reason": f"crosswalk_invalid:{type(exc).__name__}: {exc}"}
+    previous_summary: dict[str, Any] = {}
+    if final_path.exists() and summary_path.exists():
+        try:
+            previous = json.loads(summary_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+        if (
+            previous.get("data_date") == target_date
+            and previous.get("crosswalk_sha256") == digest
+            and previous.get("market_phase") == market_phase
+        ):
+            previous_summary = previous
+        if (
+            previous.get("data_date") == target_date
+            and previous.get("crosswalk_sha256") == digest
+            and previous.get("market_phase") == market_phase
+            and previous.get("status") == "complete"
+            and only_sources is None
+        ):
+            return {
+                "status": "already_captured",
+                "file": final_path.name,
+                "summary_file": summary_path.name,
+                "inventory_count": previous.get("interface_count", 0),
+                "interface_status_counts": previous.get("interface_status_counts", {}),
+                "efinance_route_count": len(previous.get("efinance_routes", [])),
+                "efinance_status_counts": previous.get("efinance_status_counts", {}),
+                "gateway_observed_call_count": 0,
+                "request_count_scope": previous.get("request_count_scope"),
+                "collision_candidate_pairs_added": 0,
+                "registry_changes": 0,
+            }
+        if previous.get("data_date") == target_date:
+            try:
+                with gzip.open(final_path, "rt", encoding="utf-8") as source:
+                    with (output_dir / PARTIAL_FILENAME).open(
+                        "w", encoding="utf-8", newline="\n"
+                    ) as target:
+                        for line in source:
+                            try:
+                                event = json.loads(line)
+                            except json.JSONDecodeError:
+                                continue
+                            if isinstance(event, dict) and event.get("kind") in {
+                                "request",
+                                "efinance_request",
+                            }:
+                                target.write(
+                                    json.dumps(event, ensure_ascii=False, separators=(",", ":"))
+                                )
+                                target.write("\n")
+            except (OSError, EOFError):
+                (output_dir / PARTIAL_FILENAME).unlink(missing_ok=True)
+    interfaces = [item for item in crosswalk.get("interfaces", []) if isinstance(item, dict)]
+    codes = _pool_codes(pool)
+    if not codes:
+        return {"status": "failed", "reason": "no_valid_six_digit_stock_codes"}
+    capture = _DailyReferenceCapture(
+        out_dir=output_dir,
+        data_date=target_date,
+        market_phase=market_phase,
+        interfaces=interfaces,
+        crosswalk_sha256=digest,
+        requester=requester,
+        only_sources=only_sources,
+        previous_summary=previous_summary,
+    )
+    capture.pool_codes = codes
+    result = capture.run()
+    result["target_codes"] = codes
+    result["crosswalk_sha256"] = digest
+    return result
+
+
+__all__ = ["capture_daily_reference_interfaces"]

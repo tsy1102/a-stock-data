@@ -55,12 +55,23 @@ CORR_SPEARMAN_MIN = 0.6  # |Spearman| 阈值；且需 Pearson+Spearman 同号 + 
 ROUNDING_SCREEN_REL_TOL = 0.005
 ROUNDING_SCREEN_ABS_TOL = 0.01
 
-# 经逐字段审定的公开接口契约可提供语义锚；是否构成独立数据来源仍由来源血缘决定。
+# 来源内官方接口契约可提供语义锚；跨提供方的字段值不组成默认破解配对。
 CONTRACT_ANCHOR_RULES = [
     "仅 active 来源中 status=verified 且含逐字段审定契约证据的身份可标为官方契约字段；单次观察字段不可作契约锚",
-    "已确认来源独立性的官方源（如 Fuyao）仍按普通独立锚参与 L1/L1-U；官方字段定义本身不额外提升关系等级",
-    "底层数据来源独立性未确认且显式声明 official_contract 语义锚的字段参与碰撞；强匹配单列 L1-C",
+    "数值字段对撞只在目标与锚属于同一已确认提供方族时进行；来源族未确认时，仅允许同一运行源内的官方契约锚",
+    "同提供方官方契约锚的强匹配单列 L1-C；不把该结果解释为独立来源证据或跨提供方映射",
+    "不同提供方之间不生成字段值候选；公开资料只核验某个精确来源路径，不合并提供方样本",
+    "同提供方不同运行客户端按同名完整路径及同股同日同阶段的异名精确值进入路线审阅；日期未确认时同批次仅作探索，不作为字段语义定案",
+    "正向方法校准只使用同一提供方族或同一运行源的既有映射；跨提供方映射不参加当前数值校准",
     "L1-C 不计独立来源覆盖、不混入普通 L1/L1-U，也不自动定案",
+]
+
+REFERENCE_REPOSITORY_RULES = [
+    "AxData、efinance 等汇总/客户端仓库按精确接口、底层提供方、endpoint/reportName、参数和日期阶段拆分，不把整个仓库登记成一个数据源",
+    "仓库字段映射是第三方客户端解释；只能用于接口路径、字段覆盖和待核映射线索，不能单独证明官方释义、字段定案或独立来源",
+    "同一底层提供方且接口/参数/证券/日期/阶段对齐时，仓库路线值可进入单独的路线证据层；不加入跨提供方碰撞或独立来源计数",
+    "覆盖审查逐接口比对仓库字段清单与项目实际采集路径，报告缺失和独有字段；只有官方来源契约和样本证据支持后才能修改采集或注册表",
+    "字段键按 endpoint、reportName 和完整路径定身份；同一个 fNN 在不同接口中的含义不得互相转移",
 ]
 
 # ───────────────────────────────────────────────────────────────────────
@@ -72,7 +83,7 @@ PAIR_RESULT_CATEGORIES = [
     (
         "L1-C",
         "官方契约锚候选",
-        "底层来源独立性未确认的契约锚强匹配；不计独立来源覆盖且不自动裁决",
+        "同提供方或同运行源官方契约锚的强匹配；不计独立来源覆盖且不自动裁决",
     ),
     (
         "L4",
@@ -92,8 +103,9 @@ MATCH_CLASSES = [
 
 EVIDENCE_BASES = [
     ("official_contract_anchor_and_value_comparison", "官方契约路径与采集值对照"),
+    ("official_contract_anchor_same_provider_value_comparison", "同提供方官方契约锚与采集值对照"),
     ("official_contract_anchor_provider_unconfirmed", "官方契约锚；底层提供方关系未确认"),
-    ("independent_cross_source_value_comparison", "独立来源之间的采集值对照"),
+    ("independent_cross_source_value_comparison", "历史报告中的独立来源数值对照"),
 ]
 
 ADJUDICATION_PROGRESS = [
@@ -115,7 +127,7 @@ SKIP_RULES = [
     "20 股 ZHB 锚巧合陷阱：任何新映射若与已确立映射矛盾，判为巧合而非发现，须打印原数据人工核实",
     "相关性（Pearson/Spearman）只生成候选，绝不定案",
     f"L1 每日有效样本须 ≥{MIN_DAILY_SAMPLES_L1}，且 ≥{MULTI_DAY_MIN} 个独立交易日/自然事件日",
-    "同一原始来源或已知镜像/别名字段不得作为跨源定案证据",
+    "不同提供方字段不组成日常数值候选；同提供方路线可审阅同名路径及同股同日同阶段异名精确值，未确认日期时同批次线索不得定案",
     "盘中或采集时段未知的行情快照可进入候选分析，但不计入 L1 的日样本与独立日数",
     f"L1 每日须有 ≥{MIN_INFORMATIVE_SAMPLES_L1} 个信息配对；双方同时为 0 或同时缺失不计信息配对",
     f"L4 每日须有 ≥{MIN_DAILY_INFORMATIVE_SAMPLES_L4} 个信息配对；命中率只按信息配对计算，双方同时为 0 或同时缺失不计",
@@ -292,6 +304,19 @@ def print_active_rules(stream: TextIO | None = None) -> TextIO:
         file=out,
     )
     print("-" * 66, file=out)
+    print(
+        "来源范围 : 数值破解仅用同提供方官方契约锚；不同提供方字段不生成对撞候选。",
+        file=out,
+    )
+    print(
+        "接口关系 : 只比较已确认同一提供方的路线；核对同名路径及同股同样本键/来源日/阶段的异名精确值；日期未确认时仅限同批次探索，不跨提供方、不自动定语义或停采。",
+        file=out,
+    )
+    print(
+        "聚合仓库 : AxData/efinance 等按具体接口还原底层提供方；仓库映射仅作单独路线/覆盖证据，不作独立来源或自动定案。",
+        file=out,
+    )
+    print("-" * 66, file=out)
     print("对撞结果类别（候选，不是注册表定案）:", file=out)
     for code, name, desc in PAIR_RESULT_CATEGORIES:
         print(f"  {code} {name}: {desc}", file=out)
@@ -370,7 +395,8 @@ def emit_markdown(path: str | None = None) -> str:
         L.append(f"| {code} | {name} | {desc} |")
     L.append("")
     L.append(
-        f"L1/L1-U 只是独立来源的数值关系候选，必须经过字段身份、单位、日期与注册表裁决。"
+        f"L1/L1-U 是匹配规则的兼容类别；本项目新碰撞不再用不同提供方字段组成候选。"
+        f"同提供方官方契约对照只列 L1-C，仍须经过字段身份、单位、日期与注册表裁决。"
         f"L4 的运行门槛为每个计入日信息配对数 ≥{MIN_DAILY_INFORMATIVE_SAMPLES_L4}，"
         f"这些日子只按信息配对计算合并精确命中率，且须 ≥{L4_MIN_OVERALL_MATCH_RATE:.0%}；"
         "它不是 8~17 个命中数的区间。"
@@ -396,6 +422,10 @@ def emit_markdown(path: str | None = None) -> str:
     for rule in CONTRACT_ANCHOR_RULES:
         L.append(f"- {rule}")
     L.append("")
+    L.append("### 聚合仓库/客户端参考证据层\n")
+    for rule in REFERENCE_REPOSITORY_RULES:
+        L.append(f"- {rule}")
+    L.append("")
     L.append("## 四、不对撞（跳过）规则\n")
     for r in SKIP_RULES:
         L.append(f"- {r}")
@@ -411,7 +441,7 @@ def emit_markdown(path: str | None = None) -> str:
     )
     L.append(
         "- **字段语义已验证才成为字段锚**：只有注册表对精确来源路径记录 verified，"
-        "并满足来源独立性和元数据要求时，才可作为跨源锚；L1 本身不会把字段变成锚。"
+        "并满足来源谱系和元数据要求时，才可作为同提供方契约对照锚；跨提供方字段不参与新碰撞。"
     )
     L.append(
         "- **双向可修正**：L1 遇矛盾新证据可降级或重议"

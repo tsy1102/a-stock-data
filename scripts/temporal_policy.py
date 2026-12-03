@@ -1,7 +1,7 @@
 """Per-source field volatility and date-evidence policy for collision analysis.
 
 Semantic stability and source-date assurance are independent. A stable field may
-support a semantic cross-source match without proving which date its value is
+support a semantic same-provider route match without proving which date its value is
 valid for; volatile or unclassified fields need an explicit source/effective date
 before their samples can contribute to L1 evidence.
 """
@@ -41,7 +41,7 @@ SOURCE_CONFIRMED_DATE_ORIGINS = {
     "record.trade_date",
     "record.timestamp",
 }
-CROSS_SOURCE_INFERRED_DATE_ORIGIN = "cross_source_value_witness"
+SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN = "same_provider_route_value_witness"
 SAME_SOURCE_INFERRED_DATE_ORIGIN = "same_source_row_date_witness"
 BATCH_VALUE_INFERRED_DATE_ORIGIN = "audited_batch_value_date_witness"
 PERIODIC_EFFECTIVE_DATE_ORIGINS = {
@@ -218,9 +218,9 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
         if runtime_source in batch_witness_sources:
             raise TemporalPolicyError(f"运行时来源批次日期见证重复: {runtime_source}")
         batch_witness_sources.add(runtime_source)
-    value_witnesses = policy.get("cross_source_value_witnesses", [])
+    value_witnesses = policy.get("same_provider_route_value_witnesses", [])
     if not isinstance(value_witnesses, list):
-        raise TemporalPolicyError("cross_source_value_witnesses 必须为列表")
+        raise TemporalPolicyError("same_provider_route_value_witnesses 必须为列表")
     value_witness_seen: set[tuple[str, str]] = set()
     required_value_witness_keys = {
         "source",
@@ -248,10 +248,10 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
     }
     for witness in value_witnesses:
         if not isinstance(witness, dict):
-            raise TemporalPolicyError("cross_source_value_witnesses 只能包含对象")
+            raise TemporalPolicyError("same_provider_route_value_witnesses 只能包含对象")
         missing = required_value_witness_keys - set(witness)
         if missing:
-            raise TemporalPolicyError(f"跨源值日期见证缺少字段: {', '.join(sorted(missing))}")
+            raise TemporalPolicyError(f"同提供方路线日期见证缺少字段: {', '.join(sorted(missing))}")
         source, code = witness.get("source"), witness.get("code")
         witness_source, witness_code = (
             witness.get("witness_source"),
@@ -261,10 +261,10 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
             isinstance(value, str) and value.strip()
             for value in (source, code, witness_source, witness_code)
         ):
-            raise TemporalPolicyError("跨源值日期见证必须有完整 source/code 身份")
+            raise TemporalPolicyError("同提供方路线日期见证必须有完整 source/code 身份")
         identity = (cast(str, source), cast(str, code))
         if identity in value_witness_seen:
-            raise TemporalPolicyError(f"跨源值日期见证目标重复: {source}::{code}")
+            raise TemporalPolicyError(f"同提供方路线日期见证目标重复: {source}::{code}")
         value_witness_seen.add(identity)
         runtime_paths = witness.get("runtime_paths")
         if (
@@ -273,28 +273,30 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
             or any(not isinstance(path, str) or not path.strip() for path in runtime_paths)
             or len(set(runtime_paths)) != len(runtime_paths)
         ):
-            raise TemporalPolicyError("跨源值日期见证 runtime_paths 必须是非空且唯一的路径列表")
+            raise TemporalPolicyError(
+                "同提供方路线日期见证 runtime_paths 必须是非空且唯一的路径列表"
+            )
         if (
             not isinstance(witness.get("witness_runtime_path"), str)
             or not witness["witness_runtime_path"].strip()
         ):
-            raise TemporalPolicyError("跨源值日期见证必须有 witness_runtime_path")
+            raise TemporalPolicyError("同提供方路线日期见证必须有 witness_runtime_path")
         evidence_file, evidence_sha256 = (
             witness.get("evidence_file"),
             witness.get("evidence_sha256"),
         )
         if not isinstance(evidence_file, str) or not evidence_file.strip():
-            raise TemporalPolicyError("跨源值日期见证必须引用证据文件")
+            raise TemporalPolicyError("同提供方路线日期见证必须引用证据文件")
         if not isinstance(evidence_sha256, str) or not re.fullmatch(
             r"[0-9a-f]{64}", evidence_sha256
         ):
-            raise TemporalPolicyError("跨源值日期见证必须有小写 SHA-256")
+            raise TemporalPolicyError("同提供方路线日期见证必须有小写 SHA-256")
         reason = witness.get("reason")
         if not isinstance(reason, str) or not reason.strip():
-            raise TemporalPolicyError("跨源值日期见证必须说明依据和范围")
+            raise TemporalPolicyError("同提供方路线日期见证必须说明依据和范围")
         thresholds = witness.get("thresholds")
         if not isinstance(thresholds, dict) or set(thresholds) != required_thresholds:
-            raise TemporalPolicyError("跨源值日期见证 thresholds 缺失或包含未知项")
+            raise TemporalPolicyError("同提供方路线日期见证 thresholds 缺失或包含未知项")
         for key in required_thresholds - {
             "min_exact_ratio",
             "min_nonzero_exact_ratio",
@@ -303,7 +305,7 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
         }:
             value = thresholds.get(key)
             if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
-                raise TemporalPolicyError(f"跨源值日期见证阈值 {key} 必须为正整数")
+                raise TemporalPolicyError(f"同提供方路线日期见证阈值 {key} 必须为正整数")
         for key in required_thresholds & {
             "min_exact_ratio",
             "min_nonzero_exact_ratio",
@@ -312,7 +314,7 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
         }:
             value = thresholds.get(key)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 1:
-                raise TemporalPolicyError(f"跨源值日期见证阈值 {key} 必须位于 (0, 1]")
+                raise TemporalPolicyError(f"同提供方路线日期见证阈值 {key} 必须位于 (0, 1]")
     return policy
 
 
@@ -400,9 +402,9 @@ def resolve_audited_batch_value_date_witness(
         or witness["witness_runtime_source"] not in value_aliases
         or not target_family
         or not value_family
-        or target_family == value_family
+        or target_family != value_family
     ):
-        raise TemporalPolicyError("批次日期见证来源别名或独立性不符合配置")
+        raise TemporalPolicyError("批次日期见证必须属于同一已确认提供方族")
 
     policy_dir = Path(policy_path).resolve().parent
     evidence_path = (policy_dir / witness["evidence_file"]).resolve()
@@ -780,50 +782,52 @@ def _runtime_field_id(alias: str, runtime_path: str) -> str:
     return f"{alias}{runtime_path}" if runtime_path.startswith("[") else f"{alias}.{runtime_path}"
 
 
-def _cross_source_value_witness_index(
+def _same_provider_route_value_witness_index(
     policy: dict[str, Any],
     registry: dict[str, Any],
     lineage: dict[str, Any],
     policy_path: str | Path,
 ) -> list[dict[str, Any]]:
-    """Resolve reviewed cross-source date witnesses and fail closed on drift."""
+    """Resolve reviewed same-provider route date witnesses and fail closed on drift."""
     records = _registry_identity_index(registry)
     resolved: list[dict[str, Any]] = []
     policy_dir = Path(policy_path).resolve().parent
-    for witness in policy.get("cross_source_value_witnesses", []):
+    for witness in policy.get("same_provider_route_value_witnesses", []):
         source, code = witness["source"], witness["code"]
         witness_source, witness_code = witness["witness_source"], witness["witness_code"]
         target_record = records.get((source, code))
         anchor_record = records.get((witness_source, witness_code))
         if target_record is None:
-            raise TemporalPolicyError(f"跨源值日期见证目标不在逐源注册表中: {source}::{code}")
+            raise TemporalPolicyError(f"同提供方路线日期见证目标不在逐源注册表中: {source}::{code}")
         if target_record.get("status") in {"conflict", "disproved"}:
-            raise TemporalPolicyError(f"跨源值日期见证目标处于阻断状态: {source}::{code}")
+            raise TemporalPolicyError(f"同提供方路线日期见证目标处于阻断状态: {source}::{code}")
         if anchor_record is None or anchor_record.get("status") != "verified":
             raise TemporalPolicyError(
-                f"跨源值日期见证锚字段未验证: {witness_source}::{witness_code}"
+                f"同提供方路线日期见证锚字段未验证: {witness_source}::{witness_code}"
             )
         target_aliases = SLA.runtime_aliases_for_source(source, lineage)
         anchor_aliases = SLA.runtime_aliases_for_source(witness_source, lineage)
         if not target_aliases or not anchor_aliases:
-            raise TemporalPolicyError("跨源值日期见证来源缺少运行时别名")
+            raise TemporalPolicyError("同提供方路线日期见证来源缺少运行时别名")
         for target_alias in target_aliases:
             target_family = SLA.runtime_family(target_alias, lineage)
             for anchor_alias in anchor_aliases:
                 anchor_family = SLA.runtime_family(anchor_alias, lineage)
-                if not target_family or not anchor_family or target_family == anchor_family:
+                if not target_family or not anchor_family or target_family != anchor_family:
                     raise TemporalPolicyError(
-                        f"跨源值日期见证来源族不独立: {target_alias} / {anchor_alias}"
+                        f"同提供方路线日期见证来源族不一致或未确认: {target_alias} / {anchor_alias}"
                     )
         evidence_path = policy_dir / witness["evidence_file"]
         try:
             evidence_hash_candidates = text_file_sha256_candidates(evidence_path)
         except OSError as exc:
             raise TemporalPolicyError(
-                f"跨源值日期见证证据文件无法读取: {evidence_path}: {exc}"
+                f"同提供方路线日期见证证据文件无法读取: {evidence_path}: {exc}"
             ) from exc
         if witness["evidence_sha256"] not in evidence_hash_candidates:
-            raise TemporalPolicyError(f"跨源值日期见证证据哈希变化: {witness['evidence_file']}")
+            raise TemporalPolicyError(
+                f"同提供方路线日期见证证据哈希变化: {witness['evidence_file']}"
+            )
         for target_alias in target_aliases:
             expected_target_code = SLA.normalize_runtime_field_code(target_alias, code)
             for runtime_path in witness["runtime_paths"]:
@@ -832,7 +836,7 @@ def _cross_source_value_witness_index(
                 )
                 if normalized_target_path != expected_target_code:
                     raise TemporalPolicyError(
-                        f"跨源值日期见证运行路径不对应注册身份: {source}::{runtime_path}"
+                        f"同提供方路线日期见证运行路径不对应注册身份: {source}::{runtime_path}"
                     )
                 for anchor_alias in anchor_aliases:
                     expected_anchor_code = SLA.normalize_runtime_field_code(
@@ -843,7 +847,7 @@ def _cross_source_value_witness_index(
                     )
                     if normalized_anchor_path != expected_anchor_code:
                         raise TemporalPolicyError(
-                            "跨源值日期见证锚运行路径不对应注册身份: "
+                            "同提供方路线日期见证锚运行路径不对应注册身份: "
                             f"{witness_source}::{witness['witness_runtime_path']}"
                         )
                     resolved.append(
@@ -870,11 +874,11 @@ def _numeric_decimal(value: Any) -> Decimal | None:
     return result if result.is_finite() else None
 
 
-def _apply_cross_source_value_witnesses(
+def _apply_same_provider_route_value_witnesses(
     store: dict[str, dict[str, Any]],
     witnesses: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], list[str]]:
-    """Infer dates only for exact rows after a strict multi-day numeric audit."""
+    """Infer dates only for exact same-provider route rows after a strict multi-day audit."""
     summaries: dict[str, Any] = {}
     diagnostics: list[str] = []
     for witness in witnesses:
@@ -891,13 +895,13 @@ def _apply_cross_source_value_witnesses(
                 "evidence_file": witness["evidence_file"],
                 "evidence_sha256": witness["evidence_sha256"],
             }
-            diagnostics.append(f"跨源值日期见证缺少样本字段: {summary_key}")
+            diagnostics.append(f"同提供方路线日期见证缺少样本字段: {summary_key}")
             continue
         if (
             target_info.get("src") != witness["target_alias"]
             or anchor_info.get("src") != witness["witness_alias"]
         ):
-            raise TemporalPolicyError(f"跨源值日期见证运行时来源不匹配: {summary_key}")
+            raise TemporalPolicyError(f"同提供方路线日期见证运行时来源不匹配: {summary_key}")
 
         target_values = target_info.get("vals", {})
         anchor_values = anchor_info.get("vals", {})
@@ -977,8 +981,8 @@ def _apply_cross_source_value_witnesses(
                 day = key[1][2:]
                 if day not in daily_qualified:
                     continue
-                metadata["as_of_date_origin"] = CROSS_SOURCE_INFERRED_DATE_ORIGIN
-                metadata["cross_source_date_witness"] = {
+                metadata["as_of_date_origin"] = SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN
+                metadata["same_provider_route_date_witness"] = {
                     "source": witness["witness_source"],
                     "code": witness["witness_code"],
                     "date": day,
@@ -1016,7 +1020,7 @@ def _apply_cross_source_value_witnesses(
             },
         }
         diagnostics.append(
-            f"跨源值日期见证 {summary_key}: {exact}/{pairs} 精确，"
+            f"同提供方路线日期见证 {summary_key}: {exact}/{pairs} 精确，"
             f"{nonzero_exact}/{nonzero_pairs} 非零精确，"
             f"{len(daily_qualified)} 个交易日满足日阈值；"
             f"{'日期推断已启用' if thresholds_met else '未达到门槛'}"
@@ -1257,7 +1261,7 @@ def apply_store_policies(
         registry = FRA.load_registry() if registry is None else registry
         lineage = SLA.load_source_lineage() if lineage is None else lineage
         runtime_index = build_runtime_policy_index(policy, registry, lineage)
-        value_witness_index = _cross_source_value_witness_index(
+        value_witness_index = _same_provider_route_value_witness_index(
             policy, registry, lineage, policy_path
         )
     except (OSError, TypeError, ValueError) as exc:
@@ -1275,7 +1279,7 @@ def apply_store_policies(
     row_date_witness_summary, row_date_witness_diagnostics = _apply_row_date_witnesses(
         store, policy, registry, lineage
     )
-    value_witness_summary, value_witness_diagnostics = _apply_cross_source_value_witnesses(
+    value_witness_summary, value_witness_diagnostics = _apply_same_provider_route_value_witnesses(
         store, value_witness_index
     )
 
@@ -1287,7 +1291,7 @@ def apply_store_policies(
         "class_counts": dict(sorted(counts.items())),
         "row_timestamp_witnesses": timestamp_witness_summary,
         "row_date_witnesses": row_date_witness_summary,
-        "cross_source_value_witnesses": value_witness_summary,
+        "same_provider_route_value_witnesses": value_witness_summary,
         "diagnostics": (
             witness_diagnostics + row_date_witness_diagnostics + value_witness_diagnostics
         ),
@@ -1317,12 +1321,12 @@ def l1_date_eligible(info: dict[str, Any], sample_meta: dict[str, Any]) -> bool:
         and isinstance(same_source_witness.get("code"), str)
     ):
         return True
-    cross_source_witness = sample_meta.get("cross_source_date_witness")
+    same_provider_route_witness = sample_meta.get("same_provider_route_date_witness")
     if (
-        date_origin == CROSS_SOURCE_INFERRED_DATE_ORIGIN
-        and isinstance(cross_source_witness, dict)
-        and cross_source_witness.get("validated") is True
-        and isinstance(cross_source_witness.get("evidence_sha256"), str)
+        date_origin == SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN
+        and isinstance(same_provider_route_witness, dict)
+        and same_provider_route_witness.get("validated") is True
+        and isinstance(same_provider_route_witness.get("evidence_sha256"), str)
     ):
         return True
     batch_witness = sample_meta.get("audited_batch_date_witness")
@@ -1365,11 +1369,11 @@ def relation_date_evidence(
                 SOURCE_CONFIRMED_DATE_ORIGINS | {SAME_SOURCE_INFERRED_DATE_ORIGIN}
             )
         )
-        cross_source_inferred = (
+        same_provider_route_inferred = (
             bool(origins)
-            and CROSS_SOURCE_INFERRED_DATE_ORIGIN in origins
+            and SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN in origins
             and set(origins).issubset(
-                SOURCE_CONFIRMED_DATE_ORIGINS | {CROSS_SOURCE_INFERRED_DATE_ORIGIN}
+                SOURCE_CONFIRMED_DATE_ORIGINS | {SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN}
             )
         )
         batch_inferred = (
@@ -1384,8 +1388,8 @@ def relation_date_evidence(
             status = "source_date_confirmed"
         elif same_source_inferred:
             status = "same_source_date_inferred"
-        elif cross_source_inferred:
-            status = "cross_source_date_inferred"
+        elif same_provider_route_inferred:
+            status = "same_provider_route_date_inferred"
         elif batch_inferred:
             status = "audited_batch_date_inferred"
         elif stable:
@@ -1407,15 +1411,15 @@ def relation_date_evidence(
         in {
             "source_date_confirmed",
             "same_source_date_inferred",
-            "cross_source_date_inferred",
+            "same_provider_route_date_inferred",
             "audited_batch_date_inferred",
         }
         for item in sides
     ):
         if any(item["date_status"] == "audited_batch_date_inferred" for item in sides):
             alignment = "audited_batch_dates_inferred"
-        elif any(item["date_status"] == "cross_source_date_inferred" for item in sides):
-            alignment = "cross_source_dates_inferred"
+        elif any(item["date_status"] == "same_provider_route_date_inferred" for item in sides):
+            alignment = "same_provider_route_dates_inferred"
         elif any(item["date_status"] == "same_source_date_inferred" for item in sides):
             alignment = "same_source_dates_inferred"
         else:

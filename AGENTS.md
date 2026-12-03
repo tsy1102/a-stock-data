@@ -17,9 +17,11 @@
 
 ## 2. 日期与证据资格
 
+- 破解和接口关系审查先按 [`source_lineage.json`](docs/field_verification/source_lineage.json) 划分已确认的上游提供方族；数值候选、路线重叠和日期见证只在同一提供方族内进行。路线审查可对齐同名路径，也可在同股票、样本键、来源日和阶段下比较异名路径精确值。通达信、同花顺、东财及 KPH/KPL 等不同来源不得互相聚合或作为自动碰撞配对；未确认血缘的路线保持隔离。数值一致仅是同族路线线索，不证明字段语义或接口可替代，须另核接口覆盖、日期、更新频率和失败行为。
+- AxData、efinance 等汇总/客户端仓库按具体接口、底层提供方、endpoint/reportName、参数和日期阶段拆分；仓库不是独立数据源，仓库字段映射不是官方定义。其路线值与字段覆盖在单独证据层对照对应官方来源和项目 raw，不加入跨提供方碰撞、独立来源计数、主字典定案或自动停采；完整规则见 [`COLLISION_RULES.md`](docs/field_verification/COLLISION_RULES.md) 与 [`ADJUDICATION_WORKFLOW.md`](docs/field_verification/ADJUDICATION_WORKFLOW.md)。
 - 分别识别运行自然日（`run_date` / `capture_date`）、A 股交易日、目录目标数据日（`data_date`）和来源实际数据日（`as_of_date` 或来源契约指定日期）；不得相互替代。
 - 日期相差一天本身不表示采集错误或数据过期。结合交易日历、运行时点、来源日期规则和原始证据判断样本资格；补采时段细则见 [`DAILY_RUNBOOK.md`](docs/field_verification/DAILY_RUNBOOK.md)。
-- 日期继承仅适用于精确登记且通过证据校验的同记录、响应批次或审计批次范围。须确认日期唯一、覆盖范围充分且无锚冲突；来源名、目录名和运行时间本身不足以继承日期。具体生效范围以 [`temporal_policy.json`](docs/field_verification/temporal_policy.json)、裁决证据及对应代码为准。
+- 日期继承仅适用于精确登记且通过证据校验的同记录、同一提供方族内审计过的响应批次或审计批次范围。不得用不同提供方的数值推断目标来源日期。须确认日期唯一、覆盖范围充分且无锚冲突；来源名、目录名和运行时间本身不足以继承日期。具体生效范围以 [`temporal_policy.json`](docs/field_verification/temporal_policy.json)、裁决证据及对应代码为准。
 - 行情按交易日序列比较；新闻、公告、分红和财报按事件日、生效日或报告期判断。来源日期未确认的样本不得作为正式碰撞输入或定案证据；同一来源数据日的重复采集不算独立日期样本。观测日期不得替代业务日期。
 
 ## 3. PowerShell、Python 与测试

@@ -183,7 +183,9 @@ def build_field_name_candidates(
                 "inventory_path": _display_path(inventory_path),
                 "sample_count": len(values),
                 "sample_dates": dates,
-                "evidence_basis": "field name only; requires value and independent-source review",
+                "evidence_basis": (
+                    "field name only; requires exact-path official contract or same-provider route evidence"
+                ),
             }
         )
 
@@ -228,7 +230,7 @@ def append_field_name_candidate_report(report_md: str, result: dict[str, Any]) -
         f"完整逐条记录保存在碰撞 JSON；名称线索清单：`{result.get('inventory_path', '')}`。"
     )
     lines.append(
-        "> 拼音、英文、缩写和混合拆词只用于检索候选；必须结合原始值、接口定义和独立来源复核，"
+        "> 拼音、英文、缩写和混合拆词只用于检索候选；必须结合原始值、精确接口定义或同提供方路线证据，"
         "不得据此定案或改写主字典。"
     )
     lines.extend(

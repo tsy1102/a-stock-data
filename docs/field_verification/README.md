@@ -25,6 +25,7 @@
 ## 目录与检索
 
 - 日期目录保存对应批次的 raw、meta 和碰撞产物。目录日期是目标数据日，不自动等于运行日期或每个来源的实际数据日。
+- 完整默认采集另保存 `reference_repository_capture.jsonl.gz` 与 `reference_repository_capture_summary.json`，记录 AxData/efinance 逐接口参考样本；它们不是正式来源 raw，也不自动进入碰撞定案。
 - research/ 保存按日期或轮次组织的分析报告和审计表；adjudications/ 保存正式裁决及其证据引用。
 - derived_evidence/ 保存可复算的公式关系 CSV。样本必须与裁决一起保留。
 - 当前样本保留边界由仓库根目录 AGENTS.md 和 scripts/capture_retention.py 决定；不得将边界前样本当作当前碰撞输入。

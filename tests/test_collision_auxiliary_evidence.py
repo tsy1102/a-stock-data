@@ -85,6 +85,10 @@ def test_daily_aggregate_evidence_deduplicates_dates_and_drops_raw_values(tmp_pa
                         },
                     },
                 },
+                "endpoint_identities": {
+                    "stock_shortline_indicators_tdx": {"status": "operationally_redundant"},
+                    "kph_limit_up_history": {"status": "observing"},
+                },
                 "probe": {
                     "status": "sampled",
                     "interface_id": "tencent_realtime_snapshot",
@@ -123,6 +127,11 @@ def test_daily_aggregate_evidence_deduplicates_dates_and_drops_raw_values(tmp_pa
     assert result["axdata"]["passive_field_comparison_totals"][
         "axdata_shortline_vs_eltdx:return_on_equity"
     ] == {"equal": 18, "different": 2, "both_null": 0, "missing": 0}
+    assert all(
+        "kph_limit_up_history_vs_kpl_detail" not in key
+        for key in result["axdata"]["passive_field_comparison_totals"]
+    )
+    assert "kph_limit_up_history" not in result["axdata"]["daily_records"][0]["endpoint_identities"]
     assert "ftshare" not in result
     historical = evidence.build_daily_aggregate_evidence(
         [first, second], ["20261012"], include_retired_sources=True
@@ -136,6 +145,7 @@ def test_daily_aggregate_evidence_deduplicates_dates_and_drops_raw_values(tmp_pa
     assert "600519" not in serialized
     assert "10.5" not in serialized
     assert "axdata_value" not in serialized
+    assert "kph_limit_up_history_vs_kpl_detail" not in serialized
 
 
 def test_auxiliary_report_keeps_aggregate_checks_out_of_anchor_lane():
@@ -175,3 +185,70 @@ def test_auxiliary_report_keeps_aggregate_checks_out_of_anchor_lane():
     assert "257 个接口" in report
     assert "来源身份状态" in report
     assert "partially_redundant（18 个数据日后复验）；待核 1 字段" in report
+
+
+def test_reference_repository_capture_summary_flows_into_collision_report(tmp_path):
+    folder = _folder(
+        tmp_path,
+        "20261202",
+        market_date="2026-12-02",
+        capture_date="2026-12-02",
+    )
+    summary = {
+        "data_date": "2026-12-02",
+        "market_phase": "closed",
+        "status": "complete",
+        "captured_at": "2026-12-02T16:30:00+08:00",
+        "interface_count": 257,
+        "gateway_observed_call_count": 1432,
+        "request_count_scope": "project gateway calls only",
+        "interfaces": [
+            {
+                "interface_id": "stock_demo",
+                "source_code": "tdx",
+                "scope": "stock_pool",
+                "status": "collected",
+                "target_stock_count": 20,
+                "planned_request_count": 20,
+                "successful_request_count": 20,
+                "sampled_codes": ["600000"],
+            }
+        ],
+        "efinance_route_count": 18,
+        "efinance_routes": [
+            {
+                "function": "get_realtime_quotes",
+                "endpoint": "/api/qt/ulist.np/get",
+                "status": "collected",
+                "sample_count": 1,
+                "successful_sample_count": 1,
+                "target_stock_count": 20,
+                "successful_stock_request_count": 20,
+                "matched_stock_count": 20,
+                "matched_codes": ["600000"],
+            }
+        ],
+    }
+    (tmp_path / folder.name / "reference_repository_capture_summary.json").write_text(
+        json.dumps(summary), encoding="utf-8"
+    )
+
+    result = evidence.build_daily_aggregate_evidence([folder], ["20261202"])
+    reference = result["reference_repository_capture"]
+    record = reference["daily_records"][0]
+    report = evidence.append_daily_aggregate_report("# Collision", result)
+
+    assert reference["data_date_count"] == 1
+    assert reference["evidence_role"].startswith("exploratory_route_sampling_only")
+    assert record["axdata_interface_count"] == 257
+    assert record["efinance_route_count"] == 18
+    assert record["gateway_observed_call_count"] == 1432
+    assert record["axdata_interface_status_counts"] == {"collected": 1}
+    assert record["efinance_route_status_counts"] == {"collected": 1}
+    assert "AxData 与 efinance 全接口参考采样" in report
+    assert "257 / collected: 1" in report
+    assert "18 / collected: 1" in report
+    assert "600000" not in report
+
+    excluded = evidence.build_daily_aggregate_evidence([folder], ["20261201"])
+    assert excluded["reference_repository_capture"]["data_date_count"] == 0

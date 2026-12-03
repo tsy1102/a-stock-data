@@ -3,6 +3,12 @@
 > 核对日期：2026-10-10。此表用于先确认接口与字段覆盖，再根据受控样本决定是否调整采集。
 > 字段命中按名称精确匹配；它不自动证明语义、单位、复权、日期口径或计算公式等价。
 
+> **当前范围说明（2026-12-03）：**本交叉表保留历史研究记录。当前破解与来源替代审查只比较 `source_lineage.json` 已确认属于同一提供方的运行路线；通达信、同花顺、东方财富，以及 KPH（开盘红）与 KPL（开盘啦）均保持来源隔离。历史报告中 KPH/KPL 的逐值对照不再进入当前碰撞汇总或替代结论。既有逐字段字典裁决仍按各自裁决记录管理，不因历史上的跨源数值相等而推导来源可替代。
+
+> **接口级参考证据（2026-12-03）：**AxData 是多提供方聚合框架，不把 `axdata` 整体映射到任何一个数据家族。每个接口依其 adapter 实现、endpoint 和请求参数归到具体提供方；仓库中间字段名只作客户端映射参考。当前碰撞报告单独呈现 TDX shortline、Tencent snapshot、Eastmoney Ulist 等接口到本项目采集路线的关系及已有观测，不将这些仓库接口当作额外独立来源或自动碰撞配对。静态字段覆盖见本表及 JSON；值一致性仍以对应官方源的同接口、同参数、同证券、同数据日/阶段 raw 对照为准。
+
+> **每日全接口采样（2026-12-03）：**默认完整采集另会按接口级限流直采本交叉表中适用 A 股的接口，并采集固定 efinance 快照中的 18 条东财路线；当前股票池的逐股接口使用全部 20 只股票。逐接口状态见 `reference_repository_capture_summary.json`，逐请求响应见 `reference_repository_capture.jsonl.gz`。这些输出是独立的第三方实现/路由观察证据，不写入本静态表或主字典，也不自动进入数值碰撞、定案或采集退役。
+
 ## 口径与证据
 
 - 项目依赖固定为 `axdata==0.1.4`；本表从该项目 `.venv` 的 AxData catalog 枚举请求接口及 RequestField。
@@ -296,7 +302,7 @@
 1. `tdx_ext` 在项目当前来源谱系中没有精确的 `tdx_ext` 家族登记或专用采集器；`collect_etf` 仅列为资产类别相关，不当作接口覆盖。
 2. 在静态映射基线时，AxData `kph`（开盘红）没有项目内同家族来源登记/采集器；项目 `开盘啦(kpl)` 是另一来源，不能据此合并为已覆盖。后续已单独接入 KPH 历史涨停接口，并与 KPL 分别登记来源族。
 3. 东方财富、巨潮、腾讯、新浪、财联社、交易所等存在同家族采集器，但此表只把它们列为候选；每个 AxData 接口是否重复，必须看 JSON 中的接口字段名、项目主字典完整路径和实际采集函数证据，不能只按提供方名称判定。
-4. 当前只有 `stock_shortline_indicators_tdx` 能确认项目实际调用 AxData 的同名接口；项目 ELTDX 短线 helper 是另一实现。其它“同源候选”尚不等于端点级替代。
+4. 截至本页 2026-10 静态基线，只有 `stock_shortline_indicators_tdx` 位于项目生产采集路径；项目 ELTDX 短线 helper 是另一实现。2026-12-03 新增的全接口参考采样器会直采适用接口，但不作为生产消费者或替代接入。其它“同源候选”尚不等于端点级替代。
 5. `cls_market_emotion` 和 `kph_limit_ladder` 在项目 `collect_market_sources` 中分别有 `get_cls_market_emotion`、`get_kph_limit_ladder` 方法路径，经 levistock 调用；这不是 AxData 直连，也尚未用同批样本证明字段值等价。来源实现可核对 [levistock CLS](https://github.com/fleetinglife/levistock/blob/808d8187a6dd2a781dc51efeb1581f35d68e66c7/levistock/market/market_emotion_cls.py) 与 [levistock KPH](https://github.com/fleetinglife/levistock/blob/808d8187a6dd2a781dc51efeb1581f35d68e66c7/levistock/stock/stock_fupanla_kph.py)。
 6. 在本页静态映射基线中，CLS 市场情绪和 KPH 天梯方法都归在 `市场源(market_sources)` 聚合路径下，来源谱系的 `independence_family` 为空；二者同名字段仍不能仅凭静态路径定案。后续新增的 KPH 历史涨停接口与 KPL 明细则分别登记为 KPH/KPL 来源族，只有双交易日逐股核实的六组字段关系进入 E3，详见末尾实施增补。
 7. 项目 `get_cls_market_emotion` 的注释说 levistock 内部直连东财，但 levistock 当前对应实现使用 `x-quote.cls.cn` 财联社 URL；这是已核实的源码注释冲突，后续应修正注释并复核限流归属。
@@ -311,7 +317,7 @@
 
 - 接口：257/257 均已标关系状态；字段：3343/3,343 均已标关系状态与证据等级。
 - 静态映射基线：26 个 `source_fields` 来源身份、35 个计划运行源名、2469 条项目字段路径均已进入映射。名称/路径命中仍只是候选。
-- 后续 KPH/KPL 双交易日实测已把六组逐股对应关系升为 E3；12 条来源字段路径已登记为 verified，并纳入主字典生成投影和独立来源锚。其他接口与字段的静态候选状态不变。
+- 后续历史记录曾以 KPH/KPL 双交易日逐股对照登记六组字段关系和 12 条来源路径；该跨产品对照不符合当前来源隔离方法，因此只作历史背景，不进入当前碰撞报告、来源替代审查或新增定案证据。注册表中的既有逐字段状态仍按其裁决证据单独审阅，不代表两产品同源或可替代。
 - 选择性目录 `docs/field_verification/20261009/` 含 ZHB、TDX、ELTDX、AxData；ZHB `as_of_date=20261009`，ELTDX/AxData 短线分别报告 `stats_date=2026-10-09` / `20261009`。不是全项目全源采集；AxData 有 18/20 条可用记录。
 - 短线 AxData/ELTDX 对照：18 只股票、31 个同名字段、558 个值比较；327 个非空完全相同、4 个近似、115 对均空、112 个不同。差异和腾讯 PE 字段索引疑点详见报告。
 - 腾讯、KPH、CNINFO 各有明确目标日期/事件证据的受控样本；CLS 与 TDX 快照响应缺少来源日期，暂只作结构观察。
@@ -319,8 +325,8 @@
 - 当前运行环境已安装项目约束的 `axdata==0.1.4`。未运行 `--all`，未请求 Eastmoney push2；本轮未观察到 403/429 或封禁。
 - 首次 `--only zhb,tdx` 的控制台摘要仍列出 Tencent/push2，但参数和 `meta.json` 均确认没有请求这些源；这是待修复的状态展示问题，不是实际采集调用。
 
-### KPH/KPL 涨停明细实施增补
+### KPH 与 KPL 历史采集记录（保留归档）
 
 - KPL 原有涨停明细从 `market_sources` 拆分为 `raw_kpl.json`，不重复请求；AxData `kph_limit_up_history` 每次单次调用、`persist=False`、不重试，另写 `raw_kph.json`。限流/封禁状态会阻止该次 KPH 历史请求。
-- 两个交易日的 85 只重叠股票中，六项原始值逐项完全一致：`limit_time` ↔ `zt_time`、`seal_amount` ↔ `max_seal`、`seal_money` ↔ `seal_amount`、`net_inflow` ↔ `main_inflow`、`turnover` ↔ `amount`、`turnover_rate` ↔ `turnover_real`。KPH 另补充 5、7 行；仍为补充名单，不替代 KPL。
+- 历史报告记录了两个交易日的 85 只重叠股票及六组值一致情况；这只描述该批样本的跨产品观测，不证明接口同源、字段语义等价或路线可替代。KPH、KPL 仍分别采集、分别分析；当前规则不再生成两者的日常被动比较。
 - 北交所 `.SH`/`SSE` 上游标识异常保留在告警/观察字段，不参与数值碰撞。KPH raw 保留所有有限数值字段，未定案字段继续作为候选；仅六组已核实关系加入主字典 verified 路径。

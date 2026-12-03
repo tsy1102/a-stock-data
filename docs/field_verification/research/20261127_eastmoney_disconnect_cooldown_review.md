@@ -49,3 +49,40 @@
 2. 不把当前故障报告为“已确认 IP 封禁”。应分别记录 `peer_disconnect`、`rate_limited_response`、`dns_resolution_failure` 与 `suppressed_before_request`；后者只统计本地保护器跳过数。
 3. 诊断器此前把所有 `suppressed_before_request` 固定标为 `circuit_breaker`，且只从 URL 提取主机名，导致 Push2 冷却记录的风险类型错误、主机为空。现修为按错误标记区分 `provider_cooldown` 与 `circuit_breaker`，从 `domain=` 解析主机，并将含 `RemoteDisconnected` 的已尝试请求单列为 `peer_disconnect`。历史 `meta.json` 不回写，未来批次开始使用新分类。
 4. 本轮只用留存 raw/meta、实现和公开规范核对；诊断代码的离线回归不向东财发送请求。
+
+## 2026-12-03 冷却时长复核
+
+### 本轮证据
+
+- 17:44:21（北京时间）`push2.eastmoney.com` 出现一次 `RemoteDisconnected`。该请求由 `--dry-run` 的旧实现意外发出；现已将 dry-run 改为零网络访问并加入回归。它是实际传输断连，但不应被误称为用户要求的采集失败。
+- 17:50:44 `push2delay.eastmoney.com` 在真实采集中再次出现 `RemoteDisconnected`。没有 HTTP 状态码、DNS 错误或 TLS 错误；其余股票请求被本地保护器跳过，不能统计成独立的远端失败。
+- 两个不同端点组在 10 分钟内断连，满足原有共享冷却触发条件。由于 12 月 2 日已有一次家族级断连记录，旧的统一 3 倍、24 小时递增策略将本次家族暂停放大到 6 小时 45 分钟。第一条信号来自错误的 dry-run 探测，且两条信号都没有 HTTP 限流状态码；这个时长对弱传输证据过于保守。
+
+### 调整后的策略
+
+1. 保留 Push2、Push2Delay、Push2Ex 各自的本地节奏和单端点 5 分钟断连冷却；同端点重复断连不递增。
+2. 两个不同 Push2 节奏组在 10 分钟内断连时仍短暂暂停家族，避免当轮继续切子域探测；首次 5 分钟，后续同类确认按 2 倍递增，最高 30 分钟。
+3. 只有相同证据类别才继承递增等级。无状态断连不继承 HTTP 429 的级别；HTTP 429 继续使用原有 3 倍退避、20 小时本地上限，并遵守 `Retry-After`。
+4. 读取旧状态时，将 `repeated_remote_disconnect` 的截止时间压到最后一次确认后的 30 分钟；单次旧 `remote_disconnect` 仍只保留 5 分钟兼容暂停。过期状态不再阻止请求。
+5. 参考采样修复后，东财请求仍由 `_quick_request` 先检查持久冷却；冷却有效时不会触发 DNS 或发送 HTTP。不得通过删除状态、换子域或关闭限流来提前采集。
+
+### 公开证据边界
+
+- 东方财富[法律声明](https://about.eastmoney.com/home/legal)禁止造成不合理或不成比例的高负载，并保留限制访问的权利，但未公布 Push2 的逐 IP 或逐端点速率。
+- [RFC 6585 §4 和 §7.2](https://httpwg.org/specs/rfc6585.html)定义 429 为限流响应，同时允许服务端在限制资源使用时直接丢弃连接。因此 `RemoteDisconnected` 是有用的传输证据，但不足以证明 IP 封禁，也不足以支撑与明确 429 相同的数小时递增。
+
+## 2026-12-03 参考采样器熔断范围复核
+
+- 本次 AxData/efinance 全接口样本中，`eastmoney_stock_sector_belong` 经 `push2delay.eastmoney.com` 一次远端断连后，旧参考采样器将 `source_code=eastmoney` 全局标停，连不同路径和 efinance 路线也被合成阻断。该行为是采样器自己的来源级短路，不是网络层 Push2 冷却规则要求的范围。
+- 当前 `sc_network` 将 Push2、Push2Delay、Push2EX 分成不同端点节奏组；单次无响应断连只冷却对应端点。跨不同 Push2 节奏组的重复断连才按现有证据策略短暂共享家族冷却；明确 429 和连续 403 另按风险组处理。故采样器改为对 Eastmoney 逐接口停止，其他 Eastmoney 路线继续经过网络层的真实端点/风险组冷却检查。
+- 该改动不清除、不绕过持久冷却，也不提高请求速率。对同一接口触发 403/429 或连续三次失败仍停止该接口；此后独立接口是否可请求由 `sc_network` 判断。续采只选择 Eastmoney 与修复 HEAD 语义的 CNInfo，沿用 20 股样本池和原数据日；不重试已出现独立传输失败的交易所、Sina、TDX 或 KPH 路线。
+- 19:14:18 的定向续采中，`push2delay.eastmoney.com` 的板块归属请求发生一次 `RemoteDisconnected`；19:16:54，`push2his.eastmoney.com` 的历史行情请求也发生一次 `RemoteDisconnected`。两次都是不同 Push2 节奏组、没有 HTTP 状态码，间隔不足 3 分钟，按现行规则触发家族暂停；状态记录的截止点为 19:46:58（30 分钟上限，因此前同类事件级别已递增）。这支持短时家族保护，但不能确认 IP 封禁。
+- 在 Push2 家族暂停前，东财其余 90 条成功响应中包括 20 股行情/快照、DataCenter 财务和持股人数、龙虎榜及其他路线；DataCenter 之后仍未进入 Push2 家族冷却。当前采集汇总中 efinance 为 9 条 `sampled`、8 条本地 `provider_cooldown`、1 条 `failed`；其中 8 条冷却状态不是新收到的 HTTP 429。另有 `emh5.eastmoney.com` 股东详情 3 次读取超时，已停止该独立路线。由此确认：之前整个 `eastmoney` 与 efinance 路线被一处 Push2Delay 失败一并挡住，属于参考采样器的范围错误；现在逐接口停止后，独立东财路线可继续。家族冷却仍只适用于 Push2 端点族在不同节奏组的重复断连。
+- 本次定向续采已实际验证修正后的范围；Push2 家族冷却仍在有效期时不再补采或探测其子域。下一轮正常采集由 `sc_network` 按各自本地/家族冷却状态处理；原始失败与冷却跳过均保存在参考归档中。后续采集摘要还会显式写入 `source_stop_reasons` 和 `interface_stop_reasons`，以便区分源级与接口级停止。
+
+## 2026-12-03 续采后的弱断连时长复核（覆盖本日较早策略）
+
+- 上节记录了当时的 30 分钟上限；续采实测中，Push2Delay 与 Push2His 两个不同节奏组在约 3 分钟内分别断连，因旧家族历史等级触发 30 分钟暂停。没有收到 HTTP 状态码，旧等级还可能包含错误 dry-run 探测，因此这段时长对弱信号过长。
+- 保留“两组独立断连后短暂停家族”的保护，端点本地断连仍暂停 5 分钟；把共享家族弱断连改为固定 5 分钟、不递增、不继承旧等级。读取旧 `repeated_remote_disconnect` 状态时，以最后一次事件后 5 分钟为上限并重置等级；过期状态按正常流程清理，不手动删除。
+- 该修订不改变 Push2、Push2Delay、Push2EX 的各自请求频率，不改变连续 403 和 HTTP 429 规则。HTTP 429 仍是明确限频响应，保留 `Retry-After` 与独立退避等级；当前补采没有收到 429，因此没有证据放宽其规则。
+- 本次不在共享弱断连窗口后追加探测。独立 DataCenter/eFinance 路线已成功采样；后续 Push2 请求等待既有端点状态自然到期，并由正常采集复验。

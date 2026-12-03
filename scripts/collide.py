@@ -90,6 +90,7 @@ from scripts.collision_candidate_methods import (
     MAX_METHOD_CANDIDATES,
     MAX_TARGET_METHOD_CANDIDATES,
     MIN_CANDIDATE_PAIRS,
+    MIN_CANDIDATE_SECURITIES,
     MIN_DAILY_L1,
     MIN_DAILY_L4,
     MIN_INFORMATIVE_DAILY_L1,
@@ -521,45 +522,50 @@ def _method_candidate_for_pair(left_id, right_id, L, R):
     if len(numeric) < MIN_CANDIDATE_PAIRS:
         return None, "insufficient_numeric_samples"
 
+    distinct_security_count = len({row[0][0] for row in numeric})
     x_values = [row[1] for row in numeric]
     y_values = [row[2] for row in numeric]
-    correlations = _correlation_metrics(x_values, y_values)
     methods = []
-    if correlations is not None:
-        pearson = correlations["pearson"]
-        spearman = correlations["spearman"]
-        if (
-            spearman is not None
-            and abs(spearman) >= (CR.CORR_SPEARMAN_MIN if RULES_OK else 0.6)
-            and pearson * spearman > 0
-            and correlations["leave_one_out_sign_stable"]
-        ):
-            methods.append(
-                {
-                    "method": "robust_correlation",
-                    **{
-                        key: round(value, 4) if isinstance(value, float) else value
-                        for key, value in correlations.items()
-                    },
-                }
-            )
-        if abs(pearson) >= 0.98:
-            x_mean = sum(x_values) / len(x_values)
-            y_mean = sum(y_values) / len(y_values)
-            x_var = sum((value - x_mean) ** 2 for value in x_values)
-            if x_var > 0:
-                slope = sum((x - x_mean) * (y - y_mean) for x, y in zip(x_values, y_values)) / x_var
-                intercept = y_mean - slope * x_mean
+    enough_independent_securities = distinct_security_count >= MIN_CANDIDATE_SECURITIES
+    if enough_independent_securities:
+        correlations = _correlation_metrics(x_values, y_values)
+        if correlations is not None:
+            pearson = correlations["pearson"]
+            spearman = correlations["spearman"]
+            if (
+                spearman is not None
+                and abs(spearman) >= (CR.CORR_SPEARMAN_MIN if RULES_OK else 0.6)
+                and pearson * spearman > 0
+                and correlations["leave_one_out_sign_stable"]
+            ):
                 methods.append(
                     {
-                        "method": "affine_formula",
-                        "formula": f"right ≈ {slope:.8g} × left + {intercept:.8g}",
-                        "r_squared": round(pearson * pearson, 6),
+                        "method": "robust_correlation",
+                        **{
+                            key: round(value, 4) if isinstance(value, float) else value
+                            for key, value in correlations.items()
+                        },
                     }
                 )
-    temporal = _temporal_candidate([row[0] for row in numeric], L["vals"], R["vals"])
-    if temporal is not None:
-        methods.append(temporal)
+            if abs(pearson) >= 0.98:
+                x_mean = sum(x_values) / len(x_values)
+                y_mean = sum(y_values) / len(y_values)
+                x_var = sum((value - x_mean) ** 2 for value in x_values)
+                if x_var > 0:
+                    slope = (
+                        sum((x - x_mean) * (y - y_mean) for x, y in zip(x_values, y_values)) / x_var
+                    )
+                    intercept = y_mean - slope * x_mean
+                    methods.append(
+                        {
+                            "method": "affine_formula",
+                            "formula": f"right ≈ {slope:.8g} × left + {intercept:.8g}",
+                            "r_squared": round(pearson * pearson, 6),
+                        }
+                    )
+        temporal = _temporal_candidate([row[0] for row in numeric], L["vals"], R["vals"])
+        if temporal is not None:
+            methods.append(temporal)
 
     left_tokens = _semantic_tokens(left_id)
     right_tokens = _semantic_tokens(right_id)
@@ -574,6 +580,8 @@ def _method_candidate_for_pair(left_id, right_id, L, R):
                 }
             )
     if not methods:
+        if not enough_independent_securities:
+            return None, "insufficient_distinct_securities"
         return None, "no_method_signal"
 
     sample_dates = sorted({row[0][1] for row in numeric})
@@ -587,6 +595,7 @@ def _method_candidate_for_pair(left_id, right_id, L, R):
             "sample_count": len(numeric),
             "sample_dates": sample_dates,
             "evidence_sources": evidence_sources,
+            "distinct_security_count": distinct_security_count,
             "sample_codes": sorted({row[0][0] for row in numeric})[:20],
         },
         "candidate",
@@ -683,6 +692,8 @@ def _known_mapping_candidate_controls(store, known_mappings):
         candidate, reason = _method_candidate_for_pair(left_id, right_id, left, right)
         if candidate is not None:
             counts["with_method_signal"] += 1
+        elif reason == "insufficient_distinct_securities":
+            counts["insufficient_distinct_security_pairs"] += 1
         elif reason.startswith("insufficient"):
             counts["insufficient_numeric_samples"] += 1
         else:
@@ -1343,7 +1354,9 @@ def run(args):
                         )
                         approximate_match_evidence.append(near_match)
                 method_candidate, candidate_reason = _method_candidate_for_pair(li, ri, L, R)
-                if candidate_reason.startswith("insufficient"):
+                if candidate_reason == "insufficient_distinct_securities":
+                    pair_stats_by_left[li]["insufficient_distinct_security_pairs"] += 1
+                elif candidate_reason.startswith("insufficient"):
                     pair_stats_by_left[li]["insufficient_numeric_samples"] += 1
                 elif candidate_reason == "no_method_signal":
                     pair_stats_by_left[li]["no_method_signal"] += 1

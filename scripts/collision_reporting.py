@@ -390,6 +390,7 @@ def append_candidate_triage_report(
         "single_method_candidate_needs_external_check": "单候选，需外部证据",
         "source_lineage_gap": "来源血缘缺口",
         "field_coverage_identity_unmapped": "覆盖字段未映射到运行路径",
+        "insufficient_independent_securities": "独立证券样本不足",
         "joint_sample_coverage_gap": "共同样本不足",
         "no_current_method_signal": "当前方法未发现信号",
         "source_local_semantics_required": "优先核本源契约、字段名与公开定义",
@@ -479,13 +480,14 @@ def append_candidate_triage_report(
 
     if frontier:
         lines.append(f"\n### 补足全局截断的字段候选（{len(frontier)}）\n")
-        lines.append("| 未知字段 | 候选字段 | 方法 | 样本 | 日期 | 来源 |")
+        lines.append("| 未知字段 | 候选字段 | 方法 | 样本 / 证券 | 日期 | 来源 |")
         lines.append("|:--|:--|:--|--:|:--|:--|")
         for candidate in frontier[:100]:
             lines.append(
                 f"| `{candidate.get('left')}` | `{candidate.get('right')}` | "
                 f"{', '.join(item.get('method', '') for item in candidate.get('methods', []))} | "
-                f"{candidate.get('sample_count', 0)} | "
+                f"{candidate.get('sample_count', 0)} / "
+                f"{candidate.get('distinct_security_count', len(candidate.get('sample_codes', [])))} | "
                 f"{', '.join(candidate.get('sample_dates', [])[:5])} | "
                 f"{', '.join(candidate.get('evidence_sources', []))} |"
             )
@@ -521,7 +523,8 @@ def append_candidate_triage_report(
     lines.append(
         f"- 同提供方已登记正向对照：当前窗口有 {positive.get('eligible_numeric_pairs', 0)} 组数值关系可评估，"
         f"{positive.get('with_method_signal', 0)} 组被方法候选识别；样本不足 "
-        f"{positive.get('insufficient_numeric_samples', 0)} 组；跨提供方或血缘未确认的映射跳过 "
+        f"{positive.get('insufficient_numeric_samples', 0)} 组，独立证券不足 "
+        f"{positive.get('insufficient_distinct_security_pairs', 0)} 组；跨提供方或血缘未确认的映射跳过 "
         f"{positive.get('cross_or_unconfirmed_provider_pairs', 0)} 组。此计数仅检查方法覆盖，不是准确率。"
     )
     lines.append(

@@ -277,21 +277,24 @@ def build_candidate_triage(
         elif count == 1:
             status = "single_method_candidate_needs_external_check"
             priority = 2
-        elif pair_counts.get("unknown_lineage_skips", 0):
-            status = "source_lineage_gap"
-            priority = 3
         elif target_coverage["source_count"] == 0 and target_coverage["status"] == "available":
             status = "field_coverage_identity_unmapped"
             priority = 4
+        elif pair_counts.get("insufficient_distinct_security_pairs", 0):
+            status = "insufficient_independent_securities"
+            priority = 5
         elif pair_counts.get("insufficient_numeric_samples", 0):
             status = "joint_sample_coverage_gap"
-            priority = 5
+            priority = 6
         elif same_provider_contract_comparisons:
             status = "no_current_method_signal"
-            priority = 6
+            priority = 7
+        elif pair_counts.get("unknown_lineage_skips", 0):
+            status = "source_lineage_gap"
+            priority = 8
         else:
             status = "source_local_semantics_required"
-            priority = 7
+            priority = 9
         rows.append(
             {
                 "left": left_id,

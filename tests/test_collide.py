@@ -1888,6 +1888,27 @@ def test_method_candidates_keep_metrics_dates_and_source_provenance():
     assert {"robust_correlation", "affine_formula", "semantic_label"} <= methods
     assert candidate["sample_dates"] == ["T:20260929"]
     assert candidate["evidence_sources"] == ["sina", "tdx"]
+    assert candidate["distinct_security_count"] == 20
+
+
+def test_method_candidate_rejects_repeated_observations_from_only_two_securities():
+    left_values = {}
+    right_values = {}
+    for day_index in range(10):
+        day = f"202610{day_index + 1:02d}"
+        left_values[("000007", f"T:{day}")] = day_index + 1
+        left_values[("000011", f"T:{day}")] = day_index + 101
+        right_values[("000007", f"T:{day}")] = 1.8988
+        right_values[("000011", f"T:{day}")] = 1.3186
+    left = _field(left_values, "ulist239")
+    right = _field(right_values, "event_dc")
+
+    candidate, reason = collide._method_candidate_for_pair(
+        "ulist239.f63", "event_dc.ipo_calendar[].TURNOVERRATE", left, right
+    )
+
+    assert candidate is None
+    assert reason == "insufficient_distinct_securities"
 
 
 def test_range_disjoint_unit_conversion_pairs_remain_eligible_for_analysis(monkeypatch):
@@ -2220,6 +2241,38 @@ def test_candidate_triage_reports_provider_local_contract_scope():
     assert triage["summary"]["targets_with_same_provider_contract_comparisons"] == 1
 
 
+def test_candidate_triage_prioritizes_independent_sample_gap_over_partial_lineage_skips():
+    triage = collide.build_candidate_triage(
+        ["ulist239.f63"],
+        {},
+        {
+            "ulist239.f63": {
+                "contract_anchor_pairs": 68,
+                "unknown_lineage_skips": 28,
+                "insufficient_numeric_samples": 34,
+                "insufficient_distinct_security_pairs": 31,
+            }
+        },
+        {},
+        {
+            "records": {
+                "东财-ulist239.f63": {
+                    "source": "东财-ulist239(np/get)",
+                    "code": "f63",
+                    "runtime_aliases": {"ulist239"},
+                    "source_as_of_days": {"T:20261203"},
+                    "candidate_days": {"T:20261203"},
+                }
+            },
+            "summary": {"coverage_detail_files": 1},
+        },
+        {},
+        {},
+    )
+
+    assert triage["targets"][0]["status"] == "insufficient_independent_securities"
+
+
 def test_candidate_triage_routes_unpaired_fields_to_source_local_semantics():
     triage = collide.build_candidate_triage(
         ["unknown.target"],
@@ -2310,6 +2363,7 @@ def test_candidate_triage_markdown_renders_evidence_and_control_summaries():
             "eligible_numeric_pairs": 2,
             "with_method_signal": 1,
             "insufficient_numeric_samples": 0,
+            "insufficient_distinct_security_pairs": 0,
         },
         "negative_control": {"numeric_refuted_pairs": 1, "with_method_signal": 1},
     }

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-03",
+  "evidence_file": "docs/field_verification/adjudications/20261203_market_sources_day_path.md",
+  "evidence_sha256": "b412f09a84f7b52b0467a66344060003df05d1bfec2c39f345944512078f9792",
+  "decisions": [
+    {
+      "id": "20261203-market-sources-kpl-day-normalized",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "day"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_market_sentiment_response_date",
+      "meaning": "KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。",
+      "unit": "",
+      "section": "2026-12-03 复合市场采集器 KPL day 归一化路径实证定案",
+      "rationale": "capture_catalog.py 将精确子接口登记为 stock_common.get_kpl_market_sentiment，collect_market_sources() 直接调用适配器并在 market_sources.kpl_sentiment 保留结果。stock_common/sc_kpl.py 明确将 ChangeStatistics.info[0].Day 原样复制为 day。保留期内 28 个同时保存 raw 与归一化值的成功样本 28/28 相等，零反例；完整路径审计未发现根级 market_sources.day。此裁决只确认复合采集器中的 KPL 归一化字段，不确认同名 Fuyao 字段，不建立来源独立性或跨来源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-12-03；30 个同时具备 meta 与 raw_market_sources 的保留归档，逐批检查完整 JSON 路径；目录日期与 meta.data_date 一致。",
+        "comparison_count": 28,
+        "matched_count": 28,
+        "counterexample_count": 0,
+        "excluded_count": 2,
+        "observation_count": 30
+      }
+    }
+  ]
+}

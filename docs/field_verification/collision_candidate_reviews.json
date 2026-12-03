@@ -1212,6 +1212,88 @@
         "schema_version": 1
       }
     },
+    "cc1_042ceea8feb0e9ce3250af35c5d4d58a52162bb09c171d38e999b8c30f373baf": {
+      "current": {
+        "candidate_id": "cc1_042ceea8feb0e9ce3250af35c5d4d58a52162bb09c171d38e999b8c30f373baf",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "2460716492eac22a914fb618cd9493a69fed09c5cf09741883db133b676dea97",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_042ceea8feb0e9ce3250af35c5d4d58a52162bb09c171d38e999b8c30f373baf",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "2460716492eac22a914fb618cd9493a69fed09c5cf09741883db133b676dea97",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].PROFIT",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_045b66ccda7516235d98196010b76bb69dfd4f23e934d6b14ce59a295f0f802f": {
       "current": {
         "candidate_id": "cc1_045b66ccda7516235d98196010b76bb69dfd4f23e934d6b14ce59a295f0f802f",
@@ -8782,6 +8864,88 @@
         "schema_version": 1
       }
     },
+    "cc1_175769c56f57b19a20a4626f35f0553afc95a4c1427245b61c5410bb9285c938": {
+      "current": {
+        "candidate_id": "cc1_175769c56f57b19a20a4626f35f0553afc95a4c1427245b61c5410bb9285c938",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "be8d31e2ba9684ef62ea743ae684501acf45d617101bfc180752fa5984ed4c8b",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_175769c56f57b19a20a4626f35f0553afc95a4c1427245b61c5410bb9285c938",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "be8d31e2ba9684ef62ea743ae684501acf45d617101bfc180752fa5984ed4c8b",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": 0.8343,
+              "leave_one_out_min": 0.6308,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": 0.6489,
+              "spearman": 0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].ISSUE_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_17873d1752d64882da49282668124b5d1c27751aac771b0bc52d44335691fda4": {
       "current": {
         "candidate_id": "cc1_17873d1752d64882da49282668124b5d1c27751aac771b0bc52d44335691fda4",
@@ -11945,6 +12109,88 @@
         "schema_version": 1
       }
     },
+    "cc1_209c2efd51537d42b852395970b1aca526388ec76bee6461e9125563fea83b39": {
+      "current": {
+        "candidate_id": "cc1_209c2efd51537d42b852395970b1aca526388ec76bee6461e9125563fea83b39",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "a0754bbc5626dab0f09890b87f9fbcc3e62df28f959e6c0c9c42123195c9b15d",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_209c2efd51537d42b852395970b1aca526388ec76bee6461e9125563fea83b39",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "a0754bbc5626dab0f09890b87f9fbcc3e62df28f959e6c0c9c42123195c9b15d",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].LD_OPEN_PREMIUM",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_2124b8ee8cc2fac08d3037c8dec464c40d09cf4eaf2af288b67b68c0b145c3ec": {
       "current": {
         "candidate_id": "cc1_2124b8ee8cc2fac08d3037c8dec464c40d09cf4eaf2af288b67b68c0b145c3ec",
@@ -13448,6 +13694,88 @@
         },
         "kind": "l4_candidate",
         "method_version": "collision-candidate-v4",
+        "schema_version": 1
+      }
+    },
+    "cc1_25af75eb2043116e014dbb34f6ab644fadc8d6d2669b7931deac649b3411c6cf": {
+      "current": {
+        "candidate_id": "cc1_25af75eb2043116e014dbb34f6ab644fadc8d6d2669b7931deac649b3411c6cf",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "2abfa32f18c4ed96518c585b28919c3cca7b27eb61e8e7eee92151ad3eb9878f",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_25af75eb2043116e014dbb34f6ab644fadc8d6d2669b7931deac649b3411c6cf",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "2abfa32f18c4ed96518c585b28919c3cca7b27eb61e8e7eee92151ad3eb9878f",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": 0.8343,
+              "leave_one_out_min": 0.6308,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": 0.6489,
+              "spearman": 0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].LIMIT_UP_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -17090,6 +17418,88 @@
         "schema_version": 1
       }
     },
+    "cc1_318be348a6e82c60788455ad59d33a97a46e49aaadeb2155c327ff6e939277e1": {
+      "current": {
+        "candidate_id": "cc1_318be348a6e82c60788455ad59d33a97a46e49aaadeb2155c327ff6e939277e1",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "455c8620ddf09b100d2861f0b321753d8aad6ed5e1b553927708ac5dfa7fbc15",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_318be348a6e82c60788455ad59d33a97a46e49aaadeb2155c327ff6e939277e1",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "455c8620ddf09b100d2861f0b321753d8aad6ed5e1b553927708ac5dfa7fbc15",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].IPO_YIELD",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_31d37f957193cb3f53118d4cf2c1f7338ad6fa1a2611d4dedc09d4f666a9eed4": {
       "current": {
         "candidate_id": "cc1_31d37f957193cb3f53118d4cf2c1f7338ad6fa1a2611d4dedc09d4f666a9eed4",
@@ -20690,6 +21100,88 @@
         },
         "kind": "method_pair",
         "method_version": "collision-candidate-v9",
+        "schema_version": 1
+      }
+    },
+    "cc1_3b51bfdb66e3d08b877fe971043fd20fc4f40e5821e70bcedbd81de7b4483ae3": {
+      "current": {
+        "candidate_id": "cc1_3b51bfdb66e3d08b877fe971043fd20fc4f40e5821e70bcedbd81de7b4483ae3",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "cf27912ff8226c27651b7f04d8d5b2bf39a99dc52c5e4e31fcf0e0da8a7ab89d",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_3b51bfdb66e3d08b877fe971043fd20fc4f40e5821e70bcedbd81de7b4483ae3",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "cf27912ff8226c27651b7f04d8d5b2bf39a99dc52c5e4e31fcf0e0da8a7ab89d",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": 0.8343,
+              "leave_one_out_min": 0.6308,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": 0.6489,
+              "spearman": 0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].ISSUE_NUM",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -29940,6 +30432,88 @@
         "schema_version": 1
       }
     },
+    "cc1_621ec125107e9b7e826f0bb4d36f73706d8ccb58ae7fe44df60644156d4ba9f1": {
+      "current": {
+        "candidate_id": "cc1_621ec125107e9b7e826f0bb4d36f73706d8ccb58ae7fe44df60644156d4ba9f1",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "888bb952506b721785212e581b0cc4f9a309c90d43d5e33080d7d244064003a3",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_621ec125107e9b7e826f0bb4d36f73706d8ccb58ae7fe44df60644156d4ba9f1",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "888bb952506b721785212e581b0cc4f9a309c90d43d5e33080d7d244064003a3",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].OPEN_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_622474897ef9b6cb6bdeb2f6341e8ba7f458f02e93f1cdc5daaab25ead2198b3": {
       "current": {
         "candidate_id": "cc1_622474897ef9b6cb6bdeb2f6341e8ba7f458f02e93f1cdc5daaab25ead2198b3",
@@ -32467,6 +33041,88 @@
         "schema_version": 1
       }
     },
+    "cc1_68c6082171fd97a4a3900df36d9b4b1189a4150c3977beeb1848106a04b5e3a6": {
+      "current": {
+        "candidate_id": "cc1_68c6082171fd97a4a3900df36d9b4b1189a4150c3977beeb1848106a04b5e3a6",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "a3d6c7fe4660157dc949b8e98c95f12ebc22fc354bae015e4b1339d3f42893c5",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_68c6082171fd97a4a3900df36d9b4b1189a4150c3977beeb1848106a04b5e3a6",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "a3d6c7fe4660157dc949b8e98c95f12ebc22fc354bae015e4b1339d3f42893c5",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": 0.8343,
+              "leave_one_out_min": 0.6308,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": 0.6489,
+              "spearman": 0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].MZYQ_PAY_FUND",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_693722be27e7ddddc7e95e439e4dc5cce0b84ec2cefda8320345bbd0051dc32e": {
       "current": {
         "candidate_id": "cc1_693722be27e7ddddc7e95e439e4dc5cce0b84ec2cefda8320345bbd0051dc32e",
@@ -33376,6 +34032,88 @@
         "schema_version": 1
       }
     },
+    "cc1_6e896c7a350ef305ded35a71ba749c90b90d1e5aa89ff2103164bf0343b15776": {
+      "current": {
+        "candidate_id": "cc1_6e896c7a350ef305ded35a71ba749c90b90d1e5aa89ff2103164bf0343b15776",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "ac0c06aeef5c7ec45de5142a776f42d8148613c3b2a4a69cab03548d086466b4",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_6e896c7a350ef305ded35a71ba749c90b90d1e5aa89ff2103164bf0343b15776",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "ac0c06aeef5c7ec45de5142a776f42d8148613c3b2a4a69cab03548d086466b4",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].LD_HIGH_CHANG",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_6ec8b0203cb271780d3cc944f35b642f448d9fdb866bb535803d603544dfeea6": {
       "current": {
         "candidate_id": "cc1_6ec8b0203cb271780d3cc944f35b642f448d9fdb866bb535803d603544dfeea6",
@@ -33466,6 +34204,88 @@
         },
         "kind": "method_pair",
         "method_version": "collision-candidate-v9",
+        "schema_version": 1
+      }
+    },
+    "cc1_6f0a07f55d8262d65291c6388f4b4ff38c0c1538259251f7ce7e5827c48b255d": {
+      "current": {
+        "candidate_id": "cc1_6f0a07f55d8262d65291c6388f4b4ff38c0c1538259251f7ce7e5827c48b255d",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "4fc38150d489bb77480cad1cb0fc9009f3b85eec2b9696b35ce11df489411c97",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_6f0a07f55d8262d65291c6388f4b4ff38c0c1538259251f7ce7e5827c48b255d",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "4fc38150d489bb77480cad1cb0fc9009f3b85eec2b9696b35ce11df489411c97",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].AMPLITUDE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -35060,6 +35880,88 @@
         "schema_version": 1
       }
     },
+    "cc1_73bff9089e8b304f0a003c519bc7ab2f372eb88ff770261283ed5c2a839fc49e": {
+      "current": {
+        "candidate_id": "cc1_73bff9089e8b304f0a003c519bc7ab2f372eb88ff770261283ed5c2a839fc49e",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "7e5371af12cb1d6a4270a9bc91588555daa466cb747b0ee3bd04cb23eb433f1c",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_73bff9089e8b304f0a003c519bc7ab2f372eb88ff770261283ed5c2a839fc49e",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "7e5371af12cb1d6a4270a9bc91588555daa466cb747b0ee3bd04cb23eb433f1c",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].LD_CLOSE_CHANGE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_7479c1a3ebeed6bc9ebcfe7d38e84d6b98f501f5ad146d9ec4988e96ef22451a": {
       "current": {
         "candidate_id": "cc1_7479c1a3ebeed6bc9ebcfe7d38e84d6b98f501f5ad146d9ec4988e96ef22451a",
@@ -36641,6 +37543,88 @@
         },
         "kind": "method_pair",
         "method_version": "collision-candidate-v9",
+        "schema_version": 1
+      }
+    },
+    "cc1_7b275bcb122290d5d2855a37c429955d489264334ef0aed9c10a9aa01baf357a": {
+      "current": {
+        "candidate_id": "cc1_7b275bcb122290d5d2855a37c429955d489264334ef0aed9c10a9aa01baf357a",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "2e39964f493c1a54922a653466dfd2ab74cbbf6188f1b1b2cb0603e669adac81",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_7b275bcb122290d5d2855a37c429955d489264334ef0aed9c10a9aa01baf357a",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "2e39964f493c1a54922a653466dfd2ab74cbbf6188f1b1b2cb0603e669adac81",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].OD_HIGH_CHANGE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -39149,6 +40133,88 @@
         "schema_version": 1
       }
     },
+    "cc1_7fa74f8a70c98ad4ef2b2b3c4e98b408ddcdb3678c57ed6de5f8184e4fe43050": {
+      "current": {
+        "candidate_id": "cc1_7fa74f8a70c98ad4ef2b2b3c4e98b408ddcdb3678c57ed6de5f8184e4fe43050",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "315c8af9fd419f97478b039c755261131567da2884886f23cd03283ad038d9c6",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_7fa74f8a70c98ad4ef2b2b3c4e98b408ddcdb3678c57ed6de5f8184e4fe43050",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "315c8af9fd419f97478b039c755261131567da2884886f23cd03283ad038d9c6",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].AVERAGE_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_805a925ecde21a7201affadd746cfab4cae020c92d30511474bf4887ff92d59e": {
       "current": {
         "candidate_id": "cc1_805a925ecde21a7201affadd746cfab4cae020c92d30511474bf4887ff92d59e",
@@ -41015,6 +42081,88 @@
         "schema_version": 1
       }
     },
+    "cc1_83b7405c4dfe7c2d7a954184b696e5cbef2ef4946f5962397f55e69de5f8ad50": {
+      "current": {
+        "candidate_id": "cc1_83b7405c4dfe7c2d7a954184b696e5cbef2ef4946f5962397f55e69de5f8ad50",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "c2f29248de18b42aa749269a5210b32db2c13af69efb55977c47fca73de56146",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_83b7405c4dfe7c2d7a954184b696e5cbef2ef4946f5962397f55e69de5f8ad50",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "c2f29248de18b42aa749269a5210b32db2c13af69efb55977c47fca73de56146",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].TOTAL_CHANGE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_83e9c28d0a6fb4b713aefba881f6f55186c03c5aba5d3383b40e5576ea7de0fa": {
       "current": {
         "candidate_id": "cc1_83e9c28d0a6fb4b713aefba881f6f55186c03c5aba5d3383b40e5576ea7de0fa",
@@ -41796,6 +42944,88 @@
         },
         "kind": "method_pair",
         "method_version": "collision-candidate-v2",
+        "schema_version": 1
+      }
+    },
+    "cc1_84c6dc7494ebb7859db327a49a97f80ed26b0b433ae6a71af3466f5a141b69ad": {
+      "current": {
+        "candidate_id": "cc1_84c6dc7494ebb7859db327a49a97f80ed26b0b433ae6a71af3466f5a141b69ad",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "e543d473168c8542a2bec4577689636946a3017dfbeb78c0023ab132319117c3",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_84c6dc7494ebb7859db327a49a97f80ed26b0b433ae6a71af3466f5a141b69ad",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "e543d473168c8542a2bec4577689636946a3017dfbeb78c0023ab132319117c3",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": 0.8343,
+              "leave_one_out_min": 0.6308,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": 0.6489,
+              "spearman": 0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].TOTAL_SHARES",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -44799,6 +46029,88 @@
         "schema_version": 1
       }
     },
+    "cc1_91ce638e5e39e84931b6ad8713811902f2c9ca1ee44b86d3bc0e89f0d247a0c9": {
+      "current": {
+        "candidate_id": "cc1_91ce638e5e39e84931b6ad8713811902f2c9ca1ee44b86d3bc0e89f0d247a0c9",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "a04edc21fbb1921a7868f38ade5b1dfafb6b5ef4e9adec5a625aaf3b7bbd940d",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_91ce638e5e39e84931b6ad8713811902f2c9ca1ee44b86d3bc0e89f0d247a0c9",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "a04edc21fbb1921a7868f38ade5b1dfafb6b5ef4e9adec5a625aaf3b7bbd940d",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].CLOSE_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_92186cc8e05769306b48bfbb2787a7d4e275b3eac66076a1cefe164b5ab0d5e0": {
       "current": {
         "candidate_id": "cc1_92186cc8e05769306b48bfbb2787a7d4e275b3eac66076a1cefe164b5ab0d5e0",
@@ -46554,6 +47866,88 @@
         },
         "kind": "method_pair",
         "method_version": "collision-candidate-v7",
+        "schema_version": 1
+      }
+    },
+    "cc1_97bbbe69cef01ca4c4049c222fcc85dda1bf57e5a37361da2eb1d496f3cf57ed": {
+      "current": {
+        "candidate_id": "cc1_97bbbe69cef01ca4c4049c222fcc85dda1bf57e5a37361da2eb1d496f3cf57ed",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "3a0273ec315531b044d09ab8903cd914cbaf337c775ea0c396049949884d8c8f",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_97bbbe69cef01ca4c4049c222fcc85dda1bf57e5a37361da2eb1d496f3cf57ed",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "3a0273ec315531b044d09ab8903cd914cbaf337c775ea0c396049949884d8c8f",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].LD_AVERAGE_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -56892,6 +58286,88 @@
         },
         "kind": "method_pair",
         "method_version": "collision-candidate-v9",
+        "schema_version": 1
+      }
+    },
+    "cc1_b4ffba92eb6b6d569b443fa0dc0d899b26af57f2531a33ae9e95a8f18cc1f8cc": {
+      "current": {
+        "candidate_id": "cc1_b4ffba92eb6b6d569b443fa0dc0d899b26af57f2531a33ae9e95a8f18cc1f8cc",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "eb70bd97276ed18e92936dcde61416c0b597de4e1b80ffbd6b102cddc8562224",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_b4ffba92eb6b6d569b443fa0dc0d899b26af57f2531a33ae9e95a8f18cc1f8cc",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "eb70bd97276ed18e92936dcde61416c0b597de4e1b80ffbd6b102cddc8562224",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": 0.8343,
+              "leave_one_out_min": 0.6308,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": 0.6489,
+              "spearman": 0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].TOTAL_ISSUE_NUM",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -74179,6 +75655,88 @@
         "schema_version": 1
       }
     },
+    "cc1_e838ae303449f3a9efa128b45bdbf9db641d07785ccaf8d5d1fa05533d272bd8": {
+      "current": {
+        "candidate_id": "cc1_e838ae303449f3a9efa128b45bdbf9db641d07785ccaf8d5d1fa05533d272bd8",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "2d136687db00a8715887b28a87ea543553ee28cb20e4610d0a950f0a9effed8a",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_e838ae303449f3a9efa128b45bdbf9db641d07785ccaf8d5d1fa05533d272bd8",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "2d136687db00a8715887b28a87ea543553ee28cb20e4610d0a950f0a9effed8a",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].TURNOVERRATE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_e8a1b6337b993043e339c7ee1edb766f26899aba5fe0e9a11899445ad3ab126c": {
       "current": {
         "candidate_id": "cc1_e8a1b6337b993043e339c7ee1edb766f26899aba5fe0e9a11899445ad3ab126c",
@@ -78144,6 +79702,88 @@
         "schema_version": 1
       }
     },
+    "cc1_f4db35fe9001f17b96c33a565aa9997610ae7e37a67e7c1119e0e3b762da81cd": {
+      "current": {
+        "candidate_id": "cc1_f4db35fe9001f17b96c33a565aa9997610ae7e37a67e7c1119e0e3b762da81cd",
+        "disposition": "insufficient_evidence",
+        "duplicate_of": null,
+        "event_id": "9cc7a5a1d6911af8006f7251484a88461c39dd05aa9f423d5f73536f1df4e62e",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+            "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+          },
+          {
+            "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+            "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+          }
+        ],
+        "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+        "reviewed_at": "2026-12-03T21:18:55+08:00",
+        "reviewer": "Codex"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_f4db35fe9001f17b96c33a565aa9997610ae7e37a67e7c1119e0e3b762da81cd",
+          "disposition": "insufficient_evidence",
+          "duplicate_of": null,
+          "event_id": "9cc7a5a1d6911af8006f7251484a88461c39dd05aa9f423d5f73536f1df4e62e",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261203/exploratory/20261203/capture_20261203/20261203_collision_report.json",
+              "sha256": "349e73962573dcb5fd2730cd7a6357a140d2b8c0d9cb77951a3c90afb699f9bb"
+            },
+            {
+              "path": "research/20261201_r55_ulist239_f63_same_response_summary.json",
+              "sha256": "4bf890c8dd124ae0bfb78877b40456c4726a01b3eb07474042f407e3ee02648e"
+            }
+          ],
+          "rationale": "逐项检查本候选的完整多日相关性结果、来源内官方锚与候选诊断，并对照 f63 的 R55 同响应数值/公式筛查。该候选仅为 robust_correlation；20 个候选都来自同一未知路径 ulist239.f63 与 event_dc.ipo_calendar 的不同字段，覆盖 10 个交易日但仅有 000007、000011 两只证券，且各字段呈相同的绝对相关系数。没有官方契约锚命中、共享证券留出或精确/公式匹配，现有结果不能区分业务含义，也不能排除两只股票样本结构造成的相关。结论仅为证据不足；不据此定案或更新注册表。将 f63 暂时轮出目标，待获得更广证券覆盖、可追溯的官方字段路径或新的独立样本后再复核。",
+          "reviewed_at": "2026-12-03T21:18:55+08:00",
+          "reviewer": "Codex"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "evidence_sources": [
+            "event_dc",
+            "ulist239"
+          ],
+          "left": "ulist239.f63",
+          "methods": [
+            {
+              "leave_one_out_max": -0.6308,
+              "leave_one_out_min": -0.8343,
+              "leave_one_out_sign_stable": true,
+              "method": "robust_correlation",
+              "pearson": -0.6489,
+              "spearman": -0.7804
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].OPEN_AVERAGE_PRICE",
+          "sample_codes": [
+            "000007",
+            "000011"
+          ],
+          "sample_count": 20,
+          "sample_dates": [
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261117",
+            "T:20261118",
+            "T:20261127"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_f590cbc4aefc63cb8955b97b927825e146f21619b02cd05b75c6e5a10c0e6cec": {
       "current": {
         "candidate_id": "cc1_f590cbc4aefc63cb8955b97b927825e146f21619b02cd05b75c6e5a10c0e6cec",
@@ -80833,5 +82473,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-02T11:30:12+08:00"
+  "updated_at": "2026-12-03T21:18:55+08:00"
 }

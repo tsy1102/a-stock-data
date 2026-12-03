@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 222,
+      "aggregate_status_scope_unresolved": 221,
       "collector_output_container": 19,
       "conflict": 4,
       "disproved": 334,
@@ -30,9 +30,9 @@
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 568,
-      "verified": 2015,
-      "verified_by_empirical_addendum": 393,
+      "unverified": 567,
+      "verified": 2016,
+      "verified_by_empirical_addendum": 394,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 726
@@ -12331,12 +12331,13 @@
       "status": "unverified",
       "source_statuses": {
         "同花顺-fuyao": "unverified",
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -283139,13 +283140,15 @@
       "code": "day",
       "identity": "市场源(market_sources)::day",
       "path": "day",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kpl_market_sentiment_response_date",
+      "meaning": "KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-03 复合市场采集器 KPL day 归一化路径实证定案",
+      "sections": [
+        "2026-12-03 复合市场采集器 KPL day 归一化路径实证定案"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -283155,10 +283158,59 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261203-market-sources-kpl-day-normalized"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261203_market_sources_day_path.md",
+        "evidence_sha256": "b412f09a84f7b52b0467a66344060003df05d1bfec2c39f345944512078f9792",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-12-03；30 个同时具备 meta 与 raw_market_sources 的保留归档，逐批检查完整 JSON 路径；目录日期与 meta.data_date 一致。",
+          "comparison_count": 28,
+          "matched_count": 28,
+          "counterexample_count": 0,
+          "excluded_count": 2,
+          "observation_count": 30
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-12-03 复合市场采集器 KPL day 归一化路径实证定案",
+          "canonical": "kpl_market_sentiment_response_date",
+          "meaning": "KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-03",
+          "status": "verified",
+          "adjudication_id": "20261203-market-sources-kpl-day-normalized",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261203_market_sources_day_path.md",
+          "evidence_sha256": "b412f09a84f7b52b0467a66344060003df05d1bfec2c39f345944512078f9792",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_response_date",
+              "meaning": "KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-12-03；30 个同时具备 meta 与 raw_market_sources 的保留归档，逐批检查完整 JSON 路径；目录日期与 meta.data_date 一致。",
+            "comparison_count": 28,
+            "matched_count": 28,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 30
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "day",
@@ -283172,7 +283224,50 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261203-market-sources-kpl-day-normalized",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-03",
+          "decision_file": "adjudications/20261203_market_sources_day_path.json",
+          "evidence_file": "adjudications/20261203_market_sources_day_path.md",
+          "evidence_sha256": "b412f09a84f7b52b0467a66344060003df05d1bfec2c39f345944512078f9792",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_sentiment_response_date",
+              "meaning": "KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "capture_catalog.py 将精确子接口登记为 stock_common.get_kpl_market_sentiment，collect_market_sources() 直接调用适配器并在 market_sources.kpl_sentiment 保留结果。stock_common/sc_kpl.py 明确将 ChangeStatistics.info[0].Day 原样复制为 day。保留期内 28 个同时保存 raw 与归一化值的成功样本 28/28 相等，零反例；完整路径审计未发现根级 market_sources.day。此裁决只确认复合采集器中的 KPL 归一化字段，不确认同名 Fuyao 字段，不建立来源独立性或跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 至 2026-12-03；30 个同时具备 meta 与 raw_market_sources 的保留归档，逐批检查完整 JSON 路径；目录日期与 meta.data_date 一致。",
+            "comparison_count": 28,
+            "matched_count": 28,
+            "counterexample_count": 0,
+            "excluded_count": 2,
+            "observation_count": 30
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

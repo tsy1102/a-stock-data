@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 184 个 code；聚合定义不完整 115 个 code；疑似合并文本 753 条逐源记录。
+> 聚合歧义 184 个 code；聚合定义不完整 116 个 code；疑似合并文本 754 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -691,6 +691,15 @@
 | 开盘啦(kpl) · `date` | kpl_market_broken_ratio_response_date | RiseFallAnalysis 响应附带的统计日期标签（YYYY-MM-DD）；不单独证明该来源的实际数据日契约。 | — | `verified` |
 | 新浪(扩展API) · `date` | — | — | — | `unverified` |
 | 新浪(研报列表) · `date` | sina_research_report_publication_date | 新浪财经机构研报列表记录中标为“发布日期”的日期。它表示研报发布日期，不等同于财报报告期、报告正文所述事件日或本次列表响应的更新时间。 | 日期 | `verified` |
+
+### `day` — incomplete
+
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 同花顺-fuyao · `day` | — | — | — | `unverified` |
+| 市场源(market_sources) · `day` | kpl_market_sentiment_response_date | KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。 | — | `verified` |
 
 ### `dt` — ambiguous
 
@@ -3483,6 +3492,7 @@
 | 市场源(market_sources) | `col_17` | strength | 开盘啦精选板块强度；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[17] 与同记录 row[2]/strength 逐条数值相等，是该响应路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认来源日期、强度算法或单位。 | `verified` |
 | 市场源(market_sources) | `col_18` | change_pct | 开盘啦精选板块涨跌幅；在项目当前 RealRankingInfo 精选板块 Type=1 采集响应中，原始 row[18] 与同记录 row[3]（change_pct）逐条数值相等，是该路径的重复输出槽。此结论不延伸到 Type=5 历史区间查询，不据此确认计算窗口或来源日期。 | `verified` |
 | 市场源(market_sources) | `dates` | plate_rotation_matrix_date_axis | 短线侠板块轮动矩阵列头的日期标签序列（YYYY-MM-DD），按最新至较早排列；plates[*].cells[i] 对应 dates[i]。只描述该矩阵各列标注的日期，不代表运行自然日或采集目录目标日，也不为同一 market_sources 文件中的其他接口提供来源数据日。 | `verified` |
+| 市场源(market_sources) | `day` | kpl_market_sentiment_response_date | KPL ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD），由原始 info[0].Day 原样复制到归一化路径 kpl_sentiment.day。它只确认该端点返回的日期文本，不单独证明来源实际数据日，不作为 as_of_date 或日期继承锚。 | `verified` |
 | 市场源(market_sources) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].ACCUM_AMOUNT` | eastmoney_lhb_security_market_total_amount | 该证券在全市场的当日成交金额；不是全市场所有证券的合计。raw 单位为元，官网以万元显示。 | `verified` |
 | 市场源(market_sources) | `dragon_tiger_today[].BILLBOARD_BUY_AMT` | eastmoney_lhb_buy_amount | 该证券龙虎榜买入金额；raw 单位为元，官网以万元显示。 | `verified` |

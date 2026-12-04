@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-04",
+  "evidence_file": "docs/field_verification/adjudications/20261204_slist_f141_evidence.md",
+  "evidence_sha256": "ce6fea6a6a69ddd569850b2c4a86829f305df0deaa4c641b09198a64735edaef",
+  "decisions": [
+    {
+      "id": "20261204-eastmoney-slist-f141-market-prefix",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-slist",
+        "code": "f141"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "f141",
+      "meaning": "板块龙头股的东财 secid 市场前缀，与同记录 f140 龙头股代码配套；0 表示深市或北交所，1 表示沪市；无龙头代码时返回 -。",
+      "unit": "",
+      "section": "12.8.5 东财 slist（个股所属板块/概念归属）✅",
+      "rationale": "项目采集器将上游 data.diff[].f141 原样保存为 boards[].f141。保留期内所有成功完整样本中，4,568 条同时存在非占位 f140 与 f141 的同记录均满足 f141 == em_secid_prefix(f140)，反例为 0；4 条无龙头代码的记录中 f128、f140、f141 均为 -。f141 与被查询股票的市场标识在 2,021/4,568 条记录中不同，因此其指向 f140 龙头证券而非请求证券。公开第三方接口说明提供相同的 name/code/market 线索，但未找到东财官方逐字段契约；裁决范围限于样本验证的 0/1 编码和与 f140 的关系，不确认来源数据日或未观察值。",
+      "sample": {
+        "scope": "保留期内 11 个 slist 快照目录，20 个请求股票；同一响应记录 data.diff[].f140 与 data.diff[].f141 的市场前缀关系。目录数不代表独立来源数据日；日期资格不用于此同记录语义核验。",
+        "comparison_count": 4568,
+        "matched_count": 4568,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 4,
+        "stock_count": 20
+      }
+    }
+  ]
+}

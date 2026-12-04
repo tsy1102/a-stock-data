@@ -622,7 +622,8 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
 
     V17.2.13 联网实测订正(关键): slist/get **必须带 secid(个股 secid)**, 裸 spt=3(无 secid)
     服务端恒返回 rc:102(拒收)。带 secid 时返回**该股票所属的全部板块**(行业/概念/地域混合一表),
-    字段: f12=板块 BK 代码、f14=板块名、f3=板块当日涨跌幅%、f128=板块龙头股名、f140=龙头股代码。
+    字段: f12=板块 BK 代码、f14=板块名、f3=板块当日涨跌幅%、f128=板块龙头股名、f140=龙头股代码、
+    f141=龙头股东财 secid 市场前缀（与 f140 配套）。
     → 与 §12.8.5「个股所属板块/概念归属」语义完全吻合(逐股返回其归属板块列表)。
     此前字典 §12.8.5 误记为「裸 spt=3 返回全局混合板块列表」, 经本次实测更正(裸 spt=3 → rc:102)。
     A1: 复用 _quick_request(分域限流); **主域优先 push2delay**(单独分组节流, 仍共享东财全局节流), 失败回退 push2 主域; 周六休市不影响(东财 7×24 快照)。
@@ -634,7 +635,7 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
     from stock_common import _quick_request, UA
     from stock_common.sc_network import _em_is_banned
 
-    FIELDS = "f12,f14,f3,f128,f140"  # 板块代码/名/涨跌幅/龙头名/龙头代码
+    FIELDS = "f12,f14,f3,f128,f140,f141"  # 板块代码/名/涨跌幅/龙头名/代码/市场前缀
     out: Dict[str, Any] = {"stocks": {}}
     domain_blocked = {"push2delay.eastmoney.com": False, "push2.eastmoney.com": False}
     domain_failures = {"push2delay.eastmoney.com": 0, "push2.eastmoney.com": 0}

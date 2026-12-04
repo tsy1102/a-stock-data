@@ -2768,7 +2768,7 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 
 > 接口：`https://push2.eastmoney.com/api/qt/slist/get`
 > **⚠️ V17.2.13 实测订正（关键参数）**：`slist/get` **必须带 `secid`（个股 secid）**，
-> 参数 `spt=3, np=1, fltt=2, invt=2, secid={em_secid前缀}{代码}, fields=f12,f14,f3,f128,f140, pz=200`。
+> 参数 `spt=3, np=1, fltt=2, invt=2, secid={em_secid前缀}{代码}, fields=f12,f14,f3,f128,f140,f141, pz=200`。
 > 裸 `spt=3`（无 `secid`）服务端**恒返回 `rc:102` 拒收**——此前误记为「裸 spt=3 返回全局混合板块列表」，经本次联网实测更正。
 > 带 `secid` 时返回**该股票所属的全部板块**（行业/概念/地域混合一表），与「个股所属板块/概念归属」语义吻合。
 > **项目函数：无（采集脚本 `collect_slist` 专用 source）**——注意 `get_concept_blocks` 实际走 **TDX** `tdx_get_belong_boards`（`_quotes.py:144`），**并非**本 slist 接口；
@@ -2782,6 +2782,9 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 | f3 | 板块当日涨跌幅 | change_pct | ✅ |
 | f128 | 板块龙头股名 | lead_stock | ✅ |
 | f140 | 板块龙头股代码 | lead_stock_code | ✅ |
+| f141 | 板块龙头股东财 secid 市场前缀（与 f140 配套；0=深市/北交所，1=沪市；无龙头时为 `-`） | lead_stock_market_prefix | ✅ E3 |
+
+> **2026-12-04 来源内实证**：保留期内 4,568 条有龙头信息的同记录均满足 `f141 = em_secid_prefix(f140)`，反例为 0；4 条无龙头记录使用 `-` 占位。`f141` 与请求股票市场不一致的记录为 2,021/4,568，确认该字段描述龙头股市场标识。此证据只解释 `东财-slist::f141`，不迁移同号其他接口；slist 实际来源日期仍未确认。详见[逐样本裁决证据](field_verification/adjudications/20261204_slist_f141_evidence.md)。
 
 > **项目派生输出**：采集器另写入每只股票的 `n_boards`，其值为 `len(data.diff)`，用于记录返回板块列表的条目数；该键由项目计算，不是 Eastmoney 响应字段。空列表分支同时附 `__error__`，不作为真实的零板块样本。
 

@@ -1503,12 +1503,49 @@ def test_slist_preserves_transport_details_and_stops_after_ban(monkeypatch):
     result = capture_probe.collect_slist([{"code": "600000"}, {"code": "000001"}])
 
     assert len(calls) == 2
+    requested_fields = calls[0][1]["params"]["fields"].split(",")
+    assert "f141" in requested_fields
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
     for code in ("600000", "000001"):
         error = result["stocks"][code]["__error__"]
         assert "push2delay.eastmoney.com" in error
         assert "push2.eastmoney.com" in error
         assert "status=403" in error
+
+
+def test_slist_requests_and_preserves_leader_market_prefix(monkeypatch):
+    calls = []
+
+    class Response:
+        def json(self):
+            return {
+                "data": {
+                    "diff": [
+                        {
+                            "f12": "BK0438",
+                            "f14": "食品饮料",
+                            "f3": 1.25,
+                            "f128": "贵州茅台",
+                            "f140": "600519",
+                            "f141": 1,
+                        }
+                    ]
+                }
+            }
+
+    def fake_request(url, **kwargs):
+        calls.append((url, kwargs))
+        return Response()
+
+    monkeypatch.setattr(stock_common, "_quick_request", fake_request)
+    monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: False)
+
+    result = capture_probe.collect_slist([{"code": "600000"}])
+
+    assert len(calls) == 1
+    fields = calls[0][1]["params"]["fields"].split(",")
+    assert {"f128", "f140", "f141"}.issubset(fields)
+    assert result["stocks"]["600000"]["boards"][0]["f141"] == 1
 
 
 def test_ulist_reports_missing_pool_codes_and_limits_request_attempts(monkeypatch):

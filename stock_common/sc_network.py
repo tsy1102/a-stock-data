@@ -818,10 +818,10 @@ def em_get(
     # push2 家族共享归一化风险组；令牌桶按该组内最严格配置统一限速。
     _ft_domain, _cfg_rps = _em_rate_limit_policy(_domain)
 
-    # Respect an active endpoint-local or shared Push2 family cooldown.
+    # Respect this endpoint group's cooldown and any still-valid legacy shared state.
     if _em_is_banned(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-        _debug_log(f"em_get: Eastmoney endpoint/family cooldown active; skip {url[:80]}")
+        _debug_log(f"em_get: Eastmoney endpoint/legacy cooldown active; skip {url[:80]}")
         return None
 
     # V12.1: 熔断器保护 - 如果该域名熔断器处于 Open 状态，直接拒绝
@@ -880,7 +880,7 @@ def em_get(
         return None
     if _em_is_banned(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-        _debug_log("em_get: Eastmoney endpoint/family cooldown opened while waiting; skip request")
+        _debug_log("em_get: Eastmoney endpoint/legacy cooldown opened while waiting; skip request")
         return None
 
     # V12.1: 同步更新 per-domain 限流器状态
@@ -1347,15 +1347,15 @@ def _quick_request(
 
     is_em = "eastmoney.com" in domain
     if is_em:
-        # Honor this host group's weak-signal cooldown and the shared explicit-429 cooldown.
+        # Honor this host group's cooldown and any still-valid legacy shared state.
         _ft_domain = _normalize_em_domain(domain)
         if _em_is_banned(_ft_domain):
             _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-            _debug_log(f"quick_request: Eastmoney endpoint/family cooldown active; skip {url[:80]}")
+            _debug_log(f"quick_request: Eastmoney endpoint/legacy cooldown active; skip {url[:80]}")
             _record_em_cooldown_failure(error_out, domain=_ft_domain, attempt=0)
             return None
         # V16.2: 东财域统一走容错层（令牌桶 + 熔断），与 em_get 同口径
-        # V16.2.6: 桶/熔断按归一化 key（push2 系共享风控面）；consume() 方法不存在
+        # V16.2.6: 桶/熔断按归一化主机组 key；Push2 主域别名共组，Delay/EX 独立。
         # （原调用每次抛 AttributeError 被吞 → 桶从未生效，只剩 1s 文件锁）→ 改阻塞 acquire()
         try:
             from stock_common.sc_fault_tolerance import (
@@ -1621,8 +1621,9 @@ def _do_request(
     """内部：执行 HTTP 请求 + 重试（由 _request_with_retry / _quick_request 调用）。
 
     Ordinary transient connection/timeouts and HTTP 408/5xx receive bounded backoff retries.
-    A peer disconnect cools only its normalized endpoint group for the base interval;
-    unlike an explicit HTTP 429, it does not open or extend shared Push2 family cooldown.
+    A peer disconnect and an explicit HTTP 429 cool only their normalized endpoint group.
+    Primary Push2 aliases share a group; Push2Delay and Push2EX remain independent.
+    HTTP 429 honors Retry-After; a peer disconnect uses the short base cooldown.
     HTTP 403/429 are not retried.
     V9.3.2 新增：禁用系统代理（数据获取全部直连）+ 捕获 ProxyError 和兜底 Exception。
     V11.5 新增：随机UA/Referer + 指数退避 + 熔断器模式
@@ -1660,7 +1661,7 @@ def _do_request(
                 _source_rate_limit_wait(domain)
             # A request may have waited behind another process that received a
             # throttle signal. Recheck after reserving the slot to prevent queued
-            # work from continuing against an already-cooled Push2 IP family.
+            # work from continuing against an already-cooled normalized endpoint group.
             if is_em and _em_is_banned(_normalize_em_domain(domain)):
                 _record_em_cooldown_failure(
                     error_out, domain=_normalize_em_domain(domain), attempt=attempt
@@ -2136,7 +2137,7 @@ async def _async_quick_request(
 
     Args:
         max_retries: 总尝试次数（含首次请求）；普通传输异常和 HTTP 408/5xx 有界重试，
-            明确远端断连只冷却对应主机组并立即停止；HTTP 429 才触发 Push2 家族共享冷却。
+            明确远端断连只冷却对应主机组并立即停止；HTTP 429 按规范化主机组冷却并尊重 Retry-After。
         is_json:  True (默认) → 解析为 JSON，返回 dict/list。False → 返回原始文本 str
         encoding: 文本模式下的解码方式（如 'gbk'），None 表示用 aiohttp 自动检测
     Returns:
@@ -2148,7 +2149,7 @@ async def _async_quick_request(
         return None
 
     domain = urlparse(url).netloc
-    # V16.2.6: 熔断器按风控面归一化（东财 push2 系共享）
+    # V16.2.6: 熔断器按规范化主机组归一化；Push2 主域别名共组，Delay/EX 独立。
     _ft_domain = _normalize_em_domain(domain)
 
     if _HAS_FAULT_TOLERANCE:
@@ -2187,7 +2188,7 @@ async def _async_quick_request(
             await _source_rate_limit_wait_async(domain)
 
     if is_em:
-        # Respect an active endpoint-local or shared Push2 family cooldown.
+        # Respect this endpoint group's cooldown and any still-valid legacy shared state.
         if _em_is_banned(_ft_domain):
             _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
             _debug_log(f"async quick_request: provider cooldown active; skip {url[:80]}")

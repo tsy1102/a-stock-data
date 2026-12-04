@@ -428,7 +428,8 @@ def get_cyq_distribution(code: str, days: int = 240) -> Dict[str, Any]:
     # V17.0.15: 跨进程磁盘缓存（按下一数据交易日 09:30 失效；审查发现的关键风险）
     #   em_get 只有**令牌桶限流 + 熔断**，**没有任何数据缓存** → 未加缓存前，全仓扫描时
     #   sht/med/lng 三脚本各调一次 = **3N 次东财请求**。Push2 维护者资料报告短时请求过多
-    #   可触发 IP 冷却；一次连接错误并不能证明封禁，明确 HTTP 429 才暂停 Push2 同族主机。
+    #   可触发 IP 冷却；一次连接错误并不能证明封禁。HTTP 429 按规范化主机组冷却：
+    #   Push2 主域别名共组，Push2Delay 与 Push2EX 各自独立。
     #   CYQ 依赖的 240 根日K+换手率属 T+1 稳定数据，与 K 线同性质 → 沿用同一交易日有效期。
     try:
         from stock_common.sc_kline_cache import get_cached_blob
@@ -974,11 +975,11 @@ def get_board_fund_flow(board_type: str = "industry", top_n: int = 20) -> List[D
     V16.0 新增，参考 a-stock-data V3.5 `board_fund_flow`。
     2026-08-03 联网验证：83.push2 备用域名可用。
     注意：Push2 远端主动断连会触发项目冷却；该错误是风控线索，不等同于服务端确认封 IP。
-    明确 HTTP 429 的 Push2 家族冷却期间不切换子域；无状态断连仅冷却当前主机组，具体状态以网络层为准。
+    HTTP 429 与无状态断连均只冷却当前规范化主机组；Push2 主域别名共组，Push2Delay/EX 独立。
 
     ⚠️ 遗留(dead-code, 2026-09-01 战略重估标注): 经全仓 grep 确认本函数**未被 5 大脚本活跃路径调用**
     （mak 板块分析走 KPL RealRankingInfo + ZHB 聚合, 不调板块资金流排名）。保留供未来/外部使用, 勿在
-    批量管线中新增重复调用，以免增加 Push2 请求负载并触发主机或家族级冷却。
+    批量管线中新增重复调用，以免增加 Push2 请求负载并触发主机组冷却。
 
     Args:
         board_type: "industry"(行业 m:90 t:2) / "concept"(概念 m:90 t:3) / "area"(地域 m:90 t:1)
@@ -1723,7 +1724,7 @@ def eastmoney_stock_info_push2(code: str) -> Dict[str, Any]:
 
     当 TDX 无法获取 list_date 时作为 fallback。
     历史样本曾观察到 push2 主域更常断连；push2delay 是独立本地节奏组。无状态断连
-    只暂停发生问题的主机组；明确 HTTP 429 才触发 Push2 家族共享冷却。
+    与 HTTP 429 均只暂停发生问题的规范化主机组；Push2 主域别名共组，Push2Delay 独立。
     返回: {code, name, industry, total_shares, float_shares, mcap, float_mcap, list_date}
     """
     market_code = 1 if em_secid_prefix(code) == "1." else 0  # V17.0 S3: 统一(含北交所 92)
@@ -1734,8 +1735,8 @@ def eastmoney_stock_info_push2(code: str) -> Dict[str, Any]:
         "secid": f"{market_code}.{code}",
     }
     headers = {"User-Agent": UA, "Referer": "https://quote.eastmoney.com/"}
-    # 主域与 delay 域维持各自请求节奏与无状态断连冷却；明确 HTTP 429 会打开共享家族冷却，
-    # 此时不切换子域重试。其他端点故障仍可尝试另一个域。
+    # 主域与 delay 域维持各自请求节奏与冷却。HTTP 429 只冷却返回 429 的主机组并尊重
+    # Retry-After；未冷却的另一主机组可按既定 fallback 顺序尝试。
     r = None
     for _host in ("push2.eastmoney.com", "push2delay.eastmoney.com"):
         try:
@@ -1800,7 +1801,7 @@ def get_em_fund_flow(code: str) -> Dict[str, Any]:
 
     使用东财 fflow daykline 接口，取最新一天的数据（即当日实时累计）。
     V16.2.4 修复: push2/push2his 主机组本地冷却时可切 push2delay 延时镜像域
-    （延时 15 分钟，盘后一致）；收到明确 HTTP 429 后按 Push2 家族共享冷却，不切换子域请求。
+    （延时 15 分钟，盘后一致）；429 与远端断连只冷却对应规范化主机组，不在同组内重试。
 
     Returns:
         dict: {"main_net": float, "main_net_wan": float, "total_net": float,

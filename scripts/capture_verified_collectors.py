@@ -681,21 +681,40 @@ def collect_fuyao(
         out["market"]["anomaly_list"] = anomalies
 
     if include_context:
-        from stock_common import get_fuyao_dragon_tiger, get_fuyao_hot_list
+        from stock_common import get_fuyao_dragon_tiger_envelope, get_fuyao_hot_list
+
+        def capture_dragon_tiger() -> Any:
+            envelope = call_api(
+                "dragon_tiger",
+                get_fuyao_dragon_tiger_envelope,
+                date=td.isoformat(),
+                board_type="all",
+            )
+            if not isinstance(envelope, dict):
+                return {"__error__": "Fuyao dragon-tiger response is not an object"}
+            if envelope.get("code") != 0:
+                return {"__error__": f"Fuyao dragon-tiger response code {envelope.get('code')!r}"}
+            data = envelope.get("data")
+            if not isinstance(data, dict):
+                return {"__error__": "Fuyao dragon-tiger response data is not an object"}
+            return data
 
         dragon = run_unit(
             "dragon_tiger",
-            lambda: (call_api("dragon_tiger", get_fuyao_dragon_tiger, td.isoformat()) or [])[:60],
+            capture_dragon_tiger,
         )
         hot = run_unit(
             "hot_list_hour",
             lambda: (call_api("hot_list_hour", get_fuyao_hot_list, "hour") or [])[:50],
         )
         if "fuyao.dragon_tiger" in unit_times:
-            unit_parameters["fuyao.dragon_tiger"] = {"trade_date": td.isoformat(), "limit": 60}
+            unit_parameters["fuyao.dragon_tiger"] = {
+                "date": td.isoformat(),
+                "board_type": "all",
+            }
             out["market"]["dragon_tiger"] = dragon
         if "fuyao.hot_list_hour" in unit_times:
-            unit_parameters["fuyao.hot_list_hour"] = {"period": "hour", "limit": 50}
+            unit_parameters["fuyao.hot_list_hour"] = {"period": "hour"}
             out["market"]["hot_list_hour"] = hot
 
     for unit_id in sorted(requested_units):
@@ -725,6 +744,18 @@ def collect_fuyao(
             if auction_meta.get("source_data_date"):
                 source_as_of_date = str(auction_meta["source_data_date"])
                 source_as_of_date_basis = "response.auction_snapshot_meta.source_data_date"
+        elif unit_id == "fuyao.dragon_tiger":
+            market = out.get("market")
+            response = market.get("dragon_tiger") if isinstance(market, dict) else None
+            response_date = response.get("trade_date") if isinstance(response, dict) else None
+            if response_date:
+                try:
+                    parsed_date = deps.parse_capture_date(str(response_date))
+                except ValueError:
+                    parsed_date = None
+                if parsed_date is not None and parsed_date <= td:
+                    source_as_of_date = parsed_date.isoformat()
+                    source_as_of_date_basis = "response.trade_date"
         unit_evidence[unit_id] = build_capture_unit_evidence(
             unit_id,
             payload,

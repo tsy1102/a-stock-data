@@ -83,7 +83,7 @@ $decision = 'docs\field_verification\adjudications\YYYYMMDD_candidate_review.jso
 
 ### 登记尚未进入 registry 的运行路径
 
-碰撞报告或原始采集发现精确运行路径，但 `field_registry.json.source_fields` 尚无该 `(source, 完整 code path)` 时，可用 `action: register_source_contract_field` 在来源契约裁决中直接登记并定案。该操作只允许来源本身已存在于 registry 的路径，不新增来源族；决策需填写 `previous_status: "unverified"`、`previous_status_resolution: "runtime_path_unregistered"`，并将 `previous` 三项留空。`target.code` 必须使用实际采集路径的完整规范路径，契约路径必须说明运行时响应到该路径的精确映射。工具会创建逐源记录、更新兼容聚合和字段矩阵，再按来源契约核验；重复应用幂等。该操作不创建跨源映射，也不替代对上游契约和运行路径的人工核验。
+碰撞报告或原始采集发现精确运行路径，但 `field_registry.json.source_fields` 尚无该来源字段时，可用 `action: register_source_contract_field` 在来源契约裁决中登记并定案。该操作只允许来源本身已存在于 registry 的路径，不新增来源族；决策需填写 `previous_status: "unverified"`、`previous_status_resolution: "runtime_path_unregistered"`，并将 `previous` 三项留空。`target.path` 必须填写完整规范来源路径；若该字段是历史基线中的唯一叶名，可保留基线 `target.code`，但须以保留期 raw 路径审计证明叶名只对应这一完整路径。没有既存基线身份时，`target.code` 与 `target.path` 均使用完整规范路径。契约路径必须说明运行时响应到该完整路径的精确映射。工具会创建逐源记录、更新兼容聚合和字段矩阵，再按来源契约核验；重复应用幂等。该操作不创建跨源映射，也不替代对上游契约和运行路径的人工核验。
 
 若路径已经由保留期内 raw 样本精确观测到、但语义仍未知，不得用上面的定案动作填入猜测释义。应在 `source_fields` 为该完整路径登记 `status: "unverified"`、`status_resolution: "runtime_path_unregistered"` 和空语义元数据，保留采集文件/路径证据，再依次运行 `scripts/refresh_field_registry_projection.py --apply`、`scripts/gen_field_dict.py` 和 `scripts/registry_parity.py`。Parity 将此类逐源新增路径作为未验证候选核验，要求它在 `unknown_fields.md` 中恰好出现一次；它不计入历史基线，也不宣称字段语义已定案。若旧的裸叶名同时指向多条运行路径，应保留旧基线身份并以 `retired_legacy_path` 记录退役理由和原状态快照，再分别登记新完整路径。
 

@@ -18,6 +18,15 @@ def test_capture_catalog_keeps_eastmoney_field_schemes_distinct():
     assert capture_catalog.EM_FULL_FIELDS.split(",")[0] == "f1"
     assert capture_catalog.EM_FULL_FIELDS.split(",")[-1] == "f250"
     assert len(capture_catalog.EM_FULL_FIELDS.split(",")) == 250
+
+
+def test_fuyao_dragon_tiger_catalog_uses_response_date_contract():
+    spec = capture_catalog.CAPTURE_UNIT_CATALOG["fuyao.dragon_tiger"]
+    assert spec["interface_id"] == "/api/a-share/special-data/dragon-tiger-list"
+    assert spec["output_paths"] == [("market", "dragon_tiger")]
+    assert "data.trade_date" in spec["source_date_contract"]
+    assert "stock_items" in spec["source_date_contract"]
+    assert "hot_money_items" in spec["source_date_contract"]
     assert capture_catalog.EM_ULIST_RESEARCH_FIELDS == ("f297",)
     assert capture_catalog.SOURCE_SCHEME["st_list"] == "project.st_list_routed"
 

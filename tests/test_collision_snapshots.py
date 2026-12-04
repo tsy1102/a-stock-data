@@ -521,6 +521,96 @@ def test_market_sources_lhb_rows_keep_full_path_and_row_trade_date():
     assert not any("dragon_tiger_today" in field for field in without_context)
 
 
+def test_fuyao_dragon_tiger_uses_echoed_response_date_and_path_scoped_records():
+    snapshot = Snapshot(
+        source="fuyao",
+        domain=TRADING,
+        sample_date=date(2026, 11, 30),
+        capture_date=date(2026, 11, 30),
+        folder="20261130",
+        path="raw_fuyao.json",
+        document={
+            "market": {
+                "dragon_tiger": {
+                    "trade_date": "2026-11-27",
+                    "stock_items": [{"ticker": "600000", "net_value": 123.0}],
+                    "hot_money_items": [
+                        {
+                            "name": "测试游资",
+                            "buying": 456.0,
+                            "rows": [{"ticker": "600001", "net_value": 78.0}],
+                        }
+                    ],
+                },
+                "hot_list_hour": [{"ticker": "600002", "rank": 1}],
+            }
+        },
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=2,
+        captured_at=datetime(2026, 11, 30, 15, 10),
+        date_origin="folder_inferred",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    diagnostics = []
+
+    load_snapshots(
+        [snapshot],
+        store,
+        diagnostics,
+        include_context=True,
+        allowed_trading_dates={"20261127"},
+    )
+
+    stock_field = "fuyao.market.dragon_tiger.stock_items[].net_value"
+    money_row_field = "fuyao.market.dragon_tiger.hot_money_items[].rows[].net_value"
+    key = ("600000", "T:20261127")
+    assert store[stock_field]["vals"] == {key: 123.0}
+    assert store[stock_field]["sample_meta"][key]["as_of_date_origin"] == "response.trade_date"
+    assert store[money_row_field]["vals"] == {("600001", "T:20261127"): 78.0}
+    assert store["fuyao.market.hot_list_hour[].rank"]["vals"] == {("600002", "T:20261130"): 1}
+    assert (
+        store["fuyao.market.hot_list_hour[].rank"]["sample_meta"][("600002", "T:20261130")][
+            "as_of_date_origin"
+        ]
+        == "folder_inferred"
+    )
+    assert "fuyao.net_value" not in store
+    assert not diagnostics
+
+
+def test_fuyao_dragon_tiger_without_response_date_is_excluded():
+    snapshot = Snapshot(
+        source="fuyao",
+        domain=TRADING,
+        sample_date=date(2026, 11, 27),
+        capture_date=date(2026, 11, 27),
+        folder="20261127",
+        path="raw_fuyao.json",
+        document={"market": {"dragon_tiger": {"stock_items": [{"ticker": "600000", "x": 1}]}}},
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 11, 27, 15, 10),
+        date_origin="folder_inferred",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    diagnostics = []
+
+    load_snapshots(
+        [snapshot],
+        store,
+        diagnostics,
+        include_context=True,
+        allowed_trading_dates={"20261127"},
+    )
+
+    assert store["fuyao.market.dragon_tiger.stock_items[].x"]["vals"] == {}
+    assert any("1 条市场记录缺少可解析的来源交易日" in item for item in diagnostics)
+
+
 def test_clist_pagination_and_board_type_metadata_are_not_fields():
     snapshot = Snapshot(
         source="clist",

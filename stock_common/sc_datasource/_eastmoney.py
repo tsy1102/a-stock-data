@@ -1778,7 +1778,11 @@ def _em_fflow_request(
         _his = "push2his.eastmoney.com"
         _hosts = [_his] + [h for h in _hosts if h != _his]
     else:
-        _rand.shuffle(_hosts[0:2])  # 前两域随机轮换（防固定域持续触发风控）
+        # Shuffle a copy, then write it back. Shuffling `_hosts[0:2]` directly
+        # mutates a temporary slice and silently leaves the configured order intact.
+        _primary_hosts = _hosts[:2]
+        _rand.shuffle(_primary_hosts)  # 前两域随机轮换，避免长期固定压在同一主机组
+        _hosts[:2] = _primary_hosts
     for _h in _hosts:
         try:
             _r = em_get(

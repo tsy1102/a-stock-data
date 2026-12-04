@@ -252,6 +252,10 @@ def _record_containers(doc, source=None, include_context=False):
             continue
         if source == "ftshare" and key == "market":
             continue
+        if source == "fuyao" and key == "market":
+            # Fuyao market snapshots have endpoint-specific response dates and
+            # field paths. Keep them out of the generic, undated market scope.
+            continue
         if (
             isinstance(value, dict)
             and value
@@ -260,19 +264,6 @@ def _record_containers(doc, source=None, include_context=False):
             containers.append(value)
         elif isinstance(value, list) and value and all(isinstance(item, dict) for item in value):
             containers.append({f"__{i}": item for i, item in enumerate(value)})
-    if include_context and source == "fuyao":
-        market = doc.get("market")
-        if isinstance(market, dict):
-            for key in ("dragon_tiger", "hot_list_hour"):
-                records = market.get(key)
-                if isinstance(records, list):
-                    containers.append(
-                        {
-                            f"__{key}_{index}": record
-                            for index, record in enumerate(records)
-                            if isinstance(record, dict)
-                        }
-                    )
     if include_context and source == "ftshare":
         market = doc.get("market")
         records = market.get("limit_up_pool_yesterday") if isinstance(market, dict) else None
@@ -372,6 +363,76 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
         containers.extend(
             (None, container) for container in _record_containers(doc, source, include_context)
         )
+        return containers
+    if source == "fuyao":
+        residual = {key: value for key, value in doc.items() if key != "market"}
+        containers = [
+            (None, container)
+            for container in _record_containers(residual, source, include_context=False)
+        ]
+        if not include_context:
+            return containers
+        market = doc.get("market") if isinstance(doc, dict) else None
+        if not isinstance(market, dict):
+            return containers
+        dragon = market.get("dragon_tiger")
+        if isinstance(dragon, dict):
+            for collection in ("stock_items", "hot_money_items"):
+                records = dragon.get(collection)
+                if isinstance(records, list):
+                    containers.append(
+                        (
+                            f"market.dragon_tiger.{collection}[]",
+                            {
+                                f"__dragon_tiger_{collection}_{index}": record
+                                for index, record in enumerate(records)
+                                if isinstance(record, dict)
+                            },
+                        )
+                    )
+                    if collection == "hot_money_items":
+                        row_records = {}
+                        for outer, item in enumerate(records):
+                            rows = item.get("rows") if isinstance(item, dict) else None
+                            if not isinstance(rows, list):
+                                continue
+                            for inner, row in enumerate(rows):
+                                if isinstance(row, dict):
+                                    row_records[
+                                        f"__dragon_tiger_hot_money_rows_{outer}_{inner}"
+                                    ] = row
+                        if row_records:
+                            containers.append(
+                                (
+                                    "market.dragon_tiger.hot_money_items[].rows[]",
+                                    row_records,
+                                )
+                            )
+        elif isinstance(dragon, list):
+            # Compatibility with retained pre-fix captures. They have no
+            # echoed response date and therefore remain folder-dated only.
+            containers.append(
+                (
+                    "market.dragon_tiger[]",
+                    {
+                        f"__dragon_tiger_legacy_{index}": record
+                        for index, record in enumerate(dragon)
+                        if isinstance(record, dict)
+                    },
+                )
+            )
+        hot_list = market.get("hot_list_hour")
+        if isinstance(hot_list, list):
+            containers.append(
+                (
+                    "market.hot_list_hour[]",
+                    {
+                        f"__hot_list_hour_{index}": record
+                        for index, record in enumerate(hot_list)
+                        if isinstance(record, dict)
+                    },
+                )
+            )
         return containers
     return [(None, container) for container in _record_containers(doc, source, include_context)]
 
@@ -690,6 +751,43 @@ def load_snapshots(
                         day_key = sample_date_key(TRADING, lhb_trade_day)
                         sample_date_origin = "record.TRADE_DATE"
                         if lhb_trade_day < snapshot.capture_date:
+                            sample_phase = "closed"
+                    elif (
+                        snapshot.source == "fuyao"
+                        and isinstance(path_prefix, str)
+                        and path_prefix.startswith("market.dragon_tiger.")
+                    ):
+                        market = snapshot.document.get("market")
+                        dragon = market.get("dragon_tiger") if isinstance(market, dict) else None
+                        response_trade_day = (
+                            parse_date(dragon.get("trade_date"))
+                            if isinstance(dragon, dict)
+                            else None
+                        )
+                        if response_trade_day is None:
+                            undated_market_counts[(snapshot.folder, snapshot.source)] += 1
+                            continue
+                        if response_trade_day > snapshot.capture_date:
+                            future_market_counts[(snapshot.folder, snapshot.source)] += 1
+                            continue
+                        response_day_text = response_trade_day.strftime("%Y%m%d")
+                        if allowed_trading_dates is not None:
+                            if response_day_text not in allowed_trading_dates:
+                                out_of_window_market_counts[(snapshot.folder, snapshot.source)] += 1
+                                continue
+                        else:
+                            try:
+                                is_session = is_trading_session(response_trade_day)
+                            except CalendarResolutionError:
+                                calendar_error_counts[(snapshot.folder, snapshot.source)] += 1
+                                continue
+                            if not is_session:
+                                invalid_market_date_counts[(snapshot.folder, snapshot.source)] += 1
+                                continue
+                        sample_day = response_trade_day
+                        day_key = sample_date_key(TRADING, response_trade_day)
+                        sample_date_origin = "response.trade_date"
+                        if response_trade_day < snapshot.capture_date:
                             sample_phase = "closed"
 
                 raw_code = (

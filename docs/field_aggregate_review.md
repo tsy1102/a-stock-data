@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 187 个 code；聚合定义不完整 116 个 code；疑似合并文本 759 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 765 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -666,13 +666,14 @@
 | 开盘啦(kpl) · `content` | — | — | — | `unverified` |
 | 财联社(cls) · `content` | content | 正文 | — | `verified` |
 
-### `count` — incomplete
+### `count` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `count` | count | 该股近 30 日滚动研报发布总篇数 | — | `verified` |
+| 同花顺-fuyao · `count` | dragon_tiger.count | 龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。 | 条 | `verified` |
 | 市场源(market_sources) · `count` | — | — | — | `unverified` |
 
 ### `date` — ambiguous
@@ -2631,13 +2632,13 @@
 
 ### `rank` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `rank` | rank | 实时排行行或题材强度排行行在各自结果序列中的 1 起始名次 | — | `verified` |
 | 东财-热榜(em_hot) · `rank` | rank | 人气排名 | - | `verified` |
-| 同花顺-fuyao · `rank` | — | — | — | `unverified` |
+| 同花顺-fuyao · `rank` | fuyao.hot_list_hour.rank | 同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。 | 名次 | `verified` |
 | 市场源(market_sources) · `rank` | rank | 排名 | — | `verified` |
 | 财联社(cls) · `rank` | rank / cur_heat | 当前热度排名 / 热度值 | — | `unverified` |
 
@@ -2765,6 +2766,15 @@
 | 市场源(market_sources) · `status` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `status` | — | — | — | `unverified` |
 
+### `stock_count` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 同花顺-fuyao · `stock_count` | dragon_tiger.stock_count | 龙虎榜记录涉及的去重股票数量。 | 只 | `verified` |
+| 开盘红(Levistock适配) · `stock_count` | stock_count | 成分股数量 | — | `unverified` |
+
 ### `stock_name` — incomplete
 
 聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
@@ -2835,11 +2845,12 @@
 
 ### `trade_date` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | 日期 | `verified` |
+| 同花顺-fuyao · `trade_date` | dragon_tiger.trade_date | 接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。 | 交易日 | `verified` |
 | 财联社(cls) · `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | `unverified` |
 
 ### `turnover` — ambiguous
@@ -3441,7 +3452,9 @@
 | 同花顺-fuyao | `cash-flow.cash_operating_index` | cash-flow.cash_operating_index | 现金营运指数；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `cash-flow.net_profit_cash_content` | cash-flow.net_profit_cash_content | 净利润现金含量；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `cash-flow.operating_cash_flow_net_divide_income` | cash-flow.operating_cash_flow_net_divide_income | 销售现金比率；接口值按百分数表达。 | `verified` |
+| 同花顺-fuyao | `concept_list` | dragon_tiger.stock_items[].concept_list | 龙虎榜股票记录所属概念列表；列表元素为概念名称。 | `verified` |
 | 同花顺-fuyao | `continue_day_text` | continue_day_text | 连板文本，例如 `首板`、`5天4板`。 | `verified` |
+| 同花顺-fuyao | `count` | dragon_tiger.count | 龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。 | `verified` |
 | 同花顺-fuyao | `currency` | currency | 财务报表金额的币种代码；A 股恒为 CNY。 | `verified` |
 | 同花顺-fuyao | `ex_date_ms` | ex_date_ms | 除权除息日，Asia/Shanghai 00:00:00 毫秒 Unix 时间戳。 | `verified` |
 | 同花顺-fuyao | `first_seal_time` | first_seal_time | 炸板股票当日首次封板时间，上海时区 HH:mm；上游缺失时为 null。 | `verified` |
@@ -3451,6 +3464,7 @@
 | 同花顺-fuyao | `growth.calculate_parent_holder_net_profit_yoy_growth_ratio` | growth.calculate_parent_holder_net_profit_yoy_growth_ratio | 该股票所选财报期归属于母公司股东、所有者或上市公司股东的净利润相较上年同期的同比增长率；按百分数值返回。2026H1 样本按（本期归母净利润－上年同期归母净利润）／abs（上年同期归母净利润）×100 复算吻合。 | `verified` |
 | 同花顺-fuyao | `growth.fixed_asset_invest_expansion_ratio` | growth.fixed_asset_invest_expansion_ratio | 固定资产账面价值同比变动率，按百分数值返回；2026H1正式报告横向实证支持合并口径固定资产账面价值变化率。具体上游计算和基期修订策略未获接口契约确认。 | `verified` |
 | 同花顺-fuyao | `growth.total_assets_growth_ratio` | growth.total_assets_growth_ratio | 总资产增长率；接口值按百分数表达。2026H1样本中按本期末合并总资产相对上期末未调整合并总资产复算；中华企业报告使用调整后比较基数，差异另行保留。 | `verified` |
+| 同花顺-fuyao | `hot_money_items` | dragon_tiger.hot_money_items | 游资维度聚合榜单记录列表；仅榜单类型为 hot_money 时填充，普通龙虎榜请求可返回空列表。 | `verified` |
 | 同花顺-fuyao | `indicators` | a-share/financials/indicators | 财务能力分组中的指标条目数组容器；每个条目以 index_id 标识指标并以 value 保存对应值，不是单一财务指标。项目适配器读取该数组后展平为 {ability: {index_id: value}}，采集输出路径为 stocks.<ticker>.fin_indicators.<ability>.<index_id>。 | `verified` |
 | 同花顺-fuyao | `keyword_list` | keyword_list | 关键词列表；无关键词时返回空数组。 | `verified` |
 | 同花顺-fuyao | `last_seal_time` | last_seal_time | 炸板股票当日最后一次封板时间，上海时区 HH:mm；上游缺失时为 null。 | `verified` |
@@ -3470,6 +3484,7 @@
 | 同花顺-fuyao | `profitability.sale_gross_margin` | profitability.sale_gross_margin | 销售毛利率；可比样本按（合并营业收入－合并营业成本）/合并营业收入×100%复算。 | `verified` |
 | 同花顺-fuyao | `profitability.sale_net_interest_ratio` | profitability.sale_net_interest_ratio | 销售净利率；可比样本按合并净利润/合并营业收入×100%复算。 | `verified` |
 | 同花顺-fuyao | `profitability.total_assets_net_ratio` | profitability.total_assets_net_ratio | 总资产收益率；接口值按百分数表达。2026H1样本中按当期合并净利润除以本期末与上期末未调整合并总资产的均值复算；该样本关系不外推为所有期间的通用算法。 | `verified` |
+| 同花顺-fuyao | `rank` | fuyao.hot_list_hour.rank | 同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。 | `verified` |
 | 同花顺-fuyao | `rank_change` | rank_change | 排名变化，正数表示上升，负数表示下降；上游缺失时为 `null`。 | `verified` |
 | 同花顺-fuyao | `rank_trend` | rank_trend | 排名趋势：`up` / `down` / `flat` / `unknown`。 | `verified` |
 | 同花顺-fuyao | `report_date_ms` | report_date_ms | 财务报表披露日，即该报表公开披露的日期；不是报告期末 | `verified` |
@@ -3478,7 +3493,9 @@
 | 同花顺-fuyao | `solvency.current_ratio` | solvency.current_ratio | 流动比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
 | 同花顺-fuyao | `solvency.earned_interest_multiple` | solvency.earned_interest_multiple | 已获利息倍数；官方文档说明已获利息倍数按“倍”展示。 | `verified` |
 | 同花顺-fuyao | `solvency.quick_ratio` | solvency.quick_ratio | 速动比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
+| 同花顺-fuyao | `timestamp` | dragon_tiger.timestamp | 目标交易日北京时间（Asia/Shanghai）00:00 对应的毫秒时间戳，不是接口抓取时刻。 | `verified` |
 | 同花顺-fuyao | `total` | total | 涨跌停池分页结果的总记录条数，来源为 data.pagination.total；不等于当前页采集条数。接口未提供时项目输出为 null。 | `verified` |
+| 同花顺-fuyao | `trade_date` | dragon_tiger.trade_date | 接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。 | `verified` |
 | 同花顺-fuyao | `turnover_ratio_pct` | turnover_ratio_pct | 换手率，以百分数原值返回。官方契约在 A 股跌停池、涨停炸板池和场内基金行情快照列出该字段；本项目保留 raw 样本只覆盖前两个端点。 | `verified` |
 | 同花顺-fuyao | `valuation.pcf_ttm` | valuation.pcf_ttm | 市现率 PCF_TTM（总市值 / 经营现金流 TTM） | `verified` |
 | 央视网(新闻联播) | `date` | cctv_news_broadcast_edition_date | 央视网《新闻联播》按日栏目页所对应的节目期次日期。它不表示单条新闻的事件日、单条报道的独立发布时间或本次采集日。 | `verified` |

@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 214,
-      "collector_output_container": 19,
+      "aggregate_status_scope_unresolved": 213,
+      "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 335,
+      "disproved": 336,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -23,18 +23,18 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 317,
+      "registry_status_only_single_source": 316,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 156,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 559,
-      "verified": 2026,
+      "unverified": 557,
+      "verified": 2036,
       "verified_by_empirical_addendum": 403,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 727
+      "verified_by_source_contract": 737
     },
     "updated_at": "2026-12-04"
   },
@@ -8970,6 +8970,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "board_type",
+      "source": "同花顺-fuyao",
+      "sources": [
+        "同花顺-fuyao"
+      ],
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.board_type, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "canonical": "dragon_tiger.board_type",
+      "meaning": "龙虎榜查询响应实际返回的榜单类型：all 表示全部，org 表示机构榜，hot_money 表示游资榜。",
+      "unit": "榜单类型",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "同花顺-fuyao": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "break_limit_up_times",
       "source": "开盘啦(kpl)",
       "sources": [
@@ -10759,6 +10777,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "concept_list",
+      "source": "同花顺-fuyao",
+      "sources": [
+        "同花顺-fuyao"
+      ],
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].concept_list, lines 648-653 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "canonical": "dragon_tiger.stock_items[].concept_list",
+      "meaning": "龙虎榜股票记录所属概念列表；列表元素为概念名称。",
+      "unit": "概念列表",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "同花顺-fuyao": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "content",
       "source": null,
       "sources": [
@@ -11446,6 +11482,7 @@
       "source": null,
       "sources": [
         "reports",
+        "同花顺-fuyao",
         "市场源(market_sources)"
       ],
       "section": "",
@@ -11453,16 +11490,20 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "reports": "verified",
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "unverified",
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
+        "canonical_differs",
         "canonical_incomplete",
+        "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "source_statuses_differ",
+        "unit_incomplete"
       ]
     },
     {
@@ -12970,27 +13011,6 @@
       "status": "unverified",
       "source_statuses": {
         "开盘啦(kpl)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "dragon_tiger",
-      "source": "同花顺-fuyao",
-      "sources": [
-        "同花顺-fuyao"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "同花顺-fuyao": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -22043,6 +22063,42 @@
       "aggregation_issues": []
     },
     {
+      "code": "hot_money_items",
+      "source": "同花顺-fuyao",
+      "sources": [
+        "同花顺-fuyao"
+      ],
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.hot_money_items, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "canonical": "dragon_tiger.hot_money_items",
+      "meaning": "游资维度聚合榜单记录列表；仅榜单类型为 hot_money 时填充，普通龙虎榜请求可返回空列表。",
+      "unit": "记录列表",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "同花顺-fuyao": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "hot_money_net_value",
+      "source": "同花顺-fuyao",
+      "sources": [
+        "同花顺-fuyao"
+      ],
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].hot_money_net_value, lines 665-668 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "canonical": "dragon_tiger.stock_items[].hot_money_net_value",
+      "meaning": "龙虎榜股票维度的游资合计净买入金额。",
+      "unit": "元",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "同花顺-fuyao": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "hot_rank",
       "source": null,
       "sources": [
@@ -28765,6 +28821,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "org_net_value",
+      "source": "同花顺-fuyao",
+      "sources": [
+        "同花顺-fuyao"
+      ],
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].org_net_value, lines 660-664 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "canonical": "dragon_tiger.stock_items[].org_net_value",
+      "meaning": "龙虎榜股票记录中的机构净买入金额。",
+      "unit": "元",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "同花顺-fuyao": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "org_participate",
       "source": "Levistock历史未归属",
       "sources": [
@@ -31481,17 +31555,16 @@
       "source_statuses": {
         "TDX-eltdx(适配层)": "verified",
         "东财-热榜(em_hot)": "verified",
-        "同花顺-fuyao": "unverified",
+        "同花顺-fuyao": "verified",
         "市场源(market_sources)": "verified",
         "财联社(cls)": "unverified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
         "source_statuses_differ",
+        "unit_differs",
         "unit_incomplete"
       ]
     },
@@ -35876,21 +35949,28 @@
     },
     {
       "code": "stock_count",
-      "source": "开盘红(Levistock适配)",
+      "source": null,
       "sources": [
+        "同花顺-fuyao",
         "开盘红(Levistock适配)"
       ],
-      "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段",
-      "canonical": "stock_count",
-      "meaning": "成分股数量",
+      "section": "",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "unverified",
+        "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "source_statuses_differ",
+        "unit_incomplete"
+      ]
     },
     {
       "code": "stock_dt_pool_em",
@@ -36681,6 +36761,24 @@
       "aggregation_issues": []
     },
     {
+      "code": "timestamp",
+      "source": "同花顺-fuyao",
+      "sources": [
+        "同花顺-fuyao"
+      ],
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.timestamp, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "canonical": "dragon_tiger.timestamp",
+      "meaning": "目标交易日北京时间（Asia/Shanghai）00:00 对应的毫秒时间戳，不是接口抓取时刻。",
+      "unit": "毫秒时间戳",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "同花顺-fuyao": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "tip",
       "source": null,
       "sources": [
@@ -37456,6 +37554,7 @@
       "sources": [
         "FTShare",
         "TDX-eltdx(适配层)",
+        "同花顺-fuyao",
         "财联社(cls)"
       ],
       "section": "",
@@ -37467,7 +37566,8 @@
       "source_statuses": {
         "FTShare": "unverified",
         "TDX-eltdx(适配层)": "verified",
-        "财联社(cls)": "unverified"
+        "财联社(cls)": "unverified",
+        "同花顺-fuyao": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -37476,6 +37576,7 @@
         "meaning_differs",
         "meaning_incomplete",
         "source_statuses_differ",
+        "unit_differs",
         "unit_incomplete"
       ]
     },
@@ -46478,6 +46579,36 @@
     ],
     "前一交易日沪深两市合计成交额": [
       "开盘红(Levistock适配)"
+    ],
+    "fuyao.hot_list_hour.rank": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.board_type": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.count": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.hot_money_items": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.stock_count": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.timestamp": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.trade_date": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.stock_items[].concept_list": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.stock_items[].org_net_value": [
+      "同花顺-fuyao"
+    ],
+    "dragon_tiger.stock_items[].hot_money_net_value": [
+      "同花顺-fuyao"
     ]
   },
   "mappings": [
@@ -255113,14 +255244,19 @@
       "code": "dragon_tiger",
       "identity": "同花顺-fuyao::dragon_tiger",
       "path": "dragon_tiger",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "market.dragon_tiger",
+      "meaning": "项目输出容器：采集器将官方龙虎榜响应 data 对象写入 market.dragon_tiger；上游记录位于 stock_items[] 和 hot_money_items[]。该裸路径不是独立业务字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-04 Fuyao dragon-tiger capture path audit",
+      "sections": [
+        "2026-12-04 Fuyao dragon-tiger capture path audit"
+      ],
+      "status": "disproved",
+      "status_resolution": "collector_output_container",
       "status_evidence": {
+        "adjudication_evidence_id": "20261204-fuyao-dragon-tiger-output-container",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261204_fuyao_dragon_tiger_capture_path.md",
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": "unverified",
@@ -255128,7 +255264,7 @@
           "同花顺-fuyao"
         ],
         "values": [
-          "unverified"
+          "collector_output_container"
         ]
       },
       "reference_evidence": [],
@@ -255144,6 +255280,105 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "status_raw": "路径裁决 2026-12-04: collector_output_container",
+      "superseded_status_evidence": {
+        "record_present_before_adjudication": true,
+        "source": "同花顺-fuyao",
+        "code": "dragon_tiger",
+        "pre_adjudication_git_commit": "74db3f1c",
+        "pre_adjudication_worktree_registry_sha256": "ec44c28cb6451abffd56923a9835fecda2829aae5cb2f5a82a1132e07244d14c",
+        "previous_status": "unverified",
+        "previous_status_resolution": "registry_status_only_single_source",
+        "previous_metadata": {
+          "canonical": "",
+          "meaning": "",
+          "unit": ""
+        },
+        "previous_evidence_snapshot": {
+          "status": "unverified",
+          "status_resolution": "registry_status_only_single_source",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": "",
+          "sections": [],
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "unverified",
+            "registry_aggregate_sources": [
+              "同花顺-fuyao"
+            ],
+            "values": [
+              "unverified"
+            ]
+          },
+          "registry_aggregate": {
+            "code": "dragon_tiger",
+            "sources": [
+              "同花顺-fuyao"
+            ],
+            "status": "unverified",
+            "status_raw": "",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": ""
+          }
+        },
+        "snapshot_note": "完整保留该路径在本次容器路径裁决前的来源注册状态和元数据。"
+      },
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-output-container",
+          "action": "collector_output_container",
+          "decision_date": "2026-12-04",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "previous_adjudication_evidence": null,
+          "previous_superseded_status_evidence": null,
+          "status": "disproved",
+          "status_resolution": "collector_output_container",
+          "replacement_paths": "market.dragon_tiger.stock_items[]; market.dragon_tiger.hot_money_items[]",
+          "reason": "The capture catalog registers market.dragon_tiger as an output path. The collector writes the upstream response data object there; the actual provider records are nested under stock_items[] and hot_money_items[]. The path name is not an upstream business field.",
+          "evidence_file": "docs/field_verification/adjudications/20261204_fuyao_dragon_tiger_capture_path.md",
+          "evidence_files": [
+            "docs/field_verification/adjudications/20261204_fuyao_dragon_tiger_capture_path.md",
+            "docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md",
+            "scripts/capture_catalog.py",
+            "scripts/capture_verified_collectors.py",
+            "scripts/capture_unit_evidence.py",
+            "stock_common/sc_fuyao.py",
+            "scripts/audit_field_completeness.py"
+          ]
+        }
+      ],
+      "adjudication_evidence": {
+        "id": "20261204-fuyao-dragon-tiger-output-container",
+        "decision": "disproved",
+        "decision_date": "2026-12-04",
+        "decision_note": "docs/field_verification/adjudications/20261204_fuyao_dragon_tiger_capture_path.md",
+        "reason": "The capture catalog registers market.dragon_tiger as an output path. The collector writes the upstream response data object there; the actual provider records are nested under stock_items[] and hot_money_items[]. The path name is not an upstream business field.",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261204_fuyao_dragon_tiger_capture_path.md",
+          "docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_verified_collectors.py",
+          "scripts/capture_unit_evidence.py",
+          "stock_common/sc_fuyao.py",
+          "scripts/audit_field_completeness.py"
+        ],
+        "sample_floor": "2026-10-15",
+        "capture_directory_count": 1,
+        "live_query_count": 1,
+        "structured_record_count": 84,
+        "structured_evidence": "docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md"
       }
     },
     {
@@ -269540,13 +269775,15 @@
       "code": "rank",
       "identity": "同花顺-fuyao::rank",
       "path": "rank",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "fuyao.hot_list_hour.rank",
+      "meaning": "同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。",
+      "unit": "名次",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST API · docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md#Official hot-stock-list contract: GET /api/a-share/special-data/hot-stock-list response data.item[].rank; period=hour selects the hourly list @ Current unversioned official REST documentation checked online on 2026-12-04",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST API · docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md#Official hot-stock-list contract: GET /api/a-share/special-data/hot-stock-list response data.item[].rank; period=hour selects the hourly list @ Current unversioned official REST documentation checked online on 2026-12-04"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -269560,9 +269797,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-hot-list-rank-source-contract"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-hot-list-rank-source-contract"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST API · docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md#Official hot-stock-list contract: GET /api/a-share/special-data/hot-stock-list response data.item[].rank; period=hour selects the hourly list @ Current unversioned official REST documentation checked online on 2026-12-04",
+          "canonical": "fuyao.hot_list_hour.rank",
+          "meaning": "同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。",
+          "unit": "名次",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-hot-list-rank-source-contract",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-hot-list-rank-source-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST API",
+            "revision": "Current unversioned official REST documentation checked online on 2026-12-04",
+            "path": "docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md",
+            "locator": "Official hot-stock-list contract: GET /api/a-share/special-data/hot-stock-list response data.item[].rank; period=hour selects the hourly list",
+            "url": "https://fuyao.aicubes.cn/docs/api-reference/hot-list-data/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "fuyao.hot_list_hour.rank",
+              "meaning": "同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。",
+              "unit": "名次"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "rank",
@@ -269579,7 +269852,43 @@
         "meaning": "人气排名",
         "unit": "-",
         "section": "12.8.12h 东财人气榜 em_hot_rank 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-hot-list-rank-source-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_rank_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "fuyao.hot_list_hour.rank",
+              "meaning": "同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。",
+              "unit": "名次"
+            }
+          },
+          "rationale": "官方 REST 字段表将 data.item[].rank 定义为当前排名，并说明 period=hour 返回小时级热股榜。项目适配器 get_fuyao_hot_list('hour') 从 data.item 提取记录，采集器将原始 rank 保存在 market.hot_list_hour[].rank。保留期内成功 Fuyao raw/meta 路径审计发现该字段只出现在这一精确路径；2026-12-04 样本有 30 个整数观测，仅用来核对项目到官方字段的路径映射。该接口响应没有确认该小时榜的行情交易日，因此本裁决不把样本用于日期碰撞，不建立跨来源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST API",
+            "revision": "Current unversioned official REST documentation checked online on 2026-12-04",
+            "path": "docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md",
+            "locator": "Official hot-stock-list contract: GET /api/a-share/special-data/hot-stock-list response data.item[].rank; period=hour selects the hourly list",
+            "url": "https://fuyao.aicubes.cn/docs/api-reference/hot-list-data/"
+          }
+        }
+      ]
     },
     {
       "source": "同花顺-fuyao",
@@ -329145,6 +329454,906 @@
         "unit": "",
         "section": ""
       }
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "board_type",
+      "identity": "同花顺-fuyao::board_type",
+      "path": "dragon_tiger.board_type",
+      "canonical": "dragon_tiger.board_type",
+      "meaning": "龙虎榜查询响应实际返回的榜单类型：all 表示全部，org 表示机构榜，hot_money 表示游资榜。",
+      "unit": "榜单类型",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.board_type, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.board_type, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-board-type"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-board-type"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.board_type, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.board_type",
+          "meaning": "龙虎榜查询响应实际返回的榜单类型：all 表示全部，org 表示机构榜，hot_money 表示游资榜。",
+          "unit": "榜单类型",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-board-type",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-board-type",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.board_type, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.board_type",
+              "meaning": "龙虎榜查询响应实际返回的榜单类型：all 表示全部，org 表示机构榜，hot_money 表示游资榜。",
+              "unit": "榜单类型"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-board-type",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.board_type",
+              "meaning": "龙虎榜查询响应实际返回的榜单类型：all 表示全部，org 表示机构榜，hot_money 表示游资榜。",
+              "unit": "榜单类型"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约明确 board_type 的返回值范围，项目查询适配器按该接口参数请求并将响应 data 写入 market.dragon_tiger。保留期 raw 路径审计及 2026-12-04 成功样本均将该叶名唯一定位到 dragon_tiger.board_type。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.board_type, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "count",
+      "identity": "同花顺-fuyao::count",
+      "path": "dragon_tiger.count",
+      "canonical": "dragon_tiger.count",
+      "meaning": "龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。",
+      "unit": "条",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.count, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.count, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-count"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-count"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.count, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.count",
+          "meaning": "龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。",
+          "unit": "条",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-count",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-count",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.count, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.count",
+              "meaning": "龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。",
+              "unit": "条"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-count",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.count",
+              "meaning": "龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。",
+              "unit": "条"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约明确 count 是上游记录数并说明重复股票的计数口径。项目适配器保留该响应键。保留期 raw 路径审计及 2026-12-04 成功样本将该叶名唯一定位到 dragon_tiger.count。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.count, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "hot_money_items",
+      "identity": "同花顺-fuyao::hot_money_items",
+      "path": "dragon_tiger.hot_money_items",
+      "canonical": "dragon_tiger.hot_money_items",
+      "meaning": "游资维度聚合榜单记录列表；仅榜单类型为 hot_money 时填充，普通龙虎榜请求可返回空列表。",
+      "unit": "记录列表",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.hot_money_items, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.hot_money_items, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-hot-money-items"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-hot-money-items"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.hot_money_items, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.hot_money_items",
+          "meaning": "游资维度聚合榜单记录列表；仅榜单类型为 hot_money 时填充，普通龙虎榜请求可返回空列表。",
+          "unit": "记录列表",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-hot-money-items",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-hot-money-items",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.hot_money_items, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.hot_money_items",
+              "meaning": "游资维度聚合榜单记录列表；仅榜单类型为 hot_money 时填充，普通龙虎榜请求可返回空列表。",
+              "unit": "记录列表"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-hot-money-items",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.hot_money_items",
+              "meaning": "游资维度聚合榜单记录列表；仅榜单类型为 hot_money 时填充，普通龙虎榜请求可返回空列表。",
+              "unit": "记录列表"
+            }
+          },
+          "rationale": "同花顺官方响应契约将 hot_money_items 明确列为游资维度聚合榜单数组，并规定 board_type=hot_money 时填充。2026-12-04 all 榜请求观察到该路径为空列表，空值与官方条件相符，不代表接口缺字段。保留期 raw 路径审计将该叶名唯一定位到 dragon_tiger.hot_money_items。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.hot_money_items, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "stock_count",
+      "identity": "同花顺-fuyao::stock_count",
+      "path": "dragon_tiger.stock_count",
+      "canonical": "dragon_tiger.stock_count",
+      "meaning": "龙虎榜记录涉及的去重股票数量。",
+      "unit": "只",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_count, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_count, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-stock-count"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-stock-count"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_count, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.stock_count",
+          "meaning": "龙虎榜记录涉及的去重股票数量。",
+          "unit": "只",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-stock-count",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-stock-count",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_count, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_count",
+              "meaning": "龙虎榜记录涉及的去重股票数量。",
+              "unit": "只"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-stock-count",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_count",
+              "meaning": "龙虎榜记录涉及的去重股票数量。",
+              "unit": "只"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约明确 stock_count 为去重股票数量。项目适配器保留该响应键。保留期 raw 路径审计及 2026-12-04 成功样本将该叶名唯一定位到 dragon_tiger.stock_count。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_count, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "timestamp",
+      "identity": "同花顺-fuyao::timestamp",
+      "path": "dragon_tiger.timestamp",
+      "canonical": "dragon_tiger.timestamp",
+      "meaning": "目标交易日北京时间（Asia/Shanghai）00:00 对应的毫秒时间戳，不是接口抓取时刻。",
+      "unit": "毫秒时间戳",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.timestamp, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.timestamp, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-timestamp"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-timestamp"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.timestamp, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.timestamp",
+          "meaning": "目标交易日北京时间（Asia/Shanghai）00:00 对应的毫秒时间戳，不是接口抓取时刻。",
+          "unit": "毫秒时间戳",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-timestamp",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-timestamp",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.timestamp, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.timestamp",
+              "meaning": "目标交易日北京时间（Asia/Shanghai）00:00 对应的毫秒时间戳，不是接口抓取时刻。",
+              "unit": "毫秒时间戳"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-timestamp",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.timestamp",
+              "meaning": "目标交易日北京时间（Asia/Shanghai）00:00 对应的毫秒时间戳，不是接口抓取时刻。",
+              "unit": "毫秒时间戳"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约明确 timestamp 对应目标交易日 Asia/Shanghai 00:00。项目保留原始整数值；路径审计及 2026-12-04 成功样本将该叶名唯一定位到 dragon_tiger.timestamp。此裁决不把 timestamp 当作独立采集时刻或其他接口的数据日期，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.timestamp, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "trade_date",
+      "identity": "同花顺-fuyao::trade_date",
+      "path": "dragon_tiger.trade_date",
+      "canonical": "dragon_tiger.trade_date",
+      "meaning": "接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。",
+      "unit": "交易日",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.trade_date, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.trade_date, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-trade-date"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-trade-date"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.trade_date, lines 636-645 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.trade_date",
+          "meaning": "接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。",
+          "unit": "交易日",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-trade-date",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-trade-date",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.trade_date, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.trade_date",
+              "meaning": "接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。",
+              "unit": "交易日"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-trade-date",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.trade_date",
+              "meaning": "接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。",
+              "unit": "交易日"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约定义 trade_date 为实际查询交易日。2026-12-04 请求日期、响应 trade_date、该单元 as_of_date 和当日收盘数据日一致；保留期路径审计将该键唯一定位到 dragon_tiger.trade_date。日期资格仅适用于同一龙虎榜响应，不传播给其他 Fuyao 单元。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.trade_date, lines 636-645",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "concept_list",
+      "identity": "同花顺-fuyao::concept_list",
+      "path": "dragon_tiger.stock_items[].concept_list",
+      "canonical": "dragon_tiger.stock_items[].concept_list",
+      "meaning": "龙虎榜股票记录所属概念列表；列表元素为概念名称。",
+      "unit": "概念列表",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].concept_list, lines 648-653 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].concept_list, lines 648-653 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-stock-concept-list"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-stock-concept-list"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].concept_list, lines 648-653 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.stock_items[].concept_list",
+          "meaning": "龙虎榜股票记录所属概念列表；列表元素为概念名称。",
+          "unit": "概念列表",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-stock-concept-list",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-stock-concept-list",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_items[].concept_list, lines 648-653",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_items[].concept_list",
+              "meaning": "龙虎榜股票记录所属概念列表；列表元素为概念名称。",
+              "unit": "概念列表"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-stock-concept-list",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_items[].concept_list",
+              "meaning": "龙虎榜股票记录所属概念列表；列表元素为概念名称。",
+              "unit": "概念列表"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约将 concept_list 定义为股票维度所属概念列表，元素包含 name。项目保留 stock_items[] 记录。2026-12-04 成功样本中该路径出现在84条股票记录；保留期路径审计未在其他 Fuyao 端点发现同名路径。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_items[].concept_list, lines 648-653",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "org_net_value",
+      "identity": "同花顺-fuyao::org_net_value",
+      "path": "dragon_tiger.stock_items[].org_net_value",
+      "canonical": "dragon_tiger.stock_items[].org_net_value",
+      "meaning": "龙虎榜股票记录中的机构净买入金额。",
+      "unit": "元",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].org_net_value, lines 660-664 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].org_net_value, lines 660-664 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-org-net-value"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-org-net-value"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].org_net_value, lines 660-664 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.stock_items[].org_net_value",
+          "meaning": "龙虎榜股票记录中的机构净买入金额。",
+          "unit": "元",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-org-net-value",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-org-net-value",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_items[].org_net_value, lines 660-664",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_items[].org_net_value",
+              "meaning": "龙虎榜股票记录中的机构净买入金额。",
+              "unit": "元"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-org-net-value",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_items[].org_net_value",
+              "meaning": "龙虎榜股票记录中的机构净买入金额。",
+              "unit": "元"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约明确 org_net_value 为机构净买入金额，单位元。项目保留股票维度原始记录；2026-12-04 成功样本在48条记录中观察到该路径，保留期路径审计未发现其他 Fuyao 路径。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_items[].org_net_value, lines 660-664",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
+    },
+    {
+      "source": "同花顺-fuyao",
+      "code": "hot_money_net_value",
+      "identity": "同花顺-fuyao::hot_money_net_value",
+      "path": "dragon_tiger.stock_items[].hot_money_net_value",
+      "canonical": "dragon_tiger.stock_items[].hot_money_net_value",
+      "meaning": "龙虎榜股票维度的游资合计净买入金额。",
+      "unit": "元",
+      "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].hot_money_net_value, lines 665-668 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+      "sections": [
+        "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].hot_money_net_value, lines 665-668 @ Current official documentation checked 2026-12-04; local full-contract snapshot"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-hot-money-net-value"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261204-fuyao-dragon-tiger-hot-money-net-value"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "source contract: 同花顺 Fuyao 官方金融数据 REST/MCP API · docs/verify/fuyao_api_full.md#get_a_share_special_data_dragon_tiger_list response data.stock_items[].hot_money_net_value, lines 665-668 @ Current official documentation checked 2026-12-04; local full-contract snapshot",
+          "canonical": "dragon_tiger.stock_items[].hot_money_net_value",
+          "meaning": "龙虎榜股票维度的游资合计净买入金额。",
+          "unit": "元",
+          "status_raw": "人工核验上游契约 2026-12-04：20261204-fuyao-dragon-tiger-hot-money-net-value",
+          "status": "verified",
+          "adjudication_id": "20261204-fuyao-dragon-tiger-hot-money-net-value",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_items[].hot_money_net_value, lines 665-668",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_items[].hot_money_net_value",
+              "meaning": "龙虎榜股票维度的游资合计净买入金额。",
+              "unit": "元"
+            }
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "adjudications": [
+        {
+          "id": "20261204-fuyao-dragon-tiger-hot-money-net-value",
+          "action": "register_source_contract_field",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_fuyao_dragon_tiger_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "dragon_tiger.stock_items[].hot_money_net_value",
+              "meaning": "龙虎榜股票维度的游资合计净买入金额。",
+              "unit": "元"
+            }
+          },
+          "rationale": "同花顺官方龙虎榜响应契约明确 hot_money_net_value 为股票维度游资合计净买入金额，单位元。项目保留股票维度原始记录；2026-12-04 成功样本在73条记录中观察到该路径，保留期路径审计未发现其他 Fuyao 路径。此裁决只确认同花顺-fuyao 来源内字段，不创建跨源映射。",
+          "source_contract": {
+            "authority": "同花顺 Fuyao 官方金融数据 REST/MCP API",
+            "revision": "Current official documentation checked 2026-12-04; local full-contract snapshot",
+            "path": "docs/verify/fuyao_api_full.md",
+            "locator": "get_a_share_special_data_dragon_tiger_list response data.stock_items[].hot_money_net_value, lines 665-668",
+            "url": "https://fuyao.aicubes.cn/docs/mcp/tools/get_a_share_special_data_dragon_tiger_list/"
+          }
+        }
+      ]
     }
   ],
   "source_field_addenda": [

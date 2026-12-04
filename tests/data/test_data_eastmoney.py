@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""tests/test_eastmoney_health.py — 东财接口按域名健康度矩阵
+"""tests/data/test_data_eastmoney.py — 东财接口按域名健康度矩阵
 
 历史健康度矩阵回归：
-  - datacenter-web 与 Push2 使用不同接口族；Push2 不同主机采用独立本地节奏组，
-    明确 HTTP 429 按 Push2 家族冷却，无状态断连仅冷却当前主机组。
+  - datacenter-web 与 Push2 使用不同接口族；Push2 主域别名共用本地节奏/冷却组，
+    Push2Delay 与 Push2EX 独立；HTTP 429 按规范化主机组尊重 Retry-After，
+    无状态断连仅冷却当前主机组。
   - RemoteDisconnected 可能来自传输故障或限流；一次仅视为端点信号，不能单独定性 IP 封禁。
   - 公开规范定义了 HTTP 限流状态，但未提供东财 Push2 的通用安全 RPS 承诺。
   本脚本按域名逐一探测，输出每个域的健康状态矩阵，
@@ -18,7 +19,7 @@
 
 运行方式（需 REAL_NETWORK=1，遵守限流：域间 ≥1.8s 间隔；连续两次运行间隔 ≥5 分钟——
   push2 风险组按 0.25rps 保守限速，封禁/熔断后的 SKIP 属正常现象）：
-  $env:REAL_NETWORK=1; .\\scripts\\run_tests.ps1 -Mode module -Path tests/test_eastmoney_health.py -ExtraArgs '-v'  # noqa: W605
+  $env:REAL_NETWORK=1; .\\scripts\\run_tests.ps1 -Mode module -Path tests/data/test_data_eastmoney.py -ExtraArgs '-v'  # noqa: W605
 """
 
 from __future__ import annotations

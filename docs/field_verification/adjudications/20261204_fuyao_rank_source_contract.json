@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-04",
+  "decisions": [
+    {
+      "id": "20261204-fuyao-hot-list-rank-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "同花顺-fuyao",
+        "code": "rank"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "fuyao.hot_list_hour.rank",
+      "meaning": "同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。",
+      "unit": "名次",
+      "rationale": "官方 REST 字段表将 data.item[].rank 定义为当前排名，并说明 period=hour 返回小时级热股榜。项目适配器 get_fuyao_hot_list('hour') 从 data.item 提取记录，采集器将原始 rank 保存在 market.hot_list_hour[].rank。保留期内成功 Fuyao raw/meta 路径审计发现该字段只出现在这一精确路径；2026-12-04 样本有 30 个整数观测，仅用来核对项目到官方字段的路径映射。该接口响应没有确认该小时榜的行情交易日，因此本裁决不把样本用于日期碰撞，不建立跨来源映射。",
+      "source_contract": {
+        "authority": "同花顺 Fuyao 官方金融数据 REST API",
+        "revision": "Current unversioned official REST documentation checked online on 2026-12-04",
+        "path": "docs/field_verification/research/20261204_fuyao_dragon_tiger_capture_fix.md",
+        "locator": "Official hot-stock-list contract: GET /api/a-share/special-data/hot-stock-list response data.item[].rank; period=hour selects the hourly list",
+        "url": "https://fuyao.aicubes.cn/docs/api-reference/hot-list-data/"
+      }
+    }
+  ]
+}

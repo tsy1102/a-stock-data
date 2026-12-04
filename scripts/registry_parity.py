@@ -1053,6 +1053,13 @@ def _validated_source_contract_adjudications(
                 problems.append(f"{pair[0]}::{pair[1]} 定案目标与注册表身份不一致: {decision_id}")
                 row_valid = False
                 continue
+            if decision.get("action") == "register_source_contract_field":
+                declared_path = target.get("path", target.get("code"))
+                if declared_path != row.get("path", row.get("code")):
+                    problems.append(
+                        f"{pair[0]}::{pair[1]} 定案完整路径与注册表不一致: {decision_id}"
+                    )
+                    row_valid = False
 
             file_rows = decision_rows_by_file.setdefault(cache_key, {})
             if decision_id in file_rows:

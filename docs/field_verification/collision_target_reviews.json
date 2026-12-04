@@ -5,11 +5,11 @@
       "field_id": "ulist239.f63",
       "status": "deferred",
       "reviewed_on": "2026-12-04",
-      "rationale": "重新开放后用 2026-12-03 新采的 20 股样本对 68 个同提供方官方契约锚进行复核，精确匹配、诊断和方法候选均为 0；来源日期仅有 2 日，尚不能分辨语义。",
+      "rationale": "新增 2026-12-04 收盘样本后，34 个保留目录、34 个有效交易日的全历史复核覆盖 10 个 f63 来源日期及 68 组同提供方官方契约锚对照；精确、诊断与方法候选均为 0。保留未验证状态并暂缓重复破解，按既定重开条件等待新证据。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261204_ulist239_f63_recheck.md",
-          "sha256": "c0ccde1b59eb6ff7bdafba8b41141f0c65146c846e3c86950db698dee4d86074"
+          "sha256": "4bc7e8409007a1680642624d6f8b224ff62b0e7365c7dfdc703f88e36d16e87d"
         }
       ],
       "reopen_when": [

@@ -1116,10 +1116,48 @@ def test_fuyao_auction_legacy_api_still_returns_item_list(monkeypatch):
     assert callable(stock_common.get_fuyao_auction_snapshot_envelope)
 
 
+def test_fuyao_dragon_tiger_uses_official_date_parameter_and_keeps_full_stock_items(
+    monkeypatch,
+):
+    rows = [{"ticker": f"{index:06d}", "net_value": float(index)} for index in range(84)]
+    envelope = {
+        "code": 0,
+        "data": {
+            "trade_date": "2026-12-04",
+            "stock_items": rows,
+            "hot_money_items": [],
+        },
+    }
+    calls = []
+
+    def fake_raw(path, params):
+        calls.append((path, params))
+        return envelope
+
+    monkeypatch.setattr(sc_fuyao, "_fuyao_raw", fake_raw)
+
+    assert (
+        stock_common.get_fuyao_dragon_tiger_envelope(date="2026-12-04", board_type="all")
+        == envelope
+    )
+    assert stock_common.get_fuyao_dragon_tiger("2026-12-04") == rows
+    assert calls == [
+        (
+            sc_fuyao.EP_DRAGON_TIGER,
+            {"board_type": "all", "date": "2026-12-04"},
+        ),
+        (
+            sc_fuyao.EP_DRAGON_TIGER,
+            {"board_type": "all", "date": "2026-12-04"},
+        ),
+    ]
+
+
 @pytest.mark.parametrize("include_context", [False, True])
 def test_collect_fuyao_preserves_auction_envelope_and_tags_rows(monkeypatch, include_context):
     envelope_calls = []
     context_calls = []
+    dragon_rows = [{"ticker": f"{index:06d}", "net_value": index} for index in range(84)]
     auction_item = {"ticker": "600000", "auction_price": 10.2}
 
     monkeypatch.setattr(capture_probe, "_last_completed_trading_day", lambda: date(2026, 9, 29))
@@ -1150,8 +1188,19 @@ def test_collect_fuyao_preserves_auction_envelope_and_tags_rows(monkeypatch, inc
     monkeypatch.setattr(stock_common, "get_fuyao_anomaly", lambda: [])
     monkeypatch.setattr(
         stock_common,
-        "get_fuyao_dragon_tiger",
-        lambda _day: context_calls.append("dragon_tiger") or [],
+        "get_fuyao_dragon_tiger_envelope",
+        lambda **kwargs: context_calls.append(("dragon_tiger", kwargs))
+        or {
+            "code": 0,
+            "data": {
+                "trade_date": "2026-09-29",
+                "board_type": "all",
+                "count": 84,
+                "stock_count": 84,
+                "stock_items": dragon_rows,
+                "hot_money_items": [],
+            },
+        },
     )
     monkeypatch.setattr(
         stock_common,
@@ -1169,8 +1218,19 @@ def test_collect_fuyao_preserves_auction_envelope_and_tags_rows(monkeypatch, inc
     assert stock["snapshot"] == {"ticker": "600000"}
     assert stock["auction_final"]["auction_price"] == auction_item["auction_price"]
     assert stock["auction_final"]["__source_meta__"]["collision_eligible"] is False
-    assert context_calls == (["dragon_tiger", "hot_list_hour"] if include_context else [])
+    assert context_calls == (
+        [("dragon_tiger", {"date": "2026-09-29", "board_type": "all"}), "hot_list_hour"]
+        if include_context
+        else []
+    )
     assert ("dragon_tiger" in result["market"]) is include_context
+    if include_context:
+        assert result["market"]["dragon_tiger"]["trade_date"] == "2026-09-29"
+        assert len(result["market"]["dragon_tiger"]["stock_items"]) == 84
+        unit = result["__capture_units__"]["fuyao.dragon_tiger"]
+        assert unit["request_parameters"] == {"date": "2026-09-29", "board_type": "all"}
+        assert unit["source_as_of_date"] == "2026-09-29"
+        assert unit["source_as_of_date_basis"] == "response.trade_date"
     assert ("hot_list_hour" in result["market"]) is include_context
 
 

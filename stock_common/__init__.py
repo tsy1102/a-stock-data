@@ -291,6 +291,7 @@ __all__ = [
     "get_fuyao_limit_up_ladder",
     "get_fuyao_hot_list",
     "get_fuyao_dragon_tiger",
+    "get_fuyao_dragon_tiger_envelope",
     # V17.0.5: fuyao 新端点(竞价/池/异动/财务指标/报表/日历/复权/指数)
     "get_fuyao_auction_snapshot",
     "get_fuyao_auction_snapshot_envelope",
@@ -645,6 +646,7 @@ from stock_common.sc_fuyao import (
     get_fuyao_limit_up_ladder,
     get_fuyao_hot_list,
     get_fuyao_dragon_tiger,
+    get_fuyao_dragon_tiger_envelope,
     # V17.0.5: 新端点
     get_fuyao_auction_snapshot,
     get_fuyao_auction_snapshot_envelope,

@@ -40,6 +40,7 @@ SOURCE_CONFIRMED_DATE_ORIGINS = {
     "record.event_date",
     "record.trade_date",
     "record.timestamp",
+    "response.trade_date",
 }
 SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN = "same_provider_route_value_witness"
 SAME_SOURCE_INFERRED_DATE_ORIGIN = "same_source_row_date_witness"

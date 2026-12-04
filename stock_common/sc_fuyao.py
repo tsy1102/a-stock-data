@@ -317,12 +317,26 @@ def get_fuyao_hot_list(period: str = "hour") -> List[Dict[str, Any]]:
     return _items(_fuyao_raw(EP_HOT_LIST, {"period": period}))
 
 
+def get_fuyao_dragon_tiger_envelope(
+    date: Optional[str] = None, board_type: str = "all"
+) -> Optional[Dict[str, Any]]:
+    """返回龙虎榜完整响应；官方参数名为 ``date`` 和 ``board_type``。"""
+    params: Dict[str, Any] = {"board_type": board_type}
+    if date:
+        params["date"] = date
+    return _fuyao_raw(EP_DRAGON_TIGER, params)
+
+
 def get_fuyao_dragon_tiger(trade_date: Optional[str] = None) -> List[Dict[str, Any]]:
-    """龙虎榜（trade_date 可选 YYYY-MM-DD，盘后可回查）。"""
-    params = {}
-    if trade_date:
-        params["trade_date"] = trade_date
-    return _items(_fuyao_raw(EP_DRAGON_TIGER, params))
+    """返回龙虎榜股票记录（trade_date 可选 YYYY-MM-DD，保留旧调用签名）。"""
+    envelope = get_fuyao_dragon_tiger_envelope(date=trade_date, board_type="all")
+    if not isinstance(envelope, dict) or envelope.get("code") != 0:
+        return []
+    data = envelope.get("data")
+    if not isinstance(data, dict):
+        return []
+    items = data.get("stock_items")
+    return items if isinstance(items, list) else []
 
 
 # ═══════════════════════════════════════════════════════════════

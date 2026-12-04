@@ -36,6 +36,12 @@ UNKNOWN_FIELDS_PATH = REPO_ROOT / "docs" / "unknown_fields.md"
 SOURCE_MAP_PATH = REPO_ROOT / "docs" / "source_repository_map.md"
 METADATA_GAPS_PATH = REPO_ROOT / "docs" / "field_metadata_gaps.md"
 AGGREGATE_REVIEW_PATH = REPO_ROOT / "docs" / "field_aggregate_review.md"
+_SOURCE_FIELD_PATH_RE = re.compile(
+    r"(?:[A-Za-z][A-Za-z0-9_]*|<[A-Za-z][A-Za-z0-9_]*>)"
+    r"(?:(?:\[\])|(?:\[\d+\]))*"
+    r"(?:\.(?:[A-Za-z][A-Za-z0-9_]*|<[A-Za-z][A-Za-z0-9_]*>)"
+    r"(?:(?:\[\])|(?:\[\d+\]))*)*\Z"
+)
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 if str(REPO_ROOT) not in sys.path:
@@ -756,6 +762,13 @@ def apply_source_contract_adjudications(
             _non_empty_string(target_obj.get("source"), "target.source"),
             _non_empty_string(target_obj.get("code"), "target.code"),
         )
+        target_path = target[1]
+        if action == "register_source_contract_field":
+            target_path = _non_empty_string(target_obj.get("path", target[1]), "target.path")
+            if not _SOURCE_FIELD_PATH_RE.fullmatch(target_path):
+                raise ValueError(
+                    "register_source_contract_field target.path must be a complete source path"
+                )
         if target in seen_targets:
             raise ValueError(f"multiple decisions target the same field: {target}")
         seen_targets.add(target)
@@ -789,7 +802,7 @@ def apply_source_contract_adjudications(
                     "source": target[0],
                     "code": target[1],
                     "identity": f"{target[0]}::{target[1]}",
-                    "path": target[1],
+                    "path": target_path,
                     "canonical": "",
                     "meaning": "",
                     "unit": "",
@@ -967,6 +980,10 @@ def apply_source_contract_adjudications(
                 or target_record.get("status") != "verified"
                 or _metadata(target_record) != after_metadata
                 or target_record.get("status_resolution") != "verified_by_source_contract"
+                or (
+                    action == "register_source_contract_field"
+                    and target_record.get("path") != target_path
+                )
             ):
                 raise ValueError(
                     f"decision id already exists with different content: {decision_id}"

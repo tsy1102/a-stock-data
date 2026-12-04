@@ -274,6 +274,10 @@ CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
         "identity_status": "confirmed",
         "data_domain": "trading",
         "context_only": True,
+        "source_date_contract": (
+            "The official response data.trade_date is the actual queried trading date for "
+            "stock_items and hot_money_items; the request date alone is not date evidence."
+        ),
         "output_paths": [("market", "dragon_tiger")],
     },
     "fuyao.hot_list_hour": {

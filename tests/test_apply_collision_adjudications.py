@@ -778,6 +778,82 @@ def test_source_contract_registers_a_new_exact_path_for_an_existing_source():
     assert repeat_stats["already_applied"] == 1
 
 
+def test_source_contract_preserves_baseline_code_with_a_complete_path():
+    registry, document = _source_contract_inputs()
+    registry["sources"] = [{"name": "target-source", "status": "active"}]
+    registry["source_fields"] = [
+        row for row in registry["source_fields"] if row["code"] != "unknown.value"
+    ]
+    decision = document["decisions"][0]
+    decision.update(
+        {
+            "id": "20261204-register-baseline-leaf-with-full-path",
+            "action": "register_source_contract_field",
+            "target": {
+                "source": "target-source",
+                "code": "trade_date",
+                "path": "dragon_tiger.trade_date",
+            },
+            "previous_status": "unverified",
+            "previous_status_resolution": "runtime_path_unregistered",
+            "previous": {"canonical": "", "meaning": "", "unit": ""},
+            "canonical": "dragon_tiger.trade_date",
+            "meaning": "接口实际返回的交易日",
+            "unit": "交易日",
+            "source_contract": {
+                "authority": "上游 Helper 输出契约",
+                "revision": "接口文档 2026-12-04",
+                "path": "response.data.trade_date -> capture.market.dragon_tiger.trade_date",
+                "locator": "字段表 trade_date 行",
+                "url": "https://example.com/field-spec",
+            },
+        }
+    )
+
+    updated, _ = apply_source_contract_adjudications(
+        registry, document, "adjudications/source_contract_registration.json"
+    )
+
+    registered = next(
+        row
+        for row in updated["source_fields"]
+        if row["source"] == "target-source" and row["code"] == "trade_date"
+    )
+    assert registered["path"] == "dragon_tiger.trade_date"
+    assert registered["status"] == "verified"
+
+    repeated, repeat_stats = apply_source_contract_adjudications(
+        updated, document, "adjudications/source_contract_registration.json"
+    )
+    assert repeated == updated
+    assert repeat_stats["already_applied"] == 1
+
+
+def test_source_contract_rejects_invalid_complete_path_override():
+    registry, document = _source_contract_inputs()
+    registry["sources"] = [{"name": "target-source", "status": "active"}]
+    registry["source_fields"] = [
+        row for row in registry["source_fields"] if row["code"] != "unknown.value"
+    ]
+    decision = document["decisions"][0]
+    decision.update(
+        {
+            "action": "register_source_contract_field",
+            "previous_status_resolution": "runtime_path_unregistered",
+            "target": {
+                "source": "target-source",
+                "code": "trade_date",
+                "path": "../trade_date",
+            },
+        }
+    )
+
+    with pytest.raises(ValueError, match="target.path must be a complete source path"):
+        apply_source_contract_adjudications(
+            registry, document, "adjudications/source_contract_registration.json"
+        )
+
+
 def test_source_contract_cannot_register_unknown_or_already_registered_paths():
     registry, document = _source_contract_inputs()
     decision = document["decisions"][0]

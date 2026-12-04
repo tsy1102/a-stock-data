@@ -245,7 +245,7 @@ _DOMAIN_LIMITS: Dict[str, Dict[str, Any]] = {
     "83.push2.eastmoney.com": {"sleep_ms": 4000, "semaphore": None, "rps": 0.25},
     # 历史封禁证据下，push2his 的 0.25 RPS 作为整个 push2 家族的保守速率锚。
     "push2his.eastmoney.com": {"sleep_ms": 4000, "semaphore": None, "rps": 0.25},
-    # Push2Delay 有独立本地节奏；明确的 Push2 家族 IP 冷却期间不作为主域的绕行通道。
+    # Push2Delay 有独立节奏与新冷却组；兼容期内仍读取旧共享冷却，且始终受东财全局节流。
     "push2delay.eastmoney.com": {"sleep_ms": 1000, "semaphore": None, "rps": 1.0},
     "emappdata.eastmoney.com": {"sleep_ms": 1000, "semaphore": None, "rps": 1.0},
     "datacenter.eastmoney.com": {"sleep_ms": 1000, "semaphore": None, "rps": 1.0},
@@ -650,7 +650,7 @@ def _em_cooldown_scopes(domain: str) -> Tuple[str, ...]:
 
 
 def _em_is_banned(ft_domain: str) -> bool:
-    """Whether this host's local or shared explicit-429 cooldown is active."""
+    """Whether this host-group cooldown or a still-valid legacy shared cooldown is active."""
     now = _em_now()
     for scope in _em_cooldown_scopes(ft_domain):
         until = _EM_BANNED_UNTIL.get(scope, 0.0)

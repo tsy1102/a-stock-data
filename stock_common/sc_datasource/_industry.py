@@ -924,7 +924,7 @@ def get_em_board_members(board_code: str) -> List[Dict[str, Any]]:
     使用东财 push2 clist 接口，fs 参数为 b:BK{code}。
 
     V17.0.26(2026-09-03) DEBT-012: 补 @cached（公理 A4——网络接口须自带缓存）。
-      背景: 本函数走 **push2 主域**（主域别名共享限流；明确 HTTP 429 按 Push2 家族冷却），此前无缓存；
+      背景: 本函数走 **push2 主域**（主域别名共用节奏与冷却组；HTTP 429 按规范化主机组冷却），此前无缓存；
       DEBT-009 修复后 val 报告开始调用它，调用频次从 0 上升；且 MAC TCP 主路径不可用时
       （盘后/连接失败）med 的 sector_rank、sc 的 industry_peers/industry_compare 会对
       **同一板块重复请求** —— 一次报告内可达数十次。

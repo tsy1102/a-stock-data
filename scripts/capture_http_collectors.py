@@ -99,8 +99,8 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
     连接级风控仍在,首次连接约 50%
     概率 RemoteDisconnected(健康探测单次连接恰好成功)。失败不对同一请求自动重试；
     DNS/TLS/超时与明确远端断连分开记录。push2delay 与主域是不同本地节奏组；无状态断连
-    只冷却故障主机，明确 HTTP 429 才共享 Push2 家族冷却，故**优先走 push2delay 镜像域**，
-    主域可在自身未冷却时兜底；
+    和 HTTP 429 均只冷却各自的规范化主机组。Push2 主域/历史/编号别名共组，Push2Delay
+    与 Push2EX 独立，故**优先走 push2delay 镜像域**；主域可在自身未冷却时兜底；
     两域字段同构(f1-f250)无损失。used_host 记录实际命中域便于排查。
     """
     EM_FULL_FIELDS = deps.em_full_fields
@@ -112,8 +112,8 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         _em_is_banned,
     )  # V17.4.10 修复: _em_is_banned 定义在 sc_network, 未由 stock_common 包 __init__ 重导出
 
-    # 既有样本中 push2delay 比主域更稳定，因此优先 delay；无状态断连只暂停对应主机，
-    # 明确 HTTP 429 才触发 Push2 家族冷却。另一主机未冷却时允许逐股回退。
+    # 既有样本中 push2delay 比主域更稳定，因此优先 delay；无状态断连和 HTTP 429
+    # 均只冷却各自的规范化主机组。另一主机未冷却时允许逐股回退。
     fields = EM_FULL_FIELDS  # f1-f250 显式全字段(与主字典口径对齐)
     delay_fail_streak = 0
     primary_fail_streak = 0
@@ -130,7 +130,8 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         delay_error: Dict[str, Any] = {}
         primary_error: Dict[str, Any] = {}
         delay_banned = delay_circuit_open or _em_is_banned(delay_domain)
-        # 首选 push2delay；无状态断连只冷却本主机，明确 HTTP 429 才与主域、push2ex 共享冷却。
+        # 首选 push2delay；断连和 HTTP 429 均按规范化主机组冷却。
+        # Push2Delay 不与主域/Push2EX 共组。
         if not delay_banned:
             try:
                 r = _quick_request(
@@ -469,8 +470,9 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     走 push2delay 镜像域 clist/get(东财板块榜, 与 push2 主域内容一致、延迟 15min 无影响),
     覆盖 行业(m:90 t:2)/概念(t:3)/地域(t:1) 三类, 按 §12.8.6 登记字段全集抓取原始 f 字段
     (排名 + 今日/5日/10日 资金流)。
-    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**。无状态断连仅冷却
-    故障主机，明确 HTTP 429 按 Push2 家族共享冷却；push2 主域未冷却时可作为备用。
+    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**。断连和 HTTP 429
+    均按规范化主机组冷却：Push2 主域别名共组，Push2Delay 与 Push2EX 独立；
+    push2 主域未冷却时可作为备用。
     """
     _request_failure_summary = deps.request_failure_summary
     _request_is_rate_limited = deps.request_is_rate_limited

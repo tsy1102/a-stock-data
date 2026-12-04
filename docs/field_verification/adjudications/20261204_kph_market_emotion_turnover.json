@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-12-04",
+  "evidence_file": "docs/field_verification/adjudications/20261204_kph_market_emotion_turnover.md",
+  "evidence_sha256": "4bd1131b393525bee67988017bea8bce9b65ecf1de5bd755c171fa0195a9625e",
+  "decisions": [
+    {
+      "id": "20261204-kph-market-emotion-szln-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "szln"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "szln / qscln",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "沪市成交额",
+      "meaning": "固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪市成交额；观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或更细的统计范围。",
+      "unit": "万元（KPH 原始响应值）",
+      "section": "2026-12-04 开盘红 KPH 成交额字段来源内实证",
+      "rationale": "保留期内 4 个请求日期的精确 KPH 响应值，按请求日期与公开收盘统计对齐后均支持该字段为沪市成交额。Levिस्टock 0.1.8 固定文档把字段标为沪市成交额但单位写为元；固定包装函数直接返回响应值、不做换算。原值除以 10,000 后与公开金额（亿元）同量级并逐样本贴合，故记录实测单位万元并保留文档单位冲突。样本日期只具 request_parameter_match 资格，不据此授予 KPH as_of_date 或正式日期锚。无映射写回；数值残差和公开来源之间的差异详见证据文件，不宣称精确相等或已知其算法成因。",
+      "sample": {
+        "scope": "保留期内开盘红 KPH market_emotion 请求日期 2026-10-23、2026-11-04、2026-11-17、2026-11-30 的 szln 原值与相应日期公开沪市成交额对照；完整路径、文件哈希、排除的 2026-10-12 边界前样本和日期资格见证据 CSV。匹配指字段角色与量级支持，不指逐分精确相等。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 4,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261204-kph-market-emotion-qscln-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "qscln"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "szln / qscln",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "沪深两市合计成交额",
+      "meaning": "固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或未观察到的市场类别口径。",
+      "unit": "万元（KPH 原始响应值）",
+      "section": "2026-12-04 开盘红 KPH 成交额字段来源内实证",
+      "rationale": "保留期内 4 个请求日期的精确 KPH 响应值，按请求日期与公开收盘沪深合计统计对齐后均支持该字段为沪深两市合计成交额。2026-11-04 公共来源对总额报告 20,376.92 与 20,376.94 亿元等不同数值，KPH 值与前者在页面展示精度内吻合、与后者保留小幅残差；官方中证数据总额扣除北交所后也支持沪深两市范围。差异成因未证实，不视为语义反例，也不称作舍入。Levिस्टock 文档的元单位与实测单位不一致；包装函数不作换算，故按观测写为万元。样本日期仍仅为请求日期对齐，不授予独立 as_of_date。无跨源映射。",
+      "sample": {
+        "scope": "保留期内开盘红 KPH market_emotion 请求日期 2026-10-23、2026-11-04、2026-11-17、2026-11-30 的 qscln 原值与相应日期公开沪深合计成交额对照；2026-11-04 保留不同公开来源的总额差异；排除 2026-10-12 边界前样本。匹配指支持字段角色，不指所有来源数值完全一致。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 1,
+        "excluded_count": 1,
+        "observation_count": 4,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261204-kph-market-emotion-s-zrcs-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "s_zrcs"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "s_zrcs / q_zrcs",
+        "meaning": "昨日沪市 / 昨日全市成交额",
+        "unit": ""
+      },
+      "canonical": "前一交易日沪市成交额",
+      "meaning": "固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪市成交额；“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。",
+      "unit": "万元（KPH 原始响应值）",
+      "section": "2026-12-04 开盘红 KPH 成交额字段来源内实证",
+      "rationale": "4 个保留请求日期上，该字段均与对应前一交易日的公开沪市成交额相符到金额角色和量级，包括 2026-11-30 对应前一交易日 2026-11-27（周末不作自然日减一天）。样本公开值在不同报道间存在差异，故不宣称逐分相等或具体计算误差原因。固定 SDK 文档的“昨日沪市成交额”标签支持字段角色，但其单位“元”与实测的万元不符；包装函数原样透传。请求日期参数不作为独立 as_of_date 证据，也不修改时间策略。无映射写回。",
+      "sample": {
+        "scope": "保留期内开盘红 KPH market_emotion 请求交易日 2026-10-23、2026-11-04、2026-11-17、2026-11-30 的 s_zrcs 原值，对照各请求交易日前一个有效 A 股交易日的公开沪市金额；周末/休市按交易日历处理；排除 2026-10-12 边界前样本。匹配指前一交易日字段角色与单位量级支持，不指独立 KPH 日期锚或逐分相等。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 4,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261204-kph-market-emotion-q-zrcs-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "q_zrcs"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "s_zrcs / q_zrcs",
+        "meaning": "昨日沪市 / 昨日全市成交额",
+        "unit": ""
+      },
+      "canonical": "前一交易日沪深两市合计成交额",
+      "meaning": "固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。",
+      "unit": "万元（KPH 原始响应值）",
+      "section": "2026-12-04 开盘红 KPH 成交额字段来源内实证",
+      "rationale": "4 个保留请求日期上，该字段均支持对应前一交易日沪深两市合计成交额的角色。2026-11-04 的公开前一日总额存在 17,025.45、17,034.34 与 17,034.37 亿元等冲突，KPH 17,034.3454 亿元接近其中两种统计、与另一种摘要不符；差异原因未查明，故保留为统计口径/来源精度未决，不将某一值隐藏或称作舍入。SDK 文档支持“昨日全市”字段角色但把单位写为元，实测数据和无换算的包装路径支持原始单位万元；保留该文档冲突。请求日期样本不作为独立 KPH as_of_date，不建立 mappings。",
+      "sample": {
+        "scope": "保留期内开盘红 KPH market_emotion 请求交易日 2026-10-23、2026-11-04、2026-11-17、2026-11-30 的 q_zrcs 原值，对照各请求交易日前一个有效 A 股交易日沪深合计成交额；2026-11-04 显式保留公开总额冲突；排除 2026-10-12 边界前样本。匹配指字段角色和单位量级支持，不指来源间精确数值相等或独立 KPH 日期锚。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 4,
+        "stock_count": 0
+      }
+    }
+  ]
+}

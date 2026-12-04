@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 185 个 code；聚合定义不完整 116 个 code；疑似合并文本 759 条逐源记录。
+> 聚合歧义 187 个 code；聚合定义不完整 116 个 code；疑似合并文本 759 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2611,23 +2611,23 @@
 
 ### `q_zrcs` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `q_zrcs` | kpl_previous_session_market_total_turnover_amount | KPL MoodNumCount.list.q_zrcs 返回该响应对应市场日前一交易日的全市场成交金额。8个有独立来源日期见证的保留批次均支持该关系；原始整数按万元解释。部分相邻批次间以同一 KPL 源的前一日 qscln 对照，公开金额对照的差异按原显示精度保留，不推断未验证的证券范围或残差成因。 | 万元（MoodNumCount 原始整数） | `verified` |
 | 开盘啦(kpl) · `q_zrcs` | — | — | — | `unverified` |
-| 开盘红(Levistock适配) · `q_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | — | `unverified` |
+| 开盘红(Levistock适配) · `q_zrcs` | 前一交易日沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | 万元（KPH 原始响应值） | `verified` |
 
 ### `qscln` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `qscln` | kpl_market_total_turnover_amount | KPL MoodNumCount.list.qscln 返回的全市场成交金额。8个有独立来源日期见证的保留批次与公开收盘成交额支持该释义；原始整数按万元解释。历史样本最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。2026-11-27公开披露精度较粗，原始值与披露量级相符，不称作精确相等。结论不外推到更细证券类别范围。 | 万元（MoodNumCount 原始整数） | `verified` |
 | 开盘啦(kpl) · `qscln` | — | — | — | `unverified` |
-| 开盘红(Levistock适配) · `qscln` | szln / qscln | 待破解 | — | `unverified` |
+| 开盘红(Levistock适配) · `qscln` | 沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或未观察到的市场类别口径。 | 万元（KPH 原始响应值） | `verified` |
 
 ### `rank` — ambiguous
 
@@ -2677,6 +2677,15 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `rise_speed` | rise_speed | 涨速百分比指标；具体计算窗口及与官方协议槽位的对应关系未确认（AxData TDX 快照模型语义，不证明当前项目采集路径） | % | `verified` |
 | TDX-eltdx(适配层) · `rise_speed` | rise_speed | 涨速指标 | — | `verified` |
+
+### `s_zrcs` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | — | `unverified` |
+| 开盘红(Levistock适配) · `s_zrcs` | 前一交易日沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪市成交额；“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | 万元（KPH 原始响应值） | `verified` |
 
 ### `seal_amount` — ambiguous
 
@@ -2764,6 +2773,15 @@
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `stock_name` | stock_name | 个股异动分析记录关联的股票名称。 | — | `verified` |
 | 开盘啦(kpl) · `stock_name` | — | — | — | `unverified` |
+
+### `szln` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `szln` | szln / qscln | 待破解 | — | `unverified` |
+| 开盘红(Levistock适配) · `szln` | 沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪市成交额；观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或更细的统计范围。 | 万元（KPH 原始响应值） | `verified` |
 
 ### `themes` — ambiguous
 
@@ -3636,10 +3654,10 @@
 | 开盘红(Levistock适配) | `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | `verified` |
 | 开盘红(Levistock适配) | `net_inflow` | net_inflow / market_cap | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `open_time` | limit_time / open_time | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `q_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
-| 开盘红(Levistock适配) | `qscln` | szln / qscln | 待破解 | `unverified` |
+| 开盘红(Levistock适配) | `q_zrcs` | 前一交易日沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | `verified` |
+| 开盘红(Levistock适配) | `qscln` | 沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或未观察到的市场类别口径。 | `verified` |
 | 开盘红(Levistock适配) | `rise_dist` | kph_market_rise_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | `verified` |
-| 开盘红(Levistock适配) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | `unverified` |
+| 开盘红(Levistock适配) | `s_zrcs` | 前一交易日沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪市成交额；“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | `verified` |
 | 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
@@ -3648,7 +3666,7 @@
 | 开盘红(Levistock适配) | `sjzt` | kph_market_non_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。 | `verified` |
 | 开盘红(Levistock适配) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
 | 开盘红(Levistock适配) | `stzt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
-| 开盘红(Levistock适配) | `szln` | szln / qscln | 待破解 | `unverified` |
+| 开盘红(Levistock适配) | `szln` | 沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪市成交额；观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或更细的统计范围。 | `verified` |
 | 开盘红(Levistock适配) | `themes` | themes | 开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。 | `verified` |
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | `unverified` |
 | 开盘红(Levistock适配) | `zt` | kph_market_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。 | `verified` |

@@ -215,7 +215,7 @@ def _fetch_limit_up_pool_snapshot(date_str: str) -> Dict[str, Any]:
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
 )
-@requires_push2  # V16.0: Push2EX 的 HTTP 429 与 Push2 家族共享冷却，标记审计
+@requires_push2  # Push2EX 通过其独立规范化主机组执行节奏与冷却。
 def _get_limit_up_pool_snapshot_for_date(date_str: str) -> Dict[str, Any]:
     """获取并缓存经 data.tc 校验完整的东财涨停池快照。"""
     return _fetch_limit_up_pool_snapshot(date_str)
@@ -442,7 +442,7 @@ def _fetch_limit_down_pool_snapshot(date_str: str) -> Dict[str, Any]:
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
 )
-@requires_push2  # Push2EX 的失败/不完整响应不缓存；弱断连本地冷却，HTTP 429 共享 Push2 家族冷却。
+@requires_push2  # Push2EX 的失败/不完整响应不缓存；断连与 HTTP 429 按其独立主机组冷却。
 def _get_limit_broken_pool_snapshot_for_date(date_str: str) -> Dict[str, Any]:
     return _fetch_limit_broken_pool_snapshot(date_str)
 
@@ -462,7 +462,7 @@ def get_limit_broken_pool(
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
 )
-@requires_push2  # Push2EX 的失败/不完整响应不缓存；弱断连本地冷却，HTTP 429 共享 Push2 家族冷却。
+@requires_push2  # Push2EX 的失败/不完整响应不缓存；断连与 HTTP 429 按其独立主机组冷却。
 def _get_limit_down_pool_snapshot_for_date(date_str: str) -> Dict[str, Any]:
     return _fetch_limit_down_pool_snapshot(date_str)
 
@@ -477,7 +477,7 @@ def get_limit_down_pool(
 
 
 @cached(category="limit_pool", ttl_seconds=TTL["limit_pool"], trading_day=True)
-@requires_push2  # V16.0: push2ex 的 HTTP 429 与 Push2 家族共享冷却，标记审计
+@requires_push2  # Push2EX 通过其独立规范化主机组执行节奏与冷却。
 def get_yesterday_limit_pool(
     date_str: str = "", allow_push2ex: bool = True
 ) -> List[Dict[str, Any]]:

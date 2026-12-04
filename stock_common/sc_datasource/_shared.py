@@ -437,14 +437,14 @@ _EM_BOARD_TYPE_FS_MAP = {
 }
 
 
-# V16.2.4: 东财 fflow 接口多域轮换 —— 单次无状态断连只暂停当前主机组，允许按顺序
-# 尝试 push2delay 延时镜像（仅当日，无历史窗口）；明确 HTTP 429 按 Push2 家族共享冷却，
-# 此时停止同族请求，恢复后自动回全窗口域。
+# V16.2.4: 东财 fflow 接口多域轮换 —— 单次无状态断连只暂停当前规范化主机组，允许按顺序
+# 尝试 push2delay 延时镜像（仅当日，无历史窗口）；HTTP 429 按各自规范化主机组尊重 Retry-After，
+# 并由东财全局节流控制跨主机总速率。
 # V17.0.2j(2026-08-17): 顺序调整——push2delay 优先(get_em_fund_flow 仅取当日 lmt=1,
 # 无需历史窗口); 原 push2his/push2 优先导致 val 策略20 盘中 30+ 次逐股调用时
 # 每次先打 2 次 push2 主域 → 增加上游限流风险
 _FFLOW_HOSTS = (
-    "push2delay.eastmoney.com",  # 延时镜像优先(单独风险组；仍共享东财全局节流)
+    "push2delay.eastmoney.com",  # 延时镜像优先(独立风险组；仍共享东财全局节流)
     "push2his.eastmoney.com",  # 历史资金流主域(全窗口, 兜底)
     "push2.eastmoney.com",  # 实时主域(最后兜底)
 )

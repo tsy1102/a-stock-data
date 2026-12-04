@@ -818,7 +818,7 @@ def em_get(
     # Respect an active endpoint-local or shared Push2 family cooldown.
     if _em_is_banned(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-        _debug_log(f"em_get: {_em_ban_scope(_ft_domain)} cooldown active; skip {url[:80]}")
+        _debug_log(f"em_get: Eastmoney endpoint/family cooldown active; skip {url[:80]}")
         return None
 
     # V12.1: 熔断器保护 - 如果该域名熔断器处于 Open 状态，直接拒绝
@@ -877,9 +877,7 @@ def em_get(
         return None
     if _em_is_banned(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-        _debug_log(
-            f"em_get: {_em_ban_scope(_ft_domain)} cooldown opened while waiting; skip request"
-        )
+        _debug_log("em_get: Eastmoney endpoint/family cooldown opened while waiting; skip request")
         return None
 
     # V12.1: 同步更新 per-domain 限流器状态
@@ -975,7 +973,7 @@ def em_get(
                 if _consecutive_403 >= 3:
                     raise RateLimitBlockedError(
                         f"EM 风险组 {_ft_domain} 连续 {_consecutive_403} 次 403，疑似被限。"
-                        "已开启共享冷却；本轮停止该 Push2 风险族请求并改用其他数据源。"
+                        "已开启该主机组本地冷却；本轮停止此组请求并改用其他数据源。"
                     )
             else:
                 _mark_em_banned(
@@ -1346,13 +1344,11 @@ def _quick_request(
 
     is_em = "eastmoney.com" in domain
     if is_em:
-        # Provider cooldown applies to all local endpoint groups in the Push2 IP family.
+        # Honor this host group's weak-signal cooldown and the shared explicit-429 cooldown.
         _ft_domain = _normalize_em_domain(domain)
         if _em_is_banned(_ft_domain):
             _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
-            _debug_log(
-                f"quick_request: {_em_ban_scope(_ft_domain)} cooldown active; skip {url[:80]}"
-            )
+            _debug_log(f"quick_request: Eastmoney endpoint/family cooldown active; skip {url[:80]}")
             _record_em_cooldown_failure(error_out, domain=_ft_domain, attempt=0)
             return None
         # V16.2: 东财域统一走容错层（令牌桶 + 熔断），与 em_get 同口径
@@ -1622,9 +1618,9 @@ def _do_request(
     """内部：执行 HTTP 请求 + 重试（由 _request_with_retry / _quick_request 调用）。
 
     Ordinary transient connection/timeouts and HTTP 408/5xx receive bounded backoff retries.
-    A peer disconnect cools its local Push2 endpoint group; only independent disconnects
-    across two groups within the confirmation window open shared family cooldown. HTTP
-    403/429 are not retried.
+    A peer disconnect cools only its normalized endpoint group for the base interval;
+    unlike an explicit HTTP 429, it does not open or extend shared Push2 family cooldown.
+    HTTP 403/429 are not retried.
     V9.3.2 新增：禁用系统代理（数据获取全部直连）+ 捕获 ProxyError 和兜底 Exception。
     V11.5 新增：随机UA/Referer + 指数退避 + 熔断器模式
     """
@@ -1736,7 +1732,7 @@ def _do_request(
                         raise RateLimitBlockedError(
                             f"EM 风险组 {_normalize_em_domain(domain)} 连续 "
                             f"{_consecutive_403} 次 403，疑似被限。"
-                            "已开启共享冷却；本轮停止该 Push2 风险族请求并改用其他数据源。"
+                            "已开启该主机组本地冷却；本轮停止此组请求并改用其他数据源。"
                         )
                 if _HAS_FAULT_TOLERANCE:
                     try:
@@ -2137,7 +2133,7 @@ async def _async_quick_request(
 
     Args:
         max_retries: 总尝试次数（含首次请求）；普通传输异常和 HTTP 408/5xx 有界重试，
-            明确远端断连会触发共享冷却并立即停止。
+            明确远端断连只冷却对应主机组并立即停止；HTTP 429 才触发 Push2 家族共享冷却。
         is_json:  True (默认) → 解析为 JSON，返回 dict/list。False → 返回原始文本 str
         encoding: 文本模式下的解码方式（如 'gbk'），None 表示用 aiohttp 自动检测
     Returns:

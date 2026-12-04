@@ -2049,8 +2049,9 @@ def test_default_repeat_supplements_missing_source_without_recollecting_complete
     assert "source_capture_started_at" not in saved_meta["sources"]["push2"]
 
 
-def test_failed_missing_source_supplement_preserves_better_existing_raw_snapshot(
-    tmp_path, monkeypatch
+@pytest.mark.parametrize("selected_only", [False, True], ids=["missing-source", "only-source"])
+def test_failed_source_refresh_preserves_better_existing_raw_snapshot(
+    tmp_path, monkeypatch, selected_only
 ):
     from types import ModuleType
 
@@ -2079,7 +2080,10 @@ def test_failed_missing_source_supplement_preserves_better_existing_raw_snapshot
         lambda: {"push2": lambda _pool: {"stocks": {"600000": {"__error__": "ip_banned"}}}},
     )
     monkeypatch.setattr(capture_probe, "_source_required_paths", lambda *_args: None)
-    monkeypatch.setattr(sys, "argv", ["capture_field_probe.py", "--date", "20260929"])
+    argv = ["capture_field_probe.py", "--date", "20260929"]
+    if selected_only:
+        argv.extend(["--only", "push2"])
+    monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.setattr(
         capture_probe, "_validate_capture_data_date", lambda *_args: (date(2026, 9, 29), "trading")
     )

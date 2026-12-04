@@ -2452,7 +2452,7 @@ def main() -> None:
             preserve_previous_snapshot = False
             if (
                 not _ok
-                and name in set(meta.get("supplemented_sources", []))
+                and (args.only or name in set(meta.get("supplemented_sources", [])))
                 and os.path.isfile(path)
             ):
                 try:
@@ -2593,7 +2593,9 @@ def main() -> None:
                 **source_capture_meta,
             }
             _raw_path = os.path.join(out_dir, f"raw_{name}.json")
-            if name in set(meta.get("supplemented_sources", [])) and os.path.isfile(_raw_path):
+            if (args.only or name in set(meta.get("supplemented_sources", []))) and os.path.isfile(
+                _raw_path
+            ):
                 for key in source_capture_meta:
                     if previous_source_entry.get(key):
                         _failed_entry[key] = previous_source_entry[key]

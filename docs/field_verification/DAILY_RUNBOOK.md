@@ -26,7 +26,7 @@
 
    新浪行情批次的来源日期从每条证券记录的 `[30]` 日期推得，腾讯行情批次从 `[30]` 时间戳推得；只有全部记录解析合法且批次日期唯一时才生成来源级 `as_of_date`。Fuyao `auction_final` 另有一项受限历史规则：仅当逐批 `raw_fuyao.json`、`raw_sina.json`、`meta.json` 哈希均与审计清单一致，且完整 20 股开盘价锚及全批唯一日期检查通过时，才为精确的 `auction_final` 子树继承观测日期；其他子接口、未来批次和财报/事件日期不适用。证据见[新浪日期锚审计](research/20261122_sina_batch_date_anchor_audit.md)、[腾讯日期锚审计](research/20261122_tencent_batch_date_anchor_audit.md)和[Fuyao 竞价日期审计](research/20261123_fuyao_auction_batch_date_witness.md)。
 
-   同一数据日重跑默认跳过完整来源，只补采缺失或不完整来源并保留既有成功样本。`--only <source>` 会重新请求指定来源，`--overwrite` 会强制刷新所选范围；重采前备份该来源 raw 和 `meta.json`。旧 `meta.json` 缺少逐源时间时，按 `legacy_global_metadata` 处理，不推断精确请求时刻。需要检查历史来源日期对应关系时运行：
+   同一数据日重跑默认跳过完整来源，只补采缺失或不完整来源并保留既有成功样本。`--only <source>` 会重新请求指定来源；若本次结果被判为失败且质量低于已有快照，保留旧 raw 并在 `meta.json` 记录失败尝试。`--overwrite` 会强制刷新所选范围；重采前仍应备份该来源 raw 和 `meta.json`。旧 `meta.json` 缺少逐源时间时，按 `legacy_global_metadata` 处理，不推断精确请求时刻。需要检查历史来源日期对应关系时运行：
 
        .\scripts\run_with_system_python.ps1 scripts\audit_source_date_mapping.py
 

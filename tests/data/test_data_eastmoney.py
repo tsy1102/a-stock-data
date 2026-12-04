@@ -2,8 +2,8 @@
 """tests/test_eastmoney_health.py — 东财接口按域名健康度矩阵
 
 历史健康度矩阵回归：
-  - datacenter-web 与 Push2 使用不同接口族；Push2 不同子域采用不同本地节奏组，
-    HTTP 429 和跨端点重复断连的家族级冷却共享。
+  - datacenter-web 与 Push2 使用不同接口族；Push2 不同主机采用独立本地节奏组，
+    明确 HTTP 429 按 Push2 家族冷却，无状态断连仅冷却当前主机组。
   - RemoteDisconnected 可能来自传输故障或限流；一次仅视为端点信号，不能单独定性 IP 封禁。
   - 公开规范定义了 HTTP 限流状态，但未提供东财 Push2 的通用安全 RPS 承诺。
   本脚本按域名逐一探测，输出每个域的健康状态矩阵，

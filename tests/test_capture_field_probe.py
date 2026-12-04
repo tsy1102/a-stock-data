@@ -1378,42 +1378,27 @@ def test_rate_limit_detection_accepts_string_http_status():
     assert not capture_probe._request_is_rate_limited({"status_code": "503"})
 
 
-def test_push2_does_not_cross_subdomain_after_shared_cooldown(monkeypatch):
+def test_push2_delay_cooldown_allows_primary_host_fallback(monkeypatch):
     calls = []
-    cooldown = {"active": False}
+    cooled_hosts = {"push2delay.eastmoney.com"}
 
     def fake_request(url, **kwargs):
         calls.append((url, kwargs))
-        if "push2delay.eastmoney.com" in url:
-            kwargs["error_out"].update(
-                {
-                    "kind": "provider_cooldown",
-                    "domain": "push2delay.eastmoney.com",
-                    "attempts": 1,
-                    "cooldown_scope": "eastmoney_push2",
-                }
-            )
-            cooldown["active"] = True
-            return None
-        return SimpleNamespace(json=lambda: {"data": {"f1": "1", "f12": "600000"}})
+        code = kwargs["params"]["secid"].split(".")[-1]
+        return SimpleNamespace(json=lambda: {"data": {"f1": "1", "f12": code}})
 
     monkeypatch.setattr(stock_common, "_quick_request", fake_request)
-    monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: cooldown["active"])
-    monkeypatch.setattr(
-        sc_network,
-        "_EM_BANNED_UNTIL",
-        {"eastmoney_push2": sc_network.time.time() + 300},
-    )
+    monkeypatch.setattr(sc_network, "_em_is_banned", lambda domain: domain in cooled_hosts)
 
     result = capture_probe.collect_push2([{"code": "600000"}, {"code": "000001"}])
 
     delay_calls = [call for call in calls if "push2delay.eastmoney.com" in call[0]]
     primary_calls = [call for call in calls if "push2.eastmoney.com" in call[0]]
-    assert len(delay_calls) == 1
-    assert len(primary_calls) == 0
+    assert len(delay_calls) == 0
+    assert len(primary_calls) == 2
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
-    assert "provider_cooldown" in result["stocks"]["600000"]["__error__"]
-    assert "provider_cooldown" in result["stocks"]["000001"]["__error__"]
+    assert result["stocks"]["600000"]["host"] == "push2"
+    assert result["stocks"]["000001"]["host"] == "push2"
 
 
 def test_clist_failure_reports_both_domains(monkeypatch):

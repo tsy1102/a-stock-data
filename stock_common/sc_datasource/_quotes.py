@@ -319,7 +319,7 @@ def get_em_quote_full(code: str) -> Dict[str, Any]:
     """V15.2 P0 修复: 通过东财 push2 stock/get 获取完整行情。
 
     V16.3.3: host 参数化重构——本函数走 push2 主域（单独本地节奏组）；
-    常规兜底请用 get_em_quote_full_delay（push2delay 本地节奏组独立，但共用 Push2 IP 冷却）。
+    常规兜底请用 get_em_quote_full_delay。无状态断连按主机组冷却；明确 HTTP 429 按 Push2 家族冷却。
     """
     return _em_quote_full_impl(code, "https://push2.eastmoney.com/api/qt/stock/get")
 
@@ -334,8 +334,8 @@ def get_em_quote_full(code: str) -> Dict[str, Any]:
 def get_em_quote_full_delay(code: str) -> Dict[str, Any]:
     """V16.3.3 (2026-08-10 字典 12.15.5): push2delay 镜像域版全字段行情。
 
-    2026-08-10 实测：push2 主域连接级风控（RemoteDisconnected）；push2delay 的本地节奏组独立，
-    但 Push2 族远端限流会共用 IP 冷却；
+    2026-08-10 实测：push2 主域连接级风控（RemoteDisconnected）；push2delay 与主域的本地节奏组独立，
+    无状态断连按主机组冷却，明确 HTTP 429 才共享 Push2 家族冷却；
     114 字段全量可用、延时 15 分钟非盘中无影响——统一层 L3 东财兜底应优先本函数。
 
     V17.0.26(2026-09-03): 加 @cached——原每次调用直打 push2delay（单股 sht/med/lng 报告
@@ -411,8 +411,8 @@ def get_em_ulist_batch(codes: List[str], fields: str = _ULIST_BATCH_FIELDS) -> L
       - 本函数**只取数、不做业务语义映射**：返回原始 f2/f12/... 记录，
         字段→业务名的映射与单位换算由调用方（Tier1 门面 data_provider）负责。
         这样"取数在适配器、语义在门面"，避免语义散落两处。
-      - 路由：固定 push2delay **镜像域**以遵守本地端点节奏；它与 push2 主域、push2ex
-        共用 Push2 族 IP 冷却，触发共享冷却时不跨 Push2 子域重试。
+      - 路由：固定 push2delay **镜像域**以遵守本地端点节奏；无状态断连按主机组冷却，
+        明确 HTTP 429 按 Push2 家族共享冷却。
       - 自动分批：>300 只按 300/批拆分。
       - 容错：单批失败（返回 None）或抛异常 → 跳过该批，不冒泡中断调用方。
 

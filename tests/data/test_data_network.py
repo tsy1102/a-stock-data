@@ -134,15 +134,15 @@ class TestEmBanCooldown(unittest.TestCase):
             self.sn._EM_BANNED_UNTIL["push2delay.eastmoney.com"] - time.time(), 299
         )
 
-    def test_disconnects_from_two_push2_endpoint_groups_open_shared_cooldown(self):
+    def test_disconnects_from_two_push2_endpoint_groups_remain_host_local(self):
         self.sn._record_em_disconnect("push2delay.eastmoney.com")
         self.sn._record_em_disconnect("push2ex.eastmoney.com")
-        self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2ex.eastmoney.com"))
-        self.assertEqual(self._ban_state["eastmoney_push2"]["reason"], "repeated_remote_disconnect")
-        self.assertEqual(self._ban_state["eastmoney_push2"]["level"], 1)
-        self.assertGreaterEqual(self._ban_state["eastmoney_push2"]["until"] - time.time(), 299)
+        self.assertNotIn("eastmoney_push2", self._ban_state)
+        self.assertEqual(self._ban_state["push2delay.eastmoney.com"]["reason"], "remote_disconnect")
+        self.assertEqual(self._ban_state["push2ex.eastmoney.com"]["reason"], "remote_disconnect")
 
     def test_repeated_disconnects_from_one_endpoint_do_not_confirm_family_ban(self):
         self.sn._record_em_disconnect("push2delay.eastmoney.com")
@@ -252,7 +252,7 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         circuit._on_failure.assert_called_once_with()
 
-    def test_http_429_opens_shared_push2_cooldown(self):
+    def test_http_429_opens_shared_push2_family_cooldown(self):
         import unittest.mock as _mock
 
         response = _mock.Mock(status_code=429, headers={})
@@ -279,6 +279,7 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertEqual(error["kind"], "http_429")
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
+        self.assertTrue(self.sn._em_is_banned("push2ex.eastmoney.com"))
 
     def test_dns_preflight_retries_once_without_http_request(self):
         import socket

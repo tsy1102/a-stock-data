@@ -205,9 +205,8 @@ class RateLimitBlockedError(Exception):
     """
 
 
-# 403 连续计数和请求节奏按本地 endpoint 风险组隔离；Push2 家族的 IP 冷却范围
-# 单独覆盖 push2/push2his/编号域、push2delay 与 push2ex。不同本地节奏组不代表
-# 上游 IP 风控也彼此独立。
+# 403 连续计数和请求节奏按本地 endpoint 风险组隔离；push2/push2his/编号域
+# 归入主 Push2 风险组。Push2Delay 和 Push2EX 保留独立冷却组，不因主组弱断连联动。
 _CONSECUTIVE_403: Dict[str, int] = {}
 _EM_403_LOCK = threading.Lock()
 _EM_COOKIE_FAIL_COUNT = 0  # V17.0.7: Cookie 过期检测计数器
@@ -312,8 +311,8 @@ _LEVISTOCK_BLOCK_FILE = os.path.join(_em_lock_dir, "levistock_provider_blocks.js
 _LEVISTOCK_BLOCK_LOCK_FILE = os.path.join(_em_lock_dir, "levistock_provider_blocks.lock")
 _LEVISTOCK_BLOCKED_LOCAL: set[str] = set()
 
-# push2 家族共用一个节流/熔断组；push2delay 与 push2ex 使用各自的组策略。
-# 三组仍共享下面的 Eastmoney 全局跨进程间隔，避免域名轮换叠加总请求速率。
+# push2/push2his/编号域共用主域节流组；push2delay 与 push2ex 各自独立节流。
+# 所有 Eastmoney 主机仍共享全局跨进程间隔，防止切换主机叠加总请求速率。
 _EM_PUSH2_FAMILY = (
     "push2.eastmoney.com",
     "push2his.eastmoney.com",
@@ -321,24 +320,22 @@ _EM_PUSH2_FAMILY = (
     "1.push2.eastmoney.com",
     "2.push2.eastmoney.com",
 )
-_EM_PUSH2_IP_BAN_FAMILY = frozenset(
+_EM_PUSH2_PRIMARY_ALIAS_HOSTS = frozenset(_EM_PUSH2_FAMILY)
+_EM_PUSH2_429_SHARED_HOSTS = frozenset(
     (*_EM_PUSH2_FAMILY, "push2delay.eastmoney.com", "push2ex.eastmoney.com")
 )
 
-# 明确限流信号触发跨进程冷却。首次冷却 5 分钟；同一 Push2 IP 风险族在 24 小时内
-# 再次出现已确认的家族级信号时按 3 倍递增，最高 20 小时。一次无 HTTP 响应的远端断连
-# 只冷却对应端点；不同 Push2 端点在短窗口内重复断连后才升级到家族级冷却。
+# 明确 HTTP 429 按 Push2 上游家族共享冷却；首次 5 分钟，同家族 24 小时内重复时 3 倍退避，
+# 最高 20 小时。无 HTTP 状态的远端断连及连续 403 只冷却发生问题的主机风险组，不跨主域、
+# Push2Delay、Push2EX 联动；弱断连不递增。
 _EM_BANNED_UNTIL: Dict[str, float] = {}  # 归一化域 → 封禁解除时间戳
 _EM_BAN_THRESHOLD = 3  # 连续 HTTP 403 的暂停阈值
 _EM_COOLDOWN_BASE = 5 * 60
 _EM_COOLDOWN_MULTIPLIER = 3
 _EM_COOLDOWN_MAX = 20 * 3600
 _EM_COOLDOWN_ESCALATION_WINDOW = 24 * 3600
-_EM_DISCONNECT_CONFIRMATION_WINDOW = 10 * 60
-# A peer-close has no HTTP status and may come from the upstream or the local
-# route. Independent endpoint failures justify a short shared pause, not a
-# long escalating ban window. Explicit HTTP 429 keeps its separate backoff.
-_EM_REMOTE_DISCONNECT_FAMILY_MAX = _EM_COOLDOWN_BASE
+# Used only to migrate older, over-broad shared weak-disconnect state.
+_EM_LEGACY_REMOTE_DISCONNECT_MAX = _EM_COOLDOWN_BASE
 
 
 def _em_now() -> float:
@@ -406,9 +403,9 @@ def _read_banned_file_unlocked() -> Dict[str, Dict[str, Any]]:
             raise ValueError("Eastmoney ban state contains an invalid entry")
         endpoint_scope = _em_endpoint_scope(key)
         if type(value) in (int, float):
-            # The old timestamp-only 20h state did not record why a request was
-            # blocked. Migrate active Push2 entries once to a short family grace
-            # period; expired legacy entries provide no reliable escalation data.
+            # The old timestamp-only state did not record why a request was blocked.
+            # Only primary aliases migrate to the shared short grace; Delay/EX stay
+            # host-local because their legacy timestamps may have been endpoint-local.
             old_until = float(value)
             if not math.isfinite(old_until) or old_until <= 0:
                 raise ValueError("Eastmoney ban state contains an invalid expiry")
@@ -416,7 +413,9 @@ def _read_banned_file_unlocked() -> Dict[str, Dict[str, Any]]:
             if old_until <= now:
                 continue
             scope = (
-                "eastmoney_push2" if endpoint_scope in _EM_PUSH2_IP_BAN_FAMILY else endpoint_scope
+                "eastmoney_push2"
+                if endpoint_scope in _EM_PUSH2_PRIMARY_ALIAS_HOSTS
+                else endpoint_scope
             )
             entry = {
                 "until": min(old_until, now + _EM_COOLDOWN_BASE),
@@ -459,7 +458,7 @@ def _read_banned_file_unlocked() -> Dict[str, Dict[str, Any]]:
             # cap old shared states at the new bounded disconnect window.
             if scope == "eastmoney_push2" and reason == "repeated_remote_disconnect":
                 last_disconnect = float(last_incident_number)
-                bounded_until = last_disconnect + _EM_REMOTE_DISCONNECT_FAMILY_MAX
+                bounded_until = last_disconnect + _EM_LEGACY_REMOTE_DISCONNECT_MAX
                 migrated_until = min(float(until_number), bounded_until)
                 if migrated_until != float(until_number) or entry["level"] != 1:
                     entry["until"] = migrated_until
@@ -543,26 +542,26 @@ def _em_endpoint_scope(domain: str) -> str:
 
 
 def _em_ban_scope(domain: str) -> str:
-    """Map Push2 endpoint groups to the shared upstream IP-throttle family."""
+    """Return the shared HTTP-429 scope for Push2 hosts, or the independent host scope."""
     normalized = _normalize_em_domain(domain)
-    return "eastmoney_push2" if normalized in _EM_PUSH2_IP_BAN_FAMILY else normalized
+    return "eastmoney_push2" if normalized in _EM_PUSH2_429_SHARED_HOSTS else normalized
 
 
 def _mark_em_banned(
     ft_domain: str,
     *,
     reason: str = "remote_disconnect",
-    shared_push2: bool = False,
+    use_risk_group_scope: bool = False,
     escalate: bool = True,
     retry_after: Optional[str] = None,
 ) -> None:
     """Persist a staged cooldown for a provider throttle signal.
 
-    Shared scope must be explicit: HTTP 429 and independently confirmed Push2
-    disconnects use the family scope; one peer-close and repeated 403 responses
-    use only their endpoint group.
+    HTTP 429 uses the shared Push2 upstream-family scope, based on public reports
+    of IP-level throttling across quote/K-line/board/flow routes. A peer-close or
+    403 uses only its normalized host group because those signals are less specific.
     """
-    scope = _em_ban_scope(ft_domain) if shared_push2 else _em_endpoint_scope(ft_domain)
+    scope = _em_ban_scope(ft_domain) if use_risk_group_scope else _em_endpoint_scope(ft_domain)
     now = _em_now()
     retry_after_seconds = _parse_retry_after_seconds(retry_after, now=now)
     until = now + _EM_COOLDOWN_BASE
@@ -589,28 +588,19 @@ def _mark_em_banned(
             else:
                 last_incident = float(previous["last_incident"]) if previous else 0.0
                 if (
-                    reason != "repeated_remote_disconnect"
-                    and escalate
+                    escalate
                     and previous
                     and previous.get("reason") == reason
                     and now - last_incident <= _EM_COOLDOWN_ESCALATION_WINDOW
                 ):
                     level = int(previous["level"]) + 1
                 duration = float(_EM_COOLDOWN_BASE)
-                multiplier = (
-                    1 if reason == "repeated_remote_disconnect" else _EM_COOLDOWN_MULTIPLIER
-                )
-                max_duration = (
-                    _EM_REMOTE_DISCONNECT_FAMILY_MAX
-                    if reason == "repeated_remote_disconnect"
-                    else _EM_COOLDOWN_MAX
-                )
                 for _ in range(level - 1):
                     duration = min(
-                        duration * multiplier,
-                        max_duration,
+                        duration * _EM_COOLDOWN_MULTIPLIER,
+                        _EM_COOLDOWN_MAX,
                     )
-                    if duration >= max_duration:
+                    if duration >= _EM_COOLDOWN_MAX:
                         break
                 if retry_after_seconds is not None:
                     # Honor the server hint when present; otherwise use staged local backoff.
@@ -641,59 +631,23 @@ def _mark_em_banned(
         pass
 
 
-def _recent_push2_disconnect_endpoint_scopes(now: float) -> set[str]:
-    """Return distinct Push2 endpoint groups with recent peer-close evidence."""
-    try:
-        data = _load_banned_file()
-    except Exception as exc:
-        _debug_log(f"sc_network recent disconnect audit unavailable: {type(exc).__name__}")
-        return set()
-
-    endpoint_scopes = {_em_endpoint_scope(domain) for domain in _EM_PUSH2_IP_BAN_FAMILY}
-    recent: set[str] = set()
-    for scope in endpoint_scopes:
-        entry = data.get(scope)
-        if not isinstance(entry, dict) or entry.get("reason") != "remote_disconnect":
-            continue
-        last_incident = entry.get("last_incident")
-        last_incident_number = cast(Union[int, float], last_incident)
-        if (
-            type(last_incident) in (int, float)
-            and 0 <= now - float(last_incident_number) <= _EM_DISCONNECT_CONFIRMATION_WINDOW
-        ):
-            recent.add(scope)
-    return recent
-
-
 def _record_em_disconnect(ft_domain: str) -> None:
-    """Cool one endpoint on a single peer-close; share only after independent confirmation."""
+    """Cool only the normalized endpoint risk group after a peer-close."""
     endpoint_scope = _em_endpoint_scope(ft_domain)
-    if endpoint_scope not in {_em_endpoint_scope(domain) for domain in _EM_PUSH2_IP_BAN_FAMILY}:
-        _mark_em_banned(
-            endpoint_scope, reason="remote_disconnect", shared_push2=False, escalate=False
-        )
-        return
-
-    _mark_em_banned(endpoint_scope, reason="remote_disconnect", shared_push2=False, escalate=False)
-    recent_scopes = _recent_push2_disconnect_endpoint_scopes(_em_now())
-    if len(recent_scopes) >= 2:
-        _mark_em_banned(
-            endpoint_scope,
-            reason="repeated_remote_disconnect",
-            shared_push2=True,
-            escalate=False,
-        )
+    _mark_em_banned(
+        endpoint_scope, reason="remote_disconnect", use_risk_group_scope=False, escalate=False
+    )
 
 
 def _em_cooldown_scopes(domain: str) -> Tuple[str, ...]:
-    """Return the shared-family and endpoint-local scopes relevant to a host."""
+    """Return the shared explicit-429 family scope and this host's local scope."""
     endpoint_scope = _em_endpoint_scope(domain)
     family_scope = _em_ban_scope(domain)
     return (family_scope,) if family_scope == endpoint_scope else (family_scope, endpoint_scope)
 
 
 def _em_is_banned(ft_domain: str) -> bool:
-    """Whether this endpoint or its shared upstream Push2 family is cooling down."""
+    """Whether this host's local or shared explicit-429 cooldown is active."""
     now = _em_now()
     for scope in _em_cooldown_scopes(ft_domain):
         until = _EM_BANNED_UNTIL.get(scope, 0.0)
@@ -717,7 +671,7 @@ def _em_is_banned(ft_domain: str) -> bool:
 
 
 def _normalize_em_domain(domain: str) -> str:
-    """V16.2.6: 东财 push2 系域名归一化（同风控面共享限流/熔断），其余域名原样返回。"""
+    """Normalize primary Push2 aliases; Push2Delay and Push2EX remain separate."""
     if domain in _EM_PUSH2_FAMILY:
         return "push2.eastmoney.com"
     return domain
@@ -743,7 +697,7 @@ def _record_em_403(domain: str) -> int:
         _CONSECUTIVE_403[risk_group] = count
     if count >= 3:
         try:
-            _mark_em_banned(risk_group, reason="three_consecutive_http_403", shared_push2=False)
+            _mark_em_banned(risk_group, reason="three_consecutive_http_403")
         except Exception as exc:
             _debug_log(f"could not persist Eastmoney 403 ban for {risk_group}: {exc}")
     return count
@@ -1027,7 +981,7 @@ def em_get(
                 _mark_em_banned(
                     _ft_domain,
                     reason="http_429",
-                    shared_push2=True,
+                    use_risk_group_scope=True,
                     retry_after=_response.headers.get("Retry-After"),
                 )
                 _reset_em_403(_domain)  # 429 不算同风险组的连续 403
@@ -1805,7 +1759,7 @@ def _do_request(
                     _mark_em_banned(
                         _normalize_em_domain(domain),
                         reason="http_429",
-                        shared_push2=True,
+                        use_risk_group_scope=True,
                         retry_after=r.headers.get("Retry-After"),
                     )
                     _reset_em_403(domain)
@@ -2395,7 +2349,7 @@ async def _async_quick_request(
             _mark_em_banned(
                 _ft_domain,
                 reason="http_429",
-                shared_push2=True,
+                use_risk_group_scope=True,
                 retry_after=_retry_after_header,
             )
             _reset_em_403(domain)

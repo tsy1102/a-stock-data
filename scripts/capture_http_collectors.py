@@ -98,8 +98,9 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
     故此处显式请求全字段, 与主字典登记口径对齐, 采集不遗漏。2026-08-12 实测: push2 半恢复状态——
     连接级风控仍在,首次连接约 50%
     概率 RemoteDisconnected(健康探测单次连接恰好成功)。失败不对同一请求自动重试；
-    DNS/TLS/超时与明确远端断连分开记录。push2delay 与主域是不同本地节奏组，但远端 IP
-    冷却共享，故**优先走 push2delay 镜像域**，主域只在没有共享冷却的端点级错误后作兜底；
+    DNS/TLS/超时与明确远端断连分开记录。push2delay 与主域是不同本地节奏组；无状态断连
+    只冷却故障主机，明确 HTTP 429 才共享 Push2 家族冷却，故**优先走 push2delay 镜像域**，
+    主域可在自身未冷却时兜底；
     两域字段同构(f1-f250)无损失。used_host 记录实际命中域便于排查。
     """
     EM_FULL_FIELDS = deps.em_full_fields
@@ -111,8 +112,8 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         _em_is_banned,
     )  # V17.4.10 修复: _em_is_banned 定义在 sc_network, 未由 stock_common 包 __init__ 重导出
 
-    # 既有样本中 push2delay 比主域更稳定，因此优先 delay；二者仅本地节奏组不同，
-    # 明确 Push2 IP 冷却会共享并阻止主域兜底。端点级故障仍允许逐股回退。
+    # 既有样本中 push2delay 比主域更稳定，因此优先 delay；无状态断连只暂停对应主机，
+    # 明确 HTTP 429 才触发 Push2 家族冷却。另一主机未冷却时允许逐股回退。
     fields = EM_FULL_FIELDS  # f1-f250 显式全字段(与主字典口径对齐)
     delay_fail_streak = 0
     primary_fail_streak = 0
@@ -129,7 +130,7 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         delay_error: Dict[str, Any] = {}
         primary_error: Dict[str, Any] = {}
         delay_banned = delay_circuit_open or _em_is_banned(delay_domain)
-        # 首选 push2delay；其本地节奏独立，但明确 Push2 IP 冷却与主域、push2ex 共享。
+        # 首选 push2delay；无状态断连只冷却本主机，明确 HTTP 429 才与主域、push2ex 共享冷却。
         if not delay_banned:
             try:
                 r = _quick_request(
@@ -468,9 +469,8 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     走 push2delay 镜像域 clist/get(东财板块榜, 与 push2 主域内容一致、延迟 15min 无影响),
     覆盖 行业(m:90 t:2)/概念(t:3)/地域(t:1) 三类, 按 §12.8.6 登记字段全集抓取原始 f 字段
     (排名 + 今日/5日/10日 资金流)。
-    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**(单独本地节奏组,
-    但与 push2/push2his/编号域及 push2ex 共用上游 Push2 IP 冷却)。仅在未触发共享冷却、
-    且失败属于端点级或本地传输故障时回退 push2 主域。
+    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**。无状态断连仅冷却
+    故障主机，明确 HTTP 429 按 Push2 家族共享冷却；push2 主域未冷却时可作为备用。
     """
     _request_failure_summary = deps.request_failure_summary
     _request_is_rate_limited = deps.request_is_rate_limited
@@ -610,7 +610,7 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
                 out["by_type"][label] = {
                     "n": 0,
                     "total": total,
-                    "__error__": "empty payload (0 records; possible push2 family IP-ban / endpoint anomaly)",
+                    "__error__": "empty payload (0 records; possible upstream refusal / endpoint anomaly)",
                 }
     return out
 
@@ -730,7 +730,7 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
                 out["stocks"][c] = {
                     "secid": secid,
                     "n_boards": 0,
-                    "__error__": "empty payload (0 boards; possible push2 family IP-ban / endpoint anomaly)",
+                    "__error__": "empty payload (0 boards; possible upstream refusal / endpoint anomaly)",
                 }
         except Exception as e:
             out["stocks"][c] = {"__error__": str(e)[:200]}

@@ -4484,7 +4484,7 @@ return result
 | performance | 昨涨停今表现 |
 | up_open_ratio | 高开率 |
 | profit_ratio | 获利率 |
-| up_down_dis | 待破解 |
+| up_down_dis | 涨跌分布对象容器；当前完整路径为 `cls_market_emotion.up_down_dis`，不作为独立叶字段（见[路径裁决](field_verification/adjudications/20261205_market_sources_up_down_dis_path_retirement.md)） |
 | limit_up_board | 待破解 |
 
 #### 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕

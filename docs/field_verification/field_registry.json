@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 213,
+      "aggregate_status_scope_unresolved": 211,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 337,
+      "disproved": 340,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -18,25 +18,25 @@
       "manual_semantic_retraction": 4,
       "matched": 684,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 103,
+      "not_field_schema_token": 105,
       "official_contract": 31,
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 313,
+      "registry_status_only_single_source": 312,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 156,
+      "retired_legacy_path": 157,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 554,
+      "unverified": 551,
       "verified": 2039,
       "verified_by_empirical_addendum": 404,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 739
     },
-    "updated_at": "2026-12-04"
+    "updated_at": "2026-12-05"
   },
   "sources": [
     {
@@ -38160,24 +38160,6 @@
       "status": "verified",
       "source_statuses": {
         "TDX-eltdx(适配层)": "verified"
-      },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
-    },
-    {
-      "code": "up_down_dis",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
-      "canonical": "up_down_dis",
-      "meaning": "待破解",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -296595,24 +296577,20 @@
       "code": "up_down_dis",
       "identity": "市场源(market_sources)::up_down_dis",
       "path": "up_down_dis",
-      "canonical": "up_down_dis",
-      "meaning": "待破解",
+      "canonical": "cls_market_emotion.up_down_dis",
+      "meaning": "旧的未限定容器路径身份；当前唯一完整 raw 路径为 `cls_market_emotion.up_down_dis`。该路径是 CLS 响应的嵌套对象，不是独立标量字段；对象内子字段按完整路径单独登记。",
       "unit": "",
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
       "sections": [
         "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
-        "reference_statuses": [],
-        "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
-        "registry_aggregate_sources": [
-          "市场源(market_sources)"
-        ],
+        "adjudication_evidence_id": "market-sources-cls-up-down-dis-path-20261205",
+        "evidence_basis": "capture_output_provenance_review",
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -296637,6 +296615,74 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "up_down_dis",
+        "meaning": "待破解",
+        "unit": "",
+        "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
+        "sections": [
+          "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
+            "canonical": "up_down_dis",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "attribute_ambiguities": null,
+        "registry_aggregate": {
+          "code": "up_down_dis",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "up_down_dis",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-cls-up-down-dis-path-20261205",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_path_retirement.md",
+        "reason": "保留边界内 31 个日期匹配的 raw/meta 样本中，完整响应树的根级 up_down_dis 出现 0 次；cls_market_emotion.up_down_dis 恰出现 31 次且没有其他父路径。该未限定旧身份只指向唯一完整容器路径，现标记为退役路径；不定案其子字段语义或来源实际日期。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_path_retirement.md",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_path_audit.csv",
+          "docs/field_verification/adjudications/20261203_market_sources_market_count_paths.md",
+          "docs/field_source_reference.md",
+          "scripts/capture_retention.py",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "docs/field_verification/20261204/raw_market_sources.json",
+          "docs/field_verification/20261204/meta.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "structured_evidence": "docs/field_verification/research/20261205_market_sources_up_down_dis_path_audit.csv"
       }
     },
     {

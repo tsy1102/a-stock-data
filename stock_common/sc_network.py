@@ -321,13 +321,14 @@ _EM_PUSH2_FAMILY = (
     "2.push2.eastmoney.com",
 )
 _EM_PUSH2_PRIMARY_ALIAS_HOSTS = frozenset(_EM_PUSH2_FAMILY)
-_EM_PUSH2_429_SHARED_HOSTS = frozenset(
+_EM_PUSH2_LEGACY_SHARED_SCOPE = "eastmoney_push2"
+_EM_PUSH2_LEGACY_SHARED_HOSTS = frozenset(
     (*_EM_PUSH2_FAMILY, "push2delay.eastmoney.com", "push2ex.eastmoney.com")
 )
 
-# 明确 HTTP 429 按 Push2 上游家族共享冷却；首次 5 分钟，同家族 24 小时内重复时 3 倍退避，
-# 最高 20 小时。无 HTTP 状态的远端断连及连续 403 只冷却发生问题的主机风险组，不跨主域、
-# Push2Delay、Push2EX 联动；弱断连不递增。
+# HTTP 429、无状态断连和连续 403 均按规范化主机组冷却；Push2 主域别名共享，
+# Push2Delay 与 Push2EX 分开。重复明确 429 在同一主机组内 24 小时按 3 倍退避，最高 20 小时。
+# 旧版 eastmoney_push2 共享状态只为兼容读取，直到其自然到期；新状态不再写入该范围。
 _EM_BANNED_UNTIL: Dict[str, float] = {}  # 归一化域 → 封禁解除时间戳
 _EM_BAN_THRESHOLD = 3  # 连续 HTTP 403 的暂停阈值
 _EM_COOLDOWN_BASE = 5 * 60
@@ -542,9 +543,8 @@ def _em_endpoint_scope(domain: str) -> str:
 
 
 def _em_ban_scope(domain: str) -> str:
-    """Return the shared HTTP-429 scope for Push2 hosts, or the independent host scope."""
-    normalized = _normalize_em_domain(domain)
-    return "eastmoney_push2" if normalized in _EM_PUSH2_429_SHARED_HOSTS else normalized
+    """Return the normalized endpoint scope used for new throttle cooldowns."""
+    return _em_endpoint_scope(domain)
 
 
 def _mark_em_banned(
@@ -557,9 +557,9 @@ def _mark_em_banned(
 ) -> None:
     """Persist a staged cooldown for a provider throttle signal.
 
-    HTTP 429 uses the shared Push2 upstream-family scope, based on public reports
-    of IP-level throttling across quote/K-line/board/flow routes. A peer-close or
-    403 uses only its normalized host group because those signals are less specific.
+    New cooldowns are local to the normalized endpoint host group. Primary Push2
+    aliases share one group; Push2Delay and Push2EX stay separate. Historical
+    family-wide state is checked temporarily for compatibility, but never written.
     """
     scope = _em_ban_scope(ft_domain) if use_risk_group_scope else _em_endpoint_scope(ft_domain)
     now = _em_now()
@@ -640,10 +640,13 @@ def _record_em_disconnect(ft_domain: str) -> None:
 
 
 def _em_cooldown_scopes(domain: str) -> Tuple[str, ...]:
-    """Return the shared explicit-429 family scope and this host's local scope."""
+    """Return the endpoint-local scope and any still-valid legacy shared scope."""
     endpoint_scope = _em_endpoint_scope(domain)
-    family_scope = _em_ban_scope(domain)
-    return (family_scope,) if family_scope == endpoint_scope else (family_scope, endpoint_scope)
+    normalized = _normalize_em_domain(domain)
+    scopes = [endpoint_scope]
+    if normalized in _EM_PUSH2_LEGACY_SHARED_HOSTS:
+        scopes.append(_EM_PUSH2_LEGACY_SHARED_SCOPE)
+    return tuple(scopes)
 
 
 def _em_is_banned(ft_domain: str) -> bool:

@@ -3619,7 +3619,7 @@
 | 开盘红(Levistock适配) | `buy_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `dt` | kph_market_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的跌停股票总数。保留样本满足 dt = sjdt + stdt；具体证券全集和跌停判定口径未公开。 | `verified` |
 | 开盘红(Levistock适配) | `fall_dist` | kph_market_fall_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | `verified` |
-| 开盘红(Levistock适配) | `flat` | rise_num / fall_num / flat | 上涨 / 下跌 / 平盘家数 | `unverified` |
+| 开盘红(Levistock适配) | `flat` | kph_market_flat_stock_count | 开盘红 KPH market_emotion_kph 返回的平盘股票计数；仅确认此精确适配路径的字段角色，不定义 KPH 官方字段契约、统计证券范围或判平阈值。 | `verified` |
 | 开盘红(Levistock适配) | `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | `verified` |
 | 开盘红(Levistock适配) | `industry_zt` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
 | 开盘红(Levistock适配) | `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | `verified` |

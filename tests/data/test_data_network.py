@@ -252,7 +252,7 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         circuit._on_failure.assert_called_once_with()
 
-    def test_http_429_opens_shared_push2_family_cooldown(self):
+    def test_http_429_cools_only_the_requested_push2_endpoint_group(self):
         import unittest.mock as _mock
 
         response = _mock.Mock(status_code=429, headers={})
@@ -277,9 +277,9 @@ class TestEmBanCooldown(unittest.TestCase):
             )
 
         self.assertEqual(error["kind"], "http_429")
-        self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
-        self.assertTrue(self.sn._em_is_banned("push2delay.eastmoney.com"))
         self.assertTrue(self.sn._em_is_banned("push2ex.eastmoney.com"))
+        self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
+        self.assertFalse(self.sn._em_is_banned("push2delay.eastmoney.com"))
 
     def test_dns_preflight_retries_once_without_http_request(self):
         import socket

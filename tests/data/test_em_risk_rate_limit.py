@@ -233,7 +233,7 @@ def test_corrupt_cross_process_ban_state_fails_closed(monkeypatch, tmp_path):
     assert sc_network._em_is_banned("push2.eastmoney.com") is True
 
 
-def test_concurrent_push2_family_429_updates_are_merged(monkeypatch, tmp_path):
+def test_concurrent_primary_push2_alias_429_updates_are_merged(monkeypatch, tmp_path):
     ban_file = tmp_path / "em_banned_state"
     monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
     monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
@@ -248,15 +248,79 @@ def test_concurrent_push2_family_429_updates_are_merged(monkeypatch, tmp_path):
         results = list(
             pool.map(
                 _mark_group_throttle,
-                ("push2.eastmoney.com", "push2ex.eastmoney.com"),
+                ("push2.eastmoney.com", "83.push2.eastmoney.com"),
             )
         )
 
     assert results == [None, None]
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert set(state) == {"eastmoney_push2"}
-    assert state["eastmoney_push2"]["level"] == 1
+    assert set(state) == {"push2.eastmoney.com"}
+    assert state["push2.eastmoney.com"]["level"] == 1
     assert not list(tmp_path.glob("*.tmp"))
+
+
+@pytest.mark.parametrize(
+    ("throttled_host", "throttled_scope", "unaffected_hosts"),
+    [
+        (
+            "push2.eastmoney.com",
+            "push2.eastmoney.com",
+            ("push2delay.eastmoney.com", "push2ex.eastmoney.com"),
+        ),
+        (
+            "push2delay.eastmoney.com",
+            "push2delay.eastmoney.com",
+            ("push2.eastmoney.com", "push2ex.eastmoney.com"),
+        ),
+        (
+            "push2ex.eastmoney.com",
+            "push2ex.eastmoney.com",
+            ("push2.eastmoney.com", "push2delay.eastmoney.com"),
+        ),
+    ],
+)
+def test_http_429_cooldowns_are_isolated_by_endpoint_group(
+    monkeypatch, tmp_path, throttled_host, throttled_scope, unaffected_hosts
+):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    monkeypatch.setattr(sc_network, "_em_now", lambda: 1_000.0)
+
+    sc_network._mark_em_banned(throttled_host, reason="http_429", use_risk_group_scope=True)
+
+    assert sc_network._em_is_banned(throttled_host) is True
+    assert all(sc_network._em_is_banned(host) is False for host in unaffected_hosts)
+    assert set(json.loads(ban_file.read_text(encoding="utf-8"))) == {throttled_scope}
+
+
+def test_legacy_shared_429_state_is_honored_until_expiry(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    ban_file.write_text(
+        json.dumps(
+            {
+                "eastmoney_push2": {
+                    "until": 1_300.0,
+                    "level": 1,
+                    "last_incident": 1_000.0,
+                    "reason": "http_429",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    now = [1_000.0]
+    monkeypatch.setattr(sc_network, "_em_now", lambda: now[0])
+
+    assert sc_network._em_is_banned("push2delay.eastmoney.com") is True
+    now[0] = 1_301.0
+    assert sc_network._em_is_banned("push2delay.eastmoney.com") is False
 
 
 def test_cooldown_escalates_only_after_previous_pause_expires(monkeypatch, tmp_path):
@@ -270,33 +334,34 @@ def test_cooldown_escalates_only_after_previous_pause_expires(monkeypatch, tmp_p
 
     sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", use_risk_group_scope=True)
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["level"] == 1
-    assert state["eastmoney_push2"]["until"] == 1_300.0
+    assert state["push2.eastmoney.com"]["level"] == 1
+    assert state["push2.eastmoney.com"]["until"] == 1_300.0
 
     now[0] = 1_001.0
     sc_network._mark_em_banned(
         "push2delay.eastmoney.com", reason="http_429", use_risk_group_scope=True
     )
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["level"] == 1
-    assert state["eastmoney_push2"]["until"] == 1_300.0
-    assert set(state) == {"eastmoney_push2"}
+    assert state["push2.eastmoney.com"]["level"] == 1
+    assert state["push2.eastmoney.com"]["until"] == 1_300.0
+    assert state["push2delay.eastmoney.com"]["level"] == 1
+    assert set(state) == {"push2.eastmoney.com", "push2delay.eastmoney.com"}
 
     now[0] = 1_301.0
     sc_network._mark_em_banned(
         "83.push2.eastmoney.com", reason="http_429", use_risk_group_scope=True
     )
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["level"] == 2
-    assert state["eastmoney_push2"]["until"] == 2_201.0
-    state["eastmoney_push2"].update(
+    assert state["push2.eastmoney.com"]["level"] == 2
+    assert state["push2.eastmoney.com"]["until"] == 2_201.0
+    state["push2.eastmoney.com"].update(
         {"until": now[0] - 1, "level": 10**9, "last_incident": now[0] - 10}
     )
     ban_file.write_text(json.dumps(state), encoding="utf-8")
     now[0] = 1_302.0
     sc_network._mark_em_banned("push2.eastmoney.com", reason="http_429", use_risk_group_scope=True)
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["until"] - now[0] == sc_network._EM_COOLDOWN_MAX
+    assert state["push2.eastmoney.com"]["until"] - now[0] == sc_network._EM_COOLDOWN_MAX
 
 
 def test_cooldown_escalation_does_not_cross_signal_types(monkeypatch, tmp_path):
@@ -317,9 +382,9 @@ def test_cooldown_escalation_does_not_cross_signal_types(monkeypatch, tmp_path):
     )
 
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["reason"] == "http_429"
-    assert state["eastmoney_push2"]["level"] == 1
-    assert state["eastmoney_push2"]["until"] == 1_300.0
+    assert state["push2.eastmoney.com"]["reason"] == "http_429"
+    assert state["push2.eastmoney.com"]["level"] == 1
+    assert state["push2.eastmoney.com"]["until"] == 1_300.0
     assert state["push2delay.eastmoney.com"]["reason"] == "remote_disconnect"
     assert state["push2delay.eastmoney.com"]["until"] - now[0] == sc_network._EM_COOLDOWN_BASE
 
@@ -399,7 +464,7 @@ def test_retry_after_seconds_and_http_date_are_parsed_and_used(monkeypatch, tmp_
         retry_after=retry_at,
     )
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["until"] == now + 90
+    assert state["push2.eastmoney.com"]["until"] == now + 90
 
 
 def test_later_retry_after_extends_an_active_cooldown_without_escalating(monkeypatch, tmp_path):
@@ -421,8 +486,8 @@ def test_later_retry_after_extends_an_active_cooldown_without_escalating(monkeyp
     )
 
     state = json.loads(ban_file.read_text(encoding="utf-8"))
-    assert state["eastmoney_push2"]["level"] == 1
-    assert state["eastmoney_push2"]["until"] == 1_601.0
+    assert state["push2.eastmoney.com"]["level"] == 1
+    assert state["push2.eastmoney.com"]["until"] == 1_601.0
 
 
 def test_legacy_push2_timestamps_migrate_with_primary_alias_scope(monkeypatch, tmp_path):

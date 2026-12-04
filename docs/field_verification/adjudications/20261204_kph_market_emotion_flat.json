@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-04",
+  "evidence_file": "docs/field_verification/adjudications/20261204_kph_market_emotion_flat.md",
+  "evidence_sha256": "ebc6878adbb04bd3f6a89f8faa5bcea5f5842b46ede2465caa8b45e0c74e7079",
+  "decisions": [
+    {
+      "id": "20261204-kph-market-emotion-flat",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "flat"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "rise_num / fall_num / flat",
+        "meaning": "上涨 / 下跌 / 平盘家数",
+        "unit": ""
+      },
+      "canonical": "kph_market_flat_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的平盘股票计数；仅确认此精确适配路径的字段角色，不定义 KPH 官方字段契约、统计证券范围或判平阈值。",
+      "unit": "只",
+      "section": "2026-12-04 开盘红 KPH market_emotion_kph 平盘计数字段来源内实证",
+      "rationale": "项目固定依赖 levistock==0.1.8；本地包装代码将 KPH info.get(\"0\") 映射至精确输出路径 flat，并将该键说明为平盘股票数。10-23、11-04、11-17 三个保留期请求样本分别为 137、125、128，均与相应日期已打开的公开页面平盘数逐值一致。公开页面是第三方市场统计或作者复盘，不是 KPH 官方 API schema；KPH 响应未回显实际来源日期，故不确认来源日期、统计总体或跨平台数值等价。结论仅确认 KPH Levistock 适配路径的平盘计数字段角色，不建立 mappings，也不合并 KPH 与 KPL。",
+      "sample": {
+        "scope": "保留期内三条开盘红 KPH market_emotion_kph 请求样本；请求日期分别为 2026-10-23、2026-11-04、2026-11-17。flat 值 137/125/128 与三张相应日期公开页面的平盘计数相同。三条样本均为 request_parameter_match，不具备来源实际日期确认资格；仅用于字段角色语义核验。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    }
+  ]
+}

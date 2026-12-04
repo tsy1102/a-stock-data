@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 213,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 336,
+      "disproved": 337,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -18,18 +18,18 @@
       "manual_semantic_retraction": 4,
       "matched": 684,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 102,
+      "not_field_schema_token": 103,
       "official_contract": 31,
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 314,
+      "registry_status_only_single_source": 313,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 156,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 555,
+      "unverified": 554,
       "verified": 2039,
       "verified_by_empirical_addendum": 404,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -27612,27 +27612,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "net_amount",
-      "source": "新浪(扩展API)",
-      "sources": [
-        "新浪(扩展API)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "新浪(扩展API)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "net_flow_ratio",
@@ -317906,19 +317885,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 Sina 扩展 API net_amount 非字段路径审计",
+      "sections": [
+        "2026-12-05 Sina 扩展 API net_amount 非字段路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "sina-extended-net-amount-not-field-20261205:新浪(扩展API)::net_amount",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "新浪(扩展API)"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -317934,6 +317916,56 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "新浪(扩展API)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "registry_aggregate": {
+          "code": "net_amount",
+          "sources": [
+            "新浪(扩展API)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "sina-extended-net-amount-not-field-20261205:新浪(扩展API)::net_amount",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_sina_net_amount_not_field.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_sina_net_amount_not_field.md",
+          "docs/field_verification/research/20261205_sina_net_amount_full_tree_audit.json",
+          "docs/field_verification/research/20261205_sina_net_amount_archive_manifest.csv",
+          "docs/field_source_reference.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "tests/test_capture_source_coverage.py"
+        ],
+        "reason": "保留期内 29 份成功且结构完整的 Sina 扩展归档均未将 net_amount 序列化为响应对象键；全树 29 次字符串命中全部位于项目自写 __source_meta__.unresolved_registry_codes.codes。同批次均观测到真实响应键 netamount，共 1,160 个对象键。此处只排除精确 raw 路径，不改项目映射文档、netamount 语义、单位或来源实际数据日。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 29
       }
     },
     {

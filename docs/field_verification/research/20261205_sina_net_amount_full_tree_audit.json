@@ -1,0 +1,1618 @@
+{
+  "audit_id": "20261205-sina-extended-net-amount-full-tree-audit-v2",
+  "retention_start": "2026-10-15",
+  "capture_root": "docs/field_verification/YYYYMMDD",
+  "source_key": "sina_extended",
+  "source_identity": "新浪(扩展API)",
+  "raw_file": "raw_sina_extended.json",
+  "method": "Recursively scan every JSON object key and scalar string value in every retained raw archive; record exact paths, raw/meta SHA-256, folder/meta date agreement and per-source success metadata.",
+  "archive_count_with_raw": 29,
+  "qualified_structural_archive_count": 29,
+  "qualified_archive_dates": [
+    "20261019",
+    "20261020",
+    "20261021",
+    "20261023",
+    "20261026",
+    "20261028",
+    "20261029",
+    "20261030",
+    "20261102",
+    "20261103",
+    "20261104",
+    "20261105",
+    "20261106",
+    "20261109",
+    "20261110",
+    "20261112",
+    "20261116",
+    "20261117",
+    "20261118",
+    "20261119",
+    "20261124",
+    "20261125",
+    "20261126",
+    "20261127",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204"
+  ],
+  "excluded_counts_by_reason": {},
+  "qualified_net_amount_object_key_count": 0,
+  "qualified_net_amount_string_value_count": 29,
+  "qualified_netamount_object_key_count": 1160,
+  "qualified_netamount_string_value_count": 29,
+  "all_tree_net_amount_paths": [
+    {
+      "archive_date": "20261019",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261020",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261021",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261023",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261026",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261028",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261029",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261030",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261102",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261103",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261104",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261105",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261106",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261109",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261110",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261112",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261116",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261117",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261118",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261119",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261124",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261125",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261126",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261127",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261130",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261201",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261202",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261203",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261204",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    }
+  ],
+  "qualified_tree_net_amount_paths": [
+    {
+      "archive_date": "20261019",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261020",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261021",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261023",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261026",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261028",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261029",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261030",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261102",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261103",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261104",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261105",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261106",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261109",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261110",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261112",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261116",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261117",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261118",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261119",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261124",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261125",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261126",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261127",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261130",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261201",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261202",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261203",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    },
+    {
+      "archive_date": "20261204",
+      "token": "net_amount",
+      "kind": "string_value",
+      "path": "$.__source_meta__.unresolved_registry_codes.codes[2]",
+      "parent_path": "$.__source_meta__.unresolved_registry_codes"
+    }
+  ],
+  "qualified_netamount_key_path_examples": [
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.600519.money_flow[0].netamount",
+      "parent_path": "$.stocks.600519.money_flow[0]"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.600519.netamount",
+      "parent_path": "$.stocks.600519"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.601288.money_flow[0].netamount",
+      "parent_path": "$.stocks.601288.money_flow[0]"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.601288.netamount",
+      "parent_path": "$.stocks.601288"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.600309.money_flow[0].netamount",
+      "parent_path": "$.stocks.600309.money_flow[0]"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.600309.netamount",
+      "parent_path": "$.stocks.600309"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.600675.money_flow[0].netamount",
+      "parent_path": "$.stocks.600675.money_flow[0]"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.600675.netamount",
+      "parent_path": "$.stocks.600675"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.000568.money_flow[0].netamount",
+      "parent_path": "$.stocks.000568.money_flow[0]"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.000568.netamount",
+      "parent_path": "$.stocks.000568"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.000007.money_flow[0].netamount",
+      "parent_path": "$.stocks.000007.money_flow[0]"
+    },
+    {
+      "archive_date": "20261019",
+      "token": "netamount",
+      "kind": "object_key",
+      "path": "$.stocks.000007.netamount",
+      "parent_path": "$.stocks.000007"
+    }
+  ],
+  "archives": [
+    {
+      "archive_date": "20261019",
+      "folder_data_date": "20261019",
+      "run_datetime": "2026-10-19 19:39:05",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": null,
+      "source_n_error": null,
+      "source_n_dead": null,
+      "n_expected": null,
+      "n_received": null,
+      "n_missing_stocks": null,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": null,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "7c78c312df6a9dca87a41397a3c72331dbf359fbdec241f501894489fa40cee3",
+      "meta_sha256": "c27ee14b9ae41a52510bdf533863f60ce5880118418a995897b3f8990e431850",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261020",
+      "folder_data_date": "20261020",
+      "run_datetime": "2026-10-20 19:06:29",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "6a71057c5b5dcb90b5cdbcf883d2e35bc905555c09a7937b8de36187dbed2043",
+      "meta_sha256": "e12d2b7395ba912fa621ad9afc356d36d2a8207df9057515edacfd489ef7962d",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261021",
+      "folder_data_date": "20261021",
+      "run_datetime": "2026-10-22 07:54:40",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "d9ab1e8bf47d364037abeb10a6cac29b96eec944ccaa16e2a3620dca06b2a965",
+      "meta_sha256": "a708b9fc57db23204914b1ca3334d28151676d4a5485f3ec1088c9d52090d56f",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261023",
+      "folder_data_date": "20261023",
+      "run_datetime": "2026-10-24 15:16:23",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "7cbfc5395c1202862c138fccf6605d79ac906e0727bd49277d5df3b59b2504f3",
+      "meta_sha256": "f1bf7e57dc0600220b554a04e40df6a83c10cd44123a691229587b594bcc6f7c",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261026",
+      "folder_data_date": "20261026",
+      "run_datetime": "2026-10-26 22:25:31",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "78e68828b9e1961f09cc477b2ddf35a97812ad02d878b72fe6a4f1667bb0a171",
+      "meta_sha256": "2c4a6f7c62ff6d7ef9cd00ea2d3b64eba80ca007fdabbe562df7a104c027d355",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261028",
+      "folder_data_date": "20261028",
+      "run_datetime": "2026-10-28 20:12:21",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "005638eea6297b29bab54413652da538ffd4e860d2caeb18d4b719ccbb8f50ae",
+      "meta_sha256": "89d97e3e6cbf132df725719f2a20cb71c400fb98abc826a2fd112922dc7eb145",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261029",
+      "folder_data_date": "20261029",
+      "run_datetime": "2026-10-29 20:54:36",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "ff3e9c4d0fa9ca5828c17173e5451abb4158ae22b9d3b85deb6295429c630bc9",
+      "meta_sha256": "faa7863ec4e75e764c5c56850e181f815744f9ea44430e2f4768aa7f2d9e4002",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261030",
+      "folder_data_date": "20261030",
+      "run_datetime": "2026-11-01 18:05:29",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "810ff9062fec2b498b985ed233386ea9f5fab13237c16019fc37a44a56207871",
+      "meta_sha256": "d522ae4528286a616b15df0b3094dd40c08a71ff619466295e89f413c9e11f21",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261102",
+      "folder_data_date": "20261102",
+      "run_datetime": "2026-11-02 16:20:40",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "be70c4dc0da55e49140167753e334004ead361d1dd98d02ac573b824c30be8c4",
+      "meta_sha256": "569955a6f0388bc0be8329d88d56f2d1d7aec366dbc3a12f79cd6619c6cd5b8b",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261103",
+      "folder_data_date": "20261103",
+      "run_datetime": "2026-11-03 21:36:08",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "dba5046c970249d1995922069d6feda7d2df9ccb53cfd3ee80f774fd1b9d1813",
+      "meta_sha256": "6dd7808d6d62454c1a78d0298dbd233920733d9ccf6ee04c3b5396a4f903452d",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261104",
+      "folder_data_date": "20261104",
+      "run_datetime": "2026-11-04 18:23:03",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "38de44efff438aeaa4c01f8b4c8e1d96b0cf9ab4421750195ef74961d6162f19",
+      "meta_sha256": "219e56df06512482208f262d30a6f79b7f5799bfaf8e5a3ab87c978668c50b45",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261105",
+      "folder_data_date": "20261105",
+      "run_datetime": "2026-11-05 20:07:42",
+      "market_phase": "closed",
+      "source_capture_started_at": null,
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "187be36ec7eff599c266c3a071504d804ecf6ca3a9c8c627010dccdbf5545532",
+      "meta_sha256": "3530efbb830252640474890a991c2b4d63b7fddd4593f75a03914bd155536616",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261106",
+      "folder_data_date": "20261106",
+      "run_datetime": "2026-11-08 12:09:56",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-08 11:18:52",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "acd2cd6fade1e40ef3afd76dd0a288c4aa2a2641a8b73cfd98b878768cef829d",
+      "meta_sha256": "30e26e64e400f79338a694530d04031f2f7694e7ad57deb0c46b454c8b6e1c00",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261109",
+      "folder_data_date": "20261109",
+      "run_datetime": "2026-11-10 06:23:40",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-09 19:54:54",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "534fefa8a0ab1bf345cc2c8251af5ed21a62889ff319531888189d019e102ceb",
+      "meta_sha256": "53a85f72981f520355ed4713e7e6965bb177fe777163d14cdadc3625d3458945",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261110",
+      "folder_data_date": "20261110",
+      "run_datetime": "2026-11-10 21:01:45",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-10 21:02:58",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "a839cf6d5859f3026ad1a75d01b91173799c8ac353810d9dc2096bfe15380f69",
+      "meta_sha256": "904a33f00bb0a672d0f1f316835af8d4597cff23857e0d25e40d8959ea5cfa58",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261112",
+      "folder_data_date": "20261112",
+      "run_datetime": "2026-11-13 07:27:18",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-12 23:18:32",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "bb32f753118ed040de2502af93d4de85de274171dc2754b3d103bc660b21d9dd",
+      "meta_sha256": "661247674e17f5f69917b8d4424304d01f328b24e830ab0c3a86d336574c90f1",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261116",
+      "folder_data_date": "20261116",
+      "run_datetime": "2026-11-17 14:17:24",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-16 21:26:08",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "c8561298fde5ca3cfbc21ad9d3eb5cc255a48bcee72120d618bbaa98b8e21ced",
+      "meta_sha256": "720411ce4f47dcdb0a317ba1b9f8ae8ab0c3e919131962625fd7ab6ede2fe788",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261117",
+      "folder_data_date": "20261117",
+      "run_datetime": "2026-11-18 12:02:17",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-17 15:36:41",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "a678470ae41c594d0936f8a7bf89115b9273adf9bc72549cf710cd94dab403a6",
+      "meta_sha256": "0660a582d15965fe342d562bdd09fe5f8010c023546caafb075d57969ae4e037",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261118",
+      "folder_data_date": "20261118",
+      "run_datetime": "2026-11-19 10:30:55",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-18 16:55:59",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "d573e05a3357d55720921040453cd9bc2e1dd336d9c55ace7f71301de30bf6e2",
+      "meta_sha256": "445a8339654ea7b01d83a28e159663c2656622a24a3305176be657e3c167f9b0",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261119",
+      "folder_data_date": "20261119",
+      "run_datetime": "2026-11-20 08:21:22",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-19 15:27:24",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "d573e05a3357d55720921040453cd9bc2e1dd336d9c55ace7f71301de30bf6e2",
+      "meta_sha256": "c33dd40b7f340d0009987b4889f421c6bef8cf543f91b5caff0ce3501f07fe7f",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261124",
+      "folder_data_date": "20261124",
+      "run_datetime": "2026-11-24 20:24:38",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-24 20:13:06",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "2ba096331aaeb7fe58e9ce94f0acdb41a96214d9c830f450a9c9db0a6cd205ed",
+      "meta_sha256": "01b70b731c686be722703dd6e198502c34178069436307e5ce26b637af02eaf4",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261125",
+      "folder_data_date": "20261125",
+      "run_datetime": "2026-11-26 10:09:19",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-25 22:34:31",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "2e6bc84d38a6239160a47b873e4697bf983e3aa2492bf28a676062702f4ff43d",
+      "meta_sha256": "bf663406c0b458a59e3674fd22a390dac02a7127c184037e30562b5c2bdb323a",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261126",
+      "folder_data_date": "20261126",
+      "run_datetime": "2026-11-27 09:09:53",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-26 16:38:11",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "a1831a52cc2a6db79a39ad8f0d9a3b085dc279d7465e496ae68c48096b001e75",
+      "meta_sha256": "3c0cb251534bc38efe501965f39cb6107c477c6ac6b09a46e10ffea51d093425",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261127",
+      "folder_data_date": "20261127",
+      "run_datetime": "2026-11-29 10:29:47",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-27 16:50:10",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "7dff50ae475d8ccc8cb98376cda38702c913d23950d6d787c973df00775fd631",
+      "meta_sha256": "007a0565d03babca480133902a5fe076dacf35e2f68a69b30ce89d5fe80ff216",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261130",
+      "folder_data_date": "20261130",
+      "run_datetime": "2026-12-01 15:40:04",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-11-30 20:15:17",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "4f6499d2fb37937be23d538da65a262d50852b5652ac58a002bc4c8036f99da2",
+      "meta_sha256": "067f62740983772001e58802eba161e4da664819456bcacd973b6284e30b96dc",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261201",
+      "folder_data_date": "20261201",
+      "run_datetime": "2026-12-02 08:50:06",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-12-02 08:50:24",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "96f7fc1f270b5f832d2d084111f55d366189110df393dba3d0d641ecfefec7c3",
+      "meta_sha256": "6e6f4b524b66d8fac4ac0711f90d340289e190d3870373c87cc9993d0c4401b3",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261202",
+      "folder_data_date": "20261202",
+      "run_datetime": "2026-12-02 21:35:09",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-12-02 20:45:52",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "6c1374f6a872c59d1bfa389712aab0daf95b54e8fc208cd8de38ff8aada94d79",
+      "meta_sha256": "7d942f0d773b5f4ef6d90689778f75f2bad4278571502c10110a27dbcea855ca",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261203",
+      "folder_data_date": "20261203",
+      "run_datetime": "2026-12-04 12:04:49",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-12-03 17:50:48",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "0b0056713d13595faa9c5178059f084c61dd4bd3e98e8adccbc668486ae014e1",
+      "meta_sha256": "3ddfa2b67ec7d99c0a6e5fc1bc5324a44e62cf9b969d2a9c4546379e9677c7f6",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    },
+    {
+      "archive_date": "20261204",
+      "folder_data_date": "20261204",
+      "run_datetime": "2026-12-04 21:50:13",
+      "market_phase": "closed",
+      "source_capture_started_at": "2026-12-04 17:00:51",
+      "source_status": "ok",
+      "source_ok": true,
+      "source_as_of_date": null,
+      "source_n_total": 20,
+      "source_n_error": 0,
+      "source_n_dead": 0,
+      "n_expected": 20,
+      "n_received": 20,
+      "n_missing_stocks": 0,
+      "raw_stock_count": 20,
+      "received_matches_raw_stock_count": true,
+      "all_stocks_have_fzb_lrb_llb": true,
+      "all_stocks_have_nonempty_money_flow": true,
+      "raw_endpoint_error_or_skip_paths": [],
+      "qualified_structural_sample": true,
+      "raw_sha256": "c2a2e67a162ce2f104a2c15463d01f7b67b1e217e8c02be8ba6f8d8d02c748d6",
+      "meta_sha256": "85ff464b9230f7ff79b82ab1428ed50cca15383becfad4f9905f5ea5290976a1",
+      "net_amount_object_keys": 0,
+      "net_amount_string_values": 1,
+      "netamount_object_keys": 40,
+      "netamount_string_values": 1,
+      "net_amount_paths": [
+        "$.__source_meta__.unresolved_registry_codes.codes[2]"
+      ],
+      "netamount_key_path_examples": [
+        "$.stocks.600519.money_flow[0].netamount",
+        "$.stocks.600519.netamount",
+        "$.stocks.601288.money_flow[0].netamount",
+        "$.stocks.601288.netamount"
+      ]
+    }
+  ]
+}

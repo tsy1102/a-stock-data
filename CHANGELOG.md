@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.23] - 2026-12-05
+
+### 清除 Sina `net_amount` 非字段路径
+- 递归审计保留期内 29 份 Sina 扩展 raw/meta：20 只股票/批次、三类财报容器与资金流记录完整且无错误标记；`net_amount` 零次作为响应键出现，29 次命中均来自项目写入的未决登记元数据。实际响应键 `netamount` 共出现 1,160 次。
+- 将精确身份 `新浪(扩展API)::net_amount` 标记为 `disproved / not_field_schema_token`，保留原状态快照和逐批哈希；从采集器未决码列表移除，不改变接口请求、`netamount` 定义或项目映射文档。
+- 未知字段由 435 条降至 434 条；证据见[裁决记录](docs/field_verification/adjudications/20261205_sina_net_amount_not_field.md)。
+
 ## [17.8.22] - 2026-12-04
 
 ### 东财 `slist` 龙头市场字段与冷却复核

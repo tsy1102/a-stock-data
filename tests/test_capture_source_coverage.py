@@ -68,11 +68,18 @@ def test_verified_fields_still_have_daily_capture_routes():
 
 def test_sina_extended_registry_fields_have_explicit_capture_dispositions():
     rows = [row for row in _registry()["source_fields"] if row["source"] == "新浪(扩展API)"]
-    codes = {row["code"] for row in rows}
+    non_field_codes = {
+        row["code"]
+        for row in rows
+        if row.get("status") == "disproved"
+        and row.get("status_resolution") == "not_field_schema_token"
+    }
+    codes = {row["code"] for row in rows if row["code"] not in non_field_codes}
     captured = set(capture.SINA_CAPTURED_FIELD_CODES)
     paused = set(capture.SINA_PAUSED_OPTION_FIELDS)
     unresolved = set(capture.SINA_UNRESOLVED_FIELD_CODES)
 
+    assert non_field_codes == {"net_amount"}
     assert codes == captured | paused | unresolved
     assert not (captured & paused or captured & unresolved or paused & unresolved)
 
@@ -340,6 +347,7 @@ def test_sina_extended_captures_structured_reports_and_flow_scalars(monkeypatch)
     assert record["trade"] == "10"
     assert record["netamount"] == "20"
     assert record["turnover"] == "1.2"
+    assert result["__source_meta__"]["unresolved_registry_codes"]["codes"] == ["close", "date"]
     assert (
         "requires an option-contract universe"
         in result["__source_meta__"]["paused_fields"]["reason"]

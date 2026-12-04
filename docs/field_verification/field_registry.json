@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 219,
+      "aggregate_status_scope_unresolved": 218,
       "collector_output_container": 19,
       "conflict": 4,
       "disproved": 335,
@@ -29,9 +29,9 @@
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 564,
-      "verified": 2021,
-      "verified_by_empirical_addendum": 398,
+      "unverified": 563,
+      "verified": 2022,
+      "verified_by_empirical_addendum": 399,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 727
@@ -33880,17 +33880,21 @@
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
-      "canonical": "sign",
-      "meaning": "市场人气判断文字",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "市场源(market_sources)": "unverified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "ambiguous",
+      "aggregation_issues": [
+        "canonical_differs",
+        "meaning_differs",
+        "source_statuses_differ"
+      ]
     },
     {
       "code": "sjdt",
@@ -46446,6 +46450,9 @@
       "开盘红(Levistock适配)"
     ],
     "kph_market_flat_stock_count": [
+      "开盘红(Levistock适配)"
+    ],
+    "kph_market_popularity_assessment_text": [
       "开盘红(Levistock适配)"
     ]
   },
@@ -311937,15 +311944,16 @@
       "code": "sign",
       "identity": "开盘红(Levistock适配)::sign",
       "path": "sign",
-      "canonical": "sign",
-      "meaning": "市场人气判断文字",
+      "canonical": "kph_market_popularity_assessment_text",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。",
       "unit": "",
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "2026-12-04 开盘红 KPH market_emotion_kph sign 来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -311955,8 +311963,25 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261204-kph-market-emotion-sign"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261204_kph_market_emotion_sign.md",
+        "evidence_sha256": "a8c79d74ac819f51844d9958e2146d53a77a91c7d1da23a8fb2932a16d68af7b",
+        "sample": {
+          "scope": "保留期内全部 5 条开盘红 KPH market_emotion_kph 响应（请求日期 2026-10-12、2026-10-23、2026-11-04、2026-11-17、2026-11-30）；比较精确适配输出 sign 的内容与市场人气判断文字标签角色。日期资格只按请求参数记录，所有样本均不具备来源实际数据日确认资格。逐条 raw/meta/validation 路径及 SHA-256 见证据文件附带的完整样本审计 CSV。",
+          "comparison_count": 5,
+          "matched_count": 5,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 5,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -311966,6 +311991,41 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-04 开盘红 KPH market_emotion_kph sign 来源内实证",
+          "canonical": "kph_market_popularity_assessment_text",
+          "meaning": "开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-04",
+          "status": "verified",
+          "adjudication_id": "20261204-kph-market-emotion-sign",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261204_kph_market_emotion_sign.md",
+          "evidence_sha256": "a8c79d74ac819f51844d9958e2146d53a77a91c7d1da23a8fb2932a16d68af7b",
+          "metadata_change": {
+            "before": {
+              "canonical": "sign",
+              "meaning": "市场人气判断文字",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_market_popularity_assessment_text",
+              "meaning": "开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "保留期内全部 5 条开盘红 KPH market_emotion_kph 响应（请求日期 2026-10-12、2026-10-23、2026-11-04、2026-11-17、2026-11-30）；比较精确适配输出 sign 的内容与市场人气判断文字标签角色。日期资格只按请求参数记录，所有样本均不具备来源实际数据日确认资格。逐条 raw/meta/validation 路径及 SHA-256 见证据文件附带的完整样本审计 CSV。",
+            "comparison_count": 5,
+            "matched_count": 5,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 5,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -311981,7 +312041,52 @@
         "meaning": "市场人气判断文字",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261204-kph-market-emotion-sign",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-04",
+          "decision_file": "adjudications/20261204_kph_market_emotion_sign.json",
+          "evidence_file": "adjudications/20261204_kph_market_emotion_sign.md",
+          "evidence_sha256": "a8c79d74ac819f51844d9958e2146d53a77a91c7d1da23a8fb2932a16d68af7b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "sign",
+            "meaning": "市场人气判断文字",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "sign",
+              "meaning": "市场人气判断文字",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_market_popularity_assessment_text",
+              "meaning": "开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目固定依赖 levistock==0.1.8，适配器将上游 info.get(\"sign\", \"\") 原样写入输出 sign；固定版本字段文档把 sign 说明为“市场人气判断文字”。对保留期内全部 Levistock 候选 raw 按 candidate_id 精确筛选后，5 条 KPH market_emotion_kph 原始响应的 sign 分别为“市场人气一般/高涨/高涨/低迷/高涨”，与文字标签角色一致，没有反例。日期验证均为 request_parameter_match 且不具备正式交易日比较资格；结论不确认来源实际日期、官方 API schema、标签算法或分类阈值，不建立 mappings，也不外推到市场源(market_sources)或开盘啦 KPL。",
+          "sample": {
+            "scope": "保留期内全部 5 条开盘红 KPH market_emotion_kph 响应（请求日期 2026-10-12、2026-10-23、2026-11-04、2026-11-17、2026-11-30）；比较精确适配输出 sign 的内容与市场人气判断文字标签角色。日期资格只按请求参数记录，所有样本均不具备来源实际数据日确认资格。逐条 raw/meta/validation 路径及 SHA-256 见证据文件附带的完整样本审计 CSV。",
+            "comparison_count": 5,
+            "matched_count": 5,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 5,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",

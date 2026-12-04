@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 184 个 code；聚合定义不完整 116 个 code；疑似合并文本 758 条逐源记录。
+> 聚合歧义 185 个 code；聚合定义不完整 116 个 code；疑似合并文本 759 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2709,6 +2709,15 @@
 | 东财-push2ex · `sector` | sector | 涨停池记录中的所属行业板块标签文本；项目直接映射自同源 Push2EX 字段 hybk。 | - | `verified` |
 | 市场源(market_sources) · `sector` | — | — | — | `unverified` |
 
+### `sign` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `sign` | sign | 市场人气判断文字 | — | `unverified` |
+| 开盘红(Levistock适配) · `sign` | kph_market_popularity_assessment_text | 开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。 | — | `verified` |
+
 ### `sjzt` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
@@ -3634,6 +3643,7 @@
 | 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
+| 开盘红(Levistock适配) | `sign` | kph_market_popularity_assessment_text | 开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。 | `verified` |
 | 开盘红(Levistock适配) | `sjdt` | sjzt / sjdt | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sjzt` | kph_market_non_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。 | `verified` |
 | 开盘红(Levistock适配) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |

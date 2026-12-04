@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 765 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 767 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3115,7 +3115,9 @@
 | TDX-eltdx(适配层) | `period_name` | period_name | ELTDX SDK 规范化后的K线周期名称，例如 day、1m。 | `verified` |
 | TDX-eltdx(适配层) | `period_param_raw` | period_param_raw | K线周期的底层参数；固定周期通常为 1，扩展周期中的 N 表示 N 分钟、N 日或 N 秒。 | `verified` |
 | TDX-eltdx(适配层) | `period_raw` | period_raw | K线周期的底层类型编号；需与 period_param_raw 配对解释，例如 4/1 表示日K、8/N 表示 N 分钟扩展周期。 | `verified` |
+| TDX-eltdx(适配层) | `points` | points | ELTDX v3.3.2 AuctionSeries 中按响应顺序保存的集合竞价过程点列表，每项为 AuctionPoint；其中即使出现 09:25 时点，也表示竞价过程快照，不等于 09:25 正式开盘撮合。 | `verified` |
 | TDX-eltdx(适配层) | `price` | price | 实时行情快照最新价；收盘阶段与该数据日收盘价一致。 | `verified` |
+| TDX-eltdx(适配层) | `price_acc_raw` | price_acc_raw | ELTDX v3.3.2 TradeTick 单条成交记录的价格原始编码。仅对沪市 110/113/118、深市 123/127/128 可转债，按千分之一元编码，解码价为 price_acc_raw / 1000，且 price_milli 与原值相同；不将该换算外推到其他证券品种。 | `verified` |
 | TDX-eltdx(适配层) | `price_milli` | price_milli | ELTDX v3.3.2 TradeTick 成交价格的千分值；通常 price = price_milli / 1000。 | `verified` |
 | TDX-eltdx(适配层) | `rank` | rank | 实时排行行或题材强度排行行在各自结果序列中的 1 起始名次 | `verified` |
 | TDX-eltdx(适配层) | `realtime_rank.rows[].raw.tail_raw` | realtime_rank.rows[].raw.tail_raw | 0x054b CategoryQuoteRecord 的扩展原始字段；固定版上游仅说明其为扩展原始内容，未公开业务含义或解码方式。 | `verified` |

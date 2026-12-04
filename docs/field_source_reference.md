@@ -5609,7 +5609,7 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 | status_raw | 状态原始值 | - |
 | side | 买卖方向(buy/sell/neutral) | - |
 | price_delta_raw | 价差原始值 | - |
-| price_acc_raw | 累计价差原始值 | - |
+| price_acc_raw | 成交价格原始编码 | ELTDX v3.3.2：沪市 110/113/118、深市 123/127/128 可转债按千分之一元编码，`price=price_acc_raw/1000` 且 `price_milli` 等于原值；其他品种的编码未确认。 |
 | unknown_tail_raw | 未知尾部原始字节 | - |
 | reserved_zero | 保留零 | - |
 | record_hex | 整条逐笔原始hex(二次解码用) | ⭐原始字节,对撞引擎二次解码引未命名 f 字段 |

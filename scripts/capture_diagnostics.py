@@ -196,8 +196,27 @@ def _classify_capture_error(error: Any) -> tuple[str, str]:
     """
     text = str(error or "")
     normalized = text.lower()
-    attempts_match = re.search(r"\battempts?\s*[=:]\s*(\d+)", normalized)
-    attempts = int(attempts_match.group(1)) if attempts_match else None
+    attempt_counts = [int(value) for value in re.findall(r"\battempts?\s*[=:]\s*(\d+)", normalized)]
+    attempts = max(attempt_counts) if attempt_counts else None
+
+    suppressed = any(
+        marker in normalized
+        for marker in (
+            "ip_banned",
+            "provider_cooldown",
+            "circuit_open",
+            "suppressed_after_failures",
+            "blocked_until_manual_review",
+            "封禁跳过",
+            "已封禁",
+            "熔断跳过",
+        )
+    )
+    if suppressed and (attempts is None or attempts == 0):
+        # A local cooldown marker may retain the previous request's exception
+        # text for context. If every route reports attempts=0, no request was
+        # issued for this record, even when the context contains a disconnect.
+        return "suppressed_before_request", "not_attempted"
 
     status_match = re.search(r"(?:http\s*|status\s*[=:]?\s*|http_)(\d{3})", normalized)
     status_code = int(status_match.group(1)) if status_match else None
@@ -235,21 +254,6 @@ def _classify_capture_error(error: Any) -> tuple[str, str]:
 
     if "provider_cooldown" in normalized and attempts is not None and attempts > 0:
         return "provider_cooldown_after_attempt", "client_attempted"
-    suppressed = any(
-        marker in normalized
-        for marker in (
-            "ip_banned",
-            "provider_cooldown",
-            "circuit_open",
-            "suppressed_after_failures",
-            "blocked_until_manual_review",
-            "封禁跳过",
-            "已封禁",
-            "熔断跳过",
-        )
-    )
-    if suppressed and (attempts is None or attempts == 0):
-        return "suppressed_before_request", "not_attempted"
 
     if any(
         marker in normalized

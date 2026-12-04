@@ -634,6 +634,59 @@ def test_peer_disconnect_is_not_mislabeled_as_a_provider_response_or_ip_ban():
     assert detail["http_status"] is None
 
 
+def test_inherited_disconnect_text_on_local_cooldown_is_not_counted_as_a_request():
+    suppressed = (
+        "push2delay: provider_cooldown, domain=push2delay.eastmoney.com, "
+        "ConnectionError, attempts=0, ('Connection aborted.', "
+        "RemoteDisconnected('Remote end closed connection without response'))"
+    )
+    attempted = (
+        "request failed (push2delay: provider_cooldown, "
+        "domain=push2delay.eastmoney.com, ConnectionError, attempts=1, "
+        "RemoteDisconnected('Remote end closed connection without response'); "
+        "push2: provider_cooldown, domain=push2.eastmoney.com, attempts=0)"
+    )
+    fallback_attempted = (
+        "request failed (push2delay: provider_cooldown, "
+        "domain=push2delay.eastmoney.com, attempts=0; "
+        "push2: connection_error, domain=push2.eastmoney.com, attempts=1, "
+        "RemoteDisconnected('Remote end closed connection without response'))"
+    )
+
+    assert capture_probe._classify_capture_error(suppressed) == (
+        "suppressed_before_request",
+        "not_attempted",
+    )
+    assert capture_probe._classify_capture_error(attempted) == (
+        "peer_disconnect",
+        "client_attempted",
+    )
+    assert capture_probe._classify_capture_error(fallback_attempted) == (
+        "peer_disconnect",
+        "client_attempted",
+    )
+
+    ok, info = capture_probe.assess_result(
+        {
+            "by_type": {
+                "industry": {"__error__": attempted},
+                "concept": {"__error__": suppressed},
+                "area": {"__error__": suppressed},
+            }
+        }
+    )
+
+    assert ok is False
+    assert info["error_diagnostics"]["request_attempt_states"] == {
+        "client_attempted": 1,
+        "not_attempted": 2,
+    }
+    assert info["error_diagnostics"]["categories"] == {
+        "peer_disconnect": 1,
+        "suppressed_before_request": 2,
+    }
+
+
 def test_suppression_diagnostics_distinguish_provider_cooldown_from_circuit_breaker():
     cooldown = capture_probe._capture_error_diagnostic(
         "provider_cooldown, domain=push2.eastmoney.com, attempts=0", ("stocks",)

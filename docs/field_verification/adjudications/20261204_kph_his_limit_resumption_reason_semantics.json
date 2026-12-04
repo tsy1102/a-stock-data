@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-04",
+  "evidence_file": "docs/field_verification/research/20261204_kph_his_limit_resumption_reason_semantics.md",
+  "evidence_sha256": "27190d344f536881cfa4908651882cf9c5bb7a2e593733365cd4d237a6c1e2c5",
+  "decisions": [
+    {
+      "id": "20261204-kph-his-limit-reason-short-semantics",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "reason_short",
+      "meaning": "开盘红 KPH HisLimitResumption 历史涨停记录中的简短原因标签文本；只确认文本角色，不推断分类全集、排序或事实准确性。",
+      "unit": "",
+      "section": "2026-12-04 KPH HisLimitResumption 涨停原因槽位拆分与定案",
+      "rationale": "KPH 官方复盘啦页面将涨停原因描述为个股驱动逻辑、题材与利好；页面不是 API 键级 schema。固定 Levistock 0.1.8 源码只用于定位 [16]/[17]，官方 KPH 完整响应中 68/68 行均为非空文本，短标签共 37 种，详细说明 68/68 各异且明显更长。结论限定于 GetPlateInfo_w38/HisLimitResumption；不验证说明文本的事实准确性，不外推其他 KPH 接口，不使用 KPL，也不创建跨来源映射。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整解码响应，data_date=2026-11-26；14 个板块组共 68 个唯一证券记录，顶层 date 与 68/68 行 [6] 时间戳一致；分别审计 StockList 行 [16] 与 [17]。",
+        "comparison_count": 68,
+        "matched_count": 68,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 68
+      },
+      "matrix_projection_removals": [
+        {
+          "canonical": "reason",
+          "source": "开盘红"
+        }
+      ]
+    },
+    {
+      "id": "20261204-kph-his-limit-reason-detail-semantics",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "reason_detail",
+      "meaning": "开盘红 KPH HisLimitResumption 历史涨停记录中的详细原因说明文本；只确认文本角色，不表示说明中的事实已逐条核实。",
+      "unit": "",
+      "section": "2026-12-04 KPH HisLimitResumption 涨停原因槽位拆分与定案",
+      "rationale": "KPH 官方复盘啦页面将涨停原因描述为个股驱动逻辑、题材与利好；页面不是 API 键级 schema。固定 Levistock 0.1.8 源码只用于定位 [16]/[17]，官方 KPH 完整响应中 68/68 行均为非空文本，短标签共 37 种，详细说明 68/68 各异且明显更长。结论限定于 GetPlateInfo_w38/HisLimitResumption；不验证说明文本的事实准确性，不外推其他 KPH 接口，不使用 KPL，也不创建跨来源映射。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 完整解码响应，data_date=2026-11-26；14 个板块组共 68 个唯一证券记录，顶层 date 与 68/68 行 [6] 时间戳一致；分别审计 StockList 行 [16] 与 [17]。",
+        "comparison_count": 68,
+        "matched_count": 68,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 68
+      }
+    }
+  ]
+}

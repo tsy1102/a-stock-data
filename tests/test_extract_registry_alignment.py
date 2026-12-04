@@ -39,6 +39,13 @@ def test_api_path_slashes_are_not_mistaken_for_a_multi_field_row():
     )
 
 
+def test_kph_endpoint_path_preserves_nested_array_indexes():
+    source = "开盘红(Levistock适配)"
+    path = "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]"
+
+    assert er.cell_token(path, source) == path
+
+
 def test_unaligned_group_evidence_does_not_override_a_precise_field_meaning():
     evidence = [
         {"canonical": "f1", "meaning": "净利润", "unit": "元"},

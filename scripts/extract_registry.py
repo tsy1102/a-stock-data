@@ -86,6 +86,7 @@ _FCODE_SRC = {
 _INDEX_SRC = {"腾讯(qt.gtimg)", "新浪(hq.sinajs)", "ZHB-tdxstat", "ZHB-tdxstat2", "ZHB-tipinfo"}
 _CAMEL_SRC = {
     "reports",
+    "开盘红(Levistock适配)",
     "同花顺-fuyao",
     "东财-datacenter(英文键)",
     "东财-push2ex",
@@ -117,7 +118,8 @@ def cell_token(cell: str, src: str):
     # 否则带点 token 被 _INDEX_SRC 误判 None，导致 Layer2 无法回挂 meaning + 标 ✅ verified。
     if "." in cell and (src in _CAMEL_SRC or src in _INDEX_SRC):
         m = re.search(
-            r"[A-Za-z_][A-Za-z0-9_]*(?:\[\])?(?:\.[A-Za-z_][A-Za-z0-9_]*(?:\[\])?)*",
+            r"[A-Za-z_][A-Za-z0-9_]*(?:(?:\[\])|(?:\[\d+\]))*"
+            r"(?:\.[A-Za-z_][A-Za-z0-9_]*(?:(?:\[\])|(?:\[\d+\]))*)*",
             cell,
         )
         return m.group(0) if m else None

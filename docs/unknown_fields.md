@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2922；日常来源路径 2778：unverified 446、candidate 0、conflict 4、disproved 334；历史来源路径 144。
+> 注册字段路径 2924；日常来源路径 2780：unverified 445、candidate 0、conflict 4、disproved 335；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -16,13 +16,13 @@
 | 分类 | 数量 |
 |:--|--:|
 | 含义栏为空/占位 | 370 |
-| 含义栏有文本（仍未验证） | 76 |
+| 含义栏有文本（仍未验证） | 75 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 182 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 181 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 236 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
@@ -41,7 +41,7 @@
 
 _无记录。_
 
-## 三、待破解字段（446）
+## 三、待破解字段（445）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -437,7 +437,6 @@ _无记录。_
 | 开盘红(Levistock适配) | `open_time` | limit_time / open_time | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `q_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `qscln` | szln / qscln | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
-| 开盘红(Levistock适配) | `reason` | reason | 涨停原因 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
@@ -492,7 +491,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（334）
+## 四、已证伪（默认不重复破解）（335）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -829,6 +828,7 @@ _无记录。_
 | 市场源(market_sources) | `rise_num` | — | 未限定的 rise_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.rise_num 和 kpl_up_down.rise_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::rise_num。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕；2026-12-03 复合市场源涨跌计数路径拆分 |
 | 市场源(market_sources) | `trade_date` | project_derived_request_trade_date | 项目请求日期输出，由 _last_completed_trading_day() 生成并写入 raw 根级 trade_date；它不是 Eastmoney 响应字段，也不能代替行级 TRADE_DATE。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | — |
 | 市场源(market_sources) | `value` | — | 历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md |
+| 开盘红(Levistock适配) | `reason` | — | 已退役的歧义裸路径；KPH GetPlateInfo_w38/HisLimitResumption 的涨停原因拆分为 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]（reason_short）和 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]（reason_detail）。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 新浪(扩展API) | `report_type` | report_type | 项目采集器回显的请求类别，不是新浪原始报表字段：适配器把请求参数 report_type 写入返回包装对象，提供方报表数据位于 report_list。fzb 表示资产负债表请求，lrb 表示利润表请求，llb 表示现金流量表请求。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
 
 ## 已退出来源字段（仅历史证据，不进入默认破解）

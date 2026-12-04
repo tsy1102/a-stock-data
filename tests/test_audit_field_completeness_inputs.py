@@ -58,6 +58,24 @@ def test_tdx_audit_includes_raw_quote_adapter_fields(monkeypatch, tmp_path):
     assert "finance_info.lirunzonghe" in raw
 
 
+def test_nested_positional_response_rows_expose_exact_index_paths():
+    payload = {
+        "list": [
+            {
+                "StockList": [
+                    ["000001", "示例", *([0] * 14), "简短标签", "详细原因"],
+                ]
+            }
+        ]
+    }
+
+    paths = audit._dotted_field_paths(payload)
+
+    assert "list[].StockList[][16]" in paths
+    assert "list[].StockList[][17]" in paths
+    assert "list[].StockList[]" not in paths
+
+
 def test_ftshare_audit_includes_market_endpoint_fields(monkeypatch, tmp_path):
     payload = {
         "stocks": {"000001": {"comment_score": [{"score": 1.0}]}},

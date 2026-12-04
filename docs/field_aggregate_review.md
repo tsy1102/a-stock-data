@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 184 个 code；聚合定义不完整 116 个 code；疑似合并文本 756 条逐源记录。
+> 聚合歧义 184 个 code；聚合定义不完整 116 个 code；疑似合并文本 758 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2659,7 +2659,6 @@
 | 东财-热榜(em_hot) · `reason` | reason | 题材归因 | — | `verified` |
 | 市场源(market_sources) · `reason` | — | — | — | `unverified` |
 | 开盘红 · `reason` | limit_up_reason | 涨停原因；与 KPL reason 367/370 逐字一致，3 组文本差异保留来源原值 | — | `verified` |
-| 开盘红(Levistock适配) · `reason` | reason | 涨停原因 | — | `unverified` |
 
 ### `rise_dist` — ambiguous
 
@@ -3615,6 +3614,8 @@
 | 开盘红 | `themes` | themes | 题材标签列表；与 KPL sector 完整列表 360/370 一致、至少一项重合 369/370；保留来源标签口径差异 | `verified` |
 | 开盘红 | `turnover` | amount | 成交额；与 KPL amount 370 组、8 个交易日逐值一致 | `verified` |
 | 开盘红 | `turnover_rate` | turnover_real | 实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致 | `verified` |
+| 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]` | reason_short | 开盘红 KPH HisLimitResumption 历史涨停记录中的简短原因标签文本；只确认文本角色，不推断分类全集、排序或事实准确性。 | `verified` |
+| 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]` | reason_detail | 开盘红 KPH HisLimitResumption 历史涨停记录中的详细原因说明文本；只确认文本角色，不表示说明中的事实已逐条核实。 | `verified` |
 | 开盘红(Levistock适配) | `buy_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `dt` | kph_market_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的跌停股票总数。保留样本满足 dt = sjdt + stdt；具体证券全集和跌停判定口径未公开。 | `verified` |
 | 开盘红(Levistock适配) | `fall_dist` | kph_market_fall_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | `verified` |

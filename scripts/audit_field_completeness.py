@@ -47,7 +47,10 @@ read_capture_json = _capture_store_module.read_capture_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DICT = os.path.join(ROOT, "docs", "field_source_reference.md")
-_FIELD_PATH_TOKEN = r"[A-Za-z][A-Za-z0-9_]*(?:\[\])?(?:\.[A-Za-z][A-Za-z0-9_]*(?:\[\])?)*"
+_FIELD_PATH_TOKEN = (
+    r"[A-Za-z][A-Za-z0-9_]*(?:(?:\[\])|(?:\[\d+\]))*"
+    r"(?:\.[A-Za-z][A-Za-z0-9_]*(?:(?:\[\])|(?:\[\d+\]))*)*"
+)
 _FIELD_PATH_RE = re.compile(rf"{_FIELD_PATH_TOKEN}\Z")
 SOURCE_IDENTITY_RECLASSIFICATIONS = os.path.join(
     ROOT, "docs", "field_verification", "source_identity_reclassifications.json"
@@ -630,7 +633,10 @@ def _dotted_field_paths(value, prefix=""):
             for item in value:
                 out |= _dotted_field_paths(item, f"{prefix}[]")
         elif prefix:
-            out.add(prefix)
+            if prefix.endswith("[]"):
+                out.update(f"{prefix}[{index}]" for index in range(len(value)))
+            else:
+                out.add(prefix)
     return out
 
 

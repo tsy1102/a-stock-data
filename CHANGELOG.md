@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.24] - 2026-12-05
+
+### 排除 Sina `close` / `date` 占位路径
+- 递归审计保留期内 29 份 Sina 扩展 raw/meta：20 只股票、财报和资金流记录完整且无错误标记；`close` 与 `date` 零次作为响应键出现，所有值命中仅来自项目写入的未决登记元数据。
+- 将精确身份 `新浪(扩展API)::close`、`::date` 标记为 `disproved / not_field_schema_token` 并移出未知队列；采集器不再输出这两个待核占位码。未知字段由 434 条降至 432 条。
+- 修正 Sina 字段参考表中过时的 `trade → close / 收盘价` 标签，按已核验的官方帮助页契约改为行情价格快照（不能默认视为收盘价）；未变更 `opendate`、`netamount` 及其现有参考映射。证据见[裁决记录](docs/field_verification/adjudications/20261205_sina_close_date_not_field.md)。
+- 12/05 01:16 在既有冷却期后对 Eastmoney 失败接口做一次限量补采：Push2Delay 与 Push2 首次请求仍被远端断连，之后同风险组请求才按 5 分钟冷却跳过；Push2EX 分页仍为 0/57。没有 HTTP 403/429 证据，保留现有限流/熔断策略、不继续重试；详见[冷却复核](docs/field_verification/research/20261205_eastmoney_cooldown_resume_probe.md)。
+
 ## [17.8.23] - 2026-12-05
 
 ### 清除 Sina `net_amount` 非字段路径

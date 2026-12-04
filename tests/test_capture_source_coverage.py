@@ -79,7 +79,7 @@ def test_sina_extended_registry_fields_have_explicit_capture_dispositions():
     paused = set(capture.SINA_PAUSED_OPTION_FIELDS)
     unresolved = set(capture.SINA_UNRESOLVED_FIELD_CODES)
 
-    assert non_field_codes == {"net_amount"}
+    assert non_field_codes == {"close", "date", "net_amount"}
     assert codes == captured | paused | unresolved
     assert not (captured & paused or captured & unresolved or paused & unresolved)
 
@@ -347,7 +347,7 @@ def test_sina_extended_captures_structured_reports_and_flow_scalars(monkeypatch)
     assert record["trade"] == "10"
     assert record["netamount"] == "20"
     assert record["turnover"] == "1.2"
-    assert result["__source_meta__"]["unresolved_registry_codes"]["codes"] == ["close", "date"]
+    assert result["__source_meta__"]["unresolved_registry_codes"]["codes"] == []
     assert (
         "requires an option-contract universe"
         in result["__source_meta__"]["paused_fields"]["reason"]

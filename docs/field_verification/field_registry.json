@@ -10086,8 +10086,7 @@
       "sources": [
         "FTShare REST",
         "TDX-eltdx(适配层)",
-        "东财-热榜(em_hot)",
-        "新浪(扩展API)"
+        "东财-热榜(em_hot)"
       ],
       "section": "",
       "canonical": "",
@@ -10098,16 +10097,12 @@
       "source_statuses": {
         "FTShare REST": "verified",
         "TDX-eltdx(适配层)": "verified",
-        "东财-热榜(em_hot)": "verified",
-        "新浪(扩展API)": "unverified"
+        "东财-热榜(em_hot)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
       ]
@@ -12338,7 +12333,6 @@
         "巨潮(cninfo)",
         "市场源(market_sources)",
         "开盘啦(kpl)",
-        "新浪(扩展API)",
         "新浪(研报列表)"
       ],
       "section": "",
@@ -12357,7 +12351,6 @@
         "巨潮(cninfo)": "verified",
         "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "verified",
-        "新浪(扩展API)": "unverified",
         "新浪(研报列表)": "verified"
       },
       "aggregation_status": "ambiguous",
@@ -317161,22 +317154,25 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-05 Sina 扩展 API close/date 非字段路径审计",
+      "sections": [
+        "2026-12-05 Sina 扩展 API close/date 非字段路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "sina-extended-close-date-not-field-20261205:新浪(扩展API)::close",
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "TDX-eltdx(适配层)",
           "东财-datacenter(英文键)",
           "东财-热榜(em_hot)",
           "新浪(扩展API)"
         ],
+        "registry_aggregate_status": "verified",
         "values": [
-          "verified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -317195,6 +317191,65 @@
         "meaning": "收盘价 / 涨跌额",
         "unit": "",
         "section": "12.3.3 日K线 `stock/kline/get`（🆕 V17.0.14 新增——CYQ 筹码分布数据入口）"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "东财-datacenter(英文键)",
+            "东财-热榜(em_hot)",
+            "新浪(扩展API)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "registry_aggregate": {
+          "code": "close",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "东财-datacenter(英文键)",
+            "东财-热榜(em_hot)",
+            "新浪(扩展API)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "highs`/`lows` 用 close 近似",
+          "meaning": "收盘价 / 涨跌额",
+          "unit": "",
+          "section": "12.3.3 日K线 `stock/kline/get`（🆕 V17.0.14 新增——CYQ 筹码分布数据入口）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "sina-extended-close-date-not-field-20261205:新浪(扩展API)::close",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_sina_close_date_not_field.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_sina_close_date_not_field.md",
+          "docs/field_verification/research/20261205_sina_close_date_full_tree_audit.json",
+          "docs/field_verification/research/20261205_sina_close_date_archive_manifest.csv",
+          "docs/field_source_reference.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "docs/field_verification/adjudications/20261110_sina_trade_source_contract.json",
+          "tests/test_capture_source_coverage.py"
+        ],
+        "reason": "保留期内 29 份成功且结构完整的 Sina 扩展归档中，close 从未作为响应对象键出现；29 次精确字符串值命中均位于项目自写 __source_meta__.unresolved_registry_codes.codes[0]。对应待核码来自采集器占位常量，不是实际响应字段。该结论只排除此精确来源路径；不推断其他来源同名字段、字段语义或 Sina 实际数据日。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 29
       }
     },
     {
@@ -317205,14 +317260,16 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-05 Sina 扩展 API close/date 非字段路径审计",
+      "sections": [
+        "2026-12-05 Sina 扩展 API close/date 非字段路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "sina-extended-close-date-not-field-20261205:新浪(扩展API)::date",
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "同花顺-fuyao",
           "TDX(双命名源)",
@@ -317225,8 +317282,9 @@
           "开盘啦(kpl)",
           "新浪(扩展API)"
         ],
+        "registry_aggregate_status": "verified",
         "values": [
-          "verified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -317251,6 +317309,77 @@
         "meaning": "日期",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "TDX(双命名源)",
+            "ZHB-tdxstat",
+            "ZHB-tdxstat2",
+            "Levistock历史未归属",
+            "东财-datacenter(英文键)",
+            "巨潮(cninfo)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)",
+            "新浪(扩展API)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "registry_aggregate": {
+          "code": "date",
+          "sources": [
+            "同花顺-fuyao",
+            "TDX(双命名源)",
+            "ZHB-tdxstat",
+            "ZHB-tdxstat2",
+            "Levistock历史未归属",
+            "东财-datacenter(英文键)",
+            "巨潮(cninfo)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)",
+            "新浪(扩展API)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "date",
+          "meaning": "日期",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "sina-extended-close-date-not-field-20261205:新浪(扩展API)::date",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_sina_close_date_not_field.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_sina_close_date_not_field.md",
+          "docs/field_verification/research/20261205_sina_close_date_full_tree_audit.json",
+          "docs/field_verification/research/20261205_sina_close_date_archive_manifest.csv",
+          "docs/field_source_reference.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "docs/field_verification/adjudications/20261110_sina_trade_source_contract.json",
+          "tests/test_capture_source_coverage.py"
+        ],
+        "reason": "保留期内 29 份成功且结构完整的 Sina 扩展归档中，date 从未作为响应对象键出现；29 次精确字符串值命中均位于项目自写 __source_meta__.unresolved_registry_codes.codes[1]。对应待核码来自采集器占位常量，不是实际响应字段。该结论只排除此精确来源路径；不推断其他来源同名字段、字段语义或 Sina 实际数据日。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 29
       }
     },
     {

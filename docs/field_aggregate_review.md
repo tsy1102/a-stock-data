@@ -622,14 +622,13 @@
 
 ### `close` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `close` | close | 收盘价/最新价 | 元/股 | `verified` |
 | TDX-eltdx(适配层) · `close` | close | 日K收盘价 | 元 | `verified` |
 | 东财-热榜(em_hot) · `close` | close / zhangdie | 收盘价 / 涨跌额 | — | `verified` |
-| 新浪(扩展API) · `close` | — | — | — | `unverified` |
 
 ### `code` — ambiguous
 
@@ -690,7 +689,6 @@
 | 巨潮(cninfo) · `date` | announcement_publish_date | 巨潮公告发布日期；项目将官方 announcementTime 毫秒时间戳按本地时区转换为 YYYY-MM-DD。不是采集目录日期。 | — | `verified` |
 | 市场源(market_sources) · `date` | date | 日期 | — | `verified` |
 | 开盘啦(kpl) · `date` | kpl_market_broken_ratio_response_date | RiseFallAnalysis 响应附带的统计日期标签（YYYY-MM-DD）；不单独证明该来源的实际数据日契约。 | — | `verified` |
-| 新浪(扩展API) · `date` | — | — | — | `unverified` |
 | 新浪(研报列表) · `date` | sina_research_report_publication_date | 新浪财经机构研报列表记录中标为“发布日期”的日期。它表示研报发布日期，不等同于财报报告期、报告正文所述事件日或本次列表响应的更新时间。 | 日期 | `verified` |
 
 ### `day` — incomplete

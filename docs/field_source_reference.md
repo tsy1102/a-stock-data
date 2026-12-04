@@ -4017,7 +4017,7 @@ ZHB 逐日落后一个交易日，符合「最近交易日快照」铁律；`fin
 | 字段 | 含义 | 项目映射 | 状态 |
 |:---|:---|:---|:---:|
 | opendate | 日期 | date | ✅ |
-| trade | 收盘价 | close | ✅ |
+| trade | 个股资金流记录中 opendate 对应行的行情价格快照（元/股；不能默认视为官方收盘价） | trade（不映射为 close） | ✅ |
 | netamount | 净流入额 | net_amount | ✅ |
 | turnover | 换手率% | turnover | ✅ |
 

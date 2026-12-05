@@ -6,6 +6,7 @@ import random
 
 import requests
 
+import core.stock_cache as stock_cache
 from stock_common.sc_datasource import _eastmoney
 
 
@@ -154,4 +155,42 @@ def test_em_fflow_request_stops_after_alternate_dns_failure(monkeypatch):
     assert requests_seen == [
         "https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get",
         "https://push2delay.eastmoney.com/api/qt/stock/fflow/daykline/get",
+    ]
+
+
+def test_minute_fund_flow_parses_observed_six_column_rows(monkeypatch):
+    monkeypatch.setattr(stock_cache, "_DISABLE_CACHE", True)
+    calls = []
+
+    class FakeResponse:
+        def json(self):
+            return {
+                "data": {
+                    "klines": [
+                        "2026-12-04 09:31,100,20,30,40,10",
+                        "2026-12-04 09:32,101,21,31,41",
+                    ]
+                }
+            }
+
+    def fake_request(path, params):
+        calls.append((path, params))
+        return FakeResponse()
+
+    monkeypatch.setattr(_eastmoney, "_em_fflow_request", fake_request)
+
+    result = _eastmoney.get_eastmoney_minute_fund_flow("600519")
+
+    assert len(calls) == 1
+    assert calls[0][0] == "/api/qt/stock/fflow/kline/get"
+    assert calls[0][1]["fields2"] == "f51,f52,f53,f54,f55,f56"
+    assert result == [
+        {
+            "time": "2026-12-04 09:31",
+            "main_net_inflow": 100.0,
+            "small_net_inflow": 20.0,
+            "medium_net_inflow": 30.0,
+            "large_net_inflow": 40.0,
+            "super_net_inflow": 10.0,
+        }
     ]

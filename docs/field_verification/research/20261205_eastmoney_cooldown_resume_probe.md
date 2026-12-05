@@ -103,3 +103,14 @@
 按运行卡，因本次补采无成功值，正式 `raw_em_fund_flow.json` 与 `meta.json` 已恢复到补采前 SHA-256：raw `6CE5B58BE732086D54997821FD94FF614889AEDEEFE6F806291CCAFAD2059A5E`；meta `D296BBB3704D03AF835EF46F5F24C9B7AC5F76376341AB490740BBFECF298B0D`。尝试结果仅留在本机 `.tmp/capture_retry/20261204/20261205T1900/attempted_em_fund_flow/`，本轮不再对该数据日补采。
 
 同轮代码审查还发现生产 `_em_fflow_request` 在 `em_get` 返回本地冷却/403/429 的 `None`，或遇到非 DNS 异常后仍会继续尝试其他主机，与运行卡的断连保护不符。已收敛为仅首主机明确 DNS 解析失败时允许一次备用主机；本地冷却、403/429、远端断连及其他传输错误立即停止。定向回归 6 项通过；修改后的 `scripts/run_offline_checks.ps1` 全量验收通过：1846 passed、1 skipped、52 deselected、12 subtests passed（540.48 秒），包含语法、mypy、Black、架构/同步/registry parity 和离线测试。
+
+## 接口粒度复核与是否继续补采
+
+复核用户对“Push2Delay 等接口此前可用、接口冷却规则不同”的疑问后，区分冷却时长、错误类型和作用范围：
+
+- 新冷却按规范化主机风险组记录：`push2delay`、`push2ex` 独立；`push2` 与 `push2his` 目前归入一个 Push2 组。所有 Eastmoney 主机另受全局节流。HTTP 429 遵从 `Retry-After` 并可按同组重复信号退避；连续 3 次 403 才冷却组；一次无 HTTP 状态断连只暂停该组 5 分钟且不递增。因此不同响应类型、不同主机组确有不同处置，5 分钟不是持续扩大或跨整个东财域的熔断。
+- 保留样本证明同一域名的路径表现可以不同：12/04 Ulist239 `ulist.np/get` 为 20/20；Push2Delay `/stock/get` 在 19:03:41 实际请求后断连；Push2Delay `/clist/get` 在 11:52 实际请求后断连。其余请求前跳过数不算独立失败。这些结果证明可用性随接口路径变化，但没有证明各 URL 有独立的上游 IP 限额或冷却时长。
+- 12/05 18:37 对此前请求前被冷却跳过的 efinance 路线做过一次定向续采：Push2His `/fflow/daykline/get` 20/20、Push2 `/fflow/kline/get` 20/20；随后 Push2 `/stock/get` 首个真实请求断连，组内其他路线按保护策略跳过。此结果支持按独立主机组补采，不支持在同组真实断连后立刻逐 URL 继续发请求。
+- 公开的[东方财富法律声明](https://about.eastmoney.com/home/disclaimer)没有公布这些匿名接口的分路径配额；[AKShare 限流 FAQ](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)是第三方运行经验，报告 Push2 行情、历史 K 线、板块和资金流可能共享来源 IP 限制，首次通常约 5 分钟后恢复，并建议暂停期间不要重复请求。该资料支持保留弱断连 5 分钟保护，但不能证明本次错误就是 IP 封禁，也不能替代东财官方合同。
+
+**决定：**5 分钟弱断连时长没有证据表明过长；按 URL 拆分冷却目前也缺少上游配额或断连后独立成功的证据，因此不改冷却实现。12/04 的 `/stock/get` 与 `/clist/get` 已各自真实尝试一次，`ulist` 与两条资金流参考路线已有完整样本；本数据日不再重复补采。下一数据日由正常采集按现有限流复验，记录逐请求 host、path、attempts 与结果。

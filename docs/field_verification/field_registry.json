@@ -16,7 +16,7 @@
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 684,
+      "matched": 683,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 105,
       "official_contract": 31,
@@ -35,7 +35,7 @@
       "verified_by_empirical_addendum": 420,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 739
+      "verified_by_source_contract": 740
     },
     "updated_at": "2026-12-05"
   },
@@ -16897,15 +16897,14 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "meaning_differs",
         "meaning_incomplete",
         "unit_incomplete"
       ]
@@ -231123,15 +231122,16 @@
       "identity": "东财-ulist239(np/get)::f184",
       "path": "f184",
       "canonical": "f184",
-      "meaning": "换手率%",
+      "meaning": "主力净占比",
       "unit": "%",
-      "section": "",
+      "section": "source contract: 东方财富数据中心个股资金流向页面与 Push2His 日资金流接口 · /api/qt/stock/fflow/daykline/get；data.eastmoney.com/zjlx/{stock}.html#日资金流响应 f57；官方页面资金流图区“主力净比”；Ulist239 np/get 响应 f184 的精确值交叉核验 @ 2026-12-05 页面核验；数据样本日期 2026-12-03、2026-12-04",
       "sections": [
         "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富数据中心个股资金流向页面与 Push2His 日资金流接口 · /api/qt/stock/fflow/daykline/get；data.eastmoney.com/zjlx/{stock}.html#日资金流响应 f57；官方页面资金流图区“主力净比”；Ulist239 np/get 响应 f184 的精确值交叉核验 @ 2026-12-05 页面核验；数据样本日期 2026-12-03、2026-12-04"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -231147,6 +231147,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-eastmoney-ulist239-f184-meaning-correction"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261205-eastmoney-ulist239-f184-meaning-correction"
         ]
       },
       "reference_evidence": [
@@ -231165,6 +231171,35 @@
           "unit": "",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "source contract: 东方财富数据中心个股资金流向页面与 Push2His 日资金流接口 · /api/qt/stock/fflow/daykline/get；data.eastmoney.com/zjlx/{stock}.html#日资金流响应 f57；官方页面资金流图区“主力净比”；Ulist239 np/get 响应 f184 的精确值交叉核验 @ 2026-12-05 页面核验；数据样本日期 2026-12-03、2026-12-04",
+          "canonical": "f184",
+          "meaning": "主力净占比",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-05：20261205-eastmoney-ulist239-f184-meaning-correction",
+          "status": "verified",
+          "adjudication_id": "20261205-eastmoney-ulist239-f184-meaning-correction",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富数据中心个股资金流向页面与 Push2His 日资金流接口",
+            "revision": "2026-12-05 页面核验；数据样本日期 2026-12-03、2026-12-04",
+            "path": "/api/qt/stock/fflow/daykline/get；data.eastmoney.com/zjlx/{stock}.html",
+            "locator": "日资金流响应 f57；官方页面资金流图区“主力净比”；Ulist239 np/get 响应 f184 的精确值交叉核验",
+            "url": "https://data.eastmoney.com/zjlx/600519.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f184",
+              "meaning": "换手率%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "f184",
+              "meaning": "主力净占比",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -231181,7 +231216,56 @@
         "meaning": "换手率%",
         "unit": "%",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261205-eastmoney-ulist239-f184-meaning-correction",
+          "action": "correct_verified_metadata",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_eastmoney_ulist239_f184.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "verified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f184",
+              "meaning": "换手率%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "f184",
+              "meaning": "主力净占比",
+              "unit": "%"
+            }
+          },
+          "rationale": "2026-12-03 与 2026-12-04 的保留期 Ulist239 原始响应共 20 股×2 日；逐股与东方财富官方 Push2His 日资金流接口 /api/qt/stock/fflow/daykline/get 的 f57“主力净比”精确对撞，40/40 完全一致；与 Ulist239 f8（换手率）40/40 不同。完整比较为 520/520 字段值吻合，零反例。官方个股资金流页面将该指标标为“主力净比”。因此修正 Ulist239 f184 的错误释义，不改变字段状态、规范码或单位，也不据此创建跨源映射。逐样本、来源日期和原始证据哈希见 evidence file。",
+          "source_contract": {
+            "authority": "东方财富数据中心个股资金流向页面与 Push2His 日资金流接口",
+            "revision": "2026-12-05 页面核验；数据样本日期 2026-12-03、2026-12-04",
+            "path": "/api/qt/stock/fflow/daykline/get；data.eastmoney.com/zjlx/{stock}.html",
+            "locator": "日资金流响应 f57；官方页面资金流图区“主力净比”；Ulist239 np/get 响应 f184 的精确值交叉核验",
+            "url": "https://data.eastmoney.com/zjlx/600519.html"
+          },
+          "metadata_correction": {
+            "previous": {
+              "canonical": "f184",
+              "meaning": "换手率%",
+              "unit": "%"
+            },
+            "updated": {
+              "canonical": "f184",
+              "meaning": "主力净占比",
+              "unit": "%"
+            },
+            "rationale": "520 个逐样本字段比较零反例；其中 Ulist239 f184 对 Push2His 日资金流 f57 为 40/40 精确吻合，对 Ulist239 f8 换手率为 40/40 不同。"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

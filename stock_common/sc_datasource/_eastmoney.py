@@ -1100,7 +1100,7 @@ def get_eastmoney_minute_fund_flow(code: str) -> List[Dict[str, Any]]:
         "klt": "1",  # 1分钟
         "secid": secid,
         "fields1": "f1,f2,f3,f7",
-        "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+        "fields2": "f51,f52,f53,f54,f55,f56",
         "ut": "b2884a393a59ad64002292a3e90d46a5",
     }
     try:
@@ -1116,7 +1116,7 @@ def get_eastmoney_minute_fund_flow(code: str) -> List[Dict[str, Any]]:
         result = []
         for line in klines:
             parts = line.split(",")
-            if len(parts) >= 11:
+            if len(parts) >= 6:
                 result.append(
                     {
                         "time": parts[0],

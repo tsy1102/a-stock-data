@@ -1702,7 +1702,7 @@ print(q.code, q.price, q.change_pct)
 | **f9** | 市盈率（动态/最新报告期年化） | 倍 | ✅ L1|
 | **f23** | **市净率 PB** | 倍 | ✅ L1 |
 | f62 | 主力净流入额 | 元 | ✅ |
-| f184 | 换手率% | % | ✅ |
+| f184 | 主力净占比（东方财富页面称“主力净比”） | % | ✅ [2026-12-05 释义更正](field_verification/adjudications/20261205_eastmoney_ulist239_f184.md) |
 
 **🔴 重大易错点：f23 = 市净率 PB，不是 PE（V17.0.15 修复的真实 bug）**
 
@@ -2825,12 +2825,12 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 #### 12.8.7 东财 push2 资金流（分钟级）✅
 
 > 接口：`https://push2.eastmoney.com/api/qt/stock/fflow/kline/get`
-> 参数：`klt=1`(分钟) / `klt=101`(日)；fields2=f51/f52/f53/f54/f55/f56/f57
+> 参数：`klt=1`(分钟)；`fields2=f51,f52,f53,f54,f55,f56`。2026-12-04 参考路由实测每条响应为 6 列；日线资金流使用独立的 `/fflow/daykline/get` 路径。
 > 项目函数：`get_eastmoney_minute_fund_flow`
 
 | klines 位置 | 含义 | 单位 | 项目映射 | 状态 |
 |:---:|:---|:---:|:---|:---:|
-| [0] | 时间 | HHMMSS | time | ✅ |
+| [0] | 分钟时间 | `YYYY-MM-DD HH:MM` | time | ✅ |
 | [1] | 主力净流入(≡主力净买入额) | 元 | main_net | ✅ |
 | [2] | 小单净流入 | 元 | small_net | ✅ |
 | [3] | 中单净流入 | 元 | mid_net | ✅ |
@@ -3220,7 +3220,7 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 | 涨跌额 | 涨跌额（元） | push2 f169／ulist f4／腾讯[31]／THS SDK 264648／TDX快照 `change`／fuyao `price_change`／kline `f60` | 东财 A4 作「涨跌」；取「涨跌额」（四源同名且无歧义） | canonical: push2+ulist+腾讯+TDX快照+fuyao｜外部: THS行情 |
 | 成交量 | 成交量（⚠️手/股） | push2 f47／ulist f5／腾讯[6]／腾讯[36]／新浪[8]／THS SDK 13／TDX快照 `volume`／fuyao `volume` | 通达信「成交量」 | canonical: push2+ulist+腾讯+TDX快照+fuyao｜外部: 新浪/THS行情 |
 | 成交额 | 成交额（⚠️元/万元） | push2 f48／ulist f6／腾讯[37][57]／新浪[9]／THS SDK 19／TDX快照 `amount`／ZHB `amount`／开盘啦 `amount`／fuyao `turnover` | 通达信「成交额」 | canonical: push2+ulist+腾讯+TDX快照+ZHB+fuyao｜外部: 新浪/THS行情/开盘啦 |
-| 换手率% | 换手率 | push2 f168／ulist f184／腾讯[38]／THS SDK 1968584／开盘啦 `turnover_pct`／ulist f8| 通达信「换手率%」；东财 A18「换手%」 | canonical: push2+ulist+腾讯｜外部: THS/开盘啦 |
+| 换手率% | 换手率 | push2 f168／ulist f8／腾讯[38]／THS SDK 1968584／开盘啦 `turnover_pct` | 通达信「换手率%」；东财 A18「换手%」 | canonical: push2+ulist+腾讯｜外部: THS/开盘啦 |
 | 振幅% | 振幅 | push2 f171／腾讯[43]／THS SDK 526792／TDX快照 `amplitude_pct`／开盘啦 `amplitude`／push2ex `zf`／fuyao `amplitude`／ulist f7| 同花顺 526792「振幅」（通达信无）；东财 A17「振幅%」 | canonical: push2+腾讯+TDX快照｜外部: THS/开盘啦/push2ex |
 | 量比 | 量比 | push2 f50／腾讯[49]／THS SDK 1771976／开盘啦 `vol_ratio`／ulist f10| 东财 A9「量比」（通达信仅「分价量比」12339） | canonical: push2+腾讯｜外部: THS/开盘啦 |
 | 总市值 | 总市值（亿元） | push2 f116／ulist f20／腾讯[45]／THS SDK 3541450／开盘啦 `total_mv` | 通达信「总市值」；同花顺 806092800 同 | canonical: push2+ulist+腾讯｜外部: THS/开盘啦 |

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 784 条逐源记录。
+> 聚合歧义 188 个 code；聚合定义不完整 116 个 code；疑似合并文本 784 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1510,15 +1510,15 @@
 | 东财-push2(stock/get) · `f183` | f183 | — | — | `verified` |
 | 东财-ulist239(np/get) · `f183` | f183 | — | — | `verified` |
 
-### `f184` — ambiguous
+### `f184` — incomplete
 
-聚合问题：meaning_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_incomplete；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f184` | f184 | 主力净占比 | % | `verified` |
 | 东财-push2(stock/get) · `f184` | f184 | — | — | `verified` |
-| 东财-ulist239(np/get) · `f184` | f184 | 换手率% | % | `verified` |
+| 东财-ulist239(np/get) · `f184` | f184 | 主力净占比 | % | `verified` |
 
 ### `f185` — ambiguous
 

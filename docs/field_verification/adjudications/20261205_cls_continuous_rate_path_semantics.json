@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-05",
+  "evidence_file": "docs/field_verification/adjudications/20261205_cls_continuous_rate_path_evidence.md",
+  "evidence_sha256": "062ee9ad3151c35b2f04bc18456ec7d3fa4d569004849d6a21939be8ba6e1276",
+  "decisions": [
+    {
+      "id": "20261205-cls-ladder-one-board-promotion-rate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.一板.continuous_rate"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_one_board_promotion_rate",
+      "meaning": "CLS 市场情绪连板梯队中，一板组晋级为二板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日二板数除以前日一板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。",
+      "unit": "%",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json → cls_market_emotion.limit_up_board.一板.continuous_rate，项目适配器原样保留 levistock==0.1.8 的 CLS 响应。7 组连续日期合格样本均支持一板晋级率解释；10 个涉及数据日以 CLS 同日收盘文章中的涨停数及梯队统计锚定，逐组计数、比例、raw/meta 哈希和排除范围见证据文件。证据只定案此完整路径的基本角色和百分比单位，不声称官方公布精确计算算法，不建立跨源映射。",
+      "sample": {
+        "scope": "2026-11-16→17、11-17→18、11-18→19、11-24→25、11-25→26、11-26→27、12-03→04 七组连续交易日。10 个涉及数据日由 CLS 同日文章核对；另 18 个路径盘点目录因缺少合格业务日期锚而不用于比例比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 10,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-ladder-two-board-promotion-rate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.二板.continuous_rate"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_two_board_promotion_rate",
+      "meaning": "CLS 市场情绪连板梯队中，二板组晋级为三板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日三板数除以前日二板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。",
+      "unit": "%",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json → cls_market_emotion.limit_up_board.二板.continuous_rate，项目适配器原样保留 levistock==0.1.8 的 CLS 响应。7 组连续日期合格样本均支持二板晋级率解释；10 个涉及数据日以 CLS 同日收盘文章中的涨停数及梯队统计锚定，逐组计数、比例、raw/meta 哈希和排除范围见证据文件。证据只定案此完整路径的基本角色和百分比单位，不声称官方公布精确计算算法，不建立跨源映射。",
+      "sample": {
+        "scope": "2026-11-16→17、11-17→18、11-18→19、11-24→25、11-25→26、11-26→27、12-03→04 七组连续交易日。10 个涉及数据日由 CLS 同日文章核对；另 18 个路径盘点目录因缺少合格业务日期锚而不用于比例比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 10,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-ladder-three-plus-promotion-rate",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.三板.continuous_rate"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_three_plus_promotion_rate",
+      "meaning": "CLS 市场情绪连板梯队中，前一交易日三板及以上梯队晋级至当日高度板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日高度板数除以前日三板及高度板数之和相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。",
+      "unit": "%",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json → cls_market_emotion.limit_up_board.三板.continuous_rate，项目适配器原样保留 levistock==0.1.8 的 CLS 响应。7 组连续日期合格样本均支持三板及以上梯队升级至高度板的比率解释；10 个涉及数据日以 CLS 同日收盘文章中的涨停数及梯队统计锚定，逐组计数、比例、raw/meta 哈希和排除范围见证据文件。证据只定案此完整路径的基本角色和百分比单位，不声称官方公布精确计算算法，不建立跨源映射。",
+      "sample": {
+        "scope": "2026-11-16→17、11-17→18、11-18→19、11-24→25、11-25→26、11-26→27、12-03→04 七组连续交易日。10 个涉及数据日由 CLS 同日文章核对；另 18 个路径盘点目录因缺少合格业务日期锚而不用于比例比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 10,
+        "excluded_count": 18,
+        "stock_count": 0
+      }
+    }
+  ]
+}

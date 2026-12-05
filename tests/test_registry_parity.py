@@ -1567,27 +1567,42 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 60
+    assert len(captured) == 64
+    expected_unregistered_paths = {
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"): [
+            "docs/field_verification/20261204/raw_market_sources.json"
+        ],
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"): [
+            "docs/field_verification/20261204/raw_market_sources.json"
+        ],
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.高度板.continuous_rate",
+        ): [
+            "docs/field_verification/20261127/raw_market_sources.json",
+            "docs/field_verification/20261203/raw_market_sources.json",
+            "docs/field_verification/20261204/raw_market_sources.json",
+        ],
+    }
     unregistered_paths = {
         (row["source"], row["code"])
         for row in captured
         if row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert unregistered_paths == {
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
-    }
-    assert len(captured) - len(unregistered_paths) == 58
+    assert unregistered_paths == set(expected_unregistered_paths)
+    assert len(captured) - len(unregistered_paths) == 61
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
         assert row["status"] == "unverified"
         assert row["canonical"] == row["meaning"] == row["unit"] == ""
+        expected_files = expected_unregistered_paths[(row["source"], row["code"])]
         assert row["capture_evidence"] == [
             {
-                "file": "docs/field_verification/20261204/raw_market_sources.json",
+                "file": file,
                 "path": row["code"],
             }
+            for file in expected_files
         ]
     cls_suspend = next(
         row
@@ -1703,6 +1718,18 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "kpl_up_down.fall_num"),
         ("市场源(market_sources)", "errcode"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.flat_num"),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.一板.continuous_rate",
+        ),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.二板.continuous_rate",
+        ),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.三板.continuous_rate",
+        ),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
         ("开盘啦(kpl_limit_up_detail)", "main_buy"),
@@ -1855,6 +1882,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "SZJS",
         "XDJS",
         "ZTJS",
+        "cls_market_emotion.limit_up_board.一板.continuous_rate",
+        "cls_market_emotion.limit_up_board.二板.continuous_rate",
+        "cls_market_emotion.limit_up_board.三板.continuous_rate",
         "cls_market_emotion.up_down_dis.rise_num",
         "cls_market_emotion.up_down_dis.fall_num",
         "cls_market_emotion.up_down_dis.flat_num",
@@ -2105,6 +2135,10 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "ttag"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.高度板.continuous_rate",
+        ),
     }
     for row in unverified:
         assert row["status"] == "unverified"

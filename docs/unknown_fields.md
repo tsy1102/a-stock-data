@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2937；日常来源路径 2793：unverified 430、candidate 0、conflict 4、disproved 343；历史来源路径 144。
+> 注册字段路径 2941；日常来源路径 2797：unverified 430、candidate 0、conflict 4、disproved 344；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -25,8 +25,8 @@
 | `aggregate_status_scope_unresolved` | 172 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 228 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
-| `runtime_path_unregistered` | 2 | 按注册表原始状态判定代码保留 |
+| `registry_status_only_single_source` | 227 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `runtime_path_unregistered` | 3 | 按注册表原始状态判定代码保留 |
 | `status_missing` | 1 | 缺少可用的历史状态记录 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（4）
@@ -232,11 +232,11 @@ _无记录。_
 | 同花顺-fuyao | `zt_seal_amount_2d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 巨潮(cninfo) | `type` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `amplitude` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.高度板.continuous_rate` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_num` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_num` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `col_11` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `color` | color | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记） |
-| 市场源(market_sources) | `continuous_rate` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `count` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `down_10` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `down_2` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -477,7 +477,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（343）
+## 四、已证伪（默认不重复破解）（344）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -806,6 +806,7 @@ _无记录。_
 | 市场源(market_sources) | `TRADE_MARKET_CODE` | dragon_tiger_today[].TRADE_MARKET_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET_CODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 市场源(market_sources) | `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 市场源(market_sources) | `broken_ratio` | — | 历史未限定叶名，已拆分为两个不同端点的完整路径：kpl_broken_ratio.broken_ratio（RiseFallAnalysis，已定案为涨停破板率）和 kpl_up_down.broken_ratio（MoodNumCount.list.bl，仍待核）。该裸身份不代表任一条路径，已退出默认破解。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `continuous_rate` | — | 旧的未限定叶名身份，保留期路径审计发现它对应 CLS limit_up_board 下四条不同完整路径，无法唯一指向某一梯队字段，故退役该裸路径身份；不表示四条完整路径的数据被证伪。完整路径分别为：cls_market_emotion.limit_up_board.一板.continuous_rate；cls_market_emotion.limit_up_board.二板.continuous_rate；cls_market_emotion.limit_up_board.三板.continuous_rate；cls_market_emotion.limit_up_board.高度板.continuous_rate | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | CLS 连板率歧义裸路径退役审计（2026-12-05） |
 | 市场源(market_sources) | `down_num` | — | 未限定的 down_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.down_num。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-05 CLS 涨跌停与停牌计数路径核验 |
 | 市场源(market_sources) | `dragon_tiger_today` | dragon_tiger_today | 项目采集器保存 Eastmoney 龙虎榜响应记录的列表容器；业务键在其每条记录内，完整路径形式为 dragon_tiger_today[].FIELD。 | — | 采集器输出容器（不是字段路径） | collector_output_container | — |
 | 市场源(market_sources) | `fall_num` | — | 未限定的 fall_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.fall_num 和 kpl_up_down.fall_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::fall_num。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕；2026-12-03 复合市场源涨跌计数路径拆分 |

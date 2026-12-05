@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 769 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 772 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3518,6 +3518,9 @@
 | 市场源(market_sources) | `broken_num` | kpl_rise_fall_broken_board_stock_count | KPL RiseFallAnalysis 市场情绪中“炸板”类别的股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][5]。官方说明支持类别名称和计数角色，但未公开类别筛选阈值。 | `verified` |
 | 市场源(market_sources) | `change_type` | change_type | 盘口异动类型请求代码回显。market_sources.stock_changes_8201 采集单元固定回显字符串 8201，项目代码将其标为“火箭发射”；这是查询类别标记，不是上游逐条行情记录独立返回的业务字段。其他 type 代码未由本次证据确认。 | `verified` |
 | 市场源(market_sources) | `circulation_value` | kpl_sector_circulation_value | 开盘啦精选板块 Type=1 的流通值（流通市值）字段；接口逆向文档将同一响应 row[10] 标为该标签，本项目适配器将此槽位映射至 circulation_value。成分范围、汇总算法、单位及来源数据日期未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.一板.continuous_rate` | cls_market_limit_up_ladder_one_board_promotion_rate | CLS 市场情绪连板梯队中，一板组晋级为二板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日二板数除以前日一板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.三板.continuous_rate` | cls_market_limit_up_ladder_three_plus_promotion_rate | CLS 市场情绪连板梯队中，前一交易日三板及以上梯队晋级至当日高度板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日高度板数除以前日三板及高度板数之和相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.二板.continuous_rate` | cls_market_limit_up_ladder_two_board_promotion_rate | CLS 市场情绪连板梯队中，二板组晋级为三板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日三板数除以前日二板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.fall_num` | cls_market_emotion_fall_stock_count | CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.flat_num` | cls_market_emotion_flat_stock_count | CLS 映射的 market_emotion_cls 响应中，up_down_dis.flat_num 表示的平盘证券家数。该定义确认精确路径的基本字段角色，不确认第三方适配器的官方来源身份、统计证券全集、停牌或 ST 纳入规则、平盘阈值、与 suspend_num 的包含关系或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.rise_num` | cls_market_emotion_rise_stock_count | CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。 | `verified` |

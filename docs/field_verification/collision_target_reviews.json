@@ -17,6 +17,22 @@
         "至少 3 个已确认来源日期、包含留出股票的样本产生可复现的同提供方锚、公式或同义字段候选。",
         "找到精确到来源路径的独立权威定义或数据，并记录可证伪的逐值核验方案。"
       ]
+    },
+    {
+      "field_id": "market_sources.cls_market_emotion.limit_up_board.高度板.continuous_rate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-05",
+      "rationale": "28 个保留期原始目录中该完整 CLS 路径均为占位值 '-'，目前没有可比较的比率值；不再重复运行无区分力的碰撞，保留未验证状态。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/20261205_cls_continuous_rate_path_evidence.md",
+          "sha256": "062ee9ad3151c35b2f04bc18456ec7d3fa4d569004849d6a21939be8ba6e1276"
+        }
+      ],
+      "reopen_when": [
+        "新 raw 样本出现非占位值，且 CLS 业务日期通过官方收盘统计或其他可核验证据锚定。",
+        "官方 CLS 接口契约或上游字段定义明确给出高度板率含义，并能核对到本项目完整原始路径。"
+      ]
     }
   ]
 }

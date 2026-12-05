@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-05",
+  "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+  "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+  "decisions": [
+    {
+      "id": "20261205-cls-market-distribution-up_2-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.up_2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_rise_0_2_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_2；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-up_4-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.up_4"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_rise_2_4_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_4；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-up_6-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.up_6"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_rise_4_6_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_6；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-up_8-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.up_8"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_rise_6_8_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_8；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-up_10-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.up_10"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_10；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-down_2-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.down_2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_fall_0_2_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_2；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-down_4-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.down_4"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_fall_2_4_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_4；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-down_6-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.down_6"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_fall_4_6_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_6；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-down_8-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.down_8"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_fall_6_8_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_8；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261205-cls-market-distribution-down_10-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.down_10"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_10；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+        "comparison_count": 29,
+        "matched_count": 29,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 2,
+        "observation_count": 29,
+        "stock_count": 0
+      }
+    }
+  ]
+}

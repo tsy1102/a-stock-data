@@ -68,3 +68,24 @@
 因此不缩短 5 分钟弱断连冷却，也不合并 Push2、Push2Delay、Push2EX 的本地主机组。修正 `push2 stock/get`、`clist/get`、`slist/get` 采集器：只有 DNS 预检明确失败且 `attempts=0`（HTTP 请求尚未发出）时，才允许另一个未冷却 Push2 主机承接一次请求；DNS 不累计采集器连续失败熔断。已发出请求后的断连、403/429、其他传输错误和本地冷却都不触发跨主机即时回退；其他独立来源仍按各自正常采集顺序继续。AKShare 的[东财限流 FAQ](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)将实时行情、历史 K 线、板块和资金流列为可能共同受 IP 限制的 Push2 路线，并建议限流等待期间不要重复请求；东方财富[法律声明](https://about.eastmoney.com/home/legal)也要求避免给其网站及网络造成不合理或不成比例的负载。两者都没有公布匿名接口的正式速率合同。
 
 不再对 `20261204` 的 `clist` 或其他已实际断连的 Push2 路线重复补采；本次没有新增碰撞样本。
+
+## 2026-12-05 18:37 efinance 冷却跳过路线续采
+
+为回应“不同东财接口此前可用，是否被共享冷却误伤”，先确认上次本地 Push2 冷却约 11:57 已到期，再按固定 20 股样本只续采此前标记为 `provider_cooldown`、没有真正发出请求的 7 条 efinance 路线；未重跑 257 接口全集，也未触碰此前真实断连的 `get_quote_history_single`。目标数据日仍为 `20261204`，所有请求串行通过项目网关。续采前归档已备份至本机 `.tmp/capture_retry/20261204/20261205T1834/`。
+
+| 路线 | 风险主机 | 结果 |
+|:---|:---|:---|
+| `get_history_bill` | `push2his` / Push2 主机组 | 20/20 请求成功 |
+| `get_today_bill` | `push2` / Push2 主机组 | 20/20 请求成功 |
+| `get_base_info` | `push2` / Push2 主机组 | 首只股票的真实请求 `RemoteDisconnected`；其余 19 只在本地冷却中跳过 |
+| `get_deal_detail`、`get_latest_quote`、`get_latest_ndays_quote`、`get_belong_board` | Push2 主机组 | 均在请求前被共享主机组冷却拦截；没有新的 HTTP 响应 |
+
+本轮新增日志有 40 个成功响应、1 个真实远端断连；其余路线状态是本地 `provider_cooldown`，不是 HTTP 封禁响应。没有 403、429 或 HTTP 状态码。`history_bill` 与 `today_bill` 在同一轮各自覆盖 20 只股票，证明冷却到期后两个路径能够恢复；随后 `stock/get` 的单次断连触发 Push2 主机组 5 分钟保护，组内其他路径没有被继续探测。该结果说明接口表现有差异，但不能证明路径间限流配额彼此独立，也不能证明最后一次断连是 IP 封禁。
+
+逐行检查了这两条成功路线的响应日期：`history_bill` 的 20 只股票均返回 100 条日线，末行日期均为 `2026-12-04`；`today_bill` 的 20 只股票均返回 240 条分钟记录，时间范围均为 `2026-12-04 09:31` 至 `15:00`。因此这两组样本的实际业务日确认为目标交易日 `20261204`。它们仍是参考接口探索记录；按运行卡当前规则，不直接混入正式碰撞输入，后续可用于接口字段映射与独立研究。
+
+公开资料仍没有找到东财对这些匿名接口公布的正式数值配额。第三方 AKShare 当前 FAQ 记录了 Push2 行情服务器在短时间请求较多时可能按来源 IP 临时拒绝连接，并建议等待恢复；其接口元数据也将 97 条 Push2 路线归入同一 `eastmoney_push2` 限流分类。这支持把共享风险组用于真实断连后的短暂保护，但不是东财官方限流合同。东方财富[法律声明](https://about.eastmoney.com/home/legal)仅要求避免不合理或不成比例的负载，没有给出数值速率或路径级冷却规则。
+
+结论：**5 分钟冷却时长没有证据表明过长；共享 Push2 风险组会在首个真实断连后暂时跳过同组路径，但这是有外部限流经验支持的保守保护。**保持 `push2`/`push2his` 共组，Push2Delay 与 Push2EX 继续按独立主机组管理；不在同一数据日再次探测该组。当前失败来自单路径首请求断连，而不是冷却到期后仍拒绝所有请求。两批成功响应的业务日已逐行核实，但仍按运行卡保留为参考接口探索样本，不直接进入正式碰撞或定案。
+
+机器可读的逐接口状态仍在 [`20261204/reference_repository_capture_summary.json`](../20261204/reference_repository_capture_summary.json)，完整请求/响应日志在 [`20261204/reference_repository_capture.jsonl.gz`](../20261204/reference_repository_capture.jsonl.gz)。本轮采集后两文件 SHA-256：summary `ECE62201EC54C8A79CE91781B859F749AC8B005E372E03CE4FB10E59002B29DE`；gzip `8A8F08B7D40AF43AAB797BDA7D160435A71CE3106E5762C84172F8672AE796E4`。

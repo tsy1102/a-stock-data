@@ -1567,7 +1567,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 64
+    assert len(captured) == 74
     expected_unregistered_paths = {
         (
             "市场源(market_sources)",
@@ -1584,7 +1584,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["status_resolution"] == "runtime_path_unregistered"
     }
     assert unregistered_paths == set(expected_unregistered_paths)
-    assert len(captured) - len(unregistered_paths) == 63
+    assert len(captured) - len(unregistered_paths) == 73
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
@@ -1710,6 +1710,16 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_2"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_4"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_6"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_8"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_10"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_2"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_4"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_6"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_8"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_10"),
         ("市场源(market_sources)", "kpl_up_down.rise_num"),
         ("市场源(market_sources)", "kpl_up_down.fall_num"),
         ("市场源(market_sources)", "errcode"),
@@ -1799,14 +1809,58 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "path": "cls_market_emotion.up_down_dis.down_num",
         }
     ]
-    market_count_paths = set(market_count_decisions) | {
-        "rise_num",
-        "fall_num",
-        "flat",
-        "flat_num",
-        "cls_market_emotion.up_down_dis.up_num",
-        "cls_market_emotion.up_down_dis.down_num",
+    cls_distribution_canonicals = {
+        "cls_market_emotion.up_down_dis.up_2": "cls_market_emotion_rise_0_2_pct_count",
+        "cls_market_emotion.up_down_dis.up_4": "cls_market_emotion_rise_2_4_pct_count",
+        "cls_market_emotion.up_down_dis.up_6": "cls_market_emotion_rise_4_6_pct_count",
+        "cls_market_emotion.up_down_dis.up_8": "cls_market_emotion_rise_6_8_pct_count",
+        "cls_market_emotion.up_down_dis.up_10": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+        "cls_market_emotion.up_down_dis.down_2": "cls_market_emotion_fall_0_2_pct_count",
+        "cls_market_emotion.up_down_dis.down_4": "cls_market_emotion_fall_2_4_pct_count",
+        "cls_market_emotion.up_down_dis.down_6": "cls_market_emotion_fall_4_6_pct_count",
+        "cls_market_emotion.up_down_dis.down_8": "cls_market_emotion_fall_6_8_pct_count",
+        "cls_market_emotion.up_down_dis.down_10": "cls_market_emotion_fall_8_10_pct_including_limit_count",
     }
+    for code, canonical in cls_distribution_canonicals.items():
+        row = next(
+            item
+            for item in verified
+            if item["source"] == "市场源(market_sources)" and item["code"] == code
+        )
+        assert row["canonical"] == canonical
+        assert row["unit"] == "只"
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["evidence_basis"] == "empirical_source_field_semantics"
+        assert row["status_evidence"]["sample"]["comparison_count"] == 29
+        assert row["status_evidence"]["sample"]["matched_count"] == 29
+        assert row["status_evidence"]["sample"]["counterexample_count"] == 0
+        assert len(row["capture_evidence"]) == 29
+        assert all(item["path"] == code for item in row["capture_evidence"])
+
+        legacy_leaf = code.rsplit(".", 1)[-1]
+        legacy = next(
+            item
+            for item in registry["source_fields"]
+            if item["source"] == "市场源(market_sources)" and item["code"] == legacy_leaf
+        )
+        assert legacy["status"] == "disproved"
+        assert legacy["status_resolution"] == "retired_legacy_path"
+        assert legacy["canonical"] == canonical
+        assert code in legacy["meaning"]
+
+    market_distribution_paths = set(cls_distribution_canonicals)
+    market_count_paths = (
+        set(market_count_decisions)
+        | {
+            "rise_num",
+            "fall_num",
+            "flat",
+            "flat_num",
+            "cls_market_emotion.up_down_dis.up_num",
+            "cls_market_emotion.up_down_dis.down_num",
+        }
+        | market_distribution_paths
+    )
     assert not any(
         isinstance(mapping.get(side), dict)
         and mapping[side].get("source") == "市场源(market_sources)"
@@ -1925,6 +1979,16 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "cls_market_emotion.up_down_dis.suspend_num",
         "cls_market_emotion.up_down_dis.up_num",
         "cls_market_emotion.up_down_dis.down_num",
+        "cls_market_emotion.up_down_dis.up_2",
+        "cls_market_emotion.up_down_dis.up_4",
+        "cls_market_emotion.up_down_dis.up_6",
+        "cls_market_emotion.up_down_dis.up_8",
+        "cls_market_emotion.up_down_dis.up_10",
+        "cls_market_emotion.up_down_dis.down_2",
+        "cls_market_emotion.up_down_dis.down_4",
+        "cls_market_emotion.up_down_dis.down_6",
+        "cls_market_emotion.up_down_dis.down_8",
+        "cls_market_emotion.up_down_dis.down_10",
         "kpl_up_down.rise_num",
         "kpl_up_down.fall_num",
         "speed",

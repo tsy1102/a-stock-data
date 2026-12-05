@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 774 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 784 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3521,11 +3521,21 @@
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.一板.continuous_rate` | cls_market_limit_up_ladder_one_board_promotion_rate | CLS 市场情绪连板梯队中，一板组晋级为二板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日二板数除以前日一板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.三板.continuous_rate` | cls_market_limit_up_ladder_three_plus_promotion_rate | CLS 市场情绪连板梯队中，前一交易日三板及以上梯队晋级至当日高度板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日高度板数除以前日三板及高度板数之和相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.二板.continuous_rate` | cls_market_limit_up_ladder_two_board_promotion_rate | CLS 市场情绪连板梯队中，二板组晋级为三板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日三板数除以前日二板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_10` | cls_market_emotion_fall_8_10_pct_including_limit_count | CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_2` | cls_market_emotion_fall_0_2_pct_count | CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_4` | cls_market_emotion_fall_2_4_pct_count | CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_6` | cls_market_emotion_fall_4_6_pct_count | CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_8` | cls_market_emotion_fall_6_8_pct_count | CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_num` | cls_market_emotion_down_limit_count | CLS 映射 market_emotion_cls 情绪响应报告的跌停证券家数，单位为只。29 个保留期内实际成功的精确路径样本均为非负整数。公开同日统计在多个日期支持该计数角色；2026-12-04 raw 为 62，财联社文章为 60，另三份同日公开统计报 62。统计范围差异保留未决，不推定证券全集或过滤条件。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.fall_num` | cls_market_emotion_fall_stock_count | CLS-mapped market_emotion_cls 响应中下跌证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 down_2、down_4、down_6、down_8、down_10 分档之和；2026-12-02 样本值 1598 与界面新闻列出的当日收市下跌家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、跌幅阈值或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.flat_num` | cls_market_emotion_flat_stock_count | CLS 映射的 market_emotion_cls 响应中，up_down_dis.flat_num 表示的平盘证券家数。该定义确认精确路径的基本字段角色，不确认第三方适配器的官方来源身份、统计证券全集、停牌或 ST 纳入规则、平盘阈值、与 suspend_num 的包含关系或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.rise_num` | cls_market_emotion_rise_stock_count | CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.suspend_num` | cls_market_emotion_suspended_stock_count | CLS 映射的 market_emotion_cls 响应中，up_down_dis.suspend_num 表示停牌证券家数。2026-12-04 日期合格样本为 4，与当日停牌清单的 4 只相符。该结论确认字段的基本计数角色，不确认证券总体、盘中临停是否计入、退市或特殊证券处理规则及接口通用数据日期。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_10` | cls_market_emotion_rise_8_10_pct_including_limit_count | CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_2` | cls_market_emotion_rise_0_2_pct_count | CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_4` | cls_market_emotion_rise_2_4_pct_count | CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_6` | cls_market_emotion_rise_4_6_pct_count | CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_8` | cls_market_emotion_rise_6_8_pct_count | CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_num` | cls_market_emotion_up_limit_count | CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。 | `verified` |
 | 市场源(market_sources) | `col_02` | kpl_sector_strength_value | 开盘啦精选板块强度综合数值；在 kpl_plate_strength 子接口中，原始 row[2] 与解析后的 strength 同值。该指标用于比较板块强度，具体公式与计量单位未公开。 | `verified` |
 | 市场源(market_sources) | `col_03` | change_pct | 板块涨跌幅；在 kpl_plate_strength 子接口中，原始 row[3] 与同记录已登记字段 change_pct 同值。 | `verified` |

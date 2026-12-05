@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 211,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 344,
+      "disproved": 354,
       "empirical_duplicate_alias": 3,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
@@ -23,16 +23,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 308,
+      "registry_status_only_single_source": 298,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 161,
+      "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 548,
-      "verified": 2045,
-      "verified_by_empirical_addendum": 410,
+      "unverified": 538,
+      "verified": 2055,
+      "verified_by_empirical_addendum": 420,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 739
@@ -10289,6 +10289,96 @@
       ]
     },
     {
+      "code": "cls_market_emotion.up_down_dis.down_10",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.down_2",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_fall_0_2_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.down_4",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_fall_2_4_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.down_6",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_fall_4_6_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.down_8",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_fall_6_8_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "cls_market_emotion.up_down_dis.down_num",
       "source": "市场源(market_sources)",
       "sources": [
@@ -10369,6 +10459,96 @@
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
       "canonical": "cls_market_emotion_suspended_stock_count",
       "meaning": "CLS 映射的 market_emotion_cls 响应中，up_down_dis.suspend_num 表示停牌证券家数。2026-12-04 日期合格样本为 4，与当日停牌清单的 4 只相符。该结论确认字段的基本计数角色，不确认证券总体、盘中临停是否计入、退市或特殊证券处理规则及接口通用数据日期。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.up_10",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.up_2",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_rise_0_2_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.up_4",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_rise_2_4_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.up_6",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_rise_4_6_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.up_8",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "canonical": "cls_market_emotion_rise_6_8_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
       "unit": "只",
       "status_raw": "",
       "status": "verified",
@@ -12872,27 +13052,6 @@
       ]
     },
     {
-      "code": "down_10",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "down_1pct_to_5pct",
       "source": "Levistock历史未归属",
       "sources": [
@@ -12914,48 +13073,6 @@
       ]
     },
     {
-      "code": "down_2",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "down_4",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "down_5pct_to_limited",
       "source": "Levistock历史未归属",
       "sources": [
@@ -12969,48 +13086,6 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "down_6",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "down_8",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -38067,27 +38142,6 @@
       ]
     },
     {
-      "code": "up_10",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "up_1pct_to_5pct",
       "source": "Levistock历史未归属",
       "sources": [
@@ -38109,48 +38163,6 @@
       ]
     },
     {
-      "code": "up_2",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "up_4",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "up_5pct_to_limited",
       "source": "Levistock历史未归属",
       "sources": [
@@ -38164,48 +38176,6 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "up_6",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "up_8",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -46627,6 +46597,36 @@
       "市场源(market_sources)"
     ],
     "cls_market_emotion_down_limit_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_rise_0_2_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_rise_2_4_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_rise_4_6_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_rise_6_8_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_rise_8_10_pct_including_limit_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_fall_0_2_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_fall_2_4_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_fall_4_6_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_fall_6_8_pct_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_fall_8_10_pct_including_limit_count": [
       "市场源(market_sources)"
     ]
   },
@@ -284953,22 +284953,31 @@
       "code": "down_10",
       "identity": "市场源(market_sources)::down_10",
       "path": "down_10",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.down_10。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.down_10。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-down_10",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -284984,6 +284993,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "down_10",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 down_10；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.down_10，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -284991,22 +285054,31 @@
       "code": "down_2",
       "identity": "市场源(market_sources)::down_2",
       "path": "down_2",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_fall_0_2_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.down_2。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.down_2。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-down_2",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -285022,6 +285094,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "down_2",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 down_2；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.down_2，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -285029,22 +285155,31 @@
       "code": "down_4",
       "identity": "市场源(market_sources)::down_4",
       "path": "down_4",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_fall_2_4_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.down_4。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.down_4。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-down_4",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -285060,6 +285195,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "down_4",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 down_4；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.down_4，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -285067,22 +285256,31 @@
       "code": "down_6",
       "identity": "市场源(market_sources)::down_6",
       "path": "down_6",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_fall_4_6_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.down_6。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.down_6。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-down_6",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -285098,6 +285296,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "down_6",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 down_6；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.down_6，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -285105,22 +285357,31 @@
       "code": "down_8",
       "identity": "市场源(market_sources)::down_8",
       "path": "down_8",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_fall_6_8_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.down_8。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.down_8。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-down_8",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -285136,6 +285397,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "down_8",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 down_8；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.down_8，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -297027,22 +297342,31 @@
       "code": "up_10",
       "identity": "市场源(market_sources)::up_10",
       "path": "up_10",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.up_10。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.up_10。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-up_10",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -297058,6 +297382,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "up_10",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 up_10；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.up_10，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -297065,22 +297443,31 @@
       "code": "up_2",
       "identity": "市场源(market_sources)::up_2",
       "path": "up_2",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_rise_0_2_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.up_2。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.up_2。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-up_2",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -297096,6 +297483,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "up_2",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 up_2；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.up_2，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -297103,22 +297544,31 @@
       "code": "up_4",
       "identity": "市场源(market_sources)::up_4",
       "path": "up_4",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_rise_2_4_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.up_4。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.up_4。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-up_4",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -297134,6 +297584,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "up_4",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 up_4；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.up_4，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -297141,22 +297645,31 @@
       "code": "up_6",
       "identity": "市场源(market_sources)::up_6",
       "path": "up_6",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_rise_4_6_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.up_6。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.up_6。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-up_6",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -297172,6 +297685,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "up_6",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 up_6；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.up_6，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -297179,22 +297746,31 @@
       "code": "up_8",
       "identity": "市场源(market_sources)::up_8",
       "path": "up_8",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "cls_market_emotion_rise_6_8_pct_count",
+      "meaning": "旧未限定叶路径，已退役；保留期完整响应树未发现裸路径，该叶名只出现在精确路径 cls_market_emotion.up_down_dis.up_8。当前字段身份为 市场源(market_sources)::cls_market_emotion.up_down_dis.up_8。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌幅分布完整路径审计",
+      "sections": [
+        "2026-12-05 CLS 涨跌幅分布完整路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-cls-retire-legacy-up_8",
+        "evidence_basis": "legacy_source_path_retirement",
+        "evidence_file": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -297210,6 +297786,60 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "up_8",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+        "reason": "保留期 31 份 raw_market_sources.json 完整响应树中未发现裸叶路径 up_8；29 个合格 CLS 响应的同名键均只出现在 cls_market_emotion.up_down_dis.up_8，故退役未限定旧身份并链接完整路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md",
+          "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv",
+          "docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "requirements.txt"
+        ],
+        "capture_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "legacy_leaf_path_count": 0,
+        "unique_full_path_observation_count": 29,
+        "structured_evidence": "docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv"
       }
     },
     {
@@ -331982,6 +332612,2446 @@
         }
       ],
       "adjudications": []
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.up_2",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_2",
+      "path": "cls_market_emotion.up_down_dis.up_2",
+      "canonical": "cls_market_emotion_rise_0_2_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-up_2-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_rise_0_2_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-up_2-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_0_2_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_2"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-up_2-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_0_2_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 up_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_2；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.up_4",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_4",
+      "path": "cls_market_emotion.up_down_dis.up_4",
+      "canonical": "cls_market_emotion_rise_2_4_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-up_4-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_rise_2_4_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-up_4-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_2_4_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_4"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-up_4-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_2_4_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 up_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_4；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.up_6",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_6",
+      "path": "cls_market_emotion.up_down_dis.up_6",
+      "canonical": "cls_market_emotion_rise_4_6_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-up_6-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_rise_4_6_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-up_6-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_4_6_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_6"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-up_6-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_4_6_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 up_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_6；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.up_8",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_8",
+      "path": "cls_market_emotion.up_down_dis.up_8",
+      "canonical": "cls_market_emotion_rise_6_8_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-up_8-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_rise_6_8_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-up_8-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_6_8_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_8"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-up_8-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_6_8_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 up_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_8；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.up_10",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_10",
+      "path": "cls_market_emotion.up_down_dis.up_10",
+      "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+      "meaning": "CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-up_10-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+          "meaning": "CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-up_10-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_10"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-up_10-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_rise_8_10_pct_including_limit_count",
+              "meaning": "CLS 映射市场情绪响应中，涨幅 8–10%（包装层标注含涨停）档的证券家数。固定版本 Levistock 0.1.8 将 up_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_10；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.down_2",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_2",
+      "path": "cls_market_emotion.up_down_dis.down_2",
+      "canonical": "cls_market_emotion_fall_0_2_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-down_2-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_fall_0_2_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-down_2-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_0_2_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_2"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-down_2-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_0_2_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_2；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.down_4",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_4",
+      "path": "cls_market_emotion.up_down_dis.down_4",
+      "canonical": "cls_market_emotion_fall_2_4_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-down_4-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_fall_2_4_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-down_4-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_2_4_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_4"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-down_4-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_2_4_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_4；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.down_6",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_6",
+      "path": "cls_market_emotion.up_down_dis.down_6",
+      "canonical": "cls_market_emotion_fall_4_6_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-down_6-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_fall_4_6_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-down_6-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_4_6_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_6"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-down_6-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_4_6_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 4–6%档的证券家数。固定版本 Levistock 0.1.8 将 down_6 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_6；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.down_8",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_8",
+      "path": "cls_market_emotion.up_down_dis.down_8",
+      "canonical": "cls_market_emotion_fall_6_8_pct_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-down_8-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_fall_6_8_pct_count",
+          "meaning": "CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-down_8-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_6_8_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_8"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-down_8-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_6_8_pct_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 6–8%档的证券家数。固定版本 Levistock 0.1.8 将 down_8 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_8；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.down_10",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_10",
+      "path": "cls_market_emotion.up_down_dis.down_10",
+      "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+      "meaning": "CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "sections": [
+        "12.10.2 财联社市场情绪（market_emotion_cls）"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-cls-market-distribution-down_10-count"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+        "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 2,
+          "observation_count": 29,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+          "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+          "meaning": "CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-cls-market-distribution-down_10-count",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261016/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261020/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261021/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261023/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261026/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261028/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261029/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261030/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261102/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261103/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261104/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261105/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261106/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261109/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261110/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261112/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261116/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261117/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261118/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261119/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261124/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261125/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261126/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261201/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261202/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261203/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        },
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_10"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261205-cls-market-distribution-down_10-count",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_distribution_bins.json",
+          "evidence_file": "adjudications/20261205_cls_market_distribution_bins.md",
+          "evidence_sha256": "d06c750b0ae27a023fc1f66bb0432619abdbe8441cd4c217d02b0b6a2d72201a",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_fall_8_10_pct_including_limit_count",
+              "meaning": "CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_10；项目固定依赖 levistock==0.1.8，适配器将 CLS 返回的 up_down_dis 原样透传并为该键给出区间标签。对 29 个日期合格的 CLS 完整响应逐项审计，该路径各出现一次且均为非负整数；同一响应的上涨五档总和 29/29 等于 rise_num、下跌五档总和 29/29 等于 fall_num，上/下最高档分别 29/29 不小于 up_num/down_num。第三方包装层标签仅作为接口字段解释证据，不视为 CLS 官方契约；区间边界、特殊板块阈值、筛选全集和上游身份保持未确认，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个 raw_market_sources 日期目录；其中 29 个响应通过 CLS 样本日期与成功资格审计，另 2 个排除。29 个完整响应逐一核对精确路径、值类型、分档总和及 raw/meta SHA-256；逐日原值见 docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 2,
+            "observation_count": 29,
+            "stock_count": 0
+          }
+        }
+      ]
     }
   ],
   "source_field_addenda": [

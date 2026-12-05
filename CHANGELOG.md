@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.34] - 2026-12-05
+
+### CLS 涨跌幅分布十档字段定案
+- 审计保留期 31 份完整响应树，29 个合格 CLS 响应的十档字段均只出现在 `cls_market_emotion.up_down_dis.<field>`；五档上涨/下跌计数分别 29/29 精确合计 `rise_num`/`fall_num`，最高档分别 29/29 不小于涨停/跌停计数。
+- 退役 10 个未限定裸叶名身份，登记并定案 10 个 CLS 精确路径；定义为包装层标签对应的涨跌幅分档证券家数，单位“只”。保留区间边界、特殊板块阈值、筛选全集及底层官方契约未确认的限制，不新增跨源映射。
+- 未知字段由 428 条降至 418 条，状态冲突仍为 4。证据见[本轮裁决](docs/field_verification/adjudications/20261205_cls_market_distribution_bins.md)、[分布值审计](docs/field_verification/research/20261205_cls_market_distribution_bins_audit.csv)及[完整路径审计](docs/field_verification/research/20261205_cls_market_distribution_path_audit.csv)。
+
 ## [17.8.33] - 2026-12-05
 
 ### CLS `down_num` 来源内语义定案

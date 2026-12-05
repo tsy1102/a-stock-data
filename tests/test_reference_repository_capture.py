@@ -64,6 +64,12 @@ def _fake_reference_requester(stock_codes):
         if interface_id in dynamic_fields:
             return [dynamic_fields[interface_id]]
         code = params.get("code")
+        if interface_id == "eastmoney_stock_realtime_snapshot" and isinstance(code, str):
+            return [
+                {"symbol": item.strip(), "name": f"Name{item.strip()}"}
+                for item in code.split(",")
+                if item.strip()
+            ]
         if interface_id == "stock_basic_info_exchange" and isinstance(code, str):
             codes = [item.strip() for item in code.split(",") if item.strip()]
             return [{"code": item} for item in codes]
@@ -120,7 +126,12 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
     batched_route = next(
         item for item in stock_routes if item["interface_id"] == "stock_basic_info_exchange"
     )
-    per_stock_routes = [item for item in stock_routes if item is not batched_route]
+    batched_snapshot = next(
+        item for item in stock_routes if item["interface_id"] == "eastmoney_stock_realtime_snapshot"
+    )
+    per_stock_routes = [
+        item for item in stock_routes if item is not batched_route and item is not batched_snapshot
+    ]
     assert stock_routes
     assert all(item["planned_request_count"] == 20 for item in per_stock_routes)
     assert all(item["successful_request_count"] == 20 for item in per_stock_routes)
@@ -129,6 +140,11 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
     assert batched_route["planned_request_count"] == 1
     assert batched_route["successful_request_count"] == 1
     assert batched_route["sampled_codes"] == stock_codes
+    assert batched_snapshot["sampling_basis"] == "batched_stock_code_filter"
+    assert batched_snapshot["planned_request_count"] == 1
+    assert batched_snapshot["successful_request_count"] == 1
+    assert batched_snapshot["sampled_codes"] == stock_codes
+    assert batched_snapshot["missing_codes"] == []
     assert all(
         item.get("independent_source_evidence") is False for item in summary["efinance_routes"]
     )
@@ -373,6 +389,50 @@ def test_exchange_stock_basic_info_batches_codes_into_one_adapter_request(tmp_pa
             "stock_basic_info_exchange",
             {"code": ",".join(stock_codes)},
             "exchange",
+        )
+    ]
+
+
+def test_eastmoney_snapshot_batches_codes_and_reports_partial_response_coverage(tmp_path):
+    stock_codes = ["600519", "000001", "920508"]
+    calls = []
+
+    def requester(interface_id, params, source_code):
+        calls.append((interface_id, dict(params), source_code))
+        return [{"symbol": "600519", "instrument_id": "600519.SH"}]
+
+    interface = {
+        "interface_id": "eastmoney_stock_realtime_snapshot",
+        "source_code": "eastmoney",
+        "category": "实时数据",
+        "parameters": [
+            {"name": "code", "required": False, "type": "string/list"},
+            {"name": "filter_st", "required": False, "type": "boolean", "default": True},
+        ],
+    }
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[interface],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+    capture.pool_codes = stock_codes
+
+    summary = capture._capture_interface(interface)
+
+    assert summary["status"] == "partial"
+    assert summary["sampling_basis"] == "batched_stock_code_filter"
+    assert summary["planned_request_count"] == 1
+    assert summary["successful_request_count"] == 1
+    assert summary["sampled_codes"] == ["600519"]
+    assert summary["missing_codes"] == ["000001", "920508"]
+    assert calls == [
+        (
+            "eastmoney_stock_realtime_snapshot",
+            {"code": ",".join(stock_codes), "filter_st": True},
+            "eastmoney",
         )
     ]
 

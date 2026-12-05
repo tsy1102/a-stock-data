@@ -77,10 +77,15 @@ STOCK_CODE_PARAMETER_NAMES: dict[str, str] = {
     "stock_restricted_release_queue_sina": "symbol",
 }
 
-# The exchange adapter downloads complete exchange listings and applies its
-# `code` filter locally. Pass the selected pool as one comma-separated filter
-# so a market snapshot is fetched once instead of once per stock.
-BATCH_STOCK_CODE_INTERFACES = frozenset({"stock_basic_info_exchange"})
+# These interfaces accept a comma-separated stock-code list. Batch the daily
+# pool into one upstream request and derive coverage from returned records.
+BATCH_STOCK_CODE_FIELDS: dict[str, tuple[str, ...]] = {
+    # The exchange adapter downloads complete exchange listings and filters locally.
+    "stock_basic_info_exchange": ("code", "symbol", "instrument_id"),
+    # AxData maps this interface to Eastmoney Push2Delay ulist.np/get (up to 100 codes).
+    "eastmoney_stock_realtime_snapshot": ("symbol", "instrument_id"),
+}
+BATCH_STOCK_CODE_INTERFACES = frozenset(BATCH_STOCK_CODE_FIELDS)
 
 _RATE_LIMIT_MARKERS = (
     "403",
@@ -270,6 +275,25 @@ def _stock_code_parameter_name(interface: Mapping[str, Any]) -> str | None:
     interface_id = str(interface.get("interface_id") or "")
     parameter = STOCK_CODE_PARAMETER_NAMES.get(interface_id)
     return parameter if parameter in schema else None
+
+
+def _returned_batch_stock_codes(
+    interface_id: str,
+    records: list[dict[str, Any]],
+    requested_codes: list[str],
+) -> list[str]:
+    """Return requested codes identifiable in a batch response."""
+    fields = BATCH_STOCK_CODE_FIELDS.get(interface_id, ())
+    requested = set(requested_codes)
+    returned: set[str] = set()
+    for record in records:
+        for field in fields:
+            value = str(record.get(field) or "").strip().upper()
+            if "." in value:
+                value = value.split(".", 1)[0]
+            if re.fullmatch(r"\d{6}", value) and value in requested:
+                returned.add(value)
+    return [code for code in requested_codes if code in returned]
 
 
 def _stock_symbol(code: str) -> str:
@@ -849,6 +873,7 @@ class _DailyReferenceCapture:
         before_requests = sum(self.gateway.request_counts.values())
         statuses: list[str] = []
         sampled_codes: list[str] = []
+        batch_missing_codes: list[str] = []
         missing_parameters: dict[str, int] = Counter()
         for planned_code, params, missing_parameters_for_request, covered_codes in plans:
             missing = ",".join(missing_parameters_for_request)
@@ -875,7 +900,18 @@ class _DailyReferenceCapture:
             event = self._execute_request(interface_id, params, planned_code)
             statuses.append(str(event.get("status") or "failed"))
             if event.get("status") in {"ok", "ok_empty"}:
-                sampled_codes.extend(covered_codes)
+                if interface_id in BATCH_STOCK_CODE_INTERFACES:
+                    matched_codes = _returned_batch_stock_codes(
+                        interface_id,
+                        event.get("records") or [],
+                        covered_codes,
+                    )
+                    sampled_codes.extend(matched_codes)
+                    batch_missing_codes.extend(
+                        code for code in covered_codes if code not in set(matched_codes)
+                    )
+                else:
+                    sampled_codes.extend(covered_codes)
             if (
                 source_code in self.stopped_sources
                 or f"{source_code}:{interface_id}" in self.stopped_interfaces
@@ -895,6 +931,8 @@ class _DailyReferenceCapture:
             status = "blocked_interface"
         else:
             status = "failed"
+        if batch_missing_codes and status == "collected":
+            status = "partial"
         return {
             "interface_id": interface_id,
             "source_code": source_code,
@@ -904,6 +942,7 @@ class _DailyReferenceCapture:
             "status": status,
             "planned_codes": list(self.pool_codes) if has_stock_code or required_dynamic else [],
             "sampled_codes": list(dict.fromkeys(sampled_codes)),
+            "missing_codes": list(dict.fromkeys(batch_missing_codes)),
             "sampling_basis": (
                 "batched_stock_code_filter"
                 if interface_id in BATCH_STOCK_CODE_INTERFACES

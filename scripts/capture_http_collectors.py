@@ -55,6 +55,41 @@ def _provider_cooldown_error(domain: str) -> Dict[str, Any]:
     return error
 
 
+def _alternate_host_not_attempted(domain: str) -> Dict[str, Any]:
+    """Explain why a mirror host was not probed after a non-DNS failure."""
+    return {
+        "kind": "alternate_host_not_attempted",
+        "domain": domain,
+        "attempts": 0,
+    }
+
+
+def _is_dns_preflight_failure(detail: Dict[str, Any]) -> bool:
+    """Only allow host fallback when DNS preflight proves no HTTP request was sent."""
+    if str(detail.get("attempts")) != "0":
+        return False
+    kind = str(detail.get("kind") or "").lower()
+    if kind in {"dns_resolution_failure", "dns_preflight_failure"}:
+        return True
+    if kind not in {"connection_error", "timeout"}:
+        return False
+    diagnostic = " ".join(
+        str(detail.get(key) or "") for key in ("error_type", "message", "error")
+    ).lower()
+    return any(
+        marker in diagnostic
+        for marker in (
+            "dns resolution",
+            "getaddrinfo failed",
+            "name resolution",
+            "failed to resolve",
+            "nameresolutionerror",
+            "gaierror",
+            "temporary failure in name resolution",
+        )
+    )
+
+
 def collect_tencent(pool: list) -> dict:
     """腾讯 qt.gtimg 单股全字段(保存原始 split 数组 + 索引名说明)。"""
     from stock_common import _quick_request
@@ -98,10 +133,9 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
     故此处显式请求全字段, 与主字典登记口径对齐, 采集不遗漏。2026-08-12 实测: push2 半恢复状态——
     连接级风控仍在,首次连接约 50%
     概率 RemoteDisconnected(健康探测单次连接恰好成功)。失败不对同一请求自动重试；
-    DNS/TLS/超时与明确远端断连分开记录。push2delay 与主域是不同本地节奏组；无状态断连
-    和 HTTP 429 均只冷却各自的规范化主机组。Push2 主域/历史/编号别名共组，Push2Delay
-    与 Push2EX 独立，故**优先走 push2delay 镜像域**；主域可在自身未冷却时兜底；
-    两域字段同构(f1-f250)无损失。used_host 记录实际命中域便于排查。
+    DNS/TLS/超时与明确远端断连分开记录。Push2 主域/历史/编号别名共组，Push2Delay
+    与 Push2EX 独立；本采集器优先走 push2delay。仅当 DNS 预检明确失败且 HTTP 请求未发出时，
+    才允许向未冷却的 push2 主域回退一次；断连、限流和本地冷却不跨组探测。
     """
     EM_FULL_FIELDS = deps.em_full_fields
     _request_failure_summary = deps.request_failure_summary
@@ -112,13 +146,10 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         _em_is_banned,
     )  # V17.4.10 修复: _em_is_banned 定义在 sc_network, 未由 stock_common 包 __init__ 重导出
 
-    # 既有样本中 push2delay 比主域更稳定，因此优先 delay；无状态断连和 HTTP 429
-    # 均只冷却各自的规范化主机组。另一主机未冷却时允许逐股回退。
+    # push2delay 是首选路由；仅未发出 HTTP 请求的 DNS 预检失败允许尝试主域一次。
     fields = EM_FULL_FIELDS  # f1-f250 显式全字段(与主字典口径对齐)
     delay_fail_streak = 0
-    primary_fail_streak = 0
     delay_circuit_open = False
-    primary_circuit_open = False
     out: Dict[str, Any] = {"stocks": {}}
     for p in pool:
         c = p["code"]
@@ -151,7 +182,7 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
                 if r is not None:
                     used_host = "push2delay"
                     delay_fail_streak = 0
-                else:
+                elif not _is_dns_preflight_failure(delay_error):
                     delay_fail_streak += 1
                     if _request_is_rate_limited(delay_error) or delay_fail_streak >= 3:
                         delay_circuit_open = True
@@ -174,53 +205,39 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
                 "domain": delay_domain,
                 "attempts": 0,
             }
-        # 只有在未触发封禁/失败熔断的域上才走备用请求; 每个股票、每个域最多一次。
         if r is None:
-            primary_banned = primary_circuit_open or _em_is_banned(primary_domain)
-            if not primary_banned:
-                try:
-                    r = _quick_request(
-                        "https://push2.eastmoney.com/api/qt/stock/get",
-                        params={
-                            "secid": secid,
-                            "fltt": "2",
-                            "invt": "2",
-                            "fields": fields,
-                            "ut": "fa5fd1943c7b386f172d6893dbfba10b",
-                        },
-                        headers={"Referer": "https://quote.eastmoney.com/"},
-                        timeout=10,
-                        max_retries=1,
-                        error_out=primary_error,
-                    )
-                    if r is not None:
-                        used_host = "push2"
-                        primary_fail_streak = 0
-                    else:
-                        primary_fail_streak += 1
-                        if _request_is_rate_limited(primary_error) or primary_fail_streak >= 3:
-                            primary_circuit_open = True
-                except Exception as exc:
-                    primary_fail_streak += 1
-                    r = None
-                    primary_error = {
-                        "kind": "request_exception",
-                        "domain": primary_domain,
-                        "error_type": type(exc).__name__,
-                        "message": str(exc).split("?", 1)[0][:160],
-                    }
-                    if primary_fail_streak >= 3:
-                        primary_circuit_open = True
+            if _is_dns_preflight_failure(delay_error):
+                if _em_is_banned(primary_domain):
+                    primary_error = _provider_cooldown_error(primary_domain)
+                else:
+                    try:
+                        r = _quick_request(
+                            "https://push2.eastmoney.com/api/qt/stock/get",
+                            params={
+                                "secid": secid,
+                                "fltt": "2",
+                                "invt": "2",
+                                "fields": fields,
+                                "ut": "fa5fd1943c7b386f172d6893dbfba10b",
+                            },
+                            headers={"Referer": "https://quote.eastmoney.com/"},
+                            timeout=10,
+                            max_retries=1,
+                            error_out=primary_error,
+                        )
+                        if r is not None:
+                            used_host = "push2"
+                    except Exception as exc:
+                        r = None
+                        primary_error = {
+                            "kind": "request_exception",
+                            "domain": primary_domain,
+                            "attempts": 1,
+                            "error_type": type(exc).__name__,
+                            "message": str(exc).split("?", 1)[0][:160],
+                        }
             else:
-                primary_error = (
-                    _provider_cooldown_error(primary_domain)
-                    if _em_is_banned(primary_domain)
-                    else {
-                        "kind": "suppressed_after_failures",
-                        "domain": primary_domain,
-                        "attempts": 0,
-                    }
-                )
+                primary_error = _alternate_host_not_attempted(primary_domain)
         if r is None:
             out["stocks"][c] = {
                 "__error__": (
@@ -470,9 +487,8 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     走 push2delay 镜像域 clist/get(东财板块榜, 与 push2 主域内容一致、延迟 15min 无影响),
     覆盖 行业(m:90 t:2)/概念(t:3)/地域(t:1) 三类, 按 §12.8.6 登记字段全集抓取原始 f 字段
     (排名 + 今日/5日/10日 资金流)。
-    A1: 复用 stock_common._quick_request(分域限流); **主域优先 push2delay**。断连和 HTTP 429
-    均按规范化主机组冷却：Push2 主域别名共组，Push2Delay 与 Push2EX 独立；
-    push2 主域未冷却时可作为备用。
+    A1: 复用 stock_common._quick_request(分域限流); **优先走 push2delay**。仅 DNS 预检明确失败
+    且未发出 HTTP 请求时，允许向未冷却的 push2 主域回退一次；断连、限流和本地冷却不跨组探测。
     """
     _request_failure_summary = deps.request_failure_summary
     _request_is_rate_limited = deps.request_is_rate_limited
@@ -488,8 +504,8 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     )
     TYPES = [("industry", "m:90+t:2"), ("concept", "m:90+t:3"), ("area", "m:90+t:1")]
     out: Dict[str, Any] = {"records": [], "by_type": {}}
-    domain_blocked = {"push2delay.eastmoney.com": False, "push2.eastmoney.com": False}
-    domain_failures = {"push2delay.eastmoney.com": 0, "push2.eastmoney.com": 0}
+    domain_blocked = {"push2delay.eastmoney.com": False}
+    domain_failures = {"push2delay.eastmoney.com": 0}
     domain_errors: Dict[str, Dict[str, Any]] = {}
     for label, fs in TYPES:
         # V17.2.13 稳健分页: 以服务端 data.total 为权威总数驱动翻页, 避免「单页未满即误判末页」
@@ -533,41 +549,31 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
                         error_out=delay_error,
                     )
                     if r is None:
-                        domain_failures[delay_domain] += 1
-                        domain_errors[delay_domain] = dict(delay_error)
-                        if (
-                            _request_is_rate_limited(delay_error)
-                            or domain_failures[delay_domain] >= 3
-                        ):
-                            domain_blocked[delay_domain] = True
+                        if not _is_dns_preflight_failure(delay_error):
+                            domain_failures[delay_domain] += 1
+                            domain_errors[delay_domain] = dict(delay_error)
+                            if (
+                                _request_is_rate_limited(delay_error)
+                                or domain_failures[delay_domain] >= 3
+                            ):
+                                domain_blocked[delay_domain] = True
                     else:
                         domain_failures[delay_domain] = 0
                 if r is None:
-                    if domain_blocked[primary_domain]:
-                        primary_error = dict(domain_errors.get(primary_domain) or {})
-                        primary_error.update({"domain": primary_domain, "attempts": 0})
-                        primary_error.setdefault("kind", "suppressed_after_failures")
-                    elif _em_is_banned(primary_domain):
-                        primary_error = _provider_cooldown_error(primary_domain)
-                    else:
-                        r = _quick_request(
-                            "https://push2.eastmoney.com/api/qt/clist/get",
-                            params=params,
-                            headers=hdr,
-                            timeout=10,
-                            max_retries=1,
-                            error_out=primary_error,
-                        )
-                        if r is None:
-                            domain_failures[primary_domain] += 1
-                            domain_errors[primary_domain] = dict(primary_error)
-                            if (
-                                _request_is_rate_limited(primary_error)
-                                or domain_failures[primary_domain] >= 3
-                            ):
-                                domain_blocked[primary_domain] = True
+                    if _is_dns_preflight_failure(delay_error):
+                        if _em_is_banned(primary_domain):
+                            primary_error = _provider_cooldown_error(primary_domain)
                         else:
-                            domain_failures[primary_domain] = 0
+                            r = _quick_request(
+                                "https://push2.eastmoney.com/api/qt/clist/get",
+                                params=params,
+                                headers=hdr,
+                                timeout=10,
+                                max_retries=1,
+                                error_out=primary_error,
+                            )
+                    else:
+                        primary_error = _alternate_host_not_attempted(primary_domain)
                 if r is None:
                     out["by_type"][label] = {
                         "__error__": (
@@ -604,8 +610,8 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
         if all_recs:
             out["by_type"][label] = {"n": len(all_recs), "total": total}
         else:
-            # 请求成功但 0 条(板块榜恒有数据)→ 空载荷异常(多见于 push2 主域 IP 封禁
-            # 返回空成功响应), 显式标错以免 assess_result 误判 ok(公理 A8 禁止静默迁就)。
+            # 请求成功但 0 条(板块榜恒有数据)→ 空载荷异常, 显式标错以免 assess_result
+            # 误判 ok(公理 A8 禁止静默迁就)。
             # 下列失败分支(line 484/504)已置 __error__ 的, 此处不覆盖。
             _prev = out["by_type"].get(label, {})
             if "__error__" not in _prev:
@@ -626,7 +632,7 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
     f141=龙头股东财 secid 市场前缀（与 f140 配套）。
     → 与 §12.8.5「个股所属板块/概念归属」语义完全吻合(逐股返回其归属板块列表)。
     此前字典 §12.8.5 误记为「裸 spt=3 返回全局混合板块列表」, 经本次实测更正(裸 spt=3 → rc:102)。
-    A1: 复用 _quick_request(分域限流); **主域优先 push2delay**(单独分组节流, 仍共享东财全局节流), 失败回退 push2 主域; 周六休市不影响(东财 7×24 快照)。
+    A1: 复用 _quick_request(分域限流); **优先走 push2delay**(单独分组节流, 仍共享东财全局节流)。仅 DNS 预检明确失败且 HTTP 未发出时，允许未冷却的 push2 主域回退一次；断连、限流和本地冷却不跨组探测。周六休市不影响(东财 7×24 快照)。
     逐股请求(20 股), 单股失败记 __error__ 不中断(A8 禁止静默迁就)。
     """
     _request_failure_summary = deps.request_failure_summary
@@ -637,8 +643,8 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
 
     FIELDS = "f12,f14,f3,f128,f140,f141"  # 板块代码/名/涨跌幅/龙头名/代码/市场前缀
     out: Dict[str, Any] = {"stocks": {}}
-    domain_blocked = {"push2delay.eastmoney.com": False, "push2.eastmoney.com": False}
-    domain_failures = {"push2delay.eastmoney.com": 0, "push2.eastmoney.com": 0}
+    domain_blocked = {"push2delay.eastmoney.com": False}
+    domain_failures = {"push2delay.eastmoney.com": 0}
     domain_errors: Dict[str, Dict[str, Any]] = {}
     for p in pool:
         c = p["code"]
@@ -678,38 +684,31 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
                     error_out=delay_error,
                 )
                 if r is None:
-                    domain_failures[delay_domain] += 1
-                    domain_errors[delay_domain] = dict(delay_error)
-                    if _request_is_rate_limited(delay_error) or domain_failures[delay_domain] >= 3:
-                        domain_blocked[delay_domain] = True
+                    if not _is_dns_preflight_failure(delay_error):
+                        domain_failures[delay_domain] += 1
+                        domain_errors[delay_domain] = dict(delay_error)
+                        if (
+                            _request_is_rate_limited(delay_error)
+                            or domain_failures[delay_domain] >= 3
+                        ):
+                            domain_blocked[delay_domain] = True
                 else:
                     domain_failures[delay_domain] = 0
             if r is None:
-                if domain_blocked[primary_domain]:
-                    primary_error = dict(domain_errors.get(primary_domain) or {})
-                    primary_error.update({"domain": primary_domain, "attempts": 0})
-                    primary_error.setdefault("kind", "suppressed_after_failures")
-                elif _em_is_banned(primary_domain):
-                    primary_error = _provider_cooldown_error(primary_domain)
-                else:
-                    r = _quick_request(
-                        "https://push2.eastmoney.com/api/qt/slist/get",
-                        params=params,
-                        headers=hdr,
-                        timeout=10,
-                        max_retries=1,
-                        error_out=primary_error,
-                    )
-                    if r is None:
-                        domain_failures[primary_domain] += 1
-                        domain_errors[primary_domain] = dict(primary_error)
-                        if (
-                            _request_is_rate_limited(primary_error)
-                            or domain_failures[primary_domain] >= 3
-                        ):
-                            domain_blocked[primary_domain] = True
+                if _is_dns_preflight_failure(delay_error):
+                    if _em_is_banned(primary_domain):
+                        primary_error = _provider_cooldown_error(primary_domain)
                     else:
-                        domain_failures[primary_domain] = 0
+                        r = _quick_request(
+                            "https://push2.eastmoney.com/api/qt/slist/get",
+                            params=params,
+                            headers=hdr,
+                            timeout=10,
+                            max_retries=1,
+                            error_out=primary_error,
+                        )
+                else:
+                    primary_error = _alternate_host_not_attempted(primary_domain)
             if r is None:
                 out["stocks"][c] = {
                     "__error__": (

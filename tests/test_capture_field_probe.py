@@ -1478,7 +1478,7 @@ def test_push2_failures_include_domain_and_use_single_attempt(monkeypatch):
     result = capture_probe.collect_push2([{"code": "600000"}])
 
     error = result["stocks"]["600000"]["__error__"]
-    assert len(calls) == 2
+    assert len(calls) == 1
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
     assert "push2delay.eastmoney.com" in error
     assert "push2.eastmoney.com" in error
@@ -1491,7 +1491,7 @@ def test_rate_limit_detection_accepts_string_http_status():
     assert not capture_probe._request_is_rate_limited({"status_code": "503"})
 
 
-def test_push2_delay_cooldown_allows_primary_host_fallback(monkeypatch):
+def test_push2_delay_cooldown_does_not_probe_primary_host(monkeypatch):
     calls = []
     cooled_hosts = {"push2delay.eastmoney.com"}
 
@@ -1507,29 +1507,92 @@ def test_push2_delay_cooldown_allows_primary_host_fallback(monkeypatch):
 
     delay_calls = [call for call in calls if "push2delay.eastmoney.com" in call[0]]
     primary_calls = [call for call in calls if "push2.eastmoney.com" in call[0]]
-    assert len(delay_calls) == 0
-    assert len(primary_calls) == 2
-    assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
-    assert result["stocks"]["600000"]["host"] == "push2"
-    assert result["stocks"]["000001"]["host"] == "push2"
+    assert delay_calls == []
+    assert primary_calls == []
+    assert calls == []
+    assert all("__error__" in result["stocks"][code] for code in ("600000", "000001"))
 
 
-def test_clist_failure_reports_both_domains(monkeypatch):
+@pytest.mark.parametrize(
+    ("collector", "pool", "expected_pairs"),
+    [
+        ("push2", [{"code": f"60000{i}"} for i in range(4)], 4),
+        ("clist", [], 3),
+        ("slist", [{"code": f"60000{i}"} for i in range(4)], 4),
+    ],
+)
+def test_dns_preflight_failure_allows_one_uncooled_alternate_host_request(
+    monkeypatch, collector, pool, expected_pairs
+):
     calls = []
 
     def fake_request(url, **kwargs):
         calls.append((url, kwargs))
-        kwargs["error_out"].update(
-            {"kind": "http_403", "domain": url.split("/")[2], "status_code": 403}
+        host = url.split("/")[2]
+        if host == "push2delay.eastmoney.com":
+            kwargs["error_out"].update(
+                {
+                    "kind": "connection_error",
+                    "domain": host,
+                    "attempts": 0,
+                    "error_type": "DNSResolutionError",
+                    "message": f"DNS resolution failed for {host}",
+                }
+            )
+            return None
+        return SimpleNamespace(
+            json=lambda: {
+                "data": {
+                    "f1": "1",
+                    "f12": "600000",
+                    "total": 0,
+                    "diff": [],
+                }
+            }
         )
-        return None
 
     monkeypatch.setattr(stock_common, "_quick_request", fake_request)
     monkeypatch.setattr(sc_network, "_em_is_banned", lambda _domain: False)
 
+    if collector == "push2":
+        capture_probe.collect_push2(pool)
+    elif collector == "clist":
+        capture_probe.collect_clist(pool)
+    else:
+        capture_probe.collect_slist(pool)
+
+    assert len(calls) == expected_pairs * 2
+    for index in range(expected_pairs):
+        assert "push2delay.eastmoney.com" in calls[index * 2][0]
+        assert "push2.eastmoney.com" in calls[index * 2 + 1][0]
+    assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
+
+
+def test_clist_disconnect_does_not_immediately_probe_primary_host(monkeypatch):
+    calls = []
+    cooled_hosts = set()
+
+    def fake_request(url, **kwargs):
+        calls.append((url, kwargs))
+        kwargs["error_out"].update(
+            {
+                "kind": "provider_cooldown",
+                "domain": url.split("/")[2],
+                "error_type": "RemoteDisconnected",
+                "message": "Remote end closed connection without response",
+                "attempts": 1,
+            }
+        )
+        cooled_hosts.add(url.split("/")[2])
+        return None
+
+    monkeypatch.setattr(stock_common, "_quick_request", fake_request)
+    monkeypatch.setattr(sc_network, "_em_is_banned", lambda domain: domain in cooled_hosts)
+
     result = capture_probe.collect_clist([])
 
-    assert len(calls) == 2
+    assert len(calls) == 1
+    assert "push2delay.eastmoney.com" in calls[0][0]
     requested_fields = calls[0][1]["params"]["fields"].split(",")
     assert {"f257", "f258", "f259"}.issubset(requested_fields)
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
@@ -1537,7 +1600,8 @@ def test_clist_failure_reports_both_domains(monkeypatch):
         error = result["by_type"][label]["__error__"]
         assert "push2delay.eastmoney.com" in error
         assert "push2.eastmoney.com" in error
-        assert "status=403" in error
+        assert "alternate_host_not_attempted" in error
+    assert "RemoteDisconnected" in result["by_type"]["industry"]["__error__"]
 
 
 def test_slist_preserves_transport_details_and_stops_after_ban(monkeypatch):
@@ -1555,7 +1619,7 @@ def test_slist_preserves_transport_details_and_stops_after_ban(monkeypatch):
 
     result = capture_probe.collect_slist([{"code": "600000"}, {"code": "000001"}])
 
-    assert len(calls) == 2
+    assert len(calls) == 1
     requested_fields = calls[0][1]["params"]["fields"].split(",")
     assert "f141" in requested_fields
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
@@ -1564,6 +1628,7 @@ def test_slist_preserves_transport_details_and_stops_after_ban(monkeypatch):
         assert "push2delay.eastmoney.com" in error
         assert "push2.eastmoney.com" in error
         assert "status=403" in error
+        assert "alternate_host_not_attempted" in error
 
 
 def test_slist_requests_and_preserves_leader_market_prefix(monkeypatch):

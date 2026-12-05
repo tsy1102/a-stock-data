@@ -56,3 +56,15 @@
 - 所以不缩短 5 分钟弱断连保护、不按 URL 路径拆组，也不再对 2026-12-04 同一数据日做东财补采：已经有冷却后首请求复验仍失败的证据；本地保护现已过期，再请求只会增加重复负载。下一交易日由正常采集作首个复验；若首请求仍断连，仅暂停该组并让独立组继续。
 
 本轮用 `scripts/run_tests.ps1` 定向执行 403、429、弱断连隔离用例：6 项通过，未修改冷却实现或限速数值。
+
+## 2026-12-05 11:52 clist 补采与即时镜像回退复核
+
+用户指出 Push2Delay 的不同接口过去有成功记录，要求重新判断冷却范围，并考虑单独补采。核对持久状态后，Push2Delay 与主 Push2 的旧冷却都已自然到期；此前 04:42 的 `clist` 三类请求均为 `attempts=0`，没有实际请求。于是只对原数据日 `20261204` 单独运行一次 `--only clist`，请求节奏仍由现有全局/主机组限流器控制。
+
+本次首个 `industry` 请求先访问 `push2delay.eastmoney.com/api/qt/clist/get`，收到无 HTTP 状态的 `RemoteDisconnected`；采集器随后立即向 `push2.eastmoney.com` 发出同路径回退请求，也收到 `RemoteDisconnected`。两个主机组各产生一次新的 5 分钟弱断连冷却；`concept`、`area` 后续请求在本地被跳过。共发出 2 次 HTTP 请求、成功记录为 0；没有 403/429，不能据此确认 IP 封禁。逐请求和哈希证据见[机器可读记录](../20261204/eastmoney_cooldown_20261204/20261205_push2delay_clist_retry.json)。失败补采没有提供可用字段样本，正式 `raw_clist.json` 与 `meta.json` 已恢复到补采前 SHA-256。
+
+这次复验显示，5 分钟冷却到期后首个请求确实被放行；影响采集安全的额外请求来自采集器在真实断连后立即切换另一镜像主机。原 `error_diagnostics` 按三个分类路径归组，首类只展示 Push2Delay 主机，未反映同一错误串中的第二次主机请求；本次独立记录保留了两次实际请求数。此前 `ulist239` 与 `slist` 的成功、其他 Push2 路径的失败，说明接口表现可以不同，但不证明同一故障请求后立即切换主机是安全的。
+
+因此不缩短 5 分钟弱断连冷却，也不合并 Push2、Push2Delay、Push2EX 的本地主机组。修正 `push2 stock/get`、`clist/get`、`slist/get` 采集器：只有 DNS 预检明确失败且 `attempts=0`（HTTP 请求尚未发出）时，才允许另一个未冷却 Push2 主机承接一次请求；DNS 不累计采集器连续失败熔断。已发出请求后的断连、403/429、其他传输错误和本地冷却都不触发跨主机即时回退；其他独立来源仍按各自正常采集顺序继续。AKShare 的[东财限流 FAQ](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)将实时行情、历史 K 线、板块和资金流列为可能共同受 IP 限制的 Push2 路线，并建议限流等待期间不要重复请求；东方财富[法律声明](https://about.eastmoney.com/home/legal)也要求避免给其网站及网络造成不合理或不成比例的负载。两者都没有公布匿名接口的正式速率合同。
+
+不再对 `20261204` 的 `clist` 或其他已实际断连的 Push2 路线重复补采；本次没有新增碰撞样本。

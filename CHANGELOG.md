@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.30] - 2026-12-05
+
+### 东财 Push2 镜像请求边界
+- `push2 stock/get`、`clist/get`、`slist/get` 仅在 DNS 预检明确失败且 HTTP 未发出时，允许向另一个未冷却主机回退一次；DNS 不累计采集器连续失败熔断。远端断连、403/429、其他传输错误和本地冷却不触发跨组回退。保留各组现有限流与冷却。
+- 12 月 5 日 `clist` 定向补采在冷却自然到期后分别向 Push2Delay 与 Push2 主域发出一次请求，均无 HTTP 响应并断连；正式 raw/meta 已恢复，失败与请求数保存在[证据记录](docs/field_verification/20261204/eastmoney_cooldown_20261204/20261205_push2delay_clist_retry.json)。
+- 详见[冷却复核](docs/field_verification/research/20261205_eastmoney_cooldown_resume_probe.md)。
+
 ## [17.8.29] - 2026-12-05
 
 ### CLS `suspend_num` 停牌家数定案

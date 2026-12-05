@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "data_date": "2026-12-04",
+  "capture_date": "2026-12-05",
+  "attempted_at": "2026-12-05T11:52:32+08:00",
+  "mode": "manual_single_source_supplement",
+  "source": "clist",
+  "route": "https://push2delay.eastmoney.com/api/qt/clist/get",
+  "planned_categories": [
+    "industry",
+    "concept",
+    "area"
+  ],
+  "outbound_requests": {
+    "push2delay.eastmoney.com": 1,
+    "push2.eastmoney.com": 1,
+    "total": 2
+  },
+  "successful_records": 0,
+  "category_results": {
+    "industry": "two host requests received RemoteDisconnected",
+    "concept": "suppressed before request",
+    "area": "suppressed before request"
+  },
+  "failure": [
+    {
+      "host": "push2delay.eastmoney.com",
+      "classification": "peer_disconnect",
+      "exception": "RemoteDisconnected",
+      "http_status": null
+    },
+    {
+      "host": "push2.eastmoney.com",
+      "classification": "peer_disconnect",
+      "exception": "RemoteDisconnected",
+      "http_status": null
+    }
+  ],
+  "cooldown_before_attempt": "Both endpoint-group cooldown entries had expired.",
+  "cooldown_after_attempt": "A separate five-minute remote_disconnect cooldown was opened for push2delay.eastmoney.com and push2.eastmoney.com.",
+  "interpretation": "The first industry request was issued to Push2Delay and immediately failed without an HTTP response; the collector then issued an immediate mirror request to Push2, which also disconnected. The remaining two clist categories were locally suppressed. This is not evidence of an HTTP 403/429 or a confirmed IP ban. Capture diagnostics group failed output paths and undercounted the two outbound host requests.",
+  "raw_meta_sha256": {
+    "raw_before": "D55ABD0B0008D405A4989317A1D027D4C06E35DDF5D43572A4BFB44C3C09817C",
+    "raw_failed_attempt": "EF1B92140BEB68C1BD18ADB287D8A6CC7B4673A468AD23F9F30A9A4238B89D33",
+    "meta_before": "D296BBB3704D03AF835EF46F5F24C9B7AC5F76376341AB490740BBFECF298B0D",
+    "meta_failed_attempt": "EE203062F655CEA5C972E165B93F1C77588A3ABB077F3E21CE14AC842723BA15"
+  },
+  "canonical_raw_meta_restored": true,
+  "next_action": "Do not retry clist for data_date 2026-12-04. On future runs, allow one alternate-host request only when DNS preflight explicitly failed with attempts=0 and the alternate host is not cooling; never fall back after a request-level disconnect, HTTP throttle, other transport error, or active local cooldown."
+}

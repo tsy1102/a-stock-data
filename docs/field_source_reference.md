@@ -5633,9 +5633,9 @@ E 表 TradeTick 模型的原始数量属性完整路径为 `TradeTick.volume`；
 | market_id | 市场ID | - |
 | code | 代码 | - |
 | trading_date | 交易日 | - |
-| mode_or_selector_raw | 模式/选择器原始值 | - |
-| start_raw | 起始原始值 | - |
-| limit_or_count_raw | 限制/数量原始值 | - |
+| mode_or_selector_raw | 模式/选择器原始值 | ELTDX v3.3.2 AuctionSeries 客户端契约；具体枚举值含义未定义。 |
+| start_raw | 起始参数原始值 | ELTDX v3.3.2 AuctionSeries 客户端契约；单位、范围及参数细节未定义。 |
+| limit_or_count_raw | 数量参数原始值 | ELTDX v3.3.2 AuctionSeries 客户端契约；单位及返回数量边界未定义。 |
 | points | 竞价点列表 | - |
 | raw_payload | 原始负载 | - |
 | AuctionPoint.index | 竞价点序号 | - |

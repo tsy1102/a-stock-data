@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.41] - 2026-12-06
+
+### ELTDX 集合竞价请求元数据契约核验
+- 按固定版 ELTDX v3.3.2 `AuctionSeries` 返回模型契约核验 `mode_or_selector_raw`、`start_raw`、`limit_or_count_raw`；枚举、单位和未公开的参数边界保持未定义，不声称日常 raw 已采集这些字段，不建立跨源映射。
+- 主字典日常未验证字段由 411 降至 408，状态冲突仍为 4；全保留期碰撞没有产生新的可审定数值候选。详见[第 62 轮研究记录](docs/field_verification/research/20261206_unknown_field_rotation_round62.md)和[来源契约裁决](docs/field_verification/adjudications/20261206_eltdx_auction_request_metadata_source_contract.json)。
+
 ## [17.8.40] - 2026-12-06
 
 ### 东方财富 clist 板块路由字段定案

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 788 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 791 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3113,8 +3113,10 @@
 | TDX-eltdx(适配层) | `limit_ladder.seal_to_amount_ratio` | limit_ladder.seal_to_amount_ratio | 当前买一金额相对当日成交额的倍数；只有已封板时才按封单成交额比解释 | `verified` |
 | TDX-eltdx(适配层) | `limit_ladder.seal_to_float_ratio` | limit_ladder.seal_to_float_ratio | 当前买一金额占自由流通市值 Z 的比例；Z 为自由流通口径，只有已封板时才按封流比解释 | `verified` |
 | TDX-eltdx(适配层) | `limit_ladder.year_limit_up_days` | limit_ladder.year_limit_up_days | 截至统计文件日期记录的当年累计涨停天数；统计文件日期落后目标日时不包含目标日新增结果 | `verified` |
+| TDX-eltdx(适配层) | `limit_or_count_raw` | limit_or_count_raw | ELTDX v3.3.2 AuctionSeries 客户端返回对象中的数量参数原始值。官方字段表只确认其为数量参数，真实返回样例值为 500；该值是请求参数还是服务端返回数量上限、以及具体单位均未进一步定义。 | `verified` |
 | TDX-eltdx(适配层) | `limit_up_count` | limit_up_count | Helper 返回的目标交易日内，本次请求股票池中已封涨停且关联该题材的股票数；不含仅触板股票，也不是全市场计数。 | `verified` |
 | TDX-eltdx(适配层) | `locked_amount` | locked_amount | 买一档挂单金额；按 bid1 × bid_vol1 × 100 计算，不等同涨停总封单金额 | `verified` |
+| TDX-eltdx(适配层) | `mode_or_selector_raw` | mode_or_selector_raw | ELTDX v3.3.2 AuctionSeries 客户端返回对象中的模式/选择器原始参数。官方字段表仅定义其参数角色，真实返回样例值为 3；具体模式枚举及其业务含义未定义。 | `verified` |
 | TDX-eltdx(适配层) | `name` | name | 实时排行行的证券名称；ELTDX RealtimeRank helper 按同一行 full_code 从证券代码表补入，序列化路径为 global_helpers.realtime_rank.rows[].name | `verified` |
 | TDX-eltdx(适配层) | `neg_price_raw` | neg_price_raw | 0x054b CategoryQuoteRecord 中的负现价口径原始值。上游只标注其原始字段角色，未给出转换公式；不能将原值直接当作已解出的现价或负现价。 | `verified` |
 | TDX-eltdx(适配层) | `open_amount_raw` | open_amount_raw | 分类行情开盘金额原始值；编码转换方式与金额单位未公开 | `verified` |
@@ -3150,6 +3152,7 @@
 | TDX-eltdx(适配层) | `shortline.year_limit_up_days` | shortline.year_limit_up_days | 截至统计文件日期记录的当年累计涨停天数；统计文件日期落后目标日时不包含目标日新增结果 | `verified` |
 | TDX-eltdx(适配层) | `shui_hou_li_run_raw_float` | shui_hou_li_run_raw_float | 税后利润原始值；保留样本对应合并利润表的净利润行 | `verified` |
 | TDX-eltdx(适配层) | `side` | side | 成交方向或状态标签：buy、sell、neutral 或状态名；完整数值状态码映射未确认 | `verified` |
+| TDX-eltdx(适配层) | `start_raw` | start_raw | ELTDX v3.3.2 AuctionSeries 客户端返回对象中的起始参数原始值。官方字段表只确认其为起始参数，真实返回样例值为 0；参数单位、范围及是否表示记录偏移未定义。 | `verified` |
 | TDX-eltdx(适配层) | `status_or_sort_raw` | status_or_sort_raw | 0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。 | `verified` |
 | TDX-eltdx(适配层) | `status_raw` | status_raw | 成交明细方向或状态的原始值；具体状态码映射未在本裁决中扩展 | `verified` |
 | TDX-eltdx(适配层) | `time` | time | 日K时间戳；按上海时区记录，本批样本时间为15:00 | `verified` |

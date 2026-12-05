@@ -1767,11 +1767,17 @@ def eastmoney_stock_info_push2(code: str) -> Dict[str, Any]:
 def _em_fflow_request(
     path: str, params: Dict[str, Any], timeout: int = 10, prefer_his: bool = False
 ) -> Optional[requests.Response]:
-    """V16.2.4: 依次尝试 _FFLOW_HOSTS，返回首个非 None 的 Response（含 403/429 语义由 em_get 处理）。
+    """Request one fflow host; only a pre-request DNS failure permits one mirror.
+
+    A ``None`` response may mean a local cooldown or an Eastmoney 403/429, and a
+    transport exception may mean that Eastmoney closed the connection. Neither
+    case is evidence that another host is safe to probe immediately.
+
     V17.0.4(2026-08-19): prefer_his=True(历史资金流) → push2his 全窗口优先——
     原顺序 push2delay 第 1(为 lmt=1 实时设计) 会把 daykline 历史请求截断成单日(8/18 全仓 sht 60日资金流仅 1 天根因)。
     """
     import random as _rand
+    from stock_common.sc_network import _is_dns_resolution_error
 
     _hosts = list(_FFLOW_HOSTS)
     if prefer_his:
@@ -1783,15 +1789,21 @@ def _em_fflow_request(
         _primary_hosts = _hosts[:2]
         _rand.shuffle(_primary_hosts)  # 前两域随机轮换，避免长期固定压在同一主机组
         _hosts[:2] = _primary_hosts
-    for _h in _hosts:
+    for _index, _h in enumerate(_hosts):
         try:
             _r = em_get(
                 f"https://{_h}{path}", params=params, headers={"User-Agent": UA}, timeout=timeout
             )
-            if _r is not None:
-                return _r
+            # em_get returns None for cooldown and HTTP 403/429. Do not treat
+            # those outcomes as permission to probe another Eastmoney host.
+            return _r
         except Exception as _e:
             _debug_log(f"datasource fflow host {_h} error: {type(_e).__name__} {str(_e)[:60]}")
+            if _index == 0 and _is_dns_resolution_error(_e):
+                # The resolver failed before HTTP; one alternate hostname is
+                # allowed. A second failure always stops this route.
+                continue
+            return None
     return None
 
 

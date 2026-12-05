@@ -89,3 +89,17 @@
 结论：**5 分钟冷却时长没有证据表明过长；共享 Push2 风险组会在首个真实断连后暂时跳过同组路径，但这是有外部限流经验支持的保守保护。**保持 `push2`/`push2his` 共组，Push2Delay 与 Push2EX 继续按独立主机组管理；不在同一数据日再次探测该组。当前失败来自单路径首请求断连，而不是冷却到期后仍拒绝所有请求。两批成功响应的业务日已逐行核实，但仍按运行卡保留为参考接口探索样本，不直接进入正式碰撞或定案。
 
 机器可读的逐接口状态仍在 [`20261204/reference_repository_capture_summary.json`](../20261204/reference_repository_capture_summary.json)，完整请求/响应日志在 [`20261204/reference_repository_capture.jsonl.gz`](../20261204/reference_repository_capture.jsonl.gz)。本轮采集后两文件 SHA-256：summary `ECE62201EC54C8A79CE91781B859F749AC8B005E372E03CE4FB10E59002B29DE`；gzip `8A8F08B7D40AF43AAB797BDA7D160435A71CE3106E5762C84172F8672AE796E4`。
+
+## 2026-12-05 19:03 Push2Delay 核心采集单源续采
+
+12/04 全量批次的核心采集器 `em_fund_flow` 使用 `push2delay.eastmoney.com/api/qt/stock/get`，当时 20 只股票全部在本地冷却前被挡住，`attempts=0`。Push2Delay 冷却于 11:57 到期后，为验证“冷却是否阻止接口恢复”，仅按运行卡单独续采该源一次：
+
+```powershell
+.\scripts\run_with_system_python.ps1 scripts\capture_field_probe.py --date 20261204 --only em_fund_flow
+```
+
+19:03:41 的首只股票请求被真实发出（`attempts=1`），随后收到无 HTTP 状态的 `RemoteDisconnected`；采集器将同组余下 19 只标记为跳过，没有成功样本。无 HTTP 403/429。该结果证明旧 `provider_cooldown` 已到期且首请求获准执行；当前缺口在于 Push2Delay 路线仍远端断连，而不是 5 分钟冷却持续挡住请求。它仍不能单独证明 IP 封禁。
+
+按运行卡，因本次补采无成功值，正式 `raw_em_fund_flow.json` 与 `meta.json` 已恢复到补采前 SHA-256：raw `6CE5B58BE732086D54997821FD94FF614889AEDEEFE6F806291CCAFAD2059A5E`；meta `D296BBB3704D03AF835EF46F5F24C9B7AC5F76376341AB490740BBFECF298B0D`。尝试结果仅留在本机 `.tmp/capture_retry/20261204/20261205T1900/attempted_em_fund_flow/`，本轮不再对该数据日补采。
+
+同轮代码审查还发现生产 `_em_fflow_request` 在 `em_get` 返回本地冷却/403/429 的 `None`，或遇到非 DNS 异常后仍会继续尝试其他主机，与运行卡的断连保护不符。已收敛为仅首主机明确 DNS 解析失败时允许一次备用主机；本地冷却、403/429、远端断连及其他传输错误立即停止。定向回归 6 项通过；修改后的 `scripts/run_offline_checks.ps1` 全量验收通过：1846 passed、1 skipped、52 deselected、12 subtests passed（540.48 秒），包含语法、mypy、Black、架构/同步/registry parity 和离线测试。

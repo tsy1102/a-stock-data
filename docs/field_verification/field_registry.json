@@ -26,13 +26,13 @@
       "registry_status_only_single_source": 308,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 161,
-      "runtime_path_unregistered": 2,
+      "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 549,
-      "verified": 2044,
-      "verified_by_empirical_addendum": 409,
+      "unverified": 548,
+      "verified": 2045,
+      "verified_by_empirical_addendum": 410,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 739
@@ -10294,20 +10294,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "2026-12-05 CLS down_num 来源内语义复核",
+      "canonical": "cls_market_emotion_down_limit_count",
+      "meaning": "CLS 映射 market_emotion_cls 情绪响应报告的跌停证券家数，单位为只。29 个保留期内实际成功的精确路径样本均为非负整数。公开同日统计在多个日期支持该计数角色；2026-12-04 raw 为 62，财联社文章为 60，另三份同日公开统计报 62。统计范围差异保留未决，不推定证券全集或过滤条件。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "cls_market_emotion.up_down_dis.fall_num",
@@ -46627,6 +46624,9 @@
       "市场源(market_sources)"
     ],
     "cls_market_emotion_up_limit_count": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_down_limit_count": [
       "市场源(market_sources)"
     ]
   },
@@ -281235,23 +281235,78 @@
       "code": "cls_market_emotion.up_down_dis.down_num",
       "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_num",
       "path": "cls_market_emotion.up_down_dis.down_num",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "cls_market_emotion_down_limit_count",
+      "meaning": "CLS 映射 market_emotion_cls 情绪响应报告的跌停证券家数，单位为只。29 个保留期内实际成功的精确路径样本均为非负整数。公开同日统计在多个日期支持该计数角色；2026-12-04 raw 为 62，财联社文章为 60，另三份同日公开统计报 62。统计范围差异保留未决，不推定证券全集或过滤条件。",
+      "unit": "只",
+      "section": "2026-12-05 CLS down_num 来源内语义复核",
+      "sections": [
+        "2026-12-05 CLS down_num 来源内语义复核"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-market-sources-cls-market-emotion-down-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_down_num.md",
+        "evidence_sha256": "26102b1acc2bcbf51d2aa45ddbbcc09b780e79c08a72ad48da8866e458c5d628",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个归档目录；排除 2 个只补采其他 selected_units、未新采 CLS 的目录。其余 29 个 CLS 响应逐一核对完整路径、调用资格、整数类型和 raw/meta SHA-256；5 个有财联社同日文章锚的日期用于语义核验，2026-12-04 另对照 3 份报告 62 的公开统计。逐批资料见证据文档及审计 CSV。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 5,
+          "excluded_count": 2,
+          "observation_count": 31,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-12-05 CLS down_num 来源内语义复核",
+          "canonical": "cls_market_emotion_down_limit_count",
+          "meaning": "CLS 映射 market_emotion_cls 情绪响应报告的跌停证券家数，单位为只。29 个保留期内实际成功的精确路径样本均为非负整数。公开同日统计在多个日期支持该计数角色；2026-12-04 raw 为 62，财联社文章为 60，另三份同日公开统计报 62。统计范围差异保留未决，不推定证券全集或过滤条件。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-market-sources-cls-market-emotion-down-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_down_num.md",
+          "evidence_sha256": "26102b1acc2bcbf51d2aa45ddbbcc09b780e79c08a72ad48da8866e458c5d628",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_down_limit_count",
+              "meaning": "CLS 映射 market_emotion_cls 情绪响应报告的跌停证券家数，单位为只。29 个保留期内实际成功的精确路径样本均为非负整数。公开同日统计在多个日期支持该计数角色；2026-12-04 raw 为 62，财联社文章为 60，另三份同日公开统计报 62。统计范围差异保留未决，不推定证券全集或过滤条件。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个归档目录；排除 2 个只补采其他 selected_units、未新采 CLS 的目录。其余 29 个 CLS 响应逐一核对完整路径、调用资格、整数类型和 raw/meta SHA-256；5 个有财联社同日文章锚的日期用于语义核验，2026-12-04 另对照 3 份报告 62 的公开统计。逐批资料见证据文档及审计 CSV。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 5,
+            "excluded_count": 2,
+            "observation_count": 31,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -281261,7 +281316,51 @@
           "path": "cls_market_emotion.up_down_dis.down_num"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261205-market-sources-cls-market-emotion-down-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_down_num.json",
+          "evidence_file": "adjudications/20261205_cls_market_down_num.md",
+          "evidence_sha256": "26102b1acc2bcbf51d2aa45ddbbcc09b780e79c08a72ad48da8866e458c5d628",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_down_limit_count",
+              "meaning": "CLS 映射 market_emotion_cls 情绪响应报告的跌停证券家数，单位为只。29 个保留期内实际成功的精确路径样本均为非负整数。公开同日统计在多个日期支持该计数角色；2026-12-04 raw 为 62，财联社文章为 60，另三份同日公开统计报 62。统计范围差异保留未决，不推定证券全集或过滤条件。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "保留期审计确认精确响应路径 raw_market_sources.json#/cls_market_emotion/up_down_dis/down_num 在 29 个实际调用且成功的 CLS 子接口响应中均出现一次且为非负整数。锁定版 Levistock 对返回键的说明将 down_num 标为跌停家数，运行代码原样传递 up_down_dis；该包装文档仅作为候选标签，不视为 CLS 官方 API 契约。财联社文章在 11/24 报 4、12/1 报 18，与对应 raw 完全一致；11/19 的 72 与“超过70只”相符，12/3 的 15 与“两位数”相符。12/4 的 raw 值 62 与财联社文章的 60 有 2 只差异，未按舍入处理；但中新经纬经新浪财经刊载的同日收盘报道、量化竞价网、金融界均报 62，且量化竞价网说明其统计为非ST及非N/C的有效限价样本。结合路径、包装层明确标签、全部保留期值的计数形态和跨日公开统计，证据足以确认该响应字段的基本角色为跌停证券家数；无法确认具体统计全集、筛选条件或 CLS API 官方性。该精度边界不否定其基本语义，不创建跨源 mapping 或通用日期规则。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个归档目录；排除 2 个只补采其他 selected_units、未新采 CLS 的目录。其余 29 个 CLS 响应逐一核对完整路径、调用资格、整数类型和 raw/meta SHA-256；5 个有财联社同日文章锚的日期用于语义核验，2026-12-04 另对照 3 份报告 62 的公开统计。逐批资料见证据文档及审计 CSV。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 5,
+            "excluded_count": 2,
+            "observation_count": 31,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

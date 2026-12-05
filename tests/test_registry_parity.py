@@ -1569,9 +1569,6 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
 
     assert len(captured) == 64
     expected_unregistered_paths = {
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"): [
-            "docs/field_verification/20261204/raw_market_sources.json"
-        ],
         (
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.continuous_rate",
@@ -1587,7 +1584,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["status_resolution"] == "runtime_path_unregistered"
     }
     assert unregistered_paths == set(expected_unregistered_paths)
-    assert len(captured) - len(unregistered_paths) == 62
+    assert len(captured) - len(unregistered_paths) == 63
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
@@ -1712,6 +1709,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.fall_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
         ("市场源(market_sources)", "kpl_up_down.rise_num"),
         ("市场源(market_sources)", "kpl_up_down.fall_num"),
         ("市场源(market_sources)", "errcode"),
@@ -1783,11 +1781,31 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "path": "cls_market_emotion.up_down_dis.up_num",
         }
     ]
+    cls_down_num = next(
+        row
+        for row in verified
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] == "cls_market_emotion.up_down_dis.down_num"
+    )
+    assert cls_down_num["canonical"] == "cls_market_emotion_down_limit_count"
+    assert cls_down_num["unit"] == "只"
+    assert cls_down_num["status_resolution"] == "verified_by_empirical_addendum"
+    assert cls_down_num["status_evidence"]["adjudication_ids"] == [
+        "20261205-market-sources-cls-market-emotion-down-num"
+    ]
+    assert cls_down_num["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261204/raw_market_sources.json",
+            "path": "cls_market_emotion.up_down_dis.down_num",
+        }
+    ]
     market_count_paths = set(market_count_decisions) | {
         "rise_num",
         "fall_num",
         "flat",
         "flat_num",
+        "cls_market_emotion.up_down_dis.up_num",
+        "cls_market_emotion.up_down_dis.down_num",
     }
     assert not any(
         isinstance(mapping.get(side), dict)
@@ -1906,6 +1924,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "cls_market_emotion.up_down_dis.flat_num",
         "cls_market_emotion.up_down_dis.suspend_num",
         "cls_market_emotion.up_down_dis.up_num",
+        "cls_market_emotion.up_down_dis.down_num",
         "kpl_up_down.rise_num",
         "kpl_up_down.fall_num",
         "speed",
@@ -2150,7 +2169,6 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert {(row["source"], row["code"]) for row in unverified} == {
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "ttag"),
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
         (
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.continuous_rate",

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.33] - 2026-12-05
+
+### CLS `down_num` 来源内语义定案
+- 将精确路径 `market_sources.cls_market_emotion.up_down_dis.down_num` 定义为 CLS 映射响应报告的跌停证券家数，单位“只”。29 个实际成功保留期样本均为非负整数；多个日期的财联社文章计数支持该角色。
+- 12/04 raw 为 62、财联社文章为 60；中新经纬转载及两家盘后统计报 62。记录为统计范围差异，未按舍入处理，也未推定筛选条件或底层官方 API 身份。未知字段由 429 条降至 428 条，冲突仍为 4；不建立跨源映射。
+- 详见[本轮裁决证据](docs/field_verification/adjudications/20261205_cls_market_down_num.md)及[保留期路径审计表](docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv)。
+
 ## [17.8.32] - 2026-12-05
 
 ### CLS `up_num` 来源内语义定案

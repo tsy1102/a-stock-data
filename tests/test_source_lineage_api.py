@@ -57,6 +57,7 @@ def test_repository_evidence_and_dialog_confirmation_are_separate_states():
         "东财-em_kline_f61",
         "东财-热榜(em_hot)",
         "开盘啦(kpl)",
+        "开盘啦(kpl_w8)",
     }
     assert all(
         lineage["sources"][source]["repository_mapping_status"] == "confirmed"
@@ -141,10 +142,15 @@ def test_kph_and_kpl_remain_distinct_products_and_runtime_source_families():
     kph = sources["开盘红"]
     kpl = sources["开盘啦(kpl_limit_up_detail)"]
     legacy_kpl_label = sources["开盘啦(kpl)"]
+    kpl_w8 = sources["开盘啦(kpl_w8)"]
 
     assert lineage_api.source_aliases("开盘红", lineage) == ["kph"]
     assert lineage_api.source_aliases("开盘啦(kpl_limit_up_detail)", lineage) == ["kpl"]
     assert lineage_api.source_aliases("开盘啦(kpl)", lineage) == []
+    assert lineage_api.runtime_aliases_for_source("开盘啦(kpl_w8)", lineage) == []
+    assert lineage_api.source_aliases("开盘啦(kpl_w8)", lineage) == []
+    assert kpl_w8["independence_family"] == "kpl"
+    assert not kpl_w8["anchor_eligible"]
     assert lineage_api.runtime_family("kph", lineage) == "kph"
     assert lineage_api.runtime_family("kpl", lineage) == "kpl"
     assert lineage_api.runtime_family("kph", lineage) != lineage_api.runtime_family("kpl", lineage)

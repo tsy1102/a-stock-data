@@ -51,6 +51,7 @@ SOURCE_ORDER = [
     "同花顺",
     "财联社",
     "开盘啦(kpl)",
+    "开盘啦(kpl_w8)",
     "开盘红",
     "akshare",
     "levistock",
@@ -102,6 +103,12 @@ NON_FIELD_ROW_LABELS = {
 
 def sec_to_source(sec: str) -> str:
     s = sec
+    if "ZhiShuStockList_W8" in s:
+        return "开盘啦(kpl_w8)"
+    if re.match(r"^12\.17(?:\.\d+)?\s+KPL(?:\b|-)", s, flags=re.IGNORECASE):
+        return "开盘啦(kpl)"
+    if re.match(r"^12\.21(?:\.\d+)?\s+开盘啦\b", s):
+        return "开盘啦(kpl)"
     # V17.0.7: THS 族识别——必须在东财分支之前(12.8.12c/d 含 "12.8" 子串会被误判)
     if "fuyao" in s or "12.8.12c" in s or "12.8.12d" in s:
         return "同花顺-fuyao"

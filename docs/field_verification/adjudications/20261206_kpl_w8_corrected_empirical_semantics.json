@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-06",
+  "evidence_file": "docs/field_verification/adjudications/20261206_kpl_w8_source_identity_correction.md",
+  "evidence_sha256": "9403087e426c39cc37510ffd6b2c5e651ddaeb6b678ad40a471faf32c9ec5b12",
+  "decisions": [
+    {
+      "id": "20261206-kpl-w8-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "code"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "code",
+        "meaning": "股票代码",
+        "unit": "—"
+      },
+      "canonical": "code",
+      "meaning": "股票代码",
+      "unit": "—",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 W8 [0] 与同日 KPL DailyLimitPerformance 的 605018 证券键一致；开盘啦官网股票表列示代码。",
+      "sample": {
+        "scope": "2026-12-04 W8 响应 data.list[*] 共 27 只；与同日 KPL DailyLimitPerformance 只有 605018 一只重叠。26 个非重叠样本只计响应观察，不计跨接口比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 26,
+        "observation_count": 27,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-name",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "name"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "name",
+        "meaning": "股票名称",
+        "unit": "—"
+      },
+      "canonical": "name",
+      "meaning": "股票名称",
+      "unit": "—",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 W8 [1] 与同日 KPL DailyLimitPerformance 中 605018 的名称“长华集团”一致；开盘啦官网股票表列示名称。",
+      "sample": {
+        "scope": "2026-12-04 W8 响应 data.list[*] 共 27 只；与同日 KPL DailyLimitPerformance 只有 605018 一只重叠。26 个非重叠样本只计响应观察，不计跨接口比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 26,
+        "observation_count": 27,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-board_tag",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "board_tag"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "board_tag",
+        "meaning": "个股所属题材/概念标签列表",
+        "unit": "—"
+      },
+      "canonical": "board_tag",
+      "meaning": "个股所属题材/概念标签列表",
+      "unit": "—",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 开盘啦官网产品表将该类标签标为“风口概念”；W8 [4] 与同日 KPL 明细中 605018 的题材字段一致。只核实标签角色，不推断分类全集。",
+      "sample": {
+        "scope": "2026-12-04 W8 响应 data.list[*] 共 27 只；与同日 KPL DailyLimitPerformance 只有 605018 一只重叠。26 个非重叠样本只计响应观察，不计跨接口比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 26,
+        "observation_count": 27,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-change_pct",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "change_pct"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "change_pct",
+        "meaning": "涨跌幅",
+        "unit": "%"
+      },
+      "canonical": "change_pct",
+      "meaning": "涨跌幅",
+      "unit": "%",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 开盘啦官网产品表列示涨跌幅；W8 [6] 与同日 KPL 明细 raw_columns.col_22 在 605018 均为 10.03%。",
+      "sample": {
+        "scope": "2026-12-04 W8 响应 data.list[*] 共 27 只；与同日 KPL DailyLimitPerformance 只有 605018 一只重叠。26 个非重叠样本只计响应观察，不计跨接口比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 26,
+        "observation_count": 27,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-main_buy",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "main_buy"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "main_buy",
+        "meaning": "主力买入额",
+        "unit": "元"
+      },
+      "canonical": "main_buy",
+      "meaning": "主力买入额",
+      "unit": "元",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 开盘啦官网产品表列示主力买入；W8 [11] 与同日 KPL 明细 main_buy/raw_columns.col_09 在 605018 均为 259123729 元。",
+      "sample": {
+        "scope": "2026-12-04 W8 响应 data.list[*] 共 27 只；与同日 KPL DailyLimitPerformance 只有 605018 一只重叠。26 个非重叠样本只计响应观察，不计跨接口比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 26,
+        "observation_count": 27,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-main_sell",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "main_sell"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "main_sell",
+        "meaning": "主力卖出额（卖出流出以负值表示）",
+        "unit": "元"
+      },
+      "canonical": "main_sell",
+      "meaning": "主力卖出额（卖出流出以负值表示）",
+      "unit": "元",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 开盘啦官网产品表列示主力卖出；W8 [12] 与同日 KPL 明细 main_sell/raw_columns.col_10 在 605018 均为 -91362779 元，且 W8 27/27 为负值。",
+      "sample": {
+        "scope": "2026-12-04 W8 响应 data.list[*] 共 27 只；与同日 KPL DailyLimitPerformance 只有 605018 一只重叠。26 个非重叠样本只计响应观察，不计跨接口比较。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 26,
+        "observation_count": 27,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-main_net",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "main_net"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "main_net",
+        "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
+        "unit": "元"
+      },
+      "canonical": "main_net",
+      "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
+      "unit": "元",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 开盘啦官网产品表列示主力净额；W8 [13] 在 27/27 行精确等于 [11]+[12]，并与同日 KPL 明细在 605018 的 main_inflow 相同。该裁决确认响应值的算术定义，不建立路径替代关系。",
+      "sample": {
+        "scope": "2026-12-04 W8 data.list[*] 27 行；逐行重算主力净额；另有 605018 与 KPL 明细配对。",
+        "comparison_count": 27,
+        "matched_count": 27,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 27,
+        "stock_count": 27,
+        "cross_route_overlap_count": 1
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-pe_dynamic",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "pe_dynamic"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "pe_dynamic",
+        "meaning": "动态市盈率：总市值 ÷ 全年预估净利润（实际预测可基于最新报告期利润估算全年）。",
+        "unit": "倍"
+      },
+      "canonical": "pe_dynamic",
+      "meaning": "动态市盈率：总市值 ÷ 全年预估净利润（实际预测可基于最新报告期利润估算全年）。",
+      "unit": "倍",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 2026-11-20 W8 样本 23 只股票与 Eastmoney stock/get f162 在 0.01 容差内 23/23 命中；同批现价与 f43 23/23 精确相等。东财公开估值释义作语义锚；三方 README 只定位 W8 槽位，未当成官方 schema。",
+      "sample": {
+        "scope": "2026-11-20 W8 response Day 与请求 Date 对齐；23 只股票与 Eastmoney stock/get f162 比较，容差 0.01。",
+        "comparison_count": 23,
+        "matched_count": 23,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 23,
+        "stock_count": 23
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-pe_ttm",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "pe_ttm"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "pe_ttm",
+        "meaning": "滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。",
+        "unit": "倍"
+      },
+      "canonical": "pe_ttm",
+      "meaning": "滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。",
+      "unit": "倍",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 2026-11-20 W8 样本 23 只股票与 Eastmoney stock/get f164 在 0.01 容差内 23/23 命中；同批现价与 f43 23/23 精确相等。东财公开估值释义作语义锚；三方 README 只定位 W8 槽位，未当成官方 schema。",
+      "sample": {
+        "scope": "2026-11-20 W8 response Day 与请求 Date 对齐；23 只股票与 Eastmoney stock/get f164 比较，容差 0.01。",
+        "comparison_count": 23,
+        "matched_count": 23,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 23,
+        "stock_count": 23
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-pe_static",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "pe_static"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "pe_static",
+        "meaning": "静态市盈率（LYR）：总市值 ÷ 上一年度净利润。",
+        "unit": "倍"
+      },
+      "canonical": "pe_static",
+      "meaning": "静态市盈率（LYR）：总市值 ÷ 上一年度净利润。",
+      "unit": "倍",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 2026-11-20 W8 样本 23 只股票与 Eastmoney stock/get f163 在 0.01 容差内 23/23 命中；同批现价与 f43 23/23 精确相等。东财公开估值释义作语义锚；三方 README 只定位 W8 槽位，未当成官方 schema。",
+      "sample": {
+        "scope": "2026-11-20 W8 response Day 与请求 Date 对齐；23 只股票与 Eastmoney stock/get f163 比较，容差 0.01。",
+        "comparison_count": 23,
+        "matched_count": 23,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 23,
+        "stock_count": 23
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-price",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "price"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "price",
+        "meaning": "现价",
+        "unit": "元"
+      },
+      "canonical": "price",
+      "meaning": "现价",
+      "unit": "元",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 开盘啦官网产品页列示价格/现价；2026-11-20 W8 样本 23 只股票与 Eastmoney stock/get f43 元值逐项精确相同。只确认现价与单位，不外推至其他时段。",
+      "sample": {
+        "scope": "2026-11-20 W8 的 23 只股票与 Eastmoney stock/get f43 比较，原始元值精确比对。",
+        "comparison_count": 23,
+        "matched_count": 23,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 23,
+        "stock_count": 23
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-day",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "Day"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "w8_response_data_date",
+        "meaning": "W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。",
+        "unit": "YYYY-MM-DD"
+      },
+      "canonical": "w8_response_data_date",
+      "meaning": "W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。",
+      "unit": "YYYY-MM-DD",
+      "section": "2026-12-06 KPL W8 来源身份与字段实证核验",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；只针对该精确来源路径，不建立 KPL 与其他提供方的映射或替代关系。 两份原始响应均于 2026-12-05 采集；请求 Date 分别为 2026-11-20、2026-12-04，响应 Day 分别精确匹配相应请求日期。因此该字段是响应目标日期标签，而非运行自然日。此结论不单独证明响应内每个业务字段的日期契约。",
+      "sample": {
+        "scope": "两份保留的 W8 原始响应：采集日均为 2026-12-05；请求 Date 为 2026-11-20 和 2026-12-04；比较响应 Day。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 2,
+        "stock_count": 0
+      }
+    }
+  ]
+}

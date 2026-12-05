@@ -5,14 +5,14 @@
   "latest_completed_trade_date": "2026-12-04",
   "data_date_domain": "trading",
   "market_phase": "closed",
-  "evaluated_at": "2026-12-04T17:37:24+08:00",
+  "evaluated_at": "2026-12-06T01:48:19+08:00",
   "eligibility_reason": null,
   "client": {
     "package": "levistock",
     "version": "0.1.8",
     "role": "multi_provider_adapter"
   },
-  "source_capture_status": "partial",
+  "source_capture_status": "ok",
   "methods": {
     "cls_market_emotion": {
       "adapter": "levistock.market_emotion_cls",

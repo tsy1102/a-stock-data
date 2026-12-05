@@ -53,7 +53,14 @@ _SOURCE_STATUS_OVERRIDES = {
             "百度 K 线端点当前未能在本机验证；默认不请求，显式 --only baidu 才做限量探测。"
             "getrelatedblock 概念接口失效不作为 K 线端点失效证据。"
         ),
-    }
+    },
+    "开盘啦(kpl_w8)": {
+        "status": "research_only",
+        "status_note": (
+            "W8 字段清单和样本仅用于来源内研究与破解；未登记为每日运行采集源，"
+            "不得因注册表字段存在而自动加入日常采集。"
+        ),
+    },
 }
 
 # 复用已验证的解析基座

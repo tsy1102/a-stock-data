@@ -120,3 +120,15 @@
 - 在旧冷却均自然到期后，按 `--date 20261203 --only 'push2,em_kline_f61,clist,slist'` 做一次定向复验。Push2 路由先向 `push2delay.eastmoney.com` 实发 1 次请求并遇到无 HTTP 状态的 `RemoteDisconnected`，随后备用主域 `push2.eastmoney.com` 也实发 1 次并同样断连；两者之间没有家族弱断连冷却阻断，且没有 HTTP 403/429。这验证了主域和 Delay 的弱断连隔离与备用路由确实生效。
 - 两个主机组各自断连后，`em_kline_f61`、`clist`、`slist` 在请求前分别被其实际路由涉及的 Delay/主域主机冷却挡住，均未产生新的上游请求；没有新增成功样本。该结果说明改动解决了“不同主机弱断连相互连带”的调度问题，但当前这一时段两条主机路径都断开，不能据此把剩余字段缺口归咎于过短冷却，也不能确认是东财 IP 封禁。
 - 按补采规约不在同一数据日对相同来源继续反复请求。冷却状态保留至自然到期；本次补采增加的失败 raw/meta 已保存到本地诊断备份，正式 `raw_*.json` 与 `meta.json` 已恢复到补采前证据，覆盖索引已按恢复后的归档重算。没有清除冷却，也没有继续切换 Push2 子域探测。
+
+## 2026-12-05 当前冷却边界复核与续采
+
+- 当前实现与每日运行卡按规范化主机组冷却：`push2`、`push2his` 和编号别名共用主组；`push2delay`、`push2ex` 各自独立。无状态断连暂停发生问题的主机组 5 分钟且不递增；新 HTTP 429 状态也按规范化主机组记录并遵循 `Retry-After`。只有兼容读取仍有效的旧版 `eastmoney_push2` 共享状态可能短暂跨组生效，新状态不再写入该共享范围。当前行为以 [`sc_network.py`](../../../stock_common/sc_network.py) 和 [`DAILY_RUNBOOK.md`](../DAILY_RUNBOOK.md) 为准；本文前文所述“429 跨 Push2 家族共享冷却”是旧策略记录，已被当前实现取代。
+- 12-04 数据日的完整采样显示 8 条 efinance 路线因请求前 `provider_cooldown` 得到 0 个成功样本。冷却自然到期后于 12-05 05:42 做了一次仅针对这 8 条路线的续采，20 股池不变，没有重新访问其余 257 条 AxData 接口。8 条路线实际使用 `push2.eastmoney.com` 或 `push2his.eastmoney.com`，不是 Push2Delay。首条 `/api/qt/stock/kline/get` 对 600519 实际发出请求后收到无 HTTP 状态的 `RemoteDisconnected`；同一主组后续股票及其余 7 条路线均在请求前被本地主机组冷却跳过。没有 HTTP 403/429，也没有新增成功样本。摘要和逐请求记录见 [`20261204/reference_repository_capture_summary.json`](../20261204/reference_repository_capture_summary.json) 与 [`reference_repository_capture.jsonl.gz`](../20261204/reference_repository_capture.jsonl.gz)。
+- 本次续采没有测试 Push2Delay。该数据日 `ulist239` 已有 20/20 成功样本；资金流、板块列表和 `/stock/get` 已有实际尝试及断连记录。结合同日既有请求，不再对 Push2 或 Push2Delay 做第二次人工补采。当前没有证据证明 IP 已封，也没有证据支持缩短 5 分钟弱信号冷却或按 URL 路径拆分主机组；后续由新的正常采集任务复验。
+
+## 2026-12-05 06:19 Push2Delay 单源补采复核
+
+- 更正上一节：12-04 数据日的 `em_fund_flow` 在 12-05 04:42 的缺源续采中是请求前 `provider_cooldown`（`attempts=0`），并没有实际访问上游；上一节将其概括为已有实际资金流请求不准确。该次 `raw_em_fund_flow.json` 的 20 只股票均缺值。
+- Push2Delay 冷却自然到期后，按运行卡备份 `raw_em_fund_flow.json` 与 `meta.json`，对同一数据日执行一次 `--only em_fund_flow`。首只 600519 实际发出 1 次请求，收到无 HTTP 状态的 `RemoteDisconnected`；来源按既有策略停下余下 19 只，成功 0、跳过 19。没有 HTTP 403/429，也没有证明 IP 被封。持久化补采摘要见[单源补采证据](../20261204/eastmoney_cooldown_20261204/20261205_push2delay_em_fund_flow_retry.json)。
+- 因本次补采没有新增成功样本，正式 raw/meta 已恢复到补采前哈希（raw `6CE5B58B…2059A5E`、meta `422A3B7D…BB506D`）。该实测说明冷却到期后并未继续拦截请求；缺口仍是上游/中间链路断连。保留 Push2Delay 独立的 5 分钟无状态断连冷却及同一来源单次失败后停止策略，不缩短冷却、不按 URL 路径拆分，也不再对 12-04 的该接口重复补采；等待后续正常采集复验。

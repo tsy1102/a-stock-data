@@ -39,8 +39,19 @@ def test_known_same_level_field_sections_have_explicit_source_maps(monkeypatch):
     ]
     assert "东财-热榜(em_hot)" not in afc.section_to_sources("12.8.12b THS SDK（已退役）")
     assert afc.section_to_sources("12.8.2 东财 push2 历史资金流（120 日，日级）✅") == []
-    assert afc.section_to_sources("12.21 开盘啦 App 数据解析工具") == ["开盘啦(kpl)"]
+    assert afc.section_to_sources("12.21 开盘啦 App 数据解析工具") == []
     assert afc.section_to_sources("12.17 KPL 开盘啦（longhuvip.com 私有 API）") == ["开盘啦(kpl)"]
+    assert afc.section_to_sources("12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表") == [
+        "开盘啦(kpl_w8)"
+    ]
+    gm = importlib.import_module("gen_field_matrix")
+    assert (
+        gm.sec_to_source("12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表")
+        == "开盘啦(kpl_w8)"
+    )
+    assert gm.sec_to_source("12.17 KPL 开盘啦 longhuvip.com 私有 API") == "开盘啦(kpl)"
+    assert gm.sec_to_source("12.17.2 KPL-post 66 接口抓包文档核对") == "开盘啦(kpl)"
+    assert gm.sec_to_source("12.4 TDX F10 与 KPL 参考字段交叉说明") == "TDX-0x0010/F10"
     assert afc.section_to_sources("12.8.14 新浪（行情/三表/期权/资金流备胎）") == ["新浪(扩展API)"]
     sina_table = "| field | meaning |\n|:--|:--|\n| ask_vol/ask/last/bid | 盘口价量 |\n"
     assert {"ask_vol", "ask", "last", "bid"} <= afc.reg_tokens_for_section(
@@ -53,6 +64,19 @@ def test_known_same_level_field_sections_have_explicit_source_maps(monkeypatch):
         "| [1] | volRatio | 量比 | volume_ratio(tx49) |\n"
     )
     assert afc.reg_tokens_for_section("开盘啦(kpl)", kpl_table) == {"code", "volRatio"}
+    assert afc.reg_tokens_for_section("开盘啦(kpl_w8)", kpl_table) == {"code", "volRatio"}
+    kpl_w8_reference_text = """
+| 字段名 | 含义 |
+|:--|:--|
+| Day | 响应数据日期 |
+| pe_dynamic | 动态市盈率（push2 f162） |
+| pe_static | 静态市盈率（push2 f163） |
+"""
+    assert afc.reg_tokens_for_section("开盘啦(kpl_w8)", kpl_w8_reference_text) == {
+        "Day",
+        "pe_dynamic",
+        "pe_static",
+    }
     eltdx_tokens = afc.reg_tokens_for_section(
         "TDX-eltdx(适配层)",
         "| field |\n|:--|\n| adjust |\n| period |\n| limit_up_price |\n| locked_amount |\n",

@@ -19,6 +19,7 @@ def test_every_current_registry_source_has_a_capture_route_or_explicit_exclusion
     excluded = {
         "东财-push2_full": "retired_duplicate",
         "Levistock历史未归属": "historical",
+        "开盘啦(kpl_w8)": "research_only",
     }
 
     for source in registry["sources"]:
@@ -35,7 +36,7 @@ def test_every_registry_source_field_has_a_daily_route_or_explicit_exclusion():
     registry = _registry()
     lineage = load_source_lineage(registry=registry)
     collectors = capture.build_collectors()
-    excluded = {"东财-push2_full", "Levistock历史未归属"}
+    excluded = {"东财-push2_full", "Levistock历史未归属", "开盘啦(kpl_w8)"}
 
     for row in registry["source_fields"]:
         source = row["source"]
@@ -52,7 +53,7 @@ def test_verified_fields_still_have_daily_capture_routes():
     registry = _registry()
     lineage = load_source_lineage(registry=registry)
     collectors = capture.build_collectors()
-    excluded = {"东财-push2_full", "Levistock历史未归属"}
+    excluded = {"东财-push2_full", "Levistock历史未归属", "开盘啦(kpl_w8)"}
 
     verified_sources = {
         field["source"]
@@ -96,6 +97,14 @@ def test_baidu_pending_status_is_reproduced_by_registry_generator():
     from scripts.extract_registry import _SOURCE_STATUS_OVERRIDES
 
     assert _SOURCE_STATUS_OVERRIDES["百度(baidu)"]["status"] == "pending_validation"
+
+
+def test_kpl_w8_research_only_status_is_reproduced_by_registry_generator():
+    from scripts.extract_registry import _SOURCE_STATUS_OVERRIDES
+
+    override = _SOURCE_STATUS_OVERRIDES["开盘啦(kpl_w8)"]
+    assert override["status"] == "research_only"
+    assert "不得因注册表字段存在而自动加入日常采集" in override["status_note"]
 
 
 def test_ftshare_limit_up_fields_have_explicit_raw_paths_and_remain_unverified():

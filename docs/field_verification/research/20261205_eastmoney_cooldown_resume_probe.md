@@ -113,4 +113,30 @@
 - 12/05 18:37 对此前请求前被冷却跳过的 efinance 路线做过一次定向续采：Push2His `/fflow/daykline/get` 20/20、Push2 `/fflow/kline/get` 20/20；随后 Push2 `/stock/get` 首个真实请求断连，组内其他路线按保护策略跳过。此结果支持按独立主机组补采，不支持在同组真实断连后立刻逐 URL 继续发请求。
 - 公开的[东方财富法律声明](https://about.eastmoney.com/home/disclaimer)没有公布这些匿名接口的分路径配额；[AKShare 限流 FAQ](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)是第三方运行经验，报告 Push2 行情、历史 K 线、板块和资金流可能共享来源 IP 限制，首次通常约 5 分钟后恢复，并建议暂停期间不要重复请求。该资料支持保留弱断连 5 分钟保护，但不能证明本次错误就是 IP 封禁，也不能替代东财官方合同。
 
-**决定：**5 分钟弱断连时长没有证据表明过长；按 URL 拆分冷却目前也缺少上游配额或断连后独立成功的证据，因此不改冷却实现。12/04 的 `/stock/get` 与 `/clist/get` 已各自真实尝试一次，`ulist` 与两条资金流参考路线已有完整样本；本数据日不再重复补采。下一数据日由正常采集按现有限流复验，记录逐请求 host、path、attempts 与结果。
+**阶段结论（截至 19:03）：**5 分钟弱断连时长没有证据表明过长；按 URL 拆分冷却当时也缺少上游配额或冷却期后其他路径成功的证据，因此不改冷却实现。12/04 的 `/stock/get` 与 `/clist/get` 已各自真实尝试一次；当时先停止该数据日补采。用户进一步指出此前请求前被跳过的路线可能值得分别恢复，后续于 22:02 和 22:08 按冷却期到期后的证据继续复核，见下节。
+
+## 2026-12-05 22:02 与 22:08 冷却后路线补采
+
+用户再次指出不同 Push2 路线曾分别成功，要求复核冷却范围并考虑单独补采。先确认上一轮 `/stock/get` 弱断连产生的 Push2 冷却于北京时间 22:07:30 到期；续采仅选择此前 `attempts=0` 的 efinance 路线，不重试已真实断连的 `/stock/get`，沿用项目串行限速。
+
+| 运行时间 | 路线与结果 | 实际请求情况 |
+|:---|:---|:---|
+| 22:02 | `get_deal_detail`，`/stock/details/get` | 前 4 只成功；第 5 只 `000678` 在 22:02:26–22:02:30 收到 `RemoteDisconnected`；其余 15 只在本地冷却中未发请求。 |
+| 22:02 | `get_latest_quote`、`get_latest_ndays_quote`、`get_belong_board` | 均在同一 Push2 家族冷却中被跳过，没有 HTTP 请求。 |
+| 22:08 | `get_latest_quote`，`/ulist.np/get` | 冷却过期后发出一次完整 20 股批量请求并成功。 |
+| 22:08 | `get_latest_ndays_quote`，`push2his /trends2/get` | 前 4 只成功；第 5 只 `000678` 在 22:08:39–22:08:43 收到 `RemoteDisconnected`；余下 15 只未发请求。 |
+| 22:08 | `get_belong_board`，`push2 /slist/get` | 因刚发生的 Push2 家族断连而被冷却跳过；本轮没有实际请求。该数据日项目自身 `raw_slist.json` 已有 20/20 成功记录。 |
+
+两次续采均没有 HTTP 状态码，也没有 403/429。失败应记录为无状态传输断连，不能断言为 IP 封禁。**这次实测不支持缩短 5 分钟弱断连保护：**冷却到期后 Ulist 路线成功恢复；随后另一路线在低速请求中又出现真实断连。它也不能证明 Push2/Push2His 的上游限额必然完全相同，但 AKShare 的公开运行说明将 Push2 行情、历史、板块、资金流描述为可能共享 IP 限制；东财未公开匿名端点配额。仅凭先后路线不同不足以改成 URL 级冷却，否则真实断连后会在同一出口继续对同一 Push2 家族发请求。
+
+因此维持现状：`push2` 与 `push2his` 共用弱断连保护；`push2delay` 与 `push2ex` 仍各自独立，所有东财域另受总节流。没有把未执行请求记成接口失败；不再对 2026-12-04 的 Push2 家族进行补采。eFinance 路线样本仍属参考仓库探索数据，且 `details/get` 只返回日内时分秒，未携带可独立确认的完整业务日期，本轮不把这些样本并入正式碰撞或字段定案。原始请求与结果保存在同日 `reference_repository_capture.jsonl.gz` 及其摘要中。
+
+## 2026-12-05 23:46 Push2/Slist 冷却后补采
+
+用户再次提出不同东财接口的冷却应分别评估。检查持久状态时，Push2 组已于 22:13:44 到期，Push2Delay 组已于 19:08:42 到期；此前 `get_belong_board` 的 20 个样本都是本地 `provider_cooldown` 跳过，未发出 HTTP 请求。为补全这条未尝试的参考路线，只对 2026-12-04 数据日执行一次 efinance `get_belong_board`（Push2 `/api/qt/slist/get`），沿用当前 20 股池与风险组/全局限流。
+
+23:46:24 至 23:47:41，20 个唯一股票代码各发出 1 次请求，均为非空 JSON 响应，采集器状态 `ok`，共增加 20 次可观测网关调用；每个响应含 9–33 条板块记录，未见 403、429、断连或本地跳过。eFinance 参考路线从 11 条完整 `sampled` 增至 12 条；整体仍为 12 条 `sampled`、4 条 `partial`、2 条 `failed`，AxData 的 257 项汇总状态不变。采样器状态见同目录 `reference_repository_capture_summary.json`，逐请求原文见 `reference_repository_capture.jsonl.gz`。这批仍是探索性参考样本，不增加碰撞候选或注册表定案，也不据此确认该接口的来源数据日。
+
+此端点返回的是所属板块行，而非重复返回被查询的股票代码；例如响应记录里的 `f12` 是板块代码、`f14` 是板块名称、`f140` 是板块领涨股代码。因此摘要中的 `matched_stock_count=0` / `unmatched_codes` 20 不能解释为漏采；本次请求覆盖以 `successful_stock_request_count=20`、`missing_request_codes=[]` 和 20 个非空 payload 为准。这是摘要字段匹配口径与该端点响应形状不一致，不是冷却或取数失败。
+
+**决定：**这次结果说明 Push2/Slist 在冷却到期后可以正常恢复；它没有测试在冷却有效期内继续请求是否安全，也不能证明 Push2 与 Push2His 的上游限额相互独立。保持 5 分钟弱断连保护、Push2/Push2His 共享组及 Push2Delay/Push2EX 独立组，不缩短时长、不按 URL 拆组；不再对 2026-12-04 已实际断连的 Push2 路线重试。东财[法律声明](https://about.eastmoney.com/home/disclaimer)要求避免不合理或不成比例负载，但没有给匿名接口公布数值配额；[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585.html#section-7.2)说明服务端可以在限流时直接丢弃连接而不发 429；AKShare 的[限流 FAQ](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)属于第三方运行经验，不能证明本次断连就是 IP 封禁。

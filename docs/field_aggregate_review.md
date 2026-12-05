@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 188 个 code；聚合定义不完整 116 个 code；疑似合并文本 786 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 787 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -16,6 +16,16 @@
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `DTJS` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。 | 只 | `verified` |
 | 开盘啦(kpl) · `DTJS` | — | — | — | `unverified` |
+
+### `Day` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | — | `verified` |
+| 开盘啦(kpl) · `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | — | `verified` |
+| 开盘啦(kpl_w8) · `Day` | w8_response_data_date | W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。 | YYYY-MM-DD | `verified` |
 
 ### `Name` — incomplete
 
@@ -483,8 +493,8 @@
 | ZHB-tdxstat2 · `amount` | amount | T日总成交额 | 万元 | `verified` |
 | 东财-push2ex · `amount` | amount | 成交额 | 元 | `verified` |
 | 市场源(market_sources) · `amount` | amount | 成交额 | — | `verified` |
-| 开盘啦(kpl) · `amount` | amount | 成交额 | 元 | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | 元 | `verified` |
+| 开盘啦(kpl_w8) · `amount` | amount | 成交额 | 元 | `unverified` |
 
 ### `amount_1d` — incomplete
 
@@ -515,6 +525,7 @@
 | 市场源(market_sources) · `amplitude` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `amplitude` | amplitude | 振幅% | % | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | % | `verified` |
+| 开盘啦(kpl_w8) · `amplitude` | amplitude | 振幅% | % | `unverified` |
 
 ### `amplitude_pct` — ambiguous
 
@@ -600,7 +611,7 @@
 | ZHB-tdxstat · `change_pct` | change_pct | 当日涨跌幅 | % | `verified` |
 | 东财-push2ex · `change_pct` | change_pct | 当日涨跌幅（百分比）；接口原始值保留比 KPL col_22 更多的小数位，三个有效日期 271 组对照均在 0.02 个百分点内，按两位小数四舍五入后相等。 | % | `verified` |
 | 市场源(market_sources) · `change_pct` | change_pct | 涨跌幅 | — | `verified` |
-| 开盘啦(kpl) · `change_pct` | change_pct | 涨跌幅 | % | `verified` |
+| 开盘啦(kpl_w8) · `change_pct` | change_pct | 涨跌幅 | % | `verified` |
 
 ### `change_rate` — ambiguous
 
@@ -644,7 +655,8 @@
 | 东财-热榜(em_hot) · `code` | — | — | — | `verified` |
 | 巨潮(cninfo) · `code` | code | 问答所属的六位股票代码 | 6位字符串 | `verified` |
 | 市场源(market_sources) · `code` | code | 股票代码 | — | `verified` |
-| 开盘啦(kpl) · `code` | code | 股票代码 | — | `verified` |
+| 开盘啦(kpl) · `code` | code | 股票代码 | — | `unverified` |
+| 开盘啦(kpl_w8) · `code` | code | 股票代码 | — | `verified` |
 | 财联社(cls) · `code` | — | — | — | `unverified` |
 
 ### `color` — incomplete
@@ -1290,23 +1302,21 @@
 
 ### `f162` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f162` | f162 | — | — | `verified` |
 | 东财-ulist239(np/get) · `f162` | f162 | — | — | `verified` |
-| 开盘啦(kpl) · `f162` | — | — | — | `unverified` |
 
 ### `f163` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f163` | f163 | 静态市盈率（总市值/上年度净利润） | 倍 | `verified` |
 | 东财-ulist239(np/get) · `f163` | f163 | — | — | `verified` |
-| 开盘啦(kpl) · `f163` | — | — | — | `unverified` |
 
 ### `f164` — ambiguous
 
@@ -2415,8 +2425,8 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `main_buy` | kpl_sector_main_buy | 开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。 | — | `verified` |
-| 开盘啦(kpl) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 | 开盘啦(kpl_limit_up_detail) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
+| 开盘啦(kpl_w8) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 
 ### `main_inflow` — ambiguous
 
@@ -2443,8 +2453,8 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `main_sell` | kpl_sector_main_sell | 开盘啦精选板块实时榜中的主力卖出金额，对应响应数组 row[8]；保留样本的原始响应值均为负。底层金额单位未确认。 | — | `verified` |
-| 开盘啦(kpl) · `main_sell` | main_sell | 主力卖出额（卖出流出以负值表示） | 元 | `verified` |
 | 开盘啦(kpl_limit_up_detail) · `main_sell` | main_sell | 主力卖出额（负值表示卖出流出） | 元 | `verified` |
+| 开盘啦(kpl_w8) · `main_sell` | main_sell | 主力卖出额（卖出流出以负值表示） | 元 | `verified` |
 
 ### `market` — ambiguous
 
@@ -2489,7 +2499,7 @@
 | 东财-热榜(em_hot) · `name` | — | — | — | `verified` |
 | 同花顺-fuyao · `name` | name | A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。 | — | `verified` |
 | 市场源(market_sources) · `name` | name | 股票名称 | — | `verified` |
-| 开盘啦(kpl) · `name` | name | 股票名称 | — | `verified` |
+| 开盘啦(kpl_w8) · `name` | name | 股票名称 | — | `verified` |
 | 财联社(cls) · `name` | — | — | — | `unverified` |
 
 ### `net_inflow` — ambiguous
@@ -2549,7 +2559,7 @@
 | FTShare REST · `pe_ttm` | pe_ttm | 滚动市盈率（TTM） | — | `verified` |
 | TDX-eltdx(适配层) · `pe_ttm` | pe_ttm | 滚动市盈率 | 倍 | `verified` |
 | ZHB-tdxstat · `pe_ttm` | pe_ttm | 市盈率（TTM） | 倍 | `verified` |
-| 开盘啦(kpl) · `pe_ttm` | pe_ttm | 滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。 | 倍 | `verified` |
+| 开盘啦(kpl_w8) · `pe_ttm` | pe_ttm | 滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。 | 倍 | `verified` |
 
 ### `plate_code` — ambiguous
 
@@ -2607,7 +2617,7 @@
 | 东财-push2ex · `price` | price | 现价；接口原始数值以 0.001 元为单位，除以 1,000 后与同数据日 KPL col_21 的三个有效日期 271 组对照逐值相等。 | 0.001元 | `verified` |
 | 东财-热榜(em_hot) · `price` | price | 现价 | 元 | `verified` |
 | 市场源(market_sources) · `price` | price | 现价 | — | `verified` |
-| 开盘啦(kpl) · `price` | price | 现价 | 元 | `verified` |
+| 开盘啦(kpl_w8) · `price` | price | 现价 | 元 | `verified` |
 
 ### `q_zrcs` — ambiguous
 
@@ -2753,7 +2763,7 @@
 |:--|:--|:--|:--|:--|
 | 东财-push2ex · `speed` | speed | 涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。 | % | `verified` |
 | 市场源(market_sources) · `speed` | kpl_sector_speed | 开盘啦精选板块 Type=1 的涨速字段；接口逆向文档将同一响应 row[4] 标为该标签，本项目适配器将此槽位映射至 speed。具体统计窗口、计算公式、单位及刷新时点未确认。 | — | `verified` |
-| 开盘啦(kpl) · `speed` | speed | 涨速 | — | `unverified` |
+| 开盘啦(kpl_w8) · `speed` | speed | 涨速 | — | `unverified` |
 
 ### `status` — incomplete
 
@@ -2919,6 +2929,7 @@
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | 比值（无量纲；公式未公开） | `verified` |
 | 开盘啦(kpl) · `vol_ratio` | vol_ratio | 量比 | — | `unverified` |
+| 开盘啦(kpl_w8) · `vol_ratio` | vol_ratio | 量比 | — | `unverified` |
 
 ### `volume` — ambiguous
 
@@ -3644,10 +3655,8 @@
 | 开盘啦(kpl) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
 | 开盘啦(kpl) | `Theme` | Theme/InfoBKR | — | `unverified` |
 | 开盘啦(kpl) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |
-| 开盘啦(kpl) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
 | 开盘啦(kpl) | `date` | kpl_market_broken_ratio_response_date | RiseFallAnalysis 响应附带的统计日期标签（YYYY-MM-DD）；不单独证明该来源的实际数据日契约。 | `verified` |
 | 开盘啦(kpl) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
-| 开盘啦(kpl) | `main_net` | main_net | 主力净额（主力买入额 + 主力卖出额；卖出额为负值） | `verified` |
 | 开盘啦(kpl) | `strong` | kpl_market_sentiment_score | ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。 | `verified` |
 | 开盘啦(kpl) | `tip` | kpl_market_sentiment_guidance_text | ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | `verified` |
@@ -3664,6 +3673,9 @@
 | 开盘啦(kpl_limit_up_detail) | `seal_amount` | seal_amount | 封单量；与 KPH seal_amount 三个交易日逐股逐值一致，计量单位未确认 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `turnover_real` | turnover_real | 实际换手率；与 KPH turnover_rate 两日逐值一致 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `zt_time` | limit_time | 涨停时间；与 KPH limit_time 两日逐值一致 | `verified` |
+| 开盘啦(kpl_w8) | `Day` | w8_response_data_date | W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。 | `verified` |
+| 开盘啦(kpl_w8) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
+| 开盘啦(kpl_w8) | `main_net` | main_net | 主力净额（主力买入额 + 主力卖出额；卖出额为负值） | `verified` |
 | 开盘红 | `industry_id` | industry_id | 行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码 | `verified` |
 | 开盘红 | `industry_limit_up_count` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
 | 开盘红 | `limit_count` | limit_count | 连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致 | `verified` |

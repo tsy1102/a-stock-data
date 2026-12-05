@@ -314,14 +314,13 @@ SECTION_MAP = [
         [
             "12.17 KPL 开盘啦",
             "12.17.1 kaipanla-data-parser 补充",
-            "12.21 开盘啦 App 数据解析工具",
-            "12.21.1 ZhiShuStockList_W8",
             "12.21.2 GetPanKou",
             "12.21.3 SonPlate_Info",
             "12.21.4 Socket Protobuf",
             "12.21.5 无 Token 穷尽实测",
         ],
     ),
+    ("开盘啦(kpl_w8)", ["12.21.1 ZhiShuStockList_W8"]),
     # 历史原文是只读档案，仍按旧混合标题解析；registered_field_sets 在解析后
     # 通过 source_identity_reclassifications.json 显式映射到当前来源身份。
     ("levistock(ftshare)", ["ftshare", "FTShare", "开盘红", "levistock"]),
@@ -1072,6 +1071,10 @@ def _kpl_field_tokens(stext):
             # Socket-only fields are documented as key=value in prose rather than a table.
             values = re.findall(r"(?<![A-Za-z0-9_])([A-Za-z][A-Za-z0-9_]{1,})\s*=", line)
         for value in values:
+            # Eastmoney-style fNN anchors can appear in the KPL reference prose
+            # (for example, ``pe_dynamic (f162)``); they are not KPL response keys.
+            if re.fullmatch(r"f\d+", value, flags=re.IGNORECASE):
+                continue
             is_camel_case = re.search(r"[a-z][A-Z]", value) is not None
             if value.lower() not in _DENY_TOKENS and (is_camel_case or not _is_denied(value)):
                 tokens.add(value)
@@ -1129,7 +1132,7 @@ def _eastmoney_kline_field_tokens(text):
 
 def reg_tokens_for_section(src, text):
     toks = set()
-    if src == "开盘啦(kpl)":
+    if src in {"开盘啦(kpl)", "开盘啦(kpl_w8)"}:
         return _kpl_field_tokens(text)
     if src == "东财-em_kline_f61":
         return _eastmoney_kline_field_tokens(text)

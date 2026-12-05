@@ -975,6 +975,43 @@
       "anchor_note": "仅指 event_dc.ipo_calendar[] 的 RPTA_APP_IPOAPPLY IPO 申购/发行记录字段；与 convertible_bonds[] 的 RPT_BOND_CB_LIST 分开登记，均属 Eastmoney 来源族",
       "repository_mapping_status": "unconfirmed",
       "repositories": []
+    },
+    "开盘啦(kpl_w8)": {
+      "runtime_aliases": [],
+      "provider": "开盘啦",
+      "independence_family": "kpl",
+      "independence_status": "confirmed",
+      "anchor_eligible": false,
+      "anchor_note": "开盘啦 ZhiShuStockList_W8 个股接口（apphis.longhuvip.com）；独立于 market_sources 聚合标签和 DailyLimitPerformance 明细路径；不是日常采集运行源，无官方键级 schema。",
+      "repository_mapping_status": "confirmed",
+      "repositories": [
+        {
+          "url": "https://github.com/LowellLee/kpl",
+          "relation": "parallel_api_reference",
+          "status": "confirmed",
+          "evidence_files": [
+            "stock_common/sc_kpl.py",
+            "get_mak_report.py"
+          ],
+          "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
+        },
+        {
+          "url": "https://github.com/Rainynitesky/kaipanla-data-parser",
+          "relation": "parallel_api_reference",
+          "status": "confirmed",
+          "evidence_files": [
+            "stock_common/sc_kpl.py",
+            "get_mak_report.py"
+          ],
+          "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
+        }
+      ],
+      "dialog_confirmation": {
+        "status": "confirmed",
+        "confirmed_on": "2026-10-08",
+        "basis": "用户于 2026-10-08 明确确认此前列出的第 1–5 组仓库候选关系。",
+        "note": "按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。"
+      }
     }
   },
   "source_aliases": {

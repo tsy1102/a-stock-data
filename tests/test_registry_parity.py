@@ -9,6 +9,80 @@ from pathlib import Path
 from scripts import registry_parity
 
 
+def test_source_contract_history_superseded_by_empirical_is_validated_without_replay():
+    source_contract = {
+        "authority": "Official API contract",
+        "revision": "2026-12-01",
+        "path": "quote/field",
+        "locator": "Response field description",
+        "url": "https://example.org/api",
+    }
+    decision = {
+        "id": "contract-1",
+        "action": "verify_source_contract",
+        "previous_status": "unverified",
+        "previous_status_resolution": "registry_status_only_single_source",
+        "previous": {"canonical": "metric", "meaning": "旧定义", "unit": "元"},
+        "canonical": "metric",
+        "meaning": "已核实定义",
+        "unit": "元",
+        "rationale": "Official response contract.",
+        "source_contract": source_contract,
+    }
+    document = {
+        "reviewer": "Reviewer",
+        "reviewed_on": "2026-12-01",
+    }
+    adjudication = {
+        "id": "contract-1",
+        "action": "verify_source_contract",
+        "status": "verified",
+        "reviewer": "Reviewer",
+        "reviewed_on": "2026-12-01",
+        "decision_file": "adjudications/review.json",
+        "evidence_basis": "authoritative_source_contract",
+        "previous_status": "unverified",
+        "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract",
+        },
+        "metadata_change": {
+            "before": {"canonical": "metric", "meaning": "旧定义", "unit": "元"},
+            "after": {"canonical": "metric", "meaning": "已核实定义", "unit": "元"},
+        },
+        "rationale": "Official response contract.",
+        "source_contract": source_contract,
+    }
+    empirical = {
+        "id": "empirical-1",
+        "action": "verify_empirical_source_semantics",
+        "status": "verified",
+        "evidence_basis": "empirical_source_field_semantics",
+    }
+    row = {
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "status_evidence": {
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "adjudication_ids": ["empirical-1"],
+        },
+    }
+    history = [adjudication, empirical]
+
+    assert registry_parity._source_contract_entry_superseded_by_empirical(
+        row, history, 0, adjudication
+    )
+    assert registry_parity._source_contract_history_matches_decision(
+        adjudication, decision, document, "adjudications/review.json"
+    )
+    tampered = copy.deepcopy(adjudication)
+    tampered["rationale"] = "Changed after review."
+    assert not registry_parity._source_contract_history_matches_decision(
+        tampered, decision, document, "adjudications/review.json"
+    )
+
+
 def test_compatibility_projection_excludes_adjudicated_non_field_identities():
     source_records = [
         {"source": "tdx", "code": "real.value", "status": "verified"},

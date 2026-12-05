@@ -962,7 +962,9 @@ def _validated_source_contract_adjudications(
     seen_ids: set[str] = set()
     decision_cache: dict[str, dict[str, Any] | None] = {}
     persisted_ids_by_file: dict[str, set[str]] = {}
-    decision_rows_by_file: dict[str, dict[str, tuple[tuple[str, str], dict, dict, dict, str]]] = {}
+    decision_rows_by_file: dict[
+        str, dict[str, tuple[tuple[str, str], dict, dict, dict, str, bool]]
+    ] = {}
     invalid_pairs: set[tuple[str, str]] = set()
 
     for pair, row in rows.items():
@@ -988,7 +990,12 @@ def _validated_source_contract_adjudications(
             continue
 
         row_valid = True
-        for adjudication in source_entries:
+        for history_index, adjudication in enumerate(history):
+            if not isinstance(adjudication, dict) or not (
+                adjudication.get("action") in source_actions
+                or adjudication.get("evidence_basis") == "authoritative_source_contract"
+            ):
+                continue
             if adjudication.get("action") not in source_actions:
                 problems.append(f"{pair[0]}::{pair[1]} 源契约定案 action 无效")
                 row_valid = False
@@ -1066,7 +1073,17 @@ def _validated_source_contract_adjudications(
                 problems.append(f"源契约决策 id 在注册表中重复: {decision_id}")
                 row_valid = False
                 continue
-            file_rows[decision_id] = (pair, row, adjudication, decision, decision_file)
+            superseded = _source_contract_entry_superseded_by_empirical(
+                row, history, history_index, adjudication
+            )
+            file_rows[decision_id] = (
+                pair,
+                row,
+                adjudication,
+                decision,
+                decision_file,
+                superseded,
+            )
             persisted_ids_by_file.setdefault(cache_key, set()).add(decision_id)
 
         if is_source_contract_status:
@@ -1123,13 +1140,39 @@ def _validated_source_contract_adjudications(
         if expected_ids is None or set(file_rows) != expected_ids:
             invalid_pairs.update(entry[0] for entry in file_rows.values())
             continue
+        file_rows = decision_rows_by_file.get(cache_key, {})
+        superseded_rows = {
+            decision_id: entry for decision_id, entry in file_rows.items() if entry[5]
+        }
+        active_file_rows = {
+            decision_id: entry for decision_id, entry in file_rows.items() if not entry[5]
+        }
+        for decision_id, (
+            pair,
+            _,
+            adjudication,
+            decision,
+            decision_file,
+            _,
+        ) in superseded_rows.items():
+            if not _source_contract_history_matches_decision(
+                adjudication, decision, document, decision_file
+            ):
+                problems.append(
+                    f"{pair[0]}::{pair[1]} 已被来源内实证承接的源契约历史与决策文件不一致: "
+                    f"{decision_id}"
+                )
+                invalid_pairs.add(pair)
+        if not active_file_rows:
+            continue
+
         replay_registry = copy.deepcopy(reg)
         replay_rows = {
             (item["source"], item["code"]): item
             for item in fra.source_field_records(replay_registry)
         }
         reset_failed = False
-        for decision_id, (pair, _, _, decision, _) in file_rows.items():
+        for decision_id, (pair, _, _, decision, _, _) in active_file_rows.items():
             if decision.get("action") == "register_source_contract_field":
                 # Reconstruct the pre-adjudication state: this action exists
                 # specifically because the exact runtime identity was absent.
@@ -1196,21 +1239,27 @@ def _validated_source_contract_adjudications(
         if reset_failed:
             continue
 
-        decision_file = next(iter(file_rows.values()))[4]
+        decision_file = next(iter(active_file_rows.values()))[4]
+        replay_document = copy.deepcopy(document)
+        replay_document["decisions"] = [
+            decision
+            for decision in document.get("decisions", [])
+            if isinstance(decision, dict) and decision.get("id") in active_file_rows
+        ]
         try:
             replayed_registry, _ = aca.apply_source_contract_adjudications(
-                replay_registry, document, decision_file
+                replay_registry, replay_document, decision_file
             )
         except (KeyError, TypeError, ValueError) as exc:
             problems.append(f"源契约定案批次重放失败 {relative_path}: {exc}")
-            invalid_pairs.update(entry[0] for entry in file_rows.values())
+            invalid_pairs.update(entry[0] for entry in active_file_rows.values())
             continue
 
         replayed_rows = {
             (item["source"], item["code"]): item
             for item in fra.source_field_records(replayed_registry)
         }
-        for decision_id, (pair, row, adjudication, _, _) in file_rows.items():
+        for decision_id, (pair, row, adjudication, _, _, _) in active_file_rows.items():
             replayed_row = replayed_rows.get(pair, {})
             expected_adjudications = [
                 item
@@ -1282,6 +1331,88 @@ def _validated_source_contract_adjudications(
             matrix_addenda.setdefault(canonical, set()).add(pair[0])
 
     return declared, matrix_addenda, problems
+
+
+def _source_contract_entry_superseded_by_empirical(
+    row: dict, history: list, history_index: int, adjudication: dict
+) -> bool:
+    """Recognize contract history retained beneath a later active empirical decision."""
+    status_evidence = row.get("status_evidence")
+    active_ids = (
+        set(status_evidence.get("adjudication_ids", []))
+        if isinstance(status_evidence, dict)
+        and isinstance(status_evidence.get("adjudication_ids"), list)
+        else set()
+    )
+    if (
+        row.get("status") != "verified"
+        or row.get("status_resolution") != "verified_by_empirical_addendum"
+        or not isinstance(status_evidence, dict)
+        or status_evidence.get("evidence_basis") != "empirical_source_field_semantics"
+        or status_evidence.get("evidence_level") != "E3"
+        or not isinstance(adjudication.get("id"), str)
+    ):
+        return False
+    empirical_actions = {
+        "verify_empirical_source_semantics",
+        "revise_empirical_source_semantics",
+    }
+    return any(
+        isinstance(item, dict)
+        and item.get("id") in active_ids
+        and item.get("action") in empirical_actions
+        and item.get("status") == "verified"
+        and item.get("evidence_basis") == "empirical_source_field_semantics"
+        for item in history[history_index + 1 :]
+    )
+
+
+def _source_contract_history_matches_decision(
+    adjudication: dict, decision: dict, document: dict, decision_file: str
+) -> bool:
+    """Validate preserved contract history without replaying an obsolete precondition."""
+    try:
+        previous = aca._metadata_snapshot(decision.get("previous"), "decision.previous")
+        source_contract = aca._validate_source_contract(
+            decision.get("source_contract"), "decision.source_contract"
+        )
+        after = {key: decision.get(key, "") for key in ("canonical", "meaning", "unit")}
+        metadata_correction = aca._validate_source_contract_metadata_correction(
+            decision.get("metadata_correction"), previous, after
+        )
+    except (KeyError, TypeError, ValueError):
+        return False
+    expected = {
+        "id": decision.get("id"),
+        "action": decision.get("action"),
+        "status": "verified",
+        "reviewer": document.get("reviewer"),
+        "reviewed_on": document.get("reviewed_on"),
+        "decision_file": decision_file,
+        "evidence_basis": "authoritative_source_contract",
+        "previous_status": decision.get("previous_status"),
+        "status_resolution_change": {
+            "before": decision.get("previous_status_resolution"),
+            "after": "verified_by_source_contract",
+        },
+        "metadata_change": {"before": previous, "after": after},
+        "rationale": decision.get("rationale"),
+        "source_contract": source_contract,
+    }
+    for optional_key in (
+        "same_source_alias",
+        "metadata_correction",
+        "resolved_attribute_conflicts",
+    ):
+        if optional_key == "resolved_attribute_conflicts":
+            value = decision.get("previous_attribute_conflicts")
+        elif optional_key == "metadata_correction":
+            value = metadata_correction
+        else:
+            value = decision.get(optional_key)
+        if value is not None:
+            expected[optional_key] = value
+    return adjudication == expected
 
 
 def _source_contract_document_ids(

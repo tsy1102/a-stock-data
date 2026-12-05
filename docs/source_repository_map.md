@@ -29,6 +29,7 @@
 | 巨潮(cninfo) | active | cninfo | CNINFO | cninfo（confirmed） | 是 | unconfirmed | pending |
 | 市场源(market_sources) | active | market_sources | 多源聚合 | 未确认（unconfirmed） | 否 | unconfirmed | pending |
 | 开盘啦(kpl) | active | market_sources | 开盘啦 | 未确认（unconfirmed） | 否 | confirmed | confirmed（2026-10-08） |
+| 开盘啦(kpl_w8) | research_only | 未确认 | 开盘啦 | kpl（confirmed） | 否 | confirmed | confirmed（2026-10-08） |
 | 开盘啦(kpl_limit_up_detail) | active | kpl | 开盘啦 | kpl（confirmed） | 是 | confirmed | confirmed（2026-10-08） |
 | 开盘红 | active | kph | KPH / 开盘红（项目自有分页适配器） | kph（confirmed） | 是 | unconfirmed | pending |
 | 新浪(hq.sinajs) | active | sina | Sina | sina（confirmed） | 是 | confirmed | confirmed（2026-10-08） |
@@ -212,6 +213,15 @@
 ### 开盘啦(kpl)
 
 - 来源说明：这是历史字段标签，运行时仅映射到多源聚合容器 market_sources，不能作为开盘啦专用 API 或 KPL 独立来源身份；专用个股涨停明细身份是开盘啦(kpl_limit_up_detail) → kpl。
+- 对话确认：confirmed（2026-10-08）。按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。
+- [https://github.com/LowellLee/kpl](https://github.com/LowellLee/kpl) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
+  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+- [https://github.com/Rainynitesky/kaipanla-data-parser](https://github.com/Rainynitesky/kaipanla-data-parser) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
+  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+
+### 开盘啦(kpl_w8)
+
+- 来源说明：开盘啦 ZhiShuStockList_W8 个股接口（apphis.longhuvip.com）；独立于 market_sources 聚合标签和 DailyLimitPerformance 明细路径；不是日常采集运行源，无官方键级 schema。。
 - 对话确认：confirmed（2026-10-08）。按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。
 - [https://github.com/LowellLee/kpl](https://github.com/LowellLee/kpl) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
   - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py

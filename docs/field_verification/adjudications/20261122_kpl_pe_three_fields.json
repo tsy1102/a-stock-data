@@ -4,13 +4,13 @@
   "reviewer": "Codex source-contract review",
   "reviewed_on": "2026-11-22",
   "evidence_file": "docs/field_verification/adjudications/20261122_kpl_pe_three_fields.md",
-  "evidence_sha256": "50311ddb966faeec4360d4c879299b6c4d3c6064b56f7ac3c6000378abd525a2",
+  "evidence_sha256": "727d90b50d25335818d1462da69ba82e4a1fef90f05ee463849c42f24c80aa2b",
   "decisions": [
     {
       "id": "20261122-kpl-pe_dynamic-eastmoney-anchor",
       "action": "verify_source_contract",
       "target": {
-        "source": "开盘啦(kpl)",
+        "source": "开盘啦(kpl_w8)",
         "code": "pe_dynamic"
       },
       "previous_status": "conflict",
@@ -28,7 +28,7 @@
       "source_contract": {
         "authority": "开盘啦 W8 API 项目实际响应与固定版本第三方字段位置映射；东方财富官方估值定义作为语义锚。第三方资料不是 KPL 官方 schema。",
         "revision": "KPL response Day=2026-11-20 queried 2026-11-22; Rainynitesky/kaipanla-data-parser commit 7bfae30ab420e10af816584b7aa77e21c25c9e14",
-        "path": "stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8 -> apphis.longhuvip.com ZhiShuStockList_W8 data.list[*][60] -> 开盘啦(kpl)::pe_dynamic",
+        "path": "stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8 -> apphis.longhuvip.com ZhiShuStockList_W8 data.list[*][60] -> 开盘啦(kpl_w8)::pe_dynamic",
         "locator": "固定 README 4.3 中 W8 列表对应位置中文标签；本地实测响应 Day 2026-11-20；paired sample CSV 23 rows; mapped to Eastmoney stock/get f162.",
         "url": "https://github.com/Rainynitesky/kaipanla-data-parser/blob/7bfae30ab420e10af816584b7aa77e21c25c9e14/README.md"
       },
@@ -50,7 +50,7 @@
       "id": "20261122-kpl-pe_ttm-eastmoney-anchor",
       "action": "verify_source_contract",
       "target": {
-        "source": "开盘啦(kpl)",
+        "source": "开盘啦(kpl_w8)",
         "code": "pe_ttm"
       },
       "previous_status": "conflict",
@@ -68,7 +68,7 @@
       "source_contract": {
         "authority": "开盘啦 W8 API 项目实际响应与固定版本第三方字段位置映射；东方财富官方估值定义作为语义锚。第三方资料不是 KPL 官方 schema。",
         "revision": "KPL response Day=2026-11-20 queried 2026-11-22; Rainynitesky/kaipanla-data-parser commit 7bfae30ab420e10af816584b7aa77e21c25c9e14",
-        "path": "stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8 -> apphis.longhuvip.com ZhiShuStockList_W8 data.list[*][61] -> 开盘啦(kpl)::pe_ttm",
+        "path": "stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8 -> apphis.longhuvip.com ZhiShuStockList_W8 data.list[*][61] -> 开盘啦(kpl_w8)::pe_ttm",
         "locator": "固定 README 4.3 中 W8 列表对应位置中文标签；本地实测响应 Day 2026-11-20；paired sample CSV 23 rows; mapped to Eastmoney stock/get f164.",
         "url": "https://github.com/Rainynitesky/kaipanla-data-parser/blob/7bfae30ab420e10af816584b7aa77e21c25c9e14/README.md"
       },
@@ -90,7 +90,7 @@
       "id": "20261122-kpl-pe_static-eastmoney-anchor",
       "action": "verify_source_contract",
       "target": {
-        "source": "开盘啦(kpl)",
+        "source": "开盘啦(kpl_w8)",
         "code": "pe_static"
       },
       "previous_status": "conflict",
@@ -108,7 +108,7 @@
       "source_contract": {
         "authority": "开盘啦 W8 API 项目实际响应与固定版本第三方字段位置映射；东方财富官方估值定义作为语义锚。第三方资料不是 KPL 官方 schema。",
         "revision": "KPL response Day=2026-11-20 queried 2026-11-22; Rainynitesky/kaipanla-data-parser commit 7bfae30ab420e10af816584b7aa77e21c25c9e14",
-        "path": "stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8 -> apphis.longhuvip.com ZhiShuStockList_W8 data.list[*][62] -> 开盘啦(kpl)::pe_static",
+        "path": "stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8 -> apphis.longhuvip.com ZhiShuStockList_W8 data.list[*][62] -> 开盘啦(kpl_w8)::pe_static",
         "locator": "固定 README 4.3 中 W8 列表对应位置中文标签；本地实测响应 Day 2026-11-20；paired sample CSV 23 rows; mapped to Eastmoney stock/get f163.",
         "url": "https://github.com/Rainynitesky/kaipanla-data-parser/blob/7bfae30ab420e10af816584b7aa77e21c25c9e14/README.md"
       },

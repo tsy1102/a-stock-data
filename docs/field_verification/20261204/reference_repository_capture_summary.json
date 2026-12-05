@@ -3,19 +3,11 @@
   "status": "partial",
   "data_date": "2026-12-04",
   "market_phase": "closed",
-  "captured_at": "2026-12-05T18:40:42+08:00",
-  "capture_scope": "targeted_resume",
+  "captured_at": "2026-12-06T01:48:19+08:00",
+  "capture_scope": "full_inventory",
   "resumed_sources": [],
   "resumed_interface_ids": [],
-  "resumed_efinance_routes": [
-    "get_base_info",
-    "get_belong_board",
-    "get_deal_detail",
-    "get_history_bill",
-    "get_latest_ndays_quote",
-    "get_latest_quote",
-    "get_today_bill"
-  ],
+  "resumed_efinance_routes": [],
   "crosswalk_sha256": "0cfa3f3ef09cff29a2f302f704dd3ccf895c725badf6c0d0bc522246289f2723",
   "interface_count": 257,
   "interface_status_counts": {
@@ -30,20 +22,26 @@
   },
   "efinance_route_count": 18,
   "efinance_status_counts": {
-    "failed": 2,
-    "partial": 2,
-    "provider_cooldown": 4,
-    "sampled": 10
+    "partial": 3,
+    "provider_cooldown": 3,
+    "sampled": 12
   },
-  "gateway_observed_call_count": 954,
+  "gateway_observed_call_count": 1040,
   "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
-  "source_stop_reasons": {},
+  "source_stop_reasons": {
+    "cninfo": "three consecutive interface failures; source sampling stopped",
+    "tdx": "three consecutive interface failures; source sampling stopped"
+  },
   "interface_stop_reasons": {
+    "eastmoney:eastmoney_stock_sector_belong": "SourceUnavailableError: Eastmoney stock sector belong request failed: <urlopen error provider_cooldown>",
+    "eastmoney:eastmoney_sector_realtime": "SourceUnavailableError: Eastmoney sector realtime request failed: <urlopen error provider_cooldown>",
+    "eastmoney:eastmoney_stock_realtime_snapshot": "SourceUnavailableError: Eastmoney stock realtime snapshot request failed: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:market_realtime_quotes_page_5": "_ReferenceRequestError: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:quote_history": "_ReferenceRequestError: <urlopen error provider_cooldown>",
     "eastmoney:efinance:base_info": "_ReferenceRequestError: <urlopen error provider_cooldown>",
     "eastmoney:efinance:deal_detail": "_ReferenceRequestError: <urlopen error provider_cooldown>",
     "eastmoney:efinance:latest_quote_batch": "_ReferenceRequestError: <urlopen error provider_cooldown>",
-    "eastmoney:efinance:latest_ndays": "_ReferenceRequestError: <urlopen error provider_cooldown>",
-    "eastmoney:efinance:belong_board": "_ReferenceRequestError: <urlopen error provider_cooldown>"
+    "eastmoney:efinance:latest_ndays": "_ReferenceRequestError: <urlopen error provider_cooldown>"
   },
   "interfaces": [
     {
@@ -1796,7 +1794,7 @@
       "planned_request_count": 1,
       "successful_request_count": 1,
       "missing_parameter_counts": {},
-      "requests_added": 1,
+      "requests_added": 0,
       "request_count_scope": "project_gateway_calls; excludes provider-internal retries and TDX adapter socket calls",
       "date_qualification": "exploratory_only; verify actual source dates before collision use"
     },
@@ -1850,7 +1848,7 @@
       "planned_request_count": 1,
       "successful_request_count": 1,
       "missing_parameter_counts": {},
-      "requests_added": 1,
+      "requests_added": 0,
       "request_count_scope": "project_gateway_calls; excludes provider-internal retries and TDX adapter socket calls",
       "date_qualification": "exploratory_only; verify actual source dates before collision use"
     },
@@ -1963,7 +1961,7 @@
       "planned_request_count": 1,
       "successful_request_count": 1,
       "missing_parameter_counts": {},
-      "requests_added": 1,
+      "requests_added": 0,
       "request_count_scope": "project_gateway_calls; excludes provider-internal retries and TDX adapter socket calls",
       "date_qualification": "exploratory_only; verify actual source dates before collision use"
     },
@@ -2614,7 +2612,7 @@
       "planned_request_count": 1,
       "successful_request_count": 1,
       "missing_parameter_counts": {},
-      "requests_added": 1,
+      "requests_added": 0,
       "request_count_scope": "project_gateway_calls; excludes provider-internal retries and TDX adapter socket calls",
       "date_qualification": "exploratory_only; verify actual source dates before collision use"
     },
@@ -6587,7 +6585,7 @@
       "project_route": "direct pinned-route sample",
       "daily_sample": "quote_history",
       "scope_note": "Directly sample a bounded 90-day daily-adjusted history window per stock.",
-      "status": "failed",
+      "status": "provider_cooldown",
       "sample_count": 20,
       "successful_sample_count": 0,
       "target_stock_count": 20,
@@ -6661,7 +6659,7 @@
         "quote_history"
       ],
       "upstream_rate_limit_count": 0,
-      "provider_cooldown_skip_count": 19,
+      "provider_cooldown_skip_count": 20,
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false
     },
@@ -6800,7 +6798,7 @@
       "project_route": "direct pinned-route sample",
       "daily_sample": "base_info",
       "scope_note": "Directly sample the pinned stock/get field set per stock; preserve endpoint-scoped fNN identity.",
-      "status": "failed",
+      "status": "provider_cooldown",
       "sample_count": 20,
       "successful_sample_count": 0,
       "target_stock_count": 20,
@@ -6874,7 +6872,7 @@
         "base_info"
       ],
       "upstream_rate_limit_count": 0,
-      "provider_cooldown_skip_count": 19,
+      "provider_cooldown_skip_count": 20,
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false
     },
@@ -6885,18 +6883,19 @@
       "project_route": "direct project-limited sample",
       "daily_sample": "deal_detail",
       "scope_note": "Sample the latest 100 detail rows per stock, not efinance's unbounded million-row request.",
-      "status": "provider_cooldown",
+      "status": "partial",
       "sample_count": 20,
-      "successful_sample_count": 0,
+      "successful_sample_count": 4,
       "target_stock_count": 20,
-      "successful_stock_request_count": 0,
-      "matched_stock_count": 0,
-      "matched_codes": [],
-      "unmatched_codes": [
+      "successful_stock_request_count": 4,
+      "matched_stock_count": 4,
+      "matched_codes": [
         "000007",
         "000011",
         "000037",
-        "000568",
+        "000568"
+      ],
+      "unmatched_codes": [
         "000678",
         "002034",
         "002242",
@@ -6915,10 +6914,6 @@
         "920508"
       ],
       "missing_request_codes": [
-        "000007",
-        "000011",
-        "000037",
-        "000568",
         "000678",
         "002034",
         "002242",
@@ -6959,7 +6954,7 @@
         "deal_detail"
       ],
       "upstream_rate_limit_count": 0,
-      "provider_cooldown_skip_count": 20,
+      "provider_cooldown_skip_count": 16,
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false
     },
@@ -7036,18 +7031,19 @@
       "project_route": "direct project-limited sample",
       "daily_sample": "latest_ndays",
       "scope_note": "Use the pinned efinance 1-minute route with ndays=1; preserve raw trend tuples.",
-      "status": "provider_cooldown",
+      "status": "partial",
       "sample_count": 20,
-      "successful_sample_count": 0,
+      "successful_sample_count": 4,
       "target_stock_count": 20,
-      "successful_stock_request_count": 0,
-      "matched_stock_count": 0,
-      "matched_codes": [],
-      "unmatched_codes": [
+      "successful_stock_request_count": 4,
+      "matched_stock_count": 4,
+      "matched_codes": [
         "000007",
         "000011",
         "000037",
-        "000568",
+        "000568"
+      ],
+      "unmatched_codes": [
         "000678",
         "002034",
         "002242",
@@ -7066,10 +7062,6 @@
         "920508"
       ],
       "missing_request_codes": [
-        "000007",
-        "000011",
-        "000037",
-        "000568",
         "000678",
         "002034",
         "002242",
@@ -7110,7 +7102,7 @@
         "latest_ndays"
       ],
       "upstream_rate_limit_count": 0,
-      "provider_cooldown_skip_count": 20,
+      "provider_cooldown_skip_count": 16,
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false
     },
@@ -7121,11 +7113,11 @@
       "project_route": "direct project-limited sample",
       "daily_sample": "top10_holder",
       "scope_note": "Fetch available report dates, then the latest report-period detail per stock.",
-      "status": "partial",
+      "status": "sampled",
       "sample_count": 20,
-      "successful_sample_count": 2,
+      "successful_sample_count": 20,
       "target_stock_count": 20,
-      "successful_stock_request_count": 2,
+      "successful_stock_request_count": 20,
       "matched_stock_count": 0,
       "matched_codes": [],
       "unmatched_codes": [
@@ -7150,47 +7142,28 @@
         "920118",
         "920508"
       ],
-      "missing_request_codes": [
-        "000007",
-        "000011",
-        "000037",
-        "000568",
-        "000678",
-        "002034",
-        "002242",
-        "300031",
-        "300788",
-        "301190",
-        "600519",
-        "600675",
-        "600825",
-        "688327",
-        "688553",
-        "688589",
-        "920118",
-        "920508"
-      ],
+      "missing_request_codes": [],
       "sample_event_ids": [
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_dates",
         "top10_holder_dates",
         "top10_holder_detail",
         "top10_holder_detail",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates",
-        "top10_holder_dates"
+        "top10_holder_detail",
+        "top10_holder_detail",
+        "top10_holder_detail"
       ],
       "upstream_rate_limit_count": 0,
       "provider_cooldown_skip_count": 0,
@@ -7500,11 +7473,11 @@
       "project_route": "direct pinned-route sample",
       "daily_sample": "belong_board",
       "scope_note": "Directly sample the pinned Slist route per stock; preserve its exact secid and spt values.",
-      "status": "provider_cooldown",
+      "status": "sampled",
       "sample_count": 20,
-      "successful_sample_count": 0,
+      "successful_sample_count": 20,
       "target_stock_count": 20,
-      "successful_stock_request_count": 0,
+      "successful_stock_request_count": 20,
       "matched_stock_count": 0,
       "matched_codes": [],
       "unmatched_codes": [
@@ -7529,28 +7502,7 @@
         "920118",
         "920508"
       ],
-      "missing_request_codes": [
-        "000007",
-        "000011",
-        "000037",
-        "000568",
-        "000678",
-        "002034",
-        "002242",
-        "300031",
-        "300788",
-        "301190",
-        "600309",
-        "600519",
-        "600675",
-        "600825",
-        "601288",
-        "688327",
-        "688553",
-        "688589",
-        "920118",
-        "920508"
-      ],
+      "missing_request_codes": [],
       "sample_event_ids": [
         "belong_board",
         "belong_board",
@@ -7574,7 +7526,7 @@
         "belong_board"
       ],
       "upstream_rate_limit_count": 0,
-      "provider_cooldown_skip_count": 20,
+      "provider_cooldown_skip_count": 0,
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false
     },

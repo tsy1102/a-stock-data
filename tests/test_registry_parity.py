@@ -1575,10 +1575,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     }
     assert unregistered_paths == {
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
     }
-    assert len(captured) - len(unregistered_paths) == 57
+    assert len(captured) - len(unregistered_paths) == 58
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
@@ -1590,6 +1589,26 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "path": row["code"],
             }
         ]
+    cls_suspend = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] == "cls_market_emotion.up_down_dis.suspend_num"
+    )
+    assert cls_suspend["status"] == "verified"
+    assert cls_suspend["status_resolution"] == "verified_by_empirical_addendum"
+    assert cls_suspend["canonical"] == "cls_market_emotion_suspended_stock_count"
+    assert cls_suspend["unit"] == "只"
+    assert cls_suspend["status_evidence"]["adjudication_ids"] == [
+        "20261205-market-sources-cls-suspend-num"
+    ]
+    assert cls_suspend["status_evidence"]["evidence_basis"] == ("empirical_source_field_semantics")
+    assert cls_suspend["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261204/raw_market_sources.json",
+            "path": "cls_market_emotion.up_down_dis.suspend_num",
+        }
+    ]
     cls_flat = next(
         row
         for row in captured
@@ -1679,6 +1698,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "plate_rotation_matrix.plates[].cells[].value"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.rise_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.fall_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
         ("市场源(market_sources)", "kpl_up_down.rise_num"),
         ("市场源(market_sources)", "kpl_up_down.fall_num"),
         ("市场源(market_sources)", "errcode"),
@@ -1838,6 +1858,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "cls_market_emotion.up_down_dis.rise_num",
         "cls_market_emotion.up_down_dis.fall_num",
         "cls_market_emotion.up_down_dis.flat_num",
+        "cls_market_emotion.up_down_dis.suspend_num",
         "kpl_up_down.rise_num",
         "kpl_up_down.fall_num",
         "speed",
@@ -2083,7 +2104,6 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "ttag"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
-        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
     }
     for row in unverified:

@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.29] - 2026-12-05
+
+### CLS `suspend_num` 停牌家数定案
+- 将精确路径 `市场源(market_sources)::cls_market_emotion.up_down_dis.suspend_num` 定案为 CLS 市场情绪响应中的停牌证券家数，单位“只”。唯一日期合格的 2026-12-04 响应值为 4，与当日公开停牌清单和四份发行人公告相符；未知统计范围、盘中临停处理与一般日期规则仍保留边界。
+- 其他 28 条成功历史响应没有足够的逐源日期锚，不计作逐日对照；不新增跨源映射。日常未验证字段由 431 条降至 430 条，冲突仍为 4。详见[裁决证据](docs/field_verification/adjudications/20261205_market_sources_suspend_num_evidence.md)。
+
 ## [17.8.28] - 2026-12-05
 
 ### KPL W8 历史回包复核

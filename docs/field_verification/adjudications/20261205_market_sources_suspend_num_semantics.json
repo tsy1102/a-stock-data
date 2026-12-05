@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-05",
+  "evidence_file": "docs/field_verification/adjudications/20261205_market_sources_suspend_num_evidence.md",
+  "evidence_sha256": "f3da56683ffd4b223a8071586d61efbdd2188126f8b7c84b6d1583ef5d0e676b",
+  "decisions": [
+    {
+      "id": "20261205-market-sources-cls-suspend-num",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.up_down_dis.suspend_num"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_emotion_suspended_stock_count",
+      "meaning": "CLS 映射的 market_emotion_cls 响应中，up_down_dis.suspend_num 表示停牌证券家数。2026-12-04 日期合格样本为 4，与当日停牌清单的 4 只相符。该结论确认字段的基本计数角色，不确认证券总体、盘中临停是否计入、退市或特殊证券处理规则及接口通用数据日期。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "精确采集链为 stock_common/sc_datasource/_misc.py::get_cls_market_emotion() → 固定依赖 levistock==0.1.8 的 market_emotion_cls()，并原样保留响应字典。2026-12-04 唯一日期合格 CLS 响应中的精确路径值为 4；当日每日经济新闻列出四只停牌证券，第三方逐日清单也列出同样四只，四只证券分别有发行人正式公告支持。该完整名单与单个聚合值吻合，没有反例。其余成功历史响应仅用于确认路径类型、单次出现和非恒定整数，不作为来源日期合格的比较样本。该裁决仅确认精确 CLS 来源路径的基本语义，不写入 mappings。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后审计 31 个含完整 CLS 响应的目录：29 个为当次成功调用，2 个仅补采其他 selected_units 而排除。正式比较只纳入 2026-12-04 一条 CLS 响应：同响应日期锚确认业务日为 12-04，目标值 4 对照当日完整停牌清单 4 只；另外 28 个成功响应因缺少已核实的逐源日期或同日完整对照而排除。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 4,
+        "excluded_count": 30,
+        "stock_count": 4
+      }
+    }
+  ]
+}

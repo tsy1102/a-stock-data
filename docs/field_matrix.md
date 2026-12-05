@@ -6,23 +6,24 @@
 
 ### 零·B 字段×源总表（自动生成，勿手改）
 
-> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2099 个字段 / 2347 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
+> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2101 个字段 / 2353 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
 
 > 来源展示顺序为易→难的风险参考，不代表运行时调用优先级；TDX-0x0010/F10 与 TDX-eltdx 属同一来源族，不能按独立来源计证据。（V17.0.7 层级定案；2026-09-07 thsdk 已退役，不再列为活体源）：ZHB（离线零网络）→ TDX TCP（0x0010/F10/eltdx）→ 腾讯（不封 IP）→ **同花顺-fuyao（官方 REST，盘后可查+独立风控域，V17.0.7 升为财务 TTM 族主源）** → 新浪 → 巨潮 → 东财（限流最严）→ 其他。
 
 > 字段名基于章节标题分类推断，精确接口见各节；正文修改后重跑本脚本即同步。
 
-**B.1 多来源字段（193 个；表示登记了多个来源标签，不等同于独立来源，也不是运行时 fallback 表）**
+**B.1 多来源字段（195 个；表示登记了多个来源标签，不等同于独立来源，也不是运行时 fallback 表）**
 
 | 字段 | 登记来源标签数 | 来源标签（按风险参考顺序） |
 |:---|:---:|:---|
 | amount | 9 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl)、开盘红、AxData、东财、TDX(双命名源)、ZHB-tdxstat2、市场源(market_sources) |
+| name | 7 | TDX-0x0010/F10、TDX-eltdx、FTShare REST、同花顺-fuyao、开盘啦(kpl)、AxData、东财 |
 | change_pct | 7 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl)、AxData、ZHB-tdxstat、东财-push2ex、市场源(market_sources) |
-| name | 6 | TDX-0x0010/F10、TDX-eltdx、FTShare REST、同花顺-fuyao、AxData、东财 |
 | price | 6 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl)、东财、TDX(双命名源)、东财-push2ex |
 | open | 5 | TDX-eltdx、FTShare REST、新浪、AxData、TDX(双命名源) |
 | seal_amount | 5 | TDX-eltdx、开盘啦(kpl)、开盘红、AxData、东财-push2ex |
 | date | 4 | TDX-0x0010/F10、TDX-eltdx、AxData、东财 |
+| code | 4 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl)、东财 |
 | rank | 4 | TDX-0x0010/F10、TDX-eltdx、财联社、东财 |
 | turnover | 4 | FTShare REST、新浪、开盘红、新浪(扩展API) |
 | limit_time | 4 | TDX-0x0010/F10、开盘红、市场源(market_sources)、开盘红(Levistock适配) |
@@ -30,7 +31,6 @@
 | low | 4 | TDX-eltdx、FTShare REST、AxData、TDX(双命名源) |
 | pe_ttm | 4 | TDX-eltdx、FTShare REST、开盘啦(kpl)、ZHB-tdxstat |
 | 行情 | 3 | TDX-0x0010/F10、同花顺-fuyao、东财 |
-| code | 3 | TDX-0x0010/F10、TDX-eltdx、东财 |
 | close | 3 | TDX-eltdx、FTShare REST、东财 |
 | time | 3 | TDX-0x0010/F10、TDX-eltdx、东财 |
 | turnover_rate | 3 | FTShare REST、开盘红、东财 |
@@ -196,6 +196,8 @@
 | fund_large_sell | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | fund_large_today | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | quote_price_precision_digits | 2 | 东财-push2(stock/get)、东财-ulist239(np/get) |
+| main_buy | 2 | 开盘啦(kpl)、开盘啦(kpl_limit_up_detail) |
+| main_sell | 2 | 开盘啦(kpl)、开盘啦(kpl_limit_up_detail) |
 | kph_industry_limit_up_count | 2 | 开盘红、开盘红(Levistock适配) |
 | [22] | 2 | 新浪(hq.sinajs)、腾讯(qt.gtimg) |
 | [24] | 2 | 新浪(hq.sinajs)、腾讯(qt.gtimg) |
@@ -224,7 +226,7 @@
   - … 其余 121 个见正文
 - **新浪（19）**：URL、ask、ask_vol、bid、bid_vol、delta、gamma、iv、last、limit_down、limit_up、open_interest、report_list.{期次}.data[].item_title、report_type、strike、theory、theta、vega、参数
 - **财联社（14）**：catalyst、cur_heat、limit_up_board、market_degree、performance、profit_ratio、rank_change、shsz_balance、shsz_balance_change_px、up_down_dis、up_open_num、up_open_ratio、up_ratio、up_ratio_num
-- **开盘啦(kpl)（6）**：actual_float_mv、kpl_market_broken_ratio_response_date、pe_dynamic、pe_static、sector_code、zt_time
+- **开盘啦(kpl)（8）**：actual_float_mv、board_tag、kpl_market_broken_ratio_response_date、main_net、pe_dynamic、pe_static、sector_code、zt_time
 - **开盘红（32）**：Detail、StockList、TagID、TagName、TagShuXing、ZSCode、ZSName、avg_change、buy_amount、dt、fall_dist、fall_num、flat、industry_zt、net_inflow、net_inflow_5d、open_time、q_zrcs、qscln、rise_dist、rise_num、s_zrcs、seal_money、sell_amount、sign、sjdt、sjzt、stdt、stock_count、stzt、szln、zt
 - **akshare（13）**：BPS、EPS、PE 历史百分位、push2 f137、push2 f51、push2 f55、两融 RZJME、历史分红、扣非净利、板块资金流 f62、涨跌停价、股息率、龙虎榜 EXPLAIN
 - **沪深交易所（12）**：sse_e_interaction_answer_time、sse_e_interaction_company_reply_text、sse_e_interaction_item_id、sse_e_interaction_question_text、sse_e_interaction_questioner_display_name、sse_etf_scale_statistics_date、sse_etf_subcategory、sse_etf_total_shares_10k、szse_etf_current_scale_measurement_date、szse_etf_current_scale_shares_10k、szse_etf_investment_category、szse_etf_listing_date
@@ -252,7 +254,7 @@
 - **巨潮(cninfo)（4）**：announcement_attachment_path、announcement_id、announcement_publish_date、announcement_title
 - **市场源(market_sources)（90）**：cls_market_emotion_down_limit_count、cls_market_emotion_fall_0_2_pct_count、cls_market_emotion_fall_2_4_pct_count、cls_market_emotion_fall_4_6_pct_count、cls_market_emotion_fall_6_8_pct_count、cls_market_emotion_fall_8_10_pct_including_limit_count、cls_market_emotion_fall_stock_count、cls_market_emotion_flat_stock_count、cls_market_emotion_rise_0_2_pct_count、cls_market_emotion_rise_2_4_pct_count、cls_market_emotion_rise_4_6_pct_count、cls_market_emotion_rise_6_8_pct_count、cls_market_emotion_rise_8_10_pct_including_limit_count、cls_market_emotion_rise_stock_count、cls_market_emotion_suspended_stock_count、cls_market_emotion_up_limit_count、cls_market_failed_seal_stock_count、cls_market_limit_up_ladder、cls_market_limit_up_ladder_one_board_promotion_rate、cls_market_limit_up_ladder_three_plus_promotion_rate、cls_market_limit_up_ladder_two_board_promotion_rate、cls_market_limit_up_stock_count、cls_market_seal_rate_pct、cls_prev_limit_up_next_day_avg_return、cls_prev_limit_up_next_day_high_open_ratio、cls_prev_limit_up_next_day_positive_close_ratio、cls_shsz_turnover_amount、cls_shsz_turnover_change_amount、duanxianxia_kaipan_plate_strength_score、eastmoney_lhb_analysis_text、eastmoney_lhb_buy_amount、eastmoney_lhb_change_rate_pct、eastmoney_lhb_close_price、eastmoney_lhb_deal_amount、eastmoney_lhb_deal_amount_to_market_turnover_pct、eastmoney_lhb_float_market_cap、eastmoney_lhb_internal_security_code、eastmoney_lhb_listing_date、eastmoney_lhb_listing_reason_category_code、eastmoney_lhb_listing_reason_text、eastmoney_lhb_market_abbreviation、eastmoney_lhb_market_segment_code、eastmoney_lhb_market_segment_name、eastmoney_lhb_market_suffixed_security_code、eastmoney_lhb_net_amount_to_market_turnover_pct、eastmoney_lhb_net_buy_amount、eastmoney_lhb_post_listing_day_10_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_1_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_20_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_2_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_30_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_5_adjusted_close_change_rate、eastmoney_lhb_record_id、eastmoney_lhb_security_code、eastmoney_lhb_security_market_total_amount、eastmoney_lhb_security_name、eastmoney_lhb_security_type_code、eastmoney_lhb_sell_amount、eastmoney_lhb_top5_buy_seat_category_sequence、eastmoney_lhb_top5_buy_turnover_ratio_pct
   - … 其余 30 个见正文
-- **开盘啦(kpl_limit_up_detail)（5）**：has_intraday_limit_up_break、kpl_category_limit_up_stock_count、kpl_limit_up_sequence_label、main_buy、main_sell
+- **开盘啦(kpl_limit_up_detail)（3）**：has_intraday_limit_up_break、kpl_category_limit_up_stock_count、kpl_limit_up_sequence_label
 - **开盘红(Levistock适配)（15）**：kph_market_fall_interval_stock_count_distribution、kph_market_fall_stock_count、kph_market_flat_stock_count、kph_market_limit_down_stock_count、kph_market_limit_up_stock_count、kph_market_non_st_limit_up_stock_count、kph_market_popularity_assessment_text、kph_market_rise_interval_stock_count_distribution、kph_market_rise_stock_count、reason_detail、reason_short、前一交易日沪市成交额、前一交易日沪深两市合计成交额、沪市成交额、沪深两市合计成交额
 - **新浪(hq.sinajs)（3）**：[16]、[18]、quote_trading_status_code
 - **新浪(研报列表)（3）**：sina_research_report_category、sina_research_report_id、sina_research_report_publication_date

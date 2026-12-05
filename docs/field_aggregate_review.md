@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 188 个 code；聚合定义不完整 116 个 code；疑似合并文本 784 条逐源记录。
+> 聚合歧义 188 个 code；聚合定义不完整 116 个 code；疑似合并文本 786 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -591,7 +591,7 @@
 
 ### `change_pct` — ambiguous
 
-聚合问题：meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
@@ -600,7 +600,7 @@
 | ZHB-tdxstat · `change_pct` | change_pct | 当日涨跌幅 | % | `verified` |
 | 东财-push2ex · `change_pct` | change_pct | 当日涨跌幅（百分比）；接口原始值保留比 KPL col_22 更多的小数位，三个有效日期 271 组对照均在 0.02 个百分点内，按两位小数四舍五入后相等。 | % | `verified` |
 | 市场源(market_sources) · `change_pct` | change_pct | 涨跌幅 | — | `verified` |
-| 开盘啦(kpl) · `change_pct` | change_pct | 涨跌幅% | % | `unverified` |
+| 开盘啦(kpl) · `change_pct` | change_pct | 涨跌幅 | % | `verified` |
 
 ### `change_rate` — ambiguous
 
@@ -644,7 +644,7 @@
 | 东财-热榜(em_hot) · `code` | — | — | — | `verified` |
 | 巨潮(cninfo) · `code` | code | 问答所属的六位股票代码 | 6位字符串 | `verified` |
 | 市场源(market_sources) · `code` | code | 股票代码 | — | `verified` |
-| 开盘啦(kpl) · `code` | code | 股票代码 | — | `unverified` |
+| 开盘啦(kpl) · `code` | code | 股票代码 | — | `verified` |
 | 财联社(cls) · `code` | — | — | — | `unverified` |
 
 ### `color` — incomplete
@@ -2410,12 +2410,12 @@
 
 ### `main_buy` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `main_buy` | kpl_sector_main_buy | 开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。 | — | `verified` |
-| 开盘啦(kpl) · `main_buy` | main_buy | 主力买入额 | 元 | `unverified` |
+| 开盘啦(kpl) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 | 开盘啦(kpl_limit_up_detail) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 
 ### `main_inflow` — ambiguous
@@ -2438,12 +2438,12 @@
 
 ### `main_sell` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `main_sell` | kpl_sector_main_sell | 开盘啦精选板块实时榜中的主力卖出金额，对应响应数组 row[8]；保留样本的原始响应值均为负。底层金额单位未确认。 | — | `verified` |
-| 开盘啦(kpl) · `main_sell` | main_sell | 主力卖出额 | 元 | `unverified` |
+| 开盘啦(kpl) · `main_sell` | main_sell | 主力卖出额（卖出流出以负值表示） | 元 | `verified` |
 | 开盘啦(kpl_limit_up_detail) · `main_sell` | main_sell | 主力卖出额（负值表示卖出流出） | 元 | `verified` |
 
 ### `market` — ambiguous
@@ -2489,7 +2489,7 @@
 | 东财-热榜(em_hot) · `name` | — | — | — | `verified` |
 | 同花顺-fuyao · `name` | name | A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。 | — | `verified` |
 | 市场源(market_sources) · `name` | name | 股票名称 | — | `verified` |
-| 开盘啦(kpl) · `name` | name | 股票名称 | — | `unverified` |
+| 开盘啦(kpl) · `name` | name | 股票名称 | — | `verified` |
 | 财联社(cls) · `name` | — | — | — | `unverified` |
 
 ### `net_inflow` — ambiguous
@@ -3644,8 +3644,10 @@
 | 开盘啦(kpl) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
 | 开盘啦(kpl) | `Theme` | Theme/InfoBKR | — | `unverified` |
 | 开盘啦(kpl) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |
+| 开盘啦(kpl) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
 | 开盘啦(kpl) | `date` | kpl_market_broken_ratio_response_date | RiseFallAnalysis 响应附带的统计日期标签（YYYY-MM-DD）；不单独证明该来源的实际数据日契约。 | `verified` |
 | 开盘啦(kpl) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
+| 开盘啦(kpl) | `main_net` | main_net | 主力净额（主力买入额 + 主力卖出额；卖出额为负值） | `verified` |
 | 开盘啦(kpl) | `strong` | kpl_market_sentiment_score | ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。 | `verified` |
 | 开盘啦(kpl) | `tip` | kpl_market_sentiment_guidance_text | ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | `verified` |

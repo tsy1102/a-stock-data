@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 211,
+      "aggregate_status_scope_unresolved": 205,
       "collector_output_container": 20,
       "conflict": 4,
       "disproved": 354,
@@ -23,16 +23,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 298,
+      "registry_status_only_single_source": 297,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 538,
-      "verified": 2055,
-      "verified_by_empirical_addendum": 420,
+      "unverified": 531,
+      "verified": 2062,
+      "verified_by_empirical_addendum": 427,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 740
@@ -8960,12 +8960,12 @@
       ],
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "canonical": "board_tag",
-      "meaning": "所属板块标签",
+      "meaning": "个股所属题材/概念标签列表",
       "unit": "—",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "开盘啦(kpl)": "unverified"
+        "开盘啦(kpl)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -9578,7 +9578,7 @@
         "ZHB-tdxstat": "verified",
         "东财-push2ex": "verified",
         "市场源(market_sources)": "verified",
-        "开盘啦(kpl)": "unverified"
+        "开盘啦(kpl)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -10606,7 +10606,7 @@
         "东财-热榜(em_hot)": "verified",
         "巨潮(cninfo)": "verified",
         "市场源(market_sources)": "verified",
-        "开盘啦(kpl)": "unverified",
+        "开盘啦(kpl)": "verified",
         "财联社(cls)": "unverified"
       },
       "aggregation_status": "ambiguous",
@@ -26715,14 +26715,13 @@
       "status": "conflict",
       "source_statuses": {
         "市场源(market_sources)": "verified",
-        "开盘啦(kpl)": "unverified",
+        "开盘啦(kpl)": "verified",
         "开盘啦(kpl_limit_up_detail)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
         "meaning_differs",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -26770,12 +26769,13 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "开盘啦(kpl)": "unverified"
+        "开盘啦(kpl)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
         "meaning_incomplete",
+        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -26895,14 +26895,13 @@
       "status": "conflict",
       "source_statuses": {
         "市场源(market_sources)": "verified",
-        "开盘啦(kpl)": "unverified",
+        "开盘啦(kpl)": "verified",
         "开盘啦(kpl_limit_up_detail)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
         "meaning_differs",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -27737,7 +27736,7 @@
         "东财-热榜(em_hot)": "verified",
         "同花顺-fuyao": "verified",
         "市场源(market_sources)": "verified",
-        "开盘啦(kpl)": "unverified",
+        "开盘啦(kpl)": "verified",
         "财联社(cls)": "unverified"
       },
       "aggregation_status": "ambiguous",
@@ -40883,7 +40882,8 @@
     "code": [
       "TDX-0x0010/F10",
       "TDX-eltdx",
-      "东财"
+      "东财",
+      "开盘啦(kpl)"
     ],
     "name": [
       "AxData",
@@ -40891,7 +40891,8 @@
       "TDX-0x0010/F10",
       "TDX-eltdx",
       "东财",
-      "同花顺-fuyao"
+      "同花顺-fuyao",
+      "开盘啦(kpl)"
     ],
     "reason": [
       "东财"
@@ -45356,9 +45357,11 @@
       "东财-资金流(em_fund_flow)"
     ],
     "main_buy": [
+      "开盘啦(kpl)",
       "开盘啦(kpl_limit_up_detail)"
     ],
     "main_sell": [
+      "开盘啦(kpl)",
       "开盘啦(kpl_limit_up_detail)"
     ],
     "has_intraday_limit_up_break": [
@@ -46627,6 +46630,12 @@
     ],
     "cls_market_emotion_fall_8_10_pct_including_limit_count": [
       "市场源(market_sources)"
+    ],
+    "board_tag": [
+      "开盘啦(kpl)"
+    ],
+    "main_net": [
+      "开盘啦(kpl)"
     ]
   },
   "mappings": [
@@ -302166,14 +302175,15 @@
       "identity": "开盘啦(kpl)::board_tag",
       "path": "board_tag",
       "canonical": "board_tag",
-      "meaning": "所属板块标签",
+      "meaning": "个股所属题材/概念标签列表",
       "unit": "—",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -302182,8 +302192,25 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-board_tag"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 26,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -302193,6 +302220,41 @@
           "unit": "—",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "board_tag",
+          "meaning": "个股所属题材/概念标签列表",
+          "unit": "—",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-board_tag",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "board_tag",
+              "meaning": "所属板块标签",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "board_tag",
+              "meaning": "个股所属题材/概念标签列表",
+              "unit": "—"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -302207,7 +302269,52 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261205-kpl-w8-board_tag",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "board_tag",
+            "meaning": "所属板块标签",
+            "unit": "—"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "board_tag",
+              "meaning": "所属板块标签",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "board_tag",
+              "meaning": "个股所属题材/概念标签列表",
+              "unit": "—"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网产品页标示“题材/风口概念”；W8 [4] 与同日 KPL DailyLimitPerformance 的 sector 对 605018 精确相同。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -302291,14 +302398,15 @@
       "identity": "开盘啦(kpl)::change_pct",
       "path": "change_pct",
       "canonical": "change_pct",
-      "meaning": "涨跌幅%",
+      "meaning": "涨跌幅",
       "unit": "%",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -302314,7 +302422,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-change_pct"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 26,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -302324,6 +302449,41 @@
           "unit": "%",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "change_pct",
+          "meaning": "涨跌幅",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-change_pct",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct",
+              "meaning": "涨跌幅%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct",
+              "meaning": "涨跌幅",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -302344,7 +302504,52 @@
         "meaning": "涨跌幅",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261205-kpl-w8-change_pct",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "change_pct",
+            "meaning": "涨跌幅%",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct",
+              "meaning": "涨跌幅%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct",
+              "meaning": "涨跌幅",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网列表标示涨跌幅/涨幅；W8 [6] 与同日 KPL DailyLimitPerformance raw col_22 在 605018 均为 10.03%。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -302572,10 +302777,11 @@
       "unit": "—",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -302595,7 +302801,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-code"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 26,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -302605,6 +302828,41 @@
           "unit": "—",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "code",
+          "meaning": "股票代码",
+          "unit": "—",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-code",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "code",
+              "meaning": "股票代码",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "code",
+              "meaning": "股票代码",
+              "unit": "—"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -302629,7 +302887,52 @@
         "meaning": "股票代码",
         "unit": "6位字符串",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261205-kpl-w8-code",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "code",
+            "meaning": "股票代码",
+            "unit": "—"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "code",
+              "meaning": "股票代码",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "code",
+              "meaning": "股票代码",
+              "unit": "—"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网列表标示股票代码；W8 [0] 与同日 KPL DailyLimitPerformance 的证券键 605018 相同。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -304142,10 +304445,11 @@
       "sections": [
         "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
         "2026-11-18 KPL DailyLimitPerformance 主力买卖字段实证裁决",
-        "2026-11-18 KPL 来源身份归属更正"
+        "2026-11-18 KPL 来源身份归属更正",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -304155,8 +304459,25 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-main_buy"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 26,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -304213,6 +304534,41 @@
           "evidence_file": "docs/field_verification/adjudications/20261118_kpl_source_identity_correction.md",
           "evidence_sha256": "f37f3426846f4a1e08d5a7fd7e5cf67094872663e709e1db1a8923a5c8a438ae",
           "supersedes": "20261118-kpl-daily-limit-main-buy"
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "main_buy",
+          "meaning": "主力买入额",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-main_buy",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "main_buy",
+              "meaning": "主力买入额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "main_buy",
+              "meaning": "主力买入额",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -304287,6 +304643,49 @@
           "restored_status": "unverified",
           "restored_status_resolution": "aggregate_status_scope_unresolved",
           "rationale": "旧裁决的样本与适配器来自 runtime alias kpl / raw_kpl.json，而该精确来源登记为开盘啦(kpl_limit_up_detail)；开盘啦(kpl) 的 runtime alias 是 market_sources。这撤回证据对旧身份的证明效力，不证伪旧字段。"
+        },
+        {
+          "id": "20261205-kpl-w8-main_buy",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "main_buy",
+            "meaning": "主力买入额",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "main_buy",
+              "meaning": "主力买入额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "main_buy",
+              "meaning": "主力买入额",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网列表标示主力买入；W8 [11] 与同日 KPL DailyLimitPerformance main_buy / raw col_09 在 605018 均为 259123729 元。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "superseded_status_evidence": {
@@ -304331,14 +304730,15 @@
       "identity": "开盘啦(kpl)::main_net",
       "path": "main_net",
       "canonical": "main_net",
-      "meaning": "主力净额(≡主力净买入额)",
+      "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -304348,8 +304748,25 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-main_net"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8：27 个唯一股票均核验 main_net = main_buy + main_sell（27/27 整数元精确成立），另有 605018 与同日 KPL DailyLimitPerformance main_inflow 精确配对。",
+          "comparison_count": 28,
+          "matched_count": 28,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -304359,6 +304776,41 @@
           "unit": "元",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "main_net",
+          "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-main_net",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "main_net",
+              "meaning": "主力净额(≡主力净买入额)",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "main_net",
+              "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8：27 个唯一股票均核验 main_net = main_buy + main_sell（27/27 整数元精确成立），另有 605018 与同日 KPL DailyLimitPerformance main_inflow 精确配对。",
+            "comparison_count": 28,
+            "matched_count": 28,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -304374,7 +304826,52 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261205-kpl-w8-main_net",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "main_net",
+            "meaning": "主力净额(≡主力净买入额)",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "main_net",
+              "meaning": "主力净额(≡主力净买入额)",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "main_net",
+              "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网列表标示主力净额；W8 [13] 与同日 KPL DailyLimitPerformance main_inflow / raw col_08 在 605018 均为 167760950 元；W8 27/27 行精确满足 [13]=[11]+[12]。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8：27 个唯一股票均核验 main_net = main_buy + main_sell（27/27 整数元精确成立），另有 605018 与同日 KPL DailyLimitPerformance main_inflow 精确配对。",
+            "comparison_count": 28,
+            "matched_count": 28,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 27,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -304382,16 +304879,17 @@
       "identity": "开盘啦(kpl)::main_sell",
       "path": "main_sell",
       "canonical": "main_sell",
-      "meaning": "主力卖出额",
+      "meaning": "主力卖出额（卖出流出以负值表示）",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
         "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
         "2026-11-18 KPL DailyLimitPerformance 主力买卖字段实证裁决",
-        "2026-11-18 KPL 来源身份归属更正"
+        "2026-11-18 KPL 来源身份归属更正",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -304401,8 +304899,25 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-main_sell"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 26,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -304459,6 +304974,41 @@
           "evidence_file": "docs/field_verification/adjudications/20261118_kpl_source_identity_correction.md",
           "evidence_sha256": "f37f3426846f4a1e08d5a7fd7e5cf67094872663e709e1db1a8923a5c8a438ae",
           "supersedes": "20261118-kpl-daily-limit-main-sell"
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "main_sell",
+          "meaning": "主力卖出额（卖出流出以负值表示）",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-main_sell",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "main_sell",
+              "meaning": "主力卖出额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "main_sell",
+              "meaning": "主力卖出额（卖出流出以负值表示）",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -304533,6 +305083,49 @@
           "restored_status": "unverified",
           "restored_status_resolution": "aggregate_status_scope_unresolved",
           "rationale": "旧裁决的样本与适配器来自 runtime alias kpl / raw_kpl.json，而该精确来源登记为开盘啦(kpl_limit_up_detail)；开盘啦(kpl) 的 runtime alias 是 market_sources。这撤回证据对旧身份的证明效力，不证伪旧字段。"
+        },
+        {
+          "id": "20261205-kpl-w8-main_sell",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "main_sell",
+            "meaning": "主力卖出额",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "main_sell",
+              "meaning": "主力卖出额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "main_sell",
+              "meaning": "主力卖出额（卖出流出以负值表示）",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网列表标示主力卖出；W8 [12] 与同日 KPL DailyLimitPerformance main_sell / raw col_10 在 605018 均为 -91362779 元，且 W8 27/27 样本为负。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "superseded_status_evidence": {
@@ -304706,10 +305299,11 @@
       "unit": "—",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-05 KPL W8 核心字段同源实证裁决"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -304727,7 +305321,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261205-kpl-w8-name"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+        "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+        "sample": {
+          "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 26,
+          "observation_count": 27,
+          "stock_count": 27
+        }
       },
       "reference_evidence": [
         {
@@ -304737,6 +305348,41 @@
           "unit": "—",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-05 KPL W8 核心字段同源实证裁决",
+          "canonical": "name",
+          "meaning": "股票名称",
+          "unit": "—",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-kpl-w8-name",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "metadata_change": {
+            "before": {
+              "canonical": "name",
+              "meaning": "股票名称",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "name",
+              "meaning": "股票名称",
+              "unit": "—"
+            }
+          },
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -304759,7 +305405,52 @@
         "meaning": "代码 / 名称",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261205-kpl-w8-name",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_kpl_w8_core_fields.json",
+          "evidence_file": "adjudications/20261205_kpl_w8_core_fields.md",
+          "evidence_sha256": "c0344ee0aa92abfdfd8e768653f4342243e81745cabc7a6c9c4c3762c1e514f0",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "name",
+            "meaning": "股票名称",
+            "unit": "—"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "name",
+              "meaning": "股票名称",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "name",
+              "meaning": "股票名称",
+              "unit": "—"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "目标路径来自项目适配器 stock_common/sc_datasource/_pools.py::kpl_get_stock_list_w8() 请求 apphis.longhuvip.com 的 ZhiShuStockList_W8；固定版本第三方资料只定位 data.list[*][槽位]，官网标签与项目 raw/同源实测确认字段角色。官网列表标示股票名称；W8 [1] 与同日 KPL DailyLimitPerformance 的名称“长华集团”相同。该决定只确认开盘啦 KPL 产品路径，不建立与 KPH、东财或任何其他提供方的映射/替代关系；仅对一个共同证券的跨接口配对不外推全体接口等价性。",
+          "sample": {
+            "scope": "2026-12-04 KPL W8: data.list[*] 中 27 个唯一股票；与同日 KPL DailyLimitPerformance raw 只在 605018 长华集团重叠，26 个非重叠样本不用于跨接口比较。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 26,
+            "observation_count": 27,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",

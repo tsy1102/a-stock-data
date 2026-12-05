@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.37] - 2026-12-05
+
+### KPL W8 核心字段定案
+- 将 `开盘啦(kpl)` 的 `code`、`name`、`board_tag`、`change_pct`、`main_buy`、`main_sell`、`main_net` 七条精确路径定为 verified；官网字段标签与 12 月 4 日 KPL W8 响应、同日 DailyLimitPerformance 样本支持字段角色，主力净额在 W8 27/27 行精确等于买入额加负值卖出额。
+- 未建立 KPL 与 KPH、东财或其他来源的映射或替代关系。未知字段由 418 降至 411；状态冲突仍为 4。
+- 保留未决差异：605018 的 W8/明细成交额差 1 元、实际流通市值差 79,512 元；W8 位置 `[49]` 在 50 条样本固定为 `2022-03-31`，但其绑定字段仍待查。证据见[裁决](docs/field_verification/adjudications/20261205_kpl_w8_core_fields.md)、[同源字段审计](docs/field_verification/research/20261205_kpl_w8_20261204_field_audit.csv)及[日期区间审计](docs/field_verification/research/20261205_kpl_w8_pos49_period_probe.csv)。
+
 ## [17.8.36] - 2026-12-05
 
 ### 东方财富 Ulist239 字段释义更正

@@ -2800,6 +2800,7 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 |:---|:---|:---:|:---|:---:|
 | f14 | 板块名称 | - | name | ✅ |
 | f12 | 板块代码 | - | code | ✅ |
+| f13 | 板块行情路由前缀代码；与 `f12` 组合生成东方财富官网板块页路径 `/unify/r/{f13}.{f12}`；保留样本值均为 `90`，不外推其他代码 | — | — | ✅ 来源契约 |
 | f3 | 涨跌幅 | % | change_pct | ✅ |
 | f104 / f105 | 上涨 / 下跌家数 | 家 | up_count / down_count | ✅ |
 | f128 | 领涨股名称 | - | leader_name | ✅ |
@@ -2821,6 +2822,8 @@ TDX `0x0010` 日K（`tdx_get_security_bars`，keys = `['time','open','close','hi
 | f259 | 随行返回 | 同一板块统计行中与 f258 证券代码对应的东方财富行情路由市场编号；本批观察到 0/1，不外推未观察值 | 东财行情路由市场编号 | - | ✅ 来源内实证 |
 
 官方随页脚本将 `f257 → zdname`、`f258 → zdcode`，并在 3 日/5 日统计字段组中使用二者；未直接绑定 `f259`。后续对保留期 9 个数据日、2,079 行、494 个证券代码重算，`f259` 与代码对应的路由编号全量一致；其中 309 条与同记录已验证的 `f140/f141` 或 `f208/f209` 同证券配对均精确相同、无反例。来源内实证定案及范围见[2026-11-23 裁决](field_verification/adjudications/20261123_clist_f259_market_id_empirical.md)、[逐行审计](field_verification/research/20261123_clist_f259_market_id_audit.csv)和[清单](field_verification/research/20261123_clist_f259_market_id_manifest.json)。不据此推断板块选择规则或建立跨来源映射。
+
+`f13` 描述板块自身的行情页路由前缀；`f259` 描述关联证券的市场路由编号，二者对象不同。`f13` 的官方页面格式器、`90.BK0420` 样本页核验和 10 个采集目录的覆盖见[来源契约证据](field_verification/adjudications/20261206_eastmoney_clist_f13_source_contract.md)。
 
 #### 12.8.7 东财 push2 资金流（分钟级）✅
 

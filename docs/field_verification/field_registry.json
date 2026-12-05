@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 197,
+      "aggregate_status_scope_unresolved": 196,
       "collector_output_container": 20,
       "conflict": 4,
       "disproved": 354,
@@ -30,12 +30,12 @@
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 532,
-      "verified": 2063,
+      "unverified": 531,
+      "verified": 2064,
       "verified_by_empirical_addendum": 431,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 737
+      "verified_by_source_contract": 738
     },
     "updated_at": "2026-12-05"
   },
@@ -15522,22 +15522,19 @@
         "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "",
+      "canonical": "f13",
       "meaning": "",
       "unit": "",
       "status_raw": "",
       "status": "conflict",
       "source_statuses": {
-        "东财-clist": "unverified",
+        "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ"
+        "meaning_differs"
       ]
     },
     {
@@ -42250,6 +42247,7 @@
       "东财-push2(stock/get)"
     ],
     "f13": [
+      "东财-clist",
       "东财-push2(stock/get)"
     ],
     "f131": [
@@ -169955,13 +169953,15 @@
       "code": "f13",
       "identity": "东财-clist::f13",
       "path": "f13",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "f13",
+      "meaning": "板块行情路由前缀代码；与板块代码 f12 组合生成东方财富官方行情页路径，f14 为板块名称。保留样本的 f13 均为 90；完整代码表与其他板块类别的取值未核实。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富行情官网生产前端 · /api/qt/clist/get response record fields f12/f13/f14; quote frontend board-route formatter#Official bundle formatter fid:[f12,f13,f14] builds /unify/r/{f13}.{f12} and displays f14. The retained row 90.BK0420 resolves to the official board page titled 航空机场(BK0420). @ quote.eastmoney.com/newstatic/build/vendor.js 生产脚本于 2026-12-06 核验；逐字摘录及官方路由复核证据 SHA-256 见 20261206_eastmoney_clist_f13_source_contract.md",
+      "sections": [
+        "source contract: 东方财富行情官网生产前端 · /api/qt/clist/get response record fields f12/f13/f14; quote frontend board-route formatter#Official bundle formatter fid:[f12,f13,f14] builds /unify/r/{f13}.{f12} and displays f14. The retained row 90.BK0420 resolves to the official board page titled 航空机场(BK0420). @ quote.eastmoney.com/newstatic/build/vendor.js 生产脚本于 2026-12-06 核验；逐字摘录及官方路由复核证据 SHA-256 见 20261206_eastmoney_clist_f13_source_contract.md"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -169973,9 +169973,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "eastmoney-clist-f13-route-prefix-20261206"
+        ],
+        "source_contract_adjudication_ids": [
+          "eastmoney-clist-f13-route-prefix-20261206"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富行情官网生产前端 · /api/qt/clist/get response record fields f12/f13/f14; quote frontend board-route formatter#Official bundle formatter fid:[f12,f13,f14] builds /unify/r/{f13}.{f12} and displays f14. The retained row 90.BK0420 resolves to the official board page titled 航空机场(BK0420). @ quote.eastmoney.com/newstatic/build/vendor.js 生产脚本于 2026-12-06 核验；逐字摘录及官方路由复核证据 SHA-256 见 20261206_eastmoney_clist_f13_source_contract.md",
+          "canonical": "f13",
+          "meaning": "板块行情路由前缀代码；与板块代码 f12 组合生成东方财富官方行情页路径，f14 为板块名称。保留样本的 f13 均为 90；完整代码表与其他板块类别的取值未核实。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-06：eastmoney-clist-f13-route-prefix-20261206",
+          "status": "verified",
+          "adjudication_id": "eastmoney-clist-f13-route-prefix-20261206",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情官网生产前端",
+            "revision": "quote.eastmoney.com/newstatic/build/vendor.js 生产脚本于 2026-12-06 核验；逐字摘录及官方路由复核证据 SHA-256 见 20261206_eastmoney_clist_f13_source_contract.md",
+            "path": "/api/qt/clist/get response record fields f12/f13/f14; quote frontend board-route formatter",
+            "locator": "Official bundle formatter fid:[f12,f13,f14] builds /unify/r/{f13}.{f12} and displays f14. The retained row 90.BK0420 resolves to the official board page titled 航空机场(BK0420).",
+            "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "f13",
+              "meaning": "板块行情路由前缀代码；与板块代码 f12 组合生成东方财富官方行情页路径，f14 为板块名称。保留样本的 f13 均为 90；完整代码表与其他板块类别的取值未核实。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f13",
@@ -169990,7 +170026,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "eastmoney-clist-f13-route-prefix-20261206",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-06",
+          "decision_file": "adjudications/20261206_eastmoney_clist_f13_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "f13",
+              "meaning": "板块行情路由前缀代码；与板块代码 f12 组合生成东方财富官方行情页路径，f14 为板块名称。保留样本的 f13 均为 90；完整代码表与其他板块类别的取值未核实。",
+              "unit": ""
+            }
+          },
+          "rationale": "只裁决精确来源路径 东财-clist::f13。项目 collect_clist 请求 /api/qt/clist/get 的 f12/f13/f14，并从 data.diff 原样保留这些键。东方财富官方行情前端生产 bundle 的同一列表字段格式器将 f13 与 f12 拼成 /unify/r/{f13}.{f12}，并使用 f14 作为链接文本；用留存记录 (90, BK0420, 航空机场) 打开官网后，实际落到 /bk/90.BK0420.html，页面标题为航空机场(BK0420)。10 个有记录的留存采集目录共 2,310 条记录，f13 全部为 90，只支持当前样本的值与路由角色，不外推完整编码表。官网前端摘录、页面核验结果及逐目录 raw 哈希见 docs/field_verification/adjudications/20261206_eastmoney_clist_f13_source_contract.md（规范文本 SHA-256: 1fd1926e1703bad5d6d52723d53350bc0a24abd0e330f7c83bba6e13f4e5b409）。此项不影响东财 stock/get::f13 买四价、ulist239::f13 市场标志或 clist::f259 关联证券市场编号；不创建映射。",
+          "source_contract": {
+            "authority": "东方财富行情官网生产前端",
+            "revision": "quote.eastmoney.com/newstatic/build/vendor.js 生产脚本于 2026-12-06 核验；逐字摘录及官方路由复核证据 SHA-256 见 20261206_eastmoney_clist_f13_source_contract.md",
+            "path": "/api/qt/clist/get response record fields f12/f13/f14; quote frontend board-route formatter",
+            "locator": "Official bundle formatter fid:[f12,f13,f14] builds /unify/r/{f13}.{f12} and displays f14. The retained row 90.BK0420 resolves to the official board page titled 航空机场(BK0420).",
+            "url": "https://quote.eastmoney.com/newstatic/build/vendor.js"
+          }
+        }
+      ]
     },
     {
       "source": "东财-clist",

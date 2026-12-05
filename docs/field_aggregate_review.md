@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 787 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 788 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1045,11 +1045,11 @@
 
 ### `f13` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；聚合状态：`conflict`。
+聚合问题：meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-clist · `f13` | — | — | — | `unverified` |
+| 东财-clist · `f13` | f13 | 板块行情路由前缀代码；与板块代码 f12 组合生成东方财富官方行情页路径，f14 为板块名称。保留样本的 f13 均为 90；完整代码表与其他板块类别的取值未核实。 | — | `verified` |
 | 东财-push2(stock/get) · `f13` | f13 | 买四价 | — | `verified` |
 | 东财-ulist239(np/get) · `f13` | f13 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；保留期样本与 f27 同值。 | — | `verified` |
 
@@ -3244,6 +3244,7 @@
 | 东财-clist | `f104` | f104 / f105 | 上涨 / 下跌家数 | `verified` |
 | 东财-clist | `f105` | f104 / f105 | 上涨 / 下跌家数 | `verified` |
 | 东财-clist | `f109` | f109 / f160 | 涨跌幅 | `verified` |
+| 东财-clist | `f13` | f13 | 板块行情路由前缀代码；与板块代码 f12 组合生成东方财富官方行情页路径，f14 为板块名称。保留样本的 f13 均为 90；完整代码表与其他板块类别的取值未核实。 | `verified` |
 | 东财-clist | `f141` | clist_leader_stock_market_id | 领涨股票的市场编号；与 f140 股票代码组合成东方财富 unify/r/{market}.{code} 行情路由。 | `verified` |
 | 东财-clist | `f160` | f109 / f160 | 涨跌幅 | `verified` |
 | 东财-clist | `f164` | f164 / f165 | 主力净额 | `verified` |

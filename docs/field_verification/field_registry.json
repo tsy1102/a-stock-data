@@ -26,13 +26,13 @@
       "registry_status_only_single_source": 308,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 161,
-      "runtime_path_unregistered": 3,
+      "runtime_path_unregistered": 2,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 550,
-      "verified": 2043,
-      "verified_by_empirical_addendum": 408,
+      "unverified": 549,
+      "verified": 2044,
+      "verified_by_empirical_addendum": 409,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 739
@@ -10387,20 +10387,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "2026-12-05 CLS 市场涨跌停家数字段实证",
+      "canonical": "cls_market_emotion_up_limit_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "code",
@@ -46627,6 +46624,9 @@
       "市场源(market_sources)"
     ],
     "cls_market_limit_up_ladder_three_plus_promotion_rate": [
+      "市场源(market_sources)"
+    ],
+    "cls_market_emotion_up_limit_count": [
       "市场源(market_sources)"
     ]
   },
@@ -281794,23 +281794,78 @@
       "code": "cls_market_emotion.up_down_dis.up_num",
       "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_num",
       "path": "cls_market_emotion.up_down_dis.up_num",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "cls_market_emotion_up_limit_count",
+      "meaning": "CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。",
+      "unit": "只",
+      "section": "2026-12-05 CLS 市场涨跌停家数字段实证",
+      "sections": [
+        "2026-12-05 CLS 市场涨跌停家数字段实证"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261205-market-sources-cls-market-emotion-up-num"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261205_cls_market_limit_counts.md",
+        "evidence_sha256": "a8e745591288753703eaca448a05c4be79313fadfd45453003061c6faab2bd0d",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个有 raw/meta 的目录；排除 2 个只补采其他 selected_units、未新采 CLS 的目录。29 个实际成功 CLS 响应均核对目标完整路径、整数类型及 up_num >= 同响应 up_ratio_num；另用 11 个同日官方文章锚定 CLS 响应比较 up_ratio_num 和 up_num。详情及逐批 raw/meta SHA-256 见保留期审计 CSV与本证据表。",
+          "comparison_count": 29,
+          "matched_count": 29,
+          "counterexample_count": 0,
+          "official_report_count": 11,
+          "excluded_count": 2,
+          "observation_count": 31,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-12-05 CLS 市场涨跌停家数字段实证",
+          "canonical": "cls_market_emotion_up_limit_count",
+          "meaning": "CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-05",
+          "status": "verified",
+          "adjudication_id": "20261205-market-sources-cls-market-emotion-up-num",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261205_cls_market_limit_counts.md",
+          "evidence_sha256": "a8e745591288753703eaca448a05c4be79313fadfd45453003061c6faab2bd0d",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_up_limit_count",
+              "meaning": "CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个有 raw/meta 的目录；排除 2 个只补采其他 selected_units、未新采 CLS 的目录。29 个实际成功 CLS 响应均核对目标完整路径、整数类型及 up_num >= 同响应 up_ratio_num；另用 11 个同日官方文章锚定 CLS 响应比较 up_ratio_num 和 up_num。详情及逐批 raw/meta SHA-256 见保留期审计 CSV与本证据表。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 11,
+            "excluded_count": 2,
+            "observation_count": 31,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -281820,7 +281875,51 @@
           "path": "cls_market_emotion.up_down_dis.up_num"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261205-market-sources-cls-market-emotion-up-num",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-05",
+          "decision_file": "adjudications/20261205_cls_market_limit_counts.json",
+          "evidence_file": "adjudications/20261205_cls_market_limit_counts.md",
+          "evidence_sha256": "a8e745591288753703eaca448a05c4be79313fadfd45453003061c6faab2bd0d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_up_limit_count",
+              "meaning": "CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "保留期审计确认目标精确路径为 raw_market_sources.json#/cls_market_emotion/up_down_dis/up_num，29 个实际调用且成功的 CLS 子接口响应均为非负整数；29/29 的 up_num >= 同响应 up_ratio_num，差值范围 0–9、相等 6 次。进一步使用 11 条通过同响应 up_ratio_num/up_open_num/up_ratio 对齐财联社文章日期的逐批见证：up_ratio_num 与文章涨停数 11/11 相等，而 up_num 与文章数相等 1 次并高 1–9 只 10 次。该单调且有界的差异，加上锁定版 Levistock 对该实际返回键的“涨停家数”说明，支持确认其响应内涨停家数角色，但不足以确认特殊证券和过滤范围。market_sources.cls_market_emotion 的 provider hint 为 CLS、identity_status 仍为 unconfirmed；本裁决不确证底层 API 契约或通用来源日期规则。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 个有 raw/meta 的目录；排除 2 个只补采其他 selected_units、未新采 CLS 的目录。29 个实际成功 CLS 响应均核对目标完整路径、整数类型及 up_num >= 同响应 up_ratio_num；另用 11 个同日官方文章锚定 CLS 响应比较 up_ratio_num 和 up_num。详情及逐批 raw/meta SHA-256 见保留期审计 CSV与本证据表。",
+            "comparison_count": 29,
+            "matched_count": 29,
+            "counterexample_count": 0,
+            "official_report_count": 11,
+            "excluded_count": 2,
+            "observation_count": 31,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

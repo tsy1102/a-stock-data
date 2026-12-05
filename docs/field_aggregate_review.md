@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 772 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 115 个 code；疑似合并文本 773 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3525,6 +3525,7 @@
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.flat_num` | cls_market_emotion_flat_stock_count | CLS 映射的 market_emotion_cls 响应中，up_down_dis.flat_num 表示的平盘证券家数。该定义确认精确路径的基本字段角色，不确认第三方适配器的官方来源身份、统计证券全集、停牌或 ST 纳入规则、平盘阈值、与 suspend_num 的包含关系或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.rise_num` | cls_market_emotion_rise_stock_count | CLS-mapped market_emotion_cls 响应中上涨证券家数。保留期 27 个实际成功的 CLS 子接口响应中，该值逐批等于同响应 up_2、up_4、up_6、up_8、up_10 分档之和；2026-12-02 样本值 3803 与界面新闻列出的当日收市上涨家数一致。此定义不确认 provider 身份、证券全集、停牌筛选、涨幅阈值或普遍来源日期。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.suspend_num` | cls_market_emotion_suspended_stock_count | CLS 映射的 market_emotion_cls 响应中，up_down_dis.suspend_num 表示停牌证券家数。2026-12-04 日期合格样本为 4，与当日停牌清单的 4 只相符。该结论确认字段的基本计数角色，不确认证券总体、盘中临停是否计入、退市或特殊证券处理规则及接口通用数据日期。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.up_down_dis.up_num` | cls_market_emotion_up_limit_count | CLS-mapped market_emotion_cls 响应中的涨停证券家数计数，单位为只。保留期 29 个实际成功的精确路径样本均满足 up_num 不小于同响应 up_ratio_num；11 个同日文章锚定样本中，up_num 与财联社文章涨停数相等 1 次，高 1–9 只 10 次。该字段角色不等于 up_ratio_num 或文章中的筛选计数；特殊证券、板块范围和其他过滤规则未确认，不作数值替换或来源间映射。 | `verified` |
 | 市场源(market_sources) | `col_02` | kpl_sector_strength_value | 开盘啦精选板块强度综合数值；在 kpl_plate_strength 子接口中，原始 row[2] 与解析后的 strength 同值。该指标用于比较板块强度，具体公式与计量单位未公开。 | `verified` |
 | 市场源(market_sources) | `col_03` | change_pct | 板块涨跌幅；在 kpl_plate_strength 子接口中，原始 row[3] 与同记录已登记字段 change_pct 同值。 | `verified` |
 | 市场源(market_sources) | `col_04` | kpl_sector_speed | 开盘啦精选板块 Type=1 原始响应 row[4] 槽位；接口逆向文档将该列标为涨速，本项目另以 raw_columns.col_04 保存，并规范化至 speed。具体统计窗口、计算公式、单位及刷新时点未确认。 | `verified` |

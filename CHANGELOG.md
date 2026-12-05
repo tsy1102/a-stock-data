@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.32] - 2026-12-05
+
+### CLS `up_num` 来源内语义定案
+- 将精确路径 `market_sources.cls_market_emotion.up_down_dis.up_num` 定义为 CLS 映射响应中的涨停证券家数，单位“只”。29/29 条实际成功历史响应均不小于同响应 `up_ratio_num`；11 个同日财联社文章锚定样本中，`up_ratio_num` 与公开数 11/11 相等，而 `up_num` 与文章数相等 1 次、高 1–9 只 10 次，故保留为不同字段并注明范围未明。
+- `down_num` 暂不定案：11/24 与 12/1 的两个公开计数吻合，但 12/4 raw 为 62、文章为 60，范围差异尚未查明。未知字段由 430 条降至 429 条，冲突仍为 4；未建立跨源映射。
+- 详见[裁决证据](docs/field_verification/adjudications/20261205_cls_market_limit_counts.md)及[保留期路径审计表](docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv)。
+
 ## [17.8.31] - 2026-12-05
 
 ### CLS 连板梯队晋级率路径定案

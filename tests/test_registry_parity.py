@@ -1567,13 +1567,29 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 57
+    assert len(captured) == 60
     unregistered_paths = {
         (row["source"], row["code"])
         for row in captured
         if row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert unregistered_paths == set()
+    assert unregistered_paths == {
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
+    }
+    assert len(captured) - len(unregistered_paths) == 57
+    for row in captured:
+        if row["status_resolution"] != "runtime_path_unregistered":
+            continue
+        assert row["status"] == "unverified"
+        assert row["canonical"] == row["meaning"] == row["unit"] == ""
+        assert row["capture_evidence"] == [
+            {
+                "file": "docs/field_verification/20261204/raw_market_sources.json",
+                "path": row["code"],
+            }
+        ]
     cls_flat = next(
         row
         for row in captured
@@ -2066,6 +2082,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert {(row["source"], row["code"]) for row in unverified} == {
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "ttag"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.down_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
+        ("市场源(market_sources)", "cls_market_emotion.up_down_dis.up_num"),
     }
     for row in unverified:
         assert row["status"] == "unverified"

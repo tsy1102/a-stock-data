@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "data_date": "2026-12-04",
+  "capture_date": "2026-12-05",
+  "attempted_at": "2026-12-05T07:44:20+08:00",
+  "mode": "manual_single_source_supplement",
+  "source": "em_kline_f61",
+  "route": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+  "target_stock_count": 20,
+  "outbound_request_count": 1,
+  "successful_rows": 0,
+  "error_rows": 1,
+  "skipped_rows": 19,
+  "first_attempted_code": "600519",
+  "failure": {
+    "classification": "peer_disconnect",
+    "exception": "RemoteDisconnected",
+    "http_status": null,
+    "message": "Remote end closed connection without response"
+  },
+  "cooldown_before_attempt": "expired; the request reached the client transport",
+  "cooldown_after_attempt": {
+    "scope": "push2.eastmoney.com",
+    "duration_seconds": 300,
+    "reason": "remote_disconnect"
+  },
+  "interpretation": "The initial capture had attempts=0 because the normalized primary Push2 group was cooling. After that cooldown expired, this single-source supplement made one actual Push2His request and received another peer disconnect. No HTTP 403/429 was observed. This does not establish an IP ban or justify changing cooldown duration.",
+  "canonical_raw_restored": true,
+  "raw_sha256": {
+    "before_attempt": "669423CB93DB6ED8FFA43CDFB4FFDC2F8DE2A748DEC29A3B60C5980DB4AA88CC",
+    "failed_attempt_snapshot": "AAB61896418CB80F8FAFA48FB4E90E2DD6A07ABC142B200CE2DF12B4C1C7821F",
+    "after_restore": "669423CB93DB6ED8FFA43CDFB4FFDC2F8DE2A748DEC29A3B60C5980DB4AA88CC"
+  },
+  "meta_sha256": {
+    "before_attempt": "720781B71E7B69EB749F98FBF3639F1E792649BD084411DF72F967028791E715",
+    "after_attempt": "D296BBB3704D03AF835EF46F5F24C9B7AC5F76376341AB490740BBFECF298B0D"
+  },
+  "next_action": "Do not retry this source again for data_date 2026-12-04; re-evaluate only in a future normal capture after the cooldown expires."
+}

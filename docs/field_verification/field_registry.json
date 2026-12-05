@@ -10213,6 +10213,27 @@
       ]
     },
     {
+      "code": "cls_market_emotion.up_down_dis.down_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
       "code": "cls_market_emotion.up_down_dis.fall_num",
       "source": "市场源(market_sources)",
       "sources": [
@@ -10265,6 +10286,48 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.suspend_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.up_num",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "code",
@@ -12962,27 +13025,6 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "down_num",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -36279,27 +36321,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "suspend_num",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "suspend_time",
       "source": "Levistock历史未归属",
       "sources": [
@@ -38199,27 +38220,6 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "up_num",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -281168,6 +281168,39 @@
     },
     {
       "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.down_num",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.down_num",
+      "path": "cls_market_emotion.up_down_dis.down_num",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.down_num"
+        }
+      ],
+      "adjudications": []
+    },
+    {
+      "source": "市场源(market_sources)",
       "code": "cls_market_emotion.up_down_dis.fall_num",
       "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.fall_num",
       "path": "cls_market_emotion.up_down_dis.fall_num",
@@ -281562,6 +281595,72 @@
           }
         }
       ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.suspend_num",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.suspend_num",
+      "path": "cls_market_emotion.up_down_dis.suspend_num",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.suspend_num"
+        }
+      ],
+      "adjudications": []
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.up_num",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.up_num",
+      "path": "cls_market_emotion.up_down_dis.up_num",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261204/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.up_num"
+        }
+      ],
+      "adjudications": []
     },
     {
       "source": "市场源(market_sources)",
@@ -284622,21 +284721,27 @@
       "identity": "市场源(market_sources)::down_num",
       "path": "down_num",
       "canonical": "",
-      "meaning": "",
+      "meaning": "未限定的 down_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.down_num。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌停与停牌计数路径核验",
+      "sections": [
+        "2026-12-05 CLS 涨跌停与停牌计数路径核验"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-market-sources-retire-down_num",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+        "evidence_sha256": "0c4626e2b65d479248ab9f2c0ec34ef02d6c77c40c33e9baca04618a695110c5",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -284652,6 +284757,59 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "down_num",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261205-market-sources-retire-down_num",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+        "reason": "未限定的 down_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.down_num。 31个保留期归档的 CLS 路径审计中，29个成功响应均仅有该完整路径；另外两个目录只补采其他单元，排除旧的 CLS 上下文。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_datasource/_misc.py",
+          "docs/axdata_interface_crosswalk.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "structured_evidence": "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv"
       }
     },
     {
@@ -295698,21 +295856,27 @@
       "identity": "市场源(market_sources)::suspend_num",
       "path": "suspend_num",
       "canonical": "",
-      "meaning": "",
+      "meaning": "未限定的 suspend_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.suspend_num。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌停与停牌计数路径核验",
+      "sections": [
+        "2026-12-05 CLS 涨跌停与停牌计数路径核验"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-market-sources-retire-suspend_num",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+        "evidence_sha256": "0c4626e2b65d479248ab9f2c0ec34ef02d6c77c40c33e9baca04618a695110c5",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -295728,6 +295892,59 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "suspend_num",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261205-market-sources-retire-suspend_num",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+        "reason": "未限定的 suspend_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.suspend_num。 31个保留期归档的 CLS 路径审计中，29个成功响应均仅有该完整路径；另外两个目录只补采其他单元，排除旧的 CLS 上下文。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_datasource/_misc.py",
+          "docs/axdata_interface_crosswalk.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "structured_evidence": "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv"
       }
     },
     {
@@ -296691,21 +296908,27 @@
       "identity": "市场源(market_sources)::up_num",
       "path": "up_num",
       "canonical": "",
-      "meaning": "",
+      "meaning": "未限定的 up_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.up_num。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-05 CLS 涨跌停与停牌计数路径核验",
+      "sections": [
+        "2026-12-05 CLS 涨跌停与停牌计数路径核验"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "20261205-market-sources-retire-up_num",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+        "evidence_sha256": "0c4626e2b65d479248ab9f2c0ec34ef02d6c77c40c33e9baca04618a695110c5",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -296721,6 +296944,59 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "up_num",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261205-market-sources-retire-up_num",
+        "decision": "disproved",
+        "decision_date": "2026-12-05",
+        "decision_note": "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+        "reason": "未限定的 up_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.up_num。 31个保留期归档的 CLS 路径审计中，29个成功响应均仅有该完整路径；另外两个目录只补采其他单元，排除旧的 CLS 上下文。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261205_market_sources_up_down_dis_leaf_paths.md",
+          "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_datasource/_misc.py",
+          "docs/axdata_interface_crosswalk.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "structured_evidence": "docs/field_verification/research/20261205_market_sources_up_down_dis_leaf_audit.csv"
       }
     },
     {

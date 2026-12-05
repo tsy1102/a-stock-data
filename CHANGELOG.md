@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.27] - 2026-12-05
+
+### CLS 路径与东财冷却复核
+- 将 `market_sources` 的 `up_num`、`down_num`、`suspend_num` 裸叶名退役，登记 `cls_market_emotion.up_down_dis.*` 完整路径；公开计数与采集值有口径差异，三项语义均保留未验证，默认未验证数仍为 431。
+- 归档东财 5 分钟弱断连冷却复核及 Push2Delay、Push2His 单源补采证据。冷却过期后首个请求仍 `RemoteDisconnected`，无 403/429；不调整速率或冷却策略。
+
 ## [17.8.26] - 2026-12-05
 
 ### 收敛 CLS 涨跌分布旧路径

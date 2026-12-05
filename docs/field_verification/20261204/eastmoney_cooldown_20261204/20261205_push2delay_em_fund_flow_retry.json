@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "data_date": "2026-12-04",
+  "capture_date": "2026-12-05",
+  "attempted_at": "2026-12-05T06:19:26+08:00",
+  "mode": "manual_single_source_supplement",
+  "source": "em_fund_flow",
+  "route": "https://push2delay.eastmoney.com/api/qt/stock/get",
+  "target_stock_count": 20,
+  "outbound_request_count": 1,
+  "successful_rows": 0,
+  "error_rows": 1,
+  "skipped_rows": 19,
+  "first_attempted_code": "600519",
+  "failure": {
+    "classification": "peer_disconnect",
+    "exception": "RemoteDisconnected",
+    "http_status": null,
+    "message": "Remote end closed connection without response"
+  },
+  "cooldown_before_attempt": "expired; the first request reached the client transport",
+  "cooldown_after_attempt": "push2delay.eastmoney.com only; five-minute weak-disconnect cooldown",
+  "interpretation": "No HTTP 403/429 was observed. This attempt does not establish an IP ban. The expired cooldown allowed a new request; the request then disconnected.",
+  "canonical_raw_meta_restored": true,
+  "pre_attempt_sha256": {
+    "raw_em_fund_flow.json": "6CE5B58BE732086D54997821FD94FF614889AEDEEFE6F806291CCAFAD2059A5E",
+    "meta.json": "422A3B7D3E05C9C3B7C56A7193BF4E3C7FDFC81B73205693275587B1ECBB506D"
+  },
+  "next_action": "Do not retry this source again for data_date 2026-12-04; let a future normal capture re-evaluate it after cooldown expiry."
+}

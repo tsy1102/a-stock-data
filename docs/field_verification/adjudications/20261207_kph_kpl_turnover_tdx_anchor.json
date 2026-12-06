@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kph_kpl_turnover_tdx_anchor.md",
+  "evidence_sha256": "4d295290bbbe7ad7fc785662261cf36bd41ab76d649f6cc374802a867a5c4259",
+  "decisions": [
+    {
+      "id": "20261207-kph-turnover-tdx-anchor",
+      "action": "append_empirical_source_evidence",
+      "target": {
+        "source": "开盘红",
+        "code": "turnover"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "amount",
+        "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+        "unit": "元"
+      },
+      "canonical": "amount",
+      "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+      "unit": "元",
+      "section": "2026-12-07 KPH/KPL 成交额的通达信官方锚点复核",
+      "rationale": "在不合并 KPH 与 KPL 的前提下，以已验证的通达信 ZHB-tdxstat2::stat2.amount 作为独立语义锚，分别核对两个精确来源路径。按 raw_kph.trade_date 或 raw_kpl.trade_date 与 raw_zhb.zhb_date 对齐，并按来源数据日和证券代码去重。KPH 7/7 对照覆盖 6 个交易日、4 只股票；转换单位后的最大差值 133 元、最大相对差 0.00000543%。数据支持成交额角色与元单位，但不宣称精确数值等同、来源同一或接口可替代。",
+      "sample": {
+        "scope": "保留期内 raw_kph.trade_date == raw_zhb.zhb_date 的样本；仅纳入相同证券代码且双方有数值的开盘红::turnover 与 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元；按来源数据日和证券代码去重。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+          "stock_count": 4,
+          "sample_trade_dates": [
+            "2026-10-27",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-11",
+            "2026-11-17",
+            "2026-11-23"
+          ],
+          "overlap_counts": [1, 1, 1, 1, 1, 2]
+      },
+      "external_evidence": [
+        {
+          "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html",
+          "claim": "通达信 get_market_snapshot_batch 将 Amount 定义为总成交金额。",
+          "local_anchor": "ZHB-tdxstat2::stat2.amount，单位万元；详见 docs/field_verification/adjudications/20261108_zhb_tdxstat2_fields.md。"
+        }
+      ]
+    },
+    {
+      "id": "20261207-kpl-amount-tdx-anchor",
+      "action": "append_empirical_source_evidence",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "amount"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "amount",
+        "meaning": "成交额；与 KPH turnover 两日逐值一致",
+        "unit": "元"
+      },
+      "canonical": "amount",
+      "meaning": "成交额；与 KPH turnover 两日逐值一致",
+      "unit": "元",
+      "section": "2026-12-07 KPH/KPL 成交额的通达信官方锚点复核",
+      "rationale": "在不合并 KPH 与 KPL 的前提下，以已验证的通达信 ZHB-tdxstat2::stat2.amount 作为独立语义锚，分别核对两个精确来源路径。按 raw_kpl.trade_date 与 raw_zhb.zhb_date 对齐，并按来源数据日和证券代码去重。KPL 12/12 对照覆盖 9 个交易日、5 只股票；转换单位后的最大差值 119 元、最大相对差 0.00000678%。数据支持成交额角色与元单位，但不宣称精确数值等同、来源同一或接口可替代。",
+      "sample": {
+        "scope": "保留期内 raw_kpl.trade_date == raw_zhb.zhb_date 的样本；仅纳入相同证券代码且双方有数值的开盘啦(kpl_limit_up_detail)::amount 与 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元；按来源数据日和证券代码去重。",
+        "comparison_count": 12,
+        "matched_count": 12,
+        "counterexample_count": 0,
+          "stock_count": 5,
+          "sample_trade_dates": [
+            "2026-10-16",
+            "2026-10-23",
+            "2026-10-30",
+            "2026-11-17",
+            "2026-11-19",
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27",
+            "2026-11-30"
+          ],
+          "overlap_counts": [1, 1, 1, 1, 2, 1, 2, 1, 1]
+      },
+      "external_evidence": [
+        {
+          "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1hjbidnohpjn4/mindoc-1hlir5r0t9hgc.html",
+          "claim": "通达信 get_market_snapshot_batch 将 Amount 定义为总成交金额。",
+          "local_anchor": "ZHB-tdxstat2::stat2.amount，单位万元；详见 docs/field_verification/adjudications/20261108_zhb_tdxstat2_fields.md。"
+        }
+      ]
+    }
+  ]
+}

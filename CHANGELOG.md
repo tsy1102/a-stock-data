@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.52] - 2026-12-07
+
+### KPH/KPL 成交额锚点复核与东财冷却范围再审
+- 分别以已验证通达信成交额锚核验开盘红 `turnover`（7 组、6 个交易日）与开盘啦 `amount`（12 组、9 个交易日）。数值在单位换算后高度接近，但保留近似而非精确相等的结论；不新增 KPH↔KPL 映射，字段状态和主字典释义未变。
+- 修复追加 E3 证据时沿用旧 `sample_trade_dates/overlap_counts` 的摘要错配；新摘要现在与当前证据文件和样本一致，并增加日期/逐日计数校验。
+- 再核对东财主机风险组、实际断连与自然冷却后复验。不同时间的接口成功不证明同一活动冷却窗口内兄弟路径可用；现有证据不支持缩短 5 分钟断连暂停或追加同目标日补采。
+- 全量碰撞未发现新候选；日常未知队列为 380，状态冲突为 4。详见[第 74 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round74.md)、[成交额锚点复核](docs/field_verification/adjudications/20261207_kph_kpl_turnover_tdx_anchor.md)和[东财冷却复核](docs/field_verification/research/20261207_eastmoney_cooldown_scope_review.md)。
+
 ## [17.8.51] - 2026-12-07
 
 ### KPH 猜测撤回与东财冷却复核

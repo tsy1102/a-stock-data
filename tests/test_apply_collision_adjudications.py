@@ -1826,6 +1826,9 @@ def test_empirical_source_evidence_followup_preserves_verified_metadata(tmp_path
     updated, _ = apply_empirical_source_semantics_adjudications(
         registry, first_document, "adjudications/e3.json", repo_root=tmp_path
     )
+    updated["source_fields"][0]["status_evidence"].update(
+        sample_trade_dates=["2026-11-10"], overlap_counts=[4]
+    )
 
     evidence_path = verify_dir / "adjudications" / "e3_followup.md"
     evidence_path.write_text(
@@ -1857,6 +1860,8 @@ def test_empirical_source_evidence_followup_preserves_verified_metadata(tmp_path
                 "matched_count": 2,
                 "counterexample_count": 0,
                 "official_report_count": 1,
+                "sample_trade_dates": ["2026-11-11"],
+                "overlap_counts": [2],
             },
         }
     )
@@ -1883,6 +1888,8 @@ def test_empirical_source_evidence_followup_preserves_verified_metadata(tmp_path
         "20261111-e3-source-field",
         "20261111-e3-source-field-followup",
     ]
+    assert row["status_evidence"]["sample_trade_dates"] == ["2026-11-11"]
+    assert row["status_evidence"]["overlap_counts"] == [2]
 
     replayed, replay_stats = apply_empirical_source_semantics_adjudications(
         applied, followup, "adjudications/e3_followup.json", repo_root=tmp_path

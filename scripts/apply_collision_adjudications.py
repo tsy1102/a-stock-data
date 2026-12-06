@@ -1144,6 +1144,37 @@ def _validate_empirical_sample(value: Any, label: str = "sample") -> dict[str, A
     ):
         if key in normalized and (type(normalized[key]) is not int or normalized[key] < 0):
             raise ValueError(f"{label}.{key} must be a non-negative integer")
+    sample_trade_dates = normalized.get("sample_trade_dates")
+    overlap_counts = normalized.get("overlap_counts")
+    if sample_trade_dates is not None:
+        if not isinstance(sample_trade_dates, list) or not sample_trade_dates:
+            raise ValueError(f"{label}.sample_trade_dates must be a non-empty list")
+        parsed_dates = []
+        for index, sample_date in enumerate(sample_trade_dates):
+            if not isinstance(sample_date, str):
+                raise ValueError(f"{label}.sample_trade_dates[{index}] must be an ISO date")
+            try:
+                parsed_date = dt.date.fromisoformat(sample_date)
+            except ValueError as exc:
+                raise ValueError(
+                    f"{label}.sample_trade_dates[{index}] must be an ISO date"
+                ) from exc
+            if parsed_date.isoformat() != sample_date:
+                raise ValueError(f"{label}.sample_trade_dates[{index}] must be YYYY-MM-DD")
+            parsed_dates.append(parsed_date)
+        if parsed_dates != sorted(set(parsed_dates)):
+            raise ValueError(f"{label}.sample_trade_dates must be unique and sorted")
+        normalized["sample_trade_dates"] = [value.isoformat() for value in parsed_dates]
+    if overlap_counts is not None:
+        if (
+            sample_trade_dates is None
+            or not isinstance(overlap_counts, list)
+            or len(overlap_counts) != len(sample_trade_dates)
+            or any(type(count) is not int or count < 0 for count in overlap_counts)
+        ):
+            raise ValueError(
+                f"{label}.overlap_counts must be non-negative counts matching sample_trade_dates"
+            )
     return normalized
 
 
@@ -1589,6 +1620,12 @@ def apply_empirical_source_semantics_adjudications(
                 "sample": sample,
             }
         )
+        # This projection points at the latest E3 evidence. Do not leave the
+        # previous evidence's date/count summary attached to the new file.
+        for summary_key in ("sample_trade_dates", "overlap_counts"):
+            status_evidence.pop(summary_key, None)
+            if summary_key in sample:
+                status_evidence[summary_key] = copy.deepcopy(sample[summary_key])
         affected_codes.add(target[1])
         if evidence_followup:
             stats["empirical_source_evidence_appended"] += 1

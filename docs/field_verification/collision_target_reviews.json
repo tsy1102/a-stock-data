@@ -219,6 +219,54 @@
         "KPH 官方定义给出 avg_change 的完整计算口径。",
         "取得同日 KPH 板块成员及逐股涨幅后，可检验候选均值/加权公式并保留可证伪样本。"
       ]
+    },
+    {
+      "field_id": "reports.orgType",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "30 个保留期内合格研报归档共 12,001 次字段观测、447 个去重 (stock_code, infoCode) 记录，orgType 全部为字符串 white，跨归档无值冲突。该恒定值不能区分业务分类、展示标记或其他含义；保留 unverified，停止重复同值碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round78.md",
+          "sha256": "1a8f334b7a91487ffd173154de51b5344cd1607f54d972854de26583240db268"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_reports_low_information_audit.json",
+          "sha256": "f551c5cfa4303c9e3da50a89244bf922d48455aa838245396751d79be3643573"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_reports_low_information_audit.csv",
+          "sha256": "954a856e7f9d3d26689645d61a593041d935e30281418c689e7bb680a9e5fcbb"
+        }
+      ],
+      "reopen_when": [
+        "合格的 reports 原始记录中 orgType 出现不同的非空值，且能通过官方资料或来源内结构证据区分业务类别与展示标记。",
+        "Eastmoney 官方接口资料精确说明 reports::orgType 的语义，并能映射到项目当前 report/list 路径。"
+      ]
+    },
+    {
+      "field_id": "reports.emIndustryCode",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "30 个保留期内合格研报归档共 12,001 次字段观测、447 个去重 (stock_code, infoCode) 记录，emIndustryCode 每条均为已存在的空字符串，没有非空代码可供核对。保持 unverified，等待实际取值或精确契约。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round78.md",
+          "sha256": "1a8f334b7a91487ffd173154de51b5344cd1607f54d972854de26583240db268"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_reports_low_information_audit.json",
+          "sha256": "f551c5cfa4303c9e3da50a89244bf922d48455aa838245396751d79be3643573"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_reports_low_information_audit.csv",
+          "sha256": "954a856e7f9d3d26689645d61a593041d935e30281418c689e7bb680a9e5fcbb"
+        }
+      ],
+      "reopen_when": [
+        "合格的 reports 原始记录出现非空 emIndustryCode 值，且可按官方行业编码定义逐项核对。",
+        "Eastmoney 官方接口资料精确说明 reports::emIndustryCode 的代码体系、适用对象和路径映射。"
+      ]
     }
   ]
 }

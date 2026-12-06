@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.56] - 2026-12-07
+
+### 研报低信息字段目标轮动
+- 对保留期 30 份来源状态合格的研报归档（其中 29 份含记录）复核 12,001 条记录、447 个去重报告身份：`reports::orgType` 恒为 `white`，`reports::emIndustryCode` 恒为空；两者仍未验证，加入有哈希证据和明确重开条件的暂缓台账，避免重复空值碰撞。
+- 主字典未变，未验证路径 380、状态冲突 4；东财冷却规则与不重复补采结论维持原状。
+- 详见[第 78 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round78.md)及[研报低信息审计](docs/field_verification/research/20261207_reports_low_information_audit.csv)。
+
 ## [17.8.55] - 2026-12-07
 
 ### KPH 字段映射边界与未知目标轮动

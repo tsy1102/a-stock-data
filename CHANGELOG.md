@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.53] - 2026-12-07
+
+### KPH 低信息字段轮动与东财冷却状态复核
+- 按来源实际日期复核保留期 `开盘红::open_time`：30 份合格采集文件、25 个来源数据日、1,871 条记录全部为 0。排除目录 `20261015` 下来源日期为 10 月 14 日的样本；同一来源日期与股票的重复记录去重且无值冲突。因无区分力，暂缓精确目标 `kph.open_time`，主字典仍保持未验证，等待非零样本或精确权威定义。未知路径 380、状态冲突 4 均未变。
+- 再读本机跨进程熔断状态，Push2、Push2Delay 与旧共享状态均已过期；既有逐 URL 冷却到期后复验不支持当前单独补采或拆分 URL 级冷却。本轮没有发起 Eastmoney 请求。
+- 详见[第 75 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round75.md)、[KPH `open_time` 审计表](docs/field_verification/research/20261207_kph_open_time_audit.csv)和[东财冷却范围复核](docs/field_verification/research/20261207_eastmoney_cooldown_scope_review.md)。
+
 ## [17.8.52] - 2026-12-07
 
 ### KPH/KPL 成交额锚点复核与东财冷却范围再审

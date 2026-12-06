@@ -67,6 +67,22 @@
         "腾讯官方资料明确覆盖 qt.gtimg.cn 数组位置 [55]、适用市场和字段含义，并可映射到项目原始路径。",
         "出现新的第一方或独立权威证据，能够对 fields[55] 的具体候选释义提出可证伪的逐值核验。"
       ]
+    },
+    {
+      "field_id": "kph.open_time",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "保留期 30 份日期合格采集文件覆盖 25 个 KPH 实际数据日，共 1,871 条记录，open_time 全部为数值 0；去重后 1,651 个来源日×股票组合，重复记录无值冲突。现有样本没有区分字段含义的非零值，不把第三方数组位置提示提升为 KPH 官方契约。保留 unverified 并暂停重复数值碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round75.md",
+          "sha256": "f0d5d52f95707ed1ba11b88b919eb4975e8ec50cc45c43f123fa1c0576ad37e8"
+        }
+      ],
+      "reopen_when": [
+        "日期合格的 KPH 新采集样本中 open_time 出现非零值，且具体字段含义能用可证伪的来源内数据或独立权威资料核实。",
+        "官方或独立权威接口定义精确覆盖 KPH 原始路径 open_time，并说明其业务含义和单位。"
+      ]
     }
   ]
 }

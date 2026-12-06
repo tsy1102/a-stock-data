@@ -2795,12 +2795,12 @@
 
 ### `stock_count` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `stock_count` | dragon_tiger.stock_count | 龙虎榜记录涉及的去重股票数量。 | 只 | `verified` |
-| 开盘红(Levistock适配) · `stock_count` | stock_count | 成分股数量 | — | `unverified` |
+| 开盘红(Levistock适配) · `stock_count` | stock_count | — | — | `unverified` |
 
 ### `stock_name` — incomplete
 

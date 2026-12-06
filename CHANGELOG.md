@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.51] - 2026-12-07
+
+### KPH 猜测撤回与东财冷却复核
+- 五批开盘红 `sector_ranking_kph` 样本共 250 行，发现 `amount == stock_count`、`change_pct == change_pct2`、`buy_amount + sell_amount == net_inflow_5d` 均逐行成立。负值反例推翻 `stock_count` 的“成分股数量”候选，但真实语义仍未知；未新增主字典定案，日常未知字段维持 380。
+- 复核东财主机分组、5 分钟无状态断连暂停和冷却到期后的 Push2Delay 路径记录。无活动冷却期间兄弟接口成功的证据，不改冷却或追加 12-04 目标日重复补采。
+- 详见[第 73 轮复核](docs/field_verification/research/20261207_unknown_field_rotation_round73.md)、[结构化更正](docs/field_verification/adjudications/20261207_kph_stock_count_claim_withdrawal.json)和[东财冷却复核](docs/field_verification/research/20261207_eastmoney_cooldown_scope_review.md)。
+
 ## [17.8.50] - 2026-12-06
 
 ### 开盘红 KPH 涨跌停拆分字段定案

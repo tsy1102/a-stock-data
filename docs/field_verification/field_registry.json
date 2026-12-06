@@ -36059,7 +36059,7 @@
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "meaning_differs",
+        "meaning_incomplete",
         "source_statuses_differ",
         "unit_incomplete"
       ]
@@ -314618,14 +314618,14 @@
       "identity": "开盘红(Levistock适配)::stock_count",
       "path": "stock_count",
       "canonical": "stock_count",
-      "meaning": "成分股数量",
+      "meaning": "",
       "unit": "",
       "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段",
       "sections": [
         "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
       ],
       "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status_resolution": "historical_meaning_withdrawn_unresolved",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -314659,7 +314659,50 @@
         "meaning": "成分股数量",
         "unit": "",
         "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261207-kph-stock-count-claim-withdrawal",
+          "action": "withdraw_historical_meaning_unresolved",
+          "status": "unverified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kph_stock_count_claim_withdrawal.json",
+          "evidence_file": "research/20261207_kph_sector_rank_relations.csv",
+          "evidence_sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "stock_count",
+            "meaning": "成分股数量",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stock_count",
+              "meaning": "成分股数量",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "stock_count",
+              "meaning": "",
+              "unit": ""
+            }
+          },
+          "rationale": "同一 Levistock 返回对象中，stock_count 与 amount 在 250/250 行精确相同；stock_count 有 120 个负值，计数型释义无法解释负值，因此撤回“成分股数量”候选。另有 13 个值大于 5000，仅记录为需要上游定义解释的数值范围，不单独据此判断语义。样本没有证明 amount 或 stock_count 的真实上游语义，均不据此定新含义。",
+          "sample": {
+            "scope": "五份保留的 sector_ranking_kph 响应，请求日期 2026-10-15、2026-10-28、2026-11-06、2026-11-19、2026-12-02；每份 50 行。样本 date_basis=requested_trade_date，未证实来源实际数据日，仅作同响应字段关系和反例审查。",
+            "comparison_count": 250,
+            "amount_eq_stock_count": 250,
+            "stock_count_negative": 120,
+            "stock_count_over_5000": 13,
+            "change_pct_eq_change_pct2": 250,
+            "buy_plus_sell_eq_net_inflow_5d": 250,
+            "package_distribution_version": "0.1.8",
+            "package_version_matches_project_requirement": true
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",

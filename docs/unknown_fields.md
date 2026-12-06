@@ -15,17 +15,18 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 319 |
-| 含义栏有文本（仍未验证） | 61 |
+| 含义栏为空/占位 | 320 |
+| 含义栏有文本（仍未验证） | 60 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
 | `aggregate_status_scope_unresolved` | 151 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `historical_meaning_withdrawn_unresolved` | 1 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 200 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 199 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 1 | 按注册表原始状态判定代码保留 |
 | `status_missing` | 1 | 缺少可用的历史状态记录 |
 
@@ -385,7 +386,7 @@ _无记录。_
 | 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | — | 含义栏为空/占位 | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
-| 开盘红(Levistock适配) | `stock_count` | stock_count | 成分股数量 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
+| 开盘红(Levistock适配) | `stock_count` | stock_count | — | — | 含义栏为空/占位 | historical_meaning_withdrawn_unresolved | 12.10.7 开盘红板块排行（sector_ranking_kph）补充字段 |
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 新浪(hq.sinajs) | `[58]` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 新浪(hq.sinajs) | `[59]` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |

@@ -4606,7 +4606,7 @@ return result
 | buy_amount / sell_amount | 待破解|
 | turnover_rate / market_cap | 换手率% / 总市值 |
 | avg_change | 待破解|
-| stock_count | 成分股数量 |
+| stock_count | ~~成分股数量~~（候选释义已撤回，字段含义仍未定；见[第73轮复核](field_verification/research/20261207_unknown_field_rotation_round73.md)） |
 
 ---
 
@@ -4638,7 +4638,7 @@ return result
 | **stock_kline_cls** | 财联社 | **16 字段含 ma5/ma10/ma20** | ✅ K 线带均线 |
 | stock_zt_pool_cls | 财联社 | 5 字段（**up_reason 涨停原因**）74 只 | ✅ 与东财涨停池互校 |
 | market_emotion_kph | 开盘红 | 16 字段 ✓ | ✅ |
-| sector_ranking_kph | 开盘红 | 14 字段（**change_pct2 未确定**）| ⚠️ 字段名待确认 |
+| sector_ranking_kph | 开盘红 | 14 字段（2026-08-09 历史记录；后续更正见下文）| ⚠️ 部分语义待确认 |
 | sector_stocks_his_kph | 开盘红 | 19 字段（README 21——**实测无 chg_5d/chg_20d**）| ⚠️ README 夸大 |
 | limit_up_his_kph / wind_vane | 开盘红 | 16 字段（**reason 涨停原因/limit_tag/limit_count/themes/net_inflow/seal_money**）71/34 只 | ✅ 历史涨停含原因 |
 | get_zttt / get_pmsl | 开盘红 | 6 / 5 顶层字段 | ✅ 复盘 |
@@ -4666,7 +4666,9 @@ return result
 28 个已录入未消费（其中高价值候选：market_emotion_kph 涨跌分布/stock_zt_pool_cls 涨停原因/
 get_sector_rotation 板块轮动/news_telegraph_cls 快讯流）。大部分通过 collect_market_sources 间接采集。
 
-**未确定清单**：sector_ranking_kph 的 change_pct2；get_sector_popular_stocks 的 tbm/head_num；stock_changes_detail_em（8/7 000001 无数据——结构未暴露）。
+**当时未确定清单（2026-08-09）**：sector_ranking_kph 的 change_pct2；get_sector_popular_stocks 的 tbm/head_num；stock_changes_detail_em（8/7 000001 无数据——结构未暴露）。
+
+> **当前更正（2026-12-07）**：固定版 Levistock `0.1.8` 的 KPH 适配器把 `change_pct2` 映射为与 `change_pct` 相同的输出值，因此不把它作为独立未知字段反复破解；这没有确认官方 KPH 原始字段含义。五批 250 行样本还否定了 `stock_count` 的“成分股数量”猜测，该路径现仍未验证。详见[第 73 轮 KPH 复核](field_verification/research/20261207_unknown_field_rotation_round73.md)。
 
 | 接口 | 实测 | 返回 | 字段 |
 |:---|:---:|:---|:---|

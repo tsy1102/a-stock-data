@@ -83,6 +83,22 @@
         "日期合格的 KPH 新采集样本中 open_time 出现非零值，且具体字段含义能用可证伪的来源内数据或独立权威资料核实。",
         "官方或独立权威接口定义精确覆盖 KPH 原始路径 open_time，并说明其业务含义和单位。"
       ]
+    },
+    {
+      "field_id": "ulist239.f154",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "新增 9 个日期合格来源日、20 只股票共 180 条 Ulist 原始记录，f154 均为 4。旧来源内审计也显示该值为跨市场常量；与 Push2 同号同值属于常量退化相关，不能证明完整路径语义相同。保留 unverified，不将其判成恒定占位字段，暂停重复常量碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round76.md",
+          "sha256": "3009b713e641b343c3524a4c4be6ed9950eca8e2083964834acce6138ccd1d57"
+        }
+      ],
+      "reopen_when": [
+        "日期合格的 Ulist f154 新样本出现非 4 值，且该值变化能区分可证伪的语义候选。",
+        "官方接口契约或其他精确覆盖 /api/qt/ulist.np/get::f154 的权威定义说明其含义和单位。"
+      ]
     }
   ]
 }

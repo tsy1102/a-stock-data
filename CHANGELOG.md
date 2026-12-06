@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.54] - 2026-12-07
+
+### Ulist 低信息字段轮动与东财冷却复核
+- 按 Ulist 同行 `f124`/`f297` 日期锚复核 9 个来源数据日、180 条股票记录；`ulist239.f154` 均为 4，且既有跨市场常量证据无法区分语义，故仅暂缓该精确破解目标，注册表保持 `unverified`。
+- 再审冷却代码、接口粒度测试、既有逐请求记录和本机状态：Push2、Push2Delay、Push2EX 风险组彼此隔离，同一 Push2Delay 主机的不同 URL 共用 5 分钟无状态断连暂停；当前冷却已过期，没有同一活动窗口内兄弟路径成功证据，未拆分规则或重复补采。
+- 详见[第 76 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round76.md)和[Ulist `f154` 审计表](docs/field_verification/research/20261207_ulist_f154_audit.csv)。
+
 ## [17.8.53] - 2026-12-07
 
 ### KPH 低信息字段轮动与东财冷却状态复核

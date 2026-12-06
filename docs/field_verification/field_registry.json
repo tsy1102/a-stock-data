@@ -23,16 +23,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 284,
+      "registry_status_only_single_source": 283,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 506,
-      "verified": 2089,
-      "verified_by_empirical_addendum": 433,
+      "unverified": 505,
+      "verified": 2090,
+      "verified_by_empirical_addendum": 434,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -27263,13 +27263,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
-      "canonical": "market_degree",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "cls_market_emotion_heat_score",
+      "meaning": "财联社 market_emotion 响应中的市场热度/情绪程度评分，原始路径为 cls_market_emotion.market_degree，原值以整数字符串返回。固定版本 Levistock 0.1.8 的包装文档将其标为 0–100 市场热度，但这不是财联社公开的正式量表。保留期 31 个归档值为 7–99；其中 3 个通过同响应统计锚定到官方日期的样本，分值 22、99、8 分别与财联社同日的低迷、升温、低迷情绪描述一致（3/3）。因此确认其基本角色为市场情绪/热度评分。财联社公开公式、正式分值边界与阈值、组成维度及刷新时点未确认；不外推其他提供方同名字段或普遍来源日期规则。",
+      "unit": "分",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46664,6 +46664,9 @@
     ],
     "net_flow_ratio": [
       "开盘啦(kpl_w8)"
+    ],
+    "cls_market_emotion_heat_score": [
+      "市场源(market_sources)"
     ]
   },
   "mappings": [
@@ -294666,15 +294669,16 @@
       "code": "market_degree",
       "identity": "市场源(market_sources)::market_degree",
       "path": "market_degree",
-      "canonical": "market_degree",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "cls_market_emotion_heat_score",
+      "meaning": "财联社 market_emotion 响应中的市场热度/情绪程度评分，原始路径为 cls_market_emotion.market_degree，原值以整数字符串返回。固定版本 Levistock 0.1.8 的包装文档将其标为 0–100 市场热度，但这不是财联社公开的正式量表。保留期 31 个归档值为 7–99；其中 3 个通过同响应统计锚定到官方日期的样本，分值 22、99、8 分别与财联社同日的低迷、升温、低迷情绪描述一致（3/3）。因此确认其基本角色为市场情绪/热度评分。财联社公开公式、正式分值边界与阈值、组成维度及刷新时点未确认；不外推其他提供方同名字段或普遍来源日期规则。",
+      "unit": "分",
       "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
       "sections": [
-        "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
+        "12.10.2 财联社市场情绪（market_emotion_cls）🆕",
+        "2026-12-06 CLS market_degree 情绪评分来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -294683,8 +294687,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261206-market-sources-cls-market-degree"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261206_cls_market_degree.md",
+        "evidence_sha256": "3dd76d9f52f766cba137b8bea3a1777109cb670550754102fb40dcb9e71f3bfa",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后全部 31 个含精确路径 cls_market_emotion.market_degree 的归档观察。31/31 为整数字符串，值范围 7–99、25 种。仅 2026-11-17、2026-11-27、2026-12-04 三个响应由同响应的涨停统计与财联社同日官方内容唯一锚定数据日并参与语义比较；其余 28 条不作日期合格的官方语义比较。三个锚点采集单元均 status=ok、error_count=0。逐批状态和 raw/meta SHA-256 见 docs/field_verification/adjudications/20261206_cls_market_degree_samples.csv。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 5,
+          "excluded_count": 28,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -294694,6 +294714,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-06 CLS market_degree 情绪评分来源内实证定案",
+          "canonical": "cls_market_emotion_heat_score",
+          "meaning": "财联社 market_emotion 响应中的市场热度/情绪程度评分，原始路径为 cls_market_emotion.market_degree，原值以整数字符串返回。固定版本 Levistock 0.1.8 的包装文档将其标为 0–100 市场热度，但这不是财联社公开的正式量表。保留期 31 个归档值为 7–99；其中 3 个通过同响应统计锚定到官方日期的样本，分值 22、99、8 分别与财联社同日的低迷、升温、低迷情绪描述一致（3/3）。因此确认其基本角色为市场情绪/热度评分。财联社公开公式、正式分值边界与阈值、组成维度及刷新时点未确认；不外推其他提供方同名字段或普遍来源日期规则。",
+          "unit": "分",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-06",
+          "status": "verified",
+          "adjudication_id": "20261206-market-sources-cls-market-degree",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261206_cls_market_degree.md",
+          "evidence_sha256": "3dd76d9f52f766cba137b8bea3a1777109cb670550754102fb40dcb9e71f3bfa",
+          "metadata_change": {
+            "before": {
+              "canonical": "market_degree",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_heat_score",
+              "meaning": "财联社 market_emotion 响应中的市场热度/情绪程度评分，原始路径为 cls_market_emotion.market_degree，原值以整数字符串返回。固定版本 Levistock 0.1.8 的包装文档将其标为 0–100 市场热度，但这不是财联社公开的正式量表。保留期 31 个归档值为 7–99；其中 3 个通过同响应统计锚定到官方日期的样本，分值 22、99、8 分别与财联社同日的低迷、升温、低迷情绪描述一致（3/3）。因此确认其基本角色为市场情绪/热度评分。财联社公开公式、正式分值边界与阈值、组成维度及刷新时点未确认；不外推其他提供方同名字段或普遍来源日期规则。",
+              "unit": "分"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后全部 31 个含精确路径 cls_market_emotion.market_degree 的归档观察。31/31 为整数字符串，值范围 7–99、25 种。仅 2026-11-17、2026-11-27、2026-12-04 三个响应由同响应的涨停统计与财联社同日官方内容唯一锚定数据日并参与语义比较；其余 28 条不作日期合格的官方语义比较。三个锚点采集单元均 status=ok、error_count=0。逐批状态和 raw/meta SHA-256 见 docs/field_verification/adjudications/20261206_cls_market_degree_samples.csv。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 5,
+            "excluded_count": 28,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -294708,7 +294762,51 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.2 财联社市场情绪（market_emotion_cls）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261206-market-sources-cls-market-degree",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-06",
+          "decision_file": "adjudications/20261206_cls_market_degree.json",
+          "evidence_file": "adjudications/20261206_cls_market_degree.md",
+          "evidence_sha256": "3dd76d9f52f766cba137b8bea3a1777109cb670550754102fb40dcb9e71f3bfa",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "market_degree",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "market_degree",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_market_emotion_heat_score",
+              "meaning": "财联社 market_emotion 响应中的市场热度/情绪程度评分，原始路径为 cls_market_emotion.market_degree，原值以整数字符串返回。固定版本 Levistock 0.1.8 的包装文档将其标为 0–100 市场热度，但这不是财联社公开的正式量表。保留期 31 个归档值为 7–99；其中 3 个通过同响应统计锚定到官方日期的样本，分值 22、99、8 分别与财联社同日的低迷、升温、低迷情绪描述一致（3/3）。因此确认其基本角色为市场情绪/热度评分。财联社公开公式、正式分值边界与阈值、组成维度及刷新时点未确认；不外推其他提供方同名字段或普遍来源日期规则。",
+              "unit": "分"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器调用固定版 levistock.market_emotion_cls()，其客户端实现从财联社 market_emotion 响应体读取同名 market_degree 键并原样返回；项目 raw 精确路径为 raw_market_sources.json#/cls_market_emotion/market_degree。客户端标签只作候选映射证据，不视为官方量表契约。扫描 2026-10-15 保留起点之后全部含该路径的 31 个归档观察，31/31 为整数字符串、25 个不同值、观察范围 7–99。由于该接口没有响应日期，只有 2026-11-17、2026-11-27、2026-12-04 三个响应能用同响应中已核实的 up_ratio_num/up_open_num/up_ratio 逐值匹配财联社同日官方文章，从而确认这三条的来源数据日；三个采集单元均 status=ok 且 error_count=0。三条官方日期样本的分值为 22/99/8，分别对应官方报道中的市场情绪近冰点、情绪升温、情绪低迷，3/3 支持基本评分角色且无反例。其他 28 条只用于路径、类型和观察分布，不冒充日期合格样本；parent market_sources 的 partial 状态不覆盖已成功的独立 CLS 单元。定案只确认精确来源路径的基本字段语义与评分单位，不推定公式、正式边界、阈值或日期继承，不生成跨源 mapping。逐批 raw/meta 哈希及完整样本见证据文件和 CSV。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后全部 31 个含精确路径 cls_market_emotion.market_degree 的归档观察。31/31 为整数字符串，值范围 7–99、25 种。仅 2026-11-17、2026-11-27、2026-12-04 三个响应由同响应的涨停统计与财联社同日官方内容唯一锚定数据日并参与语义比较；其余 28 条不作日期合格的官方语义比较。三个锚点采集单元均 status=ok、error_count=0。逐批状态和 raw/meta SHA-256 见 docs/field_verification/adjudications/20261206_cls_market_degree_samples.csv。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 5,
+            "excluded_count": 28,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

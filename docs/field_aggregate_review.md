@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 812 条逐源记录。
+> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 813 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3642,6 +3642,7 @@
 | 市场源(market_sources) | `main_buy` | kpl_sector_main_buy | 开盘啦精选板块实时榜中的主力买入金额，对应响应数组 row[7]；保留样本值均为正。底层金额单位未确认。 | `verified` |
 | 市场源(market_sources) | `main_inflow` | kpl_sector_main_net | 开盘啦精选板块实时排名主力净额；正值表示净流入，负值表示净流出。底层金额单位未确认。 | `verified` |
 | 市场源(market_sources) | `main_sell` | kpl_sector_main_sell | 开盘啦精选板块实时榜中的主力卖出金额，对应响应数组 row[8]；保留样本的原始响应值均为负。底层金额单位未确认。 | `verified` |
+| 市场源(market_sources) | `market_degree` | cls_market_emotion_heat_score | 财联社 market_emotion 响应中的市场热度/情绪程度评分，原始路径为 cls_market_emotion.market_degree，原值以整数字符串返回。固定版本 Levistock 0.1.8 的包装文档将其标为 0–100 市场热度，但这不是财联社公开的正式量表。保留期 31 个归档值为 7–99；其中 3 个通过同响应统计锚定到官方日期的样本，分值 22、99、8 分别与财联社同日的低迷、升温、低迷情绪描述一致（3/3）。因此确认其基本角色为市场情绪/热度评分。财联社公开公式、正式分值边界与阈值、组成维度及刷新时点未确认；不外推其他提供方同名字段或普遍来源日期规则。 | `verified` |
 | 市场源(market_sources) | `one_word` | one_word | 开盘红 KPH 涨停天梯返回的“大单一字”平台标记；1=是，0=否。仅确认标签和编码，具体金额门槛及判定算法未公开。 | `verified` |
 | 市场源(market_sources) | `pe_next` | kpl_sector_pe_next | 开盘啦精选板块 Type=1 的明PE字段；接口逆向文档将同一响应 row[16] 标为该标签，本项目适配器将此槽位映射至 pe_next。预测定义与期限、成分聚合算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `pe_now` | kpl_sector_pe_now | 开盘啦精选板块 Type=1 的今PE字段；接口逆向文档将同一响应 row[15] 标为该标签，本项目适配器将此槽位映射至 pe_now。静态/动态/TTM 口径、成分聚合算法、单位及来源数据日期未确认。 | `verified` |

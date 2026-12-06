@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.48] - 2026-12-06
+
+### 财联社市场热度定案与东财冷却复核
+- 以保留期 31 个 CLS `market_degree` 观察和 3 个由同响应统计锚定的官方日期样本，来源内确认其为市场热度/情绪评分；公式、正式量表边界和阈值仍未知，不创建跨源映射。日常未验证路径由 386 降至 385，状态冲突仍为 4。
+- 复核 12 月 6 日默认补缺采集与全历史碰撞：34 个交易日、1,356 条路径、2,185,941 个样本值，本轮无新碰撞候选。Push2、Push2Delay、Push2EX 维持分组与错误类型对应的冷却；Push2Delay 三条路径冷却到期后均有真实首请求断连，因此不缩短 5 分钟保护，也不对 12 月 4 日目标日追加请求。
+- 详见[第 70 轮记录](docs/field_verification/research/20261206_unknown_field_rotation_round70.md)、[CLS 裁决证据](docs/field_verification/adjudications/20261206_cls_market_degree.md)和[东财冷却复核](docs/field_verification/research/20261206_eastmoney_cooldown_review.md)。
+
 ## [17.8.47] - 2026-12-06
 
 ### 未知字段低信息轮换与东财冷却复核

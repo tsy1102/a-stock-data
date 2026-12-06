@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.49] - 2026-12-06
+
+### 财联社预测量能字段定案与东财冷却复核
+- 依据锁定版 Levistock 的精确响应映射、31 个收盘样本及 31 篇财联社同日收评，定案 `preview_balance` 为当日预测量能文本、`preview_balance_change_px` 为预测量能较上一交易日的变化额文本；两字段收盘样本均与已验证实际字段逐字相同。原“盘前余额/变化价”释义已修正。盘前/盘中预测表现、公式、刷新频率及收盘前收敛时点仍未验证，不合并字段或建立跨源映射。日常未验证路径从 385 降为 383，状态冲突仍为 4。
+- 按用户指出的历史接口差异，重新核查 Push2、Push2Delay、Push2EX 分组及真实请求/本地拦截记录。未发现同一活动冷却窗口内兄弟接口可用的证据；冷却自然到期后的 Push2Delay `/stock/get`、`/ulist.np/get`、`/clist/get` 首请求均真实断连，因此不缩短 5 分钟主机组保护，也不对 12 月 4 日数据日再做单接口补采。
+- 详见[第 71 轮记录](docs/field_verification/research/20261206_unknown_field_rotation_round71.md)、[CLS 预测量能裁决](docs/field_verification/adjudications/20261206_cls_preview_balance_semantics.md)和[东财冷却复核](docs/field_verification/research/20261206_eastmoney_cooldown_review.md)。
+
 ## [17.8.48] - 2026-12-06
 
 ### 财联社市场热度定案与东财冷却复核

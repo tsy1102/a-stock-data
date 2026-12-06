@@ -1530,7 +1530,10 @@ def apply_empirical_source_semantics_adjudications(
                 updated,
                 removal["canonical"],
                 removal["source"],
-                must_exist=True,
+                # A source's old projection may already have moved to its new
+                # canonical in _sync_empirical_field_matrix. The historical
+                # removal was validated above; absence here is then expected.
+                must_exist=False,
             )
         row["status"] = "verified"
         if not evidence_followup:

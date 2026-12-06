@@ -2411,8 +2411,36 @@ def test_cls_shsz_turnover_semantics_are_registered_with_hashed_samples():
         assert row["status_evidence"]["sample"]["matched_count"] == 26
         assert row["status_evidence"]["sample"]["counterexample_count"] == 0
 
-    for code in ("preview_balance", "preview_balance_change_px"):
-        assert fields[(source, code)]["status"] == "unverified"
+    preview_evidence_rel = (
+        "docs/field_verification/adjudications/" "20261206_cls_preview_balance_semantics.md"
+    )
+    preview_evidence_path = Path(registry_parity.REPO_ROOT) / preview_evidence_rel
+    preview_evidence_hash = hashlib.sha256(
+        preview_evidence_path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    ).hexdigest()
+    preview_expected = {
+        "preview_balance": (
+            "cls_shsz_forecast_turnover_amount",
+            "万亿元文本（保留接口原始字符串）",
+        ),
+        "preview_balance_change_px": (
+            "cls_shsz_forecast_turnover_change_amount",
+            "亿元文本（保留正负号和接口原始字符串）",
+        ),
+    }
+    for code, (canonical, unit) in preview_expected.items():
+        row = fields[(source, code)]
+        assert row["status"] == "verified"
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["canonical"] == canonical
+        assert row["unit"] == unit
+        assert row["status_evidence"]["evidence_file"] == preview_evidence_rel.removeprefix(
+            "docs/field_verification/"
+        )
+        assert row["status_evidence"]["evidence_sha256"] == preview_evidence_hash
+        assert row["status_evidence"]["sample"]["comparison_count"] == 31
+        assert row["status_evidence"]["sample"]["matched_count"] == 31
+        assert row["status_evidence"]["sample"]["counterexample_count"] == 0
 
     audit_path = Path(registry_parity.REPO_ROOT) / (
         "docs/field_verification/research/20261128_cls_shsz_turnover_sample_audit.csv"

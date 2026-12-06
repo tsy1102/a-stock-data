@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-12-06",
+  "evidence_file": "docs/field_verification/adjudications/20261206_cls_preview_balance_semantics.md",
+  "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+  "decisions": [
+    {
+      "id": "20261206-cls-preview-turnover-amount",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "preview_balance"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "preview_balance",
+        "meaning": "盘前余额",
+        "unit": ""
+      },
+      "canonical": "cls_shsz_forecast_turnover_amount",
+      "meaning": "CLS 市场情绪响应中的当日预测量能/成交额文本；固定版 levistock 0.1.8 将该字段描述为“今日预测量能”。保留期 31 个收盘观察均与同响应的实际成交额字段 shsz_balance 逐字相同，31 条财联社同日收评验证收盘值。盘前/盘中预测值、预测准确率和收敛时点尚未核实。",
+      "unit": "万亿元文本（保留接口原始字符串）",
+      "section": "2026-12-06 CLS 预测量能字段来源内实证定案",
+      "rationale": "项目适配器调用 levistock==0.1.8 的 market_emotion_cls()，该固定版实现从财联社响应体原样读取 preview_balance；同版本字段文档说明为“今日预测量能”。该客户端说明不是财联社正式 API 字段合同。按 MIN_CAPTURE_DATE=2026-10-15 扫描全部 31 份含精确路径的 CLS 原始响应，均记录为收盘阶段；preview_balance 与同响应已验证的 shsz_balance 31/31 逐字相同。逐条对应的 31 篇财联社同日收评确认成交额，前 26 条细节见既有 2026-11-28 成交额审计表，2026-11-30 至 2026-12-04 五条见本轮证据表。该证据支持字段角色和收盘值收敛；不代表验证了收盘前预测过程、公式、准确率、更新频率或合并路径的可替代性。响应没有来源日期，不新增日期继承规则，也不建立跨来源映射。",
+      "matrix_projection_removals": [
+        {
+          "canonical": "preview_balance",
+          "source": "TDX-0x0010/F10"
+        },
+        {
+          "canonical": "preview_balance",
+          "source": "财联社"
+        },
+        {
+          "canonical": "preview_balance_change_px",
+          "source": "TDX-0x0010/F10"
+        },
+        {
+          "canonical": "preview_balance_change_px",
+          "source": "财联社"
+        }
+      ],
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance 比较，并逐份链接 CLS 同日官方收评。",
+        "comparison_count": 31,
+        "matched_count": 31,
+        "counterexample_count": 0,
+        "official_report_count": 31,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261206-cls-preview-turnover-change",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "preview_balance_change_px"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "preview_balance_change_px",
+        "meaning": "盘前余额变化价",
+        "unit": ""
+      },
+      "canonical": "cls_shsz_forecast_turnover_change_amount",
+      "meaning": "CLS 市场情绪响应中的预测量能较上一交易日变化额文本；固定版 levistock 0.1.8 将该字段描述为预测量能较上日变化。保留期 31 个收盘观察均与同响应的实际成交额变化字段 shsz_balance_change_px 逐字相同，31 条财联社同日收评验证收盘方向和金额。盘前/盘中预测值、公式及收敛时点尚未核实。",
+      "unit": "亿元文本（保留正负号和接口原始字符串）",
+      "section": "2026-12-06 CLS 预测量能字段来源内实证定案",
+      "rationale": "项目适配器调用 levistock==0.1.8 的 market_emotion_cls()，该固定版实现从财联社响应体原样读取 preview_balance_change_px；同版本字段文档说明为预测量能较上日变化。该客户端说明不是财联社正式 API 字段合同。按 MIN_CAPTURE_DATE=2026-10-15 扫描全部 31 份含精确路径的 CLS 原始响应，均记录为收盘阶段；preview_balance_change_px 与同响应已验证的 shsz_balance_change_px 31/31 逐字相同。逐条对应的 31 篇财联社同日收评确认正负变化方向和金额，前 26 条细节见既有 2026-11-28 成交额审计表，2026-11-30 至 2026-12-04 五条见本轮证据表。该证据支持字段角色和收盘值收敛；不代表验证了收盘前预测过程、计算公式、更新频率或合并路径的可替代性。响应没有来源日期，不新增日期继承规则，也不建立跨来源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance_change_px 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance_change_px 比较，并逐份链接 CLS 同日官方收评。",
+        "comparison_count": 31,
+        "matched_count": 31,
+        "counterexample_count": 0,
+        "official_report_count": 31,
+        "excluded_count": 0,
+        "stock_count": 0
+      }
+    }
+  ]
+}

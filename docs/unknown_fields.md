@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2953；日常来源路径 2809：unverified 385、candidate 0、conflict 4、disproved 354；历史来源路径 144。
+> 注册字段路径 2953；日常来源路径 2809：unverified 383、candidate 0、conflict 4、disproved 354；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -16,7 +16,7 @@
 | 分类 | 数量 |
 |:--|--:|
 | 含义栏为空/占位 | 320 |
-| 含义栏有文本（仍未验证） | 65 |
+| 含义栏有文本（仍未验证） | 63 |
 
 ### 历史状态证据的解析结果
 
@@ -25,7 +25,7 @@
 | `aggregate_status_scope_unresolved` | 154 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 202 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 200 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 1 | 按注册表原始状态判定代码保留 |
 | `status_missing` | 1 | 缺少可用的历史状态记录 |
 
@@ -42,7 +42,7 @@
 
 _无记录。_
 
-## 三、待破解字段（385）
+## 三、待破解字段（383）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -217,8 +217,6 @@ _无记录。_
 | 市场源(market_sources) | `kpl_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `max_seal` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `plates` | plates | 相关板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记） |
-| 市场源(market_sources) | `preview_balance` | preview_balance | 盘前余额 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记） |
-| 市场源(market_sources) | `preview_balance_change_px` | preview_balance_change_px | 盘前余额变化价 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记） |
 | 市场源(market_sources) | `reason` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `rise_dist` | rise_dist / fall_dist | 待破解 | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |
 | 市场源(market_sources) | `s_zrcs` | s_zrcs / q_zrcs | 昨日沪市 / 昨日全市成交额 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕 |

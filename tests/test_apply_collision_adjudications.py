@@ -1791,6 +1791,34 @@ def test_empirical_source_semantics_removes_explicit_stale_matrix_projection(tmp
     assert replayed["field_matrix"] == updated["field_matrix"]
 
 
+def test_empirical_source_semantics_allows_removal_after_source_projection_moves(
+    tmp_path, monkeypatch
+):
+    registry, document, verify_dir = _empirical_source_semantics_inputs(tmp_path)
+    decision = document["decisions"][0]
+    decision.update(
+        {
+            "canonical": "renamed_metric",
+            "meaning": "经证据确认后的字段释义",
+            "matrix_projection_removals": [
+                {"canonical": "prior_year_profit", "source": "target-source"}
+            ],
+        }
+    )
+    monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)
+
+    updated, stats = apply_empirical_source_semantics_adjudications(
+        registry, document, "adjudications/e3_renamed_matrix_projection.json", repo_root=tmp_path
+    )
+
+    assert stats["empirical_source_semantics_verified"] == 1
+    assert "prior_year_profit" not in updated["field_matrix"]
+    assert updated["field_matrix"]["renamed_metric"] == ["target-source"]
+    assert updated["source_fields"][0]["adjudications"][0]["matrix_projection_removals"] == [
+        {"canonical": "prior_year_profit", "source": "target-source"}
+    ]
+
+
 def test_empirical_source_evidence_followup_preserves_verified_metadata(tmp_path, monkeypatch):
     registry, first_document, verify_dir = _empirical_source_semantics_inputs(tmp_path)
     monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)

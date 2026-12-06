@@ -23,16 +23,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 283,
+      "registry_status_only_single_source": 281,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 505,
-      "verified": 2090,
-      "verified_by_empirical_addendum": 434,
+      "unverified": 503,
+      "verified": 2092,
+      "verified_by_empirical_addendum": 436,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -30356,13 +30356,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
-      "canonical": "preview_balance",
-      "meaning": "盘前余额",
-      "unit": "",
+      "canonical": "cls_shsz_forecast_turnover_amount",
+      "meaning": "CLS 市场情绪响应中的当日预测量能/成交额文本；固定版 levistock 0.1.8 将该字段描述为“今日预测量能”。保留期 31 个收盘观察均与同响应的实际成交额字段 shsz_balance 逐字相同，31 条财联社同日收评验证收盘值。盘前/盘中预测值、预测准确率和收敛时点尚未核实。",
+      "unit": "万亿元文本（保留接口原始字符串）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -30374,13 +30374,13 @@
         "市场源(market_sources)"
       ],
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
-      "canonical": "preview_balance_change_px",
-      "meaning": "盘前余额变化价",
-      "unit": "",
+      "canonical": "cls_shsz_forecast_turnover_change_amount",
+      "meaning": "CLS 市场情绪响应中的预测量能较上一交易日变化额文本；固定版 levistock 0.1.8 将该字段描述为预测量能较上日变化。保留期 31 个收盘观察均与同响应的实际成交额变化字段 shsz_balance_change_px 逐字相同，31 条财联社同日收评验证收盘方向和金额。盘前/盘中预测值、公式及收敛时点尚未核实。",
+      "unit": "亿元文本（保留正负号和接口原始字符串）",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -43862,12 +43862,6 @@
       "AxData",
       "TDX-eltdx"
     ],
-    "preview_balance": [
-      "TDX-0x0010/F10"
-    ],
-    "preview_balance_change_px": [
-      "TDX-0x0010/F10"
-    ],
     "previous_trade_date": [
       "TDX-eltdx"
     ],
@@ -46666,6 +46660,12 @@
       "开盘啦(kpl_w8)"
     ],
     "cls_market_emotion_heat_score": [
+      "市场源(market_sources)"
+    ],
+    "cls_shsz_forecast_turnover_amount": [
+      "市场源(market_sources)"
+    ],
+    "cls_shsz_forecast_turnover_change_amount": [
       "市场源(market_sources)"
     ]
   },
@@ -296465,15 +296465,16 @@
       "code": "preview_balance",
       "identity": "市场源(market_sources)::preview_balance",
       "path": "preview_balance",
-      "canonical": "preview_balance",
-      "meaning": "盘前余额",
-      "unit": "",
+      "canonical": "cls_shsz_forecast_turnover_amount",
+      "meaning": "CLS 市场情绪响应中的当日预测量能/成交额文本；固定版 levistock 0.1.8 将该字段描述为“今日预测量能”。保留期 31 个收盘观察均与同响应的实际成交额字段 shsz_balance 逐字相同，31 条财联社同日收评验证收盘值。盘前/盘中预测值、预测准确率和收敛时点尚未核实。",
+      "unit": "万亿元文本（保留接口原始字符串）",
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "2026-12-06 CLS 预测量能字段来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -296482,8 +296483,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261206-cls-preview-turnover-amount"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261206_cls_preview_balance_semantics.md",
+        "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance 比较，并逐份链接 CLS 同日官方收评。",
+          "comparison_count": 31,
+          "matched_count": 31,
+          "counterexample_count": 0,
+          "official_report_count": 31,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -296493,6 +296510,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-06 CLS 预测量能字段来源内实证定案",
+          "canonical": "cls_shsz_forecast_turnover_amount",
+          "meaning": "CLS 市场情绪响应中的当日预测量能/成交额文本；固定版 levistock 0.1.8 将该字段描述为“今日预测量能”。保留期 31 个收盘观察均与同响应的实际成交额字段 shsz_balance 逐字相同，31 条财联社同日收评验证收盘值。盘前/盘中预测值、预测准确率和收敛时点尚未核实。",
+          "unit": "万亿元文本（保留接口原始字符串）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-06",
+          "status": "verified",
+          "adjudication_id": "20261206-cls-preview-turnover-amount",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261206_cls_preview_balance_semantics.md",
+          "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+          "metadata_change": {
+            "before": {
+              "canonical": "preview_balance",
+              "meaning": "盘前余额",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_shsz_forecast_turnover_amount",
+              "meaning": "CLS 市场情绪响应中的当日预测量能/成交额文本；固定版 levistock 0.1.8 将该字段描述为“今日预测量能”。保留期 31 个收盘观察均与同响应的实际成交额字段 shsz_balance 逐字相同，31 条财联社同日收评验证收盘值。盘前/盘中预测值、预测准确率和收敛时点尚未核实。",
+              "unit": "万亿元文本（保留接口原始字符串）"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance 比较，并逐份链接 CLS 同日官方收评。",
+            "comparison_count": 31,
+            "matched_count": 31,
+            "counterexample_count": 0,
+            "official_report_count": 31,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -296507,22 +296558,85 @@
         "meaning": "盘前余额",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261206-cls-preview-turnover-amount",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-12-06",
+          "decision_file": "adjudications/20261206_cls_preview_balance_semantics.json",
+          "evidence_file": "adjudications/20261206_cls_preview_balance_semantics.md",
+          "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "preview_balance",
+            "meaning": "盘前余额",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "preview_balance",
+              "meaning": "盘前余额",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_shsz_forecast_turnover_amount",
+              "meaning": "CLS 市场情绪响应中的当日预测量能/成交额文本；固定版 levistock 0.1.8 将该字段描述为“今日预测量能”。保留期 31 个收盘观察均与同响应的实际成交额字段 shsz_balance 逐字相同，31 条财联社同日收评验证收盘值。盘前/盘中预测值、预测准确率和收敛时点尚未核实。",
+              "unit": "万亿元文本（保留接口原始字符串）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器调用 levistock==0.1.8 的 market_emotion_cls()，该固定版实现从财联社响应体原样读取 preview_balance；同版本字段文档说明为“今日预测量能”。该客户端说明不是财联社正式 API 字段合同。按 MIN_CAPTURE_DATE=2026-10-15 扫描全部 31 份含精确路径的 CLS 原始响应，均记录为收盘阶段；preview_balance 与同响应已验证的 shsz_balance 31/31 逐字相同。逐条对应的 31 篇财联社同日收评确认成交额，前 26 条细节见既有 2026-11-28 成交额审计表，2026-11-30 至 2026-12-04 五条见本轮证据表。该证据支持字段角色和收盘值收敛；不代表验证了收盘前预测过程、公式、准确率、更新频率或合并路径的可替代性。响应没有来源日期，不新增日期继承规则，也不建立跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance 比较，并逐份链接 CLS 同日官方收评。",
+            "comparison_count": 31,
+            "matched_count": 31,
+            "counterexample_count": 0,
+            "official_report_count": 31,
+            "excluded_count": 0,
+            "stock_count": 0
+          },
+          "matrix_projection_removals": [
+            {
+              "canonical": "preview_balance",
+              "source": "TDX-0x0010/F10"
+            },
+            {
+              "canonical": "preview_balance",
+              "source": "财联社"
+            },
+            {
+              "canonical": "preview_balance_change_px",
+              "source": "TDX-0x0010/F10"
+            },
+            {
+              "canonical": "preview_balance_change_px",
+              "source": "财联社"
+            }
+          ]
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
       "code": "preview_balance_change_px",
       "identity": "市场源(market_sources)::preview_balance_change_px",
       "path": "preview_balance_change_px",
-      "canonical": "preview_balance_change_px",
-      "meaning": "盘前余额变化价",
-      "unit": "",
+      "canonical": "cls_shsz_forecast_turnover_change_amount",
+      "meaning": "CLS 市场情绪响应中的预测量能较上一交易日变化额文本；固定版 levistock 0.1.8 将该字段描述为预测量能较上日变化。保留期 31 个收盘观察均与同响应的实际成交额变化字段 shsz_balance_change_px 逐字相同，31 条财联社同日收评验证收盘方向和金额。盘前/盘中预测值、公式及收敛时点尚未核实。",
+      "unit": "亿元文本（保留正负号和接口原始字符串）",
       "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "2026-12-06 CLS 预测量能字段来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -296531,8 +296645,24 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261206-cls-preview-turnover-change"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261206_cls_preview_balance_semantics.md",
+        "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance_change_px 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance_change_px 比较，并逐份链接 CLS 同日官方收评。",
+          "comparison_count": 31,
+          "matched_count": 31,
+          "counterexample_count": 0,
+          "official_report_count": 31,
+          "excluded_count": 0,
+          "stock_count": 0
+        }
       },
       "reference_evidence": [
         {
@@ -296542,6 +296672,40 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "2026-12-06 CLS 预测量能字段来源内实证定案",
+          "canonical": "cls_shsz_forecast_turnover_change_amount",
+          "meaning": "CLS 市场情绪响应中的预测量能较上一交易日变化额文本；固定版 levistock 0.1.8 将该字段描述为预测量能较上日变化。保留期 31 个收盘观察均与同响应的实际成交额变化字段 shsz_balance_change_px 逐字相同，31 条财联社同日收评验证收盘方向和金额。盘前/盘中预测值、公式及收敛时点尚未核实。",
+          "unit": "亿元文本（保留正负号和接口原始字符串）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-06",
+          "status": "verified",
+          "adjudication_id": "20261206-cls-preview-turnover-change",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261206_cls_preview_balance_semantics.md",
+          "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+          "metadata_change": {
+            "before": {
+              "canonical": "preview_balance_change_px",
+              "meaning": "盘前余额变化价",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_shsz_forecast_turnover_change_amount",
+              "meaning": "CLS 市场情绪响应中的预测量能较上一交易日变化额文本；固定版 levistock 0.1.8 将该字段描述为预测量能较上日变化。保留期 31 个收盘观察均与同响应的实际成交额变化字段 shsz_balance_change_px 逐字相同，31 条财联社同日收评验证收盘方向和金额。盘前/盘中预测值、公式及收敛时点尚未核实。",
+              "unit": "亿元文本（保留正负号和接口原始字符串）"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance_change_px 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance_change_px 比较，并逐份链接 CLS 同日官方收评。",
+            "comparison_count": 31,
+            "matched_count": 31,
+            "counterexample_count": 0,
+            "official_report_count": 31,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -296556,7 +296720,51 @@
         "meaning": "盘前余额变化价",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261206-cls-preview-turnover-change",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-12-06",
+          "decision_file": "adjudications/20261206_cls_preview_balance_semantics.json",
+          "evidence_file": "adjudications/20261206_cls_preview_balance_semantics.md",
+          "evidence_sha256": "7e3441e6cf72676c893d007cb8eb0e61af4bdd8835d3a2c1be25e55b2e26b532",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "preview_balance_change_px",
+            "meaning": "盘前余额变化价",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "preview_balance_change_px",
+              "meaning": "盘前余额变化价",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_shsz_forecast_turnover_change_amount",
+              "meaning": "CLS 市场情绪响应中的预测量能较上一交易日变化额文本；固定版 levistock 0.1.8 将该字段描述为预测量能较上日变化。保留期 31 个收盘观察均与同响应的实际成交额变化字段 shsz_balance_change_px 逐字相同，31 条财联社同日收评验证收盘方向和金额。盘前/盘中预测值、公式及收敛时点尚未核实。",
+              "unit": "亿元文本（保留正负号和接口原始字符串）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器调用 levistock==0.1.8 的 market_emotion_cls()，该固定版实现从财联社响应体原样读取 preview_balance_change_px；同版本字段文档说明为预测量能较上日变化。该客户端说明不是财联社正式 API 字段合同。按 MIN_CAPTURE_DATE=2026-10-15 扫描全部 31 份含精确路径的 CLS 原始响应，均记录为收盘阶段；preview_balance_change_px 与同响应已验证的 shsz_balance_change_px 31/31 逐字相同。逐条对应的 31 篇财联社同日收评确认正负变化方向和金额，前 26 条细节见既有 2026-11-28 成交额审计表，2026-11-30 至 2026-12-04 五条见本轮证据表。该证据支持字段角色和收盘值收敛；不代表验证了收盘前预测过程、计算公式、更新频率或合并路径的可替代性。响应没有来源日期，不新增日期继承规则，也不建立跨来源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 起全部 31 份包含 cls_market_emotion.preview_balance_change_px 的原始响应；全部为 closed 阶段，均与同响应 shsz_balance_change_px 比较，并逐份链接 CLS 同日官方收评。",
+            "comparison_count": 31,
+            "matched_count": 31,
+            "counterexample_count": 0,
+            "official_report_count": 31,
+            "excluded_count": 0,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

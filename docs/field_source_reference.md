@@ -4479,16 +4479,18 @@ return result
 
 | 字段 | 含义 |
 |:---|:---|
-| market_degree | 待破解|
-| shsz_balance | 两市成交额 |
-| shsz_balance_change_px | 较上日成交额变化 |
+| market_degree | 市场热度/情绪程度评分（公式、正式量表范围和阈值未公开；见[来源内实证裁决](field_verification/adjudications/20261206_cls_market_degree.md)）|
+| shsz_balance | 沪深两市成交额（收盘值经同日 CLS 收评核验）|
+| shsz_balance_change_px | 沪深两市成交额较上一交易日的有符号变化额（正值放量、负值缩量）|
+| preview_balance | 当日预测量能/成交额文本；收盘样本与 shsz_balance 相同，收盘前预测过程未核实（见[来源内实证裁决](field_verification/adjudications/20261206_cls_preview_balance_semantics.md)）|
+| preview_balance_change_px | 预测量能较上一交易日的变化额文本；收盘样本与 shsz_balance_change_px 相同，收盘前预测过程未核实（见[来源内实证裁决](field_verification/adjudications/20261206_cls_preview_balance_semantics.md)）|
 | up_ratio / up_ratio_num | 封板率 / 封板数量 |
 | up_open_num | 炸板数量 |
 | performance | 昨涨停今表现 |
 | up_open_ratio | 高开率 |
 | profit_ratio | 获利率 |
 | up_down_dis | 涨跌分布对象容器；当前完整路径为 `cls_market_emotion.up_down_dis`，不作为独立叶字段（见[路径裁决](field_verification/adjudications/20261205_market_sources_up_down_dis_path_retirement.md)） |
-| limit_up_board | 待破解 |
+| limit_up_board | 连板梯队对象容器；一板、二板、三板的晋级率已验证，高度板晋级率仍未验证 |
 
 #### 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕
 
@@ -4584,9 +4586,9 @@ return result
 | change_type | 变动类型 | ⚠️ |
 | limit_count | 连板数 | ✅|
 | plate_amount | 板块成交额 | ✅ |
-| preview_balance | 盘前余额 | ⚠️ |
+| preview_balance | 当日预测量能/成交额文本（收盘样本与成交额字段一致）| ✅ |
 | plate_limit_up_count | 板块涨停数 | ✅ |
-| preview_balance_change_px | 盘前余额变化价 | ⚠️ |
+| preview_balance_change_px | 预测量能较上一交易日变化额文本（收盘样本与变化额字段一致）| ✅ |
 
 > market_sources 多为 `collect_market_sources` 间接采集（§12.10 实采率统计），本表确保源原始字段全量登记。
 

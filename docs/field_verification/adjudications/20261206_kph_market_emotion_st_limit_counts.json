@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-12-06",
+  "evidence_file": "docs/field_verification/adjudications/20261206_kph_market_emotion_st_limit_counts.md",
+  "evidence_sha256": "9fdf18dfbd139699b10fa50ba43db4b11bd00bc5fefb6606a7eca7aa03d782a1",
+  "decisions": [
+    {
+      "id": "20261206-kph-market-emotion-sjdt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "sjdt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "sjzt / sjdt",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "kph_market_non_st_limit_down_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的非 ST 跌停股票计数。保留的三批样本中与 stdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。",
+      "unit": "只",
+      "section": "2026-12-06 开盘红 KPH 涨跌停 ST 拆分字段来源内实证",
+      "rationale": "精确来源路径为开盘红(Levistock适配)::sjdt。requirements.txt 固定 levistock==0.1.8；本机固定版 market_emotion_kph.py 将 KPH 响应 info.SJDT 映射到 sjdt，文档标注“实际跌停（非 ST）”。这是第三方客户端标签，不是开盘红官方 API schema。保留期内 3 个历史请求的 sjdt 分别为 6、10、67，均与 stdt 相加得到同响应 dt（7、10、77）；这只作内部一致性检查，字段角色仍以固定版标签和响应映射为证据。响应不回显 as_of_date；不把请求日期当成来源实际数据日。不给 KPL、市场源(market_sources) 或其他提供方建立映射。",
+      "sample": {
+        "scope": "保留边界 MIN_CAPTURE_DATE=2026-10-15 后仅有的 3 个 KPH market_emotion_kph 历史请求样本（2026-10-23、2026-11-04、2026-11-17）。核对固定版包装字段标签/键映射，并逐批复算 KPH 自身总数拆分关系；此为字段角色与内部一致性证据，不是官方 API schema 或独立 ST 名单复算。来源日期未回显，样本只按请求日期记录。raw、validation、meta 路径及哈希见 20261128_kph_market_emotion_counts_audit.csv。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261206-kph-market-emotion-stzt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "stzt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "stzt / stdt",
+        "meaning": "ST 涨停 / 跌停",
+        "unit": ""
+      },
+      "canonical": "kph_market_st_limit_up_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的 ST 涨停股票计数。保留的三批样本中与已定案 sjzt 相加等于 zt；仅确认 KPH 路径字段角色，不确认 ST 识别规则或涨停判定细则。",
+      "unit": "只",
+      "section": "2026-12-06 开盘红 KPH 涨跌停 ST 拆分字段来源内实证",
+      "rationale": "精确来源路径为开盘红(Levistock适配)::stzt。requirements.txt 固定 levistock==0.1.8；固定版 market_emotion_kph.py 将 KPH 响应 info.STZT 映射到 stzt，文档标注“ST涨停”。这是第三方客户端标签，不是开盘红官方 API schema。2026-10-23、11-04、11-17 三批原始响应中，zt-sjzt 的残差分别为 2、3、0，均与 stzt 原值一致；sjzt 与 zt 已在此前按 KPH 来源路径定案。响应不回显 as_of_date；不把请求日期当成来源实际数据日。不给 KPL、市场源(market_sources) 或其他提供方建立映射。",
+      "sample": {
+        "scope": "保留边界 MIN_CAPTURE_DATE=2026-10-15 后仅有的 3 个 KPH market_emotion_kph 历史请求样本（2026-10-23、2026-11-04、2026-11-17）。核对固定版包装字段标签/键映射，并逐批复算 KPH 自身总数拆分关系；此为字段角色与内部一致性证据，不是官方 API schema 或独立 ST 名单复算。来源日期未回显，样本只按请求日期记录。raw、validation、meta 路径及哈希见 20261128_kph_market_emotion_counts_audit.csv。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261206-kph-market-emotion-stdt",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "stdt"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "stzt / stdt",
+        "meaning": "ST 涨停 / 跌停",
+        "unit": ""
+      },
+      "canonical": "kph_market_st_limit_down_stock_count",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的 ST 跌停股票计数。保留的三批样本中与 sjdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。",
+      "unit": "只",
+      "section": "2026-12-06 开盘红 KPH 涨跌停 ST 拆分字段来源内实证",
+      "rationale": "精确来源路径为开盘红(Levistock适配)::stdt。requirements.txt 固定 levistock==0.1.8；固定版 market_emotion_kph.py 将 KPH 响应 info.STDT 映射到 stdt，文档标注“ST跌停”。这是第三方客户端标签，不是开盘红官方 API schema。保留期内 3 个历史请求的 stdt 分别为 1、0、10，均与 sjdt 相加得到同响应 dt（7、10、77）；这只作内部一致性检查，字段角色仍以固定版标签和响应映射为证据。响应不回显 as_of_date；不把请求日期当成来源实际数据日。不给 KPL、市场源(market_sources) 或其他提供方建立映射。",
+      "sample": {
+        "scope": "保留边界 MIN_CAPTURE_DATE=2026-10-15 后仅有的 3 个 KPH market_emotion_kph 历史请求样本（2026-10-23、2026-11-04、2026-11-17）。核对固定版包装字段标签/键映射，并逐批复算 KPH 自身总数拆分关系；此为字段角色与内部一致性证据，不是官方 API schema 或独立 ST 名单复算。来源日期未回显，样本只按请求日期记录。raw、validation、meta 路径及哈希见 20261128_kph_market_emotion_counts_audit.csv。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 3,
+        "stock_count": 0
+      }
+    }
+  ]
+}

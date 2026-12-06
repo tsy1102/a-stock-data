@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.50] - 2026-12-06
+
+### 开盘红 KPH 涨跌停拆分字段定案
+- 基于锁定版 `levistock==0.1.8` 的 KPH 响应键映射和 3 个保留历史样本，来源内定案 `sjdt` 为非 ST 跌停数、`stzt` 为 ST 涨停数、`stdt` 为 ST 跌停数；三批均满足 KPH 自身涨跌停总数拆分关系。不开盘红官方 API schema 与独立 ST 名单复算仍缺失，故不推断具体证券全集、ST 识别规则或其他来源等价关系，也不新增 KPL/其他源映射。日常未验证路径从 383 降至 380，状态冲突仍为 4。
+- 按同数据日真实请求记录再次复核东财冷却：Push2、Push2Delay、Push2EX 仍为独立主机组；同一 Push2Delay 主机不同 URL 共用 5 分钟无状态断连暂停。三条 Push2Delay URL 都有冷却自然到期后的真实首请求断连证据，没有发现冷却窗口内兄弟 URL 成功的反例；因此本轮不缩短冷却、不追加 2026-12-04 单接口补采。
+- 详见[第 72 轮记录](docs/field_verification/research/20261206_unknown_field_rotation_round72.md)、[KPH 字段裁决](docs/field_verification/adjudications/20261206_kph_market_emotion_st_limit_counts.md)和[东财冷却复核](docs/field_verification/research/20261206_eastmoney_cooldown_review.md)。
+
 ## [17.8.49] - 2026-12-06
 
 ### 财联社预测量能字段定案与东财冷却复核

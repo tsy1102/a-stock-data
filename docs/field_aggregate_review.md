@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 815 条逐源记录。
+> 聚合歧义 193 个 code；聚合定义不完整 115 个 code；疑似合并文本 815 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2737,6 +2737,15 @@
 | 市场源(market_sources) · `sign` | sign | 市场人气判断文字 | — | `unverified` |
 | 开盘红(Levistock适配) · `sign` | kph_market_popularity_assessment_text | 开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。 | — | `verified` |
 
+### `sjdt` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `sjdt` | sjzt / sjdt | 待破解 | — | `unverified` |
+| 开盘红(Levistock适配) · `sjdt` | kph_market_non_st_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 跌停股票计数。保留的三批样本中与 stdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。 | 只 | `verified` |
+
 ### `sjzt` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
@@ -2775,6 +2784,15 @@
 | 市场源(market_sources) · `status` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `status` | — | — | — | `unverified` |
 
+### `stdt` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `stdt` | stzt / stdt | ST 涨停 / 跌停 | — | `unverified` |
+| 开盘红(Levistock适配) · `stdt` | kph_market_st_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的 ST 跌停股票计数。保留的三批样本中与 sjdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。 | 只 | `verified` |
+
 ### `stock_count` — ambiguous
 
 聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
@@ -2792,6 +2810,15 @@
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `stock_name` | stock_name | 个股异动分析记录关联的股票名称。 | — | `verified` |
 | 开盘啦(kpl) · `stock_name` | — | — | — | `unverified` |
+
+### `stzt` — ambiguous
+
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 市场源(market_sources) · `stzt` | stzt / stdt | ST 涨停 / 跌停 | — | `unverified` |
+| 开盘红(Levistock适配) · `stzt` | kph_market_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的 ST 涨停股票计数。保留的三批样本中与已定案 sjzt 相加等于 zt；仅确认 KPH 路径字段角色，不确认 ST 识别规则或涨停判定细则。 | 只 | `verified` |
 
 ### `szln` — ambiguous
 
@@ -3739,10 +3766,10 @@
 | 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sign` | kph_market_popularity_assessment_text | 开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。 | `verified` |
-| 开盘红(Levistock适配) | `sjdt` | sjzt / sjdt | 待破解 | `unverified` |
+| 开盘红(Levistock适配) | `sjdt` | kph_market_non_st_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 跌停股票计数。保留的三批样本中与 stdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。 | `verified` |
 | 开盘红(Levistock适配) | `sjzt` | kph_market_non_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。 | `verified` |
-| 开盘红(Levistock适配) | `stdt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
-| 开盘红(Levistock适配) | `stzt` | stzt / stdt | ST 涨停 / 跌停 | `unverified` |
+| 开盘红(Levistock适配) | `stdt` | kph_market_st_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的 ST 跌停股票计数。保留的三批样本中与 sjdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。 | `verified` |
+| 开盘红(Levistock适配) | `stzt` | kph_market_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的 ST 涨停股票计数。保留的三批样本中与已定案 sjzt 相加等于 zt；仅确认 KPH 路径字段角色，不确认 ST 识别规则或涨停判定细则。 | `verified` |
 | 开盘红(Levistock适配) | `szln` | 沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪市成交额；观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或更细的统计范围。 | `verified` |
 | 开盘红(Levistock适配) | `themes` | themes | 开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。 | `verified` |
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | `unverified` |

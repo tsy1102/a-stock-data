@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 791 条逐源记录。
+> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 803 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3056,7 +3056,12 @@
 | TDX(双命名源) | `zhuyinglyrun` | zhuyinglyrun | 财务输出值对应发行人合并利润表“营业成本”；当前官方报告核验样本为 2026 年第三季度年初至报告期末值。 | `verified` |
 | TDX(双命名源) | `zhuyingshouru` | zhuyingshouru | 主营收入槽位；样本对应合并利润表“营业收入”行，不对应“营业总收入”合计。 | `verified` |
 | TDX(双命名源) | `zongxianjinliu` | zongxianjinliu | 经营、投资、筹资活动产生的现金流量净额之和；不含汇率变动对现金及现金等价物的影响。 | `verified` |
+| TDX-eltdx(适配层) | `ColName` | eltdx_f10_raw_column_names | ELTDX v3.3.2 F10 ResultSet 原始响应中的列名数组；数组元素为表格字段名，客户端据此生成 columns。 | `verified` |
+| TDX-eltdx(适配层) | `Content` | eltdx_f10_raw_result_rows | ELTDX v3.3.2 F10 ResultSet 原始响应的行数据数组；每个元素对应一行表格内容，不表示新闻正文。 | `verified` |
+| TDX-eltdx(适配层) | `ErrorCode` | eltdx_f10_raw_error_code | ELTDX v3.3.2 F10 原始响应中的服务端错误码；客户端将其解析为 error_code，0 或缺省对应成功状态。 | `verified` |
+| TDX-eltdx(适配层) | `ResultSetKey` | eltdx_f10_result_set_raw_key | ELTDX v3.3.2 F10 原始结果表的标识键；客户端映射到 F10ResultSet.key，缺失时生成 table0、table1 等本地键。 | `verified` |
 | TDX-eltdx(适配层) | `TradeTick.volume` | trade_tick_volume | ELTDX TradeTick 模型中的原始数量属性；真实成交记录中表示成交量，竞价快照记录中不赋予竞价成交量语义。当前项目采集器未采集 TradeTick。 | `verified` |
+| TDX-eltdx(适配层) | `action` | eltdx_f10_cache_list_request_action | ELTDX v3.3.2 新闻/公告/路演缓存列表请求体中的操作字段；文档示例值为 get，不代表新闻事件动作或业务状态。 | `verified` |
 | TDX-eltdx(适配层) | `active1` | active1 | 分类行情记录中的活跃序号（原样保留；具体取值规则未公开） | `verified` |
 | TDX-eltdx(适配层) | `active2` | active2 | 分类行情记录中的状态序号（原样保留；具体取值规则未公开） | `verified` |
 | TDX-eltdx(适配层) | `adjust_mode` | adjust_mode | SDK 规范化的K线复权模式：none（不复权）、qfq（前复权）、hfq（后复权）、fixed_qfq（定点前复权）、fixed_hfq（定点后复权）。 | `verified` |
@@ -3070,11 +3075,13 @@
 | TDX-eltdx(适配层) | `auction_unmatched_signed_volume` | auction_unmatched_signed_volume | 成交明细模型中的带符号竞价未匹配量占位字段，固定为 None；实际未匹配量由 auctions.series 返回 | `verified` |
 | TDX-eltdx(适配层) | `bao_liu_2_raw_float` | bao_liu_2_raw_float | 上游保留字段 2；未公开业务语义 | `verified` |
 | TDX-eltdx(适配层) | `chang_qi_fu_zhai_raw_float` | chang_qi_fu_zhai_raw_float | 少数股东权益原始值（合并资产负债表口径；最近一期财务数据） | `verified` |
+| TDX-eltdx(适配层) | `columns` | eltdx_f10_result_set_columns | ELTDX v3.3.2 F10ResultSet 中的原生列名序列；通常由服务端 ColName 解析得到，供行值定位。 | `verified` |
 | TDX-eltdx(适配层) | `depth` | depth | 盘口强弱 / 盘口深度口径指标 | `verified` |
 | TDX-eltdx(适配层) | `eltdx_opening_rush` | eltdx_opening_rush | 通达信实时行情中的开盘抢筹幅度；经 ELTDX opening_rush 字段投影，单位为百分比；具体算法及正负值业务解释未公开 | `verified` |
 | TDX-eltdx(适配层) | `eltdx_seal_amount` | eltdx_seal_amount | 当前买一金额；仅已封板时解释为涨停封单额 | `verified` |
 | TDX-eltdx(适配层) | `eltdx_seal_to_float_ratio` | eltdx_seal_to_float_ratio | 当前买一金额占自由流通市值Z比；仅已封板时解释为封板强度 | `verified` |
 | TDX-eltdx(适配层) | `eps_raw` | eps_raw | 每股收益原始值；样本对应最近已披露报告期的年初至报告期末累计值，接口未区分基本与稀释口径 | `verified` |
+| TDX-eltdx(适配层) | `error_code` | eltdx_f10_response_error_code | ELTDX v3.3.2 F10Response 中解析后的服务端 ErrorCode；类型为整数或 None，0 或 None 表示客户端判定成功。 | `verified` |
 | TDX-eltdx(适配层) | `event_kind` | event_kind | 成交记录事件分类标签：trade、auction_snapshot 或 opening_match | `verified` |
 | TDX-eltdx(适配层) | `extra_meta_raw` | extra_meta_raw | 0x054b CategoryQuoteRecord 中长度为 24 字节的扩展原始字节；内部子字段定义未公开。 | `verified` |
 | TDX-eltdx(适配层) | `extra_pair_raw` | extra_pair_raw | 0x054b CategoryQuoteRecord 中长度为 10 字节的附加字段组原始字节；内部子字段定义未公开。 | `verified` |
@@ -3085,6 +3092,7 @@
 | TDX-eltdx(适配层) | `guo_jia_gu_raw_float` | guo_jia_gu_raw_float | 国家股原始值（与发起人法人股、法人股为不同股本分类） | `verified` |
 | TDX-eltdx(适配层) | `index` | index | ELTDX v3.3.2 TradeTick 当前返回页内的成交记录序号；与 absolute_index 的服务端全局序号区分。 | `verified` |
 | TDX-eltdx(适配层) | `ipo_date_raw` | ipo_date_raw | 上市日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
+| TDX-eltdx(适配层) | `issue_date` | eltdx_f10_news_announcement_issue_date | ELTDX v3.3.2 F10 新闻/公告缓存记录的发布日期/发布时间字段；公告表文档标为发布日期。它不是财报报告期，也不据此推定其他业务事件日期。 | `verified` |
 | TDX-eltdx(适配层) | `jing_li_run_raw_float` | jing_li_run_raw_float | 归属于上市公司股东的净利润原始值；样本对应报告期累计值 | `verified` |
 | TDX-eltdx(适配层) | `last_close_price_milli` | last_close_price_milli | 前一根K线收盘价的千分之一元值；返回序列首条无前收盘字段 | `verified` |
 | TDX-eltdx(适配层) | `last_price` | last_price | 最新价 / 现价 | `verified` |
@@ -3133,8 +3141,11 @@
 | TDX-eltdx(适配层) | `price_milli` | price_milli | ELTDX v3.3.2 TradeTick 成交价格的千分值；通常 price = price_milli / 1000。 | `verified` |
 | TDX-eltdx(适配层) | `rank` | rank | 实时排行行或题材强度排行行在各自结果序列中的 1 起始名次 | `verified` |
 | TDX-eltdx(适配层) | `realtime_rank.rows[].raw.tail_raw` | realtime_rank.rows[].raw.tail_raw | 0x054b CategoryQuoteRecord 的扩展原始字段；固定版上游仅说明其为扩展原始内容，未公开业务含义或解码方式。 | `verified` |
+| TDX-eltdx(适配层) | `rec_id` | eltdx_f10_news_record_id | ELTDX v3.3.2 F10 新闻/公告缓存记录的记录标识符；不据此声称其跨 Entry 全局唯一。 | `verified` |
+| TDX-eltdx(适配层) | `redistime` | eltdx_f10_news_distribution_time | ELTDX v3.3.2 F10 新闻/公告缓存记录的入库/分发时间；示例为时间字符串，且与 issue_date 分列。 | `verified` |
 | TDX-eltdx(适配层) | `request_count` | request_count | K线请求条数元数据；单页结果记录请求条数，自动分页合并结果将其更新为合并后的K线总条数。 | `verified` |
 | TDX-eltdx(适配层) | `rise_speed_raw` | rise_speed_raw | 分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开 | `verified` |
+| TDX-eltdx(适配层) | `row_cells` | eltdx_f10_result_set_row_cells | ELTDX v3.3.2 F10ResultSet 的逐行单元格序列；每个单元格保留列名、原始值和列位置，以处理重复列名。 | `verified` |
 | TDX-eltdx(适配层) | `seal_amount` | seal_amount | 当前买一档挂单金额；不代表涨停总封单金额 | `verified` |
 | TDX-eltdx(适配层) | `server_time_raw` | server_time_raw | 分类行情记录的服务器行情时间原始值；编码格式、时区和日期口径未公开 | `verified` |
 | TDX-eltdx(适配层) | `short_turnover_raw` | short_turnover_raw | 分类行情短周期换手指标的原始整数编码；raw/100 为同记录解析值；短周期定义、计算窗口、分母和解析值单位未公开 | `verified` |
@@ -3155,6 +3166,7 @@
 | TDX-eltdx(适配层) | `start_raw` | start_raw | ELTDX v3.3.2 AuctionSeries 客户端返回对象中的起始参数原始值。官方字段表只确认其为起始参数，真实返回样例值为 0；参数单位、范围及是否表示记录偏移未定义。 | `verified` |
 | TDX-eltdx(适配层) | `status_or_sort_raw` | status_or_sort_raw | 0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。 | `verified` |
 | TDX-eltdx(适配层) | `status_raw` | status_raw | 成交明细方向或状态的原始值；具体状态码映射未在本裁决中扩展 | `verified` |
+| TDX-eltdx(适配层) | `tableid` | eltdx_f10_news_source_table_id | ELTDX v3.3.2 F10 新闻/公告缓存记录中的来源表标识；保留上游字符串，不扩展解释其内部编码。 | `verified` |
 | TDX-eltdx(适配层) | `time` | time | 日K时间戳；按上海时区记录，本批样本时间为15:00 | `verified` |
 | TDX-eltdx(适配层) | `time_label` | time_label | ELTDX v3.3.2 TradeTick 的成交时间文本；09:25 正式撮合接口中固定为 09:25。该字段不含来源日期。 | `verified` |
 | TDX-eltdx(适配层) | `time_minutes` | time_minutes | ELTDX v3.3.2 TradeTick 的分钟数时间属性，与 time_label 一同描述逐笔记录时间；文档未明确分钟起算基准或 wire 编码。 | `verified` |

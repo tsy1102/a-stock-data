@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-06",
+  "decisions": [
+    {
+      "id": "20261206-eltdx-f10-colname-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "ColName"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_raw_column_names",
+      "meaning": "ELTDX v3.3.2 F10 ResultSet 原始响应中的列名数组；数组元素为表格字段名，客户端据此生成 columns。",
+      "unit": "",
+      "rationale": "固定版文档将服务端 ColName/ColDes 列为 F10 字段名来源；固定版解析器在 ColName 存在时要求其为数组并逐项转成列名。只确认 ELTDX F10 客户端契约，不宣称这是通达信公开 wire 字段字典。保留期 raw_eltdx.json 未命中该键，当前 collect_eltdx 不采集 F10；该决定不表示本项目每日采集覆盖。",
+      "source_contract": {
+        "authority": "ELTDX 固定版 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "F10ResultSet raw.ColName -> F10ResultSet.columns",
+        "locator": "F10_7615.md 返回结构说明服务端列名来自 ColName/ColDes；src/eltdx/f10/client.py::_columns 将 ColName 数组转换为列名列表。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-content-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "Content"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_raw_result_rows",
+      "meaning": "ELTDX v3.3.2 F10 ResultSet 原始响应的行数据数组；每个元素对应一行表格内容，不表示新闻正文。",
+      "unit": "",
+      "rationale": "固定版解析器从每个 ResultSet 的 Content 读取数组，并逐项转成行和单元格。只确认该客户端版本的结果表载荷结构，不推断行内业务字段语义、通达信 wire 规范或项目日采覆盖。保留期 raw_eltdx.json 未命中该键，当前 collect_eltdx 不采集 F10。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 源码）",
+        "path": "F10ResultSet raw.Content",
+        "locator": "src/eltdx/f10/client.py::_parse_result_set 将 Content 校验为数组并逐项构造表格行。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/src/eltdx/f10/client.py"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-errorcode-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "ErrorCode"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_raw_error_code",
+      "meaning": "ELTDX v3.3.2 F10 原始响应中的服务端错误码；客户端将其解析为 error_code，0 或缺省对应成功状态。",
+      "unit": "",
+      "rationale": "固定版文档明确 F10Response.error_code 对应服务端 ErrorCode，并说明 0 或空值时 ok 为 True；固定版解析器直接读取原始键 ErrorCode。仅确认 ELTDX 客户端模型，不扩展为通达信公开协议字段定义。项目保留 raw 无 F10 响应样本，决定不表示日采覆盖。",
+      "source_contract": {
+        "authority": "ELTDX 固定版 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "F10Response raw.ErrorCode -> F10Response.error_code",
+        "locator": "F10_7615.md 返回结构表；src/eltdx/f10/client.py::parse_tqlex_response。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-resultsetkey-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "ResultSetKey"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_result_set_raw_key",
+      "meaning": "ELTDX v3.3.2 F10 原始结果表的标识键；客户端映射到 F10ResultSet.key，缺失时生成 table0、table1 等本地键。",
+      "unit": "",
+      "rationale": "固定版 F10 文档说明 F10ResultSet.key 对应 ResultSetKey，缺省时使用 table0/table1；固定版解析器直接读取原始 ResultSetKey。该结论限定于 ELTDX F10 客户端响应模型。",
+      "source_contract": {
+        "authority": "ELTDX 固定版 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "F10ResultSet raw.ResultSetKey -> F10ResultSet.key",
+        "locator": "F10_7615.md 返回结构表；src/eltdx/f10/client.py::_parse_result_set。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-action-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "action"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_cache_list_request_action",
+      "meaning": "ELTDX v3.3.2 新闻/公告/路演缓存列表请求体中的操作字段；文档示例值为 get，不代表新闻事件动作或业务状态。",
+      "unit": "",
+      "rationale": "固定版 F10 新闻公告路演文档给出 CWSearch.tzx_rcache 的实际请求体 action=get。只确认该缓存列表请求参数角色和值示例；不推断其他 Entry 的 action 取值。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 新闻公告路演客户端文档",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档）",
+        "path": "client.f10.cache_list / announcements request body.action",
+        "locator": "F10-新闻公告路演.md 请求对照：Entry=CWSearch.tzx_rcache，action=get。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-columns-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "columns"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_result_set_columns",
+      "meaning": "ELTDX v3.3.2 F10ResultSet 中的原生列名序列；通常由服务端 ColName 解析得到，供行值定位。",
+      "unit": "",
+      "rationale": "固定版文档明确 F10ResultSet.columns 是原生列名；解析器优先按 ColName 组装，必要时使用 ColDes。确认的是客户端模型字段，不等同服务端每个业务列的释义。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "F10ResultSet.columns",
+        "locator": "F10_7615.md 返回结构表及 src/eltdx/f10/client.py::_columns。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-entry-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "entry"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_response_entry",
+      "meaning": "ELTDX v3.3.2 F10Response 中本次调用的 TQLEX Entry 名称。",
+      "unit": "",
+      "rationale": "固定版 F10 返回结构表将 entry 定义为实际调用的 TQLEX Entry；只确认客户端响应属性，不把 Entry 名称解释为业务字段。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档）",
+        "path": "F10Response.entry",
+        "locator": "F10_7615.md 返回结构表：entry 为实际调用的 TQLEX Entry。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-error-code-model-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "error_code"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_response_error_code",
+      "meaning": "ELTDX v3.3.2 F10Response 中解析后的服务端 ErrorCode；类型为整数或 None，0 或 None 表示客户端判定成功。",
+      "unit": "",
+      "rationale": "固定版文档将 F10Response.error_code 定义为服务端 ErrorCode，并说明 0 或空值时 ok 为 True；固定版解析器将非空原值转为整数。此项是客户端解析属性，与原始键 ErrorCode 分别登记，不创建字段映射。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "F10Response.error_code",
+        "locator": "F10_7615.md 返回结构表；src/eltdx/f10/client.py::parse_tqlex_response。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-issue-date-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "issue_date"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_news_announcement_issue_date",
+      "meaning": "ELTDX v3.3.2 F10 新闻/公告缓存记录的发布日期/发布时间字段；公告表文档标为发布日期。它不是财报报告期，也不据此推定其他业务事件日期。",
+      "unit": "",
+      "rationale": "固定版新闻公告路演文档在公告行样例中列出 issue_date，并将该字段明确标为发布日期；新闻行也列出同一键。只确认 ELTDX 缓存列表语境中的日期角色，不把 issue_date 解释为财报期、披露预约日或通达信底层 wire 定义。项目保留期 raw_eltdx.json 未命中该键，当前日采未覆盖 F10。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 新闻公告路演客户端文档",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档）",
+        "path": "client.f10.announcements/news(code).rows[].issue_date",
+        "locator": "F10-新闻公告路演.md 公告返回样例及字段表：issue_date=发布日期；新闻列表亦包含 issue_date。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-rec-id-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "rec_id"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_news_record_id",
+      "meaning": "ELTDX v3.3.2 F10 新闻/公告缓存记录的记录标识符；不据此声称其跨 Entry 全局唯一。",
+      "unit": "",
+      "rationale": "固定版新闻公告路演文档在公告字段表将 rec_id 标为记录 ID，新闻记录也包含 rec_id。释义限定为记录标识，不推断其唯一性范围、数据库主键约束或其他来源的 ID 语义。项目保留期 raw_eltdx.json 未命中该键，当前日采未覆盖 F10。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 新闻公告路演客户端文档",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档）",
+        "path": "client.f10.announcements/news(code).rows[].rec_id",
+        "locator": "F10-新闻公告路演.md 公告字段表将 rec_id 定义为记录 ID，新闻字段列表亦包含该键。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-redistime-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "redistime"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_news_distribution_time",
+      "meaning": "ELTDX v3.3.2 F10 新闻/公告缓存记录的入库/分发时间；示例为时间字符串，且与 issue_date 分列。",
+      "unit": "",
+      "rationale": "固定版公告字段表明确 redistime 为入库/分发时间；返回样例中的 redistime 与 issue_date 数值不同，二者是独立日期时间角色。未推断时区或具体内部处理时点。项目保留期 raw_eltdx.json 未命中该键，当前日采未覆盖 F10。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 新闻公告路演客户端文档",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档）",
+        "path": "client.f10.announcements/news(code).rows[].redistime",
+        "locator": "F10-新闻公告路演.md 公告字段表将 redistime 定义为入库/分发时间；示例与 issue_date 分别为 2026-05-25 18:27:27 和 2026-05-26 00:00:00。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-row-cells-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "row_cells"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_result_set_row_cells",
+      "meaning": "ELTDX v3.3.2 F10ResultSet 的逐行单元格序列；每个单元格保留列名、原始值和列位置，以处理重复列名。",
+      "unit": "",
+      "rationale": "固定版文档明确 row_cells 是带列位置的单元格，适合处理重复列名；固定版模型代码为每个 F10Cell 保存 name/value/index。只确认 ELTDX 客户端结构，不推断业务列语义。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与模型",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "F10ResultSet.row_cells[].[].(name,value,index)",
+        "locator": "F10_7615.md 返回结构表；src/eltdx/f10/models.py::F10Cell/F10ResultSet。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/F10_7615.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-tableid-contract",
+      "action": "verify_source_contract",
+      "target": {"source": "TDX-eltdx(适配层)", "code": "tableid"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "eltdx_f10_news_source_table_id",
+      "meaning": "ELTDX v3.3.2 F10 新闻/公告缓存记录中的来源表标识；保留上游字符串，不扩展解释其内部编码。",
+      "unit": "",
+      "rationale": "固定版公告字段表将 tableid 标为来源表，返回样例值 tb_gg_abg；只确认来源表标识用途，不解释编码结构或其他 Entry 的复用含义。项目保留期 raw_eltdx.json 未命中该键，当前日采未覆盖 F10。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 新闻公告路演客户端文档",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档）",
+        "path": "client.f10.announcements/news(code).rows[].tableid",
+        "locator": "F10-新闻公告路演.md 公告返回样例 tableid=tb_gg_abg，字段表将 tableid 定义为来源表；新闻列表也包含 tableid。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    }
+  ]
+}

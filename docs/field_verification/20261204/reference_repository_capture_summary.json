@@ -3,15 +3,13 @@
   "status": "partial",
   "data_date": "2026-12-04",
   "market_phase": "closed",
-  "captured_at": "2026-12-06T04:13:47+08:00",
+  "captured_at": "2026-12-06T08:17:18+08:00",
   "capture_scope": "targeted_resume",
-  "resumed_sources": [
-    "eastmoney"
+  "resumed_sources": [],
+  "resumed_interface_ids": [],
+  "resumed_efinance_routes": [
+    "get_base_info"
   ],
-  "resumed_interface_ids": [
-    "eastmoney_stock_realtime_snapshot"
-  ],
-  "resumed_efinance_routes": [],
   "crosswalk_sha256": "0cfa3f3ef09cff29a2f302f704dd3ccf895c725badf6c0d0bc522246289f2723",
   "interface_count": 257,
   "interface_status_counts": {
@@ -26,15 +24,16 @@
   },
   "efinance_route_count": 18,
   "efinance_status_counts": {
+    "failed": 1,
     "partial": 3,
-    "provider_cooldown": 3,
+    "provider_cooldown": 2,
     "sampled": 12
   },
-  "gateway_observed_call_count": 1055,
+  "gateway_observed_call_count": 1057,
   "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
   "source_stop_reasons": {},
   "interface_stop_reasons": {
-    "eastmoney:eastmoney_stock_realtime_snapshot": "SourceUnavailableError: Eastmoney stock realtime snapshot request failed: <urlopen error provider_cooldown>"
+    "eastmoney:efinance:base_info": "_ReferenceRequestError: <urlopen error provider_cooldown>"
   },
   "interfaces": [
     {
@@ -6805,7 +6804,7 @@
       "project_route": "direct pinned-route sample",
       "daily_sample": "base_info",
       "scope_note": "Directly sample the pinned stock/get field set per stock; preserve endpoint-scoped fNN identity.",
-      "status": "provider_cooldown",
+      "status": "failed",
       "sample_count": 20,
       "successful_sample_count": 0,
       "target_stock_count": 20,
@@ -6879,7 +6878,7 @@
         "base_info"
       ],
       "upstream_rate_limit_count": 0,
-      "provider_cooldown_skip_count": 20,
+      "provider_cooldown_skip_count": 19,
       "data_date_qualification": "exploratory; verify source business date before collision use",
       "independent_source_evidence": false
     },

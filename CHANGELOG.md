@@ -4,12 +4,18 @@
 
 ## [Unreleased]
 
+## [17.8.43] - 2026-12-06
+
+### ELTDX F10 请求参数与新闻字段契约核验
+- 按锁定的 ELTDX v3.3.2 文档/源码核验 `bin`、`qsid`、`title`、`source`、`hitCache` 五条精确来源路径。请求参数未公开的后端含义保持未知；`hitCache` 限定于美股/港股 page2 网关，不外推至 A 股；不建立跨来源映射，日常采集未覆盖相关接口。
+- 主字典日常未验证路径由 395 降至 390，状态冲突仍为 4。7 日及全保留期碰撞均无新候选；ZHB tipinfo [17]/[18] 最新保留样本仍恒空。东财 Push2Delay 09:39 单接口首请求获准后收到远端断连，19 个样本本地跳过，无 403/429；不调整冷却或限流。详情见[第 64 轮记录](docs/field_verification/research/20261206_unknown_field_rotation_round64.md)和[东财冷却复核](docs/field_verification/research/20261206_eastmoney_cooldown_review.md)。
+
 ## [17.8.42] - 2026-12-06
 
 ### ELTDX F10 响应与新闻记录来源契约核验
 - 按锁定的 ELTDX v3.3.2 文档和解析器，确认 13 个 F10 结果表、新闻/公告请求与记录字段；限定为适配器客户端契约，不推断 TDX 原生 wire 定义或每日 raw 覆盖，不建立跨源映射。
 - 主字典日常未验证字段由 408 降至 395，状态冲突仍为 4。详情见[第 63 轮研究记录](docs/field_verification/research/20261206_unknown_field_rotation_round63.md)和[来源契约裁决](docs/field_verification/adjudications/20261206_eltdx_f10_response_contract.json)。
-- 复核东财冷却后，对此前未实际请求的 Push2 `/stock/get` 路线仅续采一次：首请求收到无状态断连，剩余 19 个样本被 5 分钟主机组保护跳过；无 403/429，因此保留现有分组和冷却，不再探测本数据日东财路线。08:00 后 ZHB 单源补采从现有 `zhb_20261204.zip` 生成当前日期样本，未重新下载上游文件。
+- 复核东财冷却后，对此前未实际请求的 Push2 `/stock/get` 路线仅续采一次：首请求收到无状态断连，剩余 19 个样本被 5 分钟主机组保护跳过；无 403/429，因此保留现有分组和冷却；09:39 后续单路线复验见 17.8.43。08:00 后 ZHB 单源补采从现有 `zhb_20261204.zip` 生成当前日期样本，未重新下载上游文件。
 
 ## [17.8.41] - 2026-12-06
 

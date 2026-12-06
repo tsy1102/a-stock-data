@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 189 个 code；聚合定义不完整 116 个 code；疑似合并文本 803 条逐源记录。
+> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 808 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2746,13 +2746,13 @@
 | 市场源(market_sources) · `sjzt` | sjzt / sjdt | 待破解 | — | `unverified` |
 | 开盘红(Levistock适配) · `sjzt` | kph_market_non_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 涨停股票数；这是 KPH 路径的范围限定释义，不推断 ST 名单生成规则或其他来源的统计全集。 | 只 | `verified` |
 
-### `source` — incomplete
+### `source` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `source` | — | — | — | `unverified` |
+| TDX-eltdx(适配层) · `source` | eltdx_f10_news_announcement_source_label | ELTDX v3.3.2 F10 新闻和公告记录中的来源标签；公告字段表将 source 定义为来源，样例值“交易所”。 | — | `verified` |
 | 市场源(market_sources) · `source` | source | 数据来源标识 | — | `unverified` |
 
 ### `speed` — ambiguous
@@ -2825,11 +2825,11 @@
 
 ### `title` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `title` | — | — | — | `unverified` |
+| TDX-eltdx(适配层) · `title` | eltdx_f10_news_announcement_title | ELTDX v3.3.2 F10 新闻和公告记录的标题文本；公告字段表明确将 title 定义为标题，新闻记录字段表亦包含该路径。 | — | `verified` |
 | reports · `title` | title | 研报标题 | — | `verified` |
 | 巨潮(cninfo) · `title` | announcement_title | 巨潮公告标题文本；项目清理上游标题中的 HTML 标签后输出。 | — | `verified` |
 | 财联社(cls) · `title` | title / brief | 标题 / 摘要 | — | `verified` |
@@ -3074,6 +3074,7 @@
 | TDX-eltdx(适配层) | `auction_matched_volume` | auction_matched_volume | 成交明细模型中的竞价匹配量占位字段，固定为 None；实际竞价匹配量由 auctions.series 的 AuctionPoint.matched_volume 提供 | `verified` |
 | TDX-eltdx(适配层) | `auction_unmatched_signed_volume` | auction_unmatched_signed_volume | 成交明细模型中的带符号竞价未匹配量占位字段，固定为 None；实际未匹配量由 auctions.series 返回 | `verified` |
 | TDX-eltdx(适配层) | `bao_liu_2_raw_float` | bao_liu_2_raw_float | 上游保留字段 2；未公开业务语义 | `verified` |
+| TDX-eltdx(适配层) | `bin` | eltdx_f10_cache_list_request_bin | ELTDX v3.3.2 新闻、公告和路演缓存列表请求体中的 bin 参数；固定版文档示例值为字符串“1”，文档和客户端未定义该参数的后端功能含义。 | `verified` |
 | TDX-eltdx(适配层) | `chang_qi_fu_zhai_raw_float` | chang_qi_fu_zhai_raw_float | 少数股东权益原始值（合并资产负债表口径；最近一期财务数据） | `verified` |
 | TDX-eltdx(适配层) | `columns` | eltdx_f10_result_set_columns | ELTDX v3.3.2 F10ResultSet 中的原生列名序列；通常由服务端 ColName 解析得到，供行值定位。 | `verified` |
 | TDX-eltdx(适配层) | `depth` | depth | 盘口强弱 / 盘口深度口径指标 | `verified` |
@@ -3090,6 +3091,7 @@
 | TDX-eltdx(适配层) | `finance_info_raw` | finance_info_raw | 0x0010 财务基础信息记录的原始主体；解码后为 136 字节，JSON 中以十六进制字符串保存 | `verified` |
 | TDX-eltdx(适配层) | `gu_dong_ren_shu_raw_float` | gu_dong_ren_shu_raw_float | 股东人数（按股东账户计；具体有效报告期以来源记录为准） | `verified` |
 | TDX-eltdx(适配层) | `guo_jia_gu_raw_float` | guo_jia_gu_raw_float | 国家股原始值（与发起人法人股、法人股为不同股本分类） | `verified` |
+| TDX-eltdx(适配层) | `hitCache` | eltdx_f10_mg_hk_page2_cache_marker | ELTDX v3.3.2 仅对美股、港股 F10 使用的 page2 网关响应缓存标记；固定版客户端注释说明该网关提供服务端二级缓存，并记录响应键 HitCache/hitCache:true。此结论不扩展到 A 股 static 网关。 | `verified` |
 | TDX-eltdx(适配层) | `index` | index | ELTDX v3.3.2 TradeTick 当前返回页内的成交记录序号；与 absolute_index 的服务端全局序号区分。 | `verified` |
 | TDX-eltdx(适配层) | `ipo_date_raw` | ipo_date_raw | 上市日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
 | TDX-eltdx(适配层) | `issue_date` | eltdx_f10_news_announcement_issue_date | ELTDX v3.3.2 F10 新闻/公告缓存记录的发布日期/发布时间字段；公告表文档标为发布日期。它不是财报报告期，也不据此推定其他业务事件日期。 | `verified` |
@@ -3139,6 +3141,7 @@
 | TDX-eltdx(适配层) | `price` | price | 实时行情快照最新价；收盘阶段与该数据日收盘价一致。 | `verified` |
 | TDX-eltdx(适配层) | `price_acc_raw` | price_acc_raw | ELTDX v3.3.2 TradeTick 单条成交记录的价格原始编码。仅对沪市 110/113/118、深市 123/127/128 可转债，按千分之一元编码，解码价为 price_acc_raw / 1000，且 price_milli 与原值相同；不将该换算外推到其他证券品种。 | `verified` |
 | TDX-eltdx(适配层) | `price_milli` | price_milli | ELTDX v3.3.2 TradeTick 成交价格的千分值；通常 price = price_milli / 1000。 | `verified` |
+| TDX-eltdx(适配层) | `qsid` | eltdx_f10_cache_list_request_qsid | ELTDX v3.3.2 新闻、公告和路演缓存列表请求体中的 qsid 参数；客户端默认值为 tdx，文档未解释该参数的后端语义。 | `verified` |
 | TDX-eltdx(适配层) | `rank` | rank | 实时排行行或题材强度排行行在各自结果序列中的 1 起始名次 | `verified` |
 | TDX-eltdx(适配层) | `realtime_rank.rows[].raw.tail_raw` | realtime_rank.rows[].raw.tail_raw | 0x054b CategoryQuoteRecord 的扩展原始字段；固定版上游仅说明其为扩展原始内容，未公开业务含义或解码方式。 | `verified` |
 | TDX-eltdx(适配层) | `rec_id` | eltdx_f10_news_record_id | ELTDX v3.3.2 F10 新闻/公告缓存记录的记录标识符；不据此声称其跨 Entry 全局唯一。 | `verified` |
@@ -3163,6 +3166,7 @@
 | TDX-eltdx(适配层) | `shortline.year_limit_up_days` | shortline.year_limit_up_days | 截至统计文件日期记录的当年累计涨停天数；统计文件日期落后目标日时不包含目标日新增结果 | `verified` |
 | TDX-eltdx(适配层) | `shui_hou_li_run_raw_float` | shui_hou_li_run_raw_float | 税后利润原始值；保留样本对应合并利润表的净利润行 | `verified` |
 | TDX-eltdx(适配层) | `side` | side | 成交方向或状态标签：buy、sell、neutral 或状态名；完整数值状态码映射未确认 | `verified` |
+| TDX-eltdx(适配层) | `source` | eltdx_f10_news_announcement_source_label | ELTDX v3.3.2 F10 新闻和公告记录中的来源标签；公告字段表将 source 定义为来源，样例值“交易所”。 | `verified` |
 | TDX-eltdx(适配层) | `start_raw` | start_raw | ELTDX v3.3.2 AuctionSeries 客户端返回对象中的起始参数原始值。官方字段表只确认其为起始参数，真实返回样例值为 0；参数单位、范围及是否表示记录偏移未定义。 | `verified` |
 | TDX-eltdx(适配层) | `status_or_sort_raw` | status_or_sort_raw | 0x054b CategoryQuoteRecord 中状态/排序辅助原始码，模型类型为 16 位无符号整数；枚举定义与业务规则未公开。 | `verified` |
 | TDX-eltdx(适配层) | `status_raw` | status_raw | 成交明细方向或状态的原始值；具体状态码映射未在本裁决中扩展 | `verified` |
@@ -3170,6 +3174,7 @@
 | TDX-eltdx(适配层) | `time` | time | 日K时间戳；按上海时区记录，本批样本时间为15:00 | `verified` |
 | TDX-eltdx(适配层) | `time_label` | time_label | ELTDX v3.3.2 TradeTick 的成交时间文本；09:25 正式撮合接口中固定为 09:25。该字段不含来源日期。 | `verified` |
 | TDX-eltdx(适配层) | `time_minutes` | time_minutes | ELTDX v3.3.2 TradeTick 的分钟数时间属性，与 time_label 一同描述逐笔记录时间；文档未明确分钟起算基准或 wire 编码。 | `verified` |
+| TDX-eltdx(适配层) | `title` | eltdx_f10_news_announcement_title | ELTDX v3.3.2 F10 新闻和公告记录的标题文本；公告字段表明确将 title 定义为标题，新闻记录字段表亦包含该路径。 | `verified` |
 | TDX-eltdx(适配层) | `topic_id` | topic_id | 题材 ID；由参与聚合股票的 F10 题材关系提供，可为空；ID 缺失时 Helper 回退到题材名称作为分组键。 | `verified` |
 | TDX-eltdx(适配层) | `topic_name` | topic_name | 题材名称；取自参与聚合股票的 F10 题材关系，作为聚合组的可读名称。 | `verified` |
 | TDX-eltdx(适配层) | `total_seal_amount` | total_seal_amount | Helper 返回的目标交易日内，本次请求股票池中该题材封板成分股当前买一金额之和；单股金额缺失按 0，聚合值保留 6 位小数。共享题材股票会计入各自题材。 | `verified` |

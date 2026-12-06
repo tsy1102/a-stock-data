@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-06",
+  "decisions": [
+    {
+      "id": "20261206-eltdx-f10-bin-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "bin"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eltdx_f10_cache_list_request_bin",
+      "meaning": "ELTDX v3.3.2 新闻、公告和路演缓存列表请求体中的 bin 参数；固定版文档示例值为字符串“1”，文档和客户端未定义该参数的后端功能含义。",
+      "unit": "",
+      "rationale": "只确认锁定的 ELTDX v3.3.2 客户端接口/模型契约；不推断通达信原生协议语义、不建立跨来源映射，也不表示当前日采 raw 已覆盖该结构。对文档未解释的参数功能明确保留未知。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "client.f10.cache_list request body.bin",
+        "locator": "F10-新闻公告路演.md 请求对照给出 Entry=CWSearch.tzx_rcache 及 body 中 bin=\"1\"；src/eltdx/f10/client.py::_request_news_cache 构造该参数。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-qsid-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "qsid"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eltdx_f10_cache_list_request_qsid",
+      "meaning": "ELTDX v3.3.2 新闻、公告和路演缓存列表请求体中的 qsid 参数；客户端默认值为 tdx，文档未解释该参数的后端语义。",
+      "unit": "",
+      "rationale": "只确认锁定的 ELTDX v3.3.2 客户端接口/模型契约；不推断通达信原生协议语义、不建立跨来源映射，也不表示当前日采 raw 已覆盖该结构。对文档未解释的参数功能明确保留未知。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "client.f10.cache_list request body.qsid",
+        "locator": "F10-新闻公告路演.md 请求对照给出 qsid=\"tdx\"；src/eltdx/f10/client.py::DEFAULT_QSID 定义默认值 tdx。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-title-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "title"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eltdx_f10_news_announcement_title",
+      "meaning": "ELTDX v3.3.2 F10 新闻和公告记录的标题文本；公告字段表明确将 title 定义为标题，新闻记录字段表亦包含该路径。",
+      "unit": "",
+      "rationale": "只确认锁定的 ELTDX v3.3.2 客户端接口/模型契约；不推断通达信原生协议语义、不建立跨来源映射，也不表示当前日采 raw 已覆盖该结构。对文档未解释的参数功能明确保留未知。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "client.f10.news/announcements(code).rows[].title",
+        "locator": "F10-新闻公告路演.md 公告字段对照将 title 定义为“标题”，公告样例展示该字段，新闻字段列表也包含 title。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-source-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "source"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eltdx_f10_news_announcement_source_label",
+      "meaning": "ELTDX v3.3.2 F10 新闻和公告记录中的来源标签；公告字段表将 source 定义为来源，样例值“交易所”。",
+      "unit": "",
+      "rationale": "只确认锁定的 ELTDX v3.3.2 客户端接口/模型契约；不推断通达信原生协议语义、不建立跨来源映射，也不表示当前日采 raw 已覆盖该结构。对文档未解释的参数功能明确保留未知。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "client.f10.news/announcements(code).rows[].source",
+        "locator": "F10-新闻公告路演.md 公告字段对照将 source 定义为“来源”，样例值为“交易所”；新闻字段列表也包含 source。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/F10-%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A%E8%B7%AF%E6%BC%94.md"
+      }
+    },
+    {
+      "id": "20261206-eltdx-f10-hitcache-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "hitCache"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eltdx_f10_mg_hk_page2_cache_marker",
+      "meaning": "ELTDX v3.3.2 仅对美股、港股 F10 使用的 page2 网关响应缓存标记；固定版客户端注释说明该网关提供服务端二级缓存，并记录响应键 HitCache/hitCache:true。此结论不扩展到 A 股 static 网关。",
+      "unit": "",
+      "rationale": "只确认锁定的 ELTDX v3.3.2 客户端接口/模型契约；不推断通达信原生协议语义、不建立跨来源映射，也不表示当前日采 raw 已覆盖该结构。对文档未解释的参数功能明确保留未知。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 F10 客户端文档与解析器",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+        "path": "page2 TQLEX F10 response.hitCache (wire spelling may be HitCache)",
+        "locator": "src/eltdx/f10/client.py 中 DEFAULT_MG_HK_BASE_URL 的注释明确区分 A 股 static 网关与美股/港股 page2 网关，并指出后者响应包含 HitCache/hitCache:true。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/src/eltdx/f10/client.py"
+      }
+    }
+  ]
+}

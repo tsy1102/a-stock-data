@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.55] - 2026-12-07
+
+### KPH 字段映射边界与未知目标轮动
+- 复核五批 KPH 板块排行参考响应共 250 行；`stock_count` 负值与 `amount` 同值反例继续排除“成分股数量”释义，资金字段恒等关系仍无法确定统计窗口或官方含义。
+- 区分 KPH 与 Levistock 包装输出，将 6 个反复无新语义证据的精确路径加入暂缓台账并保留重开条件；主字典语义不变，日常未验证路径 380、状态冲突 4。
+- 重新核对东财主机组、错误类别冷却、目标日自然到期复验和公开限流资料；5 分钟同主机保护没有过严证据，不单独补采，也不绕过冷却制造对照。
+- 详见[第 77 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round77.md)和[KPH 逐行关系审计](docs/field_verification/research/20261207_kph_sector_rank_relations.csv)。
+
 ## [17.8.54] - 2026-12-07
 
 ### Ulist 低信息字段轮动与东财冷却复核

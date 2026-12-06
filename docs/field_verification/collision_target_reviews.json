@@ -99,6 +99,126 @@
         "日期合格的 Ulist f154 新样本出现非 4 值，且该值变化能区分可证伪的语义候选。",
         "官方接口契约或其他精确覆盖 /api/qt/ulist.np/get::f154 的权威定义说明其含义和单位。"
       ]
+    },
+    {
+      "field_id": "kph.stock_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "五批 KPH sector_ranking_kph 参考探针共 250 行，stock_count 与适配器 amount 250/250 相同且有 120 个负值，已足以撤回成分股数量猜测；样本仅是 Levistock 重命名后的输出，没有 KPH 官方列契约或未包装原始行，不能据此补写其他语义。保留 unverified，暂停重复碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
+          "sha256": "40fd7190688e4ec107a40113657afb5aed5e83704b3de24cc183e8c77be88a33"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
+          "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        }
+      ],
+      "reopen_when": [
+        "KPH 官方契约将精确板块排行列定义为成分股数，或能取得 KPH 同日板块成员全集并独立复算该列。",
+        "取得带 KPH 实际数据日及完整未包装数组行的原始响应，能唯一定位该输出列及其语义。"
+      ]
+    },
+    {
+      "field_id": "kph.buy_amount",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "五批共 250 行中 buy_amount + sell_amount 与 net_inflow_5d 逐行相等，但 Levistock 文档和数组映射来自同一包装实现，无法独立确定买卖方向、统计窗口、单位或是否属于五日累计。保持 unverified，等待来源精确契约或可复算的未包装 KPH 数据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
+          "sha256": "40fd7190688e4ec107a40113657afb5aed5e83704b3de24cc183e8c77be88a33"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
+          "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        }
+      ],
+      "reopen_when": [
+        "KPH 官方字段定义覆盖板块排行的精确买入列，并说明方向、窗口和单位。",
+        "取得带实际数据日的 KPH 原始响应和连续交易日资金列，可独立复算买入额及净流入关系。"
+      ]
+    },
+    {
+      "field_id": "kph.sell_amount",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "五批共 250 行中 buy_amount + sell_amount 与 net_inflow_5d 逐行相等，但 Levistock 文档和数组映射来自同一包装实现，无法独立确定卖出方向、统计窗口、单位或是否属于五日累计。保持 unverified，等待来源精确契约或可复算的未包装 KPH 数据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
+          "sha256": "40fd7190688e4ec107a40113657afb5aed5e83704b3de24cc183e8c77be88a33"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
+          "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        }
+      ],
+      "reopen_when": [
+        "KPH 官方字段定义覆盖板块排行的精确卖出列，并说明方向、窗口和单位。",
+        "取得带实际数据日的 KPH 原始响应和连续交易日资金列，可独立复算卖出额及净流入关系。"
+      ]
+    },
+    {
+      "field_id": "kph.net_inflow",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "五批共 250 行中 buy_amount + sell_amount 与 net_inflow 0/250 相等，而其与 net_inflow_5d 250/250 相等；单一离散探针不能区分字段是否错位、不同统计窗口或包装映射错误。保持 unverified，不用字段名定案。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
+          "sha256": "40fd7190688e4ec107a40113657afb5aed5e83704b3de24cc183e8c77be88a33"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
+          "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        }
+      ],
+      "reopen_when": [
+        "KPH 官方字段定义精确说明 net_inflow 的统计窗口、方向和单位。",
+        "取得含连续来源日期的 KPH 未包装响应，能区分当日与多日净流入候选并复算数值。"
+      ]
+    },
+    {
+      "field_id": "kph.net_inflow_5d",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "五批共 250 行中 net_inflow_5d 与 buy_amount + sell_amount 逐行相等，但买卖额字段的时间窗口未被独立确认；请求日期也不是响应内实际数据日。现有材料不能证明五日累计口径，保持 unverified 并停止重复同样的静态恒等检查。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
+          "sha256": "40fd7190688e4ec107a40113657afb5aed5e83704b3de24cc183e8c77be88a33"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
+          "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        }
+      ],
+      "reopen_when": [
+        "KPH 官方契约将精确路径定义为五个已锚定交易日的累计净流入，并说明金额单位。",
+        "取得至少五个连续、来源日期已确认的同板块 KPH 资金数据，能从逐日原始值独立复算该字段。"
+      ]
+    },
+    {
+      "field_id": "kph.avg_change",
+      "status": "deferred",
+      "reviewed_on": "2026-12-07",
+      "rationale": "Levistock 将该输出解释为平均涨幅，但五批排行记录未附 KPH 同日成分股清单与个股涨幅，无法区分算术平均、市值加权或其他板块指标；第三方适配器说明不是 KPH 官方字段契约。保持 unverified，停止只依据名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
+          "sha256": "40fd7190688e4ec107a40113657afb5aed5e83704b3de24cc183e8c77be88a33"
+        },
+        {
+          "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
+          "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        }
+      ],
+      "reopen_when": [
+        "KPH 官方定义给出 avg_change 的完整计算口径。",
+        "取得同日 KPH 板块成员及逐股涨幅后，可检验候选均值/加权公式并保留可证伪样本。"
+      ]
     }
   ]
 }

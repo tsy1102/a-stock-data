@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.46] - 2026-12-06
+
+### 东财冷却复核与 KPL W8 换手率研究
+- 复核 Push2、Push2Delay、Push2EX 的主机组、每组节奏和不同错误信号的冷却策略。Push2Delay 冷却自然到期后的 `/ulist.np/get` 仍收到无状态断连；没有同一冷却窗口内兄弟路径可用的证据，因此保留 5 分钟主机组保护，不继续对 2026-12-04 数据日补采。
+- 对两份 KPL W8 原始响应共 50 行建立两种换手率与两种市值的关系审计；结果支持配对关系，但不能区分唯一的业务公式。W8 四项仍未定案，日常未知字段数维持 386、W8 未验证路径维持 19。
+- 详见[第 68 轮研究记录](docs/field_verification/research/20261206_unknown_field_rotation_round68.md)和[东财冷却复核](docs/field_verification/research/20261206_eastmoney_cooldown_review.md)。
+
 ## [17.8.45] - 2026-12-06
 
 ### 开盘啦 W8 比例公式定案与 TDX 参考采集修复

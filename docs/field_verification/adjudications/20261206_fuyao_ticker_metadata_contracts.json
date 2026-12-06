@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-06",
+  "decisions": [
+    {
+      "id": "20261206-fuyao-meta-asset-type-contract",
+      "action": "verify_source_contract",
+      "target": { "source": "同花顺-fuyao", "code": "asset_type" },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": { "canonical": "", "meaning": "", "unit": "" },
+      "canonical": "fuyao_meta_ticker_asset_type",
+      "meaning": "Fuyao 代码表元信息响应 TickerItem.asset_type 的规范化资产类别；每条记录返回一个叶子类别，如 a-share、a-share-index、fund-etf、futures 或 options。",
+      "unit": "",
+      "rationale": "同花顺官方当前契约直接定义 ticker-list/ticker-search 响应中的 TickerItem.asset_type，并列出类别枚举。此项只确认 Fuyao 元信息响应契约；不确认当前每日采集覆盖该接口，不把同名参数或其他来源字段映射为同义字段。保留字段路径身份的接口范围，不作跨来源映射。",
+      "source_contract": {
+        "authority": "同花顺金融数据 API 官方文档（ticker-list 与 ticker-search）",
+        "revision": "官方 llms-full.txt 在线契约，2026-12-06 核验；页面未声明固定版本号",
+        "path": "GET /api/meta/tickers/list|search response data.item[].asset_type",
+        "locator": "TickerItem 响应字段表定义 asset_type 为规范化资产类别、每条记录一个叶子类型；枚举表列出 a-share、a-share-index、基金、外汇、期货与期权类别（llms-full.txt 约 899-905、835-849 行）。",
+        "url": "https://fuyao.aicubes.cn/llms-full.txt"
+      }
+    },
+    {
+      "id": "20261206-fuyao-meta-exchange-contract",
+      "action": "verify_source_contract",
+      "target": { "source": "同花顺-fuyao", "code": "exchange" },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": { "canonical": "", "meaning": "", "unit": "" },
+      "canonical": "fuyao_meta_ticker_exchange_suffix",
+      "meaning": "Fuyao 代码表元信息响应 TickerItem.exchange 的交易所后缀；A 股示例值为 SH，证券交易所后缀包括 SH、SZ、BJ。场外基金可为 null，.OF 不表示交易所。",
+      "unit": "",
+      "rationale": "同花顺官方当前契约直接定义 ticker-list/ticker-search 响应中的 TickerItem.exchange，并给出取值与场外基金边界。注册表另有 TDX-eltdx(适配层)::exchange，且 Fuyao search 请求也有同名 exchange 过滤参数；本决定只核验 Fuyao 返回项路径，不为两种同名项合并语义、不作跨来源映射。",
+      "source_contract": {
+        "authority": "同花顺金融数据 API 官方文档（ticker-list 与 ticker-search）",
+        "revision": "官方 llms-full.txt 在线契约，2026-12-06 核验；页面未声明固定版本号",
+        "path": "GET /api/meta/tickers/list|search response data.item[].exchange",
+        "locator": "TickerItem 响应字段表将 exchange 定义为交易所后缀，给出 SH/SZ/BJ，说明场外基金为 null 且 .OF 不是交易所（llms-full.txt 899-905 行）；示例 item 中中国平安为 SH。",
+        "url": "https://fuyao.aicubes.cn/llms-full.txt"
+      }
+    }
+  ]
+}

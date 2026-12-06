@@ -76,6 +76,35 @@ def test_nested_positional_response_rows_expose_exact_index_paths():
     assert "list[].StockList[]" not in paths
 
 
+def test_fuyao_and_datacenter_audits_keep_endpoint_qualified_paths(monkeypatch, tmp_path):
+    fuyao = {
+        "stocks": {
+            "600519": {
+                "snapshot": {"open_price": 10.0},
+                "auction_final": {"open_price": 9.9},
+            }
+        }
+    }
+    datacenter = {
+        "stocks": {
+            "600519": {
+                "block_trade": {"date": "20261204"},
+                "lockup_expiry": {"date": "20261205"},
+            }
+        }
+    }
+    (tmp_path / "raw_fuyao.json").write_text(json.dumps(fuyao), encoding="utf-8")
+    (tmp_path / "raw_datacenter.json").write_text(json.dumps(datacenter), encoding="utf-8")
+    monkeypatch.setattr(audit, "CAP", str(tmp_path))
+
+    raw = audit.raw_field_sets()
+
+    assert raw["同花顺-fuyao"] == {"snapshot.open_price", "auction_final.open_price"}
+    assert raw["东财-datacenter(英文键)"] == {"block_trade.date", "lockup_expiry.date"}
+    assert "open_price" not in raw["同花顺-fuyao"]
+    assert "date" not in raw["东财-datacenter(英文键)"]
+
+
 def test_ftshare_audit_includes_market_endpoint_fields(monkeypatch, tmp_path):
     payload = {
         "stocks": {"000001": {"comment_score": [{"score": 1.0}]}},

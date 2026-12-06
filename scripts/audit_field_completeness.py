@@ -397,9 +397,11 @@ def raw_field_sets():
         ]
         raw[f"ZHB-{grp}"] = {f"[{i}]" for i in range(max(indexes, default=0))}
 
-    # fuyao 叶名末段
+    # Preserve endpoint-qualified paths. The registry distinguishes paths such as
+    # ``snapshot.open_price`` and ``auction_final.open_price``; reducing both to
+    # ``open_price`` can make one endpoint falsely satisfy another's coverage.
     d = loadjson("raw_fuyao.json")
-    raw["同花顺-fuyao"] = {x.split(".")[-1] for x in _all_stock_dotted_leaves(d)}
+    raw["同花顺-fuyao"] = _all_stock_dotted_leaves(d)
 
     # 财联社 / 热榜 / push2ex / 市场源 —— 列表项英文键
     d = loadjson("raw_cls.json")
@@ -479,8 +481,9 @@ def raw_field_sets():
 
     # datacenter / axdata / em_fund_flow / tdx 双命名源
     d = loadjson("raw_datacenter.json")
-    # raw 用 dotted 叶路径(margin_trading.rqjmg)，REG 抽 bare 令牌 → 取末段对齐
-    raw["东财-datacenter(英文键)"] = {x.split(".")[-1] for x in _all_stock_dotted_leaves(d)}
+    # Preserve endpoint-qualified paths so same-named fields from different
+    # datacenter endpoints remain separate registry identities.
+    raw["东财-datacenter(英文键)"] = _all_stock_dotted_leaves(d)
     d = loadjson("raw_axdata.json")
     axdata_fields = set()
     for record in _stock_records(d):

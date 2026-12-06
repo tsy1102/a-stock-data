@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 808 条逐源记录。
+> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 810 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3480,6 +3480,7 @@
 | 东财-资金流(em_fund_flow) | `f144` | fund_mid_buy | 东方财富个股资金流分类口径下，当日中单类别流入/买入金额；此分类不表示投资者账户身份。 | `verified` |
 | 东财-资金流(em_fund_flow) | `f145` | fund_mid_sell | 东方财富个股资金流分类口径下，当日中单类别流出/卖出金额；此分类不表示投资者账户身份。 | `verified` |
 | 东财-资金流(em_fund_flow) | `f146` | fund_mid_today | 东方财富个股资金流分类口径下，当日中单净流入金额，等于中单流入减中单流出；此分类不表示投资者账户身份。 | `verified` |
+| 同花顺-fuyao | `asset_type` | fuyao_meta_ticker_asset_type | Fuyao 代码表元信息响应 TickerItem.asset_type 的规范化资产类别；每条记录返回一个叶子类别，如 a-share、a-share-index、fund-etf、futures 或 options。 | `verified` |
 | 同花顺-fuyao | `auction_final.auction_volume_ratio` | auction_final.auction_volume_ratio | 竞价量比（官方未说明分母、计算窗口和公式）。 | `verified` |
 | 同花顺-fuyao | `basic_eps` | basic_eps | 基本每股收益（元/股）。 | `verified` |
 | 同花顺-fuyao | `cash-flow.cash_meet_invest_ratio` | cash-flow.cash_meet_invest_ratio | 现金满足投资比率；官方契约未明确具体数值量纲，本次保留空单位，不作推断。 | `verified` |
@@ -3491,6 +3492,7 @@
 | 同花顺-fuyao | `count` | dragon_tiger.count | 龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。 | `verified` |
 | 同花顺-fuyao | `currency` | currency | 财务报表金额的币种代码；A 股恒为 CNY。 | `verified` |
 | 同花顺-fuyao | `ex_date_ms` | ex_date_ms | 除权除息日，Asia/Shanghai 00:00:00 毫秒 Unix 时间戳。 | `verified` |
+| 同花顺-fuyao | `exchange` | fuyao_meta_ticker_exchange_suffix | Fuyao 代码表元信息响应 TickerItem.exchange 的交易所后缀；A 股示例值为 SH，证券交易所后缀包括 SH、SZ、BJ。场外基金可为 null，.OF 不表示交易所。 | `verified` |
 | 同花顺-fuyao | `first_seal_time` | first_seal_time | 炸板股票当日首次封板时间，上海时区 HH:mm；上游缺失时为 null。 | `verified` |
 | 同花顺-fuyao | `fiscal_period` | fiscal_period | `FY` / `Q1` / `Q2` / `Q3` / `Q4`。 | `verified` |
 | 同花顺-fuyao | `growth.calculate_operating_income_yoy_growth_ratio` | growth.calculate_operating_income_yoy_growth_ratio | 该股票所选财报期营业收入相较上年同期的同比增长率；按百分数值返回。2026H1 样本按（本期营业收入－上年同期营业收入）／abs（上年同期营业收入）×100 复算吻合。 | `verified` |

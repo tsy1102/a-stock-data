@@ -5181,6 +5181,8 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 - [50] 300万以上大单净额：大单阈值与东财不同
 - [58]/[59] 人气值及排名变化：KPL 自有人气算法
 
+> **2026-12-06 资金流比例实证**：开盘啦(kpl_w8) [18] `sell_flow_ratio` = −[12] `main_sell` / [10] `actual_float_mv` × 100%，[19] `net_flow_ratio` = [13] `main_net` / [10] `actual_float_mv` × 100%，均按两位小数舍入。2026-11-20 与 2026-12-04 两份留存 W8 响应共 50 行全部命中、0 反例；这里只确认公式，不确认 [10] 的经济口径，也不据此判定各字段的业务日期。详见[实证记录](field_verification/adjudications/20261206_kpl_w8_flow_ratio_formulas.md)与[逐行审计 CSV](field_verification/research/20261206_kpl_w8_flow_ratio_formula_samples.csv)。
+
 #### 12.21.2 GetPanKou 板块盘口 12 字段
 
 成交额/换手率/主力净额/上涨家数/下跌家数/强度。

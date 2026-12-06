@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.45] - 2026-12-06
+
+### 开盘啦 W8 比例公式定案与 TDX 参考采集修复
+- 以 2026-11-20、2026-12-04 两份 `开盘啦(kpl_w8)` 原始响应（50 行、27 只股票、0 反例）确认 `sell_flow_ratio` 与 `net_flow_ratio` 的精确计算公式；只确认分母关系，不外推 `actual_float_mv` 的业务口径。W8 未验证字段由 21 降为 19，主字典日常未验证路径由 388 降为 386，状态冲突仍为 4。
+- 修复 AxData TDX K 线参考采样把 `anchor_date` 错用于非 `fixed_qfq` 区间的问题，并将参数/解析错误的熔断范围收窄到接口；真实 HTTP 限流仍保留来源级保护。续采后 61 条 TDX 接口完整、12 条接口级部分、17 条不适用、1 条不支持流式，消除了 34 条 `blocked_source` 假性漏采。
+- 复核东财 Push2、Push2Delay 与 Push2EX 冷却组，保持主机组级 5 分钟无状态断连暂停与 429 退避规则；未发现支持按 URL 路径拆分或继续请求的证据，也未追加东财请求。
+- 详见[第 66 轮记录](docs/field_verification/research/20261206_unknown_field_rotation_round66.md)、[W8 公式裁决](docs/field_verification/adjudications/20261206_kpl_w8_flow_ratio_formulas.md)和[东财冷却复核](docs/field_verification/research/20261206_eastmoney_cooldown_review.md)。
+
 ## [17.8.44] - 2026-12-06
 
 ### 字段路径审计与 Fuyao 元数据契约

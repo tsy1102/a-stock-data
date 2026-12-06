@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-06",
+  "evidence_file": "docs/field_verification/adjudications/20261206_kpl_w8_flow_ratio_formulas.md",
+  "evidence_sha256": "4edf0eec883ca82cb5debe553bffd974af43b428b20337f54abbd069eff2edef",
+  "decisions": [
+    {
+      "id": "20261206-kpl-w8-sell-flow-ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "sell_flow_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "sell_flow_ratio",
+        "meaning": "卖流占比",
+        "unit": "%"
+      },
+      "canonical": "sell_flow_ratio",
+      "meaning": "卖流占比 = −同条 W8 记录 main_sell / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。",
+      "unit": "%",
+      "section": "2026-12-06 KPL W8 资金流比例公式实证",
+      "rationale": "只针对开盘啦(kpl_w8) 的精确来源路径。固定版本来源参考把该字段定位到 W8 数组位置 [18]；在请求 Date 分别为 2026-11-20、2026-12-04 的两份留存 W8 原始响应中，该值等于 −main_sell[12]/actual_float_mv[10]×100% 按两位小数舍入的结果；50/50 记录命中、0 反例。位置 [10] 的业务口径仍未独立确认。本决定只核实公式，不建立跨来源映射、来源合并或采集替代关系。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两个请求数据日的 KPL W8 raw data.list；各 23 与 27 条记录，逐行比较同一响应中的字段位置 [10]-[13] 与 [18]-[19]；请求 Date 与响应 Day 一致。完整输入/计算值见对应审计 CSV。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261206-kpl-w8-net-flow-ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "net_flow_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "net_flow_ratio",
+        "meaning": "净流占比",
+        "unit": "%"
+      },
+      "canonical": "net_flow_ratio",
+      "meaning": "净流占比 = 同条 W8 记录 main_net / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。",
+      "unit": "%",
+      "section": "2026-12-06 KPL W8 资金流比例公式实证",
+      "rationale": "只针对开盘啦(kpl_w8) 的精确来源路径。固定版本来源参考把该字段定位到 W8 数组位置 [19]；在请求 Date 分别为 2026-11-20、2026-12-04 的两份留存 W8 原始响应中，该值等于 main_net[13]/actual_float_mv[10]×100% 按两位小数舍入的结果；50/50 记录命中、0 反例。位置 [10] 的业务口径仍未独立确认。本决定只核实公式，不建立跨来源映射、来源合并或采集替代关系。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两个请求数据日的 KPL W8 raw data.list；各 23 与 27 条记录，逐行比较同一响应中的字段位置 [10]-[13] 与 [18]-[19]；请求 Date 与响应 Day 一致。完整输入/计算值见对应审计 CSV。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    }
+  ]
+}

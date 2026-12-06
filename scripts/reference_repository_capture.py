@@ -351,10 +351,18 @@ def _base_params(
             # AxData accepts either one trade_date or a start/end interval.
             # For a daily sample, send one explicit date to avoid conflicting selectors.
             continue
-        if interface_id == "stock_kline_daily_tdx" and name == "anchor_date":
-            # anchor_date is valid only for adjust=fixed_qfq; the default adjust=none
-            # must not acquire an implicit anchor from the daily sample date.
-            if params.get("adjust", item.get("default")) != "fixed_qfq":
+        if (
+            interface_id.startswith("stock_kline_")
+            and interface_id.endswith("_tdx")
+            and name == "anchor_date"
+        ):
+            # TDX's anchor_date applies to every K-line interval only for fixed_qfq.
+            # Check the schema default even when anchor_date precedes adjust in the schema.
+            adjust_item = schema.get("adjust", {})
+            default_adjust = (
+                adjust_item.get("default") if isinstance(adjust_item, Mapping) else None
+            )
+            if params.get("adjust", default_adjust) != "fixed_qfq":
                 continue
         required = item.get("required") is True
         default = item.get("default")
@@ -444,6 +452,14 @@ def _persistent_rate_limit(error: str | None, status_code: int | None = None) ->
     if _local_provider_cooldown(error, status_code):
         return False
     return _rate_limited(error, status_code)
+
+
+def _interface_scoped_failure(error: BaseException) -> bool:
+    """Identify deterministic validation or parsing errors confined to one interface."""
+    return type(error).__name__ in {
+        "SourceRequestValidationError",
+        "SourceAdapterError",
+    }
 
 
 class _DailyReferenceCapture:
@@ -671,10 +687,8 @@ class _DailyReferenceCapture:
                 if isinstance(meta, dict):
                     response_meta = dict(meta)
             status = "ok" if records else "ok_empty"
-            if source_code == "eastmoney":
-                self.interface_fail_streak[interface_stop_key] = 0
-            else:
-                self.source_fail_streak[source_code] = 0
+            self.interface_fail_streak[interface_stop_key] = 0
+            self.source_fail_streak[source_code] = 0
         except Exception as exc:
             error = f"{type(exc).__name__}: {exc}"[:500]
             status_code = getattr(exc, "status_code", None)
@@ -683,22 +697,26 @@ class _DailyReferenceCapture:
                 if _local_provider_cooldown(error, status_code)
                 else "rate_limited" if _rate_limited(error, status_code) else "failed"
             )
-            if source_code == "eastmoney":
-                self.interface_fail_streak[interface_stop_key] += 1
-                if status in {"rate_limited", "provider_cooldown"}:
+            if status in {"rate_limited", "provider_cooldown"}:
+                if source_code == "eastmoney":
                     self.stopped_interfaces[interface_stop_key] = error
-                elif self.interface_fail_streak[interface_stop_key] >= 3:
+                else:
+                    self.stopped_sources[source_code] = error
+            elif source_code == "eastmoney" or _interface_scoped_failure(exc):
+                self.interface_fail_streak[interface_stop_key] += 1
+                if source_code != "eastmoney":
+                    # Endpoint-local failures break a consecutive provider outage streak.
+                    self.source_fail_streak[source_code] = 0
+                if self.interface_fail_streak[interface_stop_key] >= 3:
                     self.stopped_interfaces[interface_stop_key] = (
-                        "three consecutive interface failures; Eastmoney interface sampling stopped"
+                        "three consecutive interface-scoped failures; interface sampling stopped"
                     )
             else:
                 self.source_fail_streak[source_code] += 1
-            if source_code != "eastmoney" and status in {"rate_limited", "provider_cooldown"}:
-                self.stopped_sources[source_code] = error
-            elif source_code != "eastmoney" and self.source_fail_streak[source_code] >= 3:
-                self.stopped_sources[source_code] = (
-                    "three consecutive interface failures; source sampling stopped"
-                )
+                if self.source_fail_streak[source_code] >= 3:
+                    self.stopped_sources[source_code] = (
+                        "three consecutive provider failures; source sampling stopped"
+                    )
         finished = datetime.now().astimezone().isoformat(timespec="seconds")
         event = {
             "kind": "request",

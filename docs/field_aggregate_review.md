@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 810 条逐源记录。
+> 聚合歧义 190 个 code；聚合定义不完整 115 个 code；疑似合并文本 812 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3699,6 +3699,8 @@
 | 开盘啦(kpl_w8) | `Day` | w8_response_data_date | W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。 | `verified` |
 | 开盘啦(kpl_w8) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
 | 开盘啦(kpl_w8) | `main_net` | main_net | 主力净额（主力买入额 + 主力卖出额；卖出额为负值） | `verified` |
+| 开盘啦(kpl_w8) | `net_flow_ratio` | net_flow_ratio | 净流占比 = 同条 W8 记录 main_net / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。 | `verified` |
+| 开盘啦(kpl_w8) | `sell_flow_ratio` | sell_flow_ratio | 卖流占比 = −同条 W8 记录 main_sell / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。 | `verified` |
 | 开盘红 | `industry_id` | industry_id | 行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码 | `verified` |
 | 开盘红 | `industry_limit_up_count` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
 | 开盘红 | `limit_count` | limit_count | 连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致 | `verified` |

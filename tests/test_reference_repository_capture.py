@@ -629,6 +629,97 @@ def test_daily_params_respect_exchange_date_and_tdx_anchor_contracts():
     assert none_adjust_params == {"adjust": "none"}
     assert fixed_qfq_params["anchor_date"] == "20261203"
 
+    for interface_id in ("stock_kline_minute_tdx", "stock_kline_nminute_tdx"):
+        params, _ = _base_params(
+            {
+                "interface_id": interface_id,
+                "parameters": [
+                    {"name": "anchor_date", "required": False},
+                    {"name": "adjust", "required": False, "default": "none"},
+                ],
+            },
+            "600000",
+            "2026-12-03",
+        )
+        fixed_qfq_params, _ = _base_params(
+            {
+                "interface_id": interface_id,
+                "parameters": [
+                    {"name": "anchor_date", "required": False},
+                    {"name": "adjust", "required": False, "default": "fixed_qfq"},
+                ],
+            },
+            "600000",
+            "2026-12-03",
+        )
+        assert params == {"adjust": "none"}
+        assert fixed_qfq_params == {"anchor_date": "20261203", "adjust": "fixed_qfq"}
+
+
+def test_tdx_interface_errors_do_not_stop_other_source_interfaces(tmp_path):
+    validation_error = type("SourceRequestValidationError", (Exception,), {})
+    adapter_error = type("SourceAdapterError", (Exception,), {})
+    error_types = {
+        "tdx_validation": validation_error,
+        "tdx_adapter": adapter_error,
+    }
+
+    def requester(interface_id, _params, _source_code):
+        error_type = error_types.get(interface_id)
+        if error_type is not None:
+            raise error_type("invalid interface-specific payload or parameters")
+        return [{"ok": True}]
+
+    interfaces = [
+        {"interface_id": interface_id, "source_code": "tdx"}
+        for interface_id in (*error_types, "tdx_healthy")
+    ]
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=interfaces,
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+
+    for interface_id in error_types:
+        for index in range(3):
+            event = capture._execute_request(interface_id, {"sample": index}, "600000")
+            assert event["status"] == "failed"
+
+    healthy = capture._execute_request("tdx_healthy", {}, "600000")
+    assert healthy["status"] == "ok"
+    assert capture.stopped_sources == {}
+    assert set(capture.stopped_interfaces) == {"tdx:tdx_validation", "tdx:tdx_adapter"}
+
+
+def test_tdx_provider_outage_still_stops_source_after_three_failures(tmp_path):
+    def requester(_interface_id, _params, _source_code):
+        raise type("SourceUnavailableError", (Exception,), {})("TDX upstream HTTP 502")
+
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-03",
+        market_phase="closed",
+        interfaces=[
+            {"interface_id": "tdx_unavailable", "source_code": "tdx"},
+            {"interface_id": "tdx_other", "source_code": "tdx"},
+        ],
+        crosswalk_sha256="test",
+        requester=requester,
+    )
+
+    for index in range(3):
+        event = capture._execute_request("tdx_unavailable", {"sample": index}, "600000")
+        assert event["status"] == "failed"
+
+    blocked = capture._execute_request("tdx_other", {}, "600000")
+    assert blocked["status"] == "blocked_source"
+    assert capture.stopped_sources["tdx"] == (
+        "three consecutive provider failures; source sampling stopped"
+    )
+
 
 def test_targeted_resume_preserves_unselected_interface_summaries(tmp_path):
     calls = []

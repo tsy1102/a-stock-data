@@ -3,21 +3,19 @@
   "status": "partial",
   "data_date": "2026-12-04",
   "market_phase": "closed",
-  "captured_at": "2026-12-06T14:42:35+08:00",
-  "capture_scope": "targeted_resume",
+  "captured_at": "2026-12-06T16:33:07+08:00",
+  "capture_scope": "full_inventory",
   "resumed_sources": [],
-  "resumed_interface_ids": [
-    "eastmoney_stock_realtime_snapshot"
-  ],
+  "resumed_interface_ids": [],
   "resumed_efinance_routes": [],
   "crosswalk_sha256": "0cfa3f3ef09cff29a2f302f704dd3ccf895c725badf6c0d0bc522246289f2723",
   "interface_count": 257,
   "interface_status_counts": {
-    "blocked_interface": 2,
+    "blocked_interface": 3,
     "blocked_missing_parameters": 3,
     "blocked_source": 8,
     "collected": 125,
-    "failed": 3,
+    "failed": 2,
     "not_applicable_to_stock_pool": 102,
     "partial": 13,
     "unsupported_stream": 1
@@ -28,10 +26,22 @@
     "provider_cooldown": 3,
     "sampled": 12
   },
-  "gateway_observed_call_count": 1073,
+  "gateway_observed_call_count": 1088,
   "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
-  "source_stop_reasons": {},
-  "interface_stop_reasons": {},
+  "source_stop_reasons": {
+    "cninfo": "three consecutive provider failures; source sampling stopped"
+  },
+  "interface_stop_reasons": {
+    "eastmoney:eastmoney_stock_sector_belong": "SourceUnavailableError: Eastmoney stock sector belong request failed: <urlopen error provider_cooldown>",
+    "eastmoney:eastmoney_sector_realtime": "SourceUnavailableError: Eastmoney sector realtime request failed: <urlopen error provider_cooldown>",
+    "eastmoney:eastmoney_stock_realtime_snapshot": "SourceUnavailableError: Eastmoney stock realtime snapshot request failed: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:market_realtime_quotes_page_5": "_ReferenceRequestError: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:quote_history": "_ReferenceRequestError: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:base_info": "_ReferenceRequestError: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:deal_detail": "_ReferenceRequestError: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:latest_quote_batch": "_ReferenceRequestError: <urlopen error provider_cooldown>",
+    "eastmoney:efinance:latest_ndays": "_ReferenceRequestError: <urlopen error provider_cooldown>"
+  },
   "interfaces": [
     {
       "interface_id": "cls_limit_up_pool",
@@ -1628,7 +1638,7 @@
       "category": "实时数据",
       "display_name_zh": "A股实时行情快照",
       "scope": "stock_pool",
-      "status": "failed",
+      "status": "blocked_interface",
       "planned_codes": [
         "600519",
         "601288",

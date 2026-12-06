@@ -1,0 +1,1470 @@
+{
+  "retention_floor": "2026-10-15",
+  "field_identities": [
+    "tencent[29]",
+    "tencent[55]"
+  ],
+  "directories_with_raw": 31,
+  "qualified_source_dates": 31,
+  "qualified_raw_records": 620,
+  "unqualified_directories": [],
+  "qualified": [
+    {
+      "directory": "20261015",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-15",
+      "raw_days": "2026-10-15",
+      "timestamp_record_counts": {
+        "2026-10-15": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "a1d498d7e2af4d72d8081858b0909c0b10b71e34ddf9799d92d8d52b164b28fc",
+      "meta_sha256": "329844a06aafa37023a2f23ce3437aa8561b2e6e60e4345cbd4666162b4f1618",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261016",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-16",
+      "raw_days": "2026-10-16",
+      "timestamp_record_counts": {
+        "2026-10-16": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "fd858d57ab8d4abdf9cce142070741bc54f40c6a7ff1a5206d4aeb20fcff3d26",
+      "meta_sha256": "7d4adb5550fa4a6bc9a51b3e88eadec0d072b87fe35bfeaf144e846b31132918",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261019",
+      "status": "ok",
+      "ok": true,
+      "expected": 0,
+      "received_meta": 0,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-19",
+      "raw_days": "2026-10-19",
+      "timestamp_record_counts": {
+        "2026-10-19": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "2c07e6525213f9773e20a003d6f042ef2052bec05a677cab3a7cfa9f0d4e23d7",
+      "meta_sha256": "c27ee14b9ae41a52510bdf533863f60ce5880118418a995897b3f8990e431850",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261020",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-20",
+      "raw_days": "2026-10-20",
+      "timestamp_record_counts": {
+        "2026-10-20": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "b4dccc9dba8c78a0df485c4997a6979cd6ff46778c5454ec0e272fb9d7cfc501",
+      "meta_sha256": "e12d2b7395ba912fa621ad9afc356d36d2a8207df9057515edacfd489ef7962d",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261021",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-21",
+      "raw_days": "2026-10-21",
+      "timestamp_record_counts": {
+        "2026-10-21": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "44b8d150d6fa80053a8ea68842b76c95cda551958097173e8c2e48e6b5337a46",
+      "meta_sha256": "a708b9fc57db23204914b1ca3334d28151676d4a5485f3ec1088c9d52090d56f",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261023",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-23",
+      "raw_days": "2026-10-23",
+      "timestamp_record_counts": {
+        "2026-10-23": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "45d502ace5a9465e980ddc26d81d5da471a79069d9007f44bf9746cb187591de",
+      "meta_sha256": "f1bf7e57dc0600220b554a04e40df6a83c10cd44123a691229587b594bcc6f7c",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261026",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-26",
+      "raw_days": "2026-10-26",
+      "timestamp_record_counts": {
+        "2026-10-26": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "eda707b7f72a7734fa10e9c2be8620f4f54c2ffd61d6f3402b5b7b69cc57fcc9",
+      "meta_sha256": "2c4a6f7c62ff6d7ef9cd00ea2d3b64eba80ca007fdabbe562df7a104c027d355",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261028",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-28",
+      "raw_days": "2026-10-28",
+      "timestamp_record_counts": {
+        "2026-10-28": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "bdb3716f90bab1ec3a30e340725e5917566e6b03c87ec8992ba664413bb9e752",
+      "meta_sha256": "89d97e3e6cbf132df725719f2a20cb71c400fb98abc826a2fd112922dc7eb145",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261029",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-29",
+      "raw_days": "2026-10-29",
+      "timestamp_record_counts": {
+        "2026-10-29": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "06618e9b0f2138c809761891b76f0c842e24f0009723e923b57b96fbdb2ea80e",
+      "meta_sha256": "faa7863ec4e75e764c5c56850e181f815744f9ea44430e2f4768aa7f2d9e4002",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261030",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-10-30",
+      "raw_days": "2026-10-30",
+      "timestamp_record_counts": {
+        "2026-10-30": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "33bf553f85bfd693a4b57a0bb984164f42e650a8130ba7d108663a3c8ab7a990",
+      "meta_sha256": "d522ae4528286a616b15df0b3094dd40c08a71ff619466295e89f413c9e11f21",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261102",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-02",
+      "raw_days": "2026-11-02",
+      "timestamp_record_counts": {
+        "2026-11-02": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "21b882b75f0e6a5cd530878d16548f8e6509c039037ef7e605e23cefebde5ebf",
+      "meta_sha256": "569955a6f0388bc0be8329d88d56f2d1d7aec366dbc3a12f79cd6619c6cd5b8b",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261103",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-03",
+      "raw_days": "2026-11-03",
+      "timestamp_record_counts": {
+        "2026-11-03": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "61c9ada0a2ae0c3c36d03900d287159fae9e649bdb9b049cafda5f44873b3406",
+      "meta_sha256": "6dd7808d6d62454c1a78d0298dbd233920733d9ccf6ee04c3b5396a4f903452d",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261104",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-04",
+      "raw_days": "2026-11-04",
+      "timestamp_record_counts": {
+        "2026-11-04": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "8878608f96a54f84ab24eef23cfcf1155213d9f1b2ade94ad4f547c4c91cec95",
+      "meta_sha256": "219e56df06512482208f262d30a6f79b7f5799bfaf8e5a3ab87c978668c50b45",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261105",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-05",
+      "raw_days": "2026-11-05",
+      "timestamp_record_counts": {
+        "2026-11-05": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "",
+      "raw_sha256": "1c99e35c190bb81ce7ef05264677bbe7e6fc18a499c5bbd0b43128c7bfb57d0f",
+      "meta_sha256": "3530efbb830252640474890a991c2b4d63b7fddd4593f75a03914bd155536616",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261106",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-06",
+      "raw_days": "2026-11-06",
+      "timestamp_record_counts": {
+        "2026-11-06": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-08 10:23:19",
+      "raw_sha256": "77d493e55cad621a06d499a9253924cfca1bd6e4c1c6f8fa9145e0c2d97fb1a7",
+      "meta_sha256": "30e26e64e400f79338a694530d04031f2f7694e7ad57deb0c46b454c8b6e1c00",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261109",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-09",
+      "raw_days": "2026-11-09",
+      "timestamp_record_counts": {
+        "2026-11-09": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-09 19:54:23",
+      "raw_sha256": "d28d34cb716350fa4d8ab1b8566c71554d3505db47da24dadc9ef239658f9d98",
+      "meta_sha256": "53a85f72981f520355ed4713e7e6965bb177fe777163d14cdadc3625d3458945",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261110",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-10",
+      "raw_days": "2026-11-10",
+      "timestamp_record_counts": {
+        "2026-11-10": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-10 21:02:26",
+      "raw_sha256": "25d29cfb61926add4b058592aed32dc24a0bc31478a0d1bd164ec7c2698c0a98",
+      "meta_sha256": "904a33f00bb0a672d0f1f316835af8d4597cff23857e0d25e40d8959ea5cfa58",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261112",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-12",
+      "raw_days": "2026-11-12",
+      "timestamp_record_counts": {
+        "2026-11-12": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-12 23:17:56",
+      "raw_sha256": "49288efb7582d84cae038c1827e1ff95efd3fda33437ba6be3f64815717d8e78",
+      "meta_sha256": "661247674e17f5f69917b8d4424304d01f328b24e830ab0c3a86d336574c90f1",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261116",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-16",
+      "raw_days": "2026-11-16",
+      "timestamp_record_counts": {
+        "2026-11-16": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-16 21:25:33",
+      "raw_sha256": "a3d3e2dd9717460358b7a8160610b3065b405154c0395765b483b9037eeb7323",
+      "meta_sha256": "720411ce4f47dcdb0a317ba1b9f8ae8ab0c3e919131962625fd7ab6ede2fe788",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261117",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-17",
+      "raw_days": "2026-11-17",
+      "timestamp_record_counts": {
+        "2026-11-17": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-17 15:36:33",
+      "raw_sha256": "5e3e70511103f3369f8c1c6e6e048ea68f76eaa90f2c1c082332c866147e270c",
+      "meta_sha256": "0660a582d15965fe342d562bdd09fe5f8010c023546caafb075d57969ae4e037",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261118",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-18",
+      "raw_days": "2026-11-18",
+      "timestamp_record_counts": {
+        "2026-11-18": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-18 16:55:28",
+      "raw_sha256": "5369cc7f50128b55c70b8b8f34097537cd85bc6c6524b555eee0a9e738a3adda",
+      "meta_sha256": "445a8339654ea7b01d83a28e159663c2656622a24a3305176be657e3c167f9b0",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261119",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-19",
+      "raw_days": "2026-11-19",
+      "timestamp_record_counts": {
+        "2026-11-19": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-19 15:26:50",
+      "raw_sha256": "b33740af8f9438080cbbe8a46b54f9f31204caa0c04158045e4a4bfd698c9186",
+      "meta_sha256": "c33dd40b7f340d0009987b4889f421c6bef8cf543f91b5caff0ce3501f07fe7f",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261124",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-24",
+      "raw_days": "2026-11-24",
+      "timestamp_record_counts": {
+        "2026-11-24": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-24 20:12:32",
+      "raw_sha256": "e3d7d3c50adec3bc7f557b75f0c5764ed6511aa5b5f615a6c1ce483311f8b086",
+      "meta_sha256": "01b70b731c686be722703dd6e198502c34178069436307e5ce26b637af02eaf4",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261125",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-25",
+      "raw_days": "2026-11-25",
+      "timestamp_record_counts": {
+        "2026-11-25": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-25 22:34:13",
+      "raw_sha256": "4103116c150928fd1a1e77c674627c61cf3d9e48b045e946079026e6528088a2",
+      "meta_sha256": "bf663406c0b458a59e3674fd22a390dac02a7127c184037e30562b5c2bdb323a",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261126",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-26",
+      "raw_days": "2026-11-26",
+      "timestamp_record_counts": {
+        "2026-11-26": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-26 16:38:02",
+      "raw_sha256": "a79020d7d88d078ca473e921ae69dd14725b0a29ebc7f25677f926279a14dc55",
+      "meta_sha256": "3c0cb251534bc38efe501965f39cb6107c477c6ac6b09a46e10ffea51d093425",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261127",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-27",
+      "raw_days": "2026-11-27",
+      "timestamp_record_counts": {
+        "2026-11-27": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-27 16:49:38",
+      "raw_sha256": "d59f4e17e61b68a30eb93ad75308bfc5280b47b2f7b56a6ba3fb4b4beb39fcc8",
+      "meta_sha256": "007a0565d03babca480133902a5fe076dacf35e2f68a69b30ce89d5fe80ff216",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261130",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-11-30",
+      "raw_days": "2026-11-30",
+      "timestamp_record_counts": {
+        "2026-11-30": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-11-30 20:14:45",
+      "raw_sha256": "47c47ef1e5b0606223e4dc4c3738124481abdfe031ac4c787da7c421130187ee",
+      "meta_sha256": "067f62740983772001e58802eba161e4da664819456bcacd973b6284e30b96dc",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261201",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-12-01",
+      "raw_days": "2026-12-01",
+      "timestamp_record_counts": {
+        "2026-12-01": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-12-02 08:50:14",
+      "raw_sha256": "787b5acded46f9ec84dac58d43862d4bec81f77e1604538fc3f266eeca2b13a7",
+      "meta_sha256": "6e6f4b524b66d8fac4ac0711f90d340289e190d3870373c87cc9993d0c4401b3",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261202",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-12-02",
+      "raw_days": "2026-12-02",
+      "timestamp_record_counts": {
+        "2026-12-02": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-12-02 20:45:42",
+      "raw_sha256": "de1ea190f72993194756818c2a4a654f067910d0a0f0f72c4fecc56af6bc5c76",
+      "meta_sha256": "7d942f0d773b5f4ef6d90689778f75f2bad4278571502c10110a27dbcea855ca",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261203",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-12-03",
+      "raw_days": "2026-12-03",
+      "timestamp_record_counts": {
+        "2026-12-03": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-12-03 17:50:39",
+      "raw_sha256": "c1628846a9457858211ff4a3ae59c498b275bd62d4f1d6f5600a67ddad8efdf3",
+      "meta_sha256": "3ddfa2b67ec7d99c0a6e5fc1bc5324a44e62cf9b969d2a9c4546379e9677c7f6",
+      "nonblank_samples": {}
+    },
+    {
+      "directory": "20261204",
+      "status": "ok",
+      "ok": true,
+      "expected": 20,
+      "received_meta": 20,
+      "received_raw": 20,
+      "as_of_meta": "2026-12-04",
+      "raw_days": "2026-12-04",
+      "timestamp_record_counts": {
+        "2026-12-04": 20
+      },
+      "qualified": true,
+      "malformed": 0,
+      "v29": {
+        "blank": 20
+      },
+      "v55": {
+        "blank": 20
+      },
+      "stock_codes": [
+        "000007",
+        "000011",
+        "000037",
+        "000568",
+        "000678",
+        "002034",
+        "002242",
+        "300031",
+        "300788",
+        "301190",
+        "600309",
+        "600519",
+        "600675",
+        "600825",
+        "601288",
+        "688327",
+        "688553",
+        "688589",
+        "920118",
+        "920508"
+      ],
+      "source_capture_started_at": "2026-12-04 17:00:41",
+      "raw_sha256": "646349464d9e0cdbe80453ff5c58890d3ff06a68ec673dad8972c92d97a648d8",
+      "meta_sha256": "03c373e5003a4600c0a0a798ab8ae391043d72c31aa977876ba2b4c572933871",
+      "nonblank_samples": {}
+    }
+  ]
+}

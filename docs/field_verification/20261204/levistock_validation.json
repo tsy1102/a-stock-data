@@ -5,7 +5,7 @@
   "latest_completed_trade_date": "2026-12-04",
   "data_date_domain": "trading",
   "market_phase": "closed",
-  "evaluated_at": "2026-12-06T13:56:11+08:00",
+  "evaluated_at": "2026-12-06T16:33:08+08:00",
   "eligibility_reason": null,
   "client": {
     "package": "levistock",

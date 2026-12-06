@@ -85,3 +85,22 @@
 14:42 时，Push2Delay 和主 Push2 的持久冷却已自然到期；状态文件仍保留过期记录，但 `until` 已早于当前时间，未手动清除或绕过。为区分主机冷却与不同 URL 的可用性，只对此前被拦截的 `eastmoney_stock_realtime_snapshot` 做一次定向续采：使用 Push2Delay `ulist.np/get`，20 个代码合成一项批量请求。该调用在 14:42:16–14:42:17 收到 `RemoteDisconnected`，HTTP 状态为空，0 条记录；项目网关调用数增加 1。接口摘要状态为 `failed`，采样日期资格仍为 `exploratory_only`，不进入正式碰撞。失败后 Push2Delay 组重新开启 5 分钟冷却，不再对该数据日补采。机器记录见同目录 [`meta.json`](../20261204/meta.json)、[接口状态摘要](../20261204/reference_repository_capture_summary.json)和[逐请求样本](../20261204/reference_repository_capture.jsonl.gz)。
 
 本轮说明两个不同层面的事实：不同 URL 的历史成功/失败表现确实不同，且 Push2Delay 一次断连会暂时阻止同一主机的兄弟路径；但 `ulist.np/get` 在冷却到期后仍真实断连，没有得到“该冷却挡住了一个当时可用路径”的证据。项目速率仍按主 Push2 0.25 RPS、Push2Delay 1.0 RPS、Push2EX 0.6 RPS 分开，东财全局间隔另行生效。第三方 AKShare 当前 FAQ 将实时行情、历史 K 线、板块和资金流列为可能共享 Push2 IP 风险的接口，并建议等待约 5 分钟且等待期间不要重复请求；这不是东财官方配额合同。[RFC 6585 §7.2](https://www.rfc-editor.org/rfc/rfc6585.html#section-7.2)说明限流服务端可以直接丢弃连接而不返回 429。因此保留 5 分钟主机组保护，暂不按 URL 拆分；后续若新数据日积累出可比较的兄弟接口证据，再评估粒度。参考资料：[AKShare 东财限流 FAQ](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)、[东方财富法律声明](https://about.eastmoney.com/home/legal)。
+
+## 2026-12-06 17:18 Push2Delay `clist/get` 冷却到期复验
+
+用户指出 Push2Delay 上多个接口曾正常，要求重新核实共享冷却是否过严。确认 16:58 写入的 `push2delay.eastmoney.com` 冷却已于 17:03:13 到期后，仅运行 `--date 20261204 --only clist`，不清除冷却状态，不覆盖其他来源，也不再重试此前失败的股票级接口。运行时为周日休市；该次请求只用于检查路由可用性，不按目标目录日推定来源数据日。
+
+- `clist` 的首个真实 `push2delay.eastmoney.com/api/qt/clist/get` 请求仍收到 `RemoteDisconnected`，没有 HTTP 状态码；余下 2 个类别请求在新冷却开启后被本地拦截。接口状态为 `partial`、0 行；诊断记录为 1 次真实断连与 2 次请求前跳过，不是 3 次上游失败。
+- 该请求是在本地冷却到期后获准发出的，因此本次失败不能归因于冷却误拦。它也不能证明出口 IP 被封；只能确认另一条 Push2Delay URL 在该次时段仍然断连。
+- 复验后 `push2delay.eastmoney.com` 再进入 5 分钟冷却，直到约 17:23。当天已有 Push2Delay `stock/get`、`ulist.np/get` 与 `clist/get` 在不同时间的真实断连，不再追加请求。
+- **结论不变：**单次无状态断连对应的 5 分钟短暂停止没有证据显示过严，也没有证据证明被拦的兄弟 URL 在同一窗口可用。当前按主机风险组共享冷却，不是每个 API 路径各自一条冷却；Push2 主机别名、Push2Delay、Push2EX 之间仍按代码保留不同组。此次仅 Push2Delay 同主机不同路径的复验，未提供按 URL 路径拆分的依据。公开的[AKShare 限流说明](https://github.com/akfamily/akshare/blob/main/docs/faq.md#faq-eastmoney-ratelimit)指出行情、K 线、板块与资金流可能共享 IP 限制，并建议冷却期间停止调用；东方财富[法律声明](https://about.eastmoney.com/home/legal)也禁止造成不合理或不成比例的访问负载。两者都不是精确配额或封禁判定证据。
+
+## 按接口路径再次核对（17:18 后）
+
+用户指出同一数据源的不同接口曾正常，要求复核冷却范围。这里须区分**接口 URL**与**冷却主机组**：项目不会把所有东财接口统一熔断，但同一 Push2 主机组下的 URL 共享弱断连冷却。`push2`、`push2his` 及编号别名归入主 Push2 组；`push2delay`、`push2ex` 分别独立；DataCenter 等其他东财主机不继承 Push2 冷却。速率分别按主 Push2 0.25 RPS、Push2Delay 1.0 RPS、Push2EX 0.6 RPS，并继续受东财全局最小间隔约束。失败信号的时长策略也不相同：无 HTTP 状态断连为触发主机组固定 5 分钟、不升级；429 遵从 `Retry-After`，缺少该头时按同组重复信号退避；403 则需同组连续 3 次才触发。
+
+对 2026-12-04 目录中保留的 efinance 逐请求记录逐 URL 检查后，发现该参考采样的行情路线实际使用 `push2.eastmoney.com` 或 `push2his.eastmoney.com`，并不等于项目默认使用的 `push2delay.eastmoney.com` 路线。`get_realtime_quotes_by_fs` 的 Push2 `/clist/get` 前 4 页成功，第 5 页真实请求断连；同组随后尝试的 K 线、资金流、`stock/get`、`ulist.np/get`、`slist/get` 等路线被本地冷却挡住。冷却自然到期后的后续续采中，`get_history_bill`、`get_today_bill` 和 `get_belong_board` 又分别拿到 20/20 个请求成功；这是**冷却到期后的恢复证据**，不能证明这些 URL 在前 5 分钟内仍可用。机器证据为该目录 `reference_repository_capture.jsonl.gz` 与 `reference_repository_capture_summary.json`，其采集时间与目标数据日分开记录。
+
+Push2Delay 本身也已在冷却自然到期后分别核验 `/stock/get`、`/ulist.np/get` 和 `/clist/get`：每条路线均发出 1 个真实首请求并收到无 HTTP 状态的 `RemoteDisconnected`；后续请求才被本地主机组保护跳过。没有 403/429，也没有“同一活动冷却窗口内兄弟 URL 成功”的观察。因此当前证据显示 5 分钟组冷却**确实会暂时少采同主机兄弟路线**，但尚不能证明它是过严的误拦；立即放开其他路径会在可能为共享 IP 限制时继续向同一集群发请求。AKShare 对 Push2 实时行情、K 线、板块和资金流共享 IP 风险的说明是第三方经验，不是东财配额合同；东财官网也没有公开这些匿名行情路径的精确配额。
+
+**本次不再追加单独补采。**同一目标数据日已经包含三条 Push2Delay URL 的冷却到期后首请求复验；另一个 URL 的新请求只会重复观察断连，且周日运行样本不能仅凭目标目录名作为收盘来源日期。保留现行各主机组速率与 5 分钟弱断连保护，不在当前活动冷却期探测兄弟 URL，也不把“未发出请求”统计为上游失败。未来正常采集继续按实际 URL、主机、状态码和 `attempts` 分路记录；若积累到同一窗口内经许可且不绕过保护的独立可用性证据，再重新评估组范围。

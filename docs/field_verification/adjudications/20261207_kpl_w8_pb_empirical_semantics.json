@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_pb_empirical_semantics.md",
+  "evidence_sha256": "89d82d53aa5648201cd747e378009a14033ac7b57486a70fece4cc4b26991444",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-pb",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "pb"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "pb",
+        "meaning": "市净率",
+        "unit": "倍"
+      },
+      "canonical": "pb",
+      "meaning": "请求数据日的市净率：股票市值与归属于母公司股东的权益之比，等价于股价与每股净资产之比，单位倍。留存样本出现现金分红相关的分母调整迹象，但具体算法和调整生效时点未确认。",
+      "unit": "倍",
+      "section": "2026-12-07 KPL W8 pb 来源内实证定案",
+      "matrix_projection_removals": [
+        {
+          "canonical": "pb",
+          "source": "同花顺-fuyao"
+        }
+      ],
+      "rationale": "上海证券交易所官方释义明确 PB = P/BPS = CAP/NA，NA 为对应归属于母公司股东的权益，日频、单位倍，通常使用最新财报。项目适配器将 KPL W8 data.list 原样留档，第三方布局只作位置线索，目标位置为 [53]。在两个保留 W8 数据日中选取有官方三季报权益的两只股票，按已核实的同路径 total_mv 除以最新三季报归母权益复算：300124 2026-11-20、002708 2026-11-20 和 002708 2026-12-04 三条记录均四舍五入至两位小数后与 pb 完全相同。300124 2026-12-04 记录已完整披露为算法异常：不调整三季报权益时结果为 3.88、接口为 3.95；扣除公告现金分红后可得 3.95，但正式除权日为 2026-12-09，且 2026-11-20 同股按未扣分红公式吻合。该行不用于声称精确公式或解释调整触发时点，只从严格公式比较计数中排除并保留于审计；它不构成字段角色不是市净率的证据。故只确认精确 KPL W8 路径的市净率语义及倍单位，将分红调整公式/时点留作未决，不创建 mappings，不外推其他路径或来源。",
+      "sample": {
+        "scope": "两份保留的 KPL W8 Type=0 响应（request.date 与 payload Day 分别为 2026-11-20、2026-12-04；均于 2026-12-05 周六采集）中，汇川技术 300124 和光洋股份 002708 共 4 条逐值观察。按最新三季报归母权益作严格 CAP/NA 比较的 3 条全部在接口两位小数精度内命中；300124 2026-12-04 的分红相关算法异常另行完整登记，不计入严格公式比较但计入观察数和排除数。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 1,
+        "observation_count": 4,
+        "stock_count": 2,
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      }
+    }
+  ]
+}

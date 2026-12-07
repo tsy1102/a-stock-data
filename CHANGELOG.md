@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.8.63] - 2026-12-07
+
+### KPL W8 市净率语义定案
+- 依据上交所定义、两家公司三季报和 KPL W8 留存样本，确认 `开盘啦(kpl_w8)::pb` 为市净率、单位倍；3 条严格复算记录全部吻合到两位小数。
+- 单独披露汇川技术 2026-12-04 样本的分红相关计算异常：扣除公告分红后数值吻合，但除权日尚未到且同股另一日期未按该调整命中；仅确认语义，分母调整规则/时点保持未决，不新增映射。
+- parity 发现并清除 `field_matrix` 中无活动字段支持的同花顺-fuyao 小写 `pb` 旧投影；保留该源 `valuation.pb_mrq` 路径，并将 KPL W8 `pb` 独立投影。
+- 日常未验证路径由 375 降至 374，KPL W8 未验证路径由 14 降至 13，状态冲突仍为 4。本轮没有运行采集或补采。
+- 详见[第 85 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round85.md)、[KPL W8 `pb` 裁决](docs/field_verification/adjudications/20261207_kpl_w8_pb_empirical_semantics.md)和[逐值审计](docs/field_verification/research/20261207_kpl_w8_pb_audit.csv)。
+
 ## [17.8.62] - 2026-12-07
 
 ### KPL W8 总市值定案与盘中请求边界

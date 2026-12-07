@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.64] - 2026-12-07
+
+### KPL W8 流通市值定案与采集时段复核
+- 依据交易所流通市值定义、光洋股份限售股解禁披露和两个历史 W8 数据日，确认 `开盘啦(kpl_w8)::circ_mv` 为收盘价乘以当日非限售普通股数量，单位元；亚元处理规则不确定，不新增映射。
+- 日常未验证路径由 374 降至 373，KPL W8 未验证路径由 13 降至 12，状态冲突仍为 4。本轮无采集、补采、健康探测或行情接口请求。
+- 复核 12 月 7 日：09:13 的定向续采在开盘前，目标数据日为 12 月 4 日；13:09 的 Push2Delay 健康探测则是一次不应发生的盘中请求，未写入碰撞样本。详见第 86 轮及东财冷却范围复核。
+- 详见[第 86 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round86.md)、[KPL W8 `circ_mv` 裁决](docs/field_verification/adjudications/20261207_kpl_w8_circ_mv_empirical_semantics.md)和[逐值审计](docs/field_verification/research/20261207_kpl_w8_circ_mv_audit.csv)。
+
 ## [17.8.63] - 2026-12-07
 
 ### KPL W8 市净率语义定案

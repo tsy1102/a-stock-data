@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_circ_mv_empirical_semantics.md",
+  "evidence_sha256": "bf3ad6f2c2761d9bc2268c125ccd32a9841b17add61cc8e2b5a6d59e11786977",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-circ-mv",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "circ_mv"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "circ_mv",
+        "meaning": "流通市值",
+        "unit": "元"
+      },
+      "canonical": "circ_mv",
+      "meaning": "该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。",
+      "unit": "元",
+      "section": "2026-12-07 KPL W8 circ_mv 来源内实证定案",
+      "rationale": "交易所公开指标说明以市价 × 流通数量定义流通市值。发行人2026年半年度报告披露光洋股份无限售股509,630,351股，并列出程上楠28,104,798股于2026-11-25解除限售；2026年三季度报告确认总股本562,097,967股且该28,104,798股当时仍为限售股。KPL W8 2026-11-20样本在解禁前：19.08 × 509,630,351 = 9,723,747,097.08，位置[38]返回9,723,747,097，残差-0.08元。2026-12-04样本在解禁后：27.06 × (509,630,351 + 28,104,798) = 14,551,113,131.94，位置[38]返回14,551,113,132，残差+0.06元。两条数据日期与响应Day相同，W8价格位置[5]与同股同日TDX收盘锚精确相同；两个样本均命中且无反例。由解禁前后流通股数变化可将流通市值与总市值区分。只确认精确KPL W8来源路径，不新增映射；亚元精度、整数处理和公司行动算法未定案。",
+      "sample": {
+        "scope": "002708光洋股份的两个历史W8数据日（2026-11-20、2026-12-04），均按同日收盘价 × 当日非限售普通股数量复算位置[38]；覆盖2026-11-25披露解禁日之前和之后。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 0,
+        "observation_count": 2,
+        "stock_count": 1,
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      }
+    }
+  ]
+}

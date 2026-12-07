@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 274,
+      "registry_status_only_single_source": 273,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 494,
-      "verified": 2101,
-      "verified_by_empirical_addendum": 445,
+      "unverified": 493,
+      "verified": 2102,
+      "verified_by_empirical_addendum": 446,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -9948,12 +9948,13 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
         "meaning_incomplete",
+        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -46704,6 +46705,9 @@
       "开盘啦(kpl_w8)"
     ],
     "total_mv": [
+      "开盘啦(kpl_w8)"
+    ],
+    "circ_mv": [
       "开盘啦(kpl_w8)"
     ]
   },
@@ -336252,17 +336256,136 @@
       "identity": "开盘啦(kpl_w8)::circ_mv",
       "path": "circ_mv",
       "canonical": "circ_mv",
-      "meaning": "流通市值",
+      "meaning": "该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 circ_mv 来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-circ-mv"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_circ_mv_empirical_semantics.md",
+        "evidence_sha256": "bf3ad6f2c2761d9bc2268c125ccd32a9841b17add61cc8e2b5a6d59e11786977",
+        "sample": {
+          "scope": "002708光洋股份的两个历史W8数据日（2026-11-20、2026-12-04），均按同日收盘价 × 当日非限售普通股数量复算位置[38]；覆盖2026-11-25披露解禁日之前和之后。",
+          "comparison_count": 2,
+          "matched_count": 2,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 0,
+          "observation_count": 2,
+          "stock_count": 1,
+          "sample_trade_dates": [
+            "2026-11-20",
+            "2026-12-04"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 circ_mv 来源内实证定案",
+          "canonical": "circ_mv",
+          "meaning": "该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-circ-mv",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_circ_mv_empirical_semantics.md",
+          "evidence_sha256": "bf3ad6f2c2761d9bc2268c125ccd32a9841b17add61cc8e2b5a6d59e11786977",
+          "metadata_change": {
+            "before": {
+              "canonical": "circ_mv",
+              "meaning": "流通市值",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "circ_mv",
+              "meaning": "该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "002708光洋股份的两个历史W8数据日（2026-11-20、2026-12-04），均按同日收盘价 × 当日非限售普通股数量复算位置[38]；覆盖2026-11-25披露解禁日之前和之后。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 1,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-circ-mv",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_circ_mv_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_circ_mv_empirical_semantics.md",
+          "evidence_sha256": "bf3ad6f2c2761d9bc2268c125ccd32a9841b17add61cc8e2b5a6d59e11786977",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "circ_mv",
+            "meaning": "流通市值",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "circ_mv",
+              "meaning": "流通市值",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "circ_mv",
+              "meaning": "该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "交易所公开指标说明以市价 × 流通数量定义流通市值。发行人2026年半年度报告披露光洋股份无限售股509,630,351股，并列出程上楠28,104,798股于2026-11-25解除限售；2026年三季度报告确认总股本562,097,967股且该28,104,798股当时仍为限售股。KPL W8 2026-11-20样本在解禁前：19.08 × 509,630,351 = 9,723,747,097.08，位置[38]返回9,723,747,097，残差-0.08元。2026-12-04样本在解禁后：27.06 × (509,630,351 + 28,104,798) = 14,551,113,131.94，位置[38]返回14,551,113,132，残差+0.06元。两条数据日期与响应Day相同，W8价格位置[5]与同股同日TDX收盘锚精确相同；两个样本均命中且无反例。由解禁前后流通股数变化可将流通市值与总市值区分。只确认精确KPL W8来源路径，不新增映射；亚元精度、整数处理和公司行动算法未定案。",
+          "sample": {
+            "scope": "002708光洋股份的两个历史W8数据日（2026-11-20、2026-12-04），均按同日收盘价 × 当日非限售普通股数量复算位置[38]；覆盖2026-11-25披露解禁日之前和之后。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 1,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

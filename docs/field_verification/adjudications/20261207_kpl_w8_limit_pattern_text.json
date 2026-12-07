@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_limit_pattern_text_evidence.md",
+  "evidence_sha256": "c0678b856b1c9c3449ec275bebc504efd14af0127a07bad0a66223c63c698559",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-limit-pattern-text",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "limit_pattern_text"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "limit_pattern_text",
+        "meaning": "几天几板(如\"3天2板\")",
+        "unit": "文本"
+      },
+      "canonical": "limit_pattern_text",
+      "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
+      "unit": "文本",
+      "section": "2026-12-07 KPL W8 limit_pattern_text 来源内语义核验",
+      "rationale": "项目适配器精确请求 apphis.longhuvip.com 的 ZhiShuStockList_W8，保留数组位置 [23] 的路径映射；该位置名来自第三方字段布局资料而非官方 API schema。两批样本共 50 个股票-请求日观察，只有 1 条非空值（605018=“首板”），无相反文本。开盘啦官网产品资料明确使用“首板/连板”及一板、二板、三板梯队概念，足以确认来源内字段角色，但不能据此推断完整枚举或 N 日统计算法。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两份 W8 响应的全部 50 个股票-请求日行；27 个不同股票代码。49 个空值作为缺失观察排除，不作为反例；唯一非空值为 605018 在 2026-12-04 响应位置 [23] 的“首板”。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 49,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    }
+  ]
+}

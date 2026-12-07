@@ -718,3 +718,28 @@ async def test_async_dns_failure_retries_without_ban_or_circuit_failure(monkeypa
     assert session.calls == 2
     record_disconnect.assert_not_called()
     circuit._on_failure.assert_not_called()
+
+
+def test_peer_disconnect_log_does_not_claim_provider_ban(monkeypatch, tmp_path):
+    ban_file = tmp_path / "em_banned_state"
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(ban_file))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "em_banned.lock"))
+    monkeypatch.setattr(
+        sc_network,
+        "_EM_BANNED_CACHE",
+        {"ts": 0.0, "data": {}, "signature": None},
+    )
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    monkeypatch.setattr(sc_network, "_em_now", lambda: 1_000.0)
+
+    sc_network._mark_em_banned(
+        "push2delay.eastmoney.com",
+        reason="remote_disconnect",
+        escalate=False,
+    )
+
+    message = sc_network._biz_logger.warning.call_args.args[0]
+    assert "无 HTTP 状态的远端断连" in message
+    assert "本地保护性冷却" in message
+    assert "上游风控冷却" not in message
+    assert "IP 封禁" not in message

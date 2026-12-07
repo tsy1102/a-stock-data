@@ -3,7 +3,7 @@
   "status": "partial",
   "data_date": "2026-12-04",
   "market_phase": "closed",
-  "captured_at": "2026-12-07T00:15:43+08:00",
+  "captured_at": "2026-12-07T08:43:11+08:00",
   "capture_scope": "full_inventory",
   "resumed_sources": [],
   "resumed_interface_ids": [],
@@ -26,7 +26,7 @@
     "provider_cooldown": 3,
     "sampled": 12
   },
-  "gateway_observed_call_count": 1118,
+  "gateway_observed_call_count": 1133,
   "request_count_scope": "project gateway calls; excludes provider-internal retries and TDX adapter socket calls",
   "source_stop_reasons": {
     "cninfo": "three consecutive provider failures; source sampling stopped"

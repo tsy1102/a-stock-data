@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 280,
+      "registry_status_only_single_source": 279,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 500,
-      "verified": 2095,
-      "verified_by_empirical_addendum": 439,
+      "unverified": 499,
+      "verified": 2096,
+      "verified_by_empirical_addendum": 440,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -25783,12 +25783,12 @@
       ],
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "canonical": "limit_pattern_text",
-      "meaning": "几天几板(如\"3天2板\")",
+      "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
       "unit": "文本",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46692,6 +46692,9 @@
     ],
     "kph_market_st_limit_down_stock_count": [
       "开盘红(Levistock适配)"
+    ],
+    "limit_pattern_text": [
+      "开盘啦(kpl_w8)"
     ]
   },
   "mappings": [
@@ -336271,17 +336274,120 @@
       "identity": "开盘啦(kpl_w8)::limit_pattern_text",
       "path": "limit_pattern_text",
       "canonical": "limit_pattern_text",
-      "meaning": "几天几板(如\"3天2板\")",
+      "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
       "unit": "文本",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 limit_pattern_text 来源内语义核验"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-limit-pattern-text"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_limit_pattern_text_evidence.md",
+        "evidence_sha256": "c0678b856b1c9c3449ec275bebc504efd14af0127a07bad0a66223c63c698559",
+        "sample": {
+          "scope": "2026-11-20 与 2026-12-04 两份 W8 响应的全部 50 个股票-请求日行；27 个不同股票代码。49 个空值作为缺失观察排除，不作为反例；唯一非空值为 605018 在 2026-12-04 响应位置 [23] 的“首板”。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 49,
+          "observation_count": 50,
+          "stock_count": 27
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 limit_pattern_text 来源内语义核验",
+          "canonical": "limit_pattern_text",
+          "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
+          "unit": "文本",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-limit-pattern-text",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_limit_pattern_text_evidence.md",
+          "evidence_sha256": "c0678b856b1c9c3449ec275bebc504efd14af0127a07bad0a66223c63c698559",
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_pattern_text",
+              "meaning": "几天几板(如\"3天2板\")",
+              "unit": "文本"
+            },
+            "after": {
+              "canonical": "limit_pattern_text",
+              "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
+              "unit": "文本"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 W8 响应的全部 50 个股票-请求日行；27 个不同股票代码。49 个空值作为缺失观察排除，不作为反例；唯一非空值为 605018 在 2026-12-04 响应位置 [23] 的“首板”。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 49,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-limit-pattern-text",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_limit_pattern_text.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_limit_pattern_text_evidence.md",
+          "evidence_sha256": "c0678b856b1c9c3449ec275bebc504efd14af0127a07bad0a66223c63c698559",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "limit_pattern_text",
+            "meaning": "几天几板(如\"3天2板\")",
+            "unit": "文本"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_pattern_text",
+              "meaning": "几天几板(如\"3天2板\")",
+              "unit": "文本"
+            },
+            "after": {
+              "canonical": "limit_pattern_text",
+              "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
+              "unit": "文本"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器精确请求 apphis.longhuvip.com 的 ZhiShuStockList_W8，保留数组位置 [23] 的路径映射；该位置名来自第三方字段布局资料而非官方 API schema。两批样本共 50 个股票-请求日观察，只有 1 条非空值（605018=“首板”），无相反文本。开盘啦官网产品资料明确使用“首板/连板”及一板、二板、三板梯队概念，足以确认来源内字段角色，但不能据此推断完整枚举或 N 日统计算法。",
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 W8 响应的全部 50 个股票-请求日行；27 个不同股票代码。49 个空值作为缺失观察排除，不作为反例；唯一非空值为 605018 在 2026-12-04 响应位置 [23] 的“首板”。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 49,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

@@ -623,8 +623,16 @@ def _mark_em_banned(
         _debug_log(f"sc_network mark banned: {_e}")
     _EM_BANNED_UNTIL[scope] = until
     try:
+        if reason == "remote_disconnect":
+            signal_text = "无 HTTP 状态的远端断连，启用本地保护性冷却"
+        elif reason == "http_429":
+            signal_text = "收到 HTTP 429，启用本地限流冷却"
+        elif reason == "three_consecutive_http_403":
+            signal_text = "连续 HTTP 403，启用本地访问冷却"
+        else:
+            signal_text = "触发端点本地冷却"
         _biz_logger.warning(
-            f"EM {scope} 进入上游风控冷却：reason={reason}, level={level}, "
+            f"EM {scope} {signal_text}：reason={reason}, level={level}, "
             f"duration={max(0, until - now) / 60:.0f}m；同一冷却期不重复延长"
         )
     except Exception:

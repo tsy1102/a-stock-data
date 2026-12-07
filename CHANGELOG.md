@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.58] - 2026-12-07
+
+### KPL W8 窄语义定案与东财冷却复核
+- 依据 KPL W8 历史回包与开盘啦官方产品术语，确认 `limit_pattern_text` 表示涨停板阶段/梯队文本标签；只确认样本“首板”，不推断完整枚举或 N 日算法。主字典日常未验证路径从 380 减为 379，状态冲突仍为 4。
+- 复核今日完整采集与一次受限补采：Push2Delay、Push2His 自然等待后仍发生无状态断连；没有 403/429。保留 5 分钟本地保护、风险组与限速，不再重复请求同一来源/数据日。
+- 修正无状态远端断连日志误称“上游风控冷却”的问题，按实际错误类别记录；新增回归覆盖。重新生成 7 日和 34 日全保留期碰撞报告，均完整且无候选。
+- 详见[第 80 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round80.md)、[东财冷却复核](docs/field_verification/research/20261207_eastmoney_cooldown_scope_review.md)及[KPL W8 定案证据](docs/field_verification/adjudications/20261207_kpl_w8_limit_pattern_text_evidence.md)。
+
 ## [17.8.57] - 2026-12-07
 
 ### 全保留期碰撞轮动与东财冷却复核

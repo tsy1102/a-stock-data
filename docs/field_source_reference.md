@@ -5147,7 +5147,7 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 | [19] | net_flow_ratio | 净流占比 | % | — | |
 | [20] | period_change | 区间涨跌幅 | % | change_5d/20d | |
 | [21] | vol_ratio | 量比 | — | vol_ratio(f50/tx49) | |
-| [23] | limit_pattern_text | 几天几板(如"3天2板") | 文本 | Col[31]+Col[33] | 🆕 |
+| [23] | limit_pattern_text | 涨停板阶段/梯队文本标签（样本见“首板”；完整枚举、N 日窗口和算法未确认） | 文本 | Col[31]+Col[33]（第三方映射，非官方 schema） | 🆕 |
 | [25] | turnover_pct | 换手率% | % | turnover_pct(f168) | |
 | [28] | close_seal_amount | 收盘封单额 | 元 | zt_seal_amount(stat2[4]) | |
 | [29] | max_seal_amount | 最大封单额 | 元 | max_seal_amount(fuyao seal_map) | |
@@ -5179,7 +5179,7 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 
 **★独有维度汇总**（push2/fuyao/ZHB/TDX 均无法获取）：
 - [8] 实际换手率%：区别于普通换手率——可能按自由流通股本计算
-- [23] 几天几板文本描述（如"3天2板"，含非连续涨停信息）
+- [23] 涨停板阶段/梯队文本标签；当前仅确认样本“首板”，N 日窗口、非连续涨停统计及完整取值未确认
 - [40] 领涨次数：该股在板块内领涨的累计次数
 - [42] 机构增仓Q1金额：基金季报披露的机构增持数据
 - [50] 300万以上大单净额：大单阈值与东财不同

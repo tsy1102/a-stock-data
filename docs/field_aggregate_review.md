@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 193 个 code；聚合定义不完整 115 个 code；疑似合并文本 821 条逐源记录。
+> 聚合歧义 193 个 code；聚合定义不完整 115 个 code；疑似合并文本 822 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3736,6 +3736,7 @@
 | 开盘啦(kpl_w8) | `net_flow_ratio` | net_flow_ratio | 净流占比 = 同条 W8 记录 main_net / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。 | `verified` |
 | 开盘啦(kpl_w8) | `sell_flow_ratio` | sell_flow_ratio | 卖流占比 = −同条 W8 记录 main_sell / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。 | `verified` |
 | 开盘啦(kpl_w8) | `total_mv` | total_mv | 该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。 | `verified` |
+| 开盘啦(kpl_w8) | `turnover_pct` | turnover_pct | 该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。 | `verified` |
 | 开盘啦(kpl_w8) | `vol_ratio` | vol_ratio | 该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。 | `verified` |
 | 开盘红 | `industry_id` | industry_id | 行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码 | `verified` |
 | 开盘红 | `industry_limit_up_count` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |

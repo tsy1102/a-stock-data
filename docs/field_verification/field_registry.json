@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 272,
+      "registry_status_only_single_source": 271,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 492,
-      "verified": 2103,
-      "verified_by_empirical_addendum": 447,
+      "unverified": 491,
+      "verified": 2104,
+      "verified_by_empirical_addendum": 448,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -37859,12 +37859,13 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
         "meaning_incomplete",
+        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -46709,6 +46710,9 @@
       "开盘啦(kpl_w8)"
     ],
     "circ_mv": [
+      "开盘啦(kpl_w8)"
+    ],
+    "turnover_pct": [
       "开盘啦(kpl_w8)"
     ]
   },
@@ -338988,17 +338992,136 @@
       "identity": "开盘啦(kpl_w8)::turnover_pct",
       "path": "turnover_pct",
       "canonical": "turnover_pct",
-      "meaning": "换手率%",
+      "meaning": "该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。",
       "unit": "%",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 turnover_pct 来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-turnover-pct"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_turnover_pct_empirical_semantics.md",
+        "evidence_sha256": "7670afe8f883ca6dbe41b8de04918abde625e264f4452bced5ac7fed7085f62c",
+        "sample": {
+          "scope": "开盘啦 KPL W8 两份原始历史响应（2026-11-20、2026-12-04）共50行；请求日期和 payload.Day 一致；逐行以 TDX 日 K 同日期成交量（手×100还原为股）除以 W8 circ_mv[38]/收盘价[5]所隐含的股本，复算 W8 turnover_pct[25] 至两位小数。TDX 历史 bars 审计具有 closed_through=2026-12-04；本轮只读取既有审计文件，不发送行情请求。",
+          "comparison_count": 50,
+          "matched_count": 50,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 50,
+          "stock_count": 27,
+          "sample_trade_dates": [
+            "2026-11-20",
+            "2026-12-04"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 turnover_pct 来源内实证",
+          "canonical": "turnover_pct",
+          "meaning": "该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-turnover-pct",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_turnover_pct_empirical_semantics.md",
+          "evidence_sha256": "7670afe8f883ca6dbe41b8de04918abde625e264f4452bced5ac7fed7085f62c",
+          "metadata_change": {
+            "before": {
+              "canonical": "turnover_pct",
+              "meaning": "换手率%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "turnover_pct",
+              "meaning": "该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "开盘啦 KPL W8 两份原始历史响应（2026-11-20、2026-12-04）共50行；请求日期和 payload.Day 一致；逐行以 TDX 日 K 同日期成交量（手×100还原为股）除以 W8 circ_mv[38]/收盘价[5]所隐含的股本，复算 W8 turnover_pct[25] 至两位小数。TDX 历史 bars 审计具有 closed_through=2026-12-04；本轮只读取既有审计文件，不发送行情请求。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-turnover-pct",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_turnover_pct_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_turnover_pct_empirical_semantics.md",
+          "evidence_sha256": "7670afe8f883ca6dbe41b8de04918abde625e264f4452bced5ac7fed7085f62c",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "turnover_pct",
+            "meaning": "换手率%",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "turnover_pct",
+              "meaning": "换手率%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "turnover_pct",
+              "meaning": "该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "上交所《证券期货业统计指标》SK-II-5 给出日股本换手率 = 当日成交股数 / 流通股本 × 100%。项目保留 KPL ZhiShuStockList_W8 的原始 payload.list 数组；第三方字段布局仅用于将注册路径 turnover_pct 定位到位置[25]，不充当 KPL 官方 API schema。用同一 W8 行的 circ_mv[38] / 收盘价[5]反推其流通股本，以 TDX 历史日 K 成交量（easy_tdx 的股单位被项目适配器除以100转换为手，再乘100还原为股）复算。2026-11-20（23行）及 2026-12-04（27行）的 W8 响应 Day 均与请求日一致，50/50 行在接口两位小数精度下完全吻合，反例0；未舍入残差最大绝对值0.004963316865个百分点，低于半个0.01个百分点显示刻度。样本只支持该 KPL W8 精确路径的来源内语义，不证明 KPL 与其他提供方相同、可替代或需要跨源映射；不把 real_turnover_rate 合并进本结论。",
+          "sample": {
+            "scope": "开盘啦 KPL W8 两份原始历史响应（2026-11-20、2026-12-04）共50行；请求日期和 payload.Day 一致；逐行以 TDX 日 K 同日期成交量（手×100还原为股）除以 W8 circ_mv[38]/收盘价[5]所隐含的股本，复算 W8 turnover_pct[25] 至两位小数。TDX 历史 bars 审计具有 closed_through=2026-12-04；本轮只读取既有审计文件，不发送行情请求。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

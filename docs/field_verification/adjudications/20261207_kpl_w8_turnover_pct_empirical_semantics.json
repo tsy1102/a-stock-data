@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_turnover_pct_empirical_semantics.md",
+  "evidence_sha256": "7670afe8f883ca6dbe41b8de04918abde625e264f4452bced5ac7fed7085f62c",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-turnover-pct",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "turnover_pct"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "turnover_pct",
+        "meaning": "换手率%",
+        "unit": "%"
+      },
+      "canonical": "turnover_pct",
+      "meaning": "该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。",
+      "unit": "%",
+      "section": "2026-12-07 KPL W8 turnover_pct 来源内实证",
+      "rationale": "上交所《证券期货业统计指标》SK-II-5 给出日股本换手率 = 当日成交股数 / 流通股本 × 100%。项目保留 KPL ZhiShuStockList_W8 的原始 payload.list 数组；第三方字段布局仅用于将注册路径 turnover_pct 定位到位置[25]，不充当 KPL 官方 API schema。用同一 W8 行的 circ_mv[38] / 收盘价[5]反推其流通股本，以 TDX 历史日 K 成交量（easy_tdx 的股单位被项目适配器除以100转换为手，再乘100还原为股）复算。2026-11-20（23行）及 2026-12-04（27行）的 W8 响应 Day 均与请求日一致，50/50 行在接口两位小数精度下完全吻合，反例0；未舍入残差最大绝对值0.004963316865个百分点，低于半个0.01个百分点显示刻度。样本只支持该 KPL W8 精确路径的来源内语义，不证明 KPL 与其他提供方相同、可替代或需要跨源映射；不把 real_turnover_rate 合并进本结论。",
+      "sample": {
+        "scope": "开盘啦 KPL W8 两份原始历史响应（2026-11-20、2026-12-04）共50行；请求日期和 payload.Day 一致；逐行以 TDX 日 K 同日期成交量（手×100还原为股）除以 W8 circ_mv[38]/收盘价[5]所隐含的股本，复算 W8 turnover_pct[25] 至两位小数。TDX 历史 bars 审计具有 closed_through=2026-12-04；本轮只读取既有审计文件，不发送行情请求。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27,
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      }
+    }
+  ]
+}

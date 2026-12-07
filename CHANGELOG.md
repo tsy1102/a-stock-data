@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.66] - 2026-12-07
+
+### KPL W8 股本换手率定案
+- 依据上交所股本换手率定义和两个历史 W8 数据日的 TDX 收盘日 K 线，确认 `开盘啦(kpl_w8)::turnover_pct` 按 W8 `circ_mv` 所隐含流通股本计算；50/50 条记录按两位小数吻合，未舍入最大残差 0.004963316865 个百分点。
+- `real_turnover_rate` 继续独立待核；未建立跨来源映射。日常未验证路径从 372 降至 371，KPL W8 从 11 降至 10，状态冲突仍为 4。
+- 本轮只读取已有证据，没有运行采集或行情接口请求；TDX 历史 bar 文件有 `closed_through=2026-12-04`，其既有生成时间为 12:47，已在裁决中单独披露，不作为盘中行情样本。
+- 详见[第 88 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round88.md)、[来源内裁决](docs/field_verification/adjudications/20261207_kpl_w8_turnover_pct_empirical_semantics.md)和[逐值审计](docs/field_verification/research/20261207_kpl_w8_turnover_pct_audit.csv)。
+
 ## [17.8.65] - 2026-12-07
 
 ### KPL W8 实际流通市值定案

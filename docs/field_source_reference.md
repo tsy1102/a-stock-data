@@ -5148,7 +5148,7 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 | [20] | period_change | 区间涨跌幅 | % | change_5d/20d | |
 | [21] | vol_ratio | 量比 | — | vol_ratio(f50/tx49) | |
 | [23] | limit_pattern_text | 涨停板阶段/梯队文本标签（样本见“首板”；完整枚举、N 日窗口和算法未确认） | 文本 | Col[31]+Col[33]（第三方映射，非官方 schema） | 🆕 |
-| [25] | turnover_pct | 换手率% | % | turnover_pct(f168) | |
+| [25] | turnover_pct | 换手率% | % | W8 来源内已验证（第 88 轮）；旧 f168 关联仅作异源线索，未登记跨来源映射 | |
 | [28] | close_seal_amount | 收盘封单额 | 元 | zt_seal_amount(stat2[4]) | |
 | [29] | max_seal_amount | 最大封单额 | 元 | max_seal_amount(fuyao seal_map) | |
 | [33] | amplitude | 振幅% | % | amplitude(f171/tx43) | |

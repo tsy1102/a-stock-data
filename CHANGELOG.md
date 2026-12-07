@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.65] - 2026-12-07
+
+### KPL W8 实际流通市值定案
+- 依据日发精机两日的发行人股本披露与 W8 留存样本，确认 `开盘啦(kpl_w8)::actual_float_mv` 为来源自身口径的实际流通市值，单位元；两条独立复算均吻合到 1 元以内。
+- 五洲新春样本发现 W8 隐含股数可能纳入一致行动基金，故不将其精确筛选规则等同于中证自由流通量口径；股东资格和刷新时点保留未决，不新增映射。
+- 日常未验证路径由 373 降至 372，KPL W8 未验证路径由 12 降至 11，状态冲突仍为 4。没有运行行情采集或盘中探测。
+- 详见[第 87 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round87.md)和[KPL W8 裁决](docs/field_verification/adjudications/20261207_kpl_w8_actual_float_mv_empirical_semantics.md)。
+
 ## [17.8.64] - 2026-12-07
 
 ### KPL W8 流通市值定案与采集时段复核

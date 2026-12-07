@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_actual_float_mv_empirical_semantics.md",
+  "evidence_sha256": "460a7720349c49521402a26fc08485cff6803e1fa95d7472337e59a185b6e435",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-actual-float-mv",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "actual_float_mv"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "actual_float_mv",
+        "meaning": "实际流通市值",
+        "unit": "元"
+      },
+      "canonical": "actual_float_mv",
+      "meaning": "开盘啦 W8 按其自身口径统计的实际流通市值，单位元；历史样本支持其由收盘价乘以该来源纳入的实际流通股数形成。股东纳入/排除规则及股本更新时点未确认，不等同于已验证的交易所指数自由流通量口径。",
+      "unit": "元",
+      "section": "2026-12-07 KPL W8 actual_float_mv 来源内实证定案",
+      "rationale": "仅针对开盘啦(kpl_w8)原始data.list位置[10]。两个历史W8数据日的请求Date与响应Day一致。日发精机发行人披露的无限售股705,323,171股，扣除控股股东167,479,598股及实际控制人吴捷的无限售股10,935,000股，得到526,908,573股；2026-11-20收盘价6.16元和2026-12-04收盘价6.53元分别乘该股数为3,245,756,809.68元和3,440,712,981.69元，W8分别返回3,245,756,810元和3,440,712,982元，两条独立官方股数比较均吻合，差值+0.32元、+0.31元。五洲新春两条样本显示W8隐含股数254,858,409，与该来源自定义实际流通基数相符，但公司披露的4,820,000股一致行动基金若按中证自由流通量规则排除会产生明确差值，故不把这两条计作独立官方公式命中，也不声称KPL采用中证规则。只确认来源内宽口径字段语义和单位，具体股东筛选、更新时点和尾数算法保留未决；不建立跨路径映射。",
+      "sample": {
+        "scope": "正式比较仅计日发精机2026-11-20与2026-12-04两条：W8位置[10]分别与同条位置[5]收盘价乘以发行人披露并按控股/实际控制人持股扣减后的无限售股数对照，2/2吻合。另记录五洲新春同两数据日的2条边界观察，隐含基数稳定但4,820,000股一致行动基金是否纳入未决，不计入正式比较数。所有请求日期与W8响应Day一致，完整4行见审计CSV。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 5,
+        "observation_count": 4,
+        "stock_count": 2,
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      }
+    }
+  ]
+}

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.62] - 2026-12-07
+
+### KPL W8 总市值定案与盘中请求边界
+- 依据交易所总市值口径、发行人股本公告及 2026-12-04 留存样本，将 `开盘啦(kpl_w8)::total_mv` 定案为收盘价乘以已发行总股本，单位元；仅确认该来源路径，未新增映射。整数尾数和盘中算法保持未确认。
+- 日常未验证路径由 376 降至 375，KPL W8 未验证路径由 15 降至 14，状态冲突仍为 4。
+- 收盘碰撞期间禁止盘中补采、健康探测、接口试探和重试；仅用户另行授权时允许独立诊断，并须与收盘样本隔离。
+- 详见[第 84 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round84.md)、[KPL W8 `total_mv` 裁决](docs/field_verification/adjudications/20261207_kpl_w8_total_mv_empirical_semantics.md)和[逐值审计](docs/field_verification/research/20261207_kpl_w8_total_mv_audit.csv)。
+
 ## [17.8.61] - 2026-12-07
 
 ### KPL W8 量比定案与东财冷却复核

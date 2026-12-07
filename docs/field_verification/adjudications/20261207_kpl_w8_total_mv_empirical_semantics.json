@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_total_mv_empirical_semantics.md",
+  "evidence_sha256": "9d57c183aaec7adba7772f04ea86a421907b3dda33cd86d858eb4870810096c9",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-total-mv",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "total_mv"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "total_mv",
+        "meaning": "总市值",
+        "unit": "元"
+      },
+      "canonical": "total_mv",
+      "meaning": "该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。",
+      "unit": "元",
+      "section": "2026-12-07 KPL W8 total_mv 来源内实证定案",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 将 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list 原样留档。第三方 W8 布局仅提供位置[37]“总市值(元)”的线索，不作为官方 API schema。上交所与深交所官方资料均定义总市值为市价乘以已发行/总股本，流通市值则使用流通股本。2026-12-04 留存 W8 Type=0 响应的 300124 行中，价格[5]为55.05元，与同日 TDX 收盘锚吻合；巨潮资讯网 2026-12-02 发行人公告披露现有总股本 2,712,428,883 股。官方公式复算为149,319,210,009.15元，原始位置[37]为149,319,210,009元，差-0.15元。该唯一日期对齐的正式比较精确支持总市值语义，且位置[38]流通市值值不同。002708的数值与三季报股本吻合，但股本日期未对齐，不计入合格样本；300124的2026-11-20样本因股本发生变更而无法确认当日股本，排除。只定案精确KPL W8路径，不新建映射；整数尾数规则及盘中算法未确认。",
+      "sample": {
+        "scope": "唯一合格样本为2026-12-04 W8历史响应中的300124：对齐请求日、响应Day、TDX收盘价与发行人最新官方总股本，比较位置[37]和官方总市值公式。另记录1条股本日期未对齐的支持线索和1条股本日期有歧义的排除记录，均不计入比较数。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 1,
+        "excluded_count": 2,
+        "observation_count": 1,
+        "stock_count": 1,
+        "sample_trade_dates": [
+          "2026-12-04"
+        ]
+      }
+    }
+  ]
+}

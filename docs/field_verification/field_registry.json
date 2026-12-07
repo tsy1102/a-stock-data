@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 276,
+      "registry_status_only_single_source": 275,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 496,
-      "verified": 2099,
-      "verified_by_empirical_addendum": 443,
+      "unverified": 495,
+      "verified": 2100,
+      "verified_by_empirical_addendum": 444,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -37414,12 +37414,13 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
         "meaning_incomplete",
+        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -46699,6 +46700,9 @@
       "开盘啦(kpl_w8)"
     ],
     "vol_ratio": [
+      "开盘啦(kpl_w8)"
+    ],
+    "total_mv": [
       "开盘啦(kpl_w8)"
     ]
   },
@@ -338485,17 +338489,132 @@
       "identity": "开盘啦(kpl_w8)::total_mv",
       "path": "total_mv",
       "canonical": "total_mv",
-      "meaning": "总市值",
+      "meaning": "该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 total_mv 来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-total-mv"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_total_mv_empirical_semantics.md",
+        "evidence_sha256": "9d57c183aaec7adba7772f04ea86a421907b3dda33cd86d858eb4870810096c9",
+        "sample": {
+          "scope": "唯一合格样本为2026-12-04 W8历史响应中的300124：对齐请求日、响应Day、TDX收盘价与发行人最新官方总股本，比较位置[37]和官方总市值公式。另记录1条股本日期未对齐的支持线索和1条股本日期有歧义的排除记录，均不计入比较数。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 1,
+          "excluded_count": 2,
+          "observation_count": 1,
+          "stock_count": 1,
+          "sample_trade_dates": [
+            "2026-12-04"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-12-04"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 total_mv 来源内实证定案",
+          "canonical": "total_mv",
+          "meaning": "该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-total-mv",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_total_mv_empirical_semantics.md",
+          "evidence_sha256": "9d57c183aaec7adba7772f04ea86a421907b3dda33cd86d858eb4870810096c9",
+          "metadata_change": {
+            "before": {
+              "canonical": "total_mv",
+              "meaning": "总市值",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "total_mv",
+              "meaning": "该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "唯一合格样本为2026-12-04 W8历史响应中的300124：对齐请求日、响应Day、TDX收盘价与发行人最新官方总股本，比较位置[37]和官方总市值公式。另记录1条股本日期未对齐的支持线索和1条股本日期有歧义的排除记录，均不计入比较数。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 2,
+            "observation_count": 1,
+            "stock_count": 1,
+            "sample_trade_dates": [
+              "2026-12-04"
+            ]
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-total-mv",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_total_mv_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_total_mv_empirical_semantics.md",
+          "evidence_sha256": "9d57c183aaec7adba7772f04ea86a421907b3dda33cd86d858eb4870810096c9",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "total_mv",
+            "meaning": "总市值",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "total_mv",
+              "meaning": "总市值",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "total_mv",
+              "meaning": "该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器 kpl_get_stock_list_w8() 将 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list 原样留档。第三方 W8 布局仅提供位置[37]“总市值(元)”的线索，不作为官方 API schema。上交所与深交所官方资料均定义总市值为市价乘以已发行/总股本，流通市值则使用流通股本。2026-12-04 留存 W8 Type=0 响应的 300124 行中，价格[5]为55.05元，与同日 TDX 收盘锚吻合；巨潮资讯网 2026-12-02 发行人公告披露现有总股本 2,712,428,883 股。官方公式复算为149,319,210,009.15元，原始位置[37]为149,319,210,009元，差-0.15元。该唯一日期对齐的正式比较精确支持总市值语义，且位置[38]流通市值值不同。002708的数值与三季报股本吻合，但股本日期未对齐，不计入合格样本；300124的2026-11-20样本因股本发生变更而无法确认当日股本，排除。只定案精确KPL W8路径，不新建映射；整数尾数规则及盘中算法未确认。",
+          "sample": {
+            "scope": "唯一合格样本为2026-12-04 W8历史响应中的300124：对齐请求日、响应Day、TDX收盘价与发行人最新官方总股本，比较位置[37]和官方总市值公式。另记录1条股本日期未对齐的支持线索和1条股本日期有歧义的排除记录，均不计入比较数。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 2,
+            "observation_count": 1,
+            "stock_count": 1,
+            "sample_trade_dates": [
+              "2026-12-04"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

@@ -1,0 +1,4 @@
+data_date,captured_at_local,stock_code,stock_name,w8_price,tdx_close,shares,shares_basis_date,total_mv_index_37,calculated_total_mv,residual_cny,qualification,notes
+2026-12-04,2026-12-05T22:55:20+08:00,300124,汇川技术,55.05,55.05,2712428883,2026-12-02 official notice,149319210009,149319210009.15,-0.15,qualified,Official market-value formula and issuer share count align; raw integer yuan; rounding mode unresolved
+2026-12-04,2026-12-05T22:55:20+08:00,002708,光洋股份,27.06,27.06,562097967,2026-09-30 Q3 report,15210370987,15210370987.02,-0.02,supporting_only,Official share count is not aligned to 2026-12-04; not counted as qualified
+2026-11-20,2026-12-05T09:39:51+08:00,300124,汇川技术,52.66,52.66,2711067851,2026-10-26 board notice,142764833034,142764833034.66,-0.66,excluded,Issuer later reported share-count increase before 2026-12-02; exact share count on 2026-11-20 not verified

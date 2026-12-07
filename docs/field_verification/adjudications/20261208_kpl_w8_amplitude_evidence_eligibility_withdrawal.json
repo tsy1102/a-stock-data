@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_evidence_eligibility_withdrawal",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-08",
+  "evidence_file": "docs/field_verification/adjudications/20261208_kpl_w8_amplitude_evidence_eligibility_withdrawal.md",
+  "evidence_sha256": "819ade3b6c192fd53cf82edc14eb870a2100839461fa71959fa068c82fced46c",
+  "matrix_projection_removals": [
+    {
+      "canonical": "amplitude",
+      "source": "开盘啦(kpl_w8)"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "20261208-kpl-w8-amplitude-evidence-withdrawal",
+      "action": "withdraw_empirical_source_semantics_evidence",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "amplitude"
+      },
+      "supersedes_adjudication": "20261207-kpl-w8-amplitude",
+      "previous": {
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "amplitude",
+        "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
+        "unit": "%"
+      },
+      "restored": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "amplitude",
+        "meaning": "振幅%",
+        "unit": "%"
+      },
+      "rationale": "The adjudication depended on TDX daily bars acquired at 2026-12-07 11:45:25 during trading hours. All 27 corresponding DC20261204_<code>_40_v3.pkl cache files were written between 11:43:44 and 11:45:29, as documented with per-file SHA-256 in the evidence record. closed_through=2026-12-04 limits bar dates but does not establish after-close acquisition. This withdraws evidence eligibility, not the formula hypothesis."
+    }
+  ]
+}

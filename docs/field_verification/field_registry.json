@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 181,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 368,
+      "disproved": 369,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -21,7 +21,7 @@
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 109,
       "official_contract": 31,
-      "project_derived_capture_output": 33,
+      "project_derived_capture_output": 34,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
       "registry_status_only_single_source": 266,
@@ -32,8 +32,8 @@
       "status_missing": 1,
       "unresolved": 6,
       "unverified": 477,
-      "verified": 2104,
-      "verified_by_empirical_addendum": 446,
+      "verified": 2103,
+      "verified_by_empirical_addendum": 445,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 763
@@ -7133,7 +7133,7 @@
         "市场源(market_sources)": "unverified",
         "开盘啦(kpl)": "unverified",
         "开盘啦(kpl_limit_up_detail)": "verified",
-        "开盘啦(kpl_w8)": "verified"
+        "开盘啦(kpl_w8)": "unverified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -40922,8 +40922,7 @@
     ],
     "amplitude": [
       "FTShare REST",
-      "开盘啦(kpl_limit_up_detail)",
-      "开盘啦(kpl_w8)"
+      "开盘啦(kpl_limit_up_detail)"
     ],
     "amplitude_pct": [
       "AxData",
@@ -336768,74 +336767,16 @@
       "identity": "开盘啦(kpl_w8)::amplitude",
       "path": "amplitude",
       "canonical": "amplitude",
-      "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
+      "meaning": "振幅%",
       "unit": "%",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
-        "2026-12-07 KPL W8 amplitude 来源内实证定案"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
-      "status_evidence": {
-        "values": [
-          "verified"
-        ],
-        "adjudication_ids": [
-          "20261207-kpl-w8-amplitude"
-        ],
-        "evidence_basis": "empirical_source_field_semantics",
-        "evidence_level": "E3",
-        "evidence_file": "adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md",
-        "evidence_sha256": "8796a34c97696f4ee5d1a188acae6c1ee36abbbb3dadaae0cf90870ec097043d",
-        "sample": {
-          "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应的全部 50 行，按股票代码与数据日分别匹配项目 TDX 日 K；比较 W8 amplitude[33] 与 (High-Low)/前一有效交易日 Close×100%，并与 (High-Low)/Low×100% 作为竞争公式对照。",
-          "comparison_count": 50,
-          "matched_count": 50,
-          "counterexample_count": 0,
-          "official_report_count": 0,
-          "excluded_count": 0,
-          "observation_count": 50,
-          "stock_count": 27
-        }
-      },
-      "reference_evidence": [
-        {
-          "section": "2026-12-07 KPL W8 amplitude 来源内实证定案",
-          "canonical": "amplitude",
-          "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
-          "unit": "%",
-          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
-          "status": "verified",
-          "adjudication_id": "20261207-kpl-w8-amplitude",
-          "evidence_basis": "empirical_source_field_semantics",
-          "evidence_level": "E3",
-          "evidence_file": "adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md",
-          "evidence_sha256": "8796a34c97696f4ee5d1a188acae6c1ee36abbbb3dadaae0cf90870ec097043d",
-          "metadata_change": {
-            "before": {
-              "canonical": "amplitude",
-              "meaning": "振幅%",
-              "unit": "%"
-            },
-            "after": {
-              "canonical": "amplitude",
-              "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
-              "unit": "%"
-            }
-          },
-          "sample": {
-            "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应的全部 50 行，按股票代码与数据日分别匹配项目 TDX 日 K；比较 W8 amplitude[33] 与 (High-Low)/前一有效交易日 Close×100%，并与 (High-Low)/Low×100% 作为竞争公式对照。",
-            "comparison_count": 50,
-            "matched_count": 50,
-            "counterexample_count": 0,
-            "official_report_count": 0,
-            "excluded_count": 0,
-            "observation_count": 50,
-            "stock_count": 27
-          }
-        }
-      ],
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "status_evidence": {},
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -336938,6 +336879,27 @@
             "excluded_count": 0,
             "observation_count": 50,
             "stock_count": 27
+          }
+        },
+        {
+          "id": "20261208-kpl-w8-amplitude-evidence-withdrawal",
+          "action": "withdraw_empirical_source_semantics_evidence",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_kpl_w8_amplitude_evidence_eligibility_withdrawal.json",
+          "evidence_file": "adjudications/20261208_kpl_w8_amplitude_evidence_eligibility_withdrawal.md",
+          "evidence_sha256": "819ade3b6c192fd53cf82edc14eb870a2100839461fa71959fa068c82fced46c",
+          "supersedes_adjudication": "20261207-kpl-w8-amplitude",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "restored_status": "unverified",
+          "restored_status_resolution": "registry_status_only_single_source",
+          "reason": "The adjudication depended on TDX daily bars acquired at 2026-12-07 11:45:25 during trading hours. All 27 corresponding DC20261204_<code>_40_v3.pkl cache files were written between 11:43:44 and 11:45:29, as documented with per-file SHA-256 in the evidence record. closed_through=2026-12-04 limits bar dates but does not establish after-close acquisition. This withdraws evidence eligibility, not the formula hypothesis.",
+          "restored_metadata": {
+            "canonical": "amplitude",
+            "meaning": "振幅%",
+            "unit": "%"
           }
         }
       ],

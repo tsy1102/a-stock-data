@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 271,
+      "registry_status_only_single_source": 270,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 491,
-      "verified": 2104,
-      "verified_by_empirical_addendum": 448,
+      "unverified": 490,
+      "verified": 2105,
+      "verified_by_empirical_addendum": 449,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -32024,12 +32024,12 @@
       ],
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "canonical": "real_turnover_rate",
-      "meaning": "★实际换手率%",
+      "meaning": "按开盘啦 W8 自身实际流通股本口径计算的日股本换手率，即当日成交股数与该来源实际流通股本的比率。该来源的股东筛选及股本快照更新规则未确认。",
       "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46713,6 +46713,9 @@
       "开盘啦(kpl_w8)"
     ],
     "turnover_pct": [
+      "开盘啦(kpl_w8)"
+    ],
+    "real_turnover_rate": [
       "开盘啦(kpl_w8)"
     ]
   },
@@ -338702,17 +338705,181 @@
       "identity": "开盘啦(kpl_w8)::real_turnover_rate",
       "path": "real_turnover_rate",
       "canonical": "real_turnover_rate",
-      "meaning": "★实际换手率%",
+      "meaning": "按开盘啦 W8 自身实际流通股本口径计算的日股本换手率，即当日成交股数与该来源实际流通股本的比率。该来源的股东筛选及股本快照更新规则未确认。",
       "unit": "%",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 real_turnover_rate 来源内实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-real-turnover-rate"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_real_turnover_rate_empirical_semantics.md",
+        "evidence_sha256": "9788d5ab9d7635fa2946980f86d5f9c52bf76bfcb7ef9b37be086ae4545b0f13",
+        "sample": {
+          "scope": "2026-11-20和2026-12-04两份留存W8原始响应共50行、27只股票；用同日TDX历史收盘日K复算。49行进入精确误差比较且49/49命中；605018于2026-12-04的1行保留为近似层，不计精确命中或反例，并以excluded_count=1标示。",
+          "comparison_count": 49,
+          "matched_count": 49,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 1,
+          "observation_count": 50,
+          "stock_count": 27,
+          "sample_trade_dates": [
+            "2026-11-20",
+            "2026-12-04"
+          ],
+          "near_match_count": 1,
+          "near_match_rule": "严格层阈值为绝对差≤0.005个百分点；近似层记录>0.005且≤0.01个百分点的差值，不可计为精确命中。",
+          "near_match": {
+            "data_date": "2026-12-04",
+            "stock_code": "605018",
+            "observed_pct": "30.48",
+            "calculated_pct": "30.48532888674527954958548980",
+            "absolute_residual_pp": "0.00532888674527954958548980",
+            "amount_mv_alternative_matches": false
+          },
+          "strict_match_count": 49,
+          "rate_ratio_interval_match_count": 50,
+          "amount_over_actual_float_mv_half_step_match_count": 1,
+          "tdx_closed_through": "2026-12-04",
+          "tdx_audit_captured_at_local": "2026-12-07T12:47:02+08:00"
+        },
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 real_turnover_rate 来源内实证",
+          "canonical": "real_turnover_rate",
+          "meaning": "按开盘啦 W8 自身实际流通股本口径计算的日股本换手率，即当日成交股数与该来源实际流通股本的比率。该来源的股东筛选及股本快照更新规则未确认。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-real-turnover-rate",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_real_turnover_rate_empirical_semantics.md",
+          "evidence_sha256": "9788d5ab9d7635fa2946980f86d5f9c52bf76bfcb7ef9b37be086ae4545b0f13",
+          "metadata_change": {
+            "before": {
+              "canonical": "real_turnover_rate",
+              "meaning": "★实际换手率%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "real_turnover_rate",
+              "meaning": "按开盘啦 W8 自身实际流通股本口径计算的日股本换手率，即当日成交股数与该来源实际流通股本的比率。该来源的股东筛选及股本快照更新规则未确认。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20和2026-12-04两份留存W8原始响应共50行、27只股票；用同日TDX历史收盘日K复算。49行进入精确误差比较且49/49命中；605018于2026-12-04的1行保留为近似层，不计精确命中或反例，并以excluded_count=1标示。",
+            "comparison_count": 49,
+            "matched_count": 49,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 1,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ],
+            "near_match_count": 1,
+            "near_match_rule": "严格层阈值为绝对差≤0.005个百分点；近似层记录>0.005且≤0.01个百分点的差值，不可计为精确命中。",
+            "near_match": {
+              "data_date": "2026-12-04",
+              "stock_code": "605018",
+              "observed_pct": "30.48",
+              "calculated_pct": "30.48532888674527954958548980",
+              "absolute_residual_pp": "0.00532888674527954958548980",
+              "amount_mv_alternative_matches": false
+            },
+            "strict_match_count": 49,
+            "rate_ratio_interval_match_count": 50,
+            "amount_over_actual_float_mv_half_step_match_count": 1,
+            "tdx_closed_through": "2026-12-04",
+            "tdx_audit_captured_at_local": "2026-12-07T12:47:02+08:00"
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-real-turnover-rate",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_real_turnover_rate_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_real_turnover_rate_empirical_semantics.md",
+          "evidence_sha256": "9788d5ab9d7635fa2946980f86d5f9c52bf76bfcb7ef9b37be086ae4545b0f13",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "real_turnover_rate",
+            "meaning": "★实际换手率%",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "real_turnover_rate",
+              "meaning": "★实际换手率%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "real_turnover_rate",
+              "meaning": "按开盘啦 W8 自身实际流通股本口径计算的日股本换手率，即当日成交股数与该来源实际流通股本的比率。该来源的股东筛选及股本快照更新规则未确认。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "证监会《证券期货业统计指标标准指引（2025年修订）》SK-II-5区分股本换手率（成交量/流通股本）和市值换手率（成交金额/流通市值），并允许注明后采用自由流通股本口径。W8原始响应为无键payload.list；第三方字段表只用于定位[8]、[10]、[25]，不作为KPL官方API schema。用TDX历史日K成交量（easy_tdx股单位经项目适配器转为手，再乘100还原为股）除以W8 actual_float_mv[10]/close[5]所隐含的实际流通股数，49/50行误差不超过0.005个百分点；605018长华集团2026-12-04一行差0.005328886745个百分点，超半显示步长仅0.000328886745个百分点，保留为单独近似证据，未计作精确命中或语义反例。另以W8已验证的[25] turnover_pct和市值比值作两位小数区间一致性核验为50/50；成交金额/actual_float_mv的市值换手率替代公式仅1/50落入半显示步长。日发精机002520的发行人股本及控股股东/实际控制人持股证据锚定的526908573股，在两个数据日均支持[8]含义。结论只适用于该W8精确路径，不确认其精确股东筛选算法，不创建跨来源或跨路径映射。",
+          "sample": {
+            "scope": "2026-11-20和2026-12-04两份留存W8原始响应共50行、27只股票；用同日TDX历史收盘日K复算。49行进入精确误差比较且49/49命中；605018于2026-12-04的1行保留为近似层，不计精确命中或反例，并以excluded_count=1标示。",
+            "comparison_count": 49,
+            "matched_count": 49,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 1,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ],
+            "near_match_count": 1,
+            "near_match_rule": "严格层阈值为绝对差≤0.005个百分点；近似层记录>0.005且≤0.01个百分点的差值，不可计为精确命中。",
+            "near_match": {
+              "data_date": "2026-12-04",
+              "stock_code": "605018",
+              "observed_pct": "30.48",
+              "calculated_pct": "30.48532888674527954958548980",
+              "absolute_residual_pp": "0.00532888674527954958548980",
+              "amount_mv_alternative_matches": false
+            },
+            "strict_match_count": 49,
+            "rate_ratio_interval_match_count": 50,
+            "amount_over_actual_float_mv_half_step_match_count": 1,
+            "tdx_closed_through": "2026-12-04",
+            "tdx_audit_captured_at_local": "2026-12-07T12:47:02+08:00"
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

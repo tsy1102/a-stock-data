@@ -5137,7 +5137,7 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 | [5] | price | 现价 | 元 | price(f43/tx3) | |
 | [6] | change_pct | 涨跌幅% | % | change_pct(f170/tx32) | |
 | [7] | amount | 成交额 | 元 | amount_wan(f48/tx37) | |
-| [8] | real_turnover_rate | ★实际换手率% | % | — | 🆕 |
+| [8] | real_turnover_rate | ★实际换手率%（W8 自身实际流通股本口径） | % | 来源内已验证（第 89 轮）；股东筛选与股本更新规则未确认 | 🆕 |
 | [9] | speed | 涨速 | — | speed(tx80) | |
 | [10] | actual_float_mv | 实际流通市值 | 元 | circ_mv(f117) | |
 | [11] | main_buy | 主力买入额 | 元 | fund_buy(f138) | |

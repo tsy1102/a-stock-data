@@ -21405,27 +21405,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "get_industry_reports",
-      "source": "reports",
-      "sources": [
-        "reports"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "reports": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "get_market_data.Date",
       "source": "TDX(双命名源)",
       "sources": [
@@ -21442,27 +21421,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "get_reports",
-      "source": "reports",
-      "sources": [
-        "reports"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "reports": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "get_scjy_value.<SCxx>[].Date",
@@ -165895,19 +165853,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-08 reports method token path adjudication",
+      "sections": [
+        "2026-12-08 reports method token path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-method-path-20261208:reports::get_industry_reports",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -165923,6 +165884,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "get_industry_reports",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-method-path-20261208:reports::get_industry_reports",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_reports_method_path_tokens.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_reports_method_path_tokens.md",
+          "docs/field_verification/adjudications/20261208_reports_method_path_tokens.json",
+          "docs/field_verification/research/20261208_reports_method_path_audit.json",
+          "docs/field_verification/research/20261208_reports_method_path_manifest.csv",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py",
+          "stock_common/sc_datasource/_industry.py",
+          "docs/field_source_reference.md"
+        ],
+        "reason": "源码表明这是 qType=1 的适配器方法名；当前 reports 采集器不调用它，qType=0 保留期 raw 树扫描亦未见同名对象键或精确字符串值。此裁决不定义未来 qType=1 响应字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {
@@ -165933,19 +165943,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-08 reports method token path adjudication",
+      "sections": [
+        "2026-12-08 reports method token path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-method-path-20261208:reports::get_reports",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -165961,6 +165974,55 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "get_reports",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-method-path-20261208:reports::get_reports",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_reports_method_path_tokens.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_reports_method_path_tokens.md",
+          "docs/field_verification/adjudications/20261208_reports_method_path_tokens.json",
+          "docs/field_verification/research/20261208_reports_method_path_audit.json",
+          "docs/field_verification/research/20261208_reports_method_path_manifest.csv",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py",
+          "stock_common/sc_datasource/_industry.py",
+          "docs/field_source_reference.md"
+        ],
+        "reason": "源码表明这是 qType=0 的适配器方法；采集器把其返回记录放在 stocks.<code>，保留期内完整 raw 树扫描未见同名对象键或精确字符串值。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.74] - 2026-12-08
+
+### 剔除研报方法名误登记的字段路径
+- 对保留期内 30 个成功 `reports` 归档、12,001 条研报记录做完整对象树扫描；`get_reports` 与 `get_industry_reports` 均未作为字段键或精确字符串值出现。源码确认二者是适配器方法名，不是本采集结果的字段路径。
+- 保留注册表中的原身份快照和裁决证据，将两条误登记路径标记为 `disproved / not_field_schema_token`；日常未知字段从 364 条降至 362 条。适配器方法、qType=1 未来接入和其他 `reports` 字段均不受此裁决影响。
+- 详见[第 96 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round96.md)与[路径审计](docs/field_verification/adjudications/20261208_reports_method_path_tokens.md)。本轮无采集、补采或动态接口请求。
+
 ## [17.8.73] - 2026-12-08
 
 ### 撤回时点溯源不足的 KPL W8 定案

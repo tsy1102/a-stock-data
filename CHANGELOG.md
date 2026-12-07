@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.76] - 2026-12-08
+
+### 排除误登记的研报证券代码格式
+- 对保留期内 30 个完整成功批次、12,001 条研报记录扫描 `reports::SH600519`：完整响应树中该字符串对象键与精确字符串值均为 0；`600519` 出现在 `stocks` 容器键及记录的 `stockCode` 值位置。
+- 项目保存的接口说明指出 reportapi 的 `code` 请求参数使用纯六位代码；采集器将股票池代码作为参数传入，再把响应行直接放入 `stocks.<code>`。将精确路径标记为 `disproved / not_field_schema_token`，保留状态快照，日常未知字段从 361 条降至 360 条。
+- 仅作归档结构路径判断，重复 raw 不视为独立证据；没有补采、盘中探测或动态请求，也不推断来源数据日。详见[第 98 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round98.md)与[路径裁决](docs/field_verification/adjudications/20261208_reports_stock_code_nonfield_path.md)。
+
 ## [17.8.75] - 2026-12-08
 
 ### 排除研报路径中的标量枚举值

@@ -1,0 +1,74 @@
+{
+  "audit_date": "2026-12-08",
+  "retention_floor": "2026-10-15",
+  "source": "reports",
+  "action": "disprove_non_field_schema_tokens",
+  "qualified_batches": 30,
+  "records_scanned": 12001,
+  "unique_raw_hashes": 22,
+  "exact_key_hits": {
+    "SH600519": 0
+  },
+  "exact_string_value_hits": {
+    "SH600519": 0
+  },
+  "stock_code_context": {
+    "root_stock_key_path": "$.stocks.600519",
+    "root_stock_key_hits": 30,
+    "record_stockCode_path": "$.stocks.*[].stockCode",
+    "exact_600519_value_hits": 1350
+  },
+  "evidence_files": [
+    "docs/field_verification/adjudications/20261208_reports_stock_code_nonfield_path.md",
+    "docs/field_verification/adjudications/20261208_reports_stock_code_nonfield_path.json",
+    "docs/field_verification/research/20261208_reports_stock_code_path_audit.json",
+    "docs/field_verification/research/20261208_reports_stock_code_path_manifest.csv",
+    "docs/field_verification/research/20261208_unknown_field_rotation_round98.md",
+    "docs/field_source_reference.md",
+    "scripts/capture_context_collectors.py",
+    "stock_common/sc_datasource/_financials.py",
+    "scripts/capture_retention.py"
+  ],
+  "scope_note": "仅排除精确来源路径 reports::SH600519；不把错误查询格式视为字段，不修改 API 或历史原文。",
+  "decisions": [
+    {
+      "source": "reports",
+      "code_path": "SH600519",
+      "identity": "reports::SH600519",
+      "previous": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "SH600519",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "adjudication_evidence_id": "reports-stock-code-path-20261208:reports::SH600519",
+      "reason": "`reports::SH600519` 在 30 个来源成功且 20/20 覆盖的保留期完整 raw 树中没有对象键或精确字符串值命中。项目保存的东财 reportapi 接口说明记录：code 入参使用纯六位证券代码，SH600519 会静默空返回；项目采集器将股票池中的六位代码传给 get_reports(code)，后者只把该代码放进请求参数，并把响应记录直接放在 stocks.<code>。归档中 600519 以股票容器键及记录 stockCode 值出现，说明 SH 前缀形式是错误/非字段身份，而非响应字段。"
+    }
+  ]
+}

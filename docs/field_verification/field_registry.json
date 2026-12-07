@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 181,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 366,
+      "disproved": 367,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -19,19 +19,19 @@
       "manual_semantic_retraction": 4,
       "matched": 683,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 108,
+      "not_field_schema_token": 109,
       "official_contract": 31,
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 270,
+      "registry_status_only_single_source": 269,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 180,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 481,
+      "unverified": 480,
       "verified": 2102,
       "verified_by_empirical_addendum": 446,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -3528,27 +3528,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "SH600519",
-      "source": "reports",
-      "sources": [
-        "reports"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "reports": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "ST",
@@ -162441,19 +162420,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-08 reports stock-code token path adjudication",
+      "sections": [
+        "2026-12-08 reports stock-code token path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-stock-code-path-20261208:reports::SH600519",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -162469,6 +162451,56 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "SH600519",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-stock-code-path-20261208:reports::SH600519",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_reports_stock_code_nonfield_path.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_reports_stock_code_nonfield_path.md",
+          "docs/field_verification/adjudications/20261208_reports_stock_code_nonfield_path.json",
+          "docs/field_verification/research/20261208_reports_stock_code_path_audit.json",
+          "docs/field_verification/research/20261208_reports_stock_code_path_manifest.csv",
+          "docs/field_verification/research/20261208_unknown_field_rotation_round98.md",
+          "docs/field_source_reference.md",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py",
+          "scripts/capture_retention.py"
+        ],
+        "reason": "`reports::SH600519` 在 30 个来源成功且 20/20 覆盖的保留期完整 raw 树中没有对象键或精确字符串值命中。项目保存的东财 reportapi 接口说明记录：code 入参使用纯六位证券代码，SH600519 会静默空返回；项目采集器将股票池中的六位代码传给 get_reports(code)，后者只把该代码放进请求参数，并把响应记录直接放在 stocks.<code>。归档中 600519 以股票容器键及记录 stockCode 值出现，说明 SH 前缀形式是错误/非字段身份，而非响应字段。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

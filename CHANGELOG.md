@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.61] - 2026-12-07
+
+### KPL W8 量比定案与东财冷却复核
+- 对 `开盘啦(kpl_w8)::vol_ratio` 完成来源内定案：两个 W8 数据日、50 条记录均与收盘成交量除以前 5 个交易日平均成交量在 0.000005 内吻合；49/50 按五位小数相同，余下 1 条按六位小数相同。仅确认盘后口径，不推断盘中算法，不新增来源映射。
+- 复核 Eastmoney Push2、Push2Delay、Push2EX 风险组及逐请求证据：当前并非一个全东财熔断；同主机 URL 共享短暂断连保护，但没有活动冷却期间兄弟 URL 成功的证据。09:13 已运行当日盘前采集，东财部分路线失败或跳过；13:09 误发的一次盘中 Push2Delay 健康探测无 HTTP 响应，未写入采集 raw 或碰撞样本。该请求违反时段规约，之后未再请求；不据此改冷却代码。
+- 主字典日常未验证路径从 377 降至 376，KPL W8 未验证路径从 16 降至 15，状态冲突 4 条不变。
+- 详见[第 83 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round83.md)、[W8 `vol_ratio` 裁决](docs/field_verification/adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md)及[东财冷却范围复核](docs/field_verification/research/20261207_eastmoney_cooldown_scope_review.md)。
+
 ## [17.8.60] - 2026-12-07
 
 ### KPL W8 振幅公式定案

@@ -1,0 +1,4236 @@
+{
+  "captured_at_local": "2026-12-07T12:47:02+08:00",
+  "accessor": "core.tdx_client.tdx_get_security_bars",
+  "requested_count_per_code": 40,
+  "closed_through": "2026-12-04",
+  "tdx_bar_columns": [
+    "time",
+    "open",
+    "close",
+    "high",
+    "low",
+    "volume",
+    "amount"
+  ],
+  "sample_files": [
+    {
+      "path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sha256": "ca695dab9f69bb906e384b895a3143267e318d1f65aee0721ffc072f2f6bf625",
+      "captured_at_local": "2026-12-05T09:39:51+08:00",
+      "day": "2026-11-20",
+      "row_count": 23
+    },
+    {
+      "path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sha256": "b4e568cba404dd1ac515c84a586606e22b942af59f46bd6520f1d2a5c43250e5",
+      "captured_at_local": "2026-12-05T22:55:20+08:00",
+      "day": "2026-12-04",
+      "row_count": 27
+    }
+  ],
+  "requested_code_count": 27,
+  "returned_code_count": 27,
+  "failures": [],
+  "observations": [
+    {
+      "code": "002520",
+      "name": "日发精机",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.882857",
+      "w8_price": "6.16",
+      "w8_change_pct": "3.88",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "1277261.28",
+      "tdx_today_amount": "785504832.0",
+      "tdx_close": "6.16",
+      "previous_close": "5.93",
+      "tdx_change_pct": "3.878583473861720067453625600",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "2036509.6",
+        "1948114.08",
+        "1331863.2",
+        "1033581.68",
+        "883614.16"
+      ],
+      "previous5_amounts": [
+        "1503111168.0",
+        "1502670592.0",
+        "956648320.0",
+        "706626560.0",
+        "538039488.0"
+      ],
+      "mean_previous5_volume": "1446736.544",
+      "mean_previous5_amount": "1041419225.6",
+      "formula_volume_over_previous5_average": "0.8828568582836599723024622789",
+      "formula_amount_over_previous5_average": "0.7542638091278195046988001371",
+      "formula_volume_over_previous5_plus_today_average": "0.9004368587080352073753510772",
+      "w8_minus_formula": "1.417163400276975377211E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "2036509.6",
+          "amount": "1503111168.0",
+          "close": "7.7"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "1948114.08",
+          "amount": "1502670592.0",
+          "close": "7.61"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "1331863.2",
+          "amount": "956648320.0",
+          "close": "7.03"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "1033581.68",
+          "amount": "706626560.0",
+          "close": "6.59"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "883614.16",
+          "amount": "538039488.0",
+          "close": "5.93"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "1277261.28",
+          "amount": "785504832.0",
+          "close": "6.16"
+        }
+      ]
+    },
+    {
+      "code": "603667",
+      "name": "五洲新春",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.11398",
+      "w8_price": "41.6",
+      "w8_change_pct": "-3.3",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "200840.86",
+      "tdx_today_amount": "848146368.0",
+      "tdx_close": "41.6",
+      "previous_close": "43.02",
+      "tdx_change_pct": "-3.300790330079033007903300790",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "214944.06",
+        "189183.44",
+        "193235.88",
+        "156800.76",
+        "147290.62"
+      ],
+      "previous5_amounts": [
+        "1138297728.0",
+        "941310720.0",
+        "910998976.0",
+        "705883072.0",
+        "645250624.0"
+      ],
+      "mean_previous5_volume": "180290.952",
+      "mean_previous5_amount": "868348224.0",
+      "formula_volume_over_previous5_average": "1.113981915187845921408191355",
+      "formula_amount_over_previous5_average": "0.9767353056738675381916828795",
+      "formula_volume_over_previous5_plus_today_average": "1.093214141592978478858511658",
+      "w8_minus_formula": "-0.000001915187845921408191355",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "214944.06",
+          "amount": "1138297728.0",
+          "close": "51.94"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "189183.44",
+          "amount": "941310720.0",
+          "close": "49.17"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "193235.88",
+          "amount": "910998976.0",
+          "close": "45.99"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "156800.76",
+          "amount": "705883072.0",
+          "close": "44.37"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "147290.62",
+          "amount": "645250624.0",
+          "close": "43.02"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "200840.86",
+          "amount": "848146368.0",
+          "close": "41.6"
+        }
+      ]
+    },
+    {
+      "code": "301210",
+      "name": "金杨精密",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.02493",
+      "w8_price": "22.21",
+      "w8_change_pct": "-6.56",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "75223.85",
+      "tdx_today_amount": "172973312.0",
+      "tdx_close": "22.21",
+      "previous_close": "23.77",
+      "tdx_change_pct": "-6.562894404711821623895666810",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "57986.0",
+        "57752.36",
+        "78355.56",
+        "84124.52",
+        "88750.82"
+      ],
+      "previous5_amounts": [
+        "185755536.0",
+        "171056128.0",
+        "216917392.0",
+        "210456592.0",
+        "215105312.0"
+      ],
+      "mean_previous5_volume": "73393.852",
+      "mean_previous5_amount": "199858192.0",
+      "formula_volume_over_previous5_average": "1.024933941333396699222163731",
+      "formula_amount_over_previous5_average": "0.8654802200952563405557076189",
+      "formula_volume_over_previous5_plus_today_average": "1.020692294368856176886157272",
+      "w8_minus_formula": "-0.000003941333396699222163731",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "57986.0",
+          "amount": "185755536.0",
+          "close": "31.25"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "57752.36",
+          "amount": "171056128.0",
+          "close": "29.6"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "78355.56",
+          "amount": "216917392.0",
+          "close": "26.52"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "84124.52",
+          "amount": "210456592.0",
+          "close": "23.98"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "88750.82",
+          "amount": "215105312.0",
+          "close": "23.77"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "75223.85",
+          "amount": "172973312.0",
+          "close": "22.21"
+        }
+      ]
+    },
+    {
+      "code": "603080",
+      "name": "新疆火炬",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.688482",
+      "w8_price": "15.65",
+      "w8_change_pct": "-4.51",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "39481.0",
+      "tdx_today_amount": "62354820.0",
+      "tdx_close": "15.65",
+      "previous_close": "16.39",
+      "tdx_change_pct": "-4.514948139109212934716290420",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "95487.15",
+        "62564.0",
+        "38466.0",
+        "30637.65",
+        "59570.0"
+      ],
+      "previous5_amounts": [
+        "199189200.0",
+        "122067528.0",
+        "71522312.0",
+        "55762596.0",
+        "100361224.0"
+      ],
+      "mean_previous5_volume": "57344.96",
+      "mean_previous5_amount": "109780572.0",
+      "formula_volume_over_previous5_average": "0.6884824751817770907853105138",
+      "formula_amount_over_previous5_average": "0.5679950364988078218430124412",
+      "formula_volume_over_previous5_plus_today_average": "0.7261857391867342640750103156",
+      "w8_minus_formula": "-4.751817770907853105138E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "95487.15",
+          "amount": "199189200.0",
+          "close": "20.41"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "62564.0",
+          "amount": "122067528.0",
+          "close": "18.95"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "38466.0",
+          "amount": "71522312.0",
+          "close": "18.41"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "30637.65",
+          "amount": "55762596.0",
+          "close": "17.95"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "59570.0",
+          "amount": "100361224.0",
+          "close": "16.39"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "39481.0",
+          "amount": "62354820.0",
+          "close": "15.65"
+        }
+      ]
+    },
+    {
+      "code": "688306",
+      "name": "均普智能",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.905303",
+      "w8_price": "7.64",
+      "w8_change_pct": "-3.78",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "201421.32",
+      "tdx_today_amount": "156334976.0",
+      "tdx_close": "7.64",
+      "previous_close": "7.94",
+      "tdx_change_pct": "-3.778337531486146095717884130",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "227134.48",
+        "271851.08",
+        "245332.48",
+        "222952.6",
+        "145181.76"
+      ],
+      "previous5_amounts": [
+        "221446960.0",
+        "246224064.0",
+        "209212896.0",
+        "181438192.0",
+        "115989824.0"
+      ],
+      "mean_previous5_volume": "222490.48",
+      "mean_previous5_amount": "194862387.2",
+      "formula_volume_over_previous5_average": "0.9053030943166646950467273926",
+      "formula_amount_over_previous5_average": "0.8022840028103689371203597777",
+      "formula_volume_over_previous5_plus_today_average": "0.9198204527601023940108947458",
+      "w8_minus_formula": "-9.43166646950467273926E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "227134.48",
+          "amount": "221446960.0",
+          "close": "9.57"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "271851.08",
+          "amount": "246224064.0",
+          "close": "8.93"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "245332.48",
+          "amount": "209212896.0",
+          "close": "8.26"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "222952.6",
+          "amount": "181438192.0",
+          "close": "8.07"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "145181.76",
+          "amount": "115989824.0",
+          "close": "7.94"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "201421.32",
+          "amount": "156334976.0",
+          "close": "7.64"
+        }
+      ]
+    },
+    {
+      "code": "300984",
+      "name": "金沃股份",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.941792",
+      "w8_price": "23.6",
+      "w8_change_pct": "-5.56",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "86239.62",
+      "tdx_today_amount": "209859184.0",
+      "tdx_close": "23.6",
+      "previous_close": "24.99",
+      "tdx_change_pct": "-5.562224889955982392957182870",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "102243.71",
+        "104375.84",
+        "93867.04",
+        "66376.5",
+        "90985.27"
+      ],
+      "previous5_amounts": [
+        "333342400.0",
+        "293645760.0",
+        "238128208.0",
+        "164844832.0",
+        "227967712.0"
+      ],
+      "mean_previous5_volume": "91569.672",
+      "mean_previous5_amount": "251585782.4",
+      "formula_volume_over_previous5_average": "0.9417923873310368524635536534",
+      "formula_amount_over_previous5_average": "0.8341456420869671528783496154",
+      "formula_volume_over_previous5_plus_today_average": "0.9510184731520810292482476823",
+      "w8_minus_formula": "-3.873310368524635536534E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "102243.71",
+          "amount": "333342400.0",
+          "close": "30.99"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "104375.84",
+          "amount": "293645760.0",
+          "close": "26.75"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "93867.04",
+          "amount": "238128208.0",
+          "close": "25.01"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "66376.5",
+          "amount": "164844832.0",
+          "close": "24.39"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "90985.27",
+          "amount": "227967712.0",
+          "close": "24.99"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "86239.62",
+          "amount": "209859184.0",
+          "close": "23.6"
+        }
+      ]
+    },
+    {
+      "code": "300538",
+      "name": "同益股份",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.86493",
+      "w8_price": "10.13",
+      "w8_change_pct": "-7.99",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "47909.8",
+      "tdx_today_amount": "50245316.0",
+      "tdx_close": "10.13",
+      "previous_close": "11.01",
+      "tdx_change_pct": "-7.992733878292461398728428700",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "72788.0",
+        "45039.0",
+        "70442.0",
+        "55778.8",
+        "32910.0"
+      ],
+      "previous5_amounts": [
+        "89738184.0",
+        "52768208.0",
+        "82163832.0",
+        "63624632.0",
+        "36664512.0"
+      ],
+      "mean_previous5_volume": "55391.56",
+      "mean_previous5_amount": "64991873.6",
+      "formula_volume_over_previous5_average": "0.8649296029936690716058547548",
+      "formula_amount_over_previous5_average": "0.7731015158793637240210289922",
+      "formula_volume_over_previous5_plus_today_average": "0.8848490892905294341448639384",
+      "w8_minus_formula": "3.970063309283941452452E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "72788.0",
+          "amount": "89738184.0",
+          "close": "12.1"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "45039.0",
+          "amount": "52768208.0",
+          "close": "11.54"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "70442.0",
+          "amount": "82163832.0",
+          "close": "11.39"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "55778.8",
+          "amount": "63624632.0",
+          "close": "11.28"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "32910.0",
+          "amount": "36664512.0",
+          "close": "11.01"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "47909.8",
+          "amount": "50245316.0",
+          "close": "10.13"
+        }
+      ]
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.548239",
+      "w8_price": "3.37",
+      "w8_change_pct": "-4.8",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "244608.0",
+      "tdx_today_amount": "83516160.0",
+      "tdx_close": "3.37",
+      "previous_close": "3.54",
+      "tdx_change_pct": "-4.802259887005649717514124290",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "916685.52",
+        "528470.24",
+        "318122.16",
+        "237994.8",
+        "229579.8"
+      ],
+      "previous5_amounts": [
+        "382717728.0",
+        "200225296.0",
+        "118654280.0",
+        "87240536.0",
+        "82124384.0"
+      ],
+      "mean_previous5_volume": "446170.504",
+      "mean_previous5_amount": "174192444.8",
+      "formula_volume_over_previous5_average": "0.5482388409969835209007899814",
+      "formula_amount_over_previous5_average": "0.4794476597184770668078940700",
+      "formula_volume_over_previous5_plus_today_average": "0.5928787747340038369911066084",
+      "w8_minus_formula": "1.590030164790992100186E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "916685.52",
+          "amount": "382717728.0",
+          "close": "3.92"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "528470.24",
+          "amount": "200225296.0",
+          "close": "3.8"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "318122.16",
+          "amount": "118654280.0",
+          "close": "3.67"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "237994.8",
+          "amount": "87240536.0",
+          "close": "3.6"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "229579.8",
+          "amount": "82124384.0",
+          "close": "3.54"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "244608.0",
+          "amount": "83516160.0",
+          "close": "3.37"
+        }
+      ]
+    },
+    {
+      "code": "603040",
+      "name": "XD新坐标",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.919824",
+      "w8_price": "30.17",
+      "w8_change_pct": "-9.4",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "41973.65",
+      "tdx_today_amount": "131335144.0",
+      "tdx_close": "30.17",
+      "previous_close": "33.3",
+      "tdx_change_pct": "-9.399399399399399399399399400",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "59530.6",
+        "49693.64",
+        "36332.02",
+        "47873.9",
+        "34731.1"
+      ],
+      "previous5_amounts": [
+        "250411264.0",
+        "196166416.0",
+        "135773968.0",
+        "176382960.0",
+        "118115920.0"
+      ],
+      "mean_previous5_volume": "45632.252",
+      "mean_previous5_amount": "175370105.6",
+      "formula_volume_over_previous5_average": "0.9198242067912843749197387848",
+      "formula_amount_over_previous5_average": "0.7489026909726625607962227286",
+      "formula_volume_over_previous5_plus_today_average": "0.9322819475646446436708235896",
+      "w8_minus_formula": "-2.067912843749197387848E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "59530.6",
+          "amount": "250411264.0",
+          "close": "40.9"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "49693.64",
+          "amount": "196166416.0",
+          "close": "38.98"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "36332.02",
+          "amount": "135773968.0",
+          "close": "36.61"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "47873.9",
+          "amount": "176382960.0",
+          "close": "35.22"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "34731.1",
+          "amount": "118115920.0",
+          "close": "33.3"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "41973.65",
+          "amount": "131335144.0",
+          "close": "30.17"
+        }
+      ]
+    },
+    {
+      "code": "300809",
+      "name": "华辰装备",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.21666",
+      "w8_price": "17.51",
+      "w8_change_pct": "-7.74",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "57598.02",
+      "tdx_today_amount": "104520504.0",
+      "tdx_close": "17.51",
+      "previous_close": "18.98",
+      "tdx_change_pct": "-7.744994731296101159114857740",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "44779.25",
+        "41281.4",
+        "40631.0",
+        "53932.1",
+        "56081.99"
+      ],
+      "previous5_amounts": [
+        "95976688.0",
+        "83446360.0",
+        "81327264.0",
+        "107675416.0",
+        "109461784.0"
+      ],
+      "mean_previous5_volume": "47341.148",
+      "mean_previous5_amount": "95577502.4",
+      "formula_volume_over_previous5_average": "1.216658708825565446786377043",
+      "formula_amount_over_previous5_average": "1.093568061263756145190920996",
+      "formula_volume_over_previous5_plus_today_average": "1.174256557238684276408836910",
+      "w8_minus_formula": "0.000001291174434553213622957",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "44779.25",
+          "amount": "95976688.0",
+          "close": "20.87"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "41281.4",
+          "amount": "83446360.0",
+          "close": "20.05"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "40631.0",
+          "amount": "81327264.0",
+          "close": "19.7"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "53932.1",
+          "amount": "107675416.0",
+          "close": "19.85"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "56081.99",
+          "amount": "109461784.0",
+          "close": "18.98"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "57598.02",
+          "amount": "104520504.0",
+          "close": "17.51"
+        }
+      ]
+    },
+    {
+      "code": "300421",
+      "name": "力星股份",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.824803",
+      "w8_price": "12.81",
+      "w8_change_pct": "-6.15",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "166357.19",
+      "tdx_today_amount": "219847936.0",
+      "tdx_close": "12.81",
+      "previous_close": "13.65",
+      "tdx_change_pct": "-6.153846153846153846153846150",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "321985.44",
+        "194864.3",
+        "205880.6",
+        "154134.55",
+        "131600.8"
+      ],
+      "previous5_amounts": [
+        "608360576.0",
+        "348095200.0",
+        "337007360.0",
+        "233714304.0",
+        "184081632.0"
+      ],
+      "mean_previous5_volume": "201693.138",
+      "mean_previous5_amount": "342251814.4",
+      "formula_volume_over_previous5_average": "0.8248034199358829946906770819",
+      "formula_amount_over_previous5_average": "0.6423572549510492821510079334",
+      "formula_volume_over_previous5_plus_today_average": "0.8496115942175045143826276180",
+      "w8_minus_formula": "-4.199358829946906770819E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "321985.44",
+          "amount": "608360576.0",
+          "close": "18.5"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "194864.3",
+          "amount": "348095200.0",
+          "close": "17.55"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "205880.6",
+          "amount": "337007360.0",
+          "close": "15.58"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "154134.55",
+          "amount": "233714304.0",
+          "close": "14.58"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "131600.8",
+          "amount": "184081632.0",
+          "close": "13.65"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "166357.19",
+          "amount": "219847936.0",
+          "close": "12.81"
+        }
+      ]
+    },
+    {
+      "code": "603608",
+      "name": "天创股份",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.794309",
+      "w8_price": "13.09",
+      "w8_change_pct": "-6.16",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "99379.86",
+      "tdx_today_amount": "134494320.0",
+      "tdx_close": "13.09",
+      "previous_close": "13.95",
+      "tdx_change_pct": "-6.164874551971326164874551970",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "142175.83",
+        "124812.45",
+        "120776.0",
+        "151216.81",
+        "86593.21"
+      ],
+      "previous5_amounts": [
+        "246714512.0",
+        "199834592.0",
+        "182590032.0",
+        "221305904.0",
+        "121838184.0"
+      ],
+      "mean_previous5_volume": "125114.86",
+      "mean_previous5_amount": "194456644.8",
+      "formula_volume_over_previous5_average": "0.7943090053411721037772811319",
+      "formula_amount_over_previous5_average": "0.6916416774460360328093041334",
+      "formula_volume_over_previous5_plus_today_average": "0.8225060188633168199214140659",
+      "w8_minus_formula": "-5.3411721037772811319E-9",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "142175.83",
+          "amount": "246714512.0",
+          "close": "16.81"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "124812.45",
+          "amount": "199834592.0",
+          "close": "15.56"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "120776.0",
+          "amount": "182590032.0",
+          "close": "15.09"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "151216.81",
+          "amount": "221305904.0",
+          "close": "14.27"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "86593.21",
+          "amount": "121838184.0",
+          "close": "13.95"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "99379.86",
+          "amount": "134494320.0",
+          "close": "13.09"
+        }
+      ]
+    },
+    {
+      "code": "300718",
+      "name": "长盛轴承",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.835183",
+      "w8_price": "42.46",
+      "w8_change_pct": "-4.28",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "48915.63",
+      "tdx_today_amount": "211662096.0",
+      "tdx_close": "42.46",
+      "previous_close": "44.36",
+      "tdx_change_pct": "-4.283137962128043282236248870",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "70833.07",
+        "57942.27",
+        "70017.12",
+        "49389.23",
+        "44662.18"
+      ],
+      "previous5_amounts": [
+        "364621184.0",
+        "285541024.0",
+        "328235456.0",
+        "223762640.0",
+        "199676720.0"
+      ],
+      "mean_previous5_volume": "58568.774",
+      "mean_previous5_amount": "280367404.8",
+      "formula_volume_over_previous5_average": "0.8351827545510855323691767903",
+      "formula_amount_over_previous5_average": "0.7549454479239093060221528291",
+      "formula_volume_over_previous5_plus_today_average": "0.8587728504986693859278235133",
+      "w8_minus_formula": "2.454489144676308232097E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "70833.07",
+          "amount": "364621184.0",
+          "close": "50.37"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "57942.27",
+          "amount": "285541024.0",
+          "close": "48.8"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "70017.12",
+          "amount": "328235456.0",
+          "close": "45.93"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "49389.23",
+          "amount": "223762640.0",
+          "close": "44.97"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "44662.18",
+          "amount": "199676720.0",
+          "close": "44.36"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "48915.63",
+          "amount": "211662096.0",
+          "close": "42.46"
+        }
+      ]
+    },
+    {
+      "code": "300580",
+      "name": "贝斯特",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.923315",
+      "w8_price": "14",
+      "w8_change_pct": "-4.63",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "109702.93",
+      "tdx_today_amount": "155476752.0",
+      "tdx_close": "14.0",
+      "previous_close": "14.68",
+      "tdx_change_pct": "-4.632152588555858310626703000",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "115211.0",
+        "105798.03",
+        "163154.82",
+        "122461.37",
+        "87445.57"
+      ],
+      "previous5_amounts": [
+        "203758336.0",
+        "177454528.0",
+        "260993536.0",
+        "185758464.0",
+        "129580616.0"
+      ],
+      "mean_previous5_volume": "118814.158",
+      "mean_previous5_amount": "191509096.0",
+      "formula_volume_over_previous5_average": "0.9233153005216768863522140181",
+      "formula_amount_over_previous5_average": "0.8118504825483589562764162387",
+      "formula_volume_over_previous5_plus_today_average": "0.9352687679215984364974583024",
+      "w8_minus_formula": "-3.005216768863522140181E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "115211.0",
+          "amount": "203758336.0",
+          "close": "17.26"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "105798.03",
+          "amount": "177454528.0",
+          "close": "16.71"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "163154.82",
+          "amount": "260993536.0",
+          "close": "15.51"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "122461.37",
+          "amount": "185758464.0",
+          "close": "14.92"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "87445.57",
+          "amount": "129580616.0",
+          "close": "14.68"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "109702.93",
+          "amount": "155476752.0",
+          "close": "14.0"
+        }
+      ]
+    },
+    {
+      "code": "000837",
+      "name": "秦川机床",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.1994",
+      "w8_price": "8.33",
+      "w8_change_pct": "-5.88",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "195903.64",
+      "tdx_today_amount": "166568032.0",
+      "tdx_close": "8.33",
+      "previous_close": "8.85",
+      "tdx_change_pct": "-5.875706214689265536723163840",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "191439.08",
+        "150624.9",
+        "159106.9",
+        "164448.03",
+        "151057.03"
+      ],
+      "previous5_amounts": [
+        "188157312.0",
+        "143514688.0",
+        "150211152.0",
+        "152915152.0",
+        "134769280.0"
+      ],
+      "mean_previous5_volume": "163335.188",
+      "mean_previous5_amount": "153913516.8",
+      "formula_volume_over_previous5_average": "1.199396421547572467973037139",
+      "formula_amount_over_previous5_average": "1.082218348739595559679915000",
+      "formula_volume_over_previous5_plus_today_average": "1.160819221734651216253047489",
+      "w8_minus_formula": "0.000003578452427532026962861",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "191439.08",
+          "amount": "188157312.0",
+          "close": "9.76"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "150624.9",
+          "amount": "143514688.0",
+          "close": "9.53"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "159106.9",
+          "amount": "150211152.0",
+          "close": "9.32"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "164448.03",
+          "amount": "152915152.0",
+          "close": "9.14"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "151057.03",
+          "amount": "134769280.0",
+          "close": "8.85"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "195903.64",
+          "amount": "166568032.0",
+          "close": "8.33"
+        }
+      ]
+    },
+    {
+      "code": "300953",
+      "name": "震裕科技",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.08593",
+      "w8_price": "80.81",
+      "w8_change_pct": "-4.93",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "93268.68",
+      "tdx_today_amount": "767488192.0",
+      "tdx_close": "80.81",
+      "previous_close": "85.0",
+      "tdx_change_pct": "-4.929411764705882352941176470",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "91339.96",
+        "91469.3",
+        "92927.11",
+        "76685.41",
+        "77020.86"
+      ],
+      "previous5_amounts": [
+        "962863360.0",
+        "907774656.0",
+        "888447488.0",
+        "693836608.0",
+        "665260288.0"
+      ],
+      "mean_previous5_volume": "85888.528",
+      "mean_previous5_amount": "823636480.0",
+      "formula_volume_over_previous5_average": "1.085927098436242847240320617",
+      "formula_amount_over_previous5_average": "0.9318287990352248603655826415",
+      "formula_volume_over_previous5_plus_today_average": "1.070594912694831250258747027",
+      "w8_minus_formula": "0.000002901563757152759679383",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "91339.96",
+          "amount": "962863360.0",
+          "close": "103.38"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "91469.3",
+          "amount": "907774656.0",
+          "close": "98.9"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "92927.11",
+          "amount": "888447488.0",
+          "close": "92.84"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "76685.41",
+          "amount": "693836608.0",
+          "close": "89.33"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "77020.86",
+          "amount": "665260288.0",
+          "close": "85.0"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "93268.68",
+          "amount": "767488192.0",
+          "close": "80.81"
+        }
+      ]
+    },
+    {
+      "code": "603009",
+      "name": "北特科技",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.02114",
+      "w8_price": "41.1",
+      "w8_change_pct": "-7.16",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "83088.0",
+      "tdx_today_amount": "351656992.0",
+      "tdx_close": "41.1",
+      "previous_close": "44.27",
+      "tdx_change_pct": "-7.160605376101197199006098940",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "93017.02",
+        "86268.87",
+        "99526.03",
+        "69550.3",
+        "58476.28"
+      ],
+      "previous5_amounts": [
+        "478490144.0",
+        "425666464.0",
+        "474960352.0",
+        "316037728.0",
+        "260902176.0"
+      ],
+      "mean_previous5_volume": "81367.70",
+      "mean_previous5_amount": "391211372.8",
+      "formula_volume_over_previous5_average": "1.021142296021640036525550065",
+      "formula_amount_over_previous5_average": "0.8988925589844201993506053820",
+      "formula_volume_over_previous5_plus_today_average": "1.017556715139924049831964591",
+      "w8_minus_formula": "-0.000002296021640036525550065",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "93017.02",
+          "amount": "478490144.0",
+          "close": "50.5"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "86268.87",
+          "amount": "425666464.0",
+          "close": "49.49"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "99526.03",
+          "amount": "474960352.0",
+          "close": "46.3"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "69550.3",
+          "amount": "316037728.0",
+          "close": "45.09"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "58476.28",
+          "amount": "260902176.0",
+          "close": "44.27"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "83088.0",
+          "amount": "351656992.0",
+          "close": "41.1"
+        }
+      ]
+    },
+    {
+      "code": "600783",
+      "name": "鲁信创投",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.3836",
+      "w8_price": "10.86",
+      "w8_change_pct": "-6.86",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "118332.35",
+      "tdx_today_amount": "131740984.0",
+      "tdx_close": "10.86",
+      "previous_close": "11.66",
+      "tdx_change_pct": "-6.861063464837049742710120070",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "76397.49",
+        "102791.44",
+        "89771.57",
+        "82634.0",
+        "76030.11"
+      ],
+      "previous5_amounts": [
+        "98780808.0",
+        "126604232.0",
+        "109299096.0",
+        "98780944.0",
+        "89195984.0"
+      ],
+      "mean_previous5_volume": "85524.922",
+      "mean_previous5_amount": "104532212.8",
+      "formula_volume_over_previous5_average": "1.383600794163834490255366734",
+      "formula_amount_over_previous5_average": "1.260290779953717769188944214",
+      "formula_volume_over_previous5_plus_today_average": "1.300458006799656881377608960",
+      "w8_minus_formula": "-7.94163834490255366734E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "76397.49",
+          "amount": "98780808.0",
+          "close": "12.75"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "102791.44",
+          "amount": "126604232.0",
+          "close": "12.17"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "89771.57",
+          "amount": "109299096.0",
+          "close": "12.08"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "82634.0",
+          "amount": "98780944.0",
+          "close": "11.9"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "76030.11",
+          "amount": "89195984.0",
+          "close": "11.66"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "118332.35",
+          "amount": "131740984.0",
+          "close": "10.86"
+        }
+      ]
+    },
+    {
+      "code": "688028",
+      "name": "沃尔德",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.01157",
+      "w8_price": "55",
+      "w8_change_pct": "-10.93",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "74836.31",
+      "tdx_today_amount": "431414880.0",
+      "tdx_close": "55.0",
+      "previous_close": "61.75",
+      "tdx_change_pct": "-10.93117408906882591093117409",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "86712.4",
+        "83296.72",
+        "83120.29",
+        "66698.68",
+        "50073.25"
+      ],
+      "previous5_amounts": [
+        "646620352.0",
+        "555782400.0",
+        "518064160.0",
+        "416131584.0",
+        "310094144.0"
+      ],
+      "mean_previous5_volume": "73980.268",
+      "mean_previous5_amount": "489338528.0",
+      "formula_volume_over_previous5_average": "1.011571220585467465459843968",
+      "formula_amount_over_previous5_average": "0.8816286789500458055082881191",
+      "formula_volume_over_previous5_plus_today_average": "1.009624123345527413746059053",
+      "w8_minus_formula": "-0.000001220585467465459843968",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "86712.4",
+          "amount": "646620352.0",
+          "close": "71.6"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "83296.72",
+          "amount": "555782400.0",
+          "close": "64.9"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "83120.29",
+          "amount": "518064160.0",
+          "close": "61.58"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "66698.68",
+          "amount": "416131584.0",
+          "close": "63.3"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "50073.25",
+          "amount": "310094144.0",
+          "close": "61.75"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "74836.31",
+          "amount": "431414880.0",
+          "close": "55.0"
+        }
+      ]
+    },
+    {
+      "code": "002600",
+      "name": "领益智造",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.979791",
+      "w8_price": "9.98",
+      "w8_change_pct": "-4.59",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "627188.16",
+      "tdx_today_amount": "634765056.0",
+      "tdx_close": "9.98",
+      "previous_close": "10.46",
+      "tdx_change_pct": "-4.588910133843212237093690250",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "750264.08",
+        "701958.24",
+        "591008.56",
+        "580668.72",
+        "576724.08"
+      ],
+      "previous5_amounts": [
+        "862819328.0",
+        "779241344.0",
+        "646654144.0",
+        "622780224.0",
+        "606082304.0"
+      ],
+      "mean_previous5_volume": "640124.736",
+      "mean_previous5_amount": "703515468.8",
+      "formula_volume_over_previous5_average": "0.9797905388239832056732142905",
+      "formula_amount_over_previous5_average": "0.9022759045834927915660352854",
+      "formula_volume_over_previous5_plus_today_average": "0.9831018653205273538210279427",
+      "w8_minus_formula": "4.611760167943267857095E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "750264.08",
+          "amount": "862819328.0",
+          "close": "11.42"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "701958.24",
+          "amount": "779241344.0",
+          "close": "11.0"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "591008.56",
+          "amount": "646654144.0",
+          "close": "10.87"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "580668.72",
+          "amount": "622780224.0",
+          "close": "10.75"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "576724.08",
+          "amount": "606082304.0",
+          "close": "10.46"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "627188.16",
+          "amount": "634765056.0",
+          "close": "9.98"
+        }
+      ]
+    },
+    {
+      "code": "300124",
+      "name": "汇川技术",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.08241",
+      "w8_price": "52.66",
+      "w8_change_pct": "-1.48",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "265861.92",
+      "tdx_today_amount": "1397285760.0",
+      "tdx_close": "52.66",
+      "previous_close": "53.45",
+      "tdx_change_pct": "-1.478016838166510757717492980",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "266351.32",
+        "237228.16",
+        "239241.64",
+        "265259.5",
+        "220016.98"
+      ],
+      "previous5_amounts": [
+        "1433200512.0",
+        "1256179968.0",
+        "1258028288.0",
+        "1400150400.0",
+        "1174905600.0"
+      ],
+      "mean_previous5_volume": "245619.52",
+      "mean_previous5_amount": "1304492953.6",
+      "formula_volume_over_previous5_average": "1.082413645299852389582065790",
+      "formula_amount_over_previous5_average": "1.071133236974504420964317273",
+      "formula_volume_over_previous5_plus_today_average": "1.067747484884998758199285078",
+      "w8_minus_formula": "-0.000003645299852389582065790",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "266351.32",
+          "amount": "1433200512.0",
+          "close": "53.45"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "237228.16",
+          "amount": "1256179968.0",
+          "close": "52.96"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "239241.64",
+          "amount": "1258028288.0",
+          "close": "52.8"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "265259.5",
+          "amount": "1400150400.0",
+          "close": "53.45"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "220016.98",
+          "amount": "1174905600.0",
+          "close": "53.45"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "265861.92",
+          "amount": "1397285760.0",
+          "close": "52.66"
+        }
+      ]
+    },
+    {
+      "code": "002046",
+      "name": "国机精工",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "1.35652",
+      "w8_price": "27.78",
+      "w8_change_pct": "-10.01",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "244193.76",
+      "tdx_today_amount": "701581696.0",
+      "tdx_close": "27.78",
+      "previous_close": "30.87",
+      "tdx_change_pct": "-10.00971817298347910592808552",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "158205.24",
+        "144964.91",
+        "196297.4",
+        "228673.16",
+        "171933.32"
+      ],
+      "previous5_amounts": [
+        "664536832.0",
+        "545905984.0",
+        "666327872.0",
+        "733920704.0",
+        "533928576.0"
+      ],
+      "mean_previous5_volume": "180014.806",
+      "mean_previous5_amount": "628923993.6",
+      "formula_volume_over_previous5_average": "1.356520418659340721118239574",
+      "formula_amount_over_previous5_average": "1.115527000304286053557235441",
+      "formula_volume_over_previous5_plus_today_average": "1.280436776080186614358864371",
+      "w8_minus_formula": "-4.18659340721118239574E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "158205.24",
+          "amount": "664536832.0",
+          "close": "41.16"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "144964.91",
+          "amount": "545905984.0",
+          "close": "37.04"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "196297.4",
+          "amount": "666327872.0",
+          "close": "33.34"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "228673.16",
+          "amount": "733920704.0",
+          "close": "32.5"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "171933.32",
+          "amount": "533928576.0",
+          "close": "30.87"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "244193.76",
+          "amount": "701581696.0",
+          "close": "27.78"
+        }
+      ]
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "date": "2026-11-20",
+      "w8_vol_ratio": "0.887447",
+      "w8_price": "19.08",
+      "w8_change_pct": "-6.84",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+      "sample_captured_at_local": "2026-12-05T09:39:51+08:00",
+      "tdx_bar_date": "2026-11-20",
+      "tdx_today_volume": "736044.48",
+      "tdx_today_amount": "1446761344.0",
+      "tdx_close": "19.08",
+      "previous_close": "20.48",
+      "tdx_change_pct": "-6.835937500",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "previous5_volumes": [
+        "1117544.4",
+        "852260.4",
+        "829497.12",
+        "712797.36",
+        "634876.36"
+      ],
+      "previous5_amounts": [
+        "2776806144.0",
+        "1995130880.0",
+        "1871090688.0",
+        "1630724864.0",
+        "1363939968.0"
+      ],
+      "mean_previous5_volume": "829395.128",
+      "mean_previous5_amount": "1927538508.8",
+      "formula_volume_over_previous5_average": "0.8874473157021004348122961243",
+      "formula_amount_over_previous5_average": "0.7505745474837176959854676186",
+      "formula_volume_over_previous5_plus_today_average": "0.9044130008622614481465622140",
+      "w8_minus_formula": "-3.157021004348122961243E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-13",
+          "volume": "1117544.4",
+          "amount": "2776806144.0",
+          "close": "24.65"
+        },
+        {
+          "date": "2026-11-16",
+          "volume": "852260.4",
+          "amount": "1995130880.0",
+          "close": "22.96"
+        },
+        {
+          "date": "2026-11-17",
+          "volume": "829497.12",
+          "amount": "1871090688.0",
+          "close": "22.31"
+        },
+        {
+          "date": "2026-11-18",
+          "volume": "712797.36",
+          "amount": "1630724864.0",
+          "close": "22.76"
+        },
+        {
+          "date": "2026-11-19",
+          "volume": "634876.36",
+          "amount": "1363939968.0",
+          "close": "20.48"
+        },
+        {
+          "date": "2026-11-20",
+          "volume": "736044.48",
+          "amount": "1446761344.0",
+          "close": "19.08"
+        }
+      ]
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.40488",
+      "w8_price": "27.06",
+      "w8_change_pct": "2.5",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "1097018.48",
+      "tdx_today_amount": "3070760192.0",
+      "tdx_close": "27.06",
+      "previous_close": "26.4",
+      "tdx_change_pct": "2.500",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "888948.16",
+        "217745.62",
+        "1226979.2",
+        "916558.48",
+        "654092.6"
+      ],
+      "previous5_amounts": [
+        "2197367296.0",
+        "602056576.0",
+        "3704791552.0",
+        "2710601472.0",
+        "1805975680.0"
+      ],
+      "mean_previous5_volume": "780864.812",
+      "mean_previous5_amount": "2204158515.2",
+      "formula_volume_over_previous5_average": "1.404876315517723700424600513",
+      "formula_amount_over_previous5_average": "1.393166676000780581245920003",
+      "formula_volume_over_previous5_plus_today_average": "1.316068800998381526573062920",
+      "w8_minus_formula": "0.000003684482276299575399487",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "888948.16",
+          "amount": "2197367296.0",
+          "close": "25.59"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "217745.62",
+          "amount": "602056576.0",
+          "close": "28.15"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "1226979.2",
+          "amount": "3704791552.0",
+          "close": "30.12"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "916558.48",
+          "amount": "2710601472.0",
+          "close": "29.33"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "654092.6",
+          "amount": "1805975680.0",
+          "close": "26.4"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "1097018.48",
+          "amount": "3070760192.0",
+          "close": "27.06"
+        }
+      ]
+    },
+    {
+      "code": "605018",
+      "name": "长华集团",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.0502",
+      "w8_price": "13.06",
+      "w8_change_pct": "10.03",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "407959.68",
+      "tdx_today_amount": "523033408.0",
+      "tdx_close": "13.06",
+      "previous_close": "11.87",
+      "tdx_change_pct": "10.02527379949452401010951980",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "441438.56",
+        "405199.52",
+        "510913.0",
+        "324493.0",
+        "260243.66"
+      ],
+      "previous5_amounts": [
+        "537322176.0",
+        "546912128.0",
+        "723753152.0",
+        "420366560.0",
+        "316813280.0"
+      ],
+      "mean_previous5_volume": "388457.548",
+      "mean_previous5_amount": "509033459.2",
+      "formula_volume_over_previous5_average": "1.050204023838404087336719739",
+      "formula_amount_over_previous5_average": "1.027503003087463842691148582",
+      "formula_volume_over_previous5_plus_today_average": "1.041489529642798203773796718",
+      "w8_minus_formula": "-0.000004023838404087336719739",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "441438.56",
+          "amount": "537322176.0",
+          "close": "12.64"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "405199.52",
+          "amount": "546912128.0",
+          "close": "13.9"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "510913.0",
+          "amount": "723753152.0",
+          "close": "13.44"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "324493.0",
+          "amount": "420366560.0",
+          "close": "13.19"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "260243.66",
+          "amount": "316813280.0",
+          "close": "11.87"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "407959.68",
+          "amount": "523033408.0",
+          "close": "13.06"
+        }
+      ]
+    },
+    {
+      "code": "300124",
+      "name": "汇川技术",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.864928",
+      "w8_price": "55.05",
+      "w8_change_pct": "0.77",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "292336.68",
+      "tdx_today_amount": "1605212288.0",
+      "tdx_close": "55.05",
+      "previous_close": "54.63",
+      "tdx_change_pct": "0.768808347062053816584294300",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "391830.16",
+        "506494.8",
+        "263233.76",
+        "309737.26",
+        "218651.92"
+      ],
+      "previous5_amounts": [
+        "2103987328.0",
+        "2827015936.0",
+        "1459693440.0",
+        "1693017856.0",
+        "1195015424.0"
+      ],
+      "mean_previous5_volume": "337989.58",
+      "mean_previous5_amount": "1855745996.8",
+      "formula_volume_over_previous5_average": "0.8649280844693496172278447164",
+      "formula_amount_over_previous5_average": "0.8649956894790484292208928234",
+      "formula_volume_over_previous5_plus_today_average": "0.8848477648955933461380202030",
+      "w8_minus_formula": "-8.44693496172278447164E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "391830.16",
+          "amount": "2103987328.0",
+          "close": "55.2"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "506494.8",
+          "amount": "2827015936.0",
+          "close": "56.4"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "263233.76",
+          "amount": "1459693440.0",
+          "close": "55.4"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "309737.26",
+          "amount": "1693017856.0",
+          "close": "54.38"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "218651.92",
+          "amount": "1195015424.0",
+          "close": "54.63"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "292336.68",
+          "amount": "1605212288.0",
+          "close": "55.05"
+        }
+      ]
+    },
+    {
+      "code": "002046",
+      "name": "国机精工",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.85999",
+      "w8_price": "35.05",
+      "w8_change_pct": "-9.99",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "372216.72",
+      "tdx_today_amount": "1372236032.0",
+      "tdx_close": "35.05",
+      "previous_close": "38.94",
+      "tdx_change_pct": "-9.989727786337955829481253210",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "193967.0",
+        "180311.56",
+        "271997.08",
+        "221887.08",
+        "132423.02"
+      ],
+      "previous5_amounts": [
+        "558095872.0",
+        "582941184.0",
+        "927028736.0",
+        "777641856.0",
+        "501785216.0"
+      ],
+      "mean_previous5_volume": "200117.148",
+      "mean_previous5_amount": "669498572.8",
+      "formula_volume_over_previous5_average": "1.859994127040027574248659590",
+      "formula_amount_over_previous5_average": "2.049647434289496964854470859",
+      "formula_volume_over_previous5_plus_today_average": "1.626818413480989828645849017",
+      "w8_minus_formula": "-0.000004127040027574248659590",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "193967.0",
+          "amount": "558095872.0",
+          "close": "30.13"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "180311.56",
+          "amount": "582941184.0",
+          "close": "33.14"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "271997.08",
+          "amount": "927028736.0",
+          "close": "33.71"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "221887.08",
+          "amount": "777641856.0",
+          "close": "35.4"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "132423.02",
+          "amount": "501785216.0",
+          "close": "38.94"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "372216.72",
+          "amount": "1372236032.0",
+          "close": "35.05"
+        }
+      ]
+    },
+    {
+      "code": "300984",
+      "name": "金沃股份",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.931254",
+      "w8_price": "37.41",
+      "w8_change_pct": "-1.55",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "182320.6",
+      "tdx_today_amount": "722438464.0",
+      "tdx_close": "37.41",
+      "previous_close": "38.0",
+      "tdx_change_pct": "-1.552631578947368421052631580",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "101153.24",
+        "164009.6",
+        "317189.48",
+        "258183.32",
+        "138362.69"
+      ],
+      "previous5_amounts": [
+        "247703264.0",
+        "482408192.0",
+        "1165200512.0",
+        "989199232.0",
+        "526671328.0"
+      ],
+      "mean_previous5_volume": "195779.666",
+      "mean_previous5_amount": "682236505.6",
+      "formula_volume_over_previous5_average": "0.9312540149087801590181484935",
+      "formula_amount_over_previous5_average": "1.058926718330095762028949979",
+      "formula_volume_over_previous5_plus_today_average": "0.9420476808796081200639744998",
+      "w8_minus_formula": "-1.49087801590181484935E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "101153.24",
+          "amount": "247703264.0",
+          "close": "26.06"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "164009.6",
+          "amount": "482408192.0",
+          "close": "31.27"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "317189.48",
+          "amount": "1165200512.0",
+          "close": "37.52"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "258183.32",
+          "amount": "989199232.0",
+          "close": "38.6"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "138362.69",
+          "amount": "526671328.0",
+          "close": "38.0"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "182320.6",
+          "amount": "722438464.0",
+          "close": "37.41"
+        }
+      ]
+    },
+    {
+      "code": "300580",
+      "name": "贝斯特",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.09444",
+      "w8_price": "15.63",
+      "w8_change_pct": "-3.93",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "133475.57",
+      "tdx_today_amount": "216460000.0",
+      "tdx_close": "15.63",
+      "previous_close": "16.27",
+      "tdx_change_pct": "-3.933620159803318992009834050",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "145966.94",
+        "173626.44",
+        "115465.52",
+        "90990.0",
+        "83739.0"
+      ],
+      "previous5_amounts": [
+        "222374624.0",
+        "289053088.0",
+        "192963904.0",
+        "151459616.0",
+        "137612752.0"
+      ],
+      "mean_previous5_volume": "121957.58",
+      "mean_previous5_amount": "198692796.8",
+      "formula_volume_over_previous5_average": "1.094442592252158496421460642",
+      "formula_amount_over_previous5_average": "1.089420469620164911786072358",
+      "formula_volume_over_previous5_plus_today_average": "1.077482551375759123477439299",
+      "w8_minus_formula": "-0.000002592252158496421460642",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "145966.94",
+          "amount": "222374624.0",
+          "close": "15.92"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "173626.44",
+          "amount": "289053088.0",
+          "close": "17.24"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "115465.52",
+          "amount": "192963904.0",
+          "close": "16.58"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "90990.0",
+          "amount": "151459616.0",
+          "close": "16.58"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "83739.0",
+          "amount": "137612752.0",
+          "close": "16.27"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "133475.57",
+          "amount": "216460000.0",
+          "close": "15.63"
+        }
+      ]
+    },
+    {
+      "code": "300421",
+      "name": "力星股份",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.98356",
+      "w8_price": "14.83",
+      "w8_change_pct": "-5.36",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "159991.76",
+      "tdx_today_amount": "250557184.0",
+      "tdx_close": "14.83",
+      "previous_close": "15.67",
+      "tdx_change_pct": "-5.360561582641991065730695600",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "201710.96",
+        "235588.92",
+        "159084.0",
+        "111290.0",
+        "105656.01"
+      ],
+      "previous5_amounts": [
+        "285925632.0",
+        "377293248.0",
+        "258932544.0",
+        "181280608.0",
+        "167350432.0"
+      ],
+      "mean_previous5_volume": "162665.978",
+      "mean_previous5_amount": "254156492.8",
+      "formula_volume_over_previous5_average": "0.9835600656456877540797129686",
+      "formula_amount_over_previous5_average": "0.9858382181767342990342051179",
+      "formula_volume_over_previous5_plus_today_average": "0.9862624138690431883437504960",
+      "w8_minus_formula": "-6.56456877540797129686E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "201710.96",
+          "amount": "285925632.0",
+          "close": "15.15"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "235588.92",
+          "amount": "377293248.0",
+          "close": "16.9"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "159084.0",
+          "amount": "258932544.0",
+          "close": "16.09"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "111290.0",
+          "amount": "181280608.0",
+          "close": "16.24"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "105656.01",
+          "amount": "167350432.0",
+          "close": "15.67"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "159991.76",
+          "amount": "250557184.0",
+          "close": "14.83"
+        }
+      ]
+    },
+    {
+      "code": "300652",
+      "name": "雷迪克",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.701693",
+      "w8_price": "32.82",
+      "w8_change_pct": "-0.85",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "95901.66",
+      "tdx_today_amount": "318899488.0",
+      "tdx_close": "32.82",
+      "previous_close": "33.1",
+      "tdx_change_pct": "-0.8459214501510574018126888200",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "124611.59",
+        "171006.48",
+        "168526.36",
+        "129290.76",
+        "89923.91"
+      ],
+      "previous5_amounts": [
+        "359392672.0",
+        "584136448.0",
+        "577292480.0",
+        "442565344.0",
+        "302546080.0"
+      ],
+      "mean_previous5_volume": "136671.82",
+      "mean_previous5_amount": "453186604.8",
+      "formula_volume_over_previous5_average": "0.7016930044540271725363721651",
+      "formula_amount_over_previous5_average": "0.7036825109619833141193497165",
+      "formula_volume_over_previous5_plus_today_average": "0.7384048954293553803479081895",
+      "w8_minus_formula": "-4.4540271725363721651E-9",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "124611.59",
+          "amount": "359392672.0",
+          "close": "30.39"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "171006.48",
+          "amount": "584136448.0",
+          "close": "36.47"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "168526.36",
+          "amount": "577292480.0",
+          "close": "33.8"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "129290.76",
+          "amount": "442565344.0",
+          "close": "34.64"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "89923.91",
+          "amount": "302546080.0",
+          "close": "33.1"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "95901.66",
+          "amount": "318899488.0",
+          "close": "32.82"
+        }
+      ]
+    },
+    {
+      "code": "300809",
+      "name": "华辰装备",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.677406",
+      "w8_price": "18.76",
+      "w8_change_pct": "-4.92",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "48569.85",
+      "tdx_today_amount": "93517944.0",
+      "tdx_close": "18.76",
+      "previous_close": "19.73",
+      "tdx_change_pct": "-4.916371008616320324379118090",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "62669.67",
+        "122536.76",
+        "92394.07",
+        "50715.46",
+        "30182.6"
+      ],
+      "previous5_amounts": [
+        "110628752.0",
+        "248452160.0",
+        "185116624.0",
+        "101191432.0",
+        "59819100.0"
+      ],
+      "mean_previous5_volume": "71699.712",
+      "mean_previous5_amount": "141041613.6",
+      "formula_volume_over_previous5_average": "0.6774064866536702406838119517",
+      "formula_amount_over_previous5_average": "0.6630521419389092979009990566",
+      "formula_volume_over_previous5_plus_today_average": "0.7158971141975865923862772844",
+      "w8_minus_formula": "-4.866536702406838119517E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "62669.67",
+          "amount": "110628752.0",
+          "close": "18.42"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "122536.76",
+          "amount": "248452160.0",
+          "close": "20.81"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "92394.07",
+          "amount": "185116624.0",
+          "close": "19.81"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "50715.46",
+          "amount": "101191432.0",
+          "close": "19.89"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "30182.6",
+          "amount": "59819100.0",
+          "close": "19.73"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "48569.85",
+          "amount": "93517944.0",
+          "close": "18.76"
+        }
+      ]
+    },
+    {
+      "code": "600783",
+      "name": "鲁信创投",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.01792",
+      "w8_price": "11.2",
+      "w8_change_pct": "-3.95",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "104280.12",
+      "tdx_today_amount": "120185040.0",
+      "tdx_close": "11.2",
+      "previous_close": "11.66",
+      "tdx_change_pct": "-3.945111492281303602058319040",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "130613.0",
+        "128171.7",
+        "88084.23",
+        "96272.01",
+        "69082.54"
+      ],
+      "previous5_amounts": [
+        "142700752.0",
+        "146649232.0",
+        "100740504.0",
+        "111703296.0",
+        "80531032.0"
+      ],
+      "mean_previous5_volume": "102444.696",
+      "mean_previous5_amount": "116464963.2",
+      "formula_volume_over_previous5_average": "1.017916242340159806809324711",
+      "formula_amount_over_previous5_average": "1.031941595976909216934350948",
+      "formula_volume_over_previous5_plus_today_average": "1.014885752491956251350357078",
+      "w8_minus_formula": "0.000003757659840193190675289",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "130613.0",
+          "amount": "142700752.0",
+          "close": "11.2"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "128171.7",
+          "amount": "146649232.0",
+          "close": "11.62"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "88084.23",
+          "amount": "100740504.0",
+          "close": "11.39"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "96272.01",
+          "amount": "111703296.0",
+          "close": "11.55"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "69082.54",
+          "amount": "80531032.0",
+          "close": "11.66"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "104280.12",
+          "amount": "120185040.0",
+          "close": "11.2"
+        }
+      ]
+    },
+    {
+      "code": "300538",
+      "name": "同益股份",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.950308",
+      "w8_price": "10.44",
+      "w8_change_pct": "-6.37",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "40101.0",
+      "tdx_today_amount": "43462188.0",
+      "tdx_close": "10.44",
+      "previous_close": "11.15",
+      "tdx_change_pct": "-6.367713004484304932735426010",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "46634.51",
+        "45637.0",
+        "43465.0",
+        "38829.0",
+        "36424.0"
+      ],
+      "previous5_amounts": [
+        "47881404.0",
+        "49366344.0",
+        "47272832.0",
+        "42460336.0",
+        "40552276.0"
+      ],
+      "mean_previous5_volume": "42197.902",
+      "mean_previous5_amount": "45506638.4",
+      "formula_volume_over_previous5_average": "0.9503079086728055816613821227",
+      "formula_amount_over_previous5_average": "0.9550735788912942424681494382",
+      "formula_volume_over_previous5_plus_today_average": "0.9582441009021009993567658133",
+      "w8_minus_formula": "9.13271944183386178773E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "46634.51",
+          "amount": "47881404.0",
+          "close": "10.64"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "45637.0",
+          "amount": "49366344.0",
+          "close": "10.9"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "43465.0",
+          "amount": "47272832.0",
+          "close": "10.81"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "38829.0",
+          "amount": "42460336.0",
+          "close": "10.94"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "36424.0",
+          "amount": "40552276.0",
+          "close": "11.15"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "40101.0",
+          "amount": "43462188.0",
+          "close": "10.44"
+        }
+      ]
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.822063",
+      "w8_price": "3.85",
+      "w8_change_pct": "-3.27",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "293442.88",
+      "tdx_today_amount": "116503504.0",
+      "tdx_close": "3.85",
+      "previous_close": "3.98",
+      "tdx_change_pct": "-3.266331658291457286432160800",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "319591.4",
+        "382971.92",
+        "539660.0",
+        "260044.2",
+        "282528.42"
+      ],
+      "previous5_amounts": [
+        "116828264.0",
+        "152013664.0",
+        "213902096.0",
+        "100462176.0",
+        "111665200.0"
+      ],
+      "mean_previous5_volume": "356959.188",
+      "mean_previous5_amount": "138974280.0",
+      "formula_volume_over_previous5_average": "0.8220628292106043226431812703",
+      "formula_amount_over_previous5_average": "0.8383098225081648201379420710",
+      "formula_volume_over_previous5_plus_today_average": "0.8471871774582672842190485114",
+      "w8_minus_formula": "1.707893956773568187297E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "319591.4",
+          "amount": "116828264.0",
+          "close": "3.77"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "382971.92",
+          "amount": "152013664.0",
+          "close": "4.06"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "539660.0",
+          "amount": "213902096.0",
+          "close": "3.81"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "260044.2",
+          "amount": "100462176.0",
+          "close": "3.88"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "282528.42",
+          "amount": "111665200.0",
+          "close": "3.98"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "293442.88",
+          "amount": "116503504.0",
+          "close": "3.85"
+        }
+      ]
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.87308",
+      "w8_price": "36.2",
+      "w8_change_pct": "-5.24",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "49365.65",
+      "tdx_today_amount": "185122320.0",
+      "tdx_close": "36.2",
+      "previous_close": "38.2",
+      "tdx_change_pct": "-5.235602094240837696335078530",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "53045.2",
+        "79141.85",
+        "75516.05",
+        "46339.21",
+        "28667.35"
+      ],
+      "previous5_amounts": [
+        "183499024.0",
+        "306528608.0",
+        "294769344.0",
+        "181300192.0",
+        "110489728.0"
+      ],
+      "mean_previous5_volume": "56541.932",
+      "mean_previous5_amount": "215317379.2",
+      "formula_volume_over_previous5_average": "0.8730803538867401984070866202",
+      "formula_amount_over_previous5_average": "0.8597648767963454758602226197",
+      "formula_volume_over_previous5_plus_today_average": "0.8919479740905760202407098558",
+      "w8_minus_formula": "-3.538867401984070866202E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "53045.2",
+          "amount": "183499024.0",
+          "close": "35.64"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "79141.85",
+          "amount": "306528608.0",
+          "close": "39.2"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "75516.05",
+          "amount": "294769344.0",
+          "close": "38.0"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "46339.21",
+          "amount": "181300192.0",
+          "close": "39.0"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "28667.35",
+          "amount": "110489728.0",
+          "close": "38.2"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "49365.65",
+          "amount": "185122320.0",
+          "close": "36.2"
+        }
+      ]
+    },
+    {
+      "code": "688306",
+      "name": "均普智能",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.760808",
+      "w8_price": "8.65",
+      "w8_change_pct": "-3.67",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "188591.36",
+      "tdx_today_amount": "168695744.0",
+      "tdx_close": "8.65",
+      "previous_close": "8.98",
+      "tdx_change_pct": "-3.674832962138084632516703790",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "230644.56",
+        "379201.36",
+        "253906.92",
+        "228617.76",
+        "147044.94"
+      ],
+      "previous5_amounts": [
+        "187782368.0",
+        "348516864.0",
+        "231350016.0",
+        "213378112.0",
+        "133555704.0"
+      ],
+      "mean_previous5_volume": "247883.108",
+      "mean_previous5_amount": "222916612.8",
+      "formula_volume_over_previous5_average": "0.7608076303448639993653782976",
+      "formula_amount_over_previous5_average": "0.7567661372611705142506992193",
+      "formula_volume_over_previous5_plus_today_average": "0.7923968434606303372903870422",
+      "w8_minus_formula": "3.696551360006346217024E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "230644.56",
+          "amount": "187782368.0",
+          "close": "8.55"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "379201.36",
+          "amount": "348516864.0",
+          "close": "9.56"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "253906.92",
+          "amount": "231350016.0",
+          "close": "8.96"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "228617.76",
+          "amount": "213378112.0",
+          "close": "9.27"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "147044.94",
+          "amount": "133555704.0",
+          "close": "8.98"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "188591.36",
+          "amount": "168695744.0",
+          "close": "8.65"
+        }
+      ]
+    },
+    {
+      "code": "603080",
+      "name": "新疆火炬",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.11583",
+      "w8_price": "19.74",
+      "w8_change_pct": "-5.32",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "81936.0",
+      "tdx_today_amount": "168465040.0",
+      "tdx_close": "19.74",
+      "previous_close": "20.85",
+      "tdx_change_pct": "-5.323741007194244604316546760",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "47917.0",
+        "11988.0",
+        "99696.0",
+        "75379.0",
+        "132172.13"
+      ],
+      "previous5_amounts": [
+        "78545736.0",
+        "22333644.0",
+        "182009648.0",
+        "153186272.0",
+        "281918400.0"
+      ],
+      "mean_previous5_volume": "73430.426",
+      "mean_previous5_amount": "143598740.0",
+      "formula_volume_over_previous5_average": "1.115831739829481583015737918",
+      "formula_amount_over_previous5_average": "1.173165168440893005050044311",
+      "formula_volume_over_previous5_plus_today_average": "1.094698272252263714919385645",
+      "w8_minus_formula": "-0.000001739829481583015737918",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "47917.0",
+          "amount": "78545736.0",
+          "close": "16.94"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "11988.0",
+          "amount": "22333644.0",
+          "close": "18.63"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "99696.0",
+          "amount": "182009648.0",
+          "close": "18.56"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "75379.0",
+          "amount": "153186272.0",
+          "close": "20.42"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "132172.13",
+          "amount": "281918400.0",
+          "close": "20.85"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "81936.0",
+          "amount": "168465040.0",
+          "close": "19.74"
+        }
+      ]
+    },
+    {
+      "code": "301210",
+      "name": "金杨精密",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.758675",
+      "w8_price": "28.04",
+      "w8_change_pct": "-6.56",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "78600.21",
+      "tdx_today_amount": "230466080.0",
+      "tdx_close": "28.04",
+      "previous_close": "30.01",
+      "tdx_change_pct": "-6.564478507164278573808730420",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "145708.88",
+        "112221.95",
+        "71410.07",
+        "106225.17",
+        "82443.54"
+      ],
+      "previous5_amounts": [
+        "357961824.0",
+        "303915936.0",
+        "195503520.0",
+        "315124192.0",
+        "249227360.0"
+      ],
+      "mean_previous5_volume": "103601.922",
+      "mean_previous5_amount": "284346566.4",
+      "formula_volume_over_previous5_average": "0.7586752106780412818982257877",
+      "formula_amount_over_previous5_average": "0.8105112114341325135832552821",
+      "formula_volume_over_previous5_plus_today_average": "0.7904684840755722056334909137",
+      "w8_minus_formula": "-2.106780412818982257877E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "145708.88",
+          "amount": "357961824.0",
+          "close": "26.14"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "112221.95",
+          "amount": "303915936.0",
+          "close": "27.68"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "71410.07",
+          "amount": "195503520.0",
+          "close": "27.61"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "106225.17",
+          "amount": "315124192.0",
+          "close": "29.97"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "82443.54",
+          "amount": "249227360.0",
+          "close": "30.01"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "78600.21",
+          "amount": "230466080.0",
+          "close": "28.04"
+        }
+      ]
+    },
+    {
+      "code": "300946",
+      "name": "恒而达",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.689686",
+      "w8_price": "32.39",
+      "w8_change_pct": "-5.98",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "32472.44",
+      "tdx_today_amount": "108515008.0",
+      "tdx_close": "32.39",
+      "previous_close": "34.45",
+      "tdx_change_pct": "-5.979680696661828737300435410",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "16072.48",
+        "39582.19",
+        "83446.6",
+        "58401.71",
+        "37911.84"
+      ],
+      "previous5_amounts": [
+        "44623584.0",
+        "130896184.0",
+        "303847104.0",
+        "209871024.0",
+        "132334488.0"
+      ],
+      "mean_previous5_volume": "47082.964",
+      "mean_previous5_amount": "164314476.8",
+      "formula_volume_over_previous5_average": "0.6896855516572830886347766891",
+      "formula_amount_over_previous5_average": "0.6604105135062572891934011258",
+      "formula_volume_over_previous5_plus_today_average": "0.7273008802284961218387167795",
+      "w8_minus_formula": "4.483427169113652233109E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "16072.48",
+          "amount": "44623584.0",
+          "close": "28.95"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "39582.19",
+          "amount": "130896184.0",
+          "close": "34.74"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "83446.6",
+          "amount": "303847104.0",
+          "close": "35.5"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "58401.71",
+          "amount": "209871024.0",
+          "close": "36.23"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "37911.84",
+          "amount": "132334488.0",
+          "close": "34.45"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "32472.44",
+          "amount": "108515008.0",
+          "close": "32.39"
+        }
+      ]
+    },
+    {
+      "code": "000559",
+      "name": "万向钱潮",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.17143",
+      "w8_price": "10.19",
+      "w8_change_pct": "-5.12",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "984241.52",
+      "tdx_today_amount": "1054033600.0",
+      "tdx_close": "10.19",
+      "previous_close": "10.74",
+      "tdx_change_pct": "-5.121042830540037243947858470",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "945601.76",
+        "1023720.56",
+        "1082648.0",
+        "665958.0",
+        "483111.44"
+      ],
+      "previous5_amounts": [
+        "928688832.0",
+        "1115031936.0",
+        "1207239680.0",
+        "736513472.0",
+        "523297728.0"
+      ],
+      "mean_previous5_volume": "840207.952",
+      "mean_previous5_amount": "902154329.6",
+      "formula_volume_over_previous5_average": "1.171426094762787962759009927",
+      "formula_amount_over_previous5_average": "1.168351761352562265639211537",
+      "formula_volume_over_previous5_plus_today_average": "1.138886938067899761071399390",
+      "w8_minus_formula": "0.000003905237212037240990073",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "945601.76",
+          "amount": "928688832.0",
+          "close": "10.31"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "1023720.56",
+          "amount": "1115031936.0",
+          "close": "11.34"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "1082648.0",
+          "amount": "1207239680.0",
+          "close": "11.02"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "665958.0",
+          "amount": "736513472.0",
+          "close": "11.05"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "483111.44",
+          "amount": "523297728.0",
+          "close": "10.74"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "984241.52",
+          "amount": "1054033600.0",
+          "close": "10.19"
+        }
+      ]
+    },
+    {
+      "code": "002520",
+      "name": "日发精机",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.746249",
+      "w8_price": "6.53",
+      "w8_change_pct": "-4.53",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "562230.92",
+      "tdx_today_amount": "378043168.0",
+      "tdx_close": "6.53",
+      "previous_close": "6.84",
+      "tdx_change_pct": "-4.532163742690058479532163740",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "897104.64",
+        "1088253.6",
+        "758952.56",
+        "543216.0",
+        "479519.92"
+      ],
+      "previous5_amounts": [
+        "580777344.0",
+        "777183360.0",
+        "531989760.0",
+        "382087424.0",
+        "330598080.0"
+      ],
+      "mean_previous5_volume": "753409.344",
+      "mean_previous5_amount": "520527193.6",
+      "formula_volume_over_previous5_average": "0.7462489342314289109745896648",
+      "formula_amount_over_previous5_average": "0.7262697754279249244587401322",
+      "formula_volume_over_previous5_plus_today_average": "0.7792028602720891792931995926",
+      "w8_minus_formula": "6.57685710890254103352E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "897104.64",
+          "amount": "580777344.0",
+          "close": "6.75"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "1088253.6",
+          "amount": "777183360.0",
+          "close": "7.3"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "758952.56",
+          "amount": "531989760.0",
+          "close": "6.99"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "543216.0",
+          "amount": "382087424.0",
+          "close": "7.04"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "479519.92",
+          "amount": "330598080.0",
+          "close": "6.84"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "562230.92",
+          "amount": "378043168.0",
+          "close": "6.53"
+        }
+      ]
+    },
+    {
+      "code": "000837",
+      "name": "秦川机床",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.651104",
+      "w8_price": "9.36",
+      "w8_change_pct": "-4.2",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "249037.88",
+      "tdx_today_amount": "238245280.0",
+      "tdx_close": "9.36",
+      "previous_close": "9.77",
+      "tdx_change_pct": "-4.196519959058341862845445240",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "242545.08",
+        "698456.4",
+        "471199.6",
+        "297680.62",
+        "202546.2"
+      ],
+      "previous5_amounts": [
+        "215568208.0",
+        "697152896.0",
+        "463049088.0",
+        "294868448.0",
+        "199647952.0"
+      ],
+      "mean_previous5_volume": "382485.58",
+      "mean_previous5_amount": "374057318.4",
+      "formula_volume_over_previous5_average": "0.6511039710307510155023360619",
+      "formula_amount_over_previous5_average": "0.6369218520281195492845622667",
+      "formula_volume_over_previous5_plus_today_average": "0.6913027695492824318504824998",
+      "w8_minus_formula": "2.89692489844976639381E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "242545.08",
+          "amount": "215568208.0",
+          "close": "9.24"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "698456.4",
+          "amount": "697152896.0",
+          "close": "10.16"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "471199.6",
+          "amount": "463049088.0",
+          "close": "9.85"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "297680.62",
+          "amount": "294868448.0",
+          "close": "9.93"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "202546.2",
+          "amount": "199647952.0",
+          "close": "9.77"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "249037.88",
+          "amount": "238245280.0",
+          "close": "9.36"
+        }
+      ]
+    },
+    {
+      "code": "300718",
+      "name": "长盛轴承",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.836255",
+      "w8_price": "45.5",
+      "w8_change_pct": "-6.22",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "68625.76",
+      "tdx_today_amount": "324325568.0",
+      "tdx_close": "45.5",
+      "previous_close": "48.52",
+      "tdx_change_pct": "-6.224237427864798021434460020",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "85504.28",
+        "131647.7",
+        "91943.67",
+        "58635.62",
+        "42584.76"
+      ],
+      "previous5_amounts": [
+        "392906688.0",
+        "661540736.0",
+        "460936864.0",
+        "291285152.0",
+        "207883552.0"
+      ],
+      "mean_previous5_volume": "82063.206",
+      "mean_previous5_amount": "402910598.4",
+      "formula_volume_over_previous5_average": "0.8362549228213189721103511359",
+      "formula_amount_over_previous5_average": "0.8049566561116303462321630505",
+      "formula_volume_over_previous5_plus_today_average": "0.8597173364220315792447345219",
+      "w8_minus_formula": "7.71786810278896488641E-8",
+      "rounded5dp_match": false,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "85504.28",
+          "amount": "392906688.0",
+          "close": "48.15"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "131647.7",
+          "amount": "661540736.0",
+          "close": "52.14"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "91943.67",
+          "amount": "460936864.0",
+          "close": "49.4"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "58635.62",
+          "amount": "291285152.0",
+          "close": "49.6"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "42584.76",
+          "amount": "207883552.0",
+          "close": "48.52"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "68625.76",
+          "amount": "324325568.0",
+          "close": "45.5"
+        }
+      ]
+    },
+    {
+      "code": "603009",
+      "name": "北特科技",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.54146",
+      "w8_price": "58.88",
+      "w8_change_pct": "4.03",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "246168.44",
+      "tdx_today_amount": "1478841216.0",
+      "tdx_close": "58.88",
+      "previous_close": "56.6",
+      "tdx_change_pct": "4.028268551236749116607773900",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "83648.0",
+        "94918.17",
+        "215505.54",
+        "221674.82",
+        "182747.02"
+      ],
+      "previous5_amounts": [
+        "363554784.0",
+        "469694400.0",
+        "1171364480.0",
+        "1235507328.0",
+        "1033541696.0"
+      ],
+      "mean_previous5_volume": "159698.71",
+      "mean_previous5_amount": "854732537.6",
+      "formula_volume_over_previous5_average": "1.541455406872103099643071632",
+      "formula_amount_over_previous5_average": "1.730180086688207995511320055",
+      "formula_volume_over_previous5_plus_today_average": "1.413864631946645249340411055",
+      "w8_minus_formula": "0.000004593127896900356928368",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "83648.0",
+          "amount": "363554784.0",
+          "close": "45.16"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "94918.17",
+          "amount": "469694400.0",
+          "close": "49.68"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "215505.54",
+          "amount": "1171364480.0",
+          "close": "54.65"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "221674.82",
+          "amount": "1235507328.0",
+          "close": "56.22"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "182747.02",
+          "amount": "1033541696.0",
+          "close": "56.6"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "246168.44",
+          "amount": "1478841216.0",
+          "close": "58.88"
+        }
+      ]
+    },
+    {
+      "code": "603667",
+      "name": "五洲新春",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.899472",
+      "w8_price": "50.84",
+      "w8_change_pct": "-4.47",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "266272.46",
+      "tdx_today_amount": "1412277120.0",
+      "tdx_close": "50.84",
+      "previous_close": "53.22",
+      "tdx_change_pct": "-4.472003006388575723412251030",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "280036.64",
+        "303111.72",
+        "414048.8",
+        "268611.56",
+        "214351.4"
+      ],
+      "previous5_amounts": [
+        "1305025280.0",
+        "1573758080.0",
+        "2249345536.0",
+        "1464505856.0",
+        "1149525120.0"
+      ],
+      "mean_previous5_volume": "296032.024",
+      "mean_previous5_amount": "1548431974.4",
+      "formula_volume_over_previous5_average": "0.8994718084959619098506721016",
+      "formula_amount_over_previous5_average": "0.9120692050725970852181338164",
+      "formula_volume_over_previous5_plus_today_average": "0.9147989898356110603479465550",
+      "w8_minus_formula": "1.915040380901493278984E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "280036.64",
+          "amount": "1305025280.0",
+          "close": "48.82"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "303111.72",
+          "amount": "1573758080.0",
+          "close": "53.7"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "414048.8",
+          "amount": "2249345536.0",
+          "close": "53.87"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "268611.56",
+          "amount": "1464505856.0",
+          "close": "54.9"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "214351.4",
+          "amount": "1149525120.0",
+          "close": "53.22"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "266272.46",
+          "amount": "1412277120.0",
+          "close": "50.84"
+        }
+      ]
+    },
+    {
+      "code": "300953",
+      "name": "震裕科技",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.833168",
+      "w8_price": "97",
+      "w8_change_pct": "-4.26",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "93064.15",
+      "tdx_today_amount": "937291840.0",
+      "tdx_close": "97.0",
+      "previous_close": "101.32",
+      "tdx_change_pct": "-4.263718910382945124358468220",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "124150.62",
+        "152402.07",
+        "114062.41",
+        "99659.49",
+        "68221.03"
+      ],
+      "previous5_amounts": [
+        "1096797440.0",
+        "1550980992.0",
+        "1173385344.0",
+        "1042338816.0",
+        "702935680.0"
+      ],
+      "mean_previous5_volume": "111699.124",
+      "mean_previous5_amount": "1113287654.4",
+      "formula_volume_over_previous5_average": "0.8331681276211261961194968727",
+      "formula_amount_over_previous5_average": "0.8419134410550416681239719674",
+      "formula_volume_over_previous5_plus_today_average": "0.8569972022674143923895117097",
+      "w8_minus_formula": "-1.276211261961194968727E-7",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "124150.62",
+          "amount": "1096797440.0",
+          "close": "95.45"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "152402.07",
+          "amount": "1550980992.0",
+          "close": "107.61"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "114062.41",
+          "amount": "1173385344.0",
+          "close": "101.98"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "99659.49",
+          "amount": "1042338816.0",
+          "close": "105.9"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "68221.03",
+          "amount": "702935680.0",
+          "close": "101.32"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "93064.15",
+          "amount": "937291840.0",
+          "close": "97.0"
+        }
+      ]
+    },
+    {
+      "code": "002600",
+      "name": "领益智造",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "0.736359",
+      "w8_price": "10.56",
+      "w8_change_pct": "-3.39",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "749016.0",
+      "tdx_today_amount": "809041728.0",
+      "tdx_close": "10.56",
+      "previous_close": "10.93",
+      "tdx_change_pct": "-3.385178408051235132662397070",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "1096095.52",
+        "1652823.68",
+        "866753.92",
+        "820787.36",
+        "649482.16"
+      ],
+      "previous5_amounts": [
+        "1118791040.0",
+        "1837321216.0",
+        "966504128.0",
+        "911392896.0",
+        "716229568.0"
+      ],
+      "mean_previous5_volume": "1017188.528",
+      "mean_previous5_amount": "1110047769.6",
+      "formula_volume_over_previous5_average": "0.7363590714817813989345345822",
+      "formula_amount_over_previous5_average": "0.7288350557125429136126431437",
+      "formula_volume_over_previous5_plus_today_average": "0.7702018604196995644856875969",
+      "w8_minus_formula": "-7.14817813989345345822E-8",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "1096095.52",
+          "amount": "1118791040.0",
+          "close": "10.58"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "1652823.68",
+          "amount": "1837321216.0",
+          "close": "11.27"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "866753.92",
+          "amount": "966504128.0",
+          "close": "11.11"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "820787.36",
+          "amount": "911392896.0",
+          "close": "11.05"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "649482.16",
+          "amount": "716229568.0",
+          "close": "10.93"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "749016.0",
+          "amount": "809041728.0",
+          "close": "10.56"
+        }
+      ]
+    },
+    {
+      "code": "688028",
+      "name": "沃尔德",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "1.11098",
+      "w8_price": "68.47",
+      "w8_change_pct": "-11",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "108152.07",
+      "tdx_today_amount": "780111488.0",
+      "tdx_close": "68.47",
+      "previous_close": "76.93",
+      "tdx_change_pct": "-10.99701026907578317951384375",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "115672.97",
+        "120794.34",
+        "78184.7",
+        "80449.33",
+        "91641.58"
+      ],
+      "previous5_amounts": [
+        "725160064.0",
+        "864937344.0",
+        "570933120.0",
+        "603362816.0",
+        "713729088.0"
+      ],
+      "mean_previous5_volume": "97348.584",
+      "mean_previous5_amount": "695624486.4",
+      "formula_volume_over_previous5_average": "1.110977330702622238449816589",
+      "formula_amount_over_previous5_average": "1.121454898802136244064222751",
+      "formula_volume_over_previous5_plus_today_average": "1.090801621980376738422355851",
+      "w8_minus_formula": "0.000002669297377761550183411",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "115672.97",
+          "amount": "725160064.0",
+          "close": "68.2"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "120794.34",
+          "amount": "864937344.0",
+          "close": "74.89"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "78184.7",
+          "amount": "570933120.0",
+          "close": "72.37"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "80449.33",
+          "amount": "603362816.0",
+          "close": "76.77"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "91641.58",
+          "amount": "713729088.0",
+          "close": "76.93"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "108152.07",
+          "amount": "780111488.0",
+          "close": "68.47"
+        }
+      ]
+    },
+    {
+      "code": "603608",
+      "name": "天创股份",
+      "date": "2026-12-04",
+      "w8_vol_ratio": "2.55573",
+      "w8_price": "19.54",
+      "w8_change_pct": "-7.39",
+      "sample_path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+      "sample_captured_at_local": "2026-12-05T22:55:20+08:00",
+      "tdx_bar_date": "2026-12-04",
+      "tdx_today_volume": "557002.96",
+      "tdx_today_amount": "1148517376.0",
+      "tdx_close": "19.54",
+      "previous_close": "21.1",
+      "tdx_change_pct": "-7.393364928909952606635071090",
+      "close_matches": true,
+      "change_pct_matches_2dp": true,
+      "previous5_dates": [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "previous5_volumes": [
+        "179933.06",
+        "19129.21",
+        "15561.0",
+        "70413.82",
+        "804678.32"
+      ],
+      "previous5_amounts": [
+        "264444880.0",
+        "31142354.0",
+        "27869752.0",
+        "138715232.0",
+        "1678898944.0"
+      ],
+      "mean_previous5_volume": "217943.082",
+      "mean_previous5_amount": "428214232.4",
+      "formula_volume_over_previous5_average": "2.555726728687814004575745148",
+      "formula_amount_over_previous5_average": "2.682109302072791170497302695",
+      "formula_volume_over_previous5_plus_today_average": "2.029501717406601834410822781",
+      "w8_minus_formula": "0.000003271312185995424254852",
+      "rounded5dp_match": true,
+      "bars_used": [
+        {
+          "date": "2026-11-27",
+          "volume": "179933.06",
+          "amount": "264444880.0",
+          "close": "14.8"
+        },
+        {
+          "date": "2026-11-30",
+          "volume": "19129.21",
+          "amount": "31142354.0",
+          "close": "16.28"
+        },
+        {
+          "date": "2026-12-01",
+          "volume": "15561.0",
+          "amount": "27869752.0",
+          "close": "17.91"
+        },
+        {
+          "date": "2026-12-02",
+          "volume": "70413.82",
+          "amount": "138715232.0",
+          "close": "19.7"
+        },
+        {
+          "date": "2026-12-03",
+          "volume": "804678.32",
+          "amount": "1678898944.0",
+          "close": "21.1"
+        },
+        {
+          "date": "2026-12-04",
+          "volume": "557002.96",
+          "amount": "1148517376.0",
+          "close": "19.54"
+        }
+      ]
+    }
+  ]
+}

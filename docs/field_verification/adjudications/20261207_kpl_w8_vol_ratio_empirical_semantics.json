@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md",
+  "evidence_sha256": "8a7b694bbfc677ce2fd564fe8518b77bd13a3b2f37923ba81acceaa1e68ae72d",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-vol-ratio",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "vol_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "vol_ratio",
+        "meaning": "量比",
+        "unit": "—"
+      },
+      "canonical": "vol_ratio",
+      "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
+      "unit": "—",
+      "section": "2026-12-07 KPL W8 vol_ratio 来源内实证定案",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 保存 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list；固定版本第三方解析表只定位数组位置 [21] 为“量比”，不视为开盘啦官方 API schema。两份 Type=0 留存响应的 Day 为 2026-11-20、2026-12-04，共 50 行、27 只股票；W8 price[5] 与同股同日 TDX 收盘价 50/50 完全一致，change_pct[6] 与相邻交易日收盘价复算值舍入至 0.01 个百分点后 50/50 一致，逐股锚定数据日。通达信官方函数表将 DYNAINFO(17) 定义为量比、DYNAINFO(16) 定义为前 5 日每分钟均量，但不公布本轮验证的完整公式。盘后 W8 vol_ratio[21] 与当日 TDX 成交量/前 5 个有效交易日日成交量均值 50/50 在 0.000005 绝对误差内，最大差 0.000004593128；49/50 按五位小数吻合，余下 1 条（300718）差值 0.000000077179，按六位小数吻合。金额比和含当日均值的两个替代公式均 0/50 命中。确认精确 KPL W8 来源路径的指标语义和盘后观察口径，不外推盘中算法，不建立跨来源 mappings 或替代关系。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两份 KPL W8 Type=0 原始响应的全部 50 行、27 只股票；以响应 Day 和同股 TDX 收盘价/涨跌幅锚定来源日期，比较 vol_ratio[21] 与当日成交量除以前 5 个有效交易日日成交量均值，并检查成交额比和包含当日的均值两种替代口径。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    }
+  ]
+}

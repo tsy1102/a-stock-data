@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 277,
+      "registry_status_only_single_source": 276,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 497,
-      "verified": 2098,
-      "verified_by_empirical_addendum": 442,
+      "unverified": 496,
+      "verified": 2099,
+      "verified_by_empirical_addendum": 443,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -38553,7 +38553,7 @@
         "Levistock历史未归属": "unverified",
         "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "unverified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -46696,6 +46696,9 @@
       "开盘红(Levistock适配)"
     ],
     "limit_pattern_text": [
+      "开盘啦(kpl_w8)"
+    ],
+    "vol_ratio": [
       "开盘啦(kpl_w8)"
     ]
   },
@@ -338518,17 +338521,120 @@
       "identity": "开盘啦(kpl_w8)::vol_ratio",
       "path": "vol_ratio",
       "canonical": "vol_ratio",
-      "meaning": "量比",
+      "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
       "unit": "—",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 vol_ratio 来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-vol-ratio"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md",
+        "evidence_sha256": "8a7b694bbfc677ce2fd564fe8518b77bd13a3b2f37923ba81acceaa1e68ae72d",
+        "sample": {
+          "scope": "2026-11-20 与 2026-12-04 两份 KPL W8 Type=0 原始响应的全部 50 行、27 只股票；以响应 Day 和同股 TDX 收盘价/涨跌幅锚定来源日期，比较 vol_ratio[21] 与当日成交量除以前 5 个有效交易日日成交量均值，并检查成交额比和包含当日的均值两种替代口径。",
+          "comparison_count": 50,
+          "matched_count": 50,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 50,
+          "stock_count": 27
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 vol_ratio 来源内实证定案",
+          "canonical": "vol_ratio",
+          "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
+          "unit": "—",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-vol-ratio",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md",
+          "evidence_sha256": "8a7b694bbfc677ce2fd564fe8518b77bd13a3b2f37923ba81acceaa1e68ae72d",
+          "metadata_change": {
+            "before": {
+              "canonical": "vol_ratio",
+              "meaning": "量比",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "vol_ratio",
+              "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
+              "unit": "—"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 KPL W8 Type=0 原始响应的全部 50 行、27 只股票；以响应 Day 和同股 TDX 收盘价/涨跌幅锚定来源日期，比较 vol_ratio[21] 与当日成交量除以前 5 个有效交易日日成交量均值，并检查成交额比和包含当日的均值两种替代口径。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-vol-ratio",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md",
+          "evidence_sha256": "8a7b694bbfc677ce2fd564fe8518b77bd13a3b2f37923ba81acceaa1e68ae72d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "vol_ratio",
+            "meaning": "量比",
+            "unit": "—"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "vol_ratio",
+              "meaning": "量比",
+              "unit": "—"
+            },
+            "after": {
+              "canonical": "vol_ratio",
+              "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
+              "unit": "—"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器 kpl_get_stock_list_w8() 保存 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list；固定版本第三方解析表只定位数组位置 [21] 为“量比”，不视为开盘啦官方 API schema。两份 Type=0 留存响应的 Day 为 2026-11-20、2026-12-04，共 50 行、27 只股票；W8 price[5] 与同股同日 TDX 收盘价 50/50 完全一致，change_pct[6] 与相邻交易日收盘价复算值舍入至 0.01 个百分点后 50/50 一致，逐股锚定数据日。通达信官方函数表将 DYNAINFO(17) 定义为量比、DYNAINFO(16) 定义为前 5 日每分钟均量，但不公布本轮验证的完整公式。盘后 W8 vol_ratio[21] 与当日 TDX 成交量/前 5 个有效交易日日成交量均值 50/50 在 0.000005 绝对误差内，最大差 0.000004593128；49/50 按五位小数吻合，余下 1 条（300718）差值 0.000000077179，按六位小数吻合。金额比和含当日均值的两个替代公式均 0/50 命中。确认精确 KPL W8 来源路径的指标语义和盘后观察口径，不外推盘中算法，不建立跨来源 mappings 或替代关系。",
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 KPL W8 Type=0 原始响应的全部 50 行、27 只股票；以响应 Day 和同股 TDX 收盘价/涨跌幅锚定来源日期，比较 vol_ratio[21] 与当日成交量除以前 5 个有效交易日日成交量均值，并检查成交额比和包含当日的均值两种替代口径。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

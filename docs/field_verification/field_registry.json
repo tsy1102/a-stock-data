@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 278,
+      "registry_status_only_single_source": 277,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 498,
-      "verified": 2097,
-      "verified_by_empirical_addendum": 441,
+      "unverified": 497,
+      "verified": 2098,
+      "verified_by_empirical_addendum": 442,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -7175,7 +7175,7 @@
         "市场源(market_sources)": "unverified",
         "开盘啦(kpl)": "unverified",
         "开盘啦(kpl_limit_up_detail)": "verified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -41110,7 +41110,8 @@
     ],
     "amplitude": [
       "FTShare REST",
-      "开盘啦(kpl_limit_up_detail)"
+      "开盘啦(kpl_limit_up_detail)",
+      "开盘啦(kpl_w8)"
     ],
     "amplitude_pct": [
       "AxData",
@@ -335679,16 +335680,74 @@
       "identity": "开盘啦(kpl_w8)::amplitude",
       "path": "amplitude",
       "canonical": "amplitude",
-      "meaning": "振幅%",
+      "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
       "unit": "%",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 amplitude 来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-amplitude"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md",
+        "evidence_sha256": "8796a34c97696f4ee5d1a188acae6c1ee36abbbb3dadaae0cf90870ec097043d",
+        "sample": {
+          "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应的全部 50 行，按股票代码与数据日分别匹配项目 TDX 日 K；比较 W8 amplitude[33] 与 (High-Low)/前一有效交易日 Close×100%，并与 (High-Low)/Low×100% 作为竞争公式对照。",
+          "comparison_count": 50,
+          "matched_count": 50,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 50,
+          "stock_count": 27
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 amplitude 来源内实证定案",
+          "canonical": "amplitude",
+          "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-amplitude",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md",
+          "evidence_sha256": "8796a34c97696f4ee5d1a188acae6c1ee36abbbb3dadaae0cf90870ec097043d",
+          "metadata_change": {
+            "before": {
+              "canonical": "amplitude",
+              "meaning": "振幅%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "amplitude",
+              "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应的全部 50 行，按股票代码与数据日分别匹配项目 TDX 日 K；比较 W8 amplitude[33] 与 (High-Low)/前一有效交易日 Close×100%，并与 (High-Low)/Low×100% 作为竞争公式对照。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -335749,6 +335808,49 @@
           "restored_status": "unverified",
           "restored_status_resolution": "aggregate_status_scope_unresolved",
           "rationale": "旧裁决的样本与适配器来自 runtime alias kpl / raw_kpl.json，而该精确来源登记为开盘啦(kpl_limit_up_detail)；开盘啦(kpl) 的 runtime alias 是 market_sources。这撤回证据对旧身份的证明效力，不证伪旧字段。"
+        },
+        {
+          "id": "20261207-kpl-w8-amplitude",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_amplitude_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md",
+          "evidence_sha256": "8796a34c97696f4ee5d1a188acae6c1ee36abbbb3dadaae0cf90870ec097043d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "amplitude",
+            "meaning": "振幅%",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "amplitude",
+              "meaning": "振幅%",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "amplitude",
+              "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目适配器 kpl_get_stock_list_w8() 读取 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list；固定版本第三方槽位表只用于定位数组位置 [33] 为 amplitude，不充当开盘啦官方 schema。两份 Type=0 原始响应覆盖 2026-11-20 和 2026-12-04，共 50 行、27 只股票。W8 price[5] 与同股同日 TDX 日 K 收盘价 50/50 精确相同，W8 change_pct[6] 与相邻有效日 K 收盘价计算的涨跌幅四舍五入到 0.01 个百分点后 50/50 相同，为日期提供逐股锚。证监会《证券期货业统计指标标准指引（2019 年修订）》列有以前收盘价和最低价为分母的两种振幅口径；50/50 的 W8 值按前收盘价公式四舍五入到 0.01% 后匹配，未舍入最大绝对差 0.004937 个百分点；最低价分母公式 0/50 匹配。仅确认该 W8 字段的经验语义，不建立与 TDX、KPH 或其他提供方的映射或替代关系。",
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应的全部 50 行，按股票代码与数据日分别匹配项目 TDX 日 K；比较 W8 amplitude[33] 与 (High-Low)/前一有效交易日 Close×100%，并与 (High-Low)/Low×100% 作为竞争公式对照。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27
+          }
         }
       ],
       "superseded_status_evidence": {

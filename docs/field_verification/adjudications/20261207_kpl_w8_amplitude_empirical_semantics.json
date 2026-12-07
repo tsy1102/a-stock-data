@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md",
+  "evidence_sha256": "8796a34c97696f4ee5d1a188acae6c1ee36abbbb3dadaae0cf90870ec097043d",
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-amplitude",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "amplitude"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "amplitude",
+        "meaning": "振幅%",
+        "unit": "%"
+      },
+      "canonical": "amplitude",
+      "meaning": "该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100%",
+      "unit": "%",
+      "section": "2026-12-07 KPL W8 amplitude 来源内实证定案",
+      "rationale": "项目适配器 kpl_get_stock_list_w8() 读取 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list；固定版本第三方槽位表只用于定位数组位置 [33] 为 amplitude，不充当开盘啦官方 schema。两份 Type=0 原始响应覆盖 2026-11-20 和 2026-12-04，共 50 行、27 只股票。W8 price[5] 与同股同日 TDX 日 K 收盘价 50/50 精确相同，W8 change_pct[6] 与相邻有效日 K 收盘价计算的涨跌幅四舍五入到 0.01 个百分点后 50/50 相同，为日期提供逐股锚。证监会《证券期货业统计指标标准指引（2019 年修订）》列有以前收盘价和最低价为分母的两种振幅口径；50/50 的 W8 值按前收盘价公式四舍五入到 0.01% 后匹配，未舍入最大绝对差 0.004937 个百分点；最低价分母公式 0/50 匹配。仅确认该 W8 字段的经验语义，不建立与 TDX、KPH 或其他提供方的映射或替代关系。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应的全部 50 行，按股票代码与数据日分别匹配项目 TDX 日 K；比较 W8 amplitude[33] 与 (High-Low)/前一有效交易日 Close×100%，并与 (High-Low)/Low×100% 作为竞争公式对照。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    }
+  ]
+}

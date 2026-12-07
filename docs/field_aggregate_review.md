@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 193 个 code；聚合定义不完整 115 个 code；疑似合并文本 816 条逐源记录。
+> 聚合歧义 193 个 code；聚合定义不完整 115 个 code；疑似合并文本 817 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -525,7 +525,7 @@
 | 市场源(market_sources) · `amplitude` | — | — | — | `unverified` |
 | 开盘啦(kpl) · `amplitude` | amplitude | 振幅% | % | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | % | `verified` |
-| 开盘啦(kpl_w8) · `amplitude` | amplitude | 振幅% | % | `unverified` |
+| 开盘啦(kpl_w8) · `amplitude` | amplitude | 该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100% | % | `verified` |
 
 ### `amplitude_pct` — ambiguous
 
@@ -3727,6 +3727,7 @@
 | 开盘啦(kpl_limit_up_detail) | `turnover_real` | turnover_real | 实际换手率；与 KPH turnover_rate 两日逐值一致 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `zt_time` | limit_time | 涨停时间；与 KPH limit_time 两日逐值一致 | `verified` |
 | 开盘啦(kpl_w8) | `Day` | w8_response_data_date | W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。 | `verified` |
+| 开盘啦(kpl_w8) | `amplitude` | amplitude | 该请求数据日的日振幅=(当日最高价-最低价)/前收盘价×100% | `verified` |
 | 开盘啦(kpl_w8) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
 | 开盘啦(kpl_w8) | `limit_pattern_text` | limit_pattern_text | 涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。 | `verified` |
 | 开盘啦(kpl_w8) | `main_net` | main_net | 主力净额（主力买入额 + 主力卖出额；卖出额为负值） | `verified` |

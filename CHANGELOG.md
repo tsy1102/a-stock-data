@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.60] - 2026-12-07
+
+### KPL W8 振幅公式定案
+- 按 2026-11-20、2026-12-04 两个 W8 数据日的 50 条样本和 TDX 历史日 K，确认 `开盘啦(kpl_w8)::amplitude` 是以前收盘价为分母的日振幅，单位 `%`；最低价分母公式 0/50 命中。
+- 只验证该精确来源路径，不新增跨来源映射。日常未验证路径由 378 降至 377，状态冲突仍为 4。
+- 详见[第 82 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round82.md)和[KPL W8 `amplitude` 裁决证据](docs/field_verification/adjudications/20261207_kpl_w8_amplitude_empirical_semantics.md)。
+
 ## [17.8.59] - 2026-12-07
 
 ### KPL W8 成交额语义定案

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.68] - 2026-12-07
+
+### 撤回未满足收盘证据资格的 KPL W8 定案
+- 第 88、89 轮复用的 TDX 历史日 K 文件虽只含截至 12 月 4 日的已完成交易日，但文件于 12:47 生成，且没有逐代码缓存命中/联网请求凭据；按收盘碰撞规约撤回其对 `turnover_pct`、`real_turnover_rate` 的定案效力，恢复为未验证。该处理不表示字段释义已被证伪。
+- 日常未验证路径由 370 恢复为 372，KPL W8 未验证路径由 9 恢复为 11，状态冲突仍为 4；两轮计算仅保留为探索记录，不再写入当前主字典。
+- 破解/碰撞仅授权使用归档样本时，不因样本缺口自动启动采集、健康探测或行情接口请求；缺少可资格化的收盘证据时先记录缺口。
+- 详见[第 90 轮更正](docs/field_verification/research/20261207_unknown_field_rotation_round90.md)及[证据资格撤回记录](docs/field_verification/adjudications/20261207_kpl_w8_intraday_evidence_eligibility_withdrawal.md)。
+
 ## [17.8.67] - 2026-12-07
 
 ### KPL W8 实际换手率定案

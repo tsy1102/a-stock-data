@@ -280,6 +280,14 @@ $decision = 'docs\field_verification\adjudications\YYYYMMDD_candidate_review.jso
 
 若复核没有可用的非空可比样本，且当前证据只能说明关系尚未证实或证伪，则必须区分“未决”与“活动映射”：不据此把字段判为不等价或修改两端字段状态，但也不得让仅有旧数值碰撞依据的关系继续以已定案关系参与候选抑制。将精确关系和旧证据保留在日期化未决审计记录中，并从活动 registry 与对齐表移除；若 registry 双向存储，须同时移除两向。后续出现合格新候选时按现行跨源门槛复核，通过后才重新登记。
 
+## 撤回不合格的定案证据
+
+若复核发现既有定案依赖不满足日期、采集时段、来源身份、原始归档或可追溯性要求的证据，但尚无证据证明字段释义本身错误，应撤回该证据的定案资格，而不是将字段标为 `disproved` 或宣称语义被证伪。按精确 `(source, 完整 code path)` 建立日期化撤回记录，列明被撤回的裁决 ID、证据缺陷、原始数据日期与生成/采集时点，以及是否可能发生盘中值混入；保留旧裁决、报告和原始样本，不覆写历史文件。
+
+字段当前状态恢复为被撤回裁决前最近一次可核验状态：恢复原 `status`、`status_resolution`、`canonical`、`meaning`、`unit` 和活动状态证据；若不能可靠恢复，则设为 `unverified / status_missing` 并清空未证实释义。活动 `reference_evidence` 中仅移除依赖不合格证据的项目，完整保留旧裁决于 `adjudications` 历史，并追加带撤回记录路径与摘要哈希的更正事件。不要复用 `historical_meaning_withdrawn_unresolved`，除非有数据反例或契约证据确实推翻了旧释义。此流程不自动删除映射；只在映射失去独立合格证据时单独核查其是否仍成立。
+
+更新后重建注册表投影与生成字典视图，运行 registry parity、同步校验和受影响碰撞回归。历史报告保留原样；在当前轮次记录和 changelog 链接撤回文件，明确该语义仍未决。缺少合格证据时停止补采尝试，按对应来源的允许采集时段等待后续正式样本。
+
 ## 撤销错误的历史定义
 
 当原始响应或跨日样本证明历史语义定义错误时，先区分“字段路径无效”和“路径真实、旧释义错误”。若精确 `(source, code)` 路径本身是清单残留、已退役别名或非字段输出，按对应的 `disproved` 处置记录替代路径与证据；若原始字段路径仍真实存在、但旧含义被推翻且新含义尚未确认，则将该路径设为 `unverified`、`status_resolution: historical_meaning_withdrawn_unresolved`，清空错误的规范语义和单位，保留旧 `reference_evidence` 并新增日期化纠错记录。该状态继续进入未知破解队列，不能因旧释义被推翻而把真实字段永久排除。若新含义已确认，则使用对应来源契约或来源内实证流程直接更新为 `verified`。三种处置均按完整来源路径进行；只撤销依赖错误旧释义的活动映射，不按短代码批量修改其他接口。更新后重建 `fields` 聚合视图和 `meta.source_field_stats`，生成字典视图并运行 registry parity、同步校验及相关回归。历史报告只保留为历史证据，并在当前索引中链接更正记录，不覆写原始样本或删除旧结论。
@@ -306,7 +314,7 @@ $decisions = 'docs\field_verification\adjudications\YYYYMMDD_review.json'
 
 应用会以事务式写入更新 `field_registry.json`、兼容聚合字段状态和 `meta.source_field_stats`，并重生成 `field_dict.md`、`unknown_fields.md`、`source_repository_map.md`、`field_metadata_gaps.md`、`field_aggregate_review.md`。验证记录会保留报告路径、样本日期、命中情况、复核人、决定理由、外部证据、变更前后值和唯一决定 ID。确认等价的字段对还会写入 `mappings`，供后续碰撞跳过已定案关系；使用现有关系值 `same_number_same_meaning`。兼容聚合视图仅在所有逐源记录对某元数据项均为相同非空值时才展示该项；数值代码相同但来源定义不同或任一来源缺少定义时，聚合语义留空，避免把某源的 `fNN` 含义误投射到另一源。
 
-`field_matrix.md` 表达字段和来源的覆盖关系，状态/语义变更不改变该投影。应用后仍应运行 `registry_parity.py`、`verify_sync_check.py` 和对应测试。
+`field_matrix.md` 表达当前有效的字段/来源覆盖关系，是 registry 派生视图。普通状态或释义更新不改变覆盖；若裁决新增或撤回了仅由该裁决支持的矩阵投影，则须运行 `scripts/gen_field_matrix.py` 重建视图。应用后仍应运行 `registry_parity.py`、`verify_sync_check.py` 和对应测试。
 
 ### 同源别名导致的历史状态冲突
 

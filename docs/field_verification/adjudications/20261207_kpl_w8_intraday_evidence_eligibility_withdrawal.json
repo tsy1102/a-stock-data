@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_evidence_eligibility_withdrawal",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-07",
+  "evidence_file": "docs/field_verification/adjudications/20261207_kpl_w8_intraday_evidence_eligibility_withdrawal.md",
+  "evidence_sha256": "301f060033d2f8b6dcaf24da2290df0f8aa55be63861039ebc15e8eeb58b5049",
+  "matrix_projection_removals": [
+    {
+      "canonical": "turnover_pct",
+      "source": "开盘啦(kpl_w8)"
+    },
+    {
+      "canonical": "real_turnover_rate",
+      "source": "开盘啦(kpl_w8)"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "20261207-kpl-w8-turnover-pct-evidence-withdrawal",
+      "action": "withdraw_empirical_source_semantics_evidence",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "turnover_pct"
+      },
+      "supersedes_adjudication": "20261207-kpl-w8-turnover-pct",
+      "previous": {
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "turnover_pct",
+        "meaning": "该请求数据日按 W8 流通股本口径计算的股本换手率；公式为当日成交股数 ÷ W8 circ_mv 所隐含的流通股本 × 100%，接口显示百分比两位小数。结论仅适用于 开盘啦(kpl_w8)::turnover_pct，不包含 real_turnover_rate。",
+        "unit": "%"
+      },
+      "restored": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "turnover_pct",
+        "meaning": "换手率%",
+        "unit": "%"
+      },
+      "rationale": "Supporting TDX daily bars were used from an audit artifact generated during the trading session at 12:47. The artifact contains dates only through 2026-12-04, but it does not record per-code cache hits or network requests, so its offline provenance cannot be established. This withdraws evidence eligibility, not the field hypothesis."
+    },
+    {
+      "id": "20261207-kpl-w8-real-turnover-rate-evidence-withdrawal",
+      "action": "withdraw_empirical_source_semantics_evidence",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "real_turnover_rate"
+      },
+      "supersedes_adjudication": "20261207-kpl-w8-real-turnover-rate",
+      "previous": {
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "real_turnover_rate",
+        "meaning": "按开盘啦 W8 自身实际流通股本口径计算的日股本换手率，即当日成交股数与该来源实际流通股本的比率。该来源的股东筛选及股本快照更新规则未确认。",
+        "unit": "%"
+      },
+      "restored": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "real_turnover_rate",
+        "meaning": "★实际换手率%",
+        "unit": "%"
+      },
+      "rationale": "This field's sample calculations also depended on the same TDX audit artifact generated during the trading session. Its historical dates do not establish that the retrieval was offline. This withdraws evidence eligibility, not the field hypothesis."
+    }
+  ]
+}

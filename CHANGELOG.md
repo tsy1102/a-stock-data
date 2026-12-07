@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.80] - 2026-12-08
+
+### 排除 ELTDX 历史探测器诊断路径
+- 追溯 `shortline_error` 到旧版项目探测脚本：它由本地批量请求异常拼装，不是 ELTDX 响应字段；当前逐股错误仍保留在各股票的 `shortline.__error__` 下。
+- 依据锁定的保留期结构审计将精确根路径登记为 `disproved / project_derived_capture_output`；不影响嵌套短线数据或其他来源同名字段。未知字段由 357 条降至 356 条。
+- 详见[第 102 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round102.md)与[`shortline_error` 路径裁决](docs/field_verification/adjudications/20261208_eltdx_shortline_error_capture_diagnostic.md)。
+
 ## [17.8.79] - 2026-12-08
 
 ### 登记 ELTDX TradeTick 协议尾部字段契约

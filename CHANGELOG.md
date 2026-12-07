@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.70] - 2026-12-07
+
+### 退役未限定的 KPH `sign` 生产路径别名
+- `market_sources::sign` 仅出现在独立 KPH 候选归档，不是当前 `raw_market_sources` 生产路径；退役该精确身份并保留 `开盘红(Levistock适配)::sign` 原定案。
+- 日常未知字段由 364 条降至 363 条。详见[第 92 轮路径核验](docs/field_verification/research/20261207_unknown_field_rotation_round92.md)。
+
 ## [17.8.69] - 2026-12-07
 
 ### 校正市场源 KPH/KPL 路径归属

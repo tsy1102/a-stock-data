@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 182,
+      "aggregate_status_scope_unresolved": 181,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 362,
+      "disproved": 363,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -26,12 +26,12 @@
       "reference_status_missing": 5,
       "registry_status_only_single_source": 272,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 179,
+      "retired_legacy_path": 180,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 484,
+      "unverified": 483,
       "verified": 2103,
       "verified_by_empirical_addendum": 447,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -34019,27 +34019,21 @@
     },
     {
       "code": "sign",
-      "source": null,
+      "source": "开盘红(Levistock适配)",
       "sources": [
-        "市场源(market_sources)",
         "开盘红(Levistock适配)"
       ],
       "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "kph_market_popularity_assessment_text",
+      "meaning": "开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
         "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "ambiguous",
-      "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "sjdt",
@@ -298245,25 +298239,20 @@
       "code": "sign",
       "identity": "市场源(market_sources)::sign",
       "path": "sign",
-      "canonical": "sign",
-      "meaning": "市场人气判断文字",
+      "canonical": "",
+      "meaning": "该旧的未限定 market_sources 生产路径身份已退役。当前 raw_market_sources 中不存在 `sign` 键；同名数据仅出现在独立 KPH `market_emotion_kph` 候选 payload，不属于该生产来源路径。本决定只否定此精确身份，不否定开盘红 KPH 的独立字段或既有定案；不转移释义，不创建别名或跨源映射。",
       "unit": "",
-      "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+      "section": "2026-12-07 市场源 KPH sign 候选路径身份退役",
       "sections": [
-        "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        "2026-12-07 市场源 KPH sign 候选路径身份退役"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
-        "reference_statuses": [],
-        "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
-        "registry_aggregate_sources": [
-          "开盘红(Levistock适配)",
-          "市场源(market_sources)"
-        ],
+        "adjudication_evidence_id": "market-sources-kph-legacy-sign-20261207",
+        "evidence_basis": "capture_output_provenance_review",
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -298289,6 +298278,86 @@
         "meaning": "市场人气判断文字",
         "unit": "",
         "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "sign",
+        "meaning": "市场人气判断文字",
+        "unit": "",
+        "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+        "sections": [
+          "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕",
+            "canonical": "sign",
+            "meaning": "市场人气判断文字",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "sign",
+          "sources": [
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "sign",
+          "meaning": "市场人气判断文字",
+          "unit": "",
+          "section": "12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-kph-legacy-sign-20261207",
+        "decision": "disproved",
+        "decision_date": "2026-12-07",
+        "decision_note": "docs/field_verification/research/20261207_unknown_field_rotation_round92.md",
+        "reason": "保留期内 31 份收盘 raw_market_sources 样本均未出现 sign 键；当前生产市场源路径与适配器未将 KPH market_emotion_kph payload 写入 raw_market_sources。4 份日期匹配、收盘、observed 的 KPH 候选归档均以 provider_family=kph、request_count=1 将 sign 保存于独立 payload。因此仅否定市场源(market_sources)::sign 这一生产字段身份；精确的开盘红(Levistock适配)::sign 记录保持原 verified 状态，不转移释义或创建别名/跨源映射。",
+        "evidence_files": [
+          "docs/field_verification/research/20261207_unknown_field_rotation_round92.md",
+          "docs/field_verification/research/20261207_market_sources_sign_path_audit.csv",
+          "docs/field_source_reference.md",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_retention.py",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "stock_common/sc_datasource/_misc.py",
+          "docs/field_verification/20261015/raw_market_sources.json",
+          "docs/field_verification/20261015/meta.json",
+          "docs/field_verification/20261023/levistock_candidate_raw.json",
+          "docs/field_verification/20261023/meta.json",
+          "docs/field_verification/20261104/levistock_candidate_raw.json",
+          "docs/field_verification/20261104/meta.json",
+          "docs/field_verification/20261117/levistock_candidate_raw.json",
+          "docs/field_verification/20261117/meta.json",
+          "docs/field_verification/20261130/levistock_candidate_raw.json",
+          "docs/field_verification/20261130/meta.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "raw_file_count": 31,
+        "candidate_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261207_market_sources_sign_path_audit.csv"
       }
     },
     {

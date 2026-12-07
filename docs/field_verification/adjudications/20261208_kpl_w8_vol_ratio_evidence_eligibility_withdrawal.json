@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_evidence_eligibility_withdrawal",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-08",
+  "evidence_file": "docs/field_verification/adjudications/20261208_kpl_w8_vol_ratio_evidence_eligibility_withdrawal.md",
+  "evidence_sha256": "432af85112f5b988674510b07437e42bd3873941404d22955bc872412c1da45d",
+  "matrix_projection_removals": [
+    {
+      "canonical": "vol_ratio",
+      "source": "开盘啦(kpl_w8)"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "20261208-kpl-w8-vol-ratio-evidence-withdrawal",
+      "action": "withdraw_empirical_source_semantics_evidence",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "vol_ratio"
+      },
+      "supersedes_adjudication": "20261207-kpl-w8-vol-ratio",
+      "previous": {
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "vol_ratio",
+        "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
+        "unit": "—"
+      },
+      "restored": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "vol_ratio",
+        "meaning": "量比",
+        "unit": "—"
+      },
+      "rationale": "The 50-row formula audit depended on TDX daily bars generated at 2026-12-07 12:47:02 during market hours. The audit records closed_through=2026-12-04 but has no per-code cache-hit or underlying request/response provenance. This is the same evidence artifact already disqualified for the two W8 turnover-rate adjudications. The formula remains a hypothesis; this withdraws evidence eligibility, not semantic truth."
+    }
+  ]
+}

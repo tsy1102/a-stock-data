@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.73] - 2026-12-08
+
+### 撤回时点溯源不足的 KPL W8 定案
+- 12 月 7 日 12:47 生成的 TDX 历史日 K 审计被用于 `vol_ratio` 公式验证，但缺少逐证券缓存/网络来源记录；撤回该路径的定案证据资格，恢复为未验证，保留原释义“量比”。第 90 轮的撤回记录此前遗漏了这条同样依赖该文件的定案。
+- 12 月 7 日 09:13 续采为盘前目标日 12 月 4 日，符合时点规则但未取得可用东财样本；12:47 历史 K 线审计与 13:09 Push2Delay 探测发生在盘中，后者无有效响应。后续字段破解不因缺口自动补采。
+- 主字典日常未知字段从 363 条恢复为 364 条。详见[第 95 轮复核](docs/field_verification/research/20261208_capture_timing_evidence_review_round95.md)与[证据资格撤回记录](docs/field_verification/adjudications/20261208_kpl_w8_vol_ratio_evidence_eligibility_withdrawal.md)。
+
 ## [17.8.72] - 2026-12-08
 
 ### 轮动东财恒值低信息目标

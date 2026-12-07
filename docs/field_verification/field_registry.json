@@ -38494,7 +38494,7 @@
         "Levistock历史未归属": "unverified",
         "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "unverified",
-        "开盘啦(kpl_w8)": "verified"
+        "开盘啦(kpl_w8)": "unverified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -46638,9 +46638,6 @@
       "开盘红(Levistock适配)"
     ],
     "limit_pattern_text": [
-      "开盘啦(kpl_w8)"
-    ],
-    "vol_ratio": [
       "开盘啦(kpl_w8)"
     ],
     "total_mv": [
@@ -339782,74 +339779,16 @@
       "identity": "开盘啦(kpl_w8)::vol_ratio",
       "path": "vol_ratio",
       "canonical": "vol_ratio",
-      "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
+      "meaning": "量比",
       "unit": "—",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
-        "2026-12-07 KPL W8 vol_ratio 来源内实证定案"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
-      "status_evidence": {
-        "values": [
-          "verified"
-        ],
-        "adjudication_ids": [
-          "20261207-kpl-w8-vol-ratio"
-        ],
-        "evidence_basis": "empirical_source_field_semantics",
-        "evidence_level": "E3",
-        "evidence_file": "adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md",
-        "evidence_sha256": "8a7b694bbfc677ce2fd564fe8518b77bd13a3b2f37923ba81acceaa1e68ae72d",
-        "sample": {
-          "scope": "2026-11-20 与 2026-12-04 两份 KPL W8 Type=0 原始响应的全部 50 行、27 只股票；以响应 Day 和同股 TDX 收盘价/涨跌幅锚定来源日期，比较 vol_ratio[21] 与当日成交量除以前 5 个有效交易日日成交量均值，并检查成交额比和包含当日的均值两种替代口径。",
-          "comparison_count": 50,
-          "matched_count": 50,
-          "counterexample_count": 0,
-          "official_report_count": 0,
-          "excluded_count": 0,
-          "observation_count": 50,
-          "stock_count": 27
-        }
-      },
-      "reference_evidence": [
-        {
-          "section": "2026-12-07 KPL W8 vol_ratio 来源内实证定案",
-          "canonical": "vol_ratio",
-          "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
-          "unit": "—",
-          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
-          "status": "verified",
-          "adjudication_id": "20261207-kpl-w8-vol-ratio",
-          "evidence_basis": "empirical_source_field_semantics",
-          "evidence_level": "E3",
-          "evidence_file": "adjudications/20261207_kpl_w8_vol_ratio_empirical_semantics.md",
-          "evidence_sha256": "8a7b694bbfc677ce2fd564fe8518b77bd13a3b2f37923ba81acceaa1e68ae72d",
-          "metadata_change": {
-            "before": {
-              "canonical": "vol_ratio",
-              "meaning": "量比",
-              "unit": "—"
-            },
-            "after": {
-              "canonical": "vol_ratio",
-              "meaning": "该请求数据日的量比；盘后样本符合当日成交量 ÷ 前 5 个交易日平均成交量，盘中算法未确认。",
-              "unit": "—"
-            }
-          },
-          "sample": {
-            "scope": "2026-11-20 与 2026-12-04 两份 KPL W8 Type=0 原始响应的全部 50 行、27 只股票；以响应 Day 和同股 TDX 收盘价/涨跌幅锚定来源日期，比较 vol_ratio[21] 与当日成交量除以前 5 个有效交易日日成交量均值，并检查成交额比和包含当日的均值两种替代口径。",
-            "comparison_count": 50,
-            "matched_count": 50,
-            "counterexample_count": 0,
-            "official_report_count": 0,
-            "excluded_count": 0,
-            "observation_count": 50,
-            "stock_count": 27
-          }
-        }
-      ],
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "status_evidence": {},
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -339893,6 +339832,27 @@
             "excluded_count": 0,
             "observation_count": 50,
             "stock_count": 27
+          }
+        },
+        {
+          "id": "20261208-kpl-w8-vol-ratio-evidence-withdrawal",
+          "action": "withdraw_empirical_source_semantics_evidence",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_kpl_w8_vol_ratio_evidence_eligibility_withdrawal.json",
+          "evidence_file": "adjudications/20261208_kpl_w8_vol_ratio_evidence_eligibility_withdrawal.md",
+          "evidence_sha256": "432af85112f5b988674510b07437e42bd3873941404d22955bc872412c1da45d",
+          "supersedes_adjudication": "20261207-kpl-w8-vol-ratio",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "restored_status": "unverified",
+          "restored_status_resolution": "registry_status_only_single_source",
+          "reason": "Intraday-generated TDX daily-bar evidence used for the formula audit has no per-code cache or network provenance; evidence eligibility cannot be established.",
+          "restored_metadata": {
+            "canonical": "vol_ratio",
+            "meaning": "量比",
+            "unit": "—"
           }
         }
       ]

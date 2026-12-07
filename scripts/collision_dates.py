@@ -651,27 +651,41 @@ def _phase(
     sample_day: date,
     event: bool,
     source: str | None = None,
+    session_checker: Callable[[date], bool] = is_trading_session,
 ) -> str:
     if event:
         return "calendar"
     captured = _capture_datetime(meta, source)
-    if sample_day < capture_day:
-        return "closed"
-    if captured is not None:
-        if captured.time() >= time(15, 0):
-            return "closed"
-        return "intraday"
     source_map = meta.get("sources")
     source_entry = source_map.get(source) if source and isinstance(source_map, dict) else None
     source_phase = source_entry.get("data_market_phase") if isinstance(source_entry, dict) else None
     has_source_capture_date = isinstance(source_entry, dict) and bool(
         source_entry.get("source_capture_date")
     )
+
+    # A historical as-of date does not prove that the request itself was
+    # made after close. Keep intraday retrievals out of the close-sample path
+    # even when they requested an older trading day.
+    if captured is not None:
+        if time(9, 30) <= captured.time() < time(15, 0):
+            try:
+                if session_checker(capture_day):
+                    return "intraday"
+            except CalendarResolutionError:
+                return "unknown"
+        if sample_day < capture_day:
+            return "closed"
+        if captured.time() >= time(15, 0):
+            return "closed"
+        return "unknown"
     value = str(
         source_phase or (None if has_source_capture_date else meta.get("market_phase")) or ""
     ).lower()
     if value in {"closed", "intraday"}:
         return value
+    # Do not infer a closed capture phase merely because the returned data is
+    # older than its capture date. Without a source timestamp or explicit
+    # source phase, the retrieval may have happened during market hours.
     return "unknown"
 
 
@@ -755,15 +769,8 @@ def build_snapshot(
         return None, warnings
     if status == "partial":
         warnings.append(f"{folder.name}/{source}: 来源状态为 partial，样本按部分快照参与")
-    if document.get("__error__"):
-        warnings.append(f"{folder.name}/{source}: 原始文件包含整体错误，快照跳过")
-        return None, warnings
-    record_count = _record_count(document)
-    if record_count == 0:
-        warnings.append(f"{folder.name}/{source}: 没有可用记录，快照跳过")
-        return None, warnings
 
-    phase = _phase(folder.meta, source_capture_day, sample_day, event, source)
+    phase = _phase(folder.meta, source_capture_day, sample_day, event, source, is_session)
     source_map = folder.meta.get("sources")
     source_entry = source_map.get(source) if isinstance(source_map, dict) else None
     declared_phase = str(
@@ -777,16 +784,26 @@ def build_snapshot(
         and sample_day == source_capture_day
         and declared_phase in {"closed", "intraday"}
     ):
-        observed_phase = "closed" if captured.time() >= time(15, 0) else "intraday"
+        observed_phase = phase if phase in {"closed", "intraday"} else "unknown"
         if observed_phase != declared_phase:
             warnings.append(
                 f"{folder.name}/{source}: market_phase={declared_phase} 与采集时间矛盾，"
                 f"按采集时间判为 {observed_phase}"
             )
     if phase == "intraday":
-        warnings.append(f"{folder.name}/{source}: 盘中快照，保留为候选样本但不计入 L1")
-    elif phase == "unknown":
+        warnings.append(f"{folder.name}/{source}: 采集时刻处于交易时段，排除出收盘碰撞输入")
+        return None, warnings
+    if phase == "unknown":
         warnings.append(f"{folder.name}/{source}: 采集时段未知，保留为候选样本但不计入 L1")
+
+    if document.get("__error__"):
+        warnings.append(f"{folder.name}/{source}: 原始文件包含整体错误，快照跳过")
+        return None, warnings
+    record_count = _record_count(document)
+    if record_count == 0:
+        warnings.append(f"{folder.name}/{source}: 没有可用记录，快照跳过")
+        return None, warnings
+
     captured_at = captured
     snapshot = Snapshot(
         source=source,

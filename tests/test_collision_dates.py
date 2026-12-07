@@ -366,7 +366,7 @@ def test_snapshot_selector_prefers_closed_complete_duplicate_source_date(tmp_pat
     assert len(snapshots) == 1
     assert snapshots[0].folder == "20260929"
     assert snapshots[0].sample_date == date(2026, 9, 28)
-    assert any("重复快照 push2/20260928" in warning for warning in warnings)
+    assert any("push2: 采集时刻处于交易时段，排除出收盘碰撞输入" in warning for warning in warnings)
 
 
 def test_event_sources_in_one_data_folder_use_their_own_capture_dates(tmp_path):
@@ -480,8 +480,87 @@ def test_capture_time_overrides_conflicting_closed_phase_metadata(tmp_path):
     folders, _ = collision_dates.discover_capture_folders(str(tmp_path), _weekday)
     snapshots, warnings = collision_dates.select_snapshots(folders, checker=_weekday)
 
-    assert snapshots[0].phase == "intraday"
+    assert snapshots == []
     assert any("market_phase=closed 与采集时间矛盾" in warning for warning in warnings)
+    assert any("采集时刻处于交易时段，排除出收盘碰撞输入" in warning for warning in warnings)
+
+
+def test_intraday_capture_of_older_as_of_data_is_excluded(tmp_path):
+    _write_capture(
+        tmp_path,
+        "20260929",
+        {
+            "data_date": "20260929",
+            "capture_date": "20260929",
+            "sources": {
+                "push2": {
+                    "status": "ok",
+                    "source_capture_date": "20260929",
+                    "source_capture_started_at": "2026-09-29 12:47:00",
+                    "data_market_phase": "closed",
+                }
+            },
+        },
+        "push2",
+        {"as_of_date": "20260928", "stocks": {"600000": {"data": {"f1": 1}}}},
+    )
+    folders, _ = collision_dates.discover_capture_folders(str(tmp_path), _weekday)
+    snapshots, warnings = collision_dates.select_snapshots(folders, checker=_weekday)
+
+    assert snapshots == []
+    assert any("采集时刻处于交易时段，排除出收盘碰撞输入" in warning for warning in warnings)
+
+
+def test_preopen_capture_of_previous_trading_day_remains_closed(tmp_path):
+    _write_capture(
+        tmp_path,
+        "20260929",
+        {
+            "data_date": "20260929",
+            "capture_date": "20260929",
+            "sources": {
+                "push2": {
+                    "status": "ok",
+                    "source_capture_date": "20260929",
+                    "source_capture_started_at": "2026-09-29 09:13:00",
+                    "data_market_phase": "closed",
+                }
+            },
+        },
+        "push2",
+        {"as_of_date": "20260928", "stocks": {"600000": {"data": {"f1": 1}}}},
+    )
+    folders, _ = collision_dates.discover_capture_folders(str(tmp_path), _weekday)
+    snapshots, _ = collision_dates.select_snapshots(folders, checker=_weekday)
+
+    assert len(snapshots) == 1
+    assert snapshots[0].sample_date == date(2026, 9, 28)
+    assert snapshots[0].phase == "closed"
+
+
+def test_older_as_of_without_source_time_is_not_assumed_closed(tmp_path):
+    _write_capture(
+        tmp_path,
+        "20260929",
+        {
+            "data_date": "20260929",
+            "capture_date": "20260929",
+            "sources": {
+                "push2": {
+                    "status": "ok",
+                    "source_capture_date": "20260929",
+                }
+            },
+        },
+        "push2",
+        {"as_of_date": "20260928", "stocks": {"600000": {"data": {"f1": 1}}}},
+    )
+    folders, _ = collision_dates.discover_capture_folders(str(tmp_path), _weekday)
+    snapshots, warnings = collision_dates.select_snapshots(folders, checker=_weekday)
+
+    assert len(snapshots) == 1
+    assert snapshots[0].phase == "unknown"
+    assert any("采集时段未知" in warning for warning in warnings)
 
 
 def test_source_as_of_date_after_capture_date_is_skipped(tmp_path):

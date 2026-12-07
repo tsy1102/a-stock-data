@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.75] - 2026-12-08
+
+### 排除研报路径中的标量枚举值
+- 对保留期内 30 个成功 `reports` 归档的完整 JSON 树扫描 12,001 条研报记录：`OTHER` 未作为对象键出现；58 次精确值命中均在 `reports.market`。重复 raw 哈希不作为独立日期或语义证据。
+- 将精确路径 `reports::OTHER` 标记为 `disproved / not_field_schema_token`，保留原状态快照与逐批哈希；日常未知字段从 362 条降至 361 条。不据此定义 `market` 或 `OTHER` 的含义。
+- 本轮仅使用本地归档作结构路径判断，没有补采或动态接口请求；旧批次缺少逐源时点的记录不用于盘后行情碰撞或来源日期结论。详见[第 97 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round97.md)与[路径裁决](docs/field_verification/adjudications/20261208_reports_other_nonfield_path.md)。
+
 ## [17.8.74] - 2026-12-08
 
 ### 剔除研报方法名误登记的字段路径

@@ -1,0 +1,67 @@
+{
+  "audit_date": "2026-12-08",
+  "retention_floor": "2026-10-15",
+  "source": "reports",
+  "action": "disprove_non_field_schema_tokens",
+  "qualified_batches": 30,
+  "records_scanned": 12001,
+  "unique_raw_hashes": 22,
+  "exact_key_hits": {
+    "OTHER": 0
+  },
+  "exact_string_value_hits": {
+    "$.stocks.920508[1].market": 29,
+    "$.stocks.920508[2].market": 29
+  },
+  "evidence_files": [
+    "docs/field_verification/adjudications/20261208_reports_other_nonfield_path.md",
+    "docs/field_verification/adjudications/20261208_reports_other_nonfield_path.json",
+    "docs/field_verification/research/20261208_reports_other_path_audit.json",
+    "docs/field_verification/research/20261208_reports_other_path_manifest.csv",
+    "docs/field_verification/research/20261208_unknown_field_rotation_round97.md",
+    "scripts/capture_context_collectors.py",
+    "stock_common/sc_datasource/_financials.py"
+  ],
+  "decisions": [
+    {
+      "source": "reports",
+      "code_path": "OTHER",
+      "identity": "reports::OTHER",
+      "previous": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "OTHER",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "adjudication_evidence_id": "reports-other-path-20261208:reports::OTHER",
+      "reason": "保留期内 30 个 reports 成功批次的完整 raw 树中，OTHER 对象键命中为 0；58 次精确字符串值命中全部位于 reports.market 标量值。采集器直接保留 get_reports 返回记录，没有把该值改写为独立字段路径；22 种 raw 哈希用于去重，重复批次不作独立语义或日期证据。"
+    }
+  ],
+  "scope_note": "仅排除精确来源路径 identity；不定义 market 或 OTHER 的业务含义，不用于任何来源日期或行情数值结论。"
+}

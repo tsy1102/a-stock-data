@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 181,
       "collector_output_container": 20,
       "conflict": 4,
-      "disproved": 363,
+      "disproved": 366,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -19,21 +19,21 @@
       "manual_semantic_retraction": 4,
       "matched": 683,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 105,
+      "not_field_schema_token": 108,
       "official_contract": 31,
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 272,
+      "registry_status_only_single_source": 270,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 180,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 483,
-      "verified": 2103,
-      "verified_by_empirical_addendum": 447,
+      "unverified": 481,
+      "verified": 2102,
+      "verified_by_empirical_addendum": 446,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -2808,27 +2808,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "OTHER",
-      "source": "reports",
-      "sources": [
-        "reports"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "reports": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "Open",
@@ -161575,19 +161554,22 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-08 reports OTHER path adjudication",
+      "sections": [
+        "2026-12-08 reports OTHER path adjudication"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
-        "reference_statuses": [],
+        "adjudication_evidence_id": "reports-other-path-20261208:reports::OTHER",
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "reference_statuses": [],
         "registry_aggregate_sources": [
           "reports"
         ],
+        "registry_aggregate_status": "unverified",
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -161603,6 +161585,54 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "reports"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "OTHER",
+          "sources": [
+            "reports"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "reports-other-path-20261208:reports::OTHER",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_reports_other_nonfield_path.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_reports_other_nonfield_path.md",
+          "docs/field_verification/adjudications/20261208_reports_other_nonfield_path.json",
+          "docs/field_verification/research/20261208_reports_other_path_audit.json",
+          "docs/field_verification/research/20261208_reports_other_path_manifest.csv",
+          "docs/field_verification/research/20261208_unknown_field_rotation_round97.md",
+          "scripts/capture_context_collectors.py",
+          "stock_common/sc_datasource/_financials.py"
+        ],
+        "reason": "保留期内 30 个 reports 成功批次的完整 raw 树中，OTHER 对象键命中为 0；58 次精确字符串值命中全部位于 reports.market 标量值。采集器直接保留 get_reports 返回记录，没有把该值改写为独立字段路径；22 种 raw 哈希用于去重，重复批次不作独立语义或日期证据。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

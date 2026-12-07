@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.72] - 2026-12-08
+
+### 轮动东财恒值低信息目标
+- 按六个日期锚定的非盘中交易日样本，分别审阅 Push2 与 Ulist239 的字段值；65 条 120/120 恒值路径登记为暂缓，保留 `unverified`，不建立同号映射。
+- 目标审阅台账从 14 条增至 79 条。缺键路径不视为 0 或恒值；主字典未知字段数仍为 363。详见[第 94 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round94.md)和[结构化审计](docs/field_verification/research/20261208_eastmoney_low_information_audit.json)。
+
 ## [17.8.71] - 2026-12-07
 
 ### 排除盘中补采对收盘碰撞的污染

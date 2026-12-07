@@ -267,6 +267,1111 @@
         "合格的 reports 原始记录出现非空 emIndustryCode 值，且可按官方行业编码定义逐项核对。",
         "Eastmoney 官方接口资料精确说明 reports::emIndustryCode 的代码体系、适用对象和路径映射。"
       ]
+    },
+    {
+      "field_id": "push2.f106",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 100。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f106，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f114",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f114，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f115",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f115，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f123",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0.0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f123，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f124",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0.0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f124，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f125",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0.0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f125，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f134",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f134，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f153",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 3。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f153，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f154",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 4。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f154，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "push2.f199",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 90。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/stock/get::f199，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f104",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f104，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f105",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f105，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f106",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f106，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f107",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 5。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f107，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f108",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f108，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f116",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f116，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f117",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f117，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f118",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f118，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f119",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f119，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f120",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f120，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f121",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f121，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f122",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 -1。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f122，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f123",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f123，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f125",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f125，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f126",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f126，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f128",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f128，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f134",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f134，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f136",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f136，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f138",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0.0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f138，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f194",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f194，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f204",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f204，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f205",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f205，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f206",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f206，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f207",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f207，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f208",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f208，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f209",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f209，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f210",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f210，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f213",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f213，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f214",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 -1。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f214，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f215",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f215，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f216",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f216，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f217",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f217，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f218",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f218，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f219",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f219，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f220",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f220，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f222",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f222，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f223",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 0。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f223，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f227",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f227，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f235",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f235，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f236",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f236，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f237",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f237，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f238",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f238，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f239",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f239，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f240",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f240，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f241",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f241，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f242",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f242，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f243",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f243，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f244",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f244，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f245",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f245，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f246",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f246，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f247",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f247，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f248",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f248，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f249",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f249，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f250",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f250，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f28",
+      "status": "deferred",
+      "reviewed_on": "2026-12-08",
+      "rationale": "6 个日期合格、非盘中且经碰撞器验证为 closed 的来源数据日，20 只股票/日，共 120 条观测；该字段 120/120 均为 \"-\"。这仅说明当前样本没有变化区分力，不确认语义、单位或占位性质；保留主注册表 unverified，暂缓重复的恒值数值碰撞。Push2 与 Ulist239 按各自 endpoint 独立审阅，不据此建立同号映射。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        }
+      ],
+      "reopen_when": [
+        "新的合格非盘中批次出现不同于当前单一值的观测，且日期锚可核验、变化能区分具体语义候选；仅增加相同值的日期不重开。",
+        "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f28，并给出可映射到本项目完整路径的释义和单位。",
+        "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
+      ]
     }
   ]
 }

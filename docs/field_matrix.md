@@ -6,7 +6,7 @@
 
 ### 零·B 字段×源总表（自动生成，勿手改）
 
-> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2129 个字段 / 2390 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
+> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2129 个字段 / 2391 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
 
 > 来源展示顺序为易→难的风险参考，不代表运行时调用优先级；TDX-0x0010/F10 与 TDX-eltdx 属同一来源族，不能按独立来源计证据。（V17.0.7 层级定案；2026-09-07 thsdk 已退役，不再列为活体源）：ZHB（离线零网络）→ TDX TCP（0x0010/F10/eltdx）→ 腾讯（不封 IP）→ **同花顺-fuyao（官方 REST，盘后可查+独立风控域，V17.0.7 升为财务 TTM 族主源）** → 新浪 → 巨潮 → 东财（限流最严）→ 其他。
 
@@ -16,7 +16,7 @@
 
 | 字段 | 登记来源标签数 | 来源标签（按风险参考顺序） |
 |:---|:---:|:---|
-| amount | 9 | TDX-0x0010/F10、TDX-eltdx、开盘红、AxData、东财、TDX(双命名源)、ZHB-tdxstat2、市场源(market_sources)、开盘啦(kpl_limit_up_detail) |
+| amount | 10 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl_w8)、开盘红、AxData、东财、TDX(双命名源)、ZHB-tdxstat2、市场源(market_sources)、开盘啦(kpl_limit_up_detail) |
 | change_pct | 8 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl_w8)、AxData、ZHB-tdxstat、东财-push2ex、市场源(market_sources)、开盘啦(kpl_limit_up_detail) |
 | name | 7 | TDX-0x0010/F10、TDX-eltdx、FTShare REST、同花顺-fuyao、开盘啦(kpl_w8)、AxData、东财 |
 | price | 7 | TDX-0x0010/F10、TDX-eltdx、开盘啦(kpl_w8)、东财、TDX(双命名源)、东财-push2ex、开盘啦(kpl_limit_up_detail) |

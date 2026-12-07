@@ -24,16 +24,16 @@
       "project_derived_capture_output": 32,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 279,
+      "registry_status_only_single_source": 278,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 171,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 499,
-      "verified": 2096,
-      "verified_by_empirical_addendum": 440,
+      "unverified": 498,
+      "verified": 2097,
+      "verified_by_empirical_addendum": 441,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 761
@@ -7031,7 +7031,7 @@
         "东财-push2ex": "verified",
         "市场源(market_sources)": "verified",
         "开盘啦(kpl_limit_up_detail)": "verified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -41099,6 +41099,7 @@
       "东财",
       "市场源(market_sources)",
       "开盘啦(kpl_limit_up_detail)",
+      "开盘啦(kpl_w8)",
       "开盘红"
     ],
     "amount_raw": [
@@ -335557,17 +335558,120 @@
       "identity": "开盘啦(kpl_w8)::amount",
       "path": "amount",
       "canonical": "amount",
-      "meaning": "成交额",
+      "meaning": "该请求数据日的个股成交额",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-07 KPL W8 amount 来源内实证定案"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261207-kpl-w8-amount"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261207_kpl_w8_amount_empirical_semantics.md",
+        "evidence_sha256": "15f5f36a378a5b7b68cfb953bf819cd8fa067b71b84a4e98e71744cf94f59ebd",
+        "sample": {
+          "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应中的全部 50 行；按股票代码分别匹配同日期 ZHB 文件名日期、TDX stat2.date 与 W8 payload.Day；逐行比较 W8 amount[7] 元与 ZHB-tdxstat2 stat2.amount 万元乘 10000；以 TDX 0.01 万元记录步进即 100 元作为一格精度判断。",
+          "comparison_count": 50,
+          "matched_count": 50,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 50,
+          "stock_count": 27
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-07 KPL W8 amount 来源内实证定案",
+          "canonical": "amount",
+          "meaning": "该请求数据日的个股成交额",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status": "verified",
+          "adjudication_id": "20261207-kpl-w8-amount",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261207_kpl_w8_amount_empirical_semantics.md",
+          "evidence_sha256": "15f5f36a378a5b7b68cfb953bf819cd8fa067b71b84a4e98e71744cf94f59ebd",
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "成交额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "该请求数据日的个股成交额",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应中的全部 50 行；按股票代码分别匹配同日期 ZHB 文件名日期、TDX stat2.date 与 W8 payload.Day；逐行比较 W8 amount[7] 元与 ZHB-tdxstat2 stat2.amount 万元乘 10000；以 TDX 0.01 万元记录步进即 100 元作为一格精度判断。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261207-kpl-w8-amount",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-07",
+          "decision_file": "adjudications/20261207_kpl_w8_amount_empirical_semantics.json",
+          "evidence_file": "adjudications/20261207_kpl_w8_amount_empirical_semantics.md",
+          "evidence_sha256": "15f5f36a378a5b7b68cfb953bf819cd8fa067b71b84a4e98e71744cf94f59ebd",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "amount",
+            "meaning": "成交额",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "成交额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "该请求数据日的个股成交额",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目 kpl_get_stock_list_w8() 保存 apphis.longhuvip.com 的 ZhiShuStockList_W8 data.list；固定版第三方字段表仅用于定位位置 [7] 为 amount，不充当官方 API schema。两份响应 Day 分别为 2026-11-20、2026-12-04，并与日期化 ZHB 全市场样本中的 stat2.date 精确一致；50/50 条 W8 元值与已验证的 ZHB-tdxstat2::stat2.amount（万元，换算乘 10000）相差不超过一个 TDX 记录步进 100 元，1 条精确相等、最大绝对差 86 元、最大相对差 0.000049188444%。开盘啦官方产品文章使用“区间成交额”并说明其流动性用途；通达信官方接口将 Amount 定义为总成交金额。比较支持该 W8 路径表示请求数据日的成交额，未把差值归因于未证实的舍入机制。仅确认此精确 KPL W8 路径，不声明接口等价、不与 KPH 合并、不创建跨来源映射。",
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份开盘啦 W8 Type=0 原始响应中的全部 50 行；按股票代码分别匹配同日期 ZHB 文件名日期、TDX stat2.date 与 W8 payload.Day；逐行比较 W8 amount[7] 元与 ZHB-tdxstat2 stat2.amount 万元乘 10000；以 TDX 0.01 万元记录步进即 100 元作为一格精度判断。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

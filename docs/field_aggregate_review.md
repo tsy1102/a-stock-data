@@ -484,7 +484,7 @@
 
 ### `amount` — ambiguous
 
-聚合问题：meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
@@ -494,7 +494,7 @@
 | 东财-push2ex · `amount` | amount | 成交额 | 元 | `verified` |
 | 市场源(market_sources) · `amount` | amount | 成交额 | — | `verified` |
 | 开盘啦(kpl_limit_up_detail) · `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | 元 | `verified` |
-| 开盘啦(kpl_w8) · `amount` | amount | 成交额 | 元 | `unverified` |
+| 开盘啦(kpl_w8) · `amount` | amount | 该请求数据日的个股成交额 | 元 | `verified` |
 
 ### `amount_1d` — incomplete
 

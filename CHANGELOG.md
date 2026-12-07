@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.59] - 2026-12-07
+
+### KPL W8 成交额语义定案
+- 对 `开盘啦(kpl_w8)::amount` 完成来源内定案：按 2026-11-20、2026-12-04 两个数据日的 50 条 W8 原始样本，与同日全市场 ZHB/TDX `stat2.amount` 核对，全部落在 TDX 单个 100 元记录步进内；确认释义为请求数据日的个股成交额，单位元。
+- 保留开盘啦 KPL、开盘红 KPH 与通达信来源边界；不新增跨来源映射或接口替代关系。日常未验证路径从 379 减至 378，状态冲突仍为 4。
+- 详见[第 81 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round81.md)和[KPL W8 `amount` 裁决证据](docs/field_verification/adjudications/20261207_kpl_w8_amount_empirical_semantics.md)。
+
 ## [17.8.58] - 2026-12-07
 
 ### KPL W8 窄语义定案与东财冷却复核

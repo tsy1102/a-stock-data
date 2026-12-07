@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2953；日常来源路径 2809：unverified 360、candidate 0、conflict 4、disproved 367；历史来源路径 144。
+> 注册字段路径 2953；日常来源路径 2809：unverified 359、candidate 0、conflict 4、disproved 368；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 311 |
+| 含义栏为空/占位 | 310 |
 | 含义栏有文本（仍未验证） | 49 |
 
 ### 历史状态证据的解析结果
@@ -26,7 +26,7 @@
 | `historical_meaning_withdrawn_unresolved` | 1 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 188 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 187 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 1 | 按注册表原始状态判定代码保留 |
 | `status_missing` | 1 | 缺少可用的历史状态记录 |
 
@@ -43,7 +43,7 @@
 
 _无记录。_
 
-## 三、待破解字段（360）
+## 三、待破解字段（359）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -53,7 +53,6 @@ _无记录。_
 | TDX-eltdx(适配层) | `relatecolumn` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `reserved_zero` | reserved_zero | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `shortline_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| TDX-eltdx(适配层) | `snapshot_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `token` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | TDX-eltdx(适配层) | `unknown_tail_raw` | unknown_tail_raw | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞） |
 | TDX-eltdx(适配层) | `value` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
@@ -408,7 +407,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（367）
+## 四、已证伪（默认不重复破解）（368）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -473,6 +472,7 @@ _无记录。_
 | TDX-eltdx(适配层) | `pre_close` | shortline.pre_close | 已退役的未限定旧路径身份 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）；2026-11-15 ELTDX Helper 未限定字段路径退役核查 |
 | TDX-eltdx(适配层) | `raw_payload` | global_helpers.market_stat_880005.raw_payload | 已退役的未限定旧路径身份；当前精确路径为 global_helpers.market_stat_880005.raw_payload。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.13.10 eltdx Helpers 净新增字段破解（V17.2.15 实测，collect_eltdx 采集 + 黄金锚对撞）；docs/field_verification/adjudications/20261128_eltdx_market_stat_raw_payload_audit.md |
 | TDX-eltdx(适配层) | `rows` | — | 当前/历史采集输出容器：列表容器出现在 global_helpers.limit_ladder.rows、global_helpers.theme_strength_rank.rows、global_helpers.realtime_rank.rows，以及历史别名 global_helpers.stock_theme_strength_rank.rows。各容器内子字段独立登记。 | — | 采集器输出容器（不是字段路径） | collector_output_container | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
+| TDX-eltdx(适配层) | `snapshot_error` | — | 项目采集器在 ELTDX A 股批量快照请求异常时生成的错误诊断；标记转入逐股回退，不是 ELTDX 上游行情字段。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 第 100 轮 ELTDX 项目诊断路径纠正 |
 | TDX-eltdx(适配层) | `str` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-11-10 ELTDX 类型 token 非字段路径裁决 |
 | TDX-eltdx(适配层) | `tail_raw` | — | 已退役的歧义旧裸路径身份；当前完整路径为 quote_snapshot.tail_raw 与 realtime_rank.rows[].raw.tail_raw。只退役裸身份，不合并两个完整路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |
 | TDX-eltdx(适配层) | `time_raw` | quote_snapshot.time_raw | 已退役的未限定旧路径身份；当前精确路径为 quote_snapshot.time_raw。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261128_eltdx_path_identity_audit.md |

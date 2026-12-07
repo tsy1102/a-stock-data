@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.78] - 2026-12-08
+
+### 排除 ELTDX 项目生成的快照错误诊断
+- 代码追踪确认 `snapshot_error` 由项目采集器在批量快照异常时拼装，是回退诊断而非 ELTDX 上游字段；审计 30 个成功保留批次，未见该键进入来源响应结构。
+- 将该精确身份标记为 `disproved / project_derived_capture_output`，日常未知字段从 360 条降至 359 条；不删除 raw 中的排障诊断，也不外推到 `shortline_error` 或其他 ELTDX 路径。
+- 同步明确采集器生成的根层诊断字段的识别边界。详见[第 100 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round100.md)与[路径裁决](docs/field_verification/adjudications/20261208_eltdx_snapshot_error_capture_diagnostic.md)。
+
 ## [17.8.77] - 2026-12-08
 
 ### 复核收盘样本边界并轮查 ZHB 空白列

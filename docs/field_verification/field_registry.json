@@ -34217,27 +34217,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "snapshot_error",
-      "source": "TDX-eltdx(适配层)",
-      "sources": [
-        "TDX-eltdx(适配层)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "solvency.assets_debt_ratio",
       "source": "同花顺-fuyao",
       "sources": [
@@ -134699,13 +134678,18 @@
       "identity": "TDX-eltdx(适配层)::snapshot_error",
       "path": "snapshot_error",
       "canonical": "",
-      "meaning": "",
+      "meaning": "项目采集器在 ELTDX A 股批量快照请求异常时生成的错误诊断；标记转入逐股回退，不是 ELTDX 上游行情字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "第 100 轮 ELTDX 项目诊断路径纠正",
+      "sections": [
+        "第 100 轮 ELTDX 项目诊断路径纠正"
+      ],
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
       "status_evidence": {
+        "adjudication_evidence_id": "eltdx-capture-diagnostic-20261208:TDX-eltdx(适配层)::snapshot_error",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261208_eltdx_snapshot_error_capture_diagnostic.md",
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": "unverified",
@@ -134713,7 +134697,7 @@
           "TDX-eltdx(适配层)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -134729,6 +134713,63 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "snapshot_error",
+          "sources": [
+            "TDX-eltdx(适配层)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "eltdx-capture-diagnostic-20261208:TDX-eltdx(适配层)::snapshot_error",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_eltdx_snapshot_error_capture_diagnostic.md",
+        "reason": "capture_tcp_collectors.collect_eltdx() only constructs this key from a local exception after batch snapshot failure; the raw completeness extractor scans stocks and global_helpers rather than this collector envelope. The retained raw/meta audit confirms the key is absent across all 30 successful matching batches (31 raw files examined, including one failed batch).",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_eltdx_snapshot_error_capture_diagnostic.md",
+          "docs/field_verification/adjudications/20261208_eltdx_snapshot_error_capture_diagnostic_audit.csv",
+          "scripts/capture_tcp_collectors.py",
+          "scripts/capture_field_probe.py",
+          "scripts/audit_field_completeness.py",
+          "docs/field_verification/20261014/20261014_alphabetic_field_name_inventory.csv",
+          "tests/infra/test_field_completeness_scopes.py",
+          "requirements.txt"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "successful_source_batch_count": 30,
+        "failed_source_batch_count": 1,
+        "raw_file_count": 31,
+        "structured_evidence": "docs/field_verification/adjudications/20261208_eltdx_snapshot_error_capture_diagnostic_audit.csv"
       }
     },
     {

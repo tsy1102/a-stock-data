@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.79] - 2026-12-08
+
+### 登记 ELTDX TradeTick 协议尾部字段契约
+- 根据锁定的 `eltdx==3.3.2` 文档，将 `unknown_tail_raw`、`reserved_zero` 的含义限定为 TradeTick 协议尾部字段；文档未说明原始内容和值域，不推断 `reserved_zero` 恒为零。
+- 该接口模型不在项目留存日频采集样本中，本轮只确认客户端契约，没有进行行情数值碰撞、补采或跨源映射。未知字段由 359 条降至 357 条。
+- 详见[第 101 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round101.md)与[来源契约裁决](docs/field_verification/adjudications/20261208_eltdx_trade_tick_tail_fields_source_contract.json)。
+
 ## [17.8.78] - 2026-12-08
 
 ### 排除 ELTDX 项目生成的快照错误诊断

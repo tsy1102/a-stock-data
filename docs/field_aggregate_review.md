@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 184 个 code；聚合定义不完整 115 个 code；疑似合并文本 812 条逐源记录。
+> 聚合歧义 184 个 code；聚合定义不完整 115 个 code；疑似合并文本 814 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3093,6 +3093,7 @@
 | TDX-eltdx(适配层) | `rec_id` | eltdx_f10_news_record_id | ELTDX v3.3.2 F10 新闻/公告缓存记录的记录标识符；不据此声称其跨 Entry 全局唯一。 | `verified` |
 | TDX-eltdx(适配层) | `redistime` | eltdx_f10_news_distribution_time | ELTDX v3.3.2 F10 新闻/公告缓存记录的入库/分发时间；示例为时间字符串，且与 issue_date 分列。 | `verified` |
 | TDX-eltdx(适配层) | `request_count` | request_count | K线请求条数元数据；单页结果记录请求条数，自动分页合并结果将其更新为合并后的K线总条数。 | `verified` |
+| TDX-eltdx(适配层) | `reserved_zero` | reserved_zero | ELTDX v3.3.2 TradeTick 成交记录的协议尾部字段，可能为 None；固定版文档未说明其是否恒为零或具有何种独立业务含义。 | `verified` |
 | TDX-eltdx(适配层) | `rise_speed_raw` | rise_speed_raw | 分类行情涨速指标的原始整数编码；raw/100 为同记录解析值；计算窗口和解析值单位未公开 | `verified` |
 | TDX-eltdx(适配层) | `row_cells` | eltdx_f10_result_set_row_cells | ELTDX v3.3.2 F10ResultSet 的逐行单元格序列；每个单元格保留列名、原始值和列位置，以处理重复列名。 | `verified` |
 | TDX-eltdx(适配层) | `seal_amount` | seal_amount | 当前买一档挂单金额；不代表涨停总封单金额 | `verified` |
@@ -3128,6 +3129,7 @@
 | TDX-eltdx(适配层) | `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | `verified` |
 | TDX-eltdx(适配层) | `trade_datetime` | trade_datetime | ELTDX v3.3.2 TradeTick 的成交事件时间。历史 0x0fc6 接口按指定交易日返回成交时间；当日 0x0fc5 原始响应不带日期，因此 TradePage.trading_date 为空，trade_datetime 可为 None。它表示事件时间，不是采集时间，也不能单独代表来源数据日。文档未注明时区。 | `verified` |
 | TDX-eltdx(适配层) | `trading_date` | trading_date | ELTDX v3.3.2 AuctionSeries 的历史请求日期元数据；当日请求返回 None。该字段记录请求日期角色，不证明服务器实际返回值对应的来源数据日，也不表示采集运行日期或事件日期。 | `verified` |
+| TDX-eltdx(适配层) | `unknown_tail_raw` | unknown_tail_raw | ELTDX v3.3.2 TradeTick 成交记录的协议尾部字段，可能为 None；固定版文档未解释该尾部原始值的具体编码或业务含义。 | `verified` |
 | TDX-eltdx(适配层) | `updated_date_raw` | updated_date_raw | 财务数据更新日期原始整数；YYYYMMDD 编码，不是采集来源数据日 | `verified` |
 | TDX-eltdx(适配层) | `volume_wire_value` | volume_wire_value | 协议解码后的成交量值；普通A股单位为股，已验证的可转债品种单位为手 | `verified` |
 | TDX-eltdx(适配层) | `zhu_ying_li_run_raw_float` | zhu_ying_li_run_raw_float | 营业成本原始值（保留样本对应报告营业成本；上游标签“主营利润”冲突） | `verified` |

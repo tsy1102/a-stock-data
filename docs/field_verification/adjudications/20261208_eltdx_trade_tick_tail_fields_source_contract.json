@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-08",
+  "decisions": [
+    {
+      "id": "20261208-eltdx-trade-tick-unknown-tail-raw-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "unknown_tail_raw"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "unknown_tail_raw",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "unknown_tail_raw",
+      "meaning": "ELTDX v3.3.2 TradeTick 成交记录的协议尾部字段，可能为 None；固定版文档未解释该尾部原始值的具体编码或业务含义。",
+      "unit": "",
+      "rationale": "ELTDX v3.3.2 的 TradeTick 返回字段表把该字段列为协议尾部字段，并注明它可能为 None。该解释限定在锁定版 ELTDX 客户端模型；文档不解释原始尾部内容的编码/业务意义，也不证明它是原生 TDX wire schema 中同名字段。保留期 2026-10-15 至 2026-12-04 的 31 份 raw_eltdx/meta 审计没有 TradeTick 样本，因此不声称本项目日常采集已经观察或数值验证该字段。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 TradeTick 客户端返回模型文档；不等同原生 TDX wire 字段定义",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定）",
+        "path": "client.trades.opening_match_today/opening_match_history -> TradeTick.unknown_tail_raw",
+        "locator": "7709-当日 09:25 正式撮合 §返回字段：TradeTick 的 unknown_tail_raw / reserved_zero 为协议尾部字段，可能为 None。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%BD%93%E6%97%A50925%E6%AD%A3%E5%BC%8F%E6%92%AE%E5%90%88.md"
+      }
+    },
+    {
+      "id": "20261208-eltdx-trade-tick-reserved-zero-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "reserved_zero"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "reserved_zero",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "reserved_zero",
+      "meaning": "ELTDX v3.3.2 TradeTick 成交记录的协议尾部字段，可能为 None；固定版文档未说明其是否恒为零或具有何种独立业务含义。",
+      "unit": "",
+      "rationale": "ELTDX v3.3.2 的 TradeTick 返回字段表把该字段列为协议尾部字段，并注明它可能为 None。该解释限定在锁定版 ELTDX 客户端模型；文档不解释原始尾部内容的编码/业务意义，也不证明它是原生 TDX wire schema 中同名字段。保留期 2026-10-15 至 2026-12-04 的 31 份 raw_eltdx/meta 审计没有 TradeTick 样本，因此不声称本项目日常采集已经观察或数值验证该字段。",
+      "source_contract": {
+        "authority": "ELTDX v3.3.2 TradeTick 客户端返回模型文档；不等同原生 TDX wire 字段定义",
+        "revision": "eltdx==3.3.2（requirements.txt 锁定）",
+        "path": "client.trades.opening_match_today/opening_match_history -> TradeTick.reserved_zero",
+        "locator": "7709-当日 09:25 正式撮合 §返回字段：TradeTick 的 unknown_tail_raw / reserved_zero 为协议尾部字段，可能为 None；文档未定义其值域。",
+        "url": "https://github.com/electkismet/eltdx/blob/v3.3.2/docs/methods/7709-%E5%BD%93%E6%97%A50925%E6%AD%A3%E5%BC%8F%E6%92%AE%E5%90%88.md"
+      }
+    }
+  ]
+}

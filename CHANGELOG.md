@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.69] - 2026-12-07
+
+### 校正市场源 KPH/KPL 路径归属
+- 退役 8 条 KPH 候选字段被误挂的 `market_sources` 历史裸路径，保留 KPH 精确来源字段及原定案，不创建跨源映射。
+- 将已定案的 KPL `zt`、`dt`、`q_zrcs`、`qscln` 章节指向修正为 KPL 文档，消除误指向 KPH 的来源冲突。
+- 重算注册表状态统计；日常未知字段由 372 条降至 364 条。详见[第 91 轮来源路径审计](docs/field_verification/research/20261207_unknown_field_rotation_round91.md)。
+
 ## [17.8.68] - 2026-12-07
 
 ### 撤回未满足收盘证据资格的 KPL W8 定案

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.57] - 2026-12-07
+
+### 全保留期碰撞轮动与东财冷却复核
+- 对最新 7 个交易日与 34 个保留交易日分别重跑完整碰撞；两份 Schema 5 报告完整、无候选、无 L1/L1-C/L4 或公式结果。未知日常路径仍为 380，状态冲突 4。
+- 审阅来源日期、失败/跳过和 667 条全历史诊断；它们由空归档、来源失败/部分快照和资格排除组成，报告结构完整，没有被误作语义反例。
+- 按逐请求日志再次区分真实断连和冷却前跳过：Push2Delay `stock/get` 1 次断连、19 次请求前跳过；同数据日 Ulist 20/20 成功，参考仓库样本的资金流路线也曾 20/20 成功。冷却到期复验仍断连，故不重复补采、不改限流策略。
+- 详见[第 79 轮记录](docs/field_verification/research/20261207_unknown_field_rotation_round79.md)、[7 日碰撞报告](docs/field_verification/20261207/post_capture_round79/20261207_collision_report.md)和[全保留期碰撞报告](docs/field_verification/20261207/post_capture_all_round79/20261207_collision_report.md)。
+
 ## [17.8.56] - 2026-12-07
 
 ### 研报低信息字段目标轮动

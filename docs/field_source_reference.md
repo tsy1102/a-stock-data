@@ -792,6 +792,8 @@ TDX 服务器 (端口 7709)
 
 > **⚠️ 覆盖差异**：tipinfo.dat 仅 5,612 行，比 tdxstat.cfg 的 7,951 行少 2,339 行。缺失的主要是 ETF/基金/债券等无财报数据的品种。
 
+> **保留期复核（2026-12-08）**：按当前 `MIN_CAPTURE_DATE=2026-10-15` 逐包读取 `cache/zhb/zhb_YYYYMMDD.zip` 中唯一的 `tipinfo.dat`，35 个归档共 197,966 行，22 列结构全部一致；`[17]` 与 `[18]` 均为 0/197,966 非空。该结果只确认保留期样本中两列恒空，不确认字段原始语义；保持未验证，待新归档出现非空值后再研究。逐包 SHA-256 与计数见 [`20261208_zhb_tipinfo_17_18_retained_audit.json`](field_verification/research/20261208_zhb_tipinfo_17_18_retained_audit.json) 和 [`20261208_zhb_tipinfo_17_18_retained_manifest.csv`](field_verification/research/20261208_zhb_tipinfo_17_18_retained_manifest.csv)。
+
 ---
 
 #### 3.1 tipinfo.dat 标准契约表（tipinfo.*，20260918 对撞定案）🆕

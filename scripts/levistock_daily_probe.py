@@ -18,6 +18,10 @@ from typing import Any, Callable, Optional
 
 _date_utils_module = import_module(f"{__package__}.date_utils" if __package__ else "date_utils")
 _date_key = _date_utils_module.normalize_date_key
+_capture_phase_module = import_module(
+    f"{__package__}.capture_phase" if __package__ else "capture_phase"
+)
+classify_capture_market_phase = _capture_phase_module.classify_capture_market_phase
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 STATE_PATH = PROJECT_ROOT / ".tmp" / "a_stock_data_v7" / "levistock_daily_probe_state.json"
@@ -223,7 +227,7 @@ def run_levistock_daily_probe(
     data_date: Any,
     latest_completed_trade_date: Any,
     data_date_domain: str,
-    market_phase: str,
+    data_market_phase: str,
     only: str | None,
     market_data: dict[str, Any],
     pool: list[dict[str, Any]],
@@ -236,12 +240,14 @@ def run_levistock_daily_probe(
     target_date = _date_key(data_date)
     latest_date = _date_key(latest_completed_trade_date)
     evaluated_at = now or datetime.now().astimezone()
+    capture_phase = classify_capture_market_phase(evaluated_at)
     result: dict[str, Any] = {
         "status": "skipped",
         "candidate_id": None,
         "provider_family": None,
         "adapter": None,
         "data_date": target_date,
+        "capture_market_phase": capture_phase,
         "package": "levistock",
         "package_version": None,
         "expected_package_version": EXPECTED_PACKAGE_VERSION,
@@ -255,8 +261,10 @@ def run_levistock_daily_probe(
         reason = "market_sources_not_selected"
     elif data_date_domain not in {"trading", "trading_day"}:
         reason = "capture_date_is_not_a_trading_day"
-    elif market_phase != "closed":
-        reason = "capture_is_not_a_closed_market_snapshot"
+    elif data_market_phase != "closed":
+        reason = "data_snapshot_is_not_closed"
+    elif capture_phase != "closed":
+        reason = "candidate_probe_requires_after_close_capture"
     elif target_date is None or latest_date is None or target_date != latest_date:
         reason = "capture_is_not_the_latest_completed_trading_day"
     if reason:
@@ -386,6 +394,23 @@ def run_levistock_daily_probe(
 
         candidate = CANDIDATES[chosen_index]
         family = str(candidate["provider_family"])
+
+        # Recheck at the request boundary. Root meta.market_phase describes the
+        # data date and may say "closed" during a pre-open or intraday run.
+        request_started_at = now or datetime.now().astimezone()
+        capture_phase = classify_capture_market_phase(request_started_at)
+        result["capture_market_phase"] = capture_phase
+        if capture_phase != "closed":
+            result.update(
+                status="skipped",
+                reason="candidate_probe_requires_after_close_capture",
+                request_count=0,
+                payload={"__skipped__": "candidate_probe_requires_after_close_capture"},
+            )
+            return result
+        evaluated_at = request_started_at
+        result["source_capture_started_at"] = request_started_at.isoformat(timespec="seconds")
+
         state.update(
             last_attempted_data_date=target_date,
             last_candidate_id=candidate["id"],

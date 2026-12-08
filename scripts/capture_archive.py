@@ -248,7 +248,7 @@ def _refresh_closed_snapshot_validations(
         snapshot_meta["axdata_validation"] = run_axdata_daily_validation(
             data_date=data_date,
             data_date_domain=snapshot_meta.get("data_date_domain", "trading"),
-            market_phase=snapshot_meta.get("market_phase", "unknown"),
+            data_market_phase=snapshot_meta.get("market_phase", "unknown"),
             latest_completed_trade_date=latest_trading_day_str(),
             only="",
             out_dir=out_dir,
@@ -297,7 +297,7 @@ def _refresh_closed_snapshot_validations(
                 # This is a trading-date market source even when the full meta is mixed
                 # with natural-day news/announcement sources.
                 data_date_domain="trading",
-                market_phase=snapshot_meta.get("market_phase", "unknown"),
+                data_market_phase=snapshot_meta.get("market_phase", "unknown"),
                 only=None,
                 market_data=market_data,
                 pool=pool,

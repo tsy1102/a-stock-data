@@ -3179,6 +3179,7 @@ def test_closed_snapshot_validation_refresh_reuses_raw_without_relabeling_mixed_
     assert calls["axdata"]["data_date_domain"] == "mixed"
     assert calls["axdata"]["only"] == ""
     assert calls["candidate"]["data_date_domain"] == "trading"
+    assert calls["candidate"]["data_market_phase"] == "closed"
     assert calls["candidate"]["market_data"] == market_data
     assert calls["levistock_validation"]["candidate_probe_meta"]["status"] == "observed"
     assert snapshot_meta["levistock_daily_candidate"]["request_count"] == 1

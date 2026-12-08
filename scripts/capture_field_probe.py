@@ -45,6 +45,7 @@ _SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 from scripts.capture_retention import MIN_CAPTURE_DATE
+from scripts.capture_phase import classify_capture_market_phase
 from scripts.date_utils import normalize_date_key as _normalize_fuyao_source_date
 from scripts.context_policy import (
     CONTEXT_EXCLUDED_PATHS,
@@ -259,31 +260,7 @@ def _market_close_dt(date_str: str) -> datetime:
 
 def _capture_market_phase(now: Optional[datetime] = None, session_checker=None) -> str:
     """按实际采集时刻标记交易时段，与 meta.market_phase 的数据完整度口径分开。"""
-    current = now or datetime.now()
-    if session_checker is None:
-        from stock_common.stock_calendar import is_workday_with_zhb_supplement
-
-        session_checker = is_workday_with_zhb_supplement
-    try:
-        if not session_checker(current.date()):
-            return "non_trading_day"
-    except Exception:
-        return "unknown"
-
-    clock = current.time()
-    if clock < dt_time(9, 15):
-        return "pre_open"
-    if clock < dt_time(9, 25):
-        return "call_auction"
-    if clock < dt_time(9, 30):
-        return "pre_open"
-    if clock < dt_time(11, 30):
-        return "morning_session"
-    if clock < dt_time(13, 0):
-        return "lunch_break"
-    if clock < dt_time(15, 0):
-        return "afternoon_session"
-    return "closed"
+    return classify_capture_market_phase(now, session_checker)
 
 
 def _is_closed_phase_now(date_str: str) -> bool:
@@ -2203,7 +2180,7 @@ def main() -> None:
                             # market_sources contains trading-date data even when full
                             # meta is mixed with natural-day event sources.
                             data_date_domain="trading",
-                            market_phase=meta.get("market_phase", "unknown"),
+                            data_market_phase=meta.get("market_phase", "unknown"),
                             only=args.only or None,
                             market_data=data,
                             pool=pool,
@@ -2659,7 +2636,7 @@ def main() -> None:
             meta["axdata_validation"] = run_axdata_daily_validation(
                 data_date=args.date,
                 data_date_domain=meta.get("data_date_domain", data_date_domain),
-                market_phase=meta.get("market_phase", "unknown"),
+                data_market_phase=meta.get("market_phase", "unknown"),
                 latest_completed_trade_date=_last_trading_day_str(),
                 only=args.only,
                 out_dir=out_dir,

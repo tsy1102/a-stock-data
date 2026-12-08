@@ -1,5 +1,5 @@
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from scripts import axdata_daily_validation as validation
 
@@ -198,6 +198,8 @@ def test_shared_effective_trade_date_is_used_when_capture_date_is_newer(tmp_path
         "2026-10-14",
         source_meta=source_meta,
         requested_sources={"axdata", "eltdx"},
+        data_market_phase="closed",
+        capture_market_phase="closed",
     )
     summaries = validation.update_axdata_capture_identities(
         out_dir=output_dir,
@@ -236,13 +238,14 @@ def test_partial_source_pair_updates_passive_evidence_without_active_probe(tmp_p
     result = validation.run_axdata_daily_validation(
         data_date="2026-10-14",
         data_date_domain="trading",
-        market_phase="closed",
+        data_market_phase="closed",
         latest_completed_trade_date="2026-10-14",
         only="axdata,eltdx",
         out_dir=output_dir,
         pool=[{"code": "000001"}],
         source_meta=source_meta,
         requested_sources={"axdata", "eltdx"},
+        now=datetime(2026, 10, 14, 16, 0),
     )
 
     assert result["status"] == "not_eligible"

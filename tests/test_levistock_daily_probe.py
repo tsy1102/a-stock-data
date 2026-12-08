@@ -12,7 +12,7 @@ def _context(**overrides):
         "data_date": "2026-10-09",
         "latest_completed_trade_date": "2026-10-09",
         "data_date_domain": "trading",
-        "market_phase": "closed",
+        "data_market_phase": "closed",
         "now": datetime(2026, 10, 9, 15, 30),
         "only": "",
         "market_data": {
@@ -31,6 +31,21 @@ def _configure(tmp_path, monkeypatch):
     monkeypatch.setattr(probe.metadata, "version", lambda _name: "0.1.8")
     monkeypatch.setattr(probe, "_provider_is_blocked", lambda _family: False)
     monkeypatch.setattr(probe, "_mark_provider_block", lambda _family, _error: True)
+
+    def capture_phase(now):
+        if now.weekday() >= 5:
+            return "non_trading_day"
+        if now.hour < 9 or (now.hour == 9 and now.minute < 30):
+            return "pre_open"
+        if now.hour < 11 or (now.hour == 11 and now.minute < 30):
+            return "morning_session"
+        if now.hour < 13:
+            return "lunch_break"
+        if now.hour < 15:
+            return "afternoon_session"
+        return "closed"
+
+    monkeypatch.setattr(probe, "classify_capture_market_phase", capture_phase)
     return state_path
 
 
@@ -57,10 +72,13 @@ def test_daily_candidate_records_one_numeric_sample_and_package_version(tmp_path
     assert result["request_count"] == 1
     assert result["package_version"] == "0.1.8"
     assert result["version_matches_requirement"] is True
+    assert result["capture_market_phase"] == "closed"
     assert calls == [("cls_sector_industry", "2026-10-09", None, "cls")]
     saved = json.loads((tmp_path / "levistock_candidate_raw.json").read_text(encoding="utf-8"))
     assert saved["data_date"] == "2026-10-09"
     assert saved["payload"][0]["main_fund_diff"] == 0
+    assert saved["probe"]["capture_market_phase"] == "closed"
+    assert saved["probe"]["source_capture_started_at"] == "2026-10-09T15:30:00"
 
 
 def test_package_version_mismatch_skips_candidate_without_consuming_daily_slot(
@@ -104,30 +122,37 @@ def test_daily_candidate_is_idempotent_for_same_data_date(tmp_path, monkeypatch)
     assert calls == ["called"]
 
 
-def test_daily_candidate_skips_intraday_capture_without_requests(tmp_path, monkeypatch):
+def test_daily_candidate_skips_intraday_clock_even_when_data_date_is_closed(tmp_path, monkeypatch):
     state_path = _configure(tmp_path, monkeypatch)
     calls = []
 
     result = probe.run_levistock_daily_probe(
-        **_context(out_dir=tmp_path, market_phase="intraday"),
+        **_context(out_dir=tmp_path, now=datetime(2026, 10, 9, 10, 0)),
         state_path=state_path,
         candidate_requester=lambda *_args: calls.append("called"),
     )
 
     assert result["status"] == "skipped"
-    assert result["reason"] == "capture_is_not_a_closed_market_snapshot"
+    assert result["reason"] == "candidate_probe_requires_after_close_capture"
+    assert result["capture_market_phase"] == "morning_session"
     assert result["request_count"] == 0
     assert calls == []
+    assert not state_path.exists()
     assert not (tmp_path / "levistock_candidate_raw.json").exists()
 
 
 @pytest.mark.parametrize(
-    "run_at",
-    [datetime(2026, 10, 10, 8, 30), datetime(2026, 10, 12, 8, 30)],
-    ids=["holiday", "pre_open"],
+    ("run_at", "expected_phase"),
+    [
+        (datetime(2026, 10, 10, 8, 30), "non_trading_day"),
+        (datetime(2026, 10, 12, 8, 30), "pre_open"),
+        (datetime(2026, 10, 9, 12, 0), "lunch_break"),
+        (datetime(2026, 10, 9, 14, 0), "afternoon_session"),
+    ],
+    ids=["holiday", "pre_open", "lunch", "afternoon"],
 )
-def test_daily_candidate_allows_previous_trade_date_on_holiday_or_before_open(
-    tmp_path, monkeypatch, run_at
+def test_daily_candidate_skips_without_an_after_close_capture(
+    tmp_path, monkeypatch, run_at, expected_phase
 ):
     state_path = _configure(tmp_path, monkeypatch)
     calls = []
@@ -146,14 +171,13 @@ def test_daily_candidate_allows_previous_trade_date_on_holiday_or_before_open(
         candidate_requester=requester,
     )
 
-    assert result["status"] == "observed"
-    assert result["request_count"] == 1
-    assert calls == [("cls_sector_industry", "2026-10-09", None, "cls")]
-    saved = json.loads((tmp_path / "levistock_candidate_raw.json").read_text(encoding="utf-8"))
-    assert saved["data_date"] == "2026-10-09"
-    assert saved["evaluated_at"].startswith(run_at.isoformat(timespec="seconds"))
-    state = json.loads(state_path.read_text(encoding="utf-8"))
-    assert state["last_attempted_data_date"] == "2026-10-09"
+    assert result["status"] == "skipped"
+    assert result["reason"] == "candidate_probe_requires_after_close_capture"
+    assert result["capture_market_phase"] == expected_phase
+    assert result["request_count"] == 0
+    assert calls == []
+    assert not state_path.exists()
+    assert not (tmp_path / "levistock_candidate_raw.json").exists()
 
 
 def test_daily_candidate_skips_missing_trade_date_without_consuming_slot(tmp_path, monkeypatch):

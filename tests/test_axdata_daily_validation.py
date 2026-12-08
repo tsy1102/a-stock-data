@@ -85,13 +85,13 @@ def _run_validation(
     source_meta=None,
     now=None,
     pool=None,
-    market_phase="closed",
+    data_market_phase="closed",
 ):
     parsed_date = datetime.strptime(data_date, "%Y%m%d")
     return validation.run_axdata_daily_validation(
         data_date=data_date,
         data_date_domain="mixed",
-        market_phase=market_phase,
+        data_market_phase=data_market_phase,
         latest_completed_trade_date=data_date,
         only=only,
         out_dir=output,
@@ -198,7 +198,7 @@ def test_validation_requires_latest_trade_date_and_required_sources(tmp_path, mo
             "2026-10-09",
             "trading",
             "intraday",
-            "capture_not_in_stable_data_window",
+            "capture_not_after_close",
         ),
         (
             "2026-10-08",
@@ -209,11 +209,12 @@ def test_validation_requires_latest_trade_date_and_required_sources(tmp_path, mo
         ("2026-10-09", "mixed", "closed", None),
     ],
 )
-def test_eligibility_uses_latest_trade_date_and_capture_phase(data_date, domain, phase, expected):
+def test_eligibility_uses_data_and_actual_capture_phases(data_date, domain, phase, expected):
     assert (
         validation._eligible_reason(
             data_date,
             domain,
+            "closed",
             phase,
             "20261009",
             "",
@@ -224,11 +225,15 @@ def test_eligibility_uses_latest_trade_date_and_capture_phase(data_date, domain,
 
 def test_probe_selection_accepts_only_required_sources():
     assert (
-        validation._eligible_reason("20261009", "trading", "closed", "20261009", "tencent")
+        validation._eligible_reason(
+            "20261009", "trading", "closed", "closed", "20261009", "tencent"
+        )
         == "required_sources_not_selected"
     )
     assert (
-        validation._eligible_reason("20261009", "trading", "closed", "20261009", "axdata,tencent")
+        validation._eligible_reason(
+            "20261009", "trading", "closed", "closed", "20261009", "axdata,tencent"
+        )
         is None
     )
 
@@ -237,16 +242,32 @@ def test_probe_selection_accepts_only_required_sources():
     ("phase", "expected"),
     [
         ("closed", None),
-        ("pre_open", None),
-        ("non_trading_day", None),
-        ("call_auction", "capture_not_in_stable_data_window"),
-        ("morning_session", "capture_not_in_stable_data_window"),
+        ("pre_open", "capture_not_after_close"),
+        ("non_trading_day", "capture_not_after_close"),
+        ("call_auction", "capture_not_after_close"),
+        ("morning_session", "capture_not_after_close"),
     ],
 )
-def test_probe_window_uses_completed_data_date_not_1530_clock_gate(phase, expected):
+def test_probe_window_requires_actual_post_close_capture(phase, expected):
     assert (
-        validation._eligible_reason("20261009", "trading", phase, "20261009", "axdata,tencent")
+        validation._eligible_reason(
+            "20261009", "trading", "closed", phase, "20261009", "axdata,tencent"
+        )
         == expected
+    )
+
+
+def test_probe_rejects_unclosed_data_snapshot_even_after_market_close():
+    assert (
+        validation._eligible_reason(
+            "20261009",
+            "trading",
+            "intraday",
+            "closed",
+            "20261009",
+            "axdata,tencent",
+        )
+        == "data_snapshot_is_not_closed"
     )
 
 
@@ -255,7 +276,7 @@ def test_probe_window_uses_completed_data_date_not_1530_clock_gate(phase, expect
     [datetime(2026, 10, 10, 8, 30), datetime(2026, 10, 12, 8, 30)],
     ids=["holiday", "pre_open"],
 )
-def test_probe_allows_latest_trade_date_on_holiday_or_before_open(tmp_path, monkeypatch, run_at):
+def test_probe_skips_latest_trade_date_on_holiday_or_before_open(tmp_path, monkeypatch, run_at):
     output = _capture_dir(tmp_path)
     monkeypatch.setattr(validation, "STATE_PATH", tmp_path / "state.json")
     monkeypatch.setattr(validation, "_static_queue_summary", lambda: {"status": "test"})
@@ -268,27 +289,20 @@ def test_probe_allows_latest_trade_date_on_holiday_or_before_open(tmp_path, monk
         return [_axdata_record()]
 
     monkeypatch.setattr(validation, "_request_records", fake_request)
-    phase = "non_trading_day" if run_at.weekday() == 5 else "pre_open"
-    first = _run_validation(output, now=run_at, market_phase=phase)
-    second = _run_validation(output, now=run_at, market_phase=phase)
+    first = _run_validation(output, now=run_at)
+    second = _run_validation(output, now=run_at)
 
-    assert first["status"] == "sampled"
-    assert first["probe"]["request_count"] == 1
-    assert first["probe"]["compared_fields"] == 19
-    assert first["probe"]["equal_fields"] == 18
-    assert first["probe"]["semantic_conflict_fields"] == 1
-    assert second["status"] == "already_recorded"
-    assert len(calls) == 1
-    assert calls[0][0] == "tencent_realtime_snapshot"
-    evidence = json.loads((output / validation.EVIDENCE_FILENAME).read_text(encoding="utf-8"))
-    comparison = evidence["probe"]["comparison"]
-    assert comparison["status"] == "compared"
-    assert comparison["field_comparisons"]["amount"]["status"] == "equal"
-    assert (
-        comparison["field_comparisons"]["pe_dynamic"]["status"]
-        == "value_equal_with_dictionary_semantic_conflict"
+    assert first["status"] == "not_eligible"
+    assert first["probe"]["request_count"] == 0
+    assert first["probe"]["status"] == "not_run"
+    assert first["eligibility_reason"] == "capture_not_after_close"
+    assert first["capture_market_phase"] == (
+        "non_trading_day" if run_at.weekday() >= 5 else "pre_open"
     )
-    assert comparison["dictionary_dynamic_pe_check"]["status"] == "different_or_missing"
+    assert second["status"] == "not_eligible"
+    assert calls == []
+    assert not (tmp_path / "state.json").exists()
+    assert not (output / validation.EVIDENCE_FILENAME).exists()
 
 
 def test_same_day_unselected_sources_keep_only_active_passive_evidence(tmp_path, monkeypatch):
@@ -444,7 +458,12 @@ def test_passive_shortline_compare_requires_matching_source_dates(tmp_path):
     (output / "raw_axdata.json").write_text(json.dumps(axdata), encoding="utf-8")
     (output / "raw_eltdx.json").write_text(json.dumps(eltdx), encoding="utf-8")
 
-    result = validation._shortline_passive_evidence(output, "2026-10-09")
+    result = validation._shortline_passive_evidence(
+        output,
+        "2026-10-09",
+        data_market_phase="closed",
+        capture_market_phase="closed",
+    )
 
     assert result["status"] == "compared"
     assert result["paired_stocks"] == 1
@@ -469,6 +488,7 @@ def test_base_evidence_does_not_compare_separate_kph_and_kpl_products(tmp_path):
         "20261009",
         "20261009",
         "trading",
+        "closed",
         "closed",
         None,
         output,

@@ -25,6 +25,8 @@ import importlib
 _package_prefix = f"{__package__}." if __package__ else ""
 _capture_store_module = importlib.import_module(f"{_package_prefix}raw_capture_store")
 read_capture_json = _capture_store_module.read_capture_json
+_capture_phase_module = importlib.import_module(f"{_package_prefix}capture_phase")
+classify_capture_market_phase = _capture_phase_module.classify_capture_market_phase
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 STATE_PATH = PROJECT_ROOT / ".tmp" / "axdata_daily_validation_state.json"
@@ -785,14 +787,13 @@ def _passive_capture_issue(
     required_sources: set[str],
     source_meta: Optional[dict[str, Any]],
     requested_sources: Optional[set[str]],
-    market_phase: Optional[str],
+    data_market_phase: Optional[str],
+    capture_market_phase: Optional[str],
 ) -> Optional[str]:
-    if market_phase is not None and market_phase not in {
-        "closed",
-        "pre_open",
-        "non_trading_day",
-    }:
-        return "capture_not_in_stable_data_window"
+    if data_market_phase != "closed":
+        return "data_snapshot_is_not_closed"
+    if capture_market_phase != "closed":
+        return "capture_not_after_close"
     if requested_sources is not None and not required_sources.issubset(requested_sources):
         return "required_sources_not_selected"
     if source_meta is not None:
@@ -809,10 +810,15 @@ def _shortline_passive_evidence(
     *,
     source_meta: Optional[dict[str, Any]] = None,
     requested_sources: Optional[set[str]] = None,
-    market_phase: Optional[str] = None,
+    data_market_phase: Optional[str] = None,
+    capture_market_phase: Optional[str] = None,
 ) -> dict[str, Any]:
     issue = _passive_capture_issue(
-        {"axdata", "eltdx"}, source_meta, requested_sources, market_phase
+        {"axdata", "eltdx"},
+        source_meta,
+        requested_sources,
+        data_market_phase,
+        capture_market_phase,
     )
     if issue:
         return {"status": "not_run", "reason": issue, "requests_added": 0}
@@ -1406,7 +1412,8 @@ def _selected_source_names(only: Any, requested_sources: Optional[set[str]]) -> 
 def _eligible_reason(
     data_date: str,
     data_date_domain: str,
-    market_phase: str,
+    data_market_phase: str,
+    capture_market_phase: str,
     latest_completed_trade_date: str,
     only: Any,
     requested_sources: Optional[set[str]] = None,
@@ -1416,8 +1423,10 @@ def _eligible_reason(
         return "required_sources_not_selected"
     if data_date_domain not in {"trading", "mixed"}:
         return "not_trading_date_capture"
-    if market_phase not in {"closed", "pre_open", "non_trading_day"}:
-        return "capture_not_in_stable_data_window"
+    if data_market_phase != "closed":
+        return "data_snapshot_is_not_closed"
+    if capture_market_phase != "closed":
+        return "capture_not_after_close"
     if _date_key(data_date) != _date_key(latest_completed_trade_date):
         return "not_latest_completed_trade_date"
     return None
@@ -1617,6 +1626,9 @@ def _summary(evidence: dict[str, Any], path: Optional[Path] = None) -> dict[str,
         "data_date": evidence.get("data_date"),
         "capture_directory_date": evidence.get("capture_directory_date"),
         "latest_completed_trade_date": evidence.get("latest_completed_trade_date"),
+        "data_market_phase": evidence.get("data_market_phase"),
+        "capture_market_phase": evidence.get("capture_market_phase"),
+        "eligibility_reason": evidence.get("eligibility_reason"),
         "probe": probe_summary,
         "passive_evidence": evidence.get("passive_evidence", {}),
         "endpoint_identities": evidence.get("endpoint_identities", {}),
@@ -1628,7 +1640,8 @@ def _base_evidence(
     target_date: str,
     latest_completed_trade_date: str,
     data_date_domain: str,
-    market_phase: str,
+    data_market_phase: str,
+    capture_market_phase: str,
     reason: Optional[str],
     output_dir: Path,
     queue: dict[str, Any],
@@ -1642,18 +1655,20 @@ def _base_evidence(
             latest_completed_trade_date,
             source_meta=source_meta,
             requested_sources=requested_sources,
-            market_phase=market_phase,
+            data_market_phase=data_market_phase,
+            capture_market_phase=capture_market_phase,
         ),
     }
     return {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "status": "not_eligible" if reason else "eligible",
         "data_date": target_date,
         "capture_directory_date": target_date,
         "latest_completed_trade_date": _date_key(latest_completed_trade_date)
         or latest_completed_trade_date,
         "data_date_domain": data_date_domain,
-        "market_phase": market_phase,
+        "data_market_phase": data_market_phase,
+        "capture_market_phase": capture_market_phase,
         "evaluated_at": evaluated_at.isoformat(timespec="seconds"),
         "eligibility_reason": reason,
         "queue": queue,
@@ -1843,26 +1858,28 @@ def _record_validation_error(
 def _validation_context(
     data_date: str,
     data_date_domain: str,
-    market_phase: str,
+    data_market_phase: str,
     latest_completed_trade_date: str,
     only: Any,
     requested_sources: Optional[set[str]],
     out_dir: str | Path,
     now: Optional[datetime],
-) -> tuple[str, Path, dict[str, Any], datetime, Optional[str]]:
+) -> tuple[str, Path, dict[str, Any], datetime, str, Optional[str]]:
     target_date = _date_key(data_date) or data_date
     output_dir = Path(out_dir)
     queue = _static_queue_summary()
     evaluated_at = now or datetime.now().astimezone()
+    capture_market_phase = classify_capture_market_phase(evaluated_at)
     reason = _eligible_reason(
         target_date,
         data_date_domain,
-        market_phase,
+        data_market_phase,
+        capture_market_phase,
         latest_completed_trade_date,
         only,
         requested_sources,
     )
-    return target_date, output_dir, queue, evaluated_at, reason
+    return target_date, output_dir, queue, evaluated_at, capture_market_phase, reason
 
 
 def _run_eligible_validation(
@@ -1891,7 +1908,7 @@ def run_axdata_daily_validation(
     *,
     data_date: str,
     data_date_domain: str,
-    market_phase: str,
+    data_market_phase: str,
     latest_completed_trade_date: str,
     only: Any,
     out_dir: str | Path,
@@ -1903,17 +1920,24 @@ def run_axdata_daily_validation(
     """Summarize passive evidence and run at most one eligible AxData probe."""
     normalized_meta = source_meta if isinstance(source_meta, dict) else {}
     selected_sources = _selected_source_names(only, requested_sources)
-    target_date, output_dir, queue, evaluated_at, reason = _validation_context(
+    (
+        target_date,
+        output_dir,
+        queue,
+        evaluated_at,
+        capture_market_phase,
+        reason,
+    ) = _validation_context(
         data_date,
         data_date_domain,
-        market_phase,
+        data_market_phase,
         latest_completed_trade_date,
         only,
         selected_sources,
         out_dir,
         now,
     )
-    stable_phase = market_phase in {"closed", "pre_open", "non_trading_day"}
+    stable_phase = data_market_phase == "closed" and capture_market_phase == "closed"
     if stable_phase:
         endpoint_identities = update_axdata_capture_identities(
             out_dir=output_dir,
@@ -1927,7 +1951,8 @@ def run_axdata_daily_validation(
         target_date,
         latest_completed_trade_date,
         data_date_domain,
-        market_phase,
+        data_market_phase,
+        capture_market_phase,
         reason,
         output_dir,
         queue,

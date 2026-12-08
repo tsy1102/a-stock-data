@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.94] - 2026-12-09
+
+### 记录 KPL Date 的接口范围缺口
+- 静态接口文档显示 `Date` 在 KPL 不同接口中既可能是请求参数，也可能出现在嵌套新闻响应路径；现有注册身份缺少接口与父路径，不能据此定案或退役。
+- 保留 `开盘啦(kpl)::Date` 为未验证，待破解字段数维持 332；本轮不以盘前样本做数值定案。详见[第 117 轮记录](docs/field_verification/research/20261209_unknown_field_rotation_round117.md)及[响应路径审计](docs/field_verification/research/20261209_kpl_date_response_path_audit.csv)。
+
 ## [17.8.93] - 2026-12-08
 
 ### 退役过期的市场源涨停时间路径

@@ -4035,7 +4035,7 @@ ZHB 逐日落后一个交易日，符合「最近交易日快照」铁律；`fin
 | 字段 | 含义 | 项目映射 | 状态 |
 |:---|:---|:---|:---:|
 | announcementTitle | 公告标题（移除 HTML 标签后输出） | title | ✅ 来源契约核验 |
-| announcementTypeName | 公告类型名称 | type | ⏸ 当前官方样本 30/30 为空，保持未知 |
+| announcementTypeName | 公告类型名称 | type | ✅ 上游契约核验；样本 30/30 为 null，不解释 `announcementType` 编码 |
 | announcementTime | 公告日期时间戳，转本地日期 `YYYY-MM-DD` | date | ✅ 来源契约核验 |
 | announcementId | 公告记录标识符（ID） | announcement_id | ✅ 来源契约核验 |
 | adjunctUrl | 公告附件相对路径（当前样本为 PDF） | adjunct_url | ✅ 来源契约核验 |
@@ -4043,6 +4043,8 @@ ZHB 逐日落后一个交易日，符合「最近交易日快照」铁律；`fin
 > orgId 不是统一 `gssx0{code}` 格式（601318→9900002221），须先查 `szse_stock.json` 官方映射表（6198 只），否则 601xxx 段股票 totalAnnouncement=0
 >
 > 当前项目输出路径与旧字段别名的逐项核验见 [`20261124_cninfo_announcement_paths.md`](field_verification/adjudications/20261124_cninfo_announcement_paths.md)。`url` 曾被旧参考表误用为公告 ID 的输出键，当前解析器已用 `announcement_id` 区分 ID 与附件路径。
+>
+> `type` 的上游含义已由响应键 `announcementTypeName` 与当前适配器映射核实；该字段在上游为空时输出空字符串。它不代表 `announcementType` 的编码枚举。样本限制与回归边界见[第 104 轮记录](field_verification/research/20261208_unknown_field_rotation_round104.md)及[来源契约裁决](field_verification/adjudications/20261208_cninfo_announcement_type_source_contract.md)。
 
 **互动易**（`irm.cninfo.com.cn/newircs/index/queryKeyboardInfo` + `/company/question`）→ `cninfo_irm`：
 

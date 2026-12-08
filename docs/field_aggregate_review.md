@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 184 个 code；聚合定义不完整 115 个 code；疑似合并文本 813 条逐源记录。
+> 聚合歧义 185 个 code；聚合定义不完整 114 个 code；疑似合并文本 814 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2840,13 +2840,13 @@
 | 市场源(market_sources) · `turnover_real` | — | — | — | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `turnover_real` | turnover_real | 实际换手率；与 KPH turnover_rate 两日逐值一致 | % | `verified` |
 
-### `type` — incomplete
+### `type` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 巨潮(cninfo) · `type` | — | — | — | `unverified` |
+| 巨潮(cninfo) · `type` | announcement_type_name | 巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。 | — | `verified` |
 | 新浪(研报列表) · `type` | sina_research_report_category | 新浪研报列表中“报告类型”列的分类文本。 | 分类文本 | `verified` |
 
 ### `updated_date` — ambiguous
@@ -3490,6 +3490,7 @@
 | 巨潮(cninfo) | `ask_time` | ask_time | 互动易问答记录的发布时间戳；由 pubDate Unix 毫秒转换为本机本地时区的分钟字符串 | `verified` |
 | 巨潮(cninfo) | `date` | announcement_publish_date | 巨潮公告发布日期；项目将官方 announcementTime 毫秒时间戳按本地时区转换为 YYYY-MM-DD。不是采集目录日期。 | `verified` |
 | 巨潮(cninfo) | `title` | announcement_title | 巨潮公告标题文本；项目清理上游标题中的 HTML 标签后输出。 | `verified` |
+| 巨潮(cninfo) | `type` | announcement_type_name | 巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。 | `verified` |
 | 市场源(market_sources) | `DTJS` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。 | `verified` |
 | 市场源(market_sources) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
 | 市场源(market_sources) | `SZJS` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | `verified` |

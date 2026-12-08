@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-08",
+  "decisions": [
+    {
+      "id": "20261208-cninfo-announcement-type-name",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "巨潮(cninfo)",
+        "code": "type"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "announcement_type_name",
+      "meaning": "巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。",
+      "unit": "",
+      "rationale": "项目 get_strategic_announcements() 将巨潮官方 POST /new/hisAnnouncement/query 响应 announcements[*].announcementTypeName 精确写入 type，缺失或 null 时转为空字符串。归档的 2026-11-24 官方响应样本含 30 条记录，announcementTypeName 30/30 为 null，而 announcementType 30/30 有编码值；这支持将 type 定义为类型名称字段，但不支持解码 announcementType 的编码、枚举或空值原因。即使样本没有非空值，字段语义仍由精确的官方响应键和适配器映射直接确定；本裁决不主张该字段在当前数据中有可用值，也不将 TDX F10 兜底记录的空 type 解释成巨潮观测。",
+      "source_contract": {
+        "authority": "巨潮资讯网公告查询（深圳证券信息有限公司运营）",
+        "revision": "官方公告查询响应归档，2026-11-24 16:14:53 Asia/Shanghai；样本 SHA-256 AC49ECCFC30EF698B2986A031FF1A470E3CB1076A3A22979D424207E0C8C57A2",
+        "path": "POST /new/hisAnnouncement/query -> announcements[]",
+        "locator": "announcementTypeName；项目映射位置 stock_common/sc_datasource/_holders.py::get_strategic_announcements",
+        "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+      }
+    }
+  ]
+}

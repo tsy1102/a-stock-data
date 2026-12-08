@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 181,
+      "aggregate_status_scope_unresolved": 180,
       "collector_output_container": 20,
       "conflict": 4,
       "disproved": 369,
@@ -31,12 +31,12 @@
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 477,
-      "verified": 2103,
+      "unverified": 476,
+      "verified": 2104,
       "verified_by_empirical_addendum": 445,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 763
+      "verified_by_source_contract": 764
     },
     "updated_at": "2026-12-05"
   },
@@ -37787,16 +37787,15 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "巨潮(cninfo)": "unverified",
+        "巨潮(cninfo)": "verified",
         "新浪(研报列表)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
+        "canonical_differs",
+        "meaning_differs",
         "unit_incomplete"
       ]
     },
@@ -46514,6 +46513,9 @@
     ],
     "circ_mv": [
       "开盘啦(kpl_w8)"
+    ],
+    "announcement_type_name": [
+      "巨潮(cninfo)"
     ]
   },
   "mappings": [
@@ -279200,13 +279202,15 @@
       "code": "type",
       "identity": "巨潮(cninfo)::type",
       "path": "type",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "announcement_type_name",
+      "meaning": "巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 巨潮资讯网公告查询（深圳证券信息有限公司运营） · POST /new/hisAnnouncement/query -> announcements[]#announcementTypeName；项目映射位置 stock_common/sc_datasource/_holders.py::get_strategic_announcements @ 官方公告查询响应归档，2026-11-24 16:14:53 Asia/Shanghai；样本 SHA-256 AC49ECCFC30EF698B2986A031FF1A470E3CB1076A3A22979D424207E0C8C57A2",
+      "sections": [
+        "source contract: 巨潮资讯网公告查询（深圳证券信息有限公司运营） · POST /new/hisAnnouncement/query -> announcements[]#announcementTypeName；项目映射位置 stock_common/sc_datasource/_holders.py::get_strategic_announcements @ 官方公告查询响应归档，2026-11-24 16:14:53 Asia/Shanghai；样本 SHA-256 AC49ECCFC30EF698B2986A031FF1A470E3CB1076A3A22979D424207E0C8C57A2"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -279217,9 +279221,45 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261208-cninfo-announcement-type-name"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261208-cninfo-announcement-type-name"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 巨潮资讯网公告查询（深圳证券信息有限公司运营） · POST /new/hisAnnouncement/query -> announcements[]#announcementTypeName；项目映射位置 stock_common/sc_datasource/_holders.py::get_strategic_announcements @ 官方公告查询响应归档，2026-11-24 16:14:53 Asia/Shanghai；样本 SHA-256 AC49ECCFC30EF698B2986A031FF1A470E3CB1076A3A22979D424207E0C8C57A2",
+          "canonical": "announcement_type_name",
+          "meaning": "巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-08：20261208-cninfo-announcement-type-name",
+          "status": "verified",
+          "adjudication_id": "20261208-cninfo-announcement-type-name",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "巨潮资讯网公告查询（深圳证券信息有限公司运营）",
+            "revision": "官方公告查询响应归档，2026-11-24 16:14:53 Asia/Shanghai；样本 SHA-256 AC49ECCFC30EF698B2986A031FF1A470E3CB1076A3A22979D424207E0C8C57A2",
+            "path": "POST /new/hisAnnouncement/query -> announcements[]",
+            "locator": "announcementTypeName；项目映射位置 stock_common/sc_datasource/_holders.py::get_strategic_announcements",
+            "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "announcement_type_name",
+              "meaning": "巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "type",
@@ -279233,7 +279273,43 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261208-cninfo-announcement-type-name",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_cninfo_announcement_type_source_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "announcement_type_name",
+              "meaning": "巨潮公告类型名称字段，对应官方公告响应 announcements[].announcementTypeName。上游为 null 时项目输出空字符串；不代表 announcementType 编码字段。",
+              "unit": ""
+            }
+          },
+          "rationale": "项目 get_strategic_announcements() 将巨潮官方 POST /new/hisAnnouncement/query 响应 announcements[*].announcementTypeName 精确写入 type，缺失或 null 时转为空字符串。归档的 2026-11-24 官方响应样本含 30 条记录，announcementTypeName 30/30 为 null，而 announcementType 30/30 有编码值；这支持将 type 定义为类型名称字段，但不支持解码 announcementType 的编码、枚举或空值原因。即使样本没有非空值，字段语义仍由精确的官方响应键和适配器映射直接确定；本裁决不主张该字段在当前数据中有可用值，也不将 TDX F10 兜底记录的空 type 解释成巨潮观测。",
+          "source_contract": {
+            "authority": "巨潮资讯网公告查询（深圳证券信息有限公司运营）",
+            "revision": "官方公告查询响应归档，2026-11-24 16:14:53 Asia/Shanghai；样本 SHA-256 AC49ECCFC30EF698B2986A031FF1A470E3CB1076A3A22979D424207E0C8C57A2",
+            "path": "POST /new/hisAnnouncement/query -> announcements[]",
+            "locator": "announcementTypeName；项目映射位置 stock_common/sc_datasource/_holders.py::get_strategic_announcements",
+            "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+          }
+        }
+      ]
     },
     {
       "source": "巨潮(cninfo)",

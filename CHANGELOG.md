@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.82] - 2026-12-08
+
+### 定义巨潮公告类型名称字段
+- 依据巨潮官方公告响应 `announcementTypeName` 与项目精确映射，将 `巨潮(cninfo)::type` 定案为公告类型名称；30 条历史响应均为 `null`，因此没有推断 `announcementType` 编码含义。
+- 日常未知字段由 357 条降至 356 条；未运行采集、补采或行情请求。详见[第 104 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round104.md)和[来源契约裁决](docs/field_verification/adjudications/20261208_cninfo_announcement_type_source_contract.md)。
+
 ## [17.8.81] - 2026-12-08
 
 ### 撤回 KPL W8 `amplitude` 的盘中辅助证据

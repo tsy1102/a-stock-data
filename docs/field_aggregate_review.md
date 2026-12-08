@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 113 个 code；疑似合并文本 818 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 113 个 code；疑似合并文本 822 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -670,13 +670,12 @@
 
 ### `count` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | reports · `count` | count | 该股近 30 日滚动研报发布总篇数 | — | `verified` |
 | 同花顺-fuyao · `count` | dragon_tiger.count | 龙虎榜响应中的上游记录数；同一股票可能因同时出现在当日榜和三日榜而重复计数。 | 条 | `verified` |
-| 市场源(market_sources) · `count` | — | — | — | `unverified` |
 
 ### `date` — ambiguous
 
@@ -3460,8 +3459,12 @@
 | 市场源(market_sources) | `change_type` | change_type | 盘口异动类型请求代码回显。market_sources.stock_changes_8201 采集单元固定回显字符串 8201，项目代码将其标为“火箭发射”；这是查询类别标记，不是上游逐条行情记录独立返回的业务字段。其他 type 代码未由本次证据确认。 | `verified` |
 | 市场源(market_sources) | `circulation_value` | kpl_sector_circulation_value | 开盘啦精选板块 Type=1 的流通值（流通市值）字段；接口逆向文档将同一响应 row[10] 标为该标签，本项目适配器将此槽位映射至 circulation_value。成分范围、汇总算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.一板.continuous_rate` | cls_market_limit_up_ladder_one_board_promotion_rate | CLS 市场情绪连板梯队中，一板组晋级为二板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日二板数除以前日一板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.一板.count` | cls_market_limit_up_ladder_one_board_group_stock_count | CLS 市场情绪响应中，涨停梯队标记为“一板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.三板.continuous_rate` | cls_market_limit_up_ladder_three_plus_promotion_rate | CLS 市场情绪连板梯队中，前一交易日三板及以上梯队晋级至当日高度板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日高度板数除以前日三板及高度板数之和相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.三板.count` | cls_market_limit_up_ladder_three_board_group_stock_count | CLS 市场情绪响应中，涨停梯队标记为“三板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.二板.continuous_rate` | cls_market_limit_up_ladder_two_board_promotion_rate | CLS 市场情绪连板梯队中，二板组晋级为三板组的比率。保留期内 7 组日期合格的相邻交易日样本均与次日三板数除以前日二板数相符，最大显示精度差为 0.5 个百分点。具体证券筛选、零分母处理及取整算法未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.二板.count` | cls_market_limit_up_ladder_two_board_group_stock_count | CLS 市场情绪响应中，涨停梯队标记为“二板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。 | `verified` |
+| 市场源(market_sources) | `cls_market_emotion.limit_up_board.高度板.count` | cls_market_limit_up_ladder_height_board_group_stock_count | CLS 市场情绪响应中，涨停梯队标记为“高度板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_10` | cls_market_emotion_fall_8_10_pct_including_limit_count | CLS 映射市场情绪响应中，跌幅 8–10%（包装层标注含跌停）档的证券家数。固定版本 Levistock 0.1.8 将 down_10 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_2` | cls_market_emotion_fall_0_2_pct_count | CLS 映射市场情绪响应中，跌幅 0–2%档的证券家数。固定版本 Levistock 0.1.8 将 down_2 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.down_4` | cls_market_emotion_fall_2_4_pct_count | CLS 映射市场情绪响应中，跌幅 2–4%档的证券家数。固定版本 Levistock 0.1.8 将 down_4 标注为该分布档；29 个合格 CLS 响应中值均为非负整数，五档上涨/下跌计数逐日分别合计等于 rise_num/fall_num。区间边界包含关系、特殊板块涨跌幅阈值及筛选证券全集未确认。 | `verified` |

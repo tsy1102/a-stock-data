@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.8.91] - 2026-12-08
+
+### 定案 CLS 涨停梯队分组计数
+- 扫描 31 份保留期 `market_sources` raw，确认裸 `count` 只对应 CLS 梯队四条完整路径；将歧义旧身份退役，并分别登记一板、二板、三板和高度板分组股票家数。
+- 语义证据仅用 7 个逐接口时间明确、15:00 后成功的样本；四组计数合计与 CLS 同日涨停数逐批相符，排除一板后的合计与同日连板数逐批相符。未推断通用来源日期、分组边界或跨源映射。
+- 未采集、补采、探测行情接口或刷新缓存；日常待破解字段由 335 条降至 334 条。
+- 详见[第 114 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round114.md)与[裁决证据](docs/field_verification/adjudications/20261208_market_sources_cls_ladder_counts.md)。
+
 ## [17.8.90] - 2026-12-08
 
 ### 补齐 KPL 涨跌计数归一化字段释义

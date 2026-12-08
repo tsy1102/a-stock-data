@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-08",
+  "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_cls_ladder_counts.md",
+  "evidence_sha256": "c60f366afd2c54eff7c5a9936b2842fa078fde9a00caac5e155fdadbe3392be0",
+  "decisions": [
+    {
+      "id": "20261208-cls-ladder-one-board-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.一板.count"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_one_board_group_stock_count",
+      "meaning": "CLS 市场情绪响应中，涨停梯队标记为“一板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/limit_up_board/一板/count。项目固定依赖的 CLS 映射适配器将原始 limit_up_board 梯队对象保存在 cls_market_emotion 下，count 为该标签分组的原始计数。7 个具有精确逐接口采集时刻且均在北京时间 15:00 后的成功批次中，四组计数逐批合计等于同响应 up_ratio_num 和 CLS 同日文章全市场涨停数；排除一板后的合计也逐批等于文章所列连板股数。只确认该完整路径的分组计数角色和单位，不确认分组边界、证券筛选、组间互斥关系或通用 source_as_of_date，不建立跨源 mappings。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 份 raw 的全路径扫描用于证明 count 旧裸身份歧义。语义比较限于 7 个 CLS 子接口自身状态为 ok、collector_started_at 在北京时间 15:00 后且计数与财联社同日文章逐值吻合的批次；source_as_of_date 均为空，仅建立这七个批次的人工值/日期见证，不推断通用日期规则。其余 24 份 raw 只用于完整路径盘点，不纳入语义比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 7,
+        "excluded_count": 24,
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26"
+        ],
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261208-cls-ladder-two-board-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.二板.count"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_two_board_group_stock_count",
+      "meaning": "CLS 市场情绪响应中，涨停梯队标记为“二板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/limit_up_board/二板/count。项目固定依赖的 CLS 映射适配器将原始 limit_up_board 梯队对象保存在 cls_market_emotion 下，count 为该标签分组的原始计数。7 个具有精确逐接口采集时刻且均在北京时间 15:00 后的成功批次中，四组计数逐批合计等于同响应 up_ratio_num 和 CLS 同日文章全市场涨停数；排除一板后的合计也逐批等于文章所列连板股数。只确认该完整路径的分组计数角色和单位，不确认分组边界、证券筛选、组间互斥关系或通用 source_as_of_date，不建立跨源 mappings。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 份 raw 的全路径扫描用于证明 count 旧裸身份歧义。语义比较限于 7 个 CLS 子接口自身状态为 ok、collector_started_at 在北京时间 15:00 后且计数与财联社同日文章逐值吻合的批次；source_as_of_date 均为空，仅建立这七个批次的人工值/日期见证，不推断通用日期规则。其余 24 份 raw 只用于完整路径盘点，不纳入语义比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 7,
+        "excluded_count": 24,
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26"
+        ],
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261208-cls-ladder-three-board-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.三板.count"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_three_board_group_stock_count",
+      "meaning": "CLS 市场情绪响应中，涨停梯队标记为“三板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/limit_up_board/三板/count。项目固定依赖的 CLS 映射适配器将原始 limit_up_board 梯队对象保存在 cls_market_emotion 下，count 为该标签分组的原始计数。7 个具有精确逐接口采集时刻且均在北京时间 15:00 后的成功批次中，四组计数逐批合计等于同响应 up_ratio_num 和 CLS 同日文章全市场涨停数；排除一板后的合计也逐批等于文章所列连板股数。只确认该完整路径的分组计数角色和单位，不确认分组边界、证券筛选、组间互斥关系或通用 source_as_of_date，不建立跨源 mappings。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 份 raw 的全路径扫描用于证明 count 旧裸身份歧义。语义比较限于 7 个 CLS 子接口自身状态为 ok、collector_started_at 在北京时间 15:00 后且计数与财联社同日文章逐值吻合的批次；source_as_of_date 均为空，仅建立这七个批次的人工值/日期见证，不推断通用日期规则。其余 24 份 raw 只用于完整路径盘点，不纳入语义比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 7,
+        "excluded_count": 24,
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26"
+        ],
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261208-cls-ladder-height-board-count",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "cls_market_emotion.limit_up_board.高度板.count"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_market_limit_up_ladder_height_board_group_stock_count",
+      "meaning": "CLS 市场情绪响应中，涨停梯队标记为“高度板”的分组股票家数。七个日期见证批次的四组 count 总和均等于同响应涨停股数，并与财联社同日文章公布的涨停股数吻合。该分组的精确板数边界、特殊证券筛选和与其他分组的集合关系未确认。",
+      "unit": "只",
+      "section": "12.10.2 财联社市场情绪（market_emotion_cls）",
+      "rationale": "采集路径精确为 raw_market_sources.json#/cls_market_emotion/limit_up_board/高度板/count。项目固定依赖的 CLS 映射适配器将原始 limit_up_board 梯队对象保存在 cls_market_emotion 下，count 为该标签分组的原始计数。7 个具有精确逐接口采集时刻且均在北京时间 15:00 后的成功批次中，四组计数逐批合计等于同响应 up_ratio_num 和 CLS 同日文章全市场涨停数；排除一板后的合计也逐批等于文章所列连板股数。只确认该完整路径的分组计数角色和单位，不确认分组边界、证券筛选、组间互斥关系或通用 source_as_of_date，不建立跨源 mappings。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 31 份 raw 的全路径扫描用于证明 count 旧裸身份歧义。语义比较限于 7 个 CLS 子接口自身状态为 ok、collector_started_at 在北京时间 15:00 后且计数与财联社同日文章逐值吻合的批次；source_as_of_date 均为空，仅建立这七个批次的人工值/日期见证，不推断通用日期规则。其余 24 份 raw 只用于完整路径盘点，不纳入语义比较。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 7,
+        "excluded_count": 24,
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26"
+        ],
+        "stock_count": 0
+      }
+    }
+  ]
+}

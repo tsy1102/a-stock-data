@@ -1684,7 +1684,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 77
+    assert len(captured) == 81
     expected_unregistered_paths = {
         (
             "市场源(market_sources)",
@@ -1701,7 +1701,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["status_resolution"] == "runtime_path_unregistered"
     }
     assert unregistered_paths == set(expected_unregistered_paths)
-    assert len(captured) - len(unregistered_paths) == 76
+    assert len(captured) - len(unregistered_paths) == 80
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
@@ -1715,6 +1715,24 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             }
             for file in expected_files
         ]
+    expected_cls_ladder_count_paths = {
+        f"cls_market_emotion.limit_up_board.{tier}.count"
+        for tier in ("一板", "二板", "三板", "高度板")
+    }
+    cls_ladder_count_rows = [
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] in expected_cls_ladder_count_paths
+    ]
+    assert {row["code"] for row in cls_ladder_count_rows} == expected_cls_ladder_count_paths
+    assert all(
+        row["status"] == "verified"
+        and row["status_resolution"] == "verified_by_empirical_addendum"
+        and row["unit"] == "只"
+        and len(row["capture_evidence"]) == 7
+        for row in cls_ladder_count_rows
+    )
     cls_suspend = next(
         row
         for row in captured
@@ -1901,6 +1919,22 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         (
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.三板.continuous_rate",
+        ),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.一板.count",
+        ),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.二板.count",
+        ),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.三板.count",
+        ),
+        (
+            "市场源(market_sources)",
+            "cls_market_emotion.limit_up_board.高度板.count",
         ),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
@@ -2136,6 +2170,10 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "SZJS",
         "XDJS",
         "ZTJS",
+        "cls_market_emotion.limit_up_board.一板.count",
+        "cls_market_emotion.limit_up_board.二板.count",
+        "cls_market_emotion.limit_up_board.三板.count",
+        "cls_market_emotion.limit_up_board.高度板.count",
         "cls_market_emotion.limit_up_board.一板.continuous_rate",
         "cls_market_emotion.limit_up_board.二板.continuous_rate",
         "cls_market_emotion.limit_up_board.三板.continuous_rate",

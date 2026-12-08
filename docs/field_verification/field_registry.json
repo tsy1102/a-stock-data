@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 180,
-      "collector_output_container": 20,
+      "aggregate_status_scope_unresolved": 178,
+      "collector_output_container": 21,
       "conflict": 4,
-      "disproved": 369,
+      "disproved": 371,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -21,7 +21,7 @@
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 109,
       "official_contract": 31,
-      "project_derived_capture_output": 34,
+      "project_derived_capture_output": 35,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
       "registry_status_only_single_source": 266,
@@ -31,7 +31,7 @@
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 476,
+      "unverified": 474,
       "verified": 2104,
       "verified_by_empirical_addendum": 445,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -29656,26 +29656,21 @@
     },
     {
       "code": "plates",
-      "source": null,
+      "source": "财联社(cls)",
       "sources": [
-        "市场源(market_sources)",
         "财联社(cls)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+      "canonical": "trade_date / plates",
+      "meaning": "轮动日期 / 当日 top10 板块列表",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
         "财联社(cls)": "unverified"
       },
-      "aggregation_status": "ambiguous",
-      "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "pledge_company_count",
@@ -34321,27 +34316,21 @@
     },
     {
       "code": "source",
-      "source": null,
+      "source": "TDX-eltdx(适配层)",
       "sources": [
-        "TDX-eltdx(适配层)",
-        "市场源(market_sources)"
+        "TDX-eltdx(适配层)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: ELTDX v3.3.2 F10 客户端文档与解析器 · client.f10.news/announcements(code).rows[].source#F10-新闻公告路演.md 公告字段对照将 source 定义为“来源”，样例值为“交易所”；新闻字段列表也包含 source。 @ eltdx==3.3.2（requirements.txt 锁定；v3.3.2 文档/源码）",
+      "canonical": "eltdx_f10_news_announcement_source_label",
+      "meaning": "ELTDX v3.3.2 F10 新闻和公告记录中的来源标签；公告字段表将 source 定义为来源，样例值“交易所”。",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "verified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "verified",
-        "市场源(market_sources)": "unverified"
+        "TDX-eltdx(适配层)": "verified"
       },
-      "aggregation_status": "ambiguous",
-      "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "speed",
@@ -296601,25 +296590,25 @@
       "code": "plates",
       "identity": "市场源(market_sources)::plates",
       "path": "plates",
-      "canonical": "plates",
-      "meaning": "相关板块列表",
+      "canonical": "",
+      "meaning": "项目适配器从响应 HTML 解析并组装的板块行列表容器，精确路径为 plate_rotation_matrix.plates；不是独立业务指标。保留期 13 个合格盘后样本均为数组。此结论仅限市场源(market_sources)::plates，不影响其他来源同名路径或容器内子字段。",
       "unit": "",
-      "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+      "section": "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "docs/field_verification/adjudications/20261208_market_sources_container_paths.md"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "collector_output_container",
       "status_evidence": {
+        "adjudication_evidence_id": "market-sources-plates-list-container-20261208",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
-        "registry_aggregate_sources": [
-          "市场源(market_sources)",
-          "财联社(cls)"
-        ],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
         "values": [
-          "unverified"
+          "collector_output_container"
         ]
       },
       "reference_evidence": [
@@ -296645,6 +296634,88 @@
         "meaning": "相关板块列表",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "plates",
+        "meaning": "相关板块列表",
+        "unit": "",
+        "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "sections": [
+          "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+            "canonical": "plates",
+            "meaning": "相关板块列表",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plates",
+          "sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "plates",
+          "meaning": "相关板块列表",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-plates-list-container-20261208",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
+        "reason": "get_plate_rotation_matrix() 将逐行解析出的 rank/cells 记录追加到本地列表 out，再以 plates 键返回；保留期 13 个实际盘后、日期匹配且 market_sources 成功的样本，plate_rotation_matrix.plates 均为数组。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
+          "docs/field_verification/research/20261208_market_sources_path_inventory.csv",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/audit_field_completeness.py",
+          "stock_common/sc_plate_rot.py"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "successful_closed_sample_count": 13,
+        "sample_data_dates": [
+          "20261015",
+          "20261019",
+          "20261020",
+          "20261028",
+          "20261029",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261110",
+          "20261124",
+          "20261130",
+          "20261202"
+        ],
+        "structured_evidence": "docs/field_verification/research/20261208_market_sources_path_inventory.csv"
       }
     },
     {
@@ -299030,25 +299101,25 @@
       "code": "source",
       "identity": "市场源(market_sources)::source",
       "path": "source",
-      "canonical": "source",
-      "meaning": "数据来源标识",
+      "canonical": "plate_rotation_matrix.source",
+      "meaning": "项目适配器生成的来源模式标签。get_plate_rotation_matrix(source=...) 将参数 source 原样写入 plate_rotation_matrix.source，并将同一值作为 HTTP 参数 from 发送；不是上游独立字段。保留期 13 个合格盘后样本均为 kaipan。此结论仅限市场源(market_sources)::source，不影响其他来源同名路径。",
       "unit": "",
-      "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+      "section": "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "docs/field_verification/adjudications/20261208_market_sources_container_paths.md"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
       "status_evidence": {
+        "adjudication_evidence_id": "market-sources-request-source-echo-20261208",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
-        "registry_aggregate_sources": [
-          "TDX-eltdx(适配层)",
-          "市场源(market_sources)"
-        ],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
         "values": [
-          "unverified"
+          "project_derived_capture_output"
         ]
       },
       "reference_evidence": [
@@ -299074,6 +299145,88 @@
         "meaning": "数据来源标识",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "source",
+        "meaning": "数据来源标识",
+        "unit": "",
+        "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "sections": [
+          "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+            "canonical": "source",
+            "meaning": "数据来源标识",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "source",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "source",
+          "meaning": "数据来源标识",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-request-source-echo-20261208",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
+        "reason": "stock_common/sc_plate_rot.py 的调用和返回构造明确显示 source 是本地参数回显；保留期 13 个实际盘后、日期匹配且 market_sources 成功的样本均只在 plate_rotation_matrix.source 出现，且为标量 kaipan。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_market_sources_container_paths.md",
+          "docs/field_verification/research/20261208_market_sources_path_inventory.csv",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/audit_field_completeness.py",
+          "stock_common/sc_plate_rot.py"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 31,
+        "successful_closed_sample_count": 13,
+        "sample_data_dates": [
+          "20261015",
+          "20261019",
+          "20261020",
+          "20261028",
+          "20261029",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261110",
+          "20261124",
+          "20261130",
+          "20261202"
+        ],
+        "structured_evidence": "docs/field_verification/research/20261208_market_sources_path_inventory.csv"
       }
     },
     {

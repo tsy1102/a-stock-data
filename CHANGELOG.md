@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.83] - 2026-12-08
+
+### 排除市场源包装路径与请求参数回显
+- 基于保留期 13 个盘后、来源成功、目录日期匹配的样本和适配器代码，将 `市场源(market_sources)::plates` 认定为输出列表容器、`::source` 认定为请求参数回显；不影响其他来源同名路径或容器子字段。
+- 盘前、盘中、非交易日和 partial 的 18 个目录不用于裁决；未运行采集、补采或行情请求。日常未知字段由 356 条降至 354 条。
+- 详见[第 105 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round105.md)及[路径裁决](docs/field_verification/adjudications/20261208_market_sources_container_paths.md)。
+
 ## [17.8.82] - 2026-12-08
 
 ### 定义巨潮公告类型名称字段

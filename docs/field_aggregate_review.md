@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 185 个 code；聚合定义不完整 114 个 code；疑似合并文本 814 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 114 个 code；疑似合并文本 814 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2570,15 +2570,6 @@
 | 市场源(market_sources) · `plate_name` | plate_name | 板块名称 | — | `verified` |
 | 财联社(cls) · `plate_name` | plate_code / plate_name | 板块代码 / 名称（风口板块） | — | `unverified` |
 
-### `plates` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `plates` | plates | 相关板块列表 | — | `unverified` |
-| 财联社(cls) · `plates` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | `unverified` |
-
 ### `pre_close_price` — ambiguous
 
 聚合问题：meaning_differs；聚合状态：`conflict`。
@@ -2700,15 +2691,6 @@
 |:--|:--|:--|:--|:--|
 | 东财-push2ex · `sector` | sector | 涨停池记录中的所属行业板块标签文本；项目直接映射自同源 Push2EX 字段 hybk。 | - | `verified` |
 | 市场源(market_sources) · `sector` | — | — | — | `unverified` |
-
-### `source` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `source` | eltdx_f10_news_announcement_source_label | ELTDX v3.3.2 F10 新闻和公告记录中的来源标签；公告字段表将 source 定义为来源，样例值“交易所”。 | — | `verified` |
-| 市场源(market_sources) · `source` | source | 数据来源标识 | — | `unverified` |
 
 ### `speed` — ambiguous
 

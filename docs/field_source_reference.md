@@ -4564,7 +4564,7 @@ return result
 
 #### 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）
 
-> `raw_market_sources.json` 含 7 个数据集，真实返回下列 25 键（来自 market_emotion_cls / kph / sector_rotation / 开盘红复盘等，部分已在 §12.10.2~12.10.5 登记，此处补全未登记键）。
+> `raw_market_sources.json` 是多接口的项目聚合输出。下表是历史上按叶键名汇总的清单，不代表单一上游接口字段表；字段身份与状态必须按来源及完整路径判断。2026-12-08 对 `market_sources::source` 和 `market_sources::plates` 的路径裁决仅限本聚合源，见[第105轮审计](field_verification/adjudications/20261208_market_sources_container_paths.md)。
 
 | 原始键 | 含义(最佳已知) | 状态 |
 | :--- | :--- | :---: |
@@ -4579,8 +4579,8 @@ return result
 | market | 市场 | ✅ |
 | color | 待破解 | ⚠️ |
 | dates | 日期序列 | ⚠️ |
-| plates | 相关板块列表 | ⚠️ |
-| source | 数据来源标识 | ⚠️ |
+| plates | `plate_rotation_matrix.plates`：适配器解析后组装的板块行列表容器，不是独立业务指标 | 项目输出容器 |
+| source | `plate_rotation_matrix.source`：适配器回显请求参数 `source`（传给上游的 `from`），不是上游独立字段 | 项目派生元数据 |
 | popular | 人气值 | ⚠️ |
 | one_word | 一句话点评 | ⚠️ |
 | change_pct | 涨跌幅 | % | ✅ |
@@ -4594,7 +4594,7 @@ return result
 | plate_limit_up_count | 板块涨停数 | ✅ |
 | preview_balance_change_px | 预测量能较上一交易日变化额文本（收盘样本与变化额字段一致）| ✅ |
 
-> market_sources 多为 `collect_market_sources` 间接采集（§12.10 实采率统计），本表确保源原始字段全量登记。
+> `market_sources` 多为 `collect_market_sources` 间接采集。本表保留其叶键名索引，但已裁决的容器和项目派生键不进入未知字段破解队列；同名键在其他来源中的状态不受影响。
 
 #### 12.10.6 i问财自然语言查询（stock_strategy_wencai）🆕
 

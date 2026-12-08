@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2960；日常来源路径 2816：unverified 331、candidate 0、conflict 4、disproved 393；历史来源路径 144。
+> 注册字段路径 2960；日常来源路径 2816：unverified 330、candidate 0、conflict 4、disproved 394；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,14 +15,14 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 283 |
+| 含义栏为空/占位 | 282 |
 | 含义栏有文本（仍未验证） | 48 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 121 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 120 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `historical_meaning_withdrawn_unresolved` | 1 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
@@ -42,7 +42,7 @@
 
 _无记录。_
 
-## 三、待破解字段（331）
+## 三、待破解字段（330）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -163,7 +163,6 @@ _无记录。_
 | 东财-ulist239(np/get) | `f28` | f28 | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f63` | f63 | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f93` | f93 | — | — | 含义栏为空/占位 | registry_status_only_single_source | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
-| 东财-热榜(em_hot) | `hot_rank` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `BPS` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 同花顺-fuyao | `amount_1d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `amount_2d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
@@ -378,7 +377,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（393）
+## 四、已证伪（默认不重复破解）（394）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -578,6 +577,7 @@ _无记录。_
 | 东财-push2ex | `limit_up_pool` | — | — | — | 采集器输出容器（不是字段路径） | collector_output_container | 2026-11-15 Push2EX pool output containers are not field paths |
 | 东财-push2ex | `yesterday_limit_pool` | — | — | — | 采集器输出容器（不是字段路径） | collector_output_container | 2026-11-16 Push2EX yesterday pool output container is not a field path |
 | 东财-slist | `n_boards` | n_boards | 项目派生的板块列表条目数：collect_slist 读取 Eastmoney 响应 data.diff，并以 len(diff) 生成此键；不是提供方响应字段。 | 条 | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 项目采集器派生输出（非上游字段） |
+| 东财-热榜(em_hot) | `hot_rank` | — | 项目采集输出容器：collect_em_hot() 将 em_hot_rank() 返回的记录列表放在顶层 hot_rank 下；该根列表不是上游业务叶字段。列表项中的键仍按各自完整路径独立处理。本裁决只适用于东财-热榜(em_hot)，不影响同花顺-fuyao::hot_rank。 | — | 采集器输出容器（不是字段路径） | collector_output_container | docs/field_verification/adjudications/20261209_em_hot_hot_rank_container.md |
 | 东财-资金流(em_fund_flow) | `f48` | — | f48 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | em_fund_flow 字段范围审计（2026-12-08） |
 | 东财-资金流(em_fund_flow) | `f51` | — | f51 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | em_fund_flow 字段范围审计（2026-12-08） |
 | 东财-资金流(em_fund_flow) | `f52` | — | f52 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | em_fund_flow 字段范围审计（2026-12-08） |

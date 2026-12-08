@@ -1,0 +1,3 @@
+folder,meta_data_date,meta_capture_date,meta_run_date,root_capture_market_phase,source_capture_started_at,source_status,source_as_of_date,hot_rank_type,hot_rank_count,structure_sample_eligible,exclusion_reason,raw_sha256,meta_sha256
+20261202,20261202,20261202,20261202,closed,2026-12-02 21:32:26,ok,,array,0,true,,5A0D12551E4AB42649AA3C6ABF981587610F01802BE9DAA504C7E42B504648C8,7D942F0D773B5F4EF6D90689778F75F2BAD4278571502C10110A27DBCEA855CA
+20261204,20261204,20261207,20261207,pre_open,2026-12-04 17:02:46,ok,,array,0,false,meta capture/run date and phase conflict with source timestamp and folder date,5A0D12551E4AB42649AA3C6ABF981587610F01802BE9DAA504C7E42B504648C8,73611918E49971E749A11F6B5BD5909DA824A40590CCE77B3E01A02059842C8C

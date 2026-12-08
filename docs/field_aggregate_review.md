@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 112 个 code；疑似合并文本 822 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 111 个 code；疑似合并文本 822 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2268,15 +2268,6 @@
 | TDX(双命名源) · `high` | high | 最高价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `high` | high | 日K最高价 | 元 | `verified` |
 | 同花顺-fuyao · `high` | — | — | — | `unverified` |
-
-### `hot_rank` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-热榜(em_hot) · `hot_rank` | — | — | — | `unverified` |
-| 同花顺-fuyao · `hot_rank` | hot_rank | 同花顺人气排名，数值越小越靠前。 | — | `verified` |
 
 ### `industry_id` — ambiguous
 

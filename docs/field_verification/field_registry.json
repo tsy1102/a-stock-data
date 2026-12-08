@@ -22123,27 +22123,21 @@
     },
     {
       "code": "hot_rank",
-      "source": null,
+      "source": "同花顺-fuyao",
       "sources": [
-        "东财-热榜(em_hot)",
         "同花顺-fuyao"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "source contract: 同花顺 Fuyao 官方 API（Financial-API） · docs/verify/fuyao_api_full.md#/api/a-share/special-data/dragon-tiger-list response field `hot_rank`; snapshot line 655 @ official full-contract snapshot captured 2026-08-22",
+      "canonical": "hot_rank",
+      "meaning": "同花顺人气排名，数值越小越靠前。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-热榜(em_hot)": "unverified",
         "同花顺-fuyao": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "hot_rank_chg",
@@ -245728,22 +245722,26 @@
       "identity": "东财-热榜(em_hot)::hot_rank",
       "path": "hot_rank",
       "canonical": "",
-      "meaning": "",
+      "meaning": "项目采集输出容器：collect_em_hot() 将 em_hot_rank() 返回的记录列表放在顶层 hot_rank 下；该根列表不是上游业务叶字段。列表项中的键仍按各自完整路径独立处理。本裁决只适用于东财-热榜(em_hot)，不影响同花顺-fuyao::hot_rank。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "docs/field_verification/adjudications/20261209_em_hot_hot_rank_container.md",
+      "sections": [
+        "docs/field_verification/adjudications/20261209_em_hot_hot_rank_container.md"
+      ],
+      "status": "disproved",
+      "status_resolution": "collector_output_container",
       "status_evidence": {
+        "adjudication_evidence_id": "20261209-em-hot-hot-rank-container",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_em_hot_hot_rank_container.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "同花顺-fuyao",
           "东财-热榜(em_hot)"
         ],
         "values": [
-          "unverified"
+          "collector_output_container"
         ]
       },
       "reference_evidence": [],
@@ -245760,6 +245758,75 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "source_statuses": {
+        "东财-热榜(em_hot)": "disproved"
+      },
+      "adjudication_evidence": {
+        "id": "20261209-em-hot-hot-rank-container",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_em_hot_hot_rank_container.md",
+        "reason": "collect_em_hot() serializes the List[Dict] returned by em_hot_rank() under the root key hot_rank; the completeness audit extracts keys from list records and does not treat the list root as an upstream leaf field. One retained closed successful archive is empty and supports structure only; a second archive has conflicting capture metadata and is excluded.",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_em_hot_hot_rank_container.md",
+          "docs/field_verification/research/20261209_em_hot_hot_rank_container_audit.csv",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "stock_common/sc_datasource/_quotes.py",
+          "docs/field_verification/20261202/raw_em_hot.json",
+          "docs/field_verification/20261202/meta.json",
+          "docs/field_verification/20261204/raw_em_hot.json",
+          "docs/field_verification/20261204/meta.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 2,
+        "raw_file_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261209_em_hot_hot_rank_container_audit.csv",
+        "structured_evidence_sha256": "fe8a9eae7bd9b866cf1b5432bc908d91b115ea803818c1ba7a1e218ef2be71a9"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-热榜(em_hot)",
+        "code": "hot_rank",
+        "identity": "东财-热榜(em_hot)::hot_rank",
+        "path": "hot_rank",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "东财-热榜(em_hot)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "hot_rank",
+          "sources": [
+            "同花顺-fuyao",
+            "东财-热榜(em_hot)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
       }
     },
     {

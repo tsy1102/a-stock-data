@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.84] - 2026-12-08
+
+### 拆分并核验市场源 color 路径
+- 退役歧义裸路径 `市场源(market_sources)::color`；将 KPL 响应码和板块矩阵颜色按完整路径分别登记，Top10 复制值标为项目派生输出。
+- 12 个合格盘后 KPL 响应中 `color` 与同响应 `bl` 的正负方向 12/12 一致；矩阵颜色在 521 个唯一日期×板块坐标中均与数值正负一致。未知字段由 354 条降至 353 条。
+- 未运行采集或补采；盘前、盘中、非交易日和失败样本不进入语义证据。详见[第 106 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round106.md)与[路径裁决](docs/field_verification/adjudications/20261208_market_sources_color_paths.md)。
+
 ## [17.8.83] - 2026-12-08
 
 ### 排除市场源包装路径与请求参数回显

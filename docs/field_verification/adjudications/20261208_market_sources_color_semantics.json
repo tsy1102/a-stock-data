@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-12-08",
+  "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+  "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+  "decisions": [
+    {
+      "id": "20261208-market-sources-kpl-mood-color-direction",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "kpl_up_down.__raw_response__.list.color"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_moodnumcount_turnover_change_direction_code",
+      "meaning": "在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。",
+      "unit": "方向枚举码（仅观察到 1、2）",
+      "section": "2026-12-08 KPL MoodNumCount color 同响应方向核验",
+      "rationale": "stock_common/sc_kpl.py::get_kpl_up_down() 请求 MoodNumCount / MarketMood，_include_raw_response() 保留完整 list 响应。13 个合格盘后目录中，12 个具有可审计的完整响应；12/12 的 color 与同响应 bl 正负方向匹配（color=1 对 bl>0 共8批，color=2 对 bl<0 共4批），无反例。2026-10-15 归档未保存完整响应，不纳入分母。官方应用介绍只说明市场情绪包含量能变化，未给出该键的映射；非官方旧 w43 样例 color=1 / bl=7.65 仅作正向关联旁证，未纳入当前版本样本。结论限定当前固定请求版本，不推断零值/其他枚举，不建立跨源映射。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后 13 个通过目录日期、实际 closed 阶段和 market_sources 对应成功状态核验的盘后样本；其中 12 个保存了同一 MoodNumCount 响应中的 list.color 与 list.bl，按同响应逐批比较。完整 raw/meta 哈希和逐批值见 research/20261208_market_sources_color_batch_audit.csv。第13批缺少完整响应，仅从该字段分母排除。",
+        "comparison_count": 12,
+        "matched_count": 12,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 12,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261208-market-sources-matrix-color-sign",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "市场源(market_sources)",
+        "code": "plate_rotation_matrix.plates[].cells[].color"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "duanxianxia_kaipan_plate_strength_display_color",
+      "meaning": "项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。",
+      "unit": "",
+      "section": "2026-12-08 短线侠开盘啦板块矩阵颜色语义核验",
+      "rationale": "stock_common/sc_plate_rot.py::get_plate_rotation_matrix() 从上游 HTML 的 span style 属性提取 red/green，并与同一单元格的 value 一起输出。13 个合格盘后样本中12个含矩阵单元，共2,400条重叠观察；按单元格日期与板块代码去重后521个坐标，504个 red/正值、17个 green/负值，均无反例。29个重复坐标的数值在后续归档中变化，但颜色及正负号稳定；不将重叠快照当作独立日期计数。原始逐单元格值和哈希见 research/20261208_market_sources_plate_color_cells.csv。",
+      "sample": {
+        "scope": "MIN_CAPTURE_DATE=2026-10-15 后13个实际盘后且板块矩阵采集单元成功的样本；12个非空矩阵共2,400条逐行观察，去重后521个日期标签×板块代码坐标，其中504个 red/正值，17个 green/负值。29个坐标跨快照有数值修订，颜色与数值正负均无变化。1个成功归档为空矩阵，不进入单元格分母。详细值、采集批次和 raw/meta 哈希见 research/20261208_market_sources_plate_color_cells.csv。",
+        "comparison_count": 521,
+        "matched_count": 521,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 1,
+        "observation_count": 2400,
+        "stock_count": 0
+      }
+    }
+  ]
+}

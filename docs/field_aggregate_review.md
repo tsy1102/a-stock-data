@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 114 个 code；疑似合并文本 814 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 113 个 code；疑似合并文本 816 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -658,15 +658,6 @@
 | 开盘啦(kpl) · `code` | code | 股票代码 | — | `unverified` |
 | 开盘啦(kpl_w8) · `code` | code | 股票代码 | — | `verified` |
 | 财联社(cls) · `code` | — | — | — | `unverified` |
-
-### `color` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `color` | color | 待破解 | — | `unverified` |
-| 开盘啦(kpl) · `color` | — | — | — | `unverified` |
 
 ### `content` — incomplete
 
@@ -3564,6 +3555,7 @@
 | 市场源(market_sources) | `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | `verified` |
 | 市场源(market_sources) | `institution_add` | kpl_sector_institution_position_change_amount | 开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。 | `verified` |
 | 市场源(market_sources) | `kpl_broken_ratio.broken_ratio` | kpl_rise_fall_limit_up_broken_ratio | 开盘啦 RiseFallAnalysis 的涨停破板率。25个保留期原始响应中，info[0][4] 均与 info[0][5] / (info[0][0] + info[0][5]) × 100 按响应显示精度四舍五入后完全一致。开盘啦官方文章将“今日涨停破板率”作为涨停情绪指标；公式是本项目对保留样本的经验归纳，不声称官方公布了计算公式。此结论只适用于精确路径 kpl_broken_ratio.broken_ratio，不外推到 MoodNumCount.bl。 | `verified` |
+| 市场源(market_sources) | `kpl_up_down.__raw_response__.list.color` | kpl_moodnumcount_turnover_change_direction_code | 在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。 | `verified` |
 | 市场源(market_sources) | `kpl_up_down.broken_ratio` | kpl_market_total_turnover_change_pct | 开盘啦 MoodNumCount.list.bl 在本项目当前适配器请求版本 VerSion=5.23.0.4 / apiv=w44 下表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。项目保留期内 25 个完整同响应批次均精确符合。第三方旧版本 w43 / 5.22.0.2 示例存在无法按此公式解释的值；本定义限于本项目当前固定版本，不声称是开盘啦公开字段契约或跨版本恒定语义。该完整路径不是 RiseFallAnalysis 涨停破板率路径。 | `verified` |
 | 市场源(market_sources) | `kpl_up_down.fall_num` | kpl_market_fall_stock_count | 开盘啦 MoodNumCount.list.XDJS 在复合采集器中的适配输出 market_sources.kpl_up_down.fall_num；含义为 KPL 市场下跌股票家数。只确认该完整 KPL 子接口路径的下跌计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。 | `verified` |
 | 市场源(market_sources) | `kpl_up_down.rise_num` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 在复合采集器中的适配输出 market_sources.kpl_up_down.rise_num；含义为 KPL 市场上涨股票家数。只确认该完整 KPL 子接口路径的上涨计数角色，不确认证券全集、停牌/平盘处理、特殊证券规则或精确统计时点。 | `verified` |
@@ -3577,6 +3569,7 @@
 | 市场源(market_sources) | `pe_next` | kpl_sector_pe_next | 开盘啦精选板块 Type=1 的明PE字段；接口逆向文档将同一响应 row[16] 标为该标签，本项目适配器将此槽位映射至 pe_next。预测定义与期限、成分聚合算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `pe_now` | kpl_sector_pe_now | 开盘啦精选板块 Type=1 的今PE字段；接口逆向文档将同一响应 row[15] 标为该标签，本项目适配器将此槽位映射至 pe_now。静态/动态/TTM 口径、成分聚合算法、单位及来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `performance` | cls_prev_limit_up_next_day_avg_return | 财联社市场情绪响应中的昨日涨停股次日平均涨跌幅/表现值；精确证券范围、过滤规则和计算口径尚未公开。 | `verified` |
+| 市场源(market_sources) | `plate_rotation_matrix.plates[].cells[].color` | duanxianxia_kaipan_plate_strength_display_color | 项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red\|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。 | `verified` |
 | 市场源(market_sources) | `plate_rotation_matrix.plates[].cells[].date` | plate_rotation_matrix_cell_date_label | 板块轮动矩阵单元对应列的日期标签；适配器将同索引 dates[i] 复制为 cells[i].date。它不代表采集运行日、目录目标数据日或 market_sources 整体的来源实际数据日。 | `verified` |
 | 市场源(market_sources) | `plate_rotation_matrix.plates[].cells[].value` | duanxianxia_kaipan_plate_strength_score | 短线侠板块轮动矩阵 from=kaipan 模式下的开盘啦精选板块强度分值，用于同一日期的板块强弱比较和排序。开盘啦官方将板块强度说明为由权重股、涨停数量、人气、成交额和市场情绪等多维形成的指标；具体公式与单位未公开。与日期锚定的 KPL Type=5 strength 在两日 18 个重叠板块上排序一致，但原始数值存在差异，故本字段不声明与 KPL strength 逐值等价。 | `verified` |
 | 市场源(market_sources) | `popular` | popular | 开盘红 KPH 涨停天梯返回的“有人气”平台标记；1=是，0=否。仅确认标签和编码，具体人气计算/筛选规则未公开；不是数值人气分数或排名。 | `verified` |

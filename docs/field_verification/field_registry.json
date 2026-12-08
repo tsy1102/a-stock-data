@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 178,
+      "aggregate_status_scope_unresolved": 177,
       "collector_output_container": 21,
       "conflict": 4,
-      "disproved": 371,
+      "disproved": 373,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -21,24 +21,24 @@
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 109,
       "official_contract": 31,
-      "project_derived_capture_output": 35,
+      "project_derived_capture_output": 36,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
       "registry_status_only_single_source": 266,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 180,
+      "retired_legacy_path": 181,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 474,
-      "verified": 2104,
-      "verified_by_empirical_addendum": 445,
+      "unverified": 473,
+      "verified": 2106,
+      "verified_by_empirical_addendum": 447,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 764
     },
-    "updated_at": "2026-12-05"
+    "updated_at": "2026-12-08"
   },
   "sources": [
     {
@@ -10888,9 +10888,8 @@
     },
     {
       "code": "color",
-      "source": null,
+      "source": "开盘啦(kpl)",
       "sources": [
-        "市场源(market_sources)",
         "开盘啦(kpl)"
       ],
       "section": "",
@@ -10900,7 +10899,6 @@
       "status_raw": "",
       "status": "unverified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified",
         "开盘啦(kpl)": "unverified"
       },
       "aggregation_status": "incomplete",
@@ -24369,6 +24367,24 @@
       ]
     },
     {
+      "code": "kpl_up_down.__raw_response__.list.color",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+      "canonical": "kpl_moodnumcount_turnover_change_direction_code",
+      "meaning": "在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。",
+      "unit": "方向枚举码（仅观察到 1、2）",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
       "code": "kpl_up_down.broken_ratio",
       "source": "市场源(market_sources)",
       "sources": [
@@ -29596,6 +29612,24 @@
         "meaning_differs",
         "source_statuses_differ"
       ]
+    },
+    {
+      "code": "plate_rotation_matrix.plates[].cells[].color",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+      "canonical": "duanxianxia_kaipan_plate_strength_display_color",
+      "meaning": "项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。",
+      "unit": "",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "市场源(market_sources)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "plate_rotation_matrix.plates[].cells[].date",
@@ -46505,6 +46539,12 @@
     ],
     "announcement_type_name": [
       "巨潮(cninfo)"
+    ],
+    "kpl_moodnumcount_turnover_change_direction_code": [
+      "市场源(market_sources)"
+    ],
+    "duanxianxia_kaipan_plate_strength_display_color": [
+      "市场源(market_sources)"
     ]
   },
   "mappings": [
@@ -286546,16 +286586,19 @@
       "code": "color",
       "identity": "市场源(market_sources)::color",
       "path": "color",
-      "canonical": "color",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "历史未限定叶名 color 在保留期 13 个合格盘后 raw 中没有根路径实例；实际完整路径分别为 kpl_up_down.__raw_response__.list.color、plate_rotation_matrix.plates[].cells[].color、plate_rotation_top[].color。该身份无法唯一指向任一完整字段，已退役；三个完整路径独立管理。",
       "unit": "",
-      "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+      "section": "2026-12-08 市场源 color 裸路径歧义审计",
       "sections": [
-        "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        "2026-12-08 市场源 color 裸路径歧义审计"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "market-sources-color-legacy-path-20261208",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": "unverified",
@@ -286564,7 +286607,7 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -286590,6 +286633,79 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "color",
+        "identity": "市场源(market_sources)::color",
+        "path": "color",
+        "canonical": "color",
+        "meaning": "待破解",
+        "unit": "",
+        "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+        "sections": [
+          "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）",
+            "canonical": "color",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "color",
+          "sources": [
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "color",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        },
+        "snapshot_note": "2026-12-08 精确颜色路径裁决前的逐源身份快照；历史 raw 未改写。"
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-color-legacy-path-20261208",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+        "reason": "13 个逐批校验的盘后 raw 中没有根路径 color，完整叶路径分别落在 KPL 原始响应、矩阵单元与项目 Top 投影；旧裸名无法唯一承接，故退役而不指定 canonical。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+          "docs/field_verification/research/20261208_market_sources_color_batch_audit.csv",
+          "docs/field_verification/research/20261208_market_sources_plate_color_cells.csv",
+          "docs/field_verification/research/20261208_market_sources_path_inventory.csv",
+          "stock_common/sc_kpl.py",
+          "stock_common/sc_plate_rot.py",
+          "scripts/capture_field_probe.py"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 13,
+        "raw_file_count": 13,
+        "structured_evidence": "docs/field_verification/research/20261208_market_sources_color_batch_audit.csv",
+        "structured_evidence_sha256": "92b224923a97958972155559b10e1d877719bdc656fa63784ce628fc4f38a7c6"
       }
     },
     {
@@ -293766,6 +293882,139 @@
     },
     {
       "source": "市场源(market_sources)",
+      "code": "kpl_up_down.__raw_response__.list.color",
+      "identity": "市场源(market_sources)::kpl_up_down.__raw_response__.list.color",
+      "path": "kpl_up_down.__raw_response__.list.color",
+      "canonical": "kpl_moodnumcount_turnover_change_direction_code",
+      "meaning": "在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。",
+      "unit": "方向枚举码（仅观察到 1、2）",
+      "section": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+      "sections": [
+        "2026-12-08 KPL MoodNumCount color 同响应方向核验",
+        "docs/field_verification/adjudications/20261208_market_sources_color_paths.md"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261208-market-sources-kpl-mood-color-direction"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261208_market_sources_color_paths.md",
+        "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后 13 个通过目录日期、实际 closed 阶段和 market_sources 对应成功状态核验的盘后样本；其中 12 个保存了同一 MoodNumCount 响应中的 list.color 与 list.bl，按同响应逐批比较。完整 raw/meta 哈希和逐批值见 research/20261208_market_sources_color_batch_audit.csv。第13批缺少完整响应，仅从该字段分母排除。",
+          "comparison_count": 12,
+          "matched_count": 12,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 1,
+          "observation_count": 12,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-08 KPL MoodNumCount color 同响应方向核验",
+          "canonical": "kpl_moodnumcount_turnover_change_direction_code",
+          "meaning": "在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。",
+          "unit": "方向枚举码（仅观察到 1、2）",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-08",
+          "status": "verified",
+          "adjudication_id": "20261208-market-sources-kpl-mood-color-direction",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261208_market_sources_color_paths.md",
+          "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_moodnumcount_turnover_change_direction_code",
+              "meaning": "在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。",
+              "unit": "方向枚举码（仅观察到 1、2）"
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 13 个通过目录日期、实际 closed 阶段和 market_sources 对应成功状态核验的盘后样本；其中 12 个保存了同一 MoodNumCount 响应中的 list.color 与 list.bl，按同响应逐批比较。完整 raw/meta 哈希和逐批值见 research/20261208_market_sources_color_batch_audit.csv。第13批缺少完整响应，仅从该字段分母排除。",
+            "comparison_count": 12,
+            "matched_count": 12,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "observation_count": 12,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "kpl_up_down.__raw_response__.list.color"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261208-market-sources-kpl-mood-color-direction",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_market_sources_color_semantics.json",
+          "evidence_file": "adjudications/20261208_market_sources_color_paths.md",
+          "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_moodnumcount_turnover_change_direction_code",
+              "meaning": "在项目固定请求版本 VerSion=5.23.0.4 / apiv=w44 下，MoodNumCount.list.color 是与同响应 list.bl 对应的方向/颜色码：12 个完整盘后响应中，1 均对应 bl>0（8 批），2 均对应 bl<0（4 批）。这是来源内经验定义，不是官方公布的键级契约；未观察到 bl=0 或其他代码，不定义其映射，也不外推其他接口版本。此码不是独立成交额指标，KPL 响应日期仍未确认。",
+              "unit": "方向枚举码（仅观察到 1、2）"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "stock_common/sc_kpl.py::get_kpl_up_down() 请求 MoodNumCount / MarketMood，_include_raw_response() 保留完整 list 响应。13 个合格盘后目录中，12 个具有可审计的完整响应；12/12 的 color 与同响应 bl 正负方向匹配（color=1 对 bl>0 共8批，color=2 对 bl<0 共4批），无反例。2026-10-15 归档未保存完整响应，不纳入分母。官方应用介绍只说明市场情绪包含量能变化，未给出该键的映射；非官方旧 w43 样例 color=1 / bl=7.65 仅作正向关联旁证，未纳入当前版本样本。结论限定当前固定请求版本，不推断零值/其他枚举，不建立跨源映射。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后 13 个通过目录日期、实际 closed 阶段和 market_sources 对应成功状态核验的盘后样本；其中 12 个保存了同一 MoodNumCount 响应中的 list.color 与 list.bl，按同响应逐批比较。完整 raw/meta 哈希和逐批值见 research/20261208_market_sources_color_batch_audit.csv。第13批缺少完整响应，仅从该字段分母排除。",
+            "comparison_count": 12,
+            "matched_count": 12,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "observation_count": 12,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
       "code": "kpl_up_down.broken_ratio",
       "identity": "市场源(market_sources)::kpl_up_down.broken_ratio",
       "path": "kpl_up_down.broken_ratio",
@@ -296138,6 +296387,139 @@
     },
     {
       "source": "市场源(market_sources)",
+      "code": "plate_rotation_matrix.plates[].cells[].color",
+      "identity": "市场源(market_sources)::plate_rotation_matrix.plates[].cells[].color",
+      "path": "plate_rotation_matrix.plates[].cells[].color",
+      "canonical": "duanxianxia_kaipan_plate_strength_display_color",
+      "meaning": "项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。",
+      "unit": "",
+      "section": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+      "sections": [
+        "2026-12-08 短线侠开盘啦板块矩阵颜色语义核验",
+        "docs/field_verification/adjudications/20261208_market_sources_color_paths.md"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261208-market-sources-matrix-color-sign"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261208_market_sources_color_paths.md",
+        "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+        "sample": {
+          "scope": "MIN_CAPTURE_DATE=2026-10-15 后13个实际盘后且板块矩阵采集单元成功的样本；12个非空矩阵共2,400条逐行观察，去重后521个日期标签×板块代码坐标，其中504个 red/正值，17个 green/负值。29个坐标跨快照有数值修订，颜色与数值正负均无变化。1个成功归档为空矩阵，不进入单元格分母。详细值、采集批次和 raw/meta 哈希见 research/20261208_market_sources_plate_color_cells.csv。",
+          "comparison_count": 521,
+          "matched_count": 521,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 1,
+          "observation_count": 2400,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-08 短线侠开盘啦板块矩阵颜色语义核验",
+          "canonical": "duanxianxia_kaipan_plate_strength_display_color",
+          "meaning": "项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。",
+          "unit": "",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-08",
+          "status": "verified",
+          "adjudication_id": "20261208-market-sources-matrix-color-sign",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261208_market_sources_color_paths.md",
+          "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "duanxianxia_kaipan_plate_strength_display_color",
+              "meaning": "项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。",
+              "unit": ""
+            }
+          },
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后13个实际盘后且板块矩阵采集单元成功的样本；12个非空矩阵共2,400条逐行观察，去重后521个日期标签×板块代码坐标，其中504个 red/正值，17个 green/负值。29个坐标跨快照有数值修订，颜色与数值正负均无变化。1个成功归档为空矩阵，不进入单元格分母。详细值、采集批次和 raw/meta 哈希见 research/20261208_market_sources_plate_color_cells.csv。",
+            "comparison_count": 521,
+            "matched_count": 521,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "observation_count": 2400,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "plate_rotation_matrix.plates[].cells[].color"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261208-market-sources-matrix-color-sign",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_market_sources_color_semantics.json",
+          "evidence_file": "adjudications/20261208_market_sources_color_paths.md",
+          "evidence_sha256": "af60c738f8b2e0614ce4d0875dc186cc55545bf8953ef794fbbc08c4740e9178",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "duanxianxia_kaipan_plate_strength_display_color",
+              "meaning": "项目当前 from=kaipan 的板块矩阵中，color 是与同一日期单元格 value 配对的 HTML 显示颜色 token；适配器从 <span style='color:red|green'> 提取。保留期合格盘后样本中，red 对应 value>0，green 对应 value<0。它说明所见矩阵值的正负显示，不定义强度算法或单位；来源族身份保持未确认。样本未观察到零值或其他颜色。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "stock_common/sc_plate_rot.py::get_plate_rotation_matrix() 从上游 HTML 的 span style 属性提取 red/green，并与同一单元格的 value 一起输出。13 个合格盘后样本中12个含矩阵单元，共2,400条重叠观察；按单元格日期与板块代码去重后521个坐标，504个 red/正值、17个 green/负值，均无反例。29个重复坐标的数值在后续归档中变化，但颜色及正负号稳定；不将重叠快照当作独立日期计数。原始逐单元格值和哈希见 research/20261208_market_sources_plate_color_cells.csv。",
+          "sample": {
+            "scope": "MIN_CAPTURE_DATE=2026-10-15 后13个实际盘后且板块矩阵采集单元成功的样本；12个非空矩阵共2,400条逐行观察，去重后521个日期标签×板块代码坐标，其中504个 red/正值，17个 green/负值。29个坐标跨快照有数值修订，颜色与数值正负均无变化。1个成功归档为空矩阵，不进入单元格分母。详细值、采集批次和 raw/meta 哈希见 research/20261208_market_sources_plate_color_cells.csv。",
+            "comparison_count": 521,
+            "matched_count": 521,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 1,
+            "observation_count": 2400,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
       "code": "plate_rotation_matrix.plates[].cells[].date",
       "identity": "市场源(market_sources)::plate_rotation_matrix.plates[].cells[].date",
       "path": "plate_rotation_matrix.plates[].cells[].date",
@@ -296461,6 +296843,86 @@
           "scripts/audit_field_completeness.py",
           "tests/test_capture_field_probe.py"
         ]
+      }
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "plate_rotation_top[].color",
+      "identity": "市场源(market_sources)::plate_rotation_top[].color",
+      "path": "plate_rotation_top[].color",
+      "canonical": "plate_rotation_matrix.plates[].cells[].color",
+      "meaning": "项目派生的板块 Top10 投影颜色：采集器逐行复制plate_rotation_matrix.plates[].cells[0].color；不是独立上游字段。",
+      "unit": "",
+      "section": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+      "sections": [
+        "docs/field_verification/adjudications/20261208_market_sources_color_paths.md"
+      ],
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
+      "status_evidence": {
+        "adjudication_evidence_id": "market-sources-top-color-provenance-20261208",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "disproved"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261019/raw_market_sources.json",
+          "path": "plate_rotation_top[].color"
+        }
+      ],
+      "adjudications": [],
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "plate_rotation_top[].color",
+        "identity": "市场源(market_sources)::plate_rotation_top[].color",
+        "path": "plate_rotation_top[].color",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status": "unverified",
+        "status_resolution": "runtime_path_unregistered",
+        "status_evidence": {
+          "values": [
+            "runtime_path_unregistered"
+          ]
+        },
+        "capture_evidence": [
+          {
+            "file": "docs/field_verification/20261019/raw_market_sources.json",
+            "path": "plate_rotation_top[].color"
+          }
+        ],
+        "snapshot_note": "该精确路径于 2026-12-08 首次登记并在同轮完成来源归属裁决。"
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-top-color-provenance-20261208",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+        "reason": "scripts/capture_field_probe.py::collect_market_sources() 从每行矩阵 cells[0]复制 color 构造 plate_rotation_top；13 个合格盘后 raw 中有 120 个 Top 项，120/120 与对应矩阵第一格相同。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_market_sources_color_paths.md",
+          "docs/field_verification/research/20261208_market_sources_color_batch_audit.csv",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_plate_rot.py",
+          "scripts/capture_catalog.py"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 13,
+        "raw_file_count": 13,
+        "structured_evidence": "docs/field_verification/research/20261208_market_sources_color_batch_audit.csv",
+        "structured_evidence_sha256": "92b224923a97958972155559b10e1d877719bdc656fa63784ce628fc4f38a7c6"
       }
     },
     {

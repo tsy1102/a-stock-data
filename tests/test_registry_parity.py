@@ -1644,7 +1644,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 74
+    assert len(captured) == 77
     expected_unregistered_paths = {
         (
             "市场源(market_sources)",
@@ -1661,7 +1661,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["status_resolution"] == "runtime_path_unregistered"
     }
     assert unregistered_paths == set(expected_unregistered_paths)
-    assert len(captured) - len(unregistered_paths) == 73
+    assert len(captured) - len(unregistered_paths) == 76
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
@@ -1746,6 +1746,53 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "runtime_path_unregistered"
     )
     assert top_projection["capture_evidence"]
+    kpl_color = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] == "kpl_up_down.__raw_response__.list.color"
+    )
+    assert kpl_color["status"] == "verified"
+    assert kpl_color["canonical"] == "kpl_moodnumcount_turnover_change_direction_code"
+    assert kpl_color["status_evidence"]["adjudication_ids"] == [
+        "20261208-market-sources-kpl-mood-color-direction"
+    ]
+    assert kpl_color["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261019/raw_market_sources.json",
+            "path": "kpl_up_down.__raw_response__.list.color",
+        }
+    ]
+    matrix_color = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)"
+        and row["code"] == "plate_rotation_matrix.plates[].cells[].color"
+    )
+    assert matrix_color["status"] == "verified"
+    assert matrix_color["canonical"] == "duanxianxia_kaipan_plate_strength_display_color"
+    assert matrix_color["status_evidence"]["adjudication_ids"] == [
+        "20261208-market-sources-matrix-color-sign"
+    ]
+    assert matrix_color["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261019/raw_market_sources.json",
+            "path": "plate_rotation_matrix.plates[].cells[].color",
+        }
+    ]
+    top_color = next(
+        row
+        for row in captured
+        if row["source"] == "市场源(market_sources)" and row["code"] == "plate_rotation_top[].color"
+    )
+    assert top_color["status"] == "disproved"
+    assert top_color["status_resolution"] == "project_derived_capture_output"
+    assert top_color["canonical"] == "plate_rotation_matrix.plates[].cells[].color"
+    assert top_color["superseded_status_evidence"]["status"] == "unverified"
+    assert top_color["superseded_status_evidence"]["status_resolution"] == (
+        "runtime_path_unregistered"
+    )
+    assert top_color["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("市场源(market_sources)", "Day"),
@@ -1782,6 +1829,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("市场源(market_sources)", "col_09"),
         ("市场源(market_sources)", "strength"),
         ("市场源(market_sources)", "plate_rotation_matrix.plates[].cells[].value"),
+        ("市场源(market_sources)", "kpl_up_down.__raw_response__.list.color"),
+        ("市场源(market_sources)", "plate_rotation_matrix.plates[].cells[].color"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.rise_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.fall_num"),
         ("市场源(market_sources)", "cls_market_emotion.up_down_dis.suspend_num"),
@@ -2098,6 +2147,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         "q_zrcs",
         "errcode",
         "plate_rotation_matrix.plates[].cells[].value",
+        "kpl_up_down.__raw_response__.list.color",
+        "plate_rotation_matrix.plates[].cells[].color",
     }
     errcode = market_sources_verified_fields["errcode"]
     assert errcode["canonical"] == "kpl_response_error_code"

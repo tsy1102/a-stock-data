@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.86] - 2026-12-08
+
+### 暂缓低信息 ZHB-tipinfo 字段
+- `[17]`、`[18]` 在 35 个保留期 ZHB 归档、197,966 行中均为空；保持 `unverified`，明确标记为低信息暂缓，出现非空样本后再恢复分析，不猜测业务语义。
+- 本轮未做数据采集、补采、健康探测或盘中请求；待破解字段数保持 352。详见[第 108 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round108.md)。
+
 ## [17.8.85] - 2026-12-08
 
 ### 清理 ELTDX 项目 scheme 标记

@@ -158,7 +158,7 @@
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[17]` | [17] | 近20根K线涨跌幅(含当日) | — | `verified` |
 | ZHB-tdxstat2 · `[17]` | [17] | 52周最高价 = 官方 HisHigh | 元 | `verified` |
-| ZHB-tipinfo · `[17]` | [17] | 待破解 | — | `unverified` |
+| ZHB-tipinfo · `[17]` | [17] | 业务语义未知（保留期样本恒空，低信息暂缓） | — | `unverified` |
 | 新浪(hq.sinajs) · `[17]` | [17] | 买四价 | 元 | `verified` |
 | 腾讯(qt.gtimg) · `[17]` | [17] | 买五价 | 元 | `verified` |
 
@@ -170,7 +170,7 @@
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[18]` | [18] | 截至T-1的20根K线涨跌幅 | — | `verified` |
 | ZHB-tdxstat2 · `[18]` | [18] | 52周最低价 = 官方 HisLow | 元 | `verified` |
-| ZHB-tipinfo · `[18]` | [18] | 恒空占位符 | — | `unverified` |
+| ZHB-tipinfo · `[18]` | [18] | 业务语义未知（保留期样本恒空，低信息暂缓） | — | `unverified` |
 | 新浪(hq.sinajs) · `[18]` | [18] | 买五档委托数量 | 股 | `verified` |
 | 腾讯(qt.gtimg) · `[18]` | [18] | 买5量 | 手 | `verified` |
 

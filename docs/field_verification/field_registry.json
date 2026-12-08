@@ -156111,7 +156111,7 @@
       "identity": "ZHB-tipinfo::[17]",
       "path": "[17]",
       "canonical": "[17]",
-      "meaning": "待破解",
+      "meaning": "业务语义未知（保留期样本恒空，低信息暂缓）",
       "unit": "",
       "section": "3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行)",
       "sections": [
@@ -156138,7 +156138,7 @@
         {
           "section": "3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行)",
           "canonical": "[17]",
-          "meaning": "待破解",
+          "meaning": "业务语义未知（保留期样本恒空，低信息暂缓）",
           "unit": "",
           "status_raw": "",
           "status": ""
@@ -156168,7 +156168,7 @@
       "identity": "ZHB-tipinfo::[18]",
       "path": "[18]",
       "canonical": "[18]",
-      "meaning": "恒空占位符",
+      "meaning": "业务语义未知（保留期样本恒空，低信息暂缓）",
       "unit": "",
       "section": "3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行)",
       "sections": [
@@ -156195,7 +156195,7 @@
         {
           "section": "3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行)",
           "canonical": "[18]",
-          "meaning": "恒空占位符",
+          "meaning": "业务语义未知（保留期样本恒空，低信息暂缓）",
           "unit": "",
           "status_raw": "",
           "status": ""

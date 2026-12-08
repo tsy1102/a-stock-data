@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.87] - 2026-12-08
+
+### 收窄东财资金流字段归属
+- 将 `em_fund_flow` 下 15 个由 Push2 通用章节误归属的字段路径退役；同编号的其他来源路径保持不变，默认待破解队列从 352 条降至 337 条。
+- 资金流请求字段与完整性审计共用 `f135`–`f149` 范围；4 份合格盘后存档中的 80 条记录结构一致。本轮没有采集、补采或接口探测。
+- 详见[第 109 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round109.md)和[来源范围裁决](docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md)。
+
 ## [17.8.86] - 2026-12-08
 
 ### 暂缓低信息 ZHB-tipinfo 字段

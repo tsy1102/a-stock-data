@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 177,
+      "aggregate_status_scope_unresolved": 162,
       "collector_output_container": 21,
       "conflict": 4,
-      "disproved": 374,
+      "disproved": 389,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -26,12 +26,12 @@
       "reference_status_missing": 5,
       "registry_status_only_single_source": 265,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 181,
+      "retired_legacy_path": 196,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 472,
+      "unverified": 457,
       "verified": 2106,
       "verified_by_empirical_addendum": 447,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -18968,25 +18968,21 @@
       "source": null,
       "sources": [
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "",
+      "canonical": "f48",
       "meaning": "",
       "unit": "",
       "status_raw": "",
       "status": "unverified",
       "source_statuses": {
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_incomplete",
         "meaning_incomplete",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -19062,8 +19058,7 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19074,18 +19069,13 @@
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -19094,29 +19084,23 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
       "meaning": "",
-      "unit": "",
+      "unit": "元",
       "status_raw": "",
       "status": "conflict",
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
-        "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
+        "meaning_differs"
       ]
     },
     {
@@ -19125,8 +19109,7 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19137,8 +19120,7 @@
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -19154,8 +19136,7 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19166,8 +19147,7 @@
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -19183,8 +19163,7 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19195,18 +19174,13 @@
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -19215,8 +19189,7 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19227,8 +19200,7 @@
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -19244,11 +19216,10 @@
       "sources": [
         "东财-em_kline_f61",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "",
+      "canonical": "f57",
       "meaning": "",
       "unit": "",
       "status_raw": "",
@@ -19256,15 +19227,12 @@
       "source_statuses": {
         "东财-em_kline_f61": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
         "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
       ]
@@ -19394,11 +19362,10 @@
       "sources": [
         "东财-clist",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "",
+      "canonical": "f62",
       "meaning": "",
       "unit": "",
       "status_raw": "",
@@ -19406,17 +19373,12 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -19493,8 +19455,7 @@
       "sources": [
         "东财-clist",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19505,8 +19466,7 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -19562,8 +19522,7 @@
       "source": null,
       "sources": [
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19573,8 +19532,7 @@
       "status": "unverified",
       "source_statuses": {
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -19659,8 +19617,7 @@
       "sources": [
         "东财-clist",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19671,8 +19628,7 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -19736,8 +19692,7 @@
       "source": null,
       "sources": [
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19747,8 +19702,7 @@
       "status": "unverified",
       "source_statuses": {
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -19813,8 +19767,7 @@
       "sources": [
         "东财-clist",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19825,16 +19778,13 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -19984,8 +19934,7 @@
       "sources": [
         "东财-clist",
         "东财-push2(stock/get)",
-        "东财-ulist239(np/get)",
-        "东财-资金流(em_fund_flow)"
+        "东财-ulist239(np/get)"
       ],
       "section": "",
       "canonical": "",
@@ -19996,16 +19945,13 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "verified",
-        "东财-资金流(em_fund_flow)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
       ]
@@ -249759,23 +249705,26 @@
       "identity": "东财-资金流(em_fund_flow)::f48",
       "path": "f48",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f48 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f48",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -249793,6 +249742,68 @@
         "meaning": "成交额",
         "unit": "元",
         "section": "12.3.1 单股行情 `stock/get`（已由 get_em_quote_full 验证）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f48",
+        "identity": "东财-资金流(em_fund_flow)::f48",
+        "path": "f48",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f48",
+          "sources": [
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "✅ L1",
+          "canonical": "f48",
+          "meaning": "成交额",
+          "unit": "元",
+          "section": "12.3.1 单股行情 `stock/get`（已由 get_em_quote_full 验证）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f48",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -249801,24 +249812,26 @@
       "identity": "东财-资金流(em_fund_flow)::f51",
       "path": "f51",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f51 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f51",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "conflict",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -249837,6 +249850,70 @@
         "status": "conflict",
         "status_raw": "",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f51",
+        "identity": "东财-资金流(em_fund_flow)::f51",
+        "path": "f51",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "conflict",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f51",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "conflict",
+          "status_raw": "",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f51",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -249845,24 +249922,26 @@
       "identity": "东财-资金流(em_fund_flow)::f52",
       "path": "f52",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f52 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f52",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "conflict",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -249881,6 +249960,70 @@
         "status": "conflict",
         "status_raw": "",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f52",
+        "identity": "东财-资金流(em_fund_flow)::f52",
+        "path": "f52",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "conflict",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f52",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "conflict",
+          "status_raw": "",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f52",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -249889,24 +250032,26 @@
       "identity": "东财-资金流(em_fund_flow)::f53",
       "path": "f53",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f53 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f53",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -249925,6 +250070,70 @@
         "status": "unverified",
         "status_raw": "✅",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f53",
+        "identity": "东财-资金流(em_fund_flow)::f53",
+        "path": "f53",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f53",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "unverified",
+          "status_raw": "✅",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f53",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -249933,24 +250142,26 @@
       "identity": "东财-资金流(em_fund_flow)::f54",
       "path": "f54",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f54 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f54",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -249969,6 +250180,70 @@
         "status": "unverified",
         "status_raw": "✅",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f54",
+        "identity": "东财-资金流(em_fund_flow)::f54",
+        "path": "f54",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f54",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "unverified",
+          "status_raw": "✅",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f54",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -249977,24 +250252,26 @@
       "identity": "东财-资金流(em_fund_flow)::f55",
       "path": "f55",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f55 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f55",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "conflict",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250013,6 +250290,70 @@
         "status": "conflict",
         "status_raw": "",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f55",
+        "identity": "东财-资金流(em_fund_flow)::f55",
+        "path": "f55",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "conflict",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f55",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "conflict",
+          "status_raw": "",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f55",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250021,24 +250362,26 @@
       "identity": "东财-资金流(em_fund_flow)::f56",
       "path": "f56",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f56 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f56",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250057,6 +250400,70 @@
         "status": "unverified",
         "status_raw": "✅",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f56",
+        "identity": "东财-资金流(em_fund_flow)::f56",
+        "path": "f56",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f56",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "unverified",
+          "status_raw": "✅",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f56",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250065,24 +250472,26 @@
       "identity": "东财-资金流(em_fund_flow)::f57",
       "path": "f57",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f57 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f57",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "conflict",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-em_kline_f61",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250101,6 +250510,70 @@
         "status": "conflict",
         "status_raw": "",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f57",
+        "identity": "东财-资金流(em_fund_flow)::f57",
+        "path": "f57",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "conflict",
+          "registry_aggregate_sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f57",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-em_kline_f61",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "conflict",
+          "status_raw": "",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f57",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250109,24 +250582,26 @@
       "identity": "东财-资金流(em_fund_flow)::f62",
       "path": "f62",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f62 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f62",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "conflict",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-clist",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250145,6 +250620,70 @@
         "status": "conflict",
         "status_raw": "",
         "unit": ""
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f62",
+        "identity": "东财-资金流(em_fund_flow)::f62",
+        "path": "f62",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "conflict",
+          "registry_aggregate_sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "canonical": "",
+          "code": "f62",
+          "meaning": "",
+          "section": "",
+          "sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "conflict",
+          "status_raw": "",
+          "unit": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f62",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250153,24 +250692,26 @@
       "identity": "东财-资金流(em_fund_flow)::f66",
       "path": "f66",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f66 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f66",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-clist",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250189,6 +250730,70 @@
         "meaning": "超大/大/中/小单净额",
         "unit": "元",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f66",
+        "identity": "东财-资金流(em_fund_flow)::f66",
+        "path": "f66",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f66",
+          "sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "f66",
+          "meaning": "超大/大/中/小单净额",
+          "unit": "元",
+          "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f66",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250197,23 +250802,26 @@
       "identity": "东财-资金流(em_fund_flow)::f69",
       "path": "f69",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f69 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f69",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250231,6 +250839,68 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f69",
+        "identity": "东财-资金流(em_fund_flow)::f69",
+        "path": "f69",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f69",
+          "sources": [
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "f69",
+          "meaning": "",
+          "unit": "",
+          "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f69",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250239,24 +250909,26 @@
       "identity": "东财-资金流(em_fund_flow)::f72",
       "path": "f72",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f72 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f72",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-clist",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250275,6 +250947,70 @@
         "meaning": "超大/大/中/小单净额",
         "unit": "元",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f72",
+        "identity": "东财-资金流(em_fund_flow)::f72",
+        "path": "f72",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f72",
+          "sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "f72",
+          "meaning": "超大/大/中/小单净额",
+          "unit": "元",
+          "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f72",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250283,23 +251019,26 @@
       "identity": "东财-资金流(em_fund_flow)::f75",
       "path": "f75",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f75 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f75",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250317,6 +251056,68 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f75",
+        "identity": "东财-资金流(em_fund_flow)::f75",
+        "path": "f75",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f75",
+          "sources": [
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "f75",
+          "meaning": "",
+          "unit": "",
+          "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f75",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250325,24 +251126,26 @@
       "identity": "东财-资金流(em_fund_flow)::f78",
       "path": "f78",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f78 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f78",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-clist",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250361,6 +251164,70 @@
         "meaning": "超大/大/中/小单净额",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f78",
+        "identity": "东财-资金流(em_fund_flow)::f78",
+        "path": "f78",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f78",
+          "sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "≥0.95 多日再确认（强化既有 ✅/L1）",
+          "canonical": "f78",
+          "meaning": "超大/大/中/小单净额",
+          "unit": "元",
+          "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f78",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {
@@ -250369,24 +251236,26 @@
       "identity": "东财-资金流(em_fund_flow)::f84",
       "path": "f84",
       "canonical": "",
-      "meaning": "",
+      "meaning": "f84 不是当前 东财-资金流(em_fund_flow) 采集器的字段路径；历史章节范围把 Push2 通用字段误归入本源。仅退役此来源身份，不影响其他接口下的同码字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "em_fund_flow 字段范围审计（2026-12-08）",
+      "sections": [
+        "em_fund_flow 字段范围审计（2026-12-08）"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "adjudication_evidence_id": "em-fund-flow-scope-20261208-f84",
+        "evidence_basis": "collector_request_scope_and_qualified_raw_path_audit",
+        "evidence_file": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "东财-clist",
-          "东财-push2(stock/get)",
-          "东财-ulist239(np/get)",
           "东财-资金流(em_fund_flow)"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -250405,6 +251274,70 @@
         "meaning": "总股本",
         "unit": "股→万股",
         "section": "12.3.1 单股行情 `stock/get`（已由 get_em_quote_full 验证）"
+      },
+      "superseded_status_evidence": {
+        "source": "东财-资金流(em_fund_flow)",
+        "code": "f84",
+        "identity": "东财-资金流(em_fund_flow)::f84",
+        "path": "f84",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "f84",
+          "sources": [
+            "东财-clist",
+            "东财-push2(stock/get)",
+            "东财-ulist239(np/get)",
+            "东财-资金流(em_fund_flow)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "f84",
+          "meaning": "总股本",
+          "unit": "股→万股",
+          "section": "12.3.1 单股行情 `stock/get`（已由 get_em_quote_full 验证）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "em-fund-flow-scope-20261208-f84",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+        "reason": "完整性审计曾把 Push2 通用章节中的 f 码全部归给 em_fund_flow；该来源实际请求和四份合格盘后样本仅含 f135-f149。退役这 15 个精确来源路径身份，不对其他来源同码路径作判断。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_em_fund_flow_scope_correction.md",
+          "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "tests/infra/test_field_completeness_scopes.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 4,
+        "raw_file_count": 4,
+        "structured_evidence": "docs/field_verification/research/20261208_em_fund_flow_scope_samples.csv"
       }
     },
     {

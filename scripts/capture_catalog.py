@@ -13,6 +13,10 @@ EM_FULL_FIELDS = ",".join(f"f{i}" for i in range(1, 251))
 # Keep it out of the shared stock/get field group and append it only to Ulist requests.
 EM_ULIST_RESEARCH_FIELDS = ("f297",)
 
+# The daily fund-flow capture is a stock/get subset, not the full stock/get schema.
+# Keep the requested paths shared by the collector and field-registry scope audit.
+EM_FUND_FLOW_FIELDS = tuple(f"f{i}" for i in range(135, 150))
+
 # A 方案(V17.2.5, 第九轮后落地): 字段体系(scheme)血缘标注。
 # 东方财富存在两套 f 编号体系, 同号≠同义(铁证 ulist.f62 == push2.f137 主力净):
 #   em.stock_get : push2 / em_fund_flow 走 stock/get 端点, 同一套 f 编号

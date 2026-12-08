@@ -101,6 +101,7 @@ def test_eastmoney_flow_daykline_fields_do_not_pollute_stock_get_identity(monkey
     assert "f61" not in registered["东财-push2(stock/get)"]
     assert "f63" not in registered["东财-push2(stock/get)"]
     assert "f61" in registered["东财-em_kline_f61"]
+    assert registered["东财-资金流(em_fund_flow)"] == {f"f{code}" for code in range(135, 150)}
 
 
 def test_eastmoney_kline_registry_uses_its_own_fields2_table(monkeypatch):

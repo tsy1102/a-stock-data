@@ -17,7 +17,8 @@ v3 修正点 vs v2：
   - section_to_source → section_to_sources 返回「匹配到的所有源」列表（一个章节可归属多源，
     如 §12.3.4 资金流四档既属 push2 又属 em_fund_flow），REG 令牌累加到每个源。
   - ZHB 登记记号统一为表格首列加粗索引 **[N]**（非 Col[N]）；RAW 端也改为 0 索引 [N]，与字典对齐。
-  - 新增 em_fund_flow 专属 SECTION_MAP（§12.3.4），同时保留在 push2 列表（共享 f135-f149）。
+  - em_fund_flow 与 push2 共用参考章节时，按采集器真实请求字段 f135-f149 限定来源范围；
+    不把 Push2 通用章节中的其他 f 码误归到资金流采集器。
   - TDX / TDX-F10 仍标「双命名源」，reg 扫描 snake_case 叶名仅供人工复核参考，不强行 diff。
 """
 
@@ -30,6 +31,7 @@ import os
 import re
 import glob
 import importlib
+import sys
 from datetime import datetime
 from functools import lru_cache
 from collections import defaultdict
@@ -42,8 +44,20 @@ _package_prefix = f"{__package__}." if __package__ else ""
 _fra = cast(Any, importlib.import_module(f"{_package_prefix}field_registry_api"))
 _retention_module = importlib.import_module(f"{_package_prefix}capture_retention")
 _capture_store_module = cast(Any, importlib.import_module(f"{_package_prefix}raw_capture_store"))
+try:
+    _capture_catalog_module = importlib.import_module(f"{_package_prefix}capture_catalog")
+except ModuleNotFoundError as exc:
+    # extract_registry.py loads this module as a top-level script module, where
+    # scripts/ rather than the repository root is initially on sys.path.
+    if _package_prefix or exc.name != "scripts":
+        raise
+    _project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _project_root not in sys.path:
+        sys.path.insert(0, _project_root)
+    _capture_catalog_module = importlib.import_module("scripts.capture_catalog")
 MIN_CAPTURE_DATE = _retention_module.MIN_CAPTURE_DATE
 read_capture_json = _capture_store_module.read_capture_json
+EM_FUND_FLOW_FIELDS = frozenset(_capture_catalog_module.EM_FUND_FLOW_FIELDS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DICT = os.path.join(ROOT, "docs", "field_source_reference.md")
@@ -701,6 +715,7 @@ def _registry_capture_leaf_keys(document):
 # 三者并集后剔除 f\d+ (f 编号属 push2/ulist/AxData, 永不属这些 snake 源)。
 # ---------------------------------------------------------------------------
 _RAW_FILE_FOR_SRC = {
+    "东财-资金流(em_fund_flow)": ["raw_em_fund_flow.json"],
     "同花顺-fuyao": ["raw_fuyao.json"],
     "东财-datacenter(英文键)": ["raw_datacenter.json"],
     "东财-push2ex": ["raw_push2ex.json"],
@@ -1196,7 +1211,12 @@ def reg_tokens_for_section(src, text):
         toks |= RAW_FIELD_KEYS.get(src, set())
         toks |= _table_codes(text)
         toks |= CANON_ALIASES.get(src, set())
-        toks = {t for t in toks if not re.fullmatch(r"f\d+", t)}
+        if src == "东财-资金流(em_fund_flow)":
+            # This collector requests only the shared stock/get flow subset. Do
+            # not inherit unrelated f-codes mentioned in broader Push2 chapters.
+            toks = {t for t in toks if t in EM_FUND_FLOW_FIELDS}
+        else:
+            toks = {t for t in toks if not re.fullmatch(r"f\d+", t)}
         if src == "TDX-eltdx(适配层)":
             # bars.get 的请求参数不是响应字段。
             toks -= {"adjust", "period"}

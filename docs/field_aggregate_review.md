@@ -1878,13 +1878,12 @@
 
 ### `f48` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：meaning_incomplete；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f48` | f48 | 成交额 | 元 | `verified` |
 | 东财-ulist239(np/get) · `f48` | f48 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f48` | — | — | — | `unverified` |
 
 ### `f49` — ambiguous
 
@@ -1906,25 +1905,23 @@
 
 ### `f51` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-em_kline_f61 · `f51` | f51 | 日期 | YYYY-MM-DD | `verified` |
 | 东财-push2(stock/get) · `f51` | f51 | 涨停价 | 元 | `verified` |
 | 东财-ulist239(np/get) · `f51` | liudongzichan | 流动资产 | 元 | `verified` |
-| 东财-资金流(em_fund_flow) · `f51` | — | — | — | `unverified` |
 
 ### `f52` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-em_kline_f61 · `f52` | f52 | 开盘价 | 元 | `verified` |
 | 东财-push2(stock/get) · `f52` | f52 | 跌停价 | 元 | `verified` |
 | 东财-ulist239(np/get) · `f52` | gudingzichan | 固定资产 | 元 | `verified` |
-| 东财-资金流(em_fund_flow) · `f52` | — | — | — | `unverified` |
 
 ### `f53` — incomplete
 
@@ -1935,7 +1932,6 @@
 | 东财-em_kline_f61 · `f53` | f53 | 收盘价 | 元 | `verified` |
 | 东财-push2(stock/get) · `f53` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f53` | f53 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f53` | — | — | — | `unverified` |
 
 ### `f54` — incomplete
 
@@ -1946,18 +1942,16 @@
 | 东财-em_kline_f61 · `f54` | f54 | 最高价 | 元 | `verified` |
 | 东财-push2(stock/get) · `f54` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f54` | f54 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f54` | — | — | — | `unverified` |
 
 ### `f55` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-em_kline_f61 · `f55` | f55 | 最低价 | 元 | `verified` |
 | 东财-push2(stock/get) · `f55` | f55 | 基本每股收益计算值（最新报告期归母净利润/最新总股本） | 元/股 | `verified` |
 | 东财-ulist239(np/get) · `f55` | liudongfuzhai | 流动负债 | 元 | `verified` |
-| 东财-资金流(em_fund_flow) · `f55` | — | — | — | `unverified` |
 
 ### `f56` — incomplete
 
@@ -1968,18 +1962,16 @@
 | 东财-em_kline_f61 · `f56` | f56 | 成交量 | 手 | `verified` |
 | 东财-push2(stock/get) · `f56` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f56` | f56 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f56` | — | — | — | `unverified` |
 
 ### `f57` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；meaning_incomplete；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-em_kline_f61 · `f57` | f57 | 成交额 | 元 | `verified` |
 | 东财-push2(stock/get) · `f57` | f57 | 股票代码 | - | `verified` |
 | 东财-ulist239(np/get) · `f57` | f57 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f57` | — | — | — | `unverified` |
 
 ### `f58` — ambiguous
 
@@ -2022,14 +2014,13 @@
 
 ### `f62` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f62` | f62 | 主力净流入额 | 元 | `verified` |
 | 东财-push2(stock/get) · `f62` | f62 | 最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份） | 季度序号 | `verified` |
 | 东财-ulist239(np/get) · `f62` | f62 | 主力净流入额 | 元 | `verified` |
-| 东财-资金流(em_fund_flow) · `f62` | — | — | — | `unverified` |
 
 ### `f64` — incomplete
 
@@ -2058,7 +2049,6 @@
 | 东财-clist · `f66` | f66 / f72 / f78 / f84 | 超大/大/中/小单净额 | 元 | `verified` |
 | 东财-push2(stock/get) · `f66` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f66` | f66 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f66` | — | — | — | `unverified` |
 
 ### `f69` — incomplete
 
@@ -2068,7 +2058,6 @@
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f69` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f69` | f69 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f69` | — | — | — | `unverified` |
 
 ### `f7` — incomplete
 
@@ -2106,7 +2095,6 @@
 | 东财-clist · `f72` | f66 / f72 / f78 / f84 | 超大/大/中/小单净额 | 元 | `verified` |
 | 东财-push2(stock/get) · `f72` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f72` | f72 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f72` | — | — | — | `unverified` |
 
 ### `f73` — incomplete
 
@@ -2134,7 +2122,6 @@
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f75` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f75` | f75 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f75` | — | — | — | `unverified` |
 
 ### `f76` — incomplete
 
@@ -2156,14 +2143,13 @@
 
 ### `f78` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f78` | f66 / f72 / f78 / f84 | 超大/大/中/小单净额 | 元 | `verified` |
 | 东财-push2(stock/get) · `f78` | f78 | — | — | `verified` |
 | 东财-ulist239(np/get) · `f78` | fund_mid_today | 东方财富个股资金流分类口径下，当日中单净流入金额，等于中单流入减中单流出；此分类不表示投资者账户身份。 | 元 | `verified` |
-| 东财-资金流(em_fund_flow) · `f78` | — | — | — | `unverified` |
 
 ### `f8` — incomplete
 
@@ -2212,14 +2198,13 @@
 
 ### `f84` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；meaning_incomplete；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f84` | f66 / f72 / f78 / f84 | 超大/大/中/小单净额 | 元 | `verified` |
 | 东财-push2(stock/get) · `f84` | f84 | 总股本 | 股→万股 | `verified` |
 | 东财-ulist239(np/get) · `f84` | f84 | — | — | `verified` |
-| 东财-资金流(em_fund_flow) · `f84` | — | — | — | `unverified` |
 
 ### `f85` — incomplete
 

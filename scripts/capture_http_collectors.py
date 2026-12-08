@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Callable, Dict, Optional
 
-from scripts.capture_catalog import EM_ULIST_RESEARCH_FIELDS
+from scripts.capture_catalog import EM_FUND_FLOW_FIELDS, EM_ULIST_RESEARCH_FIELDS
 
 
 @dataclass(frozen=True)
@@ -884,26 +884,7 @@ def collect_em_fund_flow(pool: list, deps: CaptureHttpDependencies) -> dict:
     em_secid_prefix = deps.em_secid_prefix
     from stock_common import _quick_request
 
-    # V17.1.x: 补全 f147/f148(散单买/卖额, 主字典 §12.3.4 已登记)——原列表漏此二项致采集缺失。
-    ff_fields = ",".join(
-        [
-            "f135",
-            "f136",
-            "f137",
-            "f138",
-            "f139",
-            "f140",
-            "f141",
-            "f142",
-            "f143",
-            "f144",
-            "f145",
-            "f146",
-            "f147",
-            "f148",  # 散单(第五档)买/卖额
-            "f149",
-        ]
-    )
+    ff_fields = ",".join(EM_FUND_FLOW_FIELDS)
     out: Dict[str, Any] = {"stocks": {}}
     pause_reason: Optional[str] = None
     consecutive_disconnects = 0

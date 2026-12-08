@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2960；日常来源路径 2816：unverified 333、candidate 0、conflict 4、disproved 391；历史来源路径 144。
+> 注册字段路径 2960；日常来源路径 2816：unverified 332、candidate 0、conflict 4、disproved 392；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 284 |
+| 含义栏为空/占位 | 283 |
 | 含义栏有文本（仍未验证） | 49 |
 
 ### 历史状态证据的解析结果
@@ -26,7 +26,7 @@
 | `historical_meaning_withdrawn_unresolved` | 1 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 182 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 181 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 1 | 按注册表原始状态判定代码保留 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（4）
@@ -42,7 +42,7 @@
 
 _无记录。_
 
-## 三、待破解字段（333）
+## 三、待破解字段（332）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -194,7 +194,6 @@ _无记录。_
 | 市场源(market_sources) | `status` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `ttag` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `turnover_real` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 市场源(market_sources) | `zt_time` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `Ad_x` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `BaceFaceList` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `BoomReason` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -380,7 +379,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（391）
+## 四、已证伪（默认不重复破解）（392）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -770,6 +769,7 @@ _无记录。_
 | 市场源(market_sources) | `up_down_dis` | cls_market_emotion.up_down_dis | 旧的未限定容器路径身份；当前唯一完整 raw 路径为 `cls_market_emotion.up_down_dis`。该路径是 CLS 响应的嵌套对象，不是独立标量字段；对象内子字段按完整路径单独登记。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.2 财联社市场情绪（market_emotion_cls）🆕 |
 | 市场源(market_sources) | `up_num` | — | 未限定的 up_num 旧身份；保留期 raw 中不存在 market_sources 根级路径。实际字段仅出现在 CLS 子接口 cls_market_emotion.up_down_dis.up_num。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-05 CLS 涨跌停与停牌计数路径核验 |
 | 市场源(market_sources) | `value` | — | 历史未限定叶字段身份；保留期 raw 样本显示该叶名出现在 plate_rotation_matrix.plates[].cells[].value 与 plate_rotation_top[].value。此旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | docs/field_verification/adjudications/20261129_market_sources_value_path_identity.md |
+| 市场源(market_sources) | `zt_time` | — | 已退役的 market_sources 根级 `zt_time` 旧路径身份。保留期 31 份完整 raw_market_sources 对象树均未出现此键，当前 market_sources 采集目录也不输出该路径。同名涨停时间字段登记在独立完整身份 `开盘啦(kpl_limit_up_detail)::zt_time`；本裁决不建立别名、不迁移语义，也不创建跨源映射。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-08 市场源 zt_time 旧路径身份退役 |
 | 开盘红(Levistock适配) | `reason` | — | 已退役的歧义裸路径；KPH GetPlateInfo_w38/HisLimitResumption 的涨停原因拆分为 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]（reason_short）和 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]（reason_detail）。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 新浪(扩展API) | `close` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-12-05 Sina 扩展 API close/date 非字段路径审计 |
 | 新浪(扩展API) | `date` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-12-05 Sina 扩展 API close/date 非字段路径审计 |

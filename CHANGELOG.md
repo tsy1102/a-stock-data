@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.93] - 2026-12-08
+
+### 退役过期的市场源涨停时间路径
+- 将 `市场源(market_sources)::zt_time` 标为退役旧路径：保留期 31 份 `raw_market_sources` 完整对象树均无此键，当前采集目录也不再输出该身份。
+- 保留独立 `开盘啦(kpl_limit_up_detail)::zt_time` 身份，不转移语义、不建立跨源映射；日常未知字段由 333 条降至 332 条。详见[第 116 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round116.md)和[路径审计](docs/field_verification/research/20261208_market_sources_zt_time_identity_audit.csv)。
+
 ## [17.8.92] - 2026-12-08
 
 ### 排除市场异动输出容器

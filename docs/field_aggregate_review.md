@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 113 个 code；疑似合并文本 822 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 112 个 code；疑似合并文本 822 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2878,15 +2878,6 @@
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat2 · `zt_seal_amount_2d` | [8] | 前第二交易日涨跌停封单额；涨停为正、跌停为负。 | 万元 | `verified` |
 | 同花顺-fuyao · `zt_seal_amount_2d` | — | — | — | `unverified` |
-
-### `zt_time` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `zt_time` | — | — | — | `unverified` |
-| 开盘啦(kpl_limit_up_detail) · `zt_time` | limit_time | 涨停时间；与 KPH limit_time 两日逐值一致 | Unix 秒 | `verified` |
 
 ## 疑似合并文本（启发式候选）
 

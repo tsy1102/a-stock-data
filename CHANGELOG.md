@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.8.96] - 2026-12-09
+
+### 退役来源不明的 KPL amplitude 历史路径
+- 将 `开盘啦(kpl)::amplitude` 作为未限定接口的旧身份退役；保留 `kpl_limit_up_detail` 与 `kpl_w8` 的独立状态，不转移语义或建立映射。
+- 待破解字段由 332 条降至 331 条。详见[第 119 轮记录](docs/field_verification/research/20261209_unknown_field_rotation_round119.md)。
+
 ## [17.8.95] - 2026-12-09
 
 ### 暂缓缺少响应值的 Ulist 字段

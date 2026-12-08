@@ -523,7 +523,6 @@
 | FTShare REST · `amplitude` | amplitude | 价格振幅 | — | `verified` |
 | 同花顺-fuyao · `amplitude` | — | — | — | `unverified` |
 | 市场源(market_sources) · `amplitude` | — | — | — | `unverified` |
-| 开盘啦(kpl) · `amplitude` | amplitude | 振幅% | % | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | % | `verified` |
 | 开盘啦(kpl_w8) · `amplitude` | amplitude | 振幅% | % | `unverified` |
 

@@ -1,16 +1,16 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-08",
+    "updated": "2026-12-09",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 161,
+      "aggregate_status_scope_unresolved": 160,
       "collector_output_container": 22,
       "conflict": 4,
-      "disproved": 392,
+      "disproved": 393,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -26,18 +26,18 @@
       "reference_status_missing": 5,
       "registry_status_only_single_source": 262,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 198,
+      "retired_legacy_path": 199,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "unresolved": 6,
-      "unverified": 452,
+      "unverified": 451,
       "verified": 2112,
       "verified_by_empirical_addendum": 453,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 764
     },
-    "updated_at": "2026-12-08"
+    "updated_at": "2026-12-09"
   },
   "sources": [
     {
@@ -7115,7 +7115,6 @@
         "Levistock历史未归属",
         "同花顺-fuyao",
         "市场源(market_sources)",
-        "开盘啦(kpl)",
         "开盘啦(kpl_limit_up_detail)",
         "开盘啦(kpl_w8)"
       ],
@@ -7130,7 +7129,6 @@
         "Levistock历史未归属": "unverified",
         "同花顺-fuyao": "unverified",
         "市场源(market_sources)": "unverified",
-        "开盘啦(kpl)": "unverified",
         "开盘啦(kpl_limit_up_detail)": "verified",
         "开盘啦(kpl_w8)": "unverified"
       },
@@ -306816,17 +306814,31 @@
       "code": "amplitude",
       "identity": "开盘啦(kpl)::amplitude",
       "path": "amplitude",
-      "canonical": "amplitude",
-      "meaning": "振幅%",
-      "unit": "%",
-      "section": "2026-11-18 KPL DailyLimitPerformance amplitude 来源内实证裁决",
+      "canonical": "",
+      "meaning": "已退役的未限定历史来源身份：旧标签映射到复合容器 market_sources，不能唯一指向接口。振幅同名精确身份包括开盘啦(kpl_limit_up_detail)::amplitude 和研究路径 开盘啦(kpl_w8)::amplitude；均不得据此映射到本旧身份。",
+      "unit": "",
+      "section": "2026-12-09 KPL amplitude 历史裸路径身份退役",
       "sections": [
         "2026-11-18 KPL DailyLimitPerformance amplitude 来源内实证裁决",
-        "2026-11-18 KPL 来源身份归属更正"
+        "2026-11-18 KPL 来源身份归属更正",
+        "2026-12-09 KPL amplitude 历史裸路径身份退役"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
-      "status_evidence": {},
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
+      "status_evidence": {
+        "adjudication_evidence_id": "kpl-market-sources-amplitude-legacy-20261209",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_kpl_amplitude_legacy_identity.md",
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "disproved",
+        "registry_aggregate_sources": [
+          "开盘啦(kpl)"
+        ],
+        "values": [
+          "disproved"
+        ]
+      },
       "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
@@ -306888,45 +306900,137 @@
           "restored_status": "unverified",
           "restored_status_resolution": "aggregate_status_scope_unresolved",
           "rationale": "旧裁决的样本与适配器来自 runtime alias kpl / raw_kpl.json，而该精确来源登记为开盘啦(kpl_limit_up_detail)；开盘啦(kpl) 的 runtime alias 是 market_sources。这撤回证据对旧身份的证明效力，不证伪旧字段。"
+        },
+        {
+          "id": "kpl-market-sources-amplitude-legacy-20261209",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "docs/field_verification/adjudications/20261209_kpl_amplitude_legacy_identity.md",
+          "evidence_file": "docs/field_verification/adjudications/20261209_kpl_amplitude_legacy_identity.md",
+          "evidence_basis": "capture_output_provenance_review",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "amplitude",
+            "meaning": "振幅%",
+            "unit": "%"
+          },
+          "prior_superseded_status_evidence": {
+            "status": "verified",
+            "status_resolution": "verified_by_empirical_addendum",
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "同花顺-fuyao",
+                "Levistock历史未归属",
+                "市场源(market_sources)",
+                "开盘啦(kpl)"
+              ],
+              "values": [
+                "verified"
+              ],
+              "adjudication_ids": [
+                "20261118-kpl-daily-limit-amplitude"
+              ],
+              "evidence_basis": "empirical_source_field_semantics",
+              "evidence_level": "E3",
+              "evidence_file": "adjudications/20261118_kpl_amplitude_empirical_semantics.md",
+              "evidence_sha256": "b988724f2e3d964aeb9c6a0568a572a299eb5c74733c143fd306cc7a7472237a",
+              "sample": {
+                "scope": "2026-10-15 至 2026-11-17 的 20 个 KPL 来源交易日；1,195 条 DailyLimitPerformance 记录；13 组与东财日 K f58 同股同日对照（11 个交易日、6 只股票）；完整明细见研究 CSV。",
+                "comparison_count": 13,
+                "matched_count": 13,
+                "counterexample_count": 0,
+                "official_report_count": 0,
+                "excluded_count": 1182,
+                "observation_count": 1195,
+                "stock_count": 6
+              }
+            },
+            "canonical": "amplitude",
+            "meaning": "当日振幅=(当日最高价-最低价)/前一交易日收盘价×100%",
+            "unit": "%"
+          },
+          "rationale": "旧身份开盘啦(kpl)::amplitude 是未限定接口的历史标签，运行时映射到复合容器 market_sources；曾用于该身份的 DailyLimitPerformance 证据已撤回，精确路径属于开盘啦(kpl_limit_up_detail)::amplitude。保留期内完整 market_sources 原始树没有 amplitude 键；同名还存在独立的 kpl_w8 路径，无法唯一承接旧身份。仅退役旧身份，不裁决振幅定义，不改变任一精确来源字段。"
         }
       ],
       "superseded_status_evidence": {
-        "status": "verified",
-        "status_resolution": "verified_by_empirical_addendum",
-        "status_evidence": {
-          "reference_statuses": [],
-          "reference_status_raw": [],
-          "registry_aggregate_status": "unverified",
-          "registry_aggregate_sources": [
-            "同花顺-fuyao",
-            "Levistock历史未归属",
-            "市场源(market_sources)",
-            "开盘啦(kpl)"
-          ],
-          "values": [
-            "verified"
-          ],
-          "adjudication_ids": [
-            "20261118-kpl-daily-limit-amplitude"
-          ],
-          "evidence_basis": "empirical_source_field_semantics",
-          "evidence_level": "E3",
-          "evidence_file": "adjudications/20261118_kpl_amplitude_empirical_semantics.md",
-          "evidence_sha256": "b988724f2e3d964aeb9c6a0568a572a299eb5c74733c143fd306cc7a7472237a",
-          "sample": {
-            "scope": "2026-10-15 至 2026-11-17 的 20 个 KPL 来源交易日；1,195 条 DailyLimitPerformance 记录；13 组与东财日 K f58 同股同日对照（11 个交易日、6 只股票）；完整明细见研究 CSV。",
-            "comparison_count": 13,
-            "matched_count": 13,
-            "counterexample_count": 0,
-            "official_report_count": 0,
-            "excluded_count": 1182,
-            "observation_count": 1195,
-            "stock_count": 6
-          }
-        },
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
         "canonical": "amplitude",
-        "meaning": "当日振幅=(当日最高价-最低价)/前一交易日收盘价×100%",
-        "unit": "%"
+        "meaning": "振幅%",
+        "unit": "%",
+        "section": "2026-11-18 KPL DailyLimitPerformance amplitude 来源内实证裁决",
+        "sections": [
+          "2026-11-18 KPL DailyLimitPerformance amplitude 来源内实证裁决",
+          "2026-11-18 KPL 来源身份归属更正"
+        ],
+        "status_evidence": {},
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "amplitude",
+          "source": null,
+          "sources": [
+            "FTShare REST",
+            "Levistock历史未归属",
+            "同花顺-fuyao",
+            "市场源(market_sources)",
+            "开盘啦(kpl)",
+            "开盘啦(kpl_limit_up_detail)",
+            "开盘啦(kpl_w8)"
+          ],
+          "section": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "status_raw": "",
+          "status": "conflict",
+          "source_statuses": {
+            "FTShare REST": "verified",
+            "Levistock历史未归属": "unverified",
+            "同花顺-fuyao": "unverified",
+            "市场源(market_sources)": "unverified",
+            "开盘啦(kpl)": "unverified",
+            "开盘啦(kpl_limit_up_detail)": "verified",
+            "开盘啦(kpl_w8)": "unverified"
+          },
+          "aggregation_status": "ambiguous",
+          "aggregation_issues": [
+            "canonical_incomplete",
+            "meaning_differs",
+            "meaning_incomplete",
+            "source_statuses_differ",
+            "unit_incomplete"
+          ]
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-amplitude-legacy-20261209",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_kpl_amplitude_legacy_identity.md",
+        "reason": "旧身份开盘啦(kpl)::amplitude 是未限定接口的历史标签，运行时映射到复合容器 market_sources；曾用于该身份的 DailyLimitPerformance 证据已撤回，精确路径属于开盘啦(kpl_limit_up_detail)::amplitude。保留期内完整 market_sources 原始树没有 amplitude 键；同名还存在独立的 kpl_w8 路径，无法唯一承接旧身份。仅退役旧身份，不裁决振幅定义，不改变任一精确来源字段。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_kpl_amplitude_legacy_identity.md",
+          "docs/field_verification/research/20261209_kpl_amplitude_alias_path_audit.csv",
+          "docs/field_verification/source_lineage.json",
+          "docs/field_verification/adjudications/20261118_kpl_source_identity_correction.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_kpl.py"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 14,
+        "closed_ok_capture_count": 12,
+        "closed_partial_excluded_count": 2,
+        "full_tree_amplitude_key_count": 0,
+        "structured_evidence": "docs/field_verification/research/20261209_kpl_amplitude_alias_path_audit.csv"
       }
     },
     {

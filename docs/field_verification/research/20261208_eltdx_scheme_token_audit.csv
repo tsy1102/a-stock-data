@@ -1,0 +1,5 @@
+﻿data_date,source_capture_started_at,root_capture_market_phase,source_status,source_data_market_phase,source_as_of_date,raw_sha256,meta_sha256,exact_object_key_hits,exact_value_hits,value_paths,key_paths
+20261110,2026-11-10 21:02:04,closed,ok,closed,,6952797ab5f73c4915989ed2c1a5a4abf49336b8064f488b182d6fea947cddf6,904a33f00bb0a672d0f1f316835af8d4597cff23857e0d25e40d8959ea5cfa58,0,1,$.scheme=1,
+20261124,2026-11-24 20:24:38,closed,ok,closed,,781a4fec3ed04e6bcc06e282793d6deb04e81d1ebc12262c779a44affcc7b802,01b70b731c686be722703dd6e198502c34178069436307e5ce26b637af02eaf4,0,1,$.scheme=1,
+20261130,2026-11-30 20:14:23,closed,ok,closed,,aa33bb9dd88c19dcabb1b830b3a9b4166446ffc680bff541869e3b80f58c86cd,067f62740983772001e58802eba161e4da664819456bcacd973b6284e30b96dc,0,1,$.scheme=1,
+20261202,2026-12-02 20:45:22,closed,ok,closed,,6cc08f5c7f08c7e86da919d4a060499ea0e2ecf1a20ce77c787ca0df634e14ee,7d942f0d773b5f4ef6d90689778f75f2bad4278571502c10110a27dbcea855ca,0,1,$.scheme=1,

@@ -26,7 +26,7 @@
 ## 当前覆盖
 
 - 来源身份与参考登记：38 项；是否可作独立锚由来源谱系单独判定。
-- 逐源字段路径：2956 条；verified 2106、unverified 473、candidate 0、conflict 4、disproved 373。
+- 逐源字段路径：2956 条；verified 2106、unverified 472、candidate 0、conflict 4、disproved 374。
 - 矩阵：[`field_matrix.md`](field_matrix.md)。
 - 待破解与状态冲突：[`unknown_fields.md`](unknown_fields.md)。
 - 来源与 GitHub 仓库映射：[`source_repository_map.md`](source_repository_map.md)。

@@ -9,6 +9,46 @@ from pathlib import Path
 from scripts import registry_parity
 
 
+def test_eltdx_scheme_label_is_not_an_unknown_response_path():
+    verification_root = Path(registry_parity.REPO_ROOT) / "docs" / "field_verification"
+    registry = json.loads((verification_root / "field_registry.json").read_text(encoding="utf-8"))
+    row = next(
+        item
+        for item in registry["source_fields"]
+        if item["source"] == "TDX-eltdx(适配层)" and item["code"] == "eltdx"
+    )
+
+    assert row["status"] == "disproved"
+    assert row["status_resolution"] == "not_field_schema_token"
+    assert row["canonical"] == row["meaning"] == row["unit"] == ""
+    assert row["superseded_status_evidence"]["status"] == "unverified"
+    evidence = row["adjudication_evidence"]
+    assert evidence["id"] == "tdx-eltdx-scheme-token-20261208"
+    assert evidence["successful_closed_sample_count"] == 4
+    assert evidence["sample_data_dates"] == [
+        "20261110",
+        "20261124",
+        "20261130",
+        "20261202",
+    ]
+
+    audit_path = verification_root / "research" / "20261208_eltdx_scheme_token_audit.csv"
+    assert (
+        hashlib.sha256(audit_path.read_bytes()).hexdigest()
+        == evidence["structured_evidence_sha256"]
+    )
+    with audit_path.open(encoding="utf-8-sig", newline="") as handle:
+        audit_rows = list(csv.DictReader(handle))
+    assert len(audit_rows) == 4
+    assert all(
+        item["exact_object_key_hits"] == "0"
+        and item["exact_value_hits"] == "1"
+        and item["value_paths"] == "$.scheme=1"
+        and not item["key_paths"]
+        for item in audit_rows
+    )
+
+
 def test_source_contract_history_superseded_by_empirical_is_validated_without_replay():
     source_contract = {
         "authority": "Official API contract",

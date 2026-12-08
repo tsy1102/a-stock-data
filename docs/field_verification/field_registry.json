@@ -10,7 +10,7 @@
       "aggregate_status_scope_unresolved": 177,
       "collector_output_container": 21,
       "conflict": 4,
-      "disproved": 373,
+      "disproved": 374,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -19,19 +19,19 @@
       "manual_semantic_retraction": 4,
       "matched": 683,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 109,
+      "not_field_schema_token": 110,
       "official_contract": 31,
       "project_derived_capture_output": 36,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 266,
+      "registry_status_only_single_source": 265,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 181,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 473,
+      "unverified": 472,
       "verified": 2106,
       "verified_by_empirical_addendum": 447,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -13904,27 +13904,6 @@
       "status": "unverified",
       "source_statuses": {
         "开盘啦(kpl)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "eltdx",
-      "source": "TDX-eltdx(适配层)",
-      "sources": [
-        "TDX-eltdx(适配层)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -109085,11 +109064,14 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "docs/field_verification/adjudications/20261208_eltdx_scheme_token.md",
+      "sections": [
+        "docs/field_verification/adjudications/20261208_eltdx_scheme_token.md"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
+        "adjudication_evidence_id": "tdx-eltdx-scheme-token-20261208",
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": "unverified",
@@ -109097,7 +109079,7 @@
           "TDX-eltdx(适配层)"
         ],
         "values": [
-          "unverified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -109113,6 +109095,71 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "source": "TDX-eltdx(适配层)",
+        "code": "eltdx",
+        "identity": "TDX-eltdx(适配层)::eltdx",
+        "path": "eltdx",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "eltdx",
+          "sources": [
+            "TDX-eltdx(适配层)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "tdx-eltdx-scheme-token-20261208",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_eltdx_scheme_token.md",
+        "reason": "四份合格盘后 raw 中裸 token eltdx 从未作为对象键出现；每份仅在项目写入的 $.scheme 标量值出现一次。capture_catalog.py 固定 SOURCE_SCHEME[eltdx]=eltdx，capture_field_probe.py 在保存前将该值写入 data[scheme]，所以它不是 ELTDX 响应字段路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_eltdx_scheme_token.md",
+          "docs/field_verification/research/20261208_eltdx_scheme_token_audit.csv",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/capture_tcp_collectors.py",
+          "scripts/audit_field_completeness.py",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 49,
+        "successful_closed_sample_count": 4,
+        "sample_data_dates": [
+          "20261110",
+          "20261124",
+          "20261130",
+          "20261202"
+        ],
+        "structured_evidence": "docs/field_verification/research/20261208_eltdx_scheme_token_audit.csv",
+        "structured_evidence_sha256": "ce34dc4bb757158d72d80e271a04ab670fe545a9972274367c22dcb50af711d4"
       }
     },
     {

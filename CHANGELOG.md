@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.85] - 2026-12-08
+
+### 清理 ELTDX 项目 scheme 标记
+- 将 `TDX-eltdx(适配层)::eltdx` 从未知字段队列移除：四份合格盘后 raw 中该词只出现在项目写入的 `$.scheme` 值，不是来源响应路径。
+- 未运行采集、补采、健康检查或行情请求；没有把 `as_of_date` 未确认的样本作为数值碰撞证据。日常未知字段由 353 条降至 352 条。
+- 详见[第 107 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round107.md)和[路径裁决](docs/field_verification/adjudications/20261208_eltdx_scheme_token.md)。
+
 ## [17.8.84] - 2026-12-08
 
 ### 拆分并核验市场源 color 路径

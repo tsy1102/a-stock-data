@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 113 个 code；疑似合并文本 816 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 113 个 code；疑似合并文本 818 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3537,6 +3537,7 @@
 | 市场源(market_sources) | `dragon_tiger_today[].TURNOVERRATE` | eastmoney_lhb_turnover_rate_pct | 上榜证券当日换手率；官网以百分数显示。可转债样本无值，不能把缺失转为零。 | `verified` |
 | 市场源(market_sources) | `dt` | kpl_rise_fall_limit_down_stock_count | KPL RiseFallAnalysis 的市场当日跌停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][1]。与同批 MoodNumCount.DTJS 对应的 dt_num 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `dt_ever` | kpl_rise_fall_ever_limit_down_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“曾跌停”类别的股票数；不推断该类别的精确触及窗口、筛选阈值或名单规则。 | `verified` |
+| 市场源(market_sources) | `dt_num` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 跌停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.dt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。 | `verified` |
 | 市场源(market_sources) | `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | `verified` |
 | 市场源(market_sources) | `institution_add` | kpl_sector_institution_position_change_amount | 开盘啦精选板块按季度报告更新的机构持仓增减金额；正值表示增仓，负值表示减仓。未确认本响应值对应的具体报告期、原始单位、机构范围或汇总算法。 | `verified` |
 | 市场源(market_sources) | `kpl_broken_ratio.broken_ratio` | kpl_rise_fall_limit_up_broken_ratio | 开盘啦 RiseFallAnalysis 的涨停破板率。25个保留期原始响应中，info[0][4] 均与 info[0][5] / (info[0][0] + info[0][5]) × 100 按响应显示精度四舍五入后完全一致。开盘啦官方文章将“今日涨停破板率”作为涨停情绪指标；公式是本项目对保留样本的经验归纳，不声称官方公布了计算公式。此结论只适用于精确路径 kpl_broken_ratio.broken_ratio，不外推到 MoodNumCount.bl。 | `verified` |
@@ -3579,6 +3580,7 @@
 | 市场源(market_sources) | `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | `verified` |
 | 市场源(market_sources) | `zt` | kpl_rise_fall_limit_up_stock_count | KPL RiseFallAnalysis 的市场当日涨停股票数；精确响应路径为 kpl_broken_ratio.__raw_response__.info[0][0]。与同批 MoodNumCount 计数及项目涨停明细行数 24/24 相同。 | `verified` |
 | 市场源(market_sources) | `zt_natural` | kpl_rise_fall_natural_limit_up_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“自然涨停（非一字板）”类别的股票数；不定义类别的服务端筛选算法。 | `verified` |
+| 市场源(market_sources) | `zt_num` | kpl_market_limit_up_count | 开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。 | `verified` |
 | 开盘啦(kpl) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
 | 开盘啦(kpl) | `Theme` | Theme/InfoBKR | — | `unverified` |
 | 开盘啦(kpl) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |

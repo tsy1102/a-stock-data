@@ -24,16 +24,16 @@
       "project_derived_capture_output": 36,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 265,
+      "registry_status_only_single_source": 263,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 196,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "status_missing": 1,
       "unresolved": 6,
-      "unverified": 457,
-      "verified": 2106,
-      "verified_by_empirical_addendum": 447,
+      "unverified": 455,
+      "verified": 2108,
+      "verified_by_empirical_addendum": 449,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 764
@@ -13875,20 +13875,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验",
+      "canonical": "kpl_rise_fall_limit_down_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.DTJS 跌停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.dt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "dyn_pb_rate",
@@ -39622,20 +39619,17 @@
       "sources": [
         "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验",
+      "canonical": "kpl_market_limit_up_count",
+      "meaning": "开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+      "unit": "只",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "zt_seal_amount",
@@ -293875,13 +293869,15 @@
       "code": "dt_num",
       "identity": "市场源(market_sources)::dt_num",
       "path": "dt_num",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "kpl_rise_fall_limit_down_stock_count",
+      "meaning": "开盘啦 MoodNumCount.list.DTJS 跌停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.dt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+      "unit": "只",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验",
+      "sections": [
+        "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -293890,10 +293886,61 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261208-market-sources-kpl-dt-num-normalized-output"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261208_kpl_up_down_normalized_outputs.md",
+        "evidence_sha256": "be809e8f981d23bde05edba265c79d448c4ff3d893147efbc4e1f6056cad51c7",
+        "sample": {
+          "scope": "保留期 2026-10-16 至 2026-11-27 的 25 个成功 MoodNumCount raw 响应中，仅纳入 capture_units.market_sources.kpl_up_down 有精确 collector_started_at 的 8 批；8 批均在北京时间 15:00 后且响应成功。17 批因缺少逐接口时间排除。比较只核对同一响应的 DTJS 到 dt_num 整数转换，不认定请求目标日为来源实际数据日；逐批时刻、状态、值及 raw/meta 哈希见 research/20261208_market_sources_kpl_up_down_normalization_audit.csv。",
+          "comparison_count": 8,
+          "matched_count": 8,
+          "counterexample_count": 0,
+          "excluded_count": 17,
+          "observation_count": 25,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验",
+          "canonical": "kpl_rise_fall_limit_down_stock_count",
+          "meaning": "开盘啦 MoodNumCount.list.DTJS 跌停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.dt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-08",
+          "status": "verified",
+          "adjudication_id": "20261208-market-sources-kpl-dt-num-normalized-output",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261208_kpl_up_down_normalized_outputs.md",
+          "evidence_sha256": "be809e8f981d23bde05edba265c79d448c4ff3d893147efbc4e1f6056cad51c7",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_rise_fall_limit_down_stock_count",
+              "meaning": "开盘啦 MoodNumCount.list.DTJS 跌停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.dt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "保留期 2026-10-16 至 2026-11-27 的 25 个成功 MoodNumCount raw 响应中，仅纳入 capture_units.market_sources.kpl_up_down 有精确 collector_started_at 的 8 批；8 批均在北京时间 15:00 后且响应成功。17 批因缺少逐接口时间排除。比较只核对同一响应的 DTJS 到 dt_num 整数转换，不认定请求目标日为来源实际数据日；逐批时刻、状态、值及 raw/meta 哈希见 research/20261208_market_sources_kpl_up_down_normalization_audit.csv。",
+            "comparison_count": 8,
+            "matched_count": 8,
+            "counterexample_count": 0,
+            "excluded_count": 17,
+            "observation_count": 25,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "dt_num",
@@ -293906,7 +293953,51 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261208-market-sources-kpl-dt-num-normalized-output",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_kpl_up_down_normalized_outputs.json",
+          "evidence_file": "adjudications/20261208_kpl_up_down_normalized_outputs.md",
+          "evidence_sha256": "be809e8f981d23bde05edba265c79d448c4ff3d893147efbc4e1f6056cad51c7",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_rise_fall_limit_down_stock_count",
+              "meaning": "开盘啦 MoodNumCount.list.DTJS 跌停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.dt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "原始键市场源(market_sources)::DTJS 已由 2026-11-28 裁决核验为 kpl_rise_fall_limit_down_stock_count；stock_common/sc_kpl.py::get_kpl_up_down() 对同一 MoodNumCount 响应执行 int(lst.get('DTJS') or 0) 并保存在 dt_num。8 个有精确 KPL 子接口采集时刻的本地归档批次均在 15:00 后、接口单元状态为 ok 且 errcode=0，原始 DTJS 与归一化 dt_num 逐批相等。17 个缺少逐接口时刻的旧批次按现行规则排除，不用全局 run_datetime 推断；所有 8 批 source_as_of_date 均为空，因此不确认或继承来源数据日期。只复用同一 KPL 路径的既有语义，不建立跨来源映射。",
+          "sample": {
+            "scope": "保留期 2026-10-16 至 2026-11-27 的 25 个成功 MoodNumCount raw 响应中，仅纳入 capture_units.market_sources.kpl_up_down 有精确 collector_started_at 的 8 批；8 批均在北京时间 15:00 后且响应成功。17 批因缺少逐接口时间排除。比较只核对同一响应的 DTJS 到 dt_num 整数转换，不认定请求目标日为来源实际数据日；逐批时刻、状态、值及 raw/meta 哈希见 research/20261208_market_sources_kpl_up_down_normalization_audit.csv。",
+            "comparison_count": 8,
+            "matched_count": 8,
+            "counterexample_count": 0,
+            "excluded_count": 17,
+            "observation_count": 25,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",
@@ -304004,13 +304095,15 @@
       "code": "zt_num",
       "identity": "市场源(market_sources)::zt_num",
       "path": "zt_num",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "canonical": "kpl_market_limit_up_count",
+      "meaning": "开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+      "unit": "只",
+      "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验",
+      "sections": [
+        "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -304019,10 +304112,61 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261208-market-sources-kpl-zt-num-normalized-output"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261208_kpl_up_down_normalized_outputs.md",
+        "evidence_sha256": "be809e8f981d23bde05edba265c79d448c4ff3d893147efbc4e1f6056cad51c7",
+        "sample": {
+          "scope": "保留期 2026-10-16 至 2026-11-27 的 25 个成功 MoodNumCount raw 响应中，仅纳入 capture_units.market_sources.kpl_up_down 有精确 collector_started_at 的 8 批；8 批均在北京时间 15:00 后且响应成功。17 批因缺少逐接口时间排除。比较只核对同一响应的 ZTJS 到 zt_num 整数转换，不认定请求目标日为来源实际数据日；逐批时刻、状态、值及 raw/meta 哈希见 research/20261208_market_sources_kpl_up_down_normalization_audit.csv。",
+          "comparison_count": 8,
+          "matched_count": 8,
+          "counterexample_count": 0,
+          "excluded_count": 17,
+          "observation_count": 25,
+          "stock_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "12.17 KPL 涨跌家数与市场总成交额—MoodNumCount 归一化输出字段核验",
+          "canonical": "kpl_market_limit_up_count",
+          "meaning": "开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+          "unit": "只",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-08",
+          "status": "verified",
+          "adjudication_id": "20261208-market-sources-kpl-zt-num-normalized-output",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261208_kpl_up_down_normalized_outputs.md",
+          "evidence_sha256": "be809e8f981d23bde05edba265c79d448c4ff3d893147efbc4e1f6056cad51c7",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_limit_up_count",
+              "meaning": "开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+              "unit": "只"
+            }
+          },
+          "sample": {
+            "scope": "保留期 2026-10-16 至 2026-11-27 的 25 个成功 MoodNumCount raw 响应中，仅纳入 capture_units.market_sources.kpl_up_down 有精确 collector_started_at 的 8 批；8 批均在北京时间 15:00 后且响应成功。17 批因缺少逐接口时间排除。比较只核对同一响应的 ZTJS 到 zt_num 整数转换，不认定请求目标日为来源实际数据日；逐批时刻、状态、值及 raw/meta 哈希见 research/20261208_market_sources_kpl_up_down_normalization_audit.csv。",
+            "comparison_count": 8,
+            "matched_count": 8,
+            "counterexample_count": 0,
+            "excluded_count": 17,
+            "observation_count": 25,
+            "stock_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "zt_num",
@@ -304035,7 +304179,51 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261208-market-sources-kpl-zt-num-normalized-output",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex evidence review",
+          "reviewed_on": "2026-12-08",
+          "decision_file": "adjudications/20261208_kpl_up_down_normalized_outputs.json",
+          "evidence_file": "adjudications/20261208_kpl_up_down_normalized_outputs.md",
+          "evidence_sha256": "be809e8f981d23bde05edba265c79d448c4ff3d893147efbc4e1f6056cad51c7",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_market_limit_up_count",
+              "meaning": "开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。",
+              "unit": "只"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "原始键市场源(market_sources)::ZTJS 已由 2026-11-27 裁决核验为 kpl_market_limit_up_count；stock_common/sc_kpl.py::get_kpl_up_down() 对同一 MoodNumCount 响应执行 int(lst.get('ZTJS') or 0) 并保存在 zt_num。8 个有精确 KPL 子接口采集时刻的本地归档批次均在 15:00 后、接口单元状态为 ok 且 errcode=0，原始 ZTJS 与归一化 zt_num 逐批相等。17 个缺少逐接口时刻的旧批次按现行规则排除，不用全局 run_datetime 推断；所有 8 批 source_as_of_date 均为空，因此不确认或继承来源数据日期。只复用同一 KPL 路径的既有语义，不建立跨来源映射。",
+          "sample": {
+            "scope": "保留期 2026-10-16 至 2026-11-27 的 25 个成功 MoodNumCount raw 响应中，仅纳入 capture_units.market_sources.kpl_up_down 有精确 collector_started_at 的 8 批；8 批均在北京时间 15:00 后且响应成功。17 批因缺少逐接口时间排除。比较只核对同一响应的 ZTJS 到 zt_num 整数转换，不认定请求目标日为来源实际数据日；逐批时刻、状态、值及 raw/meta 哈希见 research/20261208_market_sources_kpl_up_down_normalization_audit.csv。",
+            "comparison_count": 8,
+            "matched_count": 8,
+            "counterexample_count": 0,
+            "excluded_count": 17,
+            "observation_count": 25,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "市场源(market_sources)",

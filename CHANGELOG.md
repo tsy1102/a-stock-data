@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.90] - 2026-12-08
+
+### 补齐 KPL 涨跌计数归一化字段释义
+- 将已核验的 KPL `ZTJS`、`DTJS` 计数语义同步到 `zt_num`、`dt_num` 归一化输出字段，8 个有精确逐接口时刻的盘后样本均逐值一致。
+- 17 个缺少逐接口时刻的历史响应未纳入比较；未推断来源数据日期，未补采、探测或创建跨源映射。未知字段由 337 条降至 335 条。
+- 详见[第 113 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round113.md)及[裁决证据](docs/field_verification/adjudications/20261208_kpl_up_down_normalized_outputs.md)。
+
 ## [17.8.89] - 2026-12-08
 
 ### 修复 CLS 市场情绪嵌套字段漏入碰撞索引

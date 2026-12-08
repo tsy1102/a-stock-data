@@ -35817,27 +35817,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "stock_changes_8201",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "stock_changes_em",
       "source": "Levistock历史未归属",
       "sources": [
@@ -301215,22 +301194,78 @@
       "identity": "市场源(market_sources)::stock_changes_8201",
       "path": "stock_changes_8201",
       "canonical": "",
-      "meaning": "",
+      "meaning": "项目采集输出容器：stock_changes_8201 是 stock_common.get_stock_changes('8201') 返回的记录列表。采集完整性审计将其子项登记为 stock_changes_8201.[].<field>；容器根本身不是上游业务字段。各子字段仍按自身来源路径独立管理。本裁决不解释子字段语义，不推断来源实际数据日，也不改变来源路由或采集行为。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "status_missing",
+      "section": "docs/field_verification/adjudications/20261208_market_sources_stock_changes_8201_container.md",
+      "sections": [
+        "docs/field_verification/adjudications/20261208_market_sources_stock_changes_8201_container.md"
+      ],
+      "status": "disproved",
+      "status_resolution": "collector_output_container",
       "status_evidence": {
+        "adjudication_evidence_id": "20261208-market-sources-stock-changes-8201-container",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261208_market_sources_stock_changes_8201_container.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": null,
-        "registry_aggregate_sources": [],
-        "values": []
+        "registry_aggregate_status": "disproved",
+        "registry_aggregate_sources": [
+          "市场源(market_sources)"
+        ],
+        "values": [
+          "collector_output_container"
+        ]
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
-      "registry_aggregate": null
+      "registry_aggregate": null,
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "stock_changes_8201",
+        "identity": "市场源(market_sources)::stock_changes_8201",
+        "path": "stock_changes_8201",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "status_missing",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": []
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": null
+      },
+      "source_statuses": {
+        "市场源(market_sources)": "disproved"
+      },
+      "adjudication_evidence": {
+        "id": "20261208-market-sources-stock-changes-8201-container",
+        "decision": "disproved",
+        "decision_date": "2026-12-08",
+        "decision_note": "docs/field_verification/adjudications/20261208_market_sources_stock_changes_8201_container.md",
+        "reason": "CAPTURE_UNIT_CATALOG 将 stock_changes_8201 登记为 get_stock_changes('8201') 采集单元的输出路径；适配器返回记录列表，完整性审计递归登记其八个子路径。13 个逐接口记录中，9 个盘后或非交易时段的成功非空样本共含 24,348 条记录；每条记录均含八个键，逐单元路径元数据也完整匹配。空响应和缺少逐单元证据的批次未用于判断。来源实际数据日期未确认，未用于本裁决。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261208_market_sources_stock_changes_8201_container.md",
+          "docs/field_verification/research/20261208_r115_stock_changes_8201_container_audit.csv",
+          "docs/field_verification/ADJUDICATION_WORKFLOW.md",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "stock_common/sc_datasource/_quotes.py",
+          "scripts/capture_unit_evidence.py",
+          "scripts/audit_capture_unit_history.py",
+          "scripts/audit_field_completeness.py",
+          "tests/test_capture_field_probe.py",
+          "tests/test_registry_parity.py",
+          "tests/test_audit_field_completeness_inputs.py"
+        ]
+      }
     },
     {
       "source": "市场源(market_sources)",

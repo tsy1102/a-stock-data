@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.92] - 2026-12-08
+
+### 排除市场异动输出容器
+- 将 `stock_changes_8201` 根路径标记为采集输出容器；仅退出容器身份，不修改其八个已登记子字段。
+- 结论依据 9 份盘后/休市成功的非空留存样本，共 24,348 条记录；不推断来源实际数据日，不使用盘中数据，也未执行采集或探测。
+- 日常待破解字段由 334 条降至 333 条。详见[第 115 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round115.md)、[裁决证据](docs/field_verification/adjudications/20261208_market_sources_stock_changes_8201_container.md)和[逐批审计清单](docs/field_verification/research/20261208_r115_stock_changes_8201_container_audit.csv)。
+
 ## [17.8.91] - 2026-12-08
 
 ### 定案 CLS 涨停梯队分组计数

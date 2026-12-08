@@ -1372,6 +1372,31 @@
         "东财官方契约精确覆盖 Eastmoney /api/qt/ulist.np/get::f28，并给出可映射到本项目完整路径的释义和单位。",
         "出现能对该完整来源路径提出可证伪逐值核验的独立权威证据；另一个 endpoint 的同号 fNN 不构成该路径的同义证明。"
       ]
+    },
+    {
+      "field_id": "ulist239.f93",
+      "status": "deferred",
+      "reviewed_on": "2026-12-09",
+      "rationale": "采集器的 Ulist 请求范围显式包含 f1-f250。最近 6 个日期合格、碰撞器验证为 closed 的批次各有 20 条同日锚记录，共 120 个股票日；f93 在 120 条响应中均缺失。早期轮次曾提出‘块内保留空位’假设并尝试多周期对撞，但没有得到可核验语义；公开实现请求 f93 也未提供其释义。缺少响应值不能证明该字段无效或属于非字段，故保持主注册表 unverified，只暂缓重复碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_eastmoney_low_information_audit.json",
+          "sha256": "bf9622169a7ad8ad25dd1fd8a1700b5bb5b42c1eae3917964a868d46517e06ab"
+        },
+        {
+          "path": "docs/field_verification/20260921/ulist_f88_95_crack.md",
+          "sha256": "aeb3d43c1f9c363849e2c40d05ecab6a317bb2c1469c330cf2c089ffa636b826"
+        },
+        {
+          "path": "docs/field_verification/20260913_em_ulist_crack_round5.md",
+          "sha256": "1e73c45b96b081e092b1eaeadf700c9c262ece9647b6c122e9a2a31ca56f28be"
+        }
+      ],
+      "reopen_when": [
+        "保留期内 Ulist raw 响应实际包含 f93 非空值，且来源日期及采集时段符合碰撞资格。",
+        "东方财富第一方资料精确说明 /api/qt/ulist.np/get::f93 的语义与单位，并能映射到本项目完整路径。",
+        "出现独立权威定义和可复现的逐值核验方法，足以区分具体候选释义。"
+      ]
     }
   ]
 }

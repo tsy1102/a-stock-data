@@ -385,6 +385,46 @@ def test_market_sources_request_metadata_is_not_flattened_as_a_field():
     assert not any("requested_trade_date" in field for field in store)
 
 
+def test_market_sources_cls_emotion_preserves_deep_field_paths():
+    snapshot = Snapshot(
+        source="market_sources",
+        domain=TRADING,
+        sample_date=date(2026, 12, 4),
+        capture_date=date(2026, 12, 4),
+        folder="20261204",
+        path="raw_market_sources.json",
+        document={
+            "cls_market_emotion": {
+                "up_ratio_num": 37,
+                "limit_up_board": {
+                    "高度板": {"count": 0, "continuous_rate": "-"},
+                },
+            },
+        },
+        meta={},
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 12, 4, 16, 0),
+        date_origin="capture_date",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+
+    load_snapshots([snapshot], store, [], allowed_trading_dates={"20261204"})
+
+    key = ("__cls_market_emotion", "T:20261204")
+    assert store["market_sources.cls_market_emotion.up_ratio_num"]["vals"] == {
+        key: 37,
+    }
+    assert store["market_sources.cls_market_emotion.limit_up_board.高度板.continuous_rate"][
+        "vals"
+    ] == {key: "-"}
+    assert store["market_sources.cls_market_emotion.limit_up_board.高度板.count"]["vals"] == {
+        key: 0,
+    }
+    assert "market_sources.continuous_rate" not in store
+
+
 def test_market_sources_plate_rotation_matrix_cells_use_their_verified_record_dates():
     snapshot = Snapshot(
         source="market_sources",

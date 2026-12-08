@@ -118,6 +118,9 @@ def _flatten(
                 and subpath not in eligible_ineligible_subpaths
             ):
                 continue
+            if source == "market_sources" and path_prefix == "cls_market_emotion":
+                _flatten_market_source_mapping(subv, f"{field_prefix}{sub}", out)
+                continue
             for k, v in subv.items():
                 if not isinstance(k, str) or k.startswith("__"):
                     continue
@@ -128,6 +131,22 @@ def _flatten(
             value = _collision_value(subv, include_structured=include_structured_values)
             if value is not None:
                 out.append((f"{field_prefix}{sub}", value))
+
+
+def _flatten_market_source_mapping(value, path, out):
+    """Preserve every leaf path in the nested CLS market-emotion response."""
+    if not isinstance(value, dict):
+        return
+    for key, nested in value.items():
+        if not isinstance(key, str) or key.startswith("__"):
+            continue
+        full_path = f"{path}.{key}"
+        if isinstance(nested, dict):
+            _flatten_market_source_mapping(nested, full_path, out)
+            continue
+        normalized = _collision_value(nested)
+        if normalized is not None:
+            out.append((full_path, normalized))
 
 
 def _is_ftshare_limit_up_record(source, container_code):
@@ -323,6 +342,14 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
         return containers
     if source == "market_sources":
         containers = []
+        cls_market_emotion = doc.get("cls_market_emotion") if isinstance(doc, dict) else None
+        if isinstance(cls_market_emotion, dict):
+            containers.append(
+                (
+                    "cls_market_emotion",
+                    {"__cls_market_emotion": cls_market_emotion},
+                )
+            )
         matrix = doc.get("plate_rotation_matrix") if isinstance(doc, dict) else None
         matrix_plates = matrix.get("plates") if isinstance(matrix, dict) else None
         if isinstance(matrix_plates, list):

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.8.89] - 2026-12-08
+
+### 修复 CLS 市场情绪嵌套字段漏入碰撞索引
+- `market_sources` 下的 `cls_market_emotion` 现在按完整多层路径展开；修复器此前没有为该对象建立记录容器，且只展开一层，导致 `limit_up_board.*` 等精确字段未进入运行字段索引。
+- 新增回归覆盖字段原值与完整路径。历史 `高度板.continuous_rate` 仍为占位值 `-`，没有新增语义定案；未采集、补采或探测行情接口。
+- 详见[第 112 轮记录](docs/field_verification/research/20261208_unknown_field_rotation_round112.md)。
+
 ## [17.8.88] - 2026-12-08
 
 ### 记录第 111 轮全历史离线字段轮验

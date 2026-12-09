@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2960；日常来源路径 2816：unverified 330、candidate 0、conflict 4、disproved 394；历史来源路径 144。
+> 注册字段路径 2960；日常来源路径 2816：unverified 329、candidate 0、conflict 4、disproved 395；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 282 |
+| 含义栏为空/占位 | 281 |
 | 含义栏有文本（仍未验证） | 48 |
 
 ### 历史状态证据的解析结果
@@ -26,7 +26,7 @@
 | `historical_meaning_withdrawn_unresolved` | 1 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 5 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 181 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 180 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 1 | 按注册表原始状态判定代码保留 |
 
 ## 一、状态冲突（禁止作为锚点，优先复核）（4）
@@ -42,7 +42,7 @@
 
 _无记录。_
 
-## 三、待破解字段（330）
+## 三、待破解字段（329）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -184,7 +184,6 @@ _无记录。_
 | 市场源(market_sources) | `amplitude` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.高度板.continuous_rate` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `col_11` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
-| 市场源(market_sources) | `kpl_error` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `max_seal` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 市场源(market_sources) | `reason` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `seal_amount` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
@@ -377,7 +376,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（394）
+## 四、已证伪（默认不重复破解）（395）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -743,6 +742,7 @@ _无记录。_
 | 市场源(market_sources) | `fall_num` | — | 未限定的 fall_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.fall_num 和 kpl_up_down.fall_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::fall_num。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕；2026-12-03 复合市场源涨跌计数路径拆分 |
 | 市场源(market_sources) | `flat` | — | 未限定的 flat 旧身份；其历史字典引用来自开盘红 KPH，但该路径应留在 开盘红(Levistock适配)::flat。保留期 market_sources raw 没有根级 flat；CLS 输出 flat_num 与本路径是否同义仍未确认。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕；2026-12-03 复合市场源涨跌计数路径拆分 |
 | 市场源(market_sources) | `flat_num` | — | 未限定的 flat_num 旧身份；保留期 raw 实际路径为 cls_market_emotion.up_down_dis.flat_num。该完整路径另行登记并保持待核；根级旧身份不作为它的字段别名。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-03 复合市场源涨跌计数路径拆分 |
+| 市场源(market_sources) | `kpl_error` | — | 旧版项目采集器在开盘啦市场源子接口调用抛出异常时，将本地捕获的异常转换为字符串并截取前 200 字符，写为聚合输出根层诊断；不是上游业务字段。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 第 123 轮市场源项目诊断路径纠正 |
 | 市场源(market_sources) | `plate_rotation_top` | — | 项目采集输出容器：plate_rotation_top 是 collect_market_sources() 根据 plate_rotation_matrix.plates[].cells[0] 组装的列表投影，仅保留前 10 个板块的 rank/code/name/value/color，不是开盘啦上游独立字段。容器内路径仍按各自完整身份独立核验；本裁决不解释 value 等叶字段含义，也不改变来源或采集路由。 | — | 采集器输出容器（不是字段路径） | collector_output_container | docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_container.md |
 | 市场源(market_sources) | `plate_rotation_top[].color` | plate_rotation_matrix.plates[].cells[].color | 项目派生的板块 Top10 投影颜色：采集器逐行复制plate_rotation_matrix.plates[].cells[0].color；不是独立上游字段。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | docs/field_verification/adjudications/20261208_market_sources_color_paths.md |
 | 市场源(market_sources) | `plate_rotation_top[].value` | plate_rotation_matrix.plates[].cells[].value | 项目派生的板块 Top10 投影值：采集器从 plate_rotation_matrix.plates[rank].cells[0].value 复制；不是独立上游字段。此路径只说明投影血缘，不定义矩阵 value 的业务含义、单位或算法。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | docs/field_verification/adjudications/20261129_market_sources_plate_rotation_top_value_provenance.md；docs/field_verification/research/20261129_unknown_field_rotation_round48.md |

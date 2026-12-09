@@ -24326,27 +24326,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "kpl_error",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "kpl_up_down.__raw_response__.list.color",
       "source": "市场源(market_sources)",
       "sources": [
@@ -295103,13 +295082,18 @@
       "identity": "市场源(market_sources)::kpl_error",
       "path": "kpl_error",
       "canonical": "",
-      "meaning": "",
+      "meaning": "旧版项目采集器在开盘啦市场源子接口调用抛出异常时，将本地捕获的异常转换为字符串并截取前 200 字符，写为聚合输出根层诊断；不是上游业务字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "第 123 轮市场源项目诊断路径纠正",
+      "sections": [
+        "第 123 轮市场源项目诊断路径纠正"
+      ],
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
       "status_evidence": {
+        "adjudication_evidence_id": "market-sources-capture-diagnostic-20261209:市场源(market_sources)::kpl_error",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_market_sources_kpl_error.md",
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": "unverified",
@@ -295117,7 +295101,7 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -295133,6 +295117,53 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "kpl_error",
+          "sources": [
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-capture-diagnostic-20261209:市场源(market_sources)::kpl_error",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_market_sources_kpl_error.md",
+        "reason": "Historical collect_market_sources constructed the exact root string from a caught exception (str(e)[:200]); current completeness extraction ignores root scalars. Structural audit found zero exact key paths in 2 eligible after-close raw captures.",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_market_sources_kpl_error.md",
+          "docs/field_verification/research/20261209_r123_kpl_error_audit.csv",
+          "scripts/capture_field_probe.py",
+          "scripts/audit_field_completeness.py"
+        ]
       }
     },
     {

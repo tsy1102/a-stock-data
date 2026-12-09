@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### 字段轮转第 127 轮
+- 用 8 个具有来源日期见证的 ZHB 批次补强已定案的财联社涨停、跌停和停牌统计。保留精确统计范围的限制，不改释义或建立跨源映射。详见[补充证据](docs/field_verification/adjudications/20261209_cls_market_distribution_zhb_followup.md)。
+
 ### 字段轮转第 126 轮
 - 以 50 行已留存 W8 响应、日期化公开收盘行情和 ZHB 复核区间涨幅、振幅、两种换手率和量比。五项定案均不依赖先前撤回的盘中支撑材料。详见[第 126 轮证据](docs/field_verification/adjudications/20261209_kpl_w8_historical_public_ohlc.md)。
 

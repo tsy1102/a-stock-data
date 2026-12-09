@@ -7,10 +7,10 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 158,
+      "aggregate_status_scope_unresolved": 156,
       "collector_output_container": 23,
       "conflict": 4,
-      "disproved": 398,
+      "disproved": 401,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
@@ -24,15 +24,15 @@
       "project_derived_capture_output": 37,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 5,
-      "registry_status_only_single_source": 254,
+      "registry_status_only_single_source": 253,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 202,
+      "retired_legacy_path": 205,
       "runtime_path_unregistered": 1,
       "status_conflict": 4,
       "unresolved": 6,
-      "unverified": 441,
-      "verified": 2117,
-      "verified_by_empirical_addendum": 458,
+      "unverified": 438,
+      "verified": 2121,
+      "verified_by_empirical_addendum": 462,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 764
@@ -10613,8 +10613,7 @@
         "巨潮(cninfo)",
         "市场源(market_sources)",
         "开盘啦(kpl)",
-        "开盘啦(kpl_w8)",
-        "财联社(cls)"
+        "开盘啦(kpl_w8)"
       ],
       "section": "",
       "canonical": "",
@@ -10632,7 +10631,6 @@
         "巨潮(cninfo)": "verified",
         "市场源(market_sources)": "verified",
         "开盘啦(kpl)": "unverified",
-        "财联社(cls)": "unverified",
         "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "ambiguous",
@@ -22275,27 +22273,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "id",
-      "source": "财联社(cls)",
-      "sources": [
-        "财联社(cls)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "财联社(cls)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "income_tax_expense",
       "source": "同花顺-fuyao",
       "sources": [
@@ -27562,8 +27539,7 @@
         "东财-热榜(em_hot)",
         "同花顺-fuyao",
         "市场源(market_sources)",
-        "开盘啦(kpl_w8)",
-        "财联社(cls)"
+        "开盘啦(kpl_w8)"
       ],
       "section": "",
       "canonical": "",
@@ -27579,7 +27555,6 @@
         "东财-热榜(em_hot)": "verified",
         "同花顺-fuyao": "verified",
         "市场源(market_sources)": "verified",
-        "财联社(cls)": "unverified",
         "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "ambiguous",
@@ -36426,6 +36401,78 @@
       "status": "verified",
       "source_statuses": {
         "TDX-eltdx(适配层)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "telegraph.[*].stock_list.[*].code",
+      "source": "财联社(cls)",
+      "sources": [
+        "财联社(cls)"
+      ],
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "canonical": "cls_telegraph_related_stock_code",
+      "meaning": "电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。",
+      "unit": "文本",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "财联社(cls)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "telegraph.[*].stock_list.[*].name",
+      "source": "财联社(cls)",
+      "sources": [
+        "财联社(cls)"
+      ],
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "canonical": "cls_telegraph_related_stock_name",
+      "meaning": "电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。",
+      "unit": "文本",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "财联社(cls)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "telegraph.[*].subjects.[*].id",
+      "source": "财联社(cls)",
+      "sources": [
+        "财联社(cls)"
+      ],
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "canonical": "cls_telegraph_subject_id",
+      "meaning": "该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。",
+      "unit": "编号",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "财联社(cls)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "telegraph.[*].subjects.[*].name",
+      "source": "财联社(cls)",
+      "sources": [
+        "财联社(cls)"
+      ],
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "canonical": "cls_telegraph_subject_name",
+      "meaning": "该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。",
+      "unit": "文本",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "财联社(cls)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46481,6 +46528,18 @@
     ],
     "vol_ratio": [
       "开盘啦(kpl_w8)"
+    ],
+    "cls_telegraph_subject_id": [
+      "财联社(cls)"
+    ],
+    "cls_telegraph_subject_name": [
+      "财联社(cls)"
+    ],
+    "cls_telegraph_related_stock_code": [
+      "财联社(cls)"
+    ],
+    "cls_telegraph_related_stock_name": [
+      "财联社(cls)"
     ]
   },
   "mappings": [
@@ -333352,13 +333411,13 @@
       "code": "code",
       "identity": "财联社(cls)::code",
       "path": "code",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "telegraph.[*].stock_list.[*].code",
+      "meaning": "保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].stock_list.[*].code。只退役旧身份；按各自精确路径使用证据。",
       "unit": "",
       "section": "",
       "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -333377,8 +333436,11 @@
           "财联社(cls)"
         ],
         "values": [
-          "verified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261209-cls-telegraph-code-legacy-path",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -333403,7 +333465,170 @@
         "meaning": "股票代码",
         "unit": "6位字符串",
         "section": "2.1 TDX 0x0010 逆向解析的 37 个槽位"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "TDX(双命名源)",
+            "TDX-eltdx(适配层)",
+            "ZHB-tdxstat",
+            "ZHB-tdxstat2",
+            "ZHB-tipinfo",
+            "东财-push2ex",
+            "东财-热榜(em_hot)",
+            "巨潮(cninfo)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "reference_evidence": [],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "id": "20261209-cls-telegraph-code-legacy-path",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+        "reason": "保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].stock_list.[*].code。只退役旧身份；按各自精确路径使用证据。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+          "docs/field_verification/research/20261209_round128_cls_telegraph_exact.csv",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "scripts/capture_http_collectors.py"
+        ]
       }
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "telegraph.[*].stock_list.[*].code",
+      "identity": "财联社(cls)::telegraph.[*].stock_list.[*].code",
+      "path": "telegraph.[*].stock_list.[*].code",
+      "canonical": "cls_telegraph_related_stock_code",
+      "meaning": "电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。",
+      "unit": "文本",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "sections": [
+        "2026-12-09 CLS 电报专题与关联证券路径"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261209-cls-telegraph-stock-list-code"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+        "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+        "sample": {
+          "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "excluded_count": 257,
+          "observation_count": 260,
+          "stock_count": 3
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-09 CLS 电报专题与关联证券路径",
+          "canonical": "cls_telegraph_related_stock_code",
+          "meaning": "电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。",
+          "unit": "文本",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-cls-telegraph-stock-list-code",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_related_stock_code",
+              "meaning": "电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。",
+              "unit": "文本"
+            }
+          },
+          "sample": {
+            "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 257,
+            "observation_count": 260,
+            "stock_count": 3
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261209-cls-telegraph-stock-list-code",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_cls_telegraph_nested_identity.json",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_related_stock_code",
+              "meaning": "电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。",
+              "unit": "文本"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "三篇公开电报的关联证券代码可在沪深交易所证券档案独立核对；固定 6 位纯数字不是该路径的序列化契约。 32 份成功响应中有 260 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+          "sample": {
+            "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 257,
+            "observation_count": 260,
+            "stock_count": 3
+          }
+        }
+      ]
     },
     {
       "source": "财联社(cls)",
@@ -333569,13 +333794,13 @@
       "code": "id",
       "identity": "财联社(cls)::id",
       "path": "id",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "telegraph.[*].subjects.[*].id",
+      "meaning": "保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].id。只退役旧身份；按各自精确路径使用证据。",
       "unit": "",
       "section": "",
       "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -333584,8 +333809,11 @@
           "财联社(cls)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261209-cls-telegraph-id-legacy-path",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -333600,7 +333828,160 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "reference_evidence": [],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "id": "20261209-cls-telegraph-id-legacy-path",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+        "reason": "保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].id。只退役旧身份；按各自精确路径使用证据。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+          "docs/field_verification/research/20261209_round128_cls_telegraph_exact.csv",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "scripts/capture_http_collectors.py"
+        ]
       }
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "telegraph.[*].subjects.[*].id",
+      "identity": "财联社(cls)::telegraph.[*].subjects.[*].id",
+      "path": "telegraph.[*].subjects.[*].id",
+      "canonical": "cls_telegraph_subject_id",
+      "meaning": "该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。",
+      "unit": "编号",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "sections": [
+        "2026-12-09 CLS 电报专题与关联证券路径"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261209-cls-telegraph-subjects-id"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+        "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+        "sample": {
+          "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "excluded_count": 2220,
+          "observation_count": 2223,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-09 CLS 电报专题与关联证券路径",
+          "canonical": "cls_telegraph_subject_id",
+          "meaning": "该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。",
+          "unit": "编号",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-cls-telegraph-subjects-id",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_subject_id",
+              "meaning": "该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。",
+              "unit": "编号"
+            }
+          },
+          "sample": {
+            "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 2220,
+            "observation_count": 2223,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261209-cls-telegraph-subjects-id",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_cls_telegraph_nested_identity.json",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_subject_id",
+              "meaning": "该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。",
+              "unit": "编号"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "同一归档中的 1321、1555、1098 分别对应官方公开专题页面。 32 份成功响应中有 2223 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+          "sample": {
+            "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 2220,
+            "observation_count": 2223,
+            "stock_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "财联社(cls)",
@@ -333975,12 +334356,12 @@
       "identity": "财联社(cls)::name",
       "path": "name",
       "canonical": "",
-      "meaning": "",
+      "meaning": "保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].name、telegraph.[*].stock_list.[*].name。只退役旧身份；按各自精确路径使用证据。",
       "unit": "",
       "section": "",
       "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -333997,8 +334378,11 @@
           "财联社(cls)"
         ],
         "values": [
-          "verified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261209-cls-telegraph-name-legacy-path",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -334021,7 +334405,288 @@
         "meaning": "代码 / 名称",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "TDX(双命名源)",
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属",
+            "东财-push2ex",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "reference_evidence": [],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "id": "20261209-cls-telegraph-name-legacy-path",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+        "reason": "保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].name、telegraph.[*].stock_list.[*].name。只退役旧身份；按各自精确路径使用证据。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+          "docs/field_verification/research/20261209_round128_cls_telegraph_exact.csv",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "scripts/capture_http_collectors.py"
+        ]
       }
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "telegraph.[*].subjects.[*].name",
+      "identity": "财联社(cls)::telegraph.[*].subjects.[*].name",
+      "path": "telegraph.[*].subjects.[*].name",
+      "canonical": "cls_telegraph_subject_name",
+      "meaning": "该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。",
+      "unit": "文本",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "sections": [
+        "2026-12-09 CLS 电报专题与关联证券路径"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261209-cls-telegraph-subjects-name"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+        "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+        "sample": {
+          "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "excluded_count": 2220,
+          "observation_count": 2223,
+          "stock_count": 0
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-09 CLS 电报专题与关联证券路径",
+          "canonical": "cls_telegraph_subject_name",
+          "meaning": "该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。",
+          "unit": "文本",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-cls-telegraph-subjects-name",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_subject_name",
+              "meaning": "该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。",
+              "unit": "文本"
+            }
+          },
+          "sample": {
+            "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 2220,
+            "observation_count": 2223,
+            "stock_count": 0
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261209-cls-telegraph-subjects-name",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_cls_telegraph_nested_identity.json",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_subject_name",
+              "meaning": "该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。",
+              "unit": "文本"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "三个同编号的公开专题名均与原始采集一致。 32 份成功响应中有 2223 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+          "sample": {
+            "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 2220,
+            "observation_count": 2223,
+            "stock_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "telegraph.[*].stock_list.[*].name",
+      "identity": "财联社(cls)::telegraph.[*].stock_list.[*].name",
+      "path": "telegraph.[*].stock_list.[*].name",
+      "canonical": "cls_telegraph_related_stock_name",
+      "meaning": "电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。",
+      "unit": "文本",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "sections": [
+        "2026-12-09 CLS 电报专题与关联证券路径"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261209-cls-telegraph-stock-list-name"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+        "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+        "sample": {
+          "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+          "comparison_count": 3,
+          "matched_count": 3,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "excluded_count": 257,
+          "observation_count": 260,
+          "stock_count": 3
+        }
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-09 CLS 电报专题与关联证券路径",
+          "canonical": "cls_telegraph_related_stock_name",
+          "meaning": "电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。",
+          "unit": "文本",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-cls-telegraph-stock-list-name",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_related_stock_name",
+              "meaning": "电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。",
+              "unit": "文本"
+            }
+          },
+          "sample": {
+            "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 257,
+            "observation_count": 260,
+            "stock_count": 3
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261209-cls-telegraph-stock-list-name",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_cls_telegraph_nested_identity.json",
+          "evidence_file": "adjudications/20261209_cls_telegraph_nested_identity.md",
+          "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "cls_telegraph_related_stock_name",
+              "meaning": "电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。",
+              "unit": "文本"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "三个公开电报标题及相应交易所档案支持采集路径中的股票名。 32 份成功响应中有 260 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+          "sample": {
+            "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+            "comparison_count": 3,
+            "matched_count": 3,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "excluded_count": 257,
+            "observation_count": 260,
+            "stock_count": 3
+          }
+        }
+      ]
     },
     {
       "source": "财联社(cls)",

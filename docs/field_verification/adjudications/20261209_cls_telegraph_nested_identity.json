@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-09",
+  "evidence_file": "docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md",
+  "evidence_sha256": "004c943cea5b320420c22e50b0cb3a747fb6c516ddda0d8ca176018bd2580b7c",
+  "decisions": [
+    {
+      "id": "20261209-cls-telegraph-subjects-id",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "telegraph.[*].subjects.[*].id"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_telegraph_subject_id",
+      "meaning": "该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。",
+      "unit": "编号",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "rationale": "同一归档中的 1321、1555、1098 分别对应官方公开专题页面。 32 份成功响应中有 2223 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+      "sample": {
+        "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 2220,
+        "observation_count": 2223,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261209-cls-telegraph-subjects-name",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "telegraph.[*].subjects.[*].name"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_telegraph_subject_name",
+      "meaning": "该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。",
+      "unit": "文本",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "rationale": "三个同编号的公开专题名均与原始采集一致。 32 份成功响应中有 2223 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+      "sample": {
+        "scope": "全保留期精确路径 2223 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 2220,
+        "observation_count": 2223,
+        "stock_count": 0
+      }
+    },
+    {
+      "id": "20261209-cls-telegraph-stock-list-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "telegraph.[*].stock_list.[*].code"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_telegraph_related_stock_code",
+      "meaning": "电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。",
+      "unit": "文本",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "rationale": "三篇公开电报的关联证券代码可在沪深交易所证券档案独立核对；固定 6 位纯数字不是该路径的序列化契约。 32 份成功响应中有 260 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+      "sample": {
+        "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 257,
+        "observation_count": 260,
+        "stock_count": 3
+      }
+    },
+    {
+      "id": "20261209-cls-telegraph-stock-list-name",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "telegraph.[*].stock_list.[*].name"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "cls_telegraph_related_stock_name",
+      "meaning": "电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。",
+      "unit": "文本",
+      "section": "2026-12-09 CLS 电报专题与关联证券路径",
+      "rationale": "三个公开电报标题及相应交易所档案支持采集路径中的股票名。 32 份成功响应中有 260 个非空精确路径观测；未把其他观测登记为具有可比公开标签。由采集转换代码逐键确认内容归属；不建立活动映射。",
+      "sample": {
+        "scope": "全保留期精确路径 260 个非空值，定向独立公开对照 3 个，余者只计结构观测。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 257,
+        "observation_count": 260,
+        "stock_count": 3
+      }
+    }
+  ]
+}

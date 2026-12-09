@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### 字段轮转第 128 轮
+- 分离财联社电报的专题编号和专题名称、关联证券代码和证券名称，定案四个精确输出路径并退役三个歧义旧裸名。详见[结构及公开样本核验](docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md)。
+
 ### 字段轮转第 127 轮
 - 用 8 个具有来源日期见证的 ZHB 批次补强已定案的财联社涨停、跌停和停牌统计。保留精确统计范围的限制，不改释义或建立跨源映射。详见[补充证据](docs/field_verification/adjudications/20261209_cls_market_distribution_zhb_followup.md)。
 

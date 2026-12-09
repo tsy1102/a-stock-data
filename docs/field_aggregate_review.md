@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 826 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 830 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -656,7 +656,6 @@
 | 市场源(market_sources) · `code` | code | 股票代码 | — | `verified` |
 | 开盘啦(kpl) · `code` | code | 股票代码 | — | `unverified` |
 | 开盘啦(kpl_w8) · `code` | code | 股票代码 | — | `verified` |
-| 财联社(cls) · `code` | — | — | — | `unverified` |
 
 ### `content` — incomplete
 
@@ -2436,7 +2435,7 @@
 
 ### `name` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
@@ -2447,7 +2446,6 @@
 | 同花顺-fuyao · `name` | name | A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。 | — | `verified` |
 | 市场源(market_sources) · `name` | name | 股票名称 | — | `verified` |
 | 开盘啦(kpl_w8) · `name` | name | 股票名称 | — | `verified` |
-| 财联社(cls) · `name` | — | — | — | `unverified` |
 
 ### `net_inflow` — ambiguous
 
@@ -3680,5 +3678,9 @@
 | 财联社(cls) | `rank` | rank / cur_heat | 当前热度排名 / 热度值 | `unverified` |
 | 财联社(cls) | `stock_list` | cls_telegraph_related_stocks | 财联社电报记录附加的关联证券列表，每项含证券代码和名称；`pct` 子路径已确认表示关联证券日涨跌幅、单位为百分数，但来源逐响应 as_of_date 仍未确认，不得用文章时间、采集时间或目录数据日替代。空列表仅表示该记录未返回关联项，不据此推断正文没有提及证券。 | `verified` |
 | 财联社(cls) | `subjects` | cls_telegraph_subjects | 财联社电报条目关联的主题/题材标签列表；每项含官方主题 ID 与名称。该裁决不外推完整分类体系或标签互斥规则。 | `verified` |
+| 财联社(cls) | `telegraph.[*].stock_list.[*].code` | cls_telegraph_related_stock_code | 电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。 | `verified` |
+| 财联社(cls) | `telegraph.[*].stock_list.[*].name` | cls_telegraph_related_stock_name | 电报关联股票的显示名称，由关联股票对象提供；不等于专题名或发行人法律全称。 | `verified` |
+| 财联社(cls) | `telegraph.[*].subjects.[*].id` | cls_telegraph_subject_id | 该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。 | `verified` |
+| 财联社(cls) | `telegraph.[*].subjects.[*].name` | cls_telegraph_subject_name | 该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。 | `verified` |
 | 财联社(cls) | `title` | title / brief | 标题 / 摘要 | `verified` |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | `unverified` |

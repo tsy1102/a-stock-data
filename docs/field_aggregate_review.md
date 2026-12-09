@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 836 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 838 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -243,11 +243,11 @@
 
 ### `[24]` — ambiguous
 
-聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| ZHB-tdxstat · `[24]` | [24] | 现金总额 CashZJ（万元） | — | `verified` |
+| ZHB-tdxstat · `[24]` | [24] | 合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。 | 万元 | `verified` |
 | 新浪(hq.sinajs) · `[24]` | [24] | 卖三档委托数量 | 股 | `verified` |
 | 腾讯(qt.gtimg) · `[24]` | [24] | 卖三档委托数量 | 手 | `verified` |
 
@@ -3055,6 +3055,7 @@
 | ZHB-tdxstat | `[14]` | [14] | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | `verified` |
 | ZHB-tdxstat | `[16]` | [16] | 研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。 | `verified` |
 | ZHB-tdxstat | `[22]` | [22] | 形态/板块代码 ShapeValue | `verified` |
+| ZHB-tdxstat | `[24]` | [24] | 合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。 | `verified` |
 | ZHB-tdxstat | `[31]` | [31] | “几天几板”统计中的天数（通达信 LastStartZT，官方接口说明为“几天”；精确窗口边界未公开） | `verified` |
 | ZHB-tdxstat | `[32]` | [32] | “几天几板”统计中的涨停板数（通达信 LastZTHzNum，官方接口说明为“几板”；精确统计口径未公开） | `verified` |
 | ZHB-tdxstat | `[5]` | [5] | 连涨/连跌天数 | `verified` |
@@ -3062,6 +3063,7 @@
 | ZHB-tdxstat | `change_30d` | change_20d | 与同来源同路径 change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
 | ZHB-tdxstat | `change_ytd` | change_ytd | 年初至今涨跌幅（YTD，%）；历史对照支持该字段类别，但复权基准未证实与其他来源相同。 | `verified` |
 | ZHB-tdxstat | `pe_lyr` | pe_lyr | 静态市盈率（LYR/上一完整年度业绩口径）；180 组、9 个来源日期与已验证静态 PE 参照相符，最大差 0.006 倍；精度差异不证明跨源逐值相同。 | `verified` |
+| ZHB-tdxstat | `stat.cash_reserve_wan` | stat.cash_reserve_wan | 合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。 | `verified` |
 | ZHB-tdxstat | `stat.change_30d` | stat.change_20d | 与同来源同路径 stat.change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
 | ZHB-tdxstat | `stat.net_profit_kcf` | stat.net_profit_kcf | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | `verified` |
 | ZHB-tdxstat | `stat.other_qy_jzc` | stat.other_qy_jzc | 其他权益工具；直接读取原始 [34]，保留历史兼容键。 | `verified` |

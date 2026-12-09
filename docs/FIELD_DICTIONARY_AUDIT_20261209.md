@@ -2,6 +2,8 @@
 
 基线 `7c1d5fa1`。复核对象是逐源注册表中具有 `verified` 状态的全部 2,121 条记录，而非按短码合并的字段数。没有实时采集、补采、刷新缓存或推动远端分支。
 
+本文是元数据与证据引用筛查，不是 2,121 条逐项独立数据复验。后续查验以[原始数据和公开来源复验台账](field_verification/research/20261209_verified_revalidation/ledger.csv)及[第 1 批证据](field_verification/research/20261209_verified_revalidation/batch01_zhb_finance.md)为准。
+
 ## 覆盖范围和证据强度
 
 - 全量逐行筛查规范名、释义、单位、含义/单位的冲突、当前状态、活动裁决和引用；目标为当前身份和完整路径。基线有 155 条语义元数据问题、154 条含义为空或占位、24 条缺少规范名，三项不是可相加的独立集合；生成清单共列 165 条。规范名缺失本身不阻止成为锚点。[实时生成的逐项清单](field_metadata_gaps.md)

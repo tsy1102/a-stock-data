@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-09",
+  "evidence_basis": "empirical_source_field_semantics",
+  "evidence_file": "docs/field_verification/research/20261209_verified_revalidation/batch01_zhb_finance.md",
+  "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+  "decisions": [
+    {
+      "id": "20261209-zhb-independent-cash-column",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "[24]"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "[24]",
+        "meaning": "现金总额 CashZJ（万元）",
+        "unit": ""
+      },
+      "canonical": "[24]",
+      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB 原始采集与发行人报告独立复验",
+      "rationale": "四家非银行发行人的同报告期合并资产负债表逐项对应原始 [24]；兼容键直接读取该列，逐笔无缩放。平安银行替代会计项目无法对齐，原值与公开值均保留，银行口径不在此次定案范围。",
+      "sample": {
+        "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 4,
+        "excluded_count": 1,
+        "observation_count": 5,
+        "stock_count": 4
+      }
+    },
+    {
+      "id": "20261209-zhb-independent-cash-alias",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "stat.cash_reserve_wan"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "stat.cash_reserve_wan",
+        "meaning": "现金储备",
+        "unit": "万元"
+      },
+      "canonical": "stat.cash_reserve_wan",
+      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB 原始采集与发行人报告独立复验",
+      "rationale": "四家非银行发行人的同报告期合并资产负债表逐项对应原始 [24]；兼容键直接读取该列，逐笔无缩放。平安银行替代会计项目无法对齐，原值与公开值均保留，银行口径不在此次定案范围。",
+      "sample": {
+        "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 4,
+        "excluded_count": 1,
+        "observation_count": 5,
+        "stock_count": 4
+      }
+    }
+  ]
+}

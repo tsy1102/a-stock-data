@@ -17,7 +17,7 @@
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 676,
+      "matched": 674,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 110,
       "official_contract": 31,
@@ -32,7 +32,7 @@
       "unresolved": 6,
       "unverified": 438,
       "verified": 2121,
-      "verified_by_empirical_addendum": 469,
+      "verified_by_empirical_addendum": 471,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 764
@@ -5172,8 +5172,7 @@
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "meaning_differs",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -34510,7 +34509,7 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.cash_reserve_wan",
-      "meaning": "现金储备",
+      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
       "unit": "万元",
       "status_raw": "✅",
       "status": "verified",
@@ -40777,6 +40776,7 @@
       "腾讯(qt.gtimg)"
     ],
     "[24]": [
+      "ZHB-tdxstat",
       "新浪(hq.sinajs)",
       "腾讯(qt.gtimg)"
     ],
@@ -44458,7 +44458,8 @@
       "ZHB"
     ],
     "stat.cash_reserve_wan": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.change_10d": [
       "ZHB"
@@ -141841,14 +141842,15 @@
       "identity": "ZHB-tdxstat::[24]",
       "path": "[24]",
       "canonical": "[24]",
-      "meaning": "现金总额 CashZJ（万元）",
-      "unit": "",
+      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+      "unit": "万元",
       "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
       "sections": [
-        "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
+        "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
+        "2026-12-09 ZHB 原始采集与发行人报告独立复验"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -141864,7 +141866,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-independent-cash-column"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
+        "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+        "sample": {
+          "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+          "comparison_count": 4,
+          "matched_count": 4,
+          "counterexample_count": 0,
+          "official_report_count": 4,
+          "excluded_count": 1,
+          "observation_count": 5,
+          "stock_count": 4
+        }
       },
       "reference_evidence": [
         {
@@ -141874,6 +141893,41 @@
           "unit": "",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB 原始采集与发行人报告独立复验",
+          "canonical": "[24]",
+          "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-independent-cash-column",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
+          "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+          "metadata_change": {
+            "before": {
+              "canonical": "[24]",
+              "meaning": "现金总额 CashZJ（万元）",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "[24]",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 1,
+            "observation_count": 5,
+            "stock_count": 4
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -141890,7 +141944,52 @@
         "meaning": "现金总额 CashZJ（万元）",
         "unit": "",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-independent-cash-column",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch01_cash_metadata.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
+          "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[24]",
+            "meaning": "现金总额 CashZJ（万元）",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[24]",
+              "meaning": "现金总额 CashZJ（万元）",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "[24]",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "四家非银行发行人的同报告期合并资产负债表逐项对应原始 [24]；兼容键直接读取该列，逐笔无缩放。平安银行替代会计项目无法对齐，原值与公开值均保留，银行口径不在此次定案范围。",
+          "sample": {
+            "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 1,
+            "observation_count": 5,
+            "stock_count": 4
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -145983,14 +146082,15 @@
       "identity": "ZHB-tdxstat::stat.cash_reserve_wan",
       "path": "stat.cash_reserve_wan",
       "canonical": "stat.cash_reserve_wan",
-      "meaning": "现金储备",
+      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
       "unit": "万元",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
-        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
+        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 ZHB 原始采集与发行人报告独立复验"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -146004,7 +146104,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-independent-cash-alias"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
+        "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+        "sample": {
+          "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+          "comparison_count": 4,
+          "matched_count": 4,
+          "counterexample_count": 0,
+          "official_report_count": 4,
+          "excluded_count": 1,
+          "observation_count": 5,
+          "stock_count": 4
+        }
       },
       "reference_evidence": [
         {
@@ -146014,6 +146131,41 @@
           "unit": "万元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB 原始采集与发行人报告独立复验",
+          "canonical": "stat.cash_reserve_wan",
+          "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-independent-cash-alias",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
+          "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "现金储备",
+              "unit": "万元"
+            },
+            "after": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 1,
+            "observation_count": 5,
+            "stock_count": 4
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -146028,7 +146180,52 @@
         "meaning": "现金储备",
         "unit": "万元",
         "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-independent-cash-alias",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch01_cash_metadata.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
+          "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "stat.cash_reserve_wan",
+            "meaning": "现金储备",
+            "unit": "万元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "现金储备",
+              "unit": "万元"
+            },
+            "after": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "四家非银行发行人的同报告期合并资产负债表逐项对应原始 [24]；兼容键直接读取该列，逐笔无缩放。平安银行替代会计项目无法对齐，原值与公开值均保留，银行口径不在此次定案范围。",
+          "sample": {
+            "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 1,
+            "observation_count": 5,
+            "stock_count": 4
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",

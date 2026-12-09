@@ -14,7 +14,7 @@
 
    复合来源 `market_sources`、`fuyao` 与 `push2ex` 可用 `--only-unit '<unit-id,unit-id>'` 精确补采子接口；成功且质量未退化时只更新所选 raw 路径并保留同源其他路径，失败/空结果或质量退化时保留旧 raw 并记录本次证据，不支持与 `--overwrite` 同用。Fuyao 财务报表按 income/balance/cashflow API 分开，涨停/跌停/炸板池也分别记录；财务指标与 H1 摘要因共用同一接口而合并为一个单元。Push2EX 涨停、跌停、炸板和昨日涨停池按端点分别记录。例：`--date 20261113 --only-unit 'fuyao.income_statements,fuyao.limit_up_pool'` 或 `--date 20261116 --only push2ex --only-unit push2ex.yesterday_limit_pool`。2026-11-27 官方页面逐值核验确认当日归档的 `y_first_seal`/`y_limit_count` 显示的是 2026-11-26 的“昨日封板时间”/“昨日连板数”；仅适用于该接口单元的这两个字段和已审计批次，不把混合响应中的行情字段整体改记为 11-26，也不生成通用 `source_as_of_date`。其他批次仍须按各自证据核日期。
 
-   **完整默认采集还会执行 AxData 与 efinance 的全接口参考采样。** AxData 固定交叉表中的 257 个接口逐项记录；适用于 A 股股票池的逐股接口覆盖当前完整 20 只股票，动态参数接口从这些股票的上游结果取样并去重，市场级接口按市场范围采样，非 A 股类别标为不适用，WebSocket 流标为不支持。若适配器实际下载全市场列表后再按代码筛选，应将股票池代码合并到一次批量筛选中；`stock_basic_info_exchange` 即按 20 只代码发起一次接口请求，避免重复下载三所名录。efinance 固定版本的 18 条东财路线逐条直采；逐股路线覆盖 20 只股票，批量/市场路线按接口自身范围采集并记录命中股票数。所有请求按各自源经项目限流器串行执行；参考采样器按 Eastmoney 接口范围记录失败，不把一个端点的本地冷却扩大成全 Eastmoney 源熔断；真实 HTTP 403/429 和共享风险组冷却仍由 `sc_network` 按端点/风险组执行。下次独立运行会重新核对持久冷却状态，已过期的本地 `provider_cooldown` 不会把来源永久停到数据日结束。请求结果写入 `reference_repository_capture.jsonl.gz`，接口状态写入 `reference_repository_capture_summary.json`。这会显著延长完整采集时间；不在 `--only`、`--only-unit` 或 `--dry-run` 下运行。它只用于接口和字段研究，不进入正式碰撞，也不据此确认来源日期、字段语义或停采关系。既有 Levistock 验证按原规则执行。
+   **完整默认采集还会执行 AxData 与 efinance 的全接口参考采样。** AxData 固定交叉表中的 257 个接口逐项记录；适用于 A 股股票池的逐股接口覆盖当前完整 20 只股票，动态参数接口从这些股票的上游结果取样并去重，市场级接口按市场范围采样，非 A 股类别标为不适用，WebSocket 流标为不支持。若适配器实际下载全市场列表后再按代码筛选，应将股票池代码合并到一次批量筛选中；`stock_basic_info_exchange` 即按 20 只代码发起一次接口请求，避免重复下载三所名录。efinance 固定版本的 18 条东财路线逐条直采；逐股路线覆盖 20 只股票，批量/市场路线按接口自身范围采集并记录命中股票数。所有请求按各自源经项目限流器串行执行；参考采样器按 Eastmoney 接口范围记录失败，不把一个端点的本地冷却扩大成全 Eastmoney 源熔断；真实 HTTP 403/429 和共享风险组冷却仍由 `sc_network` 按端点/风险组执行。下次独立运行会重新核对持久冷却状态，已过期的本地 `provider_cooldown` 不会把来源永久停到数据日结束。请求结果写入 `reference_repository_capture.jsonl.gz`，接口状态写入 `reference_repository_capture_summary.json`。这会显著延长完整采集时间；不在 `--only`、`--only-unit` 或 `--dry-run` 下运行。未跟踪的新参考响应原包默认只保存在本机，摘要仍可入库；若裁决需要发布对应原包，按[证据存储清单](../EVIDENCE_STORAGE.md)核验并单独批准。它只用于接口和字段研究，不进入正式碰撞，也不据此确认来源日期、字段语义或停采关系。既有 Levistock 验证按原规则执行。
 
    定向续采 efinance 路线可使用固定仓库函数名或 `daily_sample` 名称；`market_realtime_quotes_page_N` 事件名会续采其父路线并复用已成功的分页。汇总中的 `provider_cooldown` 表示请求前被本地冷却拦截，不等同于 HTTP 403/429；单路线碰到冷却时记录缺口，待冷却到期后再按需续采，不立即循环重试。
 
@@ -28,7 +28,7 @@
 
    新浪行情批次的来源日期从每条证券记录的 `[30]` 日期推得，腾讯行情批次从 `[30]` 时间戳推得；只有全部记录解析合法且批次日期唯一时才生成来源级 `as_of_date`。Fuyao `auction_final` 另有一项受限历史规则：仅当逐批 `raw_fuyao.json`、`raw_sina.json`、`meta.json` 哈希均与审计清单一致，且完整 20 股开盘价锚及全批唯一日期检查通过时，才为精确的 `auction_final` 子树继承观测日期；其他子接口、未来批次和财报/事件日期不适用。证据见[新浪日期锚审计](research/20261122_sina_batch_date_anchor_audit.md)、[腾讯日期锚审计](research/20261122_tencent_batch_date_anchor_audit.md)和[Fuyao 竞价日期审计](research/20261123_fuyao_auction_batch_date_witness.md)。
 
-   同一数据日重跑默认跳过完整来源，只补采缺失或不完整来源并保留既有成功样本。`--only <source>` 会重新请求指定来源；若本次结果被判为失败且质量低于已有快照，保留旧 raw 并在 `meta.json` 记录失败尝试。`--overwrite` 会强制刷新所选范围；重采前仍应备份该来源 raw 和 `meta.json`。旧 `meta.json` 缺少逐源时间时，按 `legacy_global_metadata` 处理，不推断精确请求时刻。需要检查历史来源日期对应关系时运行：
+   同一数据日重跑默认跳过完整来源，只补采缺失或不完整来源并保留既有成功样本。`--only <source>` 会重新请求指定来源；若本次结果被判为失败且质量低于已有快照，保留旧 raw 并在 `meta.json` 记录失败尝试。`--overwrite` 强制重新请求所选来源，不等于无条件替换旧证据。失败、不完整、空结果、明确错日，或会丢失已证实目标日时，保留旧 raw 和来源元数据，将本次尝试记在 `last_attempt`；盘中批次收盘后刷新使用同一保护。重采前仍应备份该来源 raw 和 `meta.json`。旧 `meta.json` 缺少逐源时间时，按 `legacy_global_metadata` 处理，不推断精确请求时刻。需要检查历史来源日期对应关系时运行：
 
        .\scripts\run_with_system_python.ps1 scripts\audit_source_date_mapping.py
 
@@ -68,6 +68,8 @@
        .\scripts\run_with_system_python.ps1 scripts\check_em_health.py --probe push2his
 
    该工具只诊断端点，不改变采集路由或重试策略。采集器实际限流、风险组停止和来源复验条件见 [`scripts/README.md`](../../scripts/README.md)。
+
+若某批次内残留 `.capture-publication.json`，说明 raw 和元数据发布尚未确认完成：不要据此作裁决，不要只删除标记。受保护的读取器会跳过该目录。先保全目录与 `.capture-recovery-*`，按标记中 `workspace/files/existing` 清单和备份核对原文件，验证 raw 与元数据属于同一版后再解除标记。多文件发布不等于一次文件系统原子操作。
 
 5. **运行本地碰撞。**
 

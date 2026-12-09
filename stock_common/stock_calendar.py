@@ -4,8 +4,8 @@
 # 由 chinese_calendar.constants 和 chinese_calendar.utils 提取优化
 #
 # V9.2 新增：
-#   - CLI 入口支持 --check / --update / --get-last / --get-next
-#   - scripts/update_calendar.py 脚本支持从 chinese-calendar 库自动更新数据
+#   - CLI 入口支持 --check / --update --through-year YEAR
+#   - 核对交易所休市公告后，从 chinese-calendar 库追加数据
 #
 # V9.1 新增：
 #   - get_last_trading_day(date=None): 最近一个交易日（休市时返回上一个交易日）
@@ -807,6 +807,10 @@ workdays = {
     datetime.date(2026, 10, 10): Holiday.national_day,
 }
 
+# 数据表在模块载入时确定；逐日判断不必重复扫描休市字典。
+_HOLIDAY_MIN_YEAR = min(holidays).year
+_HOLIDAY_MAX_YEAR = max(holidays).year
+
 # ==================== 核心函数 ====================
 
 
@@ -822,11 +826,10 @@ def _validate_date(date: Any) -> datetime.date:
     date = _wrap_date(date)
     if not isinstance(date, datetime.date):
         raise TypeError(f"unsupported type {type(date)}, expected datetime.date")
-    min_year = min(holidays.keys()).year
-    max_year = max(holidays.keys()).year
-    if not (min_year <= date.year <= max_year):
+    if not (_HOLIDAY_MIN_YEAR <= date.year <= _HOLIDAY_MAX_YEAR):
         raise NotImplementedError(
-            f"no available data for year {date.year}, only year between [{min_year}, {max_year}] supported"
+            f"no available data for year {date.year}, only year between "
+            f"[{_HOLIDAY_MIN_YEAR}, {_HOLIDAY_MAX_YEAR}] supported"
         )
     return date
 
@@ -1108,20 +1111,12 @@ def get_last_trading_day(
     Raises:
         NotImplementedError: 年份超出支持范围
     """
-    if date is None:
-        date = datetime.date.today()
-    date = cast(datetime.date, _wrap_date(date))
-    # 向前回溯直到找到交易日（最多回溯 30 天）
+    day = _validate_date(datetime.date.today() if date is None else date)
+    # 保留已覆盖日期上的 ZHB 补充；遇到边界不得把普通工作日猜成交易日。
     for _ in range(30):
-        try:
-            if is_workday(date):
-                return date
-        except NotImplementedError:
-            # 跨年度时年份超出范围，回退到 weekday 判断
-            weekday = date.weekday()
-            if weekday <= 4:
-                return date
-        date -= datetime.timedelta(days=1)
+        if is_workday(day):
+            return day
+        day -= datetime.timedelta(days=1)
     # 极端情况：30 天内无交易日（不应该发生）
     raise NotImplementedError("no trading day found in the last 30 days")
 
@@ -1162,7 +1157,9 @@ def data_years() -> tuple:
     return min(d.year for d in all_dates), max(d.year for d in all_dates)
 
 
-def _cli_update(backup: bool = False, dry_run: bool = False) -> None:
+def _cli_update(
+    backup: bool = False, dry_run: bool = False, through_year: Optional[int] = None
+) -> None:
     """调用 scripts/update_calendar.py 更新日历数据。"""
     import subprocess
     import sys
@@ -1176,6 +1173,8 @@ def _cli_update(backup: bool = False, dry_run: bool = False) -> None:
         sys.exit(1)
 
     cmd = [sys.executable, script_path]
+    if through_year is not None:
+        cmd.extend(("--through-year", str(through_year)))
     if backup:
         cmd.append("--backup")
     if dry_run:
@@ -1195,6 +1194,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--dry-run", action="store_true", help="仅预览更新内容，不写入文件（配合 --update 使用）"
     )
+    parser.add_argument("--through-year", type=int, help="核对交易所正式休市公告后追加至指定年份")
     args = parser.parse_args()
 
     if args.check:
@@ -1203,6 +1203,6 @@ if __name__ == "__main__":
         print(f"节假日条目数: {len(holidays)}")
         print(f"调休工作日条目数: {len(workdays)}")
     elif args.update:
-        _cli_update(backup=args.backup, dry_run=args.dry_run)
+        _cli_update(backup=args.backup, dry_run=args.dry_run, through_year=args.through_year)
     else:
         parser.print_help()

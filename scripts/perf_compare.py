@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""scripts/perf_compare.py — V13.2 性能对比脚本
+"""scripts/perf_compare.py — V13.2 历史微基准（不代表当前报告性能）
 
 对比 V13.x dataclass 路径 vs V12.x dict 路径：
   - 内存分配：dataclass(slots=True) vs 普通 dict
   - 字段访问速度：attr vs []
   - 序列化开销：dataclass asdict vs dict 直接
 
-不需要网络，可在本地直接运行。
+不需要网络，可在本地直接运行。内存仅计容器及非 slots 实例的属性字典，不计引用对象或进程内存。
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def make_dc(n: int, use_slots: bool = True):
 
 def test_memory():
     print("=" * 70)
-    print("Test 1: Memory (5000 records, sys.getsizeof)")
+    print("Test 1: Shallow container memory (5000 records; excludes referenced values)")
     print("=" * 70)
     dicts = make_dict(5000)
     dcs = make_dc(5000, use_slots=True)
@@ -68,7 +68,7 @@ def test_memory():
 
     s_dict = sum(sys.getsizeof(d) for d in dicts)
     s_dc = sum(sys.getsizeof(d) for d in dcs)
-    s_dc_no_slots = sum(sys.getsizeof(d) for d in dcs_no_slots)
+    s_dc_no_slots = sum(sys.getsizeof(d) + sys.getsizeof(vars(d)) for d in dcs_no_slots)
 
     print(f"  Plain dict             total={s_dict:>10,} bytes  ({s_dict/5000:.0f} B/obj)")
     print(f"  dataclass (slots=True) total={s_dc:>10,} bytes  ({s_dc/5000:.0f} B/obj)")
@@ -78,7 +78,7 @@ def test_memory():
 
     if s_dict > 0:
         saved = (1 - s_dc / s_dict) * 100
-        print(f"\n  ==> slots=True saved {saved:.1f}% memory vs plain dict")
+        print(f"\n  ==> slots=True used {saved:.1f}% less shallow container memory than plain dict")
 
 
 # ────────────────────────────────────────────────────────

@@ -23,6 +23,8 @@
 | 方法与证据写回 | [CRACKING_METHODOLOGY.md](field_verification/CRACKING_METHODOLOGY.md)、[ADJUDICATION_WORKFLOW.md](field_verification/ADJUDICATION_WORKFLOW.md) |
 | 公开网页核验 | [PUBLIC_WEB_VERIFICATION.md](field_verification/PUBLIC_WEB_VERIFICATION.md) |
 
+大文件保留、历史字节校验与未跟踪参考包的引用规则见[证据存储清单](EVIDENCE_STORAGE.md)。
+
 ## 历史与样本
 
 - [field_verification/](field_verification/README.md)：保留期内采集、研究与裁决证据的入口。

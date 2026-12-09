@@ -89,6 +89,28 @@ def test_dry_run_does_not_probe_network(monkeypatch, capsys):
     assert "未探测" in output
 
 
+@pytest.mark.parametrize("date_args", [[], ["--date", "20261209"]])
+def test_dry_run_entrypoint_passes_date_gates_without_zhb(monkeypatch, capsys, date_args):
+    import core.zhb_client as zhb_client
+
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 9, 16, tzinfo=tz)
+
+    def reject_request(*_args, **_kwargs):
+        pytest.fail("dry-run date validation must not refresh ZHB")
+
+    monkeypatch.setattr(capture_probe, "datetime", FixedDateTime)
+    monkeypatch.setattr(zhb_client, "get_zhb", reject_request)
+    monkeypatch.setattr(capture_probe, "load_pool", lambda: [])
+    monkeypatch.setattr(sys, "argv", ["capture_field_probe.py", "--dry-run", *date_args])
+
+    capture_probe.main()
+
+    assert "网络请求=0" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("option", ["--refresh-pool", "--refresh-pool-only"])
 def test_dry_run_rejects_pool_refresh_before_network_or_write(monkeypatch, option):
     monkeypatch.setattr(sys, "argv", ["capture_field_probe.py", "--dry-run", option])
@@ -315,38 +337,6 @@ def test_push2ex_incomplete_limit_up_snapshot_is_recorded_as_failed(monkeypatch)
     assert unit["status"] == "failed"
     assert unit["request_parameters"]["declared_total"] == 417
     assert unit["request_parameters"]["returned_total"] == 100
-
-
-def test_failed_snapshot_cleanup_aborts_refresh(monkeypatch):
-    raw_path = "docs/field_verification/20261020/raw_push2.json"
-
-    def fail_remove(path):
-        raise PermissionError(f"locked: {path}")
-
-    monkeypatch.setattr(capture_probe.os, "remove", fail_remove)
-
-    with pytest.raises(OSError, match="aborting snapshot refresh"):
-        capture_probe._clear_existing_raw_files([raw_path], {raw_path})
-
-
-def test_snapshot_cleanup_ignores_file_already_removed(monkeypatch):
-    raw_path = "docs/field_verification/20261020/raw_push2.json"
-
-    def missing_file(_path):
-        raise FileNotFoundError(raw_path)
-
-    monkeypatch.setattr(capture_probe.os, "remove", missing_file)
-    capture_probe._clear_existing_raw_files([raw_path], {raw_path})
-
-
-def test_unusable_meta_cleanup_failure_aborts_refresh(monkeypatch):
-    def fail_remove(path):
-        raise PermissionError(f"locked: {path}")
-
-    monkeypatch.setattr(capture_probe.os, "remove", fail_remove)
-
-    with pytest.raises(OSError, match="aborting snapshot refresh"):
-        capture_probe._remove_unusable_meta("meta.json", ValueError("invalid metadata"))
 
 
 def test_market_sources_queries_latest_dragon_tiger_snapshot(monkeypatch):
@@ -1309,13 +1299,13 @@ def test_last_completed_trading_day_respects_close_and_exchange_holidays(monkeyp
         value = datetime(2026, 9, 28, 14, 59)
 
         @classmethod
-        def now(cls):
+        def now(cls, tz=None):
             return cls.value
 
     monkeypatch.setattr(capture_probe, "datetime", FixedDateTime)
     known_trading_days = {date(2026, 9, 24), date(2026, 9, 28), date(2026, 10, 9)}
     monkeypatch.setattr(
-        "stock_common.stock_calendar.is_workday_with_zhb_supplement",
+        "stock_common.stock_calendar.is_trading_day",
         lambda value: value in known_trading_days,
     )
     FixedDateTime.value = datetime(2026, 9, 28, 8, 59)
@@ -1722,7 +1712,7 @@ def test_eltdx_exposes_preopen_shortline_as_deferred(monkeypatch):
 
     class FixedDateTime:
         @classmethod
-        def now(cls):
+        def now(cls, tz=None):
             return datetime(2026, 9, 30, 8, 50)
 
     monkeypatch.setattr(capture_probe, "datetime", FixedDateTime)
@@ -3294,3 +3284,93 @@ def test_tdx_capture_quote_normalization_handles_nullable_wire_values():
         "change_pct": 1.0,
         "change_amt": 1.0,
     }
+
+
+@pytest.mark.parametrize(
+    ("payload", "expected_rejection"),
+    [
+        ({"stocks": {"600000": {"__error__": "adapter failure"}}}, True),
+        ({"stocks": {"600000": {"data": {}}}}, True),
+        ({"stocks": {"600000": {"data": {"f1": "stale"}}}, "as_of_date": "20261207"}, True),
+        ({"stocks": {"600000": {"data": {"f1": "bad date"}}}, "as_of_date": "INVALID"}, True),
+        ({"stocks": {"600000": {"data": {"f1": "missing date"}}}}, True),
+        (
+            {
+                "stocks": {"600000": {"data": {"f2": "different coverage"}}},
+                "as_of_date": "20261208",
+            },
+            True,
+        ),
+        ({"stocks": {"600000": {"data": {"f1": "new"}}}, "as_of_date": "20261208"}, False),
+    ],
+)
+def test_overwrite_preserves_better_raw_and_provenance(
+    tmp_path, monkeypatch, payload, expected_rejection
+):
+    out_dir = tmp_path / "20261208"
+    out_dir.mkdir()
+    raw = out_dir / "raw_push2.json"
+    meta = out_dir / "meta.json"
+    unrelated = out_dir / "raw_sina.json"
+    prior_data = '{"stocks":{"600000":{"data":{"f1":"old"}}},"as_of_date":"20261208"}'
+    raw.write_text(prior_data, encoding="utf-8")
+    unrelated.write_text('{"value":123}', encoding="utf-8")
+    previous = {
+        "status": "ok",
+        "ok": True,
+        "as_of_date": "20261208",
+        "source_capture_started_at": "2026-12-08 16:00:00",
+        "data_market_phase": "closed",
+    }
+    meta.write_text(
+        json.dumps(
+            {
+                "data_date": "20261208",
+                "sources": {"push2": previous, "sina": {"status": "ok", "ok": True}},
+                "source_as_of_dates": {"push2": "20261208"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(capture_probe, "OUT_BASE", str(tmp_path))
+    monkeypatch.setattr(capture_probe, "_refresh_field_evidence_coverage", lambda *_args: None)
+    monkeypatch.setattr(capture_probe, "load_pool", lambda: [{"code": "600000"}])
+    monkeypatch.setattr(capture_probe, "_source_required_paths", lambda *_args: None)
+    monkeypatch.setattr(
+        capture_probe, "_beijing_now", lambda: datetime.fromisoformat("2026-12-09T07:02:00+08:00")
+    )
+
+    def collect(_pool):
+        assert raw.read_text(encoding="utf-8") == prior_data
+        assert json.loads(meta.read_text(encoding="utf-8"))["sources"]["push2"] == previous
+        return payload
+
+    monkeypatch.setattr(capture_probe, "build_collectors", lambda: {"push2": collect})
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["capture_field_probe.py", "--date", "20261208", "--only", "push2", "--overwrite"],
+    )
+    validation = ModuleType("axdata_daily_validation")
+    validation.run_axdata_daily_validation = lambda **_kwargs: {"status": "not_eligible"}
+    monkeypatch.setitem(sys.modules, "axdata_daily_validation", validation)
+
+    capture_probe.main()
+
+    assert unrelated.read_text(encoding="utf-8") == '{"value":123}'
+    after = json.loads(meta.read_text(encoding="utf-8"))
+    assert after["run_datetime"] == "2026-12-09 07:02:00"
+    result = after["sources"]["push2"]
+    if expected_rejection:
+        assert raw.read_text(encoding="utf-8") == prior_data
+        assert result["status"] == "ok"
+        assert result["source_capture_started_at"] == previous["source_capture_started_at"]
+        assert result["last_attempt"]["previous_snapshot_preserved"] is True
+        assert after["run"]["abnormal"] == ["push2"]
+    else:
+        assert (
+            json.loads(raw.read_text(encoding="utf-8"))["stocks"]["600000"]["data"]["f1"] == "new"
+        )
+        assert result["source_capture_started_at"] == "2026-12-09 07:02:00"
+        assert "last_attempt" not in result
+        assert after["run"]["abnormal"] == []

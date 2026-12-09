@@ -2,19 +2,22 @@
 """update_calendar.py - 从 chinese-calendar 库提取数据，更新 stock_calendar.py
 
 用法：
-    python scripts/update_calendar.py              # 更新到库支持的最新年份
-    python scripts/update_calendar.py --backup     # 更新前自动备份旧文件
+    python scripts/update_calendar.py --through-year YEAR  # 人工核对交易所公告后扩展
+    python scripts/update_calendar.py --through-year YEAR --backup
     python scripts/update_calendar.py --check      # 仅检查库数据年份范围
-    python scripts/update_calendar.py --dry-run    # 预览生成内容，不写入
+    python scripts/update_calendar.py --through-year YEAR --dry-run
 
 原理：
-    从已安装的 chinese_calendar 库读取 holidays / in_lieu_days，
-    按原有格式重新生成 stock_common/stock_calendar.py。
+    从已安装的 chinese_calendar 库读取 holidays / workdays，
+    只追加已核对年份，不重写 stock_common/stock_calendar.py 中已有日期。
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
+import difflib
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -33,7 +36,7 @@ def _get_lib_data() -> tuple[dict, dict, int, int]:
     """从 chinese_calendar 库获取数据。
 
     Returns:
-        (holidays_dict, in_lieu_days_dict, min_year, max_year)
+        (holidays_dict, workdays_dict, min_year, max_year)
     """
     try:
         import chinese_calendar
@@ -43,13 +46,13 @@ def _get_lib_data() -> tuple[dict, dict, int, int]:
         sys.exit(1)
 
     holidays = dict(chinese_calendar.constants.holidays)
-    in_lieu_days = dict(chinese_calendar.constants.in_lieu_days)
+    workdays = dict(chinese_calendar.constants.workdays)
 
-    all_dates = list(holidays.keys()) + list(in_lieu_days.keys())
+    all_dates = list(holidays.keys()) + list(workdays.keys())
     min_year = min(d.year for d in all_dates)
     max_year = max(d.year for d in all_dates)
 
-    return holidays, in_lieu_days, min_year, max_year
+    return holidays, workdays, min_year, max_year
 
 
 _HOLIDAY_ENUM_MAP = {
@@ -65,7 +68,10 @@ _HOLIDAY_ENUM_MAP = {
 
 def _holiday_enum(holiday_name: str) -> str:
     name = str(holiday_name)
-    return _HOLIDAY_ENUM_MAP.get(name, "new_years_day")
+    try:
+        return _HOLIDAY_ENUM_MAP[name]
+    except KeyError as exc:
+        raise ValueError(f"unrecognized holiday label: {name!r}") from exc
 
 
 def _dict_lines(data: dict, indent: str = "    ") -> list[str]:
@@ -76,28 +82,83 @@ def _dict_lines(data: dict, indent: str = "    ") -> list[str]:
     return lines
 
 
-def _replace_date_dict(content: str, name: str, data: dict) -> str:
-    """Replace one top-level date dictionary while preserving surrounding calendar logic."""
-    token = f"{name} = {{"
-    if content.count(token) != 1:
-        raise ValueError(f"expected exactly one {name} dictionary in stock_calendar.py")
-    start = content.index(token)
-    line_start = content.rfind("\n", 0, start) + 1
-    close = content.find("\n}", start)
-    if close < 0:
-        raise ValueError(f"could not find the end of {name} dictionary")
-    end = close + 2
-    entries = "\n".join(_dict_lines(data))
-    replacement = f"{name} = {{\n{entries}\n}}"
-    return content[:line_start] + replacement + content[end:]
+def _read_date_table(content: str, name: str) -> tuple[ast.Dict, set[int]]:
+    assignments = [
+        node.value
+        for node in ast.parse(content).body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == name for target in node.targets)
+    ]
+    if len(assignments) != 1 or not isinstance(assignments[0], ast.Dict):
+        raise ValueError(f"expected one top-level {name} dictionary in stock_calendar.py")
+    table = assignments[0]
+    years = set()
+    for key in table.keys:
+        if not (
+            isinstance(key, ast.Call)
+            and isinstance(key.func, ast.Attribute)
+            and isinstance(key.func.value, ast.Name)
+            and key.func.value.id == "datetime"
+            and key.func.attr == "date"
+            and len(key.args) == 3
+            and not key.keywords
+            and all(isinstance(arg, ast.Constant) and type(arg.value) is int for arg in key.args)
+        ):
+            raise ValueError(f"unexpected key in {name} dictionary")
+        # The check above insists on project-standard datetime.date(year, month, day).
+        year = ast.literal_eval(key.args[0])
+        years.add(year)
+    return table, years
 
 
-def update_calendar_data(content: str, holidays: dict, workdays: dict) -> str:
-    """Patch only the generated date tables, keeping project-specific functions intact."""
+def _append_date_table(content: str, name: str, data: dict) -> str:
+    if not data:
+        return content
+    table, _ = _read_date_table(content, name)
+    if table.end_lineno is None:
+        raise ValueError(f"could not locate end of {name} dictionary")
+    lines = content.splitlines(keepends=True)
+    end = table.end_lineno - 1
+    if lines[end].strip() != "}":
+        raise ValueError(f"{name} dictionary closing brace must be on a separate line")
+    if table.keys and not lines[end - 1].rstrip().endswith(","):
+        raise ValueError(f"last entry in {name} dictionary must have a trailing comma")
+    lines[end:end] = [line + "\n" for line in _dict_lines(data)]
+    return "".join(lines)
+
+
+def update_calendar_data(content: str, holidays: dict, workdays: dict, through_year: int) -> str:
+    """Append verified years; leave all existing labels, dates and calendar logic unchanged."""
     if "def is_trading_day(" not in content:
         raise ValueError("stock_calendar.py lacks the A-share trading-day implementation")
-    updated = _replace_date_dict(content, "holidays", holidays)
-    return _replace_date_dict(updated, "workdays", workdays)
+    _, established_years = _read_date_table(content, "holidays")
+    _, workday_years = _read_date_table(content, "workdays")
+    if not established_years or workday_years - established_years:
+        raise ValueError("existing calendar tables disagree on supported years")
+    existing_max = max(established_years)
+    if through_year == existing_max:
+        return content
+    if through_year < existing_max:
+        raise ValueError("refusing to reduce existing calendar coverage")
+    if through_year > max((day.year for day in holidays), default=0):
+        raise ValueError("chinese-calendar data is missing one or more requested years")
+    years = set(range(existing_max + 1, through_year + 1))
+    new_holidays = {day: label for day, label in holidays.items() if day.year in years}
+    new_workdays = {day: label for day, label in workdays.items() if day.year in years}
+    if {day.year for day in new_holidays} != years:
+        raise ValueError("chinese-calendar data is missing one or more requested years")
+    if new_holidays.keys() & new_workdays.keys():
+        raise ValueError("a new calendar date is listed as both holiday and workday")
+    updated = _append_date_table(content, "holidays", new_holidays)
+    updated = _append_date_table(updated, "workdays", new_workdays)
+    updated, replaced = re.subn(
+        r"(?m)^(# 基于 chinese-calendar 库的数据，数据范围 )\d{4}-\d{4}$",
+        lambda match: f"{match[1]}{min(established_years)}-{through_year}",
+        updated,
+    )
+    if replaced != 1:
+        raise ValueError("expected one calendar data range header")
+    return updated
 
 
 def generate_calendar_file(holidays: dict, workdays: dict, min_year: int, max_year: int) -> str:
@@ -316,6 +377,11 @@ def main():
     parser.add_argument("--check", action="store_true", help="仅检查 chinese-calendar 库的年份范围")
     parser.add_argument("--backup", action="store_true", help="更新前自动备份旧文件")
     parser.add_argument("--dry-run", action="store_true", help="仅预览生成内容，不写入文件")
+    parser.add_argument(
+        "--through-year",
+        type=int,
+        help="仅追加至此年份；指定前须核对交易所正式休市公告",
+    )
     args = parser.parse_args()
 
     holidays, workdays, min_year, max_year = _get_lib_data()
@@ -327,33 +393,37 @@ def main():
         return
 
     target = Path(__file__).parent.parent / "stock_common" / "stock_calendar.py"
-    current = target.read_text(encoding="utf-8") if target.exists() else None
+    if not target.is_file():
+        parser.error("缺少现有 stock_calendar.py；请恢复受版本控制的文件，不从简化模板重建")
+    current = target.read_text(encoding="utf-8")
+    if args.through_year is None:
+        parser.error("请先核对交易所正式休市公告，再明确指定 --through-year YEAR")
+    try:
+        content = update_calendar_data(current, holidays, workdays, args.through_year)
+    except ValueError as exc:
+        parser.error(str(exc))
 
+    if content == current:
+        print("现有日历已覆盖指定范围，无需更新。")
+        return
     if args.dry_run:
-        content = (
-            update_calendar_data(current, holidays, workdays)
-            if current is not None
-            else generate_calendar_file(holidays, workdays, min_year, max_year)
+        sys.stdout.writelines(
+            difflib.unified_diff(
+                current.splitlines(keepends=True),
+                content.splitlines(keepends=True),
+                fromfile=str(target),
+                tofile=f"{target} (proposed)",
+            )
         )
-        sys.stdout.write(content[:3000])
-        print(f"\n... (共 {len(content)} 字符)")
         return
 
-    if args.backup and target.exists():
+    if args.backup:
         backup_path = target.with_suffix(".py.bak")
         shutil.copy2(target, backup_path)
         print(f"已备份旧文件: {backup_path}")
 
-    content = (
-        update_calendar_data(current, holidays, workdays)
-        if current is not None
-        else generate_calendar_file(holidays, workdays, min_year, max_year)
-    )
     target.write_text(content, encoding="utf-8")
-    print(f"已更新: {target}")
-    print(f"数据范围: {min_year}-{max_year}")
-    print(f"节假日条目: {len(holidays)}")
-    print(f"调休工作日条目: {len(workdays)}")
+    print(f"已更新: {target}，新增至 {args.through_year} 年")
 
 
 if __name__ == "__main__":

@@ -89,3 +89,75 @@ def test_pre_retention_folder_cannot_be_listed_or_materialized(
         store.raw_capture_sources(old_folder)
     with pytest.raises(FileNotFoundError, match="before retention floor 20261015"):
         store.materialize_capture_folder(old_folder)
+
+
+def test_cold_archive_directory_index_is_reused_and_invalidated(capture_roots) -> None:
+    _, field_root = capture_roots
+    folders = [field_root / day for day in ("20261015", "20261016")]
+    for folder in folders:
+        folder.mkdir()
+    store.ARCHIVE_PATH.parent.mkdir()
+
+    def write_archive(path, source):
+        with zipfile.ZipFile(path, "w") as archive:
+            for folder in folders:
+                archive.writestr(f"docs/field_verification/{folder.name}/raw_{source}.json", "{}")
+
+    write_archive(store.ARCHIVE_PATH, "push2")
+    store._archive_index.cache_clear()
+    assert store.raw_capture_sources(folders[0]) == {"push2"}
+    assert store.raw_capture_sources(folders[1]) == {"push2"}
+    assert store._archive_index.cache_info().misses == 1
+
+    replacement = store.ARCHIVE_PATH.with_name("updated.zip")
+    write_archive(replacement, "datacenter")
+    replacement.replace(store.ARCHIVE_PATH)
+    assert store.raw_capture_sources(folders[0]) == {"datacenter"}
+    assert store._archive_index.cache_info().misses == 2
+    assert store.materialize_capture_folder(folders[1]) == 1
+    assert (folders[1] / "raw_datacenter.json").read_text(encoding="utf-8") == "{}"
+
+
+def test_interrupted_publication_blocks_metadata_and_raw_reads(capture_roots) -> None:
+    _, field_root = capture_roots
+    folder = field_root / "20261015"
+    folder.mkdir()
+    raw = folder / "raw_push2.json"
+    raw.write_text("{}", encoding="utf-8")
+    (folder / store.CAPTURE_PUBLICATION_MARKER).write_text("{}", encoding="utf-8")
+
+    with pytest.raises(OSError, match="incomplete capture publication"):
+        store.raw_capture_sources(folder)
+    with pytest.raises(OSError, match="incomplete capture publication"):
+        store.read_capture_json(raw)
+
+
+def test_publication_rolls_back_raw_and_leaves_old_meta_on_replace_failure(
+    capture_roots, monkeypatch
+) -> None:
+    from scripts import capture_archive
+
+    _, field_root = capture_roots
+    folder = field_root / "20261015"
+    folder.mkdir()
+    raw = folder / "raw_push2.json"
+    meta = folder / "meta.json"
+    raw.write_text('{"old": true}', encoding="utf-8")
+    meta.write_text('{"old": true}', encoding="utf-8")
+    replace = capture_archive.os.replace
+
+    def reject_meta(source, target):
+        if Path(target) == meta and Path(source).name == "meta.json.next":
+            raise OSError("metadata replace failed")
+        replace(source, target)
+
+    monkeypatch.setattr(capture_archive.os, "replace", reject_meta)
+    with pytest.raises(OSError, match="metadata replace failed"):
+        capture_archive.publish_capture_snapshots(
+            folder, {"raw_push2.json": {"new": True}, "raw_sina.json": {"new": True}}, {"new": True}
+        )
+
+    assert raw.read_text(encoding="utf-8") == '{"old": true}'
+    assert meta.read_text(encoding="utf-8") == '{"old": true}'
+    assert not (folder / "raw_sina.json").exists()
+    assert not (folder / store.CAPTURE_PUBLICATION_MARKER).exists()

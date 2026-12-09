@@ -530,3 +530,132 @@ def test_cached_evicts_invalid_entry_without_deleting_prefix_sibling(tmp_path, m
     assert calls == ["600519"]
     assert sc.get_cache("validator_test", "fetch", "600519") == result
     assert sc.get_cache("validator_test", "fetch", "6005191") == {"valid": "sibling"}
+
+
+@pytest.mark.parametrize(
+    ("third", "expected"),
+    [
+        ("new", {"label": "new"}),
+        ("old", None),
+    ],
+)
+def test_cross_verify_compares_consecutive_cache_observations(
+    tmp_path, monkeypatch, third, expected
+):
+    import core.stock_cache as sc
+
+    monkeypatch.setattr(sc, "_CACHE_DB", str(tmp_path / "cross_verify.db"))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    category, function = "verify_consecutive_test", "lookup"
+    sc.set_cache(category, function, {"label": "old"}, 1000, cross_verify=True)
+    sc.set_cache(category, function, {"label": "new"}, 1000, cross_verify=True)
+    assert sc.get_cache(category, function, cross_verify=True) is None
+
+    sc.set_cache(category, function, {"label": third}, 1000, cross_verify=True)
+    assert sc.get_cache(category, function, cross_verify=True) == expected
+    sc._l1_clear()
+    assert sc.get_cache(category, function, cross_verify=True) == expected
+
+
+def test_cache_l1_promotion_keeps_absolute_sqlite_expiry(tmp_path, monkeypatch):
+    import core.stock_cache as sc
+
+    monkeypatch.setattr(sc, "_CACHE_DB", str(tmp_path / "absolute_expiry.db"))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    now = [1000.0]
+    monkeypatch.setattr(time, "time", lambda: now[0])
+    category, function = "absolute_expiry_test", "lookup"
+    expected = {"label": "fresh until 1010"}
+    sc.set_cache(category, function, expected, 10)
+    sc._l1_clear()
+    real_loads = json.loads
+
+    def delayed_loads(*args, **kwargs):
+        now[0] = 1009.0
+        return real_loads(*args, **kwargs)
+
+    monkeypatch.setattr(json, "loads", delayed_loads)
+    assert sc.get_cache(category, function) == expected
+    monkeypatch.setattr(json, "loads", real_loads)
+    now[0] = 1011.0
+    assert sc.get_cache(category, function) is None
+
+
+@pytest.mark.parametrize("mutation", ["replace", "invalidate"])
+def test_slow_sqlite_decode_does_not_promote_a_superseded_snapshot(tmp_path, monkeypatch, mutation):
+    import core.stock_cache as sc
+
+    monkeypatch.setattr(sc, "_CACHE_DB", str(tmp_path / "promotion.db"))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    category, function = "promotion_race_test", "lookup"
+    old = {"label": "old"}
+    new = {"label": "new"}
+    sc.set_cache(category, function, old, 1000)
+    sc._l1_clear()
+    decoder_started = threading.Event()
+    allow_decoder = threading.Event()
+    real_loads = json.loads
+
+    def delayed_loads(payload, *args, **kwargs):
+        if threading.current_thread() is not threading.main_thread() and '"old"' in payload:
+            decoder_started.set()
+            assert allow_decoder.wait(timeout=10)
+        return real_loads(payload, *args, **kwargs)
+
+    monkeypatch.setattr(json, "loads", delayed_loads)
+    with ThreadPoolExecutor(1) as pool:
+        in_flight = pool.submit(sc.get_cache, category, function)
+        try:
+            assert decoder_started.wait(timeout=10)
+            if mutation == "replace":
+                sc.set_cache(category, function, new, 1000)
+            else:
+                assert sc.invalidate_category(category) == 1
+        finally:
+            allow_decoder.set()
+        # The earlier read began before the mutation and may return its snapshot.
+        assert in_flight.result(timeout=10) == old
+    assert sc.get_cache(category, function) == (new if mutation == "replace" else None)
+
+
+def test_scoped_invalidation_keeps_unrelated_l1_and_treats_glob_as_literal(tmp_path, monkeypatch):
+    import core.stock_cache as sc
+
+    monkeypatch.setattr(sc, "_CACHE_DB", str(tmp_path / "scope.db"))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    scoped = "scope[*?]"
+    sibling = "scope-any-other"
+    sc.set_cache(scoped, "fetch", {"label": "remove me"}, 3600, "first")
+    sc.set_cache(scoped, "fetch", {"label": "keep me"}, 3600, "second")
+    sc.set_cache(sibling, "fetch", {"label": "keep sibling"}, 3600, "first")
+
+    assert sc.invalidate_category(scoped, "first") == 1
+    assert sc.get_cache(scoped, "fetch", "first") is None
+    second = sc._build_key(scoped, "fetch", "second")
+    other = sc._build_key(sibling, "fetch", "first")
+    assert sc._l1_get(second) == {"label": "keep me"}
+    assert sc._l1_get(other) == {"label": "keep sibling"}
+    assert sc.invalidate_prefix(scoped + ":fetch:") == 1
+    assert sc._l1_get(second) is None
+    assert sc._l1_get(other) == {"label": "keep sibling"}
+
+
+def test_clear_expired_retains_fresh_l1(tmp_path, monkeypatch):
+    import core.stock_cache as sc
+
+    monkeypatch.setattr(sc, "_CACHE_DB", str(tmp_path / "expiry.db"))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    now = [1000.0]
+    monkeypatch.setattr(time, "time", lambda: now[0])
+    sc.set_cache("scope_expiry", "lookup", {"label": "old"}, 10, "old")
+    sc.set_cache("scope_expiry", "lookup", {"label": "fresh"}, 100, "fresh")
+    now[0] = 1010.0
+
+    assert sc.clear_expired() == 1
+    assert sc._l1_get(sc._build_key("scope_expiry", "lookup", "fresh")) == {"label": "fresh"}
+    assert sc.get_cache("scope_expiry", "lookup", "old") is None

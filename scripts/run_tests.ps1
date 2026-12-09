@@ -1,10 +1,10 @@
-﻿# ============================================================================
+# ============================================================================
 # run_tests.ps1 - 测试统一入口（shell 层强制走 .ps1 中转，禁止直接 pytest）
 # ============================================================================
 # 目的: 解决 shell 转义 + 路径（-LiteralPath）+ 退出码透传，避免 pytest 直连
 #
 # 用法 (PowerShell):
-#   .\scripts\run_tests.ps1                                                  # 全部（跳过 real_network）
+#   .\scripts\run_tests.ps1                                                  # 全量离线（排除 real_network）
 #   .\scripts\run_tests.ps1 -Mode module -Path tests/test_cache.py           # 单文件
 #   .\scripts\run_tests.ps1 -Mode real                                       # 仅 real_network
 #   .\scripts\run_tests.ps1 -Mode skip_real                                  # 全部但跳过 real_network
@@ -48,29 +48,30 @@ if (-not (Test-Path -LiteralPath (Join-Path $PROJECT_ROOT 'pyproject.toml'))) {
 # 装配 pytest 参数（对应 pyproject.toml [tool.pytest.ini_options]）
 # ────────────────────────────────────────────────────────────────────────────
 $pytestArgs = @('-m', 'pytest')
-$enableRealNetwork = $false
+$enableRealNetwork = $Mode -eq 'real'
+$networkMarker = if ($enableRealNetwork) { 'real_network' } else { 'not real_network' }
 
 switch ($Mode) {
     'all' {
-        $pytestArgs += @('tests/', '-m', 'not real_network')
+        $pytestArgs += 'tests/'
     }
     'module' {
         if ([string]::IsNullOrWhiteSpace($Path)) {
             Write-Host "[ERROR] -Mode module 需要 -Path <测试文件>" -ForegroundColor Red
             exit 1
         }
-        if (-not (Test-Path -LiteralPath $Path)) {
+        $Path = [IO.Path]::GetFullPath($Path, $PROJECT_ROOT)
+        if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
             Write-Host "[ERROR] 测试文件不存在: $Path" -ForegroundColor Red
             exit 1
         }
         $pytestArgs += $Path
     }
     'real' {
-        $pytestArgs += @('tests/', '-m', 'real_network')
-        $enableRealNetwork = $true
+        $pytestArgs += 'tests/'
     }
     'skip_real' {
-        $pytestArgs += @('tests/', '-m', 'not real_network')
+        $pytestArgs += 'tests/'
     }
     'expression' {
         if ([string]::IsNullOrWhiteSpace($Expression)) {
@@ -83,27 +84,35 @@ switch ($Mode) {
 
 # 透传额外 pytest 参数
 if ($ExtraArgs -and $ExtraArgs.Count -gt 0) {
+    if ($ExtraArgs | Where-Object { $_ -cmatch '^-m' -or $_ -ceq '--' }) {
+        Write-Host "[ERROR] 使用 -Mode 选择联网范围；-ExtraArgs 不接受 -m 或 --。" -ForegroundColor Red
+        exit 1
+    }
     $pytestArgs += $ExtraArgs
 }
+$pytestArgs += @('-m', $networkMarker)
 
 # ────────────────────────────────────────────────────────────────────────────
 # 执行（强制走系统 Python 3.12，透传退出码）
 # ────────────────────────────────────────────────────────────────────────────
 Write-Host "▶ pytest args: $($pytestArgs -join ' ')" -ForegroundColor Cyan
 Push-Location -LiteralPath $PROJECT_ROOT
-$previousRealNetwork = [Environment]::GetEnvironmentVariable('REAL_NETWORK', 'Process')
+$networkFlags = @('REAL_NETWORK', 'CI_RUN_REAL_NETWORK')
+$previousNetworkFlags = @{}
+foreach ($flag in $networkFlags) {
+    $previousNetworkFlags[$flag] = [Environment]::GetEnvironmentVariable($flag, 'Process')
+}
 try {
-    if ($enableRealNetwork) {
-        $env:REAL_NETWORK = '1'
+    foreach ($flag in $networkFlags) {
+        $value = if ($enableRealNetwork -and $flag -eq 'REAL_NETWORK') { '1' } else { '0' }
+        [Environment]::SetEnvironmentVariable($flag, $value, 'Process')
     }
     & $RUNNER @pytestArgs
     $code = $LASTEXITCODE
 }
 finally {
-    if ($null -eq $previousRealNetwork) {
-        Remove-Item Env:\REAL_NETWORK -ErrorAction SilentlyContinue
-    } else {
-        $env:REAL_NETWORK = $previousRealNetwork
+    foreach ($flag in $networkFlags) {
+        [Environment]::SetEnvironmentVariable($flag, $previousNetworkFlags[$flag], 'Process')
     }
     Pop-Location
 }

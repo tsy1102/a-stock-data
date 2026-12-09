@@ -35,7 +35,7 @@ _TYPE_RE = re.compile(
 
 
 def _get_stock_name_map():
-    """ZHB 全市场 代码→名称(本地,零网络); 缺失时用 code 兜底。"""
+    """ZHB 全市场代码→名称；实际上传时才允许刷新本地过期数据。"""
     try:
         from core.zhb_client import get_zhb
 
@@ -99,27 +99,36 @@ def main():
     args = ap.parse_args()
 
     reports_dir = args.dir
-    files = sorted(f for f in os.listdir(reports_dir) if f.endswith((".md", ".txt")))
+    try:
+        with os.scandir(reports_dir) as entries:
+            files = sorted(
+                entry.name
+                for entry in entries
+                if entry.name.endswith((".md", ".txt")) and entry.is_file()
+            )
+    except OSError as exc:
+        ap.error(f"无法读取报告目录 {reports_dir}: {exc}")
     if not files:
         print(f"reports 目录无文件: {reports_dir}")
         return
 
-    # 解析目标文件夹
-    from core.gd_uploader import (
-        _make_stock_folder_name,
-        init_gd,
-        upload_report_to_drive,
-        retry_get_folder_interactive,
+    # 预览只展示本地文件与分类；不访问 ZHB 或 Drive 来解析远端目录。
+    name_map = (
+        {}
+        if args.dry_run or not any(_STOCK_RE.match(fn) for fn in files)
+        else _get_stock_name_map()
     )
-
-    name_map = _get_stock_name_map()
     targets = {}  # folder_name -> [本地文件名...]
     for fn in files:
         m = _STOCK_RE.match(fn)
         if m:
             code = m.group(1)
-            fname = name_map.get(code, "") or ""
-            folder = _make_stock_folder_name(code, fname)
+            if args.dry_run:
+                folder = code
+            else:
+                from core.gd_uploader import _make_stock_folder_name
+
+                folder = _make_stock_folder_name(code, name_map.get(code, "") or "")
             targets.setdefault(folder, []).append(fn)
             continue
         m = _TYPE_RE.match(fn)
@@ -132,19 +141,24 @@ def main():
     for folder, fns in sorted(targets.items()):
         print(f"  「{folder}」: {len(fns)} 个")
 
-    # M16 修复：原 dry-run 在列出文件夹后直接 return，导致下方循环内两处
-    # `if args.dry_run`(新建文件夹/逐文件"待上传")永不可达，--dry-run 实际不列待传
-    # 文件清单(与 help 不符)。现改为 dry-run 直接打印完整待上传清单后返回，不连接 GD。
+    if not targets:
+        return
+
     if args.dry_run:
-        _total = 0
-        print("\n[dry-run] 预览待上传文件清单(不实际连接/上传):")
+        print("\n[dry-run] 本地候选（按股票代码或类别分组，未连接 ZHB 或网盘）:")
         for folder, fns in sorted(targets.items()):
             print(f"  「{folder}」: {len(fns)} 个")
             for fn in fns:
-                print(f"    📤 待上传: {fn}")
-                _total += 1
-        print(f"\n[dry-run] 共 {_total} 个文件待上传, 未实际上传")
+                print(f"    📄 本地候选: {fn}")
+        total = sum(len(fns) for fns in targets.values())
+        print(f"\n[dry-run] 共 {total} 个本地候选；未检查网盘是否已有，未上传")
         return
+
+    from core.gd_uploader import (
+        init_gd,
+        retry_get_folder_interactive,
+        upload_report_to_drive,
+    )
 
     drive, proxy_set, root_id, skip_upload = init_gd(_ROOT)
     if not drive or not root_id or skip_upload:

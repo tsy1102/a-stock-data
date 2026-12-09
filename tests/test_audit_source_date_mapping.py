@@ -121,3 +121,44 @@ def test_summary_calls_offsets_observed_not_a_source_contract():
     )
 
     assert summary["sources"][0]["observed_pattern"] == "repeated_offset_observed_not_contract"
+
+
+def test_audit_skips_corrupt_or_mismatched_metadata_and_reads_utf8_bom(tmp_path):
+    broken = tmp_path / "20261208"
+    broken.mkdir()
+    (broken / "meta.json").write_bytes(bytes((255,)))
+    _write_meta(
+        tmp_path / "20261209",
+        capture_date="20261209",
+        data_date="20261208",
+        source_dates={"wrong": "20261208"},
+    )
+    _write_meta(
+        tmp_path / "20261210",
+        capture_date="20261210",
+        data_date="20261210",
+        source_dates={"valid": "20261210"},
+    )
+    valid = tmp_path / "20261210" / "meta.json"
+    valid.write_text(valid.read_text(encoding="utf-8"), encoding="utf-8-sig")
+
+    observations, diagnostics = audit.collect_observations(tmp_path)
+
+    assert [row["source"] for row in observations] == ["valid"]
+    assert any("20261208: meta.json 无法读取" in item for item in diagnostics)
+    assert any("20261209: 目录日期与 meta.data_date=20261208 不符" in item for item in diagnostics)
+
+
+def test_audit_distinguishes_requested_window_from_retention(tmp_path):
+    _write_meta(
+        tmp_path / "20261209",
+        capture_date="20261209",
+        data_date="20261209",
+        source_dates={"old": "20261014", "recent": "20261207", "current": "20261209"},
+    )
+
+    observations, diagnostics = audit.collect_observations(tmp_path, date(2026, 12, 8))
+
+    assert [row["source"] for row in observations] == ["current"]
+    assert any("保留起点" in item and "old=1" in item for item in diagnostics)
+    assert any("所选审计起点" in item and "recent=1" in item for item in diagnostics)

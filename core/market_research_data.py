@@ -202,6 +202,18 @@ def load_market_snapshot(now: datetime) -> MarketSnapshot:
         return MarketSnapshot(
             target, package_day, {}, diagnostics=("无法确认合格的 ZHB 股票池日期。",)
         )
+    if package_day != target:
+        prior_session = previous_trading_day(target)
+        if package_day != prior_session:
+            return MarketSnapshot(
+                target,
+                package_day,
+                {},
+                diagnostics=(
+                    f"ZHB 股票池日期 {package_day} 早于上一交易日 {prior_session}，"
+                    "不使用旧股票范围生成全市场结果。",
+                ),
+            )
     stats = get_zhb_market_snapshot()
     activity = get_zhb_market_stat2_snapshot() if package_day == target else {}
     names = get_zhb_stock_names() if package_day == target else {}
@@ -227,7 +239,9 @@ def load_market_snapshot(now: datetime) -> MarketSnapshot:
         f"  ZHB 日期合格 {len(zhb_rows)}/{len(universe)}，通过限流入口核对腾讯收盘快照", flush=True
     )
     tencent_rows = _tencent_rows(universe, target)
-    note = (f"本轮合格行 ZHB {len(zhb_rows)}，腾讯 {len(tencent_rows)}。",)
+    note: tuple[str, ...] = (f"本轮合格行 ZHB {len(zhb_rows)}，腾讯 {len(tencent_rows)}。",)
+    if package_day != target:
+        note += (f"腾讯行情仅覆盖上一交易日（{package_day}）的 ZHB 股票池范围。",)
     if zhb_rows and len(zhb_rows) >= len(tencent_rows):
         return MarketSnapshot(target, package_day, counts, ZHB, zhb_rows, industry_names, note)
     if tencent_rows:

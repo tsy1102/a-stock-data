@@ -20,6 +20,8 @@ from stock_common.stock_calendar import (
     _validate_date,
     _wrap_date,
     add_trading_days,
+    data_years,
+    get_last_trading_day,
     is_trading_day,
     is_workday,
     latest_market_data_date,
@@ -245,6 +247,22 @@ class TestTradingDayArithmetic:
 
 class TestEdgeCases:
     """边界与错误输入处理"""
+
+    def test_legacy_last_trading_day_rejects_unsupported_weekday(self):
+        future = datetime.date(data_years()[1] + 1, 1, 1)
+        while future.weekday() >= 5:
+            future += datetime.timedelta(days=1)
+        with pytest.raises(NotImplementedError, match="no available data for year"):
+            get_last_trading_day(future)
+
+    def test_legacy_last_trading_day_does_not_guess_before_coverage(self):
+        before_coverage = datetime.date(data_years()[0] - 1, 12, 31)
+        with pytest.raises(NotImplementedError, match="no available data for year"):
+            get_last_trading_day(before_coverage)
+
+    def test_legacy_last_trading_day_preserves_supplement(self, monkeypatch):
+        monkeypatch.setattr(zhb_client, "get_holidays", lambda: {"20261208"})
+        assert get_last_trading_day(datetime.date(2026, 12, 8)) == datetime.date(2026, 12, 7)
 
     def test_out_of_range_raises(self):
         with pytest.raises(NotImplementedError):

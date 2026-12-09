@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 from typing import Any, Callable, Dict, Mapping, Optional
 
@@ -21,17 +22,19 @@ def normalize_as_of_date(value: Any) -> str:
     text = value.strip()
     if not text:
         return ""
-    candidates = [text]
-    if len(text) >= 10 and text[4:5] == "-":
-        candidates.append(text[:10])
-    if len(text) >= 8 and text[:8].isdigit():
-        candidates.append(text[:8])
-    for candidate in candidates:
-        for fmt in ("%Y-%m-%d", "%Y%m%d", "%Y/%m/%d"):
-            try:
-                return datetime.strptime(candidate, fmt).date().isoformat()
-            except ValueError:
-                continue
+    try:
+        if re.fullmatch(r"[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2}", text):
+            return date.fromisoformat(text).isoformat()
+        if re.fullmatch(r"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}", text):
+            return datetime.strptime(text, "%Y/%m/%d").date().isoformat()
+        if re.fullmatch(r"[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}", text):
+            return datetime.strptime(text, "%Y-%m-%d").date().isoformat()
+        if re.fullmatch(r"[0-9]{14}", text):
+            return datetime.strptime(text, "%Y%m%d%H%M%S").date().isoformat()
+        if re.match(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}[T ]", text):
+            return datetime.fromisoformat(text).date().isoformat()
+    except ValueError:
+        pass
     return ""
 
 
@@ -87,6 +90,8 @@ def build_field_as_of_dates(
         if not isinstance(source_label, str):
             continue
         family = _source_family(source_label)
+        if not family or family == "unknown":
+            continue
         source_date = normalized_zhb_date if family == "zhb" else source_dates.get(family, "")
         if source_date:
             result[field_name] = source_date

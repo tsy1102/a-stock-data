@@ -153,7 +153,7 @@ def _l1_get(key: str, cross_verify: bool = False) -> Optional[Any]:
     return None
 
 
-def _l1_set(key: str, value: Any, ttl_seconds: float, verified: bool = False) -> None:
+def _l1_set(key: str, value: Any, expires_at: float, verified: bool = False) -> None:
     """L1内存缓存写入。
 
     V15.3 LRU: 写入时已存在则刷新 expiry 并移到末尾；
@@ -162,15 +162,20 @@ def _l1_set(key: str, value: Any, ttl_seconds: float, verified: bool = False) ->
     V13.1: dataclass 透明序列化，确保 get_cache 返回 dict（不破坏现有调用）。
     V16.2: 存储 verified 标记（cross_verify 数据一致性追踪）。
     """
-    serialized = _serialize_for_cache(value)
+    _l1_store_serialized(key, _serialize_for_cache(value), expires_at, verified)
+
+
+def _l1_store_serialized(key: str, serialized: Any, expires_at: float, verified: bool) -> None:
     with _L1_CACHE_LOCK:
-        expiry = time.time() + ttl_seconds
+        if expires_at <= time.time():
+            _L1_CACHE.pop(key, None)
+            return
         if key in _L1_CACHE:
             # 已存在则更新 + 移到末尾
-            _L1_CACHE[key] = (serialized, expiry, verified)
+            _L1_CACHE[key] = (serialized, expires_at, verified)
             _L1_CACHE.move_to_end(key)
             return
-        _L1_CACHE[key] = (serialized, expiry, verified)
+        _L1_CACHE[key] = (serialized, expires_at, verified)
         if len(_L1_CACHE) > _L1_MAX_ENTRIES:
             # 淘汰最久未访问的（OrderedDict 头部）
             _L1_CACHE.popitem(last=False)
@@ -180,6 +185,18 @@ def _l1_clear() -> None:
     """清空L1内存缓存。"""
     with _L1_CACHE_LOCK:
         _L1_CACHE.clear()
+
+
+def _l1_remove_keys(keys: Collection[str]) -> None:
+    with _L1_CACHE_LOCK:
+        for key in keys:
+            _L1_CACHE.pop(key, None)
+
+
+def _l1_remove_matching(match: Callable[[str, float], bool]) -> None:
+    with _L1_CACHE_LOCK:
+        for key in [key for key, entry in _L1_CACHE.items() if match(key, entry[1])]:
+            del _L1_CACHE[key]
 
 
 # ═══════════════════════════════════════
@@ -451,6 +468,13 @@ _CACHE_PRAGMAS = [
 # ═══════════════════════════════════════
 _db_lock = threading.RLock()  # 多线程安全锁
 _db: Optional[sqlite3.Connection] = None
+_l2_mutation = 0
+
+
+def _mark_l2_mutation() -> None:
+    """Call under _db_lock after changing cache contents (not access metrics)."""
+    global _l2_mutation
+    _l2_mutation += 1
 
 
 def _get_db() -> sqlite3.Connection:
@@ -511,8 +535,11 @@ def _enforce_size_limit() -> None:
     db = _get_db()
     # 先清理过期条目（替代 _startup_cleanup 的功能）
     try:
-        db.execute("DELETE FROM cache_entries WHERE expires_at<?", (time.time(),))
+        now = time.time()
+        db.execute("DELETE FROM cache_entries WHERE expires_at<=?", (now,))
+        _mark_l2_mutation()
         db.commit()
+        _l1_remove_matching(lambda _key, expiry: expiry <= now)
     except Exception as _e:
         _cache_logger.debug(f"enforce_size_limit cleanup: {_e}")
     # 再检查 DB 大小是否超限
@@ -527,13 +554,16 @@ def _enforce_size_limit() -> None:
         return
     # 删除最久未访问的 20%（V16.3 C3: f-string 拼 LIMIT 改参数化，防注入模式）
     delete_count = max(1, total // 5)
-    cursor.execute(
-        "DELETE FROM cache_entries WHERE key IN ("
-        "  SELECT key FROM cache_entries ORDER BY last_accessed ASC LIMIT ?"
-        ")",
-        (delete_count,),
-    )
+    keys = [
+        row[0]
+        for row in cursor.execute(
+            "SELECT key FROM cache_entries ORDER BY last_accessed ASC LIMIT ?", (delete_count,)
+        )
+    ]
+    cursor.executemany("DELETE FROM cache_entries WHERE key=?", ((key,) for key in keys))
+    _mark_l2_mutation()
     db.commit()
+    _l1_remove_keys(keys)
     print(
         f"[stock_cache] 缓存超限（{db_size_bytes / 1024 / 1024:.1f}MB），已清理 {delete_count} 条最久未访问条目",
         flush=True,
@@ -609,6 +639,7 @@ def get_cache(
                 (key,),
             )
             row = cursor.fetchone()
+            mutation = _l2_mutation
         if row is None:
             _record_cache_hit(category, False)
             return None
@@ -629,21 +660,20 @@ def get_cache(
         if cross_verify and not verified:
             _record_cache_hit(category, False)
             return None
-        # 更新访问时间 + 命中计数
-        # V16.0: 去掉每读 commit（原代码每次命中 UPDATE+commit → 万级重访 30-90s）
-        with _db_lock:
-            db.execute(
-                "UPDATE cache_entries SET hit_count=hit_count+1, last_accessed=? WHERE key=?",
-                (now, key),
-            )
-            _maybe_commit()
-        # V10.3: 将L2结果写入L1，加速后续访问
+        # Decode/copy outside the DB lock. If a writer ran in between, the
+        # in-flight read can return its snapshot but must not repopulate L1 or
+        # update hit metrics for a potentially replaced/deleted SQLite row.
         value = json.loads(value_blob.decode("utf-8"))
-        # V13.1: dataclass 自动反序列化暂不启用，由调用方按需调用 _deserialize_from_cache()
-        # V16: 仅新鲜数据写回 L1；软过期 stale 数据不写（避免 L1 长期返回旧值）
-        ttl = expires_at - now
-        if ttl > 0:
-            _l1_set(key, value, ttl, verified=bool(verified))
+        serialized = _serialize_for_cache(value) if expires_at > now else None
+        with _db_lock:
+            if mutation == _l2_mutation and db is _db:
+                db.execute(
+                    "UPDATE cache_entries SET hit_count=hit_count+1, last_accessed=? WHERE key=?",
+                    (now, key),
+                )
+                _maybe_commit()
+                if expires_at > now:
+                    _l1_store_serialized(key, serialized, expires_at, bool(verified))
         _record_cache_hit(category, True)
         return value
     except Exception as _e:
@@ -924,12 +954,12 @@ def set_cache(
             else:
                 # V15.2 真正实现"两次获取一致"语义：
                 #   - 第一次写入：verified=1（V16.0: 信任调用方 valid_if 校验，避免冷启动双拉）
-                #   - 第二次相同数据：prev_value == value_bytes，verified=1
-                #   - 第二次不同数据：prev_value != value_bytes，verified 降为 0
+                #   - 连续两次相同：当前 value == value_bytes，verified=1
+                #   - 新值与当前 value 不同：verified 降为 0，prev_value 仅保留旧观测
                 #   - get_cache cross_verify=True 时返回 verified=1 的缓存
                 #   - 冷启动首次命中即返回（V16.0 修复原逻辑首写 verified=0 → 每次冷 run 双拉）
                 cursor.execute(
-                    "SELECT value, prev_value, verified FROM cache_entries WHERE key=? AND expires_at>?",
+                    "SELECT value FROM cache_entries WHERE key=? AND expires_at>?",
                     (key, now),
                 )
                 row = cursor.fetchone()
@@ -943,8 +973,8 @@ def set_cache(
                     )
                     verified = True
                 else:
-                    existing_blob, prev_value_blob, verified = row
-                    if prev_value_blob == value_bytes:
+                    (existing_blob,) = row
+                    if existing_blob == value_bytes:
                         # 第二次获取与上次一致：标记 verified=1（两次获取一致）
                         cursor.execute(
                             "UPDATE cache_entries SET value=?, verified=1, "
@@ -963,51 +993,54 @@ def set_cache(
                         verified = False
 
             # V16.0: 写路径去掉每写 commit（原每次 INSERT + commit + 全表清理双 commit）
-            _maybe_commit(force=True)  # 写入必须落盘，但用批量化 commit
+            _mark_l2_mutation()
+            _maybe_commit(force=True)
+            _l1_set(key, value, expires_at, verified=bool(verified))
             _maybe_enforce_size_limit()
-
-            # V10.3: 同时写入 L1 内存缓存（V16.2: 带 verified 标记）
-            l1_ttl = expires_at - now
-            if l1_ttl > 0:
-                _l1_set(key, value, l1_ttl, verified=bool(verified))
     except Exception as _e:
         _cache_logger.debug(f"set_cache: {_e}")
 
 
+def _scoped_l2_keys(db: sqlite3.Connection, body_prefix: str) -> list[str]:
+    """Filter in SQLite before transferring keys; keep legacy/versioned forms."""
+    if not body_prefix:
+        return [row[0] for row in db.execute("SELECT key FROM cache_entries")]
+    glob_prefix = "".join(
+        {"*": "[*]", "?": "[?]", "[": "[[]"}.get(char, char) for char in body_prefix
+    )
+    return [
+        row[0]
+        for row in db.execute(
+            "SELECT key FROM cache_entries WHERE key GLOB ? OR key GLOB ?",
+            (glob_prefix + "*", "v*:" + glob_prefix + "*"),
+        )
+    ]
+
+
+def _invalidate_scoped(body_prefix: str, match: Callable[[str], bool]) -> int:
+    with _db_lock:
+        db = _get_db()
+        selected = [key for key in _scoped_l2_keys(db, body_prefix) if match(key)]
+        _mark_l2_mutation()
+        if selected:
+            db.executemany("DELETE FROM cache_entries WHERE key=?", ((key,) for key in selected))
+            db.commit()
+        _l1_remove_matching(lambda key, _expiry: match(key))
+        return len(selected)
+
+
 def invalidate_category(category: str, pattern: str = "") -> int:
-    """按分类批量删除缓存条目。
+    """按精确分类和可选的字面子串清理 L1/L2，不影响其他分类。"""
 
-    Args:
-        category: 分类前缀（如 "dragon_tiger"）
-        pattern: 可选的代码过滤（如 "600519"，空=删除该分类全部）
+    def match(key: str) -> bool:
+        return _cache_key_category(key) == category and (
+            not pattern or pattern in _cache_key_body(key)
+        )
 
-    Returns:
-        删除的条目数量
-
-    V12.1: 同步清空 L1 内存缓存，防止 L1/L2 数据不一致。
-    """
     try:
-        with _db_lock:
-            db = _get_db()
-            keys = [row[0] for row in db.execute("SELECT key FROM cache_entries").fetchall()]
-            selected = [
-                key
-                for key in keys
-                if _cache_key_category(str(key)) == category
-                and (not pattern or pattern in _cache_key_body(str(key)))
-            ]
-            if selected:
-                db.executemany(
-                    "DELETE FROM cache_entries WHERE key=?", ((key,) for key in selected)
-                )
-                db.commit()
-            deleted = len(selected)
-        # V12.1: 同步清空 L1 内存缓存，确保一致性
-        # V12.5 修复: 函数名错误 _l1_cache_clear → _l1_clear (V12.1 引入的回归 bug)
-        _l1_clear()
-        return deleted
-    except Exception as _e:
-        _cache_logger.debug(f"invalidate_category error ({category}): {_e}")
+        return _invalidate_scoped("" if category == "unknown" else category, match)
+    except Exception as exc:
+        _cache_logger.debug(f"invalidate_category error ({category}): {exc}")
         return 0
 
 
@@ -1017,64 +1050,49 @@ def _invalidate_cache_key(key: str) -> None:
         with _db_lock:
             db = _get_db()
             db.execute("DELETE FROM cache_entries WHERE key=?", (key,))
+            _mark_l2_mutation()
             db.commit()
-        with _L1_CACHE_LOCK:
-            _L1_CACHE.pop(key, None)
-    except Exception as _e:
-        _cache_logger.debug(f"invalidate cache key error ({key}): {_e}")
+            _l1_remove_keys((key,))
+    except Exception as exc:
+        _cache_logger.debug(f"invalidate cache key error ({key}): {exc}")
 
 
 def invalidate_prefix(prefix: str) -> int:
-    """按 key 前缀批量删除（如 "holder:600519"）。
-
-    V12.1: 同步清空 L1 内存缓存，防止 L1/L2 数据不一致。
-    """
+    """按未加键格式版本的字面前缀清理 L1/L2。"""
     try:
-        with _db_lock:
-            db = _get_db()
-            keys = [row[0] for row in db.execute("SELECT key FROM cache_entries").fetchall()]
-            selected = [key for key in keys if _cache_key_body(str(key)).startswith(prefix)]
-            if selected:
-                db.executemany(
-                    "DELETE FROM cache_entries WHERE key=?", ((key,) for key in selected)
-                )
-                db.commit()
-            deleted = len(selected)
-        # V12.1: 同步清空 L1 内存缓存，确保一致性
-        # V12.5 修复: 函数名错误 _l1_cache_clear → _l1_clear
-        _l1_clear()
-        return deleted
-    except Exception as _e:
-        _cache_logger.debug(f"invalidate_prefix error ({prefix}): {_e}")
+        return _invalidate_scoped(prefix, lambda key: _cache_key_body(key).startswith(prefix))
+    except Exception as exc:
+        _cache_logger.debug(f"invalidate_prefix error ({prefix}): {exc}")
         return 0
 
 
 def clear_expired() -> int:
-    """删除所有已过期的缓存条目，返回删除数量。
-    V16.2: 同时清理 L1 中已过期条目（原 L1 残留导致 clear 后仍返回旧值）。"""
-    _l1_clear()  # L1 无法精确按 key 过期，直接整体清（进程级，成本低）
+    """删除过期条目；保留未过期的 L1/L2 数据。"""
     try:
         with _db_lock:
+            now = time.time()
             db = _get_db()
-            cursor = db.cursor()
-            cursor.execute("DELETE FROM cache_entries WHERE expires_at<?", (time.time(),))
+            cursor = db.execute("DELETE FROM cache_entries WHERE expires_at<=?", (now,))
+            _mark_l2_mutation()
             db.commit()
+            _l1_remove_matching(lambda _key, expiry: expiry <= now)
             return cursor.rowcount
-    except Exception as _e:
-        _cache_logger.debug(f"clear_expired error: {_e}")
+    except Exception as exc:
+        _cache_logger.debug(f"clear_expired error: {exc}")
         return 0
 
 
 def clear_all() -> None:
-    """清空所有缓存。V16.2: 同时清空 L1（原只清 SQLite，同进程仍返回旧值）。"""
-    _l1_clear()
+    """清空所有缓存层。"""
     try:
         with _db_lock:
             db = _get_db()
             db.execute("DELETE FROM cache_entries")
+            _mark_l2_mutation()
             db.commit()
-    except Exception as _e:
-        _cache_logger.debug(f"clear_cache: {_e}")
+            _l1_clear()
+    except Exception as exc:
+        _cache_logger.debug(f"clear_cache: {exc}")
 
 
 def cache_stats() -> Dict[str, Any]:
@@ -1316,7 +1334,7 @@ def persist_quote_batch_l2(
             now = time.time()
             exp = _calc_trading_day_expiry()
             exp = min(exp, now + ttl_seconds)
-            n = 0
+            written: list[str] = []
             for code, data in batch_map.items():
                 if not data or not isinstance(data, dict) or not data.get("price"):
                     continue
@@ -1328,8 +1346,12 @@ def persist_quote_batch_l2(
                     "VALUES (?, ?, ?, ?, 0, ?, NULL, 0)",
                     (key, blob, now, exp, now),
                 )
-                n += 1
+                if not written:
+                    _mark_l2_mutation()
+                written.append(key)
+            _l1_remove_keys(written)
             db.commit()
+            n = len(written)
         _cache_logger.debug(f"persist_quote_batch_l2: {n} entries -> L2")
         return n
     except Exception as _e:
@@ -1407,7 +1429,7 @@ def persist_tencent_batch_l2(
             now = time.time()
             exp = _calc_trading_day_expiry()
             exp = min(exp, now + ttl_seconds)
-            n = 0
+            written: list[str] = []
             for code, data in batch_map.items():
                 if not data or not isinstance(data, dict) or not data.get("price"):
                     continue
@@ -1419,8 +1441,12 @@ def persist_tencent_batch_l2(
                     "VALUES (?, ?, ?, ?, 0, ?, NULL, 0)",
                     (key, blob, now, exp, now),
                 )
-                n += 1
+                if not written:
+                    _mark_l2_mutation()
+                written.append(key)
+            _l1_remove_keys(written)
             db.commit()
+            n = len(written)
         _cache_logger.debug(f"persist_tencent_batch_l2: {n} entries -> L2")
         return n
     except Exception as _e:

@@ -95,3 +95,25 @@ def test_canonical_data_source_uses_stable_contract_values():
     assert canonical_data_source("realtime:tencent:batch") == "http"
     assert canonical_data_source("realtime:batch:source_unknown") == "unknown"
     assert canonical_data_source("calculated:price_change_pct") == "unknown"
+
+
+def test_normalization_accepts_qualified_timestamps_but_not_arbitrary_date_prefixes():
+    assert normalize_as_of_date("2026/10/9") == "2026-10-09"
+    assert normalize_as_of_date("2026-10-9") == "2026-10-09"
+    assert normalize_as_of_date("20261019153000") == "2026-10-19"
+    assert normalize_as_of_date("2026-10-19T15:30:00+08:00") == "2026-10-19"
+    assert normalize_as_of_date("2026-10-19 15:30:00") == "2026-10-19"
+    assert normalize_as_of_date("2026-10-19unrelated") == ""
+    assert normalize_as_of_date("20261019unrelated") == ""
+    assert normalize_as_of_date("20261019253000") == ""
+    assert normalize_as_of_date("2026-10-19T25:30:00") == ""
+
+
+def test_unknown_or_calculated_fields_cannot_inherit_dates_from_empty_source_buckets():
+    assert (
+        build_field_as_of_dates(
+            {"calc": "calculated", "live": "realtime:unknown", "bad": "realtime:"},
+            {"": "20261019", "unknown": "20261019"},
+        )
+        == {}
+    )

@@ -13,7 +13,7 @@
 
 ## 快速开始
 
-标准环境为 Windows、PowerShell 7 和 Python 3.12。安装运行依赖后可生成本地报告：
+标准环境为 Windows、PowerShell 7（`pwsh`）和 Python 3.12；批处理启动器也需要 PowerShell 7。安装运行依赖后可生成本地报告：
 
     .\scripts\run_with_system_python.ps1 -m pip install -r requirements.txt
     .\scripts\run_with_system_python.ps1 main.py --sht 600519 --no-upload
@@ -56,7 +56,7 @@ Google Drive 上传为可选功能。认证文件保存在本机 credentials 目
 
 ## 字段采集与碰撞
 
-字段采集会联网并保存来源样本；碰撞分析读取本地证据，不代替人工裁决，也不自动修改主字典。日期、运行时段、补采及正式碰撞条件必须按[每日运行卡](docs/field_verification/DAILY_RUNBOOK.md)核实。字段治理入口见[字段验证索引](docs/field_verification/README.md)。
+字段采集会联网并保存来源样本；碰撞分析读取本地证据，不代替人工裁决，也不自动修改主字典。日期、运行时段、补采及正式碰撞条件必须按[每日运行卡](docs/field_verification/DAILY_RUNBOOK.md)核实。新生成的完整参考采样原包默认只保存在本机，摘要可纳入版本管理，已有引用原件保留；见[证据存储清单](docs/EVIDENCE_STORAGE.md)。字段治理入口见[字段验证索引](docs/field_verification/README.md)。
 
 ## 文档入口
 

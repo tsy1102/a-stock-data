@@ -571,6 +571,9 @@ def test_ban_cache_does_not_pair_old_data_with_new_file_signature(monkeypatch, t
 
 
 def test_stock_changes_uses_limited_push2ex_transport_with_one_transient_retry(monkeypatch):
+    from datetime import date
+
+    from stock_common import stock_calendar
     from stock_common.sc_datasource import _quotes
 
     calls = []
@@ -580,6 +583,7 @@ def test_stock_changes_uses_limited_push2ex_transport_with_one_transient_retry(m
         return None
 
     monkeypatch.setattr(sc_network, "_quick_request", fake_quick_request)
+    monkeypatch.setattr(stock_calendar, "get_last_trading_day", lambda: date(2026, 12, 8))
 
     result = _quotes.get_stock_changes("rate-limit-retry-policy-test")
 

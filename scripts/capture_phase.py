@@ -2,20 +2,29 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, time as dt_time
+from datetime import date, datetime, time as dt_time, timedelta, timezone
 from typing import Callable, Optional
+
+_CHINA_TIMEZONE = timezone(timedelta(hours=8))
 
 
 def classify_capture_market_phase(
     now: Optional[datetime] = None,
     session_checker: Optional[Callable[[date], bool]] = None,
 ) -> str:
-    """Return the exchange session containing ``now``, independent of data date."""
-    current = now or datetime.now()
-    if session_checker is None:
-        from stock_common.stock_calendar import is_workday_with_zhb_supplement
+    """Return the Beijing-time session containing ``now``, without live requests.
 
-        session_checker = is_workday_with_zhb_supplement
+    Naive timestamps are interpreted as Beijing wall-clock times. The default
+    calendar is the checked-in exchange table: this gate must not refresh ZHB
+    before deciding whether the capture is allowed.
+    """
+    current = now or datetime.now(_CHINA_TIMEZONE)
+    if current.tzinfo is not None:
+        current = current.astimezone(_CHINA_TIMEZONE)
+    if session_checker is None:
+        from stock_common.stock_calendar import is_trading_day
+
+        session_checker = is_trading_day
     try:
         if not session_checker(current.date()):
             return "non_trading_day"

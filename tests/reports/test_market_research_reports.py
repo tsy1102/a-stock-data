@@ -87,6 +87,7 @@ def test_tencent_fallback_replaces_cohort_without_inheriting_older_industry(monk
     )
     snapshot = data.load_market_snapshot(NOW)
     assert snapshot.source == data.TENCENT
+    assert any("上一交易日（2026-11-27）" in note for note in snapshot.diagnostics)
     assert snapshot.rows == (
         data.MarketRow("600000", "测试", "沪市主板", 4, 1_000_000, limit_state=1),
     )
@@ -269,6 +270,33 @@ def test_value_screen_changes_are_same_comparison_group_and_weekly_board():
     assert len(friday.displayed) == len(friday.screen.hits)
 
 
+def test_value_screen_keeps_daily_entries_when_calendar_ends(monkeypatch):
+    target = date(2026, 12, 31)
+    base = tuple(
+        data.MarketRow(f"600{i:03d}", "样本", "沪市主板", 1, 100, pe_ttm=10, industry="881001")
+        for i in range(10)
+    )
+    entered = replace(base[0], code="600010", pe_ttm=8)
+    exited = replace(base[0], code="600011", pe_ttm=12)
+    snapshot = data.MarketSnapshot(
+        target, target, {"沪市主板": 12}, data.ZHB, base + (entered, exited)
+    )
+    history = data.StrategyHistory(
+        prior_rows=base + (replace(entered, pe_ttm=12), replace(exited, pe_ttm=8))
+    )
+
+    def calendar_exhausted(day, offset):
+        assert (day, offset) == (target, 1)
+        raise NotImplementedError("unsupported calendar date")
+
+    monkeypatch.setattr(val, "add_trading_days", calendar_exhausted)
+    result = val._value_screen(snapshot, history)
+    assert [signal.row.code for signal in result.displayed] == [entered.code]
+    assert [signal.row.code for signal in result.exited] == [exited.code]
+    assert len(result.screen.hits) > len(result.displayed)
+    assert "无法判定本周最后一个交易日" in result.basis_note
+
+
 def test_earnings_review_preserves_disclosed_income_and_matches_cashflow_period(monkeypatch):
     period, year_ago = date(2026, 9, 30), date(2025, 9, 30)
     current = Statement(period, date(2026, 10, 20), "利润表来源", {"revenue": 150, "profit": 40})
@@ -424,3 +452,21 @@ def test_main_research_selects_market_and_stock_routes(monkeypatch, tmp_path):
         ("get_med_research_report.py", ["600519"]),
         ("get_lng_research_report.py", ["600519"]),
     ]
+
+
+def test_market_snapshot_rejects_outdated_zhb_universe_before_fetching_any_rows(monkeypatch):
+    monkeypatch.setattr(data, "get_zhb_data_date", lambda: "20261126")
+    monkeypatch.setattr(
+        data, "get_zhb_market_snapshot", lambda: pytest.fail("opened obsolete ZHB universe")
+    )
+    monkeypatch.setattr(
+        data, "tdx_get_tencent_closing_quotes", lambda *a: pytest.fail("requested stale universe")
+    )
+
+    snapshot = data.load_market_snapshot(NOW)
+
+    assert snapshot.source == ""
+    assert snapshot.package_day == date(2026, 11, 26)
+    assert snapshot.universe_by_board == {}
+    assert snapshot.rows == ()
+    assert any("早于上一交易日 2026-11-27" in note for note in snapshot.diagnostics)

@@ -23,6 +23,7 @@ if __package__ in (None, ""):
         sys.path.insert(0, _project_root)
 
 from scripts.collision_dates import MIN_CAPTURE_DATE, parse_date
+from scripts.raw_capture_store import CAPTURE_PUBLICATION_MARKER
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "docs" / "field_verification"
@@ -59,11 +60,13 @@ def _retained_date_folders(root: Path, since: date):
 
 def _read_meta(folder: Path) -> tuple[dict[str, Any] | None, str | None]:
     meta_path = folder / "meta.json"
+    if (folder / CAPTURE_PUBLICATION_MARKER).exists():
+        return None, f"{folder.name}: 存在未完成的采集发布，未纳入日期映射"
     if not meta_path.is_file():
         return None, f"{folder.name}: 缺少 meta.json，未纳入日期映射"
     try:
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         return None, f"{folder.name}: meta.json 无法读取，未纳入日期映射: {exc}"
     if not isinstance(meta, dict):
         return None, f"{folder.name}: meta.json 根结构不是对象，未纳入日期映射"
@@ -79,6 +82,12 @@ def _target_dates(
         return None, None, f"{folder.name}: capture_date 缺失或早于审计起点，已跳过"
     if data_day is None or data_day < since:
         return None, None, f"{folder.name}: data_date 缺失或早于审计起点，已跳过"
+    if parse_date(folder.name) != data_day:
+        return (
+            None,
+            None,
+            f"{folder.name}: 目录日期与 meta.data_date={data_day:%Y%m%d} 不符，已跳过",
+        )
     return capture_day, data_day, None
 
 
@@ -91,6 +100,7 @@ def _source_observations(
     since: date,
     missing_dates: Counter[str],
     excluded_pre_retention: Counter[str],
+    excluded_pre_window: Counter[str],
     excluded_status: Counter[str],
 ) -> list[dict[str, Any]]:
     observations = []
@@ -105,8 +115,11 @@ def _source_observations(
         if status not in {"ok", "partial"}:
             excluded_status[f"{source}:{status or 'unknown'}"] += 1
             continue
-        if source_day < since:
+        if source_day < RETENTION_START:
             excluded_pre_retention[source] += 1
+            continue
+        if source_day < since:
+            excluded_pre_window[source] += 1
             continue
         source_capture_day, source_capture_basis = _source_capture_date(raw_entry, capture_day)
         observations.append(
@@ -132,12 +145,14 @@ def _source_observations(
 def _date_gap_diagnostics(
     missing_dates: Counter[str],
     excluded_pre_retention: Counter[str],
+    excluded_pre_window: Counter[str],
     excluded_status: Counter[str],
 ) -> list[str]:
     diagnostics = []
     summaries = (
         (missing_dates, "缺少来源级日期且未作推断的次数"),
         (excluded_pre_retention, "早于保留起点并排除的来源日期次数"),
+        (excluded_pre_window, "早于所选审计起点并排除的来源日期次数"),
         (excluded_status, "来源状态不为 ok/partial 而排除的次数"),
     )
     for counts, label in summaries:
@@ -159,6 +174,7 @@ def collect_observations(
     diagnostics: list[str] = []
     missing_dates: Counter[str] = Counter()
     excluded_pre_retention: Counter[str] = Counter()
+    excluded_pre_window: Counter[str] = Counter()
     excluded_status: Counter[str] = Counter()
     if not root.is_dir():
         raise FileNotFoundError(f"采集归档目录不存在: {root}")
@@ -190,11 +206,14 @@ def collect_observations(
                 since,
                 missing_dates,
                 excluded_pre_retention,
+                excluded_pre_window,
                 excluded_status,
             )
         )
     diagnostics.extend(
-        _date_gap_diagnostics(missing_dates, excluded_pre_retention, excluded_status)
+        _date_gap_diagnostics(
+            missing_dates, excluded_pre_retention, excluded_pre_window, excluded_status
+        )
     )
     return observations, diagnostics
 

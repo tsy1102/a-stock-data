@@ -1585,41 +1585,16 @@ async def get_gross_margin_and_roe_async(
 
 
 def _try_upgrade_calendar() -> bool:
-    """尝试自动升级 chinese-calendar 库
+    """保留旧导出以兼容显式调用；运行时不再修改 Python 环境。"""
+    import warnings
 
-    Returns:
-        bool: True=升级成功, False=升级失败
-    """
-    import subprocess, sys, importlib
-
-    try:
-        print("⏳ 检测到节假日数据过期，正在自动更新 chinese-calendar...", flush=True)
-        result = subprocess.run(
-            [sys.executable, "-m", "pip", "install", "--upgrade", "chinese-calendar"],
-            capture_output=True,
-            text=True,
-            timeout=120,
-        )
-        if result.returncode == 0:
-            # 强制重新加载 chinese_calendar 模块
-            import chinese_calendar
-
-            importlib.reload(chinese_calendar)
-            # 同时更新本地 stock_calendar.py（如果存在）
-            try:
-                from stock_common import stock_calendar as local_stock_cal
-
-                importlib.reload(local_stock_cal)
-            except (ImportError, ModuleNotFoundError):
-                pass
-            print("✅ chinese-calendar 更新成功", flush=True)
-            return True
-        else:
-            print(f"⚠️ 自动更新失败: {result.stderr[:200]}", flush=True)
-            return False
-    except Exception as e:
-        print(f"⚠️ 自动更新异常: {e}", flush=True)
-        return False
+    warnings.warn(
+        "_try_upgrade_calendar no longer installs packages; verify the exchange "
+        "schedule and run scripts/update_calendar.py --through-year YEAR explicitly",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return False
 
 
 def get_valuation_pe_center(industry_name: str = "") -> float:
@@ -1664,54 +1639,33 @@ def is_trading_day(d: Optional[Union[date, datetime]] = None) -> bool:
             import sys
 
             print(
-                f"[警告] 交易日历降级为 weekday 判断（{reason}），节假日可能误判。"
-                "请运行 python scripts/update_calendar.py 更新数据。",
+                f"[警告] 缺少本地交易日历覆盖（{reason}），降级结果不代表交易所确认。"
+                "请核对交易所公告后运行 scripts/update_calendar.py --through-year YEAR。",
                 file=sys.stderr,
                 flush=True,
             )
 
-    # 优先使用本地 stock_calendar.py（项目目录下，用户可控）
+    if d.weekday() >= 5:
+        return False
+
+    # Production reports must not install or upgrade Python packages while resolving a date.
     try:
         from stock_common import stock_calendar as _local_cal
 
         return bool(_local_cal.is_workday(d))
-    except (ImportError, ModuleNotFoundError):
+    except (ImportError, NotImplementedError):
         pass
-    except NotImplementedError:
-        pass  # 年份超出本地数据范围，尝试库
 
-    # 降级到 chinese-calendar 库
     try:
         from chinese_calendar import is_workday
 
-        # chinese_calendar 的 is_workday 表示民用调休工作日；A 股周末仍休市。
-        return d.weekday() < 5 and bool(is_workday(d))
-    except NotImplementedError as e:
-        # 年份超出库范围（>2026），尝试自动升级
-        if "no available data" in str(e) or "year" in str(e).lower():
-            if _try_upgrade_calendar():
-                # 升级后重新尝试
-                try:
-                    from chinese_calendar import is_workday
+        value = bool(is_workday(d))
+    except (ImportError, NotImplementedError):
+        _fallback_warn(f"年份 {d.year} 未受支持；按工作周估算，节假日可能误判")
+        return True  # Monday–Friday only; compatibility fallback.
 
-                    return d.weekday() < 5 and bool(is_workday(d))
-                except Exception as _e:
-                    _debug_log(f"datasource chinese calendar retry error: {_e}")
-        # 降级为简单判断（周一到周五）
-        _fallback_warn(f"年份 {d.year} 超出日历数据范围")
-        return d.weekday() < 5
-    except ImportError:
-        # chinese-calendar 未安装，尝试自动安装
-        if _try_upgrade_calendar():
-            try:
-                from chinese_calendar import is_workday
-
-                return d.weekday() < 5 and bool(is_workday(d))
-            except Exception as _e:
-                _debug_log(f"datasource chinese calendar install retry error: {_e}")
-        # 降级为简单判断
-        _fallback_warn("chinese-calendar 库未安装")
-        return d.weekday() < 5
+    _fallback_warn(f"年份 {d.year}；使用已安装的民用节假日数据")
+    return value
 
 
 def get_market_status(now: Optional[datetime] = None) -> Tuple[str, str]:

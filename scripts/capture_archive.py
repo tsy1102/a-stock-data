@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import tempfile
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from scripts.capture_catalog import NON_RAW_SOURCE_STATUS
@@ -12,6 +15,93 @@ from scripts.capture_diagnostics import (
     assess_result,
 )
 from scripts.context_policy import CONTEXT_ONLY_SOURCES, CONTEXT_RECORD_PATHS as CONTEXT_RAW_PATHS
+
+from scripts.raw_capture_store import CAPTURE_PUBLICATION_MARKER
+
+
+def atomic_write_capture_json(path: str | Path, data: Any) -> None:
+    """Replace a complete JSON file atomically within its destination volume."""
+    target = Path(path)
+    descriptor, temporary = tempfile.mkstemp(
+        prefix=f".{target.name}-", suffix=".tmp", dir=target.parent
+    )
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=1, default=str)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, target)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+def require_no_pending_capture_publication(folder: str | Path) -> None:
+    marker = Path(folder) / CAPTURE_PUBLICATION_MARKER
+    if marker.exists():
+        raise OSError(f"interrupted capture publication; check recovery manifest {marker}")
+
+
+def publish_capture_snapshots(folder: str | Path, payloads: dict[str, Any], meta: dict) -> None:
+    """Stage raw files, replace them, and publish metadata last.
+
+    A recovery manifest guards the multi-file publication window. If replacing
+    any file raises, roll back the already replaced files before removing it.
+    Abrupt interruption leaves the manifest and old versions for recovery.
+    """
+    directory = Path(folder)
+    require_no_pending_capture_publication(directory)
+    if not payloads:
+        atomic_write_capture_json(directory / "meta.json", meta)
+        return
+    workspace = Path(tempfile.mkdtemp(prefix=".capture-recovery-", dir=directory))
+    marker = directory / CAPTURE_PUBLICATION_MARKER
+    names = [*payloads, "meta.json"]
+    existing = []
+    swapped = []
+    own_marker = False
+    keep_recovery = False
+    try:
+        for name in names:
+            if Path(name).name != name or name in (".", ".."):
+                raise ValueError(f"invalid capture filename: {name}")
+            atomic_write_capture_json(
+                workspace / f"{name}.next", meta if name == "meta.json" else payloads[name]
+            )
+        # Acquire the marker exclusively before copying the previous generation.
+        # No destination raw changes happen until the complete manifest exists.
+        with marker.open("x", encoding="utf-8") as stream:
+            own_marker = True
+            json.dump({"workspace": workspace.name, "phase": "preparing"}, stream)
+        for name in names:
+            old_path = directory / name
+            if old_path.is_file():
+                shutil.copy2(old_path, workspace / f"{name}.previous")
+                existing.append(name)
+        atomic_write_capture_json(
+            marker, {"workspace": workspace.name, "files": names, "existing": existing}
+        )
+        for name in names:
+            os.replace(workspace / f"{name}.next", directory / name)
+            swapped.append(name)
+    except BaseException:
+        try:
+            for name in reversed(swapped):
+                if name in existing:
+                    # Leave the original backup intact if a later rollback fails.
+                    rollback = workspace / f"{name}.rollback"
+                    shutil.copy2(workspace / f"{name}.previous", rollback)
+                    os.replace(rollback, directory / name)
+                else:
+                    (directory / name).unlink(missing_ok=True)
+        except OSError:
+            keep_recovery = True
+            raise
+        raise
+    finally:
+        if not keep_recovery:
+            if own_marker:
+                marker.unlink(missing_ok=True)
+            shutil.rmtree(workspace)
 
 
 def _retain_current_zhb_snapshot(
@@ -338,8 +428,7 @@ def _refresh_closed_snapshot_validations(
         print(f"  ⚠ Levistock 离线验证刷新失败: {exc}", flush=True)
 
     try:
-        with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as stream:
-            json.dump(snapshot_meta, stream, ensure_ascii=False, indent=1)
+        atomic_write_capture_json(Path(out_dir) / "meta.json", snapshot_meta)
     except OSError as exc:
         print(f"  ⚠ 每日验证摘要未能更新到 meta.json: {exc}", flush=True)
 
@@ -370,7 +459,6 @@ def _refresh_field_evidence_coverage(out_dir: str, snapshot_meta: dict, *, out_b
         print(f"  ⚠ 字段证据覆盖刷新失败，不影响已采集 raw: {exc}", flush=True)
 
     try:
-        with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as stream:
-            json.dump(snapshot_meta, stream, ensure_ascii=False, indent=1)
+        atomic_write_capture_json(Path(out_dir) / "meta.json", snapshot_meta)
     except OSError as exc:
         print(f"  ⚠ 字段证据覆盖摘要未能更新到 meta.json: {exc}", flush=True)

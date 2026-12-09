@@ -1349,7 +1349,7 @@ def _tdx_bars_with_timeout(
     V17.2.x(2026-09-11): 根因修复。原实现仅用 signal.SIGALRM 包裹 client.bars，而 Windows
     无 SIGALRM → 盘后行情服务器偶发卡顿时 client.bars() 无限挂起；叠加 _TDX_CALL_LOCK 全局串行，
     单只挂起会拖垮全批 K 线取数，使 val 报告 8 个技术策略击穿 720s 硬墙（val many skip@720s）。
-    - Unix：沿用 SIGALRM(timeout_s)（原 5s 语义不变）。
+    - Unix 主线程：沿用 SIGALRM(timeout_s)（原 5s 语义不变）。
     - Windows/无 SIGALRM：客户端调用跑在守护线程，主线程 join(timeout_s) 超时即判挂起，
       抛 TimeoutError；守护线程随后自行结束（daemon，不持有 _TDX_CALL_LOCK），锁即时释放，
       其余调用不被阻塞 → 级联挂起消除。调用方 except 中置空客户端强制换台。
@@ -1359,7 +1359,13 @@ def _tdx_bars_with_timeout(
     _alarm_signal = getattr(_signal, "SIGALRM", None)
     _setitimer = getattr(_signal, "setitimer", None)
     _real_timer = getattr(_signal, "ITIMER_REAL", None)
-    if _alarm_signal is not None and callable(_setitimer) and _real_timer is not None:
+    # Python only allows installing signal handlers on the main thread.
+    if (
+        _tdx_th.current_thread() is _tdx_th.main_thread()
+        and _alarm_signal is not None
+        and callable(_setitimer)
+        and _real_timer is not None
+    ):
 
         def _alarm_handler(_signum, frame):
             raise TimeoutError(f"tdx bars timeout ({timeout_s}s)")
@@ -1388,7 +1394,7 @@ def _tdx_bars_with_timeout(
     _t.join(timeout_s)
     if _t.is_alive():
         # 守护线程仍在跑 client.bars → 判挂起。不 join 等待（避免主线程被拖死），直接超时。
-        raise TimeoutError(f"tdx bars timeout ({timeout_s}s, Windows 线程超时)")
+        raise TimeoutError(f"tdx bars timeout ({timeout_s}s, 工作线程超时)")
     if "e" in _err:
         raise _err["e"]
     return _box.get("bars")

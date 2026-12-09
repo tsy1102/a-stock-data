@@ -9,6 +9,8 @@ import shutil
 import zipfile
 import importlib
 from datetime import date
+from functools import lru_cache
+import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -20,6 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 FIELD_VERIFICATION_ROOT = PROJECT_ROOT / "docs" / "field_verification"
 ARCHIVE_PATH = PROJECT_ROOT / ".archive" / "field_verification_raw_cold.zip"
 _DATE_DIR_RE = re.compile(r"^\d{8}$")
+CAPTURE_PUBLICATION_MARKER = ".capture-publication.json"
 
 
 def _capture_date_for_path(path: str | Path) -> date | None:
@@ -61,23 +64,42 @@ def _capture_prefix(folder: Path) -> str | None:
     return f"docs/field_verification/{relative.as_posix()}/"
 
 
+def _raw_member_index(names: list[str]) -> dict[str, list[str]]:
+    indexed: dict[str, list[str]] = {}
+    for name in names:
+        folder, _, filename = name.rpartition("/")
+        if filename.startswith("raw_") and filename.endswith(".json"):
+            indexed.setdefault(folder + "/", []).append(name)
+    return {key: sorted(members) for key, members in indexed.items()}
+
+
+@lru_cache(maxsize=4)
+def _archive_index(path: Path, signature: tuple[int, ...]) -> dict[str, list[str]]:
+    # The file signature invalidates the cache after an atomic archive replacement.
+    with zipfile.ZipFile(path) as archive:
+        return _raw_member_index(archive.namelist())
+
+
 def _archived_members(prefix: str) -> list[str]:
-    if not ARCHIVE_PATH.is_file():
+    try:
+        stat = ARCHIVE_PATH.stat()
+    except FileNotFoundError:
         return []
-    with zipfile.ZipFile(ARCHIVE_PATH) as archive:
-        return sorted(
-            name
-            for name in archive.namelist()
-            if name.startswith(prefix)
-            and "/" not in name[len(prefix) :]
-            and name[len(prefix) :].startswith("raw_")
-            and name.endswith(".json")
-        )
+    return _archive_index(
+        ARCHIVE_PATH, (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+    ).get(prefix, [])
+
+
+def _require_published_folder(folder: Path) -> None:
+    marker = folder / CAPTURE_PUBLICATION_MARKER
+    if marker.exists():
+        raise OSError(f"incomplete capture publication; recovery manifest: {marker}")
 
 
 def raw_capture_sources(folder: Path) -> set[str]:
     """Return source names available as plain files or archived JSON."""
     _reject_pre_retention_path(folder)
+    _require_published_folder(folder)
     sources = {
         path.name[len("raw_") : -len(".json")]
         for path in folder.iterdir()
@@ -96,6 +118,7 @@ def read_capture_json(path: str | Path) -> Any:
     """Read a capture JSON, falling back to the matching archive member."""
     target = Path(path)
     _reject_pre_retention_path(target)
+    _require_published_folder(target.parent)
     if target.is_file():
         with target.open("r", encoding="utf-8") as stream:
             return json.load(stream)
@@ -120,13 +143,14 @@ def materialize_capture_folder(folder: str | Path) -> int:
     """Restore archived raw JSON files for a capture before it is re-collected."""
     capture_dir = Path(folder).resolve()
     _reject_pre_retention_path(capture_dir)
+    _require_published_folder(capture_dir)
     prefix = _capture_prefix(capture_dir)
     if prefix is None or not ARCHIVE_PATH.is_file():
         return 0
 
     restored = 0
     with zipfile.ZipFile(ARCHIVE_PATH) as archive:
-        for member in _archived_members(prefix):
+        for member in _raw_member_index(archive.namelist()).get(prefix, []):
             relative_parts = PurePosixPath(member).parts
             target = (PROJECT_ROOT / Path(*relative_parts)).resolve()
             try:
@@ -136,7 +160,14 @@ def materialize_capture_folder(folder: str | Path) -> int:
             if target.exists():
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            with archive.open(member) as source, target.open("wb") as destination:
-                shutil.copyfileobj(source, destination)
+            descriptor, temporary = tempfile.mkstemp(
+                prefix=f".{target.name}-", suffix=".tmp", dir=target.parent
+            )
+            try:
+                with os.fdopen(descriptor, "wb") as destination, archive.open(member) as source:
+                    shutil.copyfileobj(source, destination)
+                os.replace(temporary, target)
+            finally:
+                Path(temporary).unlink(missing_ok=True)
             restored += 1
     return restored

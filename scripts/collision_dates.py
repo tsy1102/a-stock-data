@@ -175,11 +175,11 @@ def parse_date(value: Any) -> date | None:
 
 
 def is_trading_session(day: date) -> bool:
-    """Use the project's local calendar plus its cached ZHB supplement."""
+    """Use the checked-in exchange calendar without refreshing market data."""
     try:
-        from stock_common.stock_calendar import is_workday_with_zhb_supplement
+        from stock_common.stock_calendar import is_trading_day
 
-        return bool(is_workday_with_zhb_supplement(day))
+        return bool(is_trading_day(day))
     except Exception as exc:
         raise CalendarResolutionError(f"交易日历无法判定 {day.isoformat()}: {exc}") from exc
 

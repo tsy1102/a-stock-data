@@ -204,11 +204,18 @@ def _value_screen(snapshot: MarketSnapshot, history: StrategyHistory) -> ValueSc
         displayed = hits
         note = "缺少前一交易日同口径记录。本轮显示估值观察榜，无法确认进出。"
     else:
-        next_trading_day = add_trading_days(snapshot.target, 1)
-        weekly = next_trading_day.isocalendar()[:2] != snapshot.target.isocalendar()[:2]
-        displayed = hits if weekly else entered
-        note = f"前一交易日同口径可比 {len(comparable)} 只，估值条件新增 {len(entered)} 只、退出 {len(exited)} 只。" + (
-            "本周最后一个交易日展示估值观察榜。" if weekly else "日常只展示新增项。"
+        try:
+            next_trading_day = add_trading_days(snapshot.target, 1)
+        except NotImplementedError:
+            displayed = entered
+            display_note = "交易日历未覆盖下一交易日，无法判定本周最后一个交易日；仅展示新增项。"
+        else:
+            weekly = next_trading_day.isocalendar()[:2] != snapshot.target.isocalendar()[:2]
+            displayed = hits if weekly else entered
+            display_note = "本周最后一个交易日展示估值观察榜。" if weekly else "日常只展示新增项。"
+        note = (
+            f"前一交易日同口径可比 {len(comparable)} 只，估值条件新增 {len(entered)} 只、退出 {len(exited)} 只。"
+            + display_note
         )
     return ValueScreen(Screen("质量估值", len(current), hits), displayed, exited, note)
 

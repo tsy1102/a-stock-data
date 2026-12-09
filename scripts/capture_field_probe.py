@@ -26,7 +26,8 @@ enables it automatically. A successful collection is evidence, not a field
 definition or registry decision.
 """
 
-import sys, os, json, time, argparse, glob, math, re, tempfile
+import sys, os, json, time, argparse, glob, math, re
+from collections import Counter
 from datetime import date, datetime, time as dt_time, timedelta, timezone
 from typing import Any, Callable, Dict, List, Optional, cast
 
@@ -46,6 +47,8 @@ if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 from scripts.capture_retention import MIN_CAPTURE_DATE
 from scripts.capture_phase import classify_capture_market_phase
+
+_CHINA_TIMEZONE = timezone(timedelta(hours=8))
 from scripts.date_utils import normalize_date_key as _normalize_fuyao_source_date
 from scripts.context_policy import (
     CONTEXT_EXCLUDED_PATHS,
@@ -186,6 +189,11 @@ def load_pool() -> List[Dict[str, Any]]:
     return cast(List[Dict[str, Any]], entries)
 
 
+def _beijing_now() -> datetime:
+    """Use a single exchange clock; naive legacy timestamps mean Beijing time."""
+    return datetime.now(_CHINA_TIMEZONE)
+
+
 def _last_trading_day_str() -> str:
     """返回最近已收盘交易日 YYYYMMDD(涨停池按交易日快照)。"""
     return _last_completed_trading_day().strftime("%Y%m%d")
@@ -193,8 +201,8 @@ def _last_trading_day_str() -> str:
 
 def _zhb_collection_window_open(now: Optional[datetime] = None) -> bool:
     """ZHB 文件通常在北京时间 08:00 后更新；避免过早补采旧日期快照。"""
-    china_timezone = timezone(timedelta(hours=8))
-    current = now or datetime.now(china_timezone)
+    china_timezone = _CHINA_TIMEZONE
+    current = now or _beijing_now()
     if current.tzinfo is None:
         current = current.replace(tzinfo=china_timezone)
     else:
@@ -242,9 +250,10 @@ def _validate_capture_data_date(value: str, only_sources=None, session_checker=N
     event_only = bool(selected) and selected.issubset(EVENT_ONLY_CAPTURE_SOURCES)
     if not event_only:
         if session_checker is None:
-            from stock_common.stock_calendar import is_workday_with_zhb_supplement
+            # Date admission happens before --dry-run returns or a source is selected.
+            from stock_common.stock_calendar import is_trading_day
 
-            session_checker = is_workday_with_zhb_supplement
+            session_checker = is_trading_day
         if not session_checker(capture_day):
             raise ValueError(
                 f"--date {text} 不是 A 股交易日；行情采集必须使用交易日。"
@@ -265,7 +274,7 @@ def _capture_market_phase(now: Optional[datetime] = None, session_checker=None) 
 
 def _is_closed_phase_now(date_str: str) -> bool:
     """本次运行是否处于数据日收盘之后(即采集到的是完整收盘数据)。"""
-    return datetime.now() >= _market_close_dt(date_str)
+    return _beijing_now().replace(tzinfo=None) >= _market_close_dt(date_str)
 
 
 def _is_closed_phase_existing(meta_path: str, date_str: str) -> bool:
@@ -563,7 +572,7 @@ def _eltdx_preopen_not_ready(exc: Exception) -> bool:
             "短线指标未就绪",
         )
     )
-    return not_ready and datetime.now().time() < dt_time(9, 25)
+    return not_ready and _beijing_now().time() < dt_time(9, 25)
 
 
 def _eltdx_failure_marker(exc: Exception) -> dict:
@@ -767,7 +776,7 @@ def collect_market_sources(
         unit_id = f"market_sources.{name}"
         if unit_id not in requested_units:
             return
-        unit_started_at = datetime.now().astimezone()
+        unit_started_at = _beijing_now()
         unit_request_parameters[unit_id] = {
             "adapter": function_name,
             "argument_count": len(args),
@@ -817,7 +826,7 @@ def collect_market_sources(
         except Exception as exc:
             out[name] = {"__error__": str(exc)[:200]}
         finally:
-            unit_capture_times[unit_id] = (unit_started_at, datetime.now().astimezone())
+            unit_capture_times[unit_id] = (unit_started_at, _beijing_now())
 
     try:
         if trade_date:
@@ -915,7 +924,7 @@ def collect_market_sources(
         )
     if include_kpl_detail and selected_units is None:
         try:
-            out["kpl_limit_up_detail"] = collect_kpl_detail(trade_date or datetime.now().date())
+            out["kpl_limit_up_detail"] = collect_kpl_detail(trade_date or _beijing_now().date())
         except Exception as exc:
             out["kpl_limit_up_detail"] = {"__error__": str(exc)[:200]}
     capture_one("kpl_broken_ratio", "get_kpl_broken_ratio", capture_raw=True)
@@ -1261,10 +1270,10 @@ def _last_completed_trading_day(
 ) -> date:
     """返回最近已收盘的 A 股交易日，覆盖周末、法定节假日和调休补班周末。"""
     if session_checker is None:
-        from stock_common.stock_calendar import is_workday_with_zhb_supplement
+        from stock_common.stock_calendar import is_trading_day
 
-        session_checker = is_workday_with_zhb_supplement
-    current = now or datetime.now()
+        session_checker = is_trading_day
+    current = now or _beijing_now()
     if current.tzinfo is not None:
         current = current.astimezone(timezone(timedelta(hours=8))).replace(tzinfo=None)
     today = current.date()
@@ -1634,19 +1643,54 @@ def build_collectors() -> Dict[str, Callable[..., Dict[str, Any]]]:
     }
 
 
-def _clear_existing_raw_files(existing_raws: List[str], clear_raw_paths: set[str]) -> None:
-    """Remove selected prior snapshots, stopping if a stale raw cannot be cleared."""
-    for path in existing_raws:
-        if path not in clear_raw_paths:
-            continue
-        try:
-            os.remove(path)
-        except FileNotFoundError:
-            continue
-        except OSError as exc:
-            raise OSError(
-                f"cannot clear prior capture file {path!r}; aborting snapshot refresh"
-            ) from exc
+_CAPTURE_PAYLOAD_ANNOTATIONS = frozenset(
+    {
+        "scheme",
+        "field_meta",
+        "name",
+        "code",
+        "as_of_date",
+        "asof_date",
+        "data_date",
+        "trade_date",
+        "tradeDate",
+        "zhb_date",
+        "probe_trading_day",
+    }
+)
+
+
+def _capture_payload_coverage(value: Any) -> Counter[tuple[str, ...]]:
+    """Count nonempty observed paths, excluding diagnostics and annotations."""
+    coverage: Counter[tuple[str, ...]] = Counter()
+
+    def walk(item: Any, path: tuple[str, ...]) -> None:
+        if isinstance(item, dict):
+            if "__error__" in item or "__skipped__" in item:
+                return
+            for key, child in item.items():
+                name = str(key)
+                if name not in _CAPTURE_PAYLOAD_ANNOTATIONS and not name.startswith("__"):
+                    walk(child, path + (name,))
+        elif isinstance(item, list):
+            for child in item:
+                walk(child, path + ("[]",))
+        elif item is not None and item != "":
+            coverage[path] += 1
+
+    walk(value, ())
+    return coverage
+
+
+def _capture_candidate_date(value: Any) -> Optional[str]:
+    day = _normalize_fuyao_source_date(value)
+    if day is not None or not isinstance(value, str):
+        return day
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (stamp.astimezone(_CHINA_TIMEZONE) if stamp.tzinfo else stamp).date().isoformat()
 
 
 def _capture_result_quality(ok: bool, info: Dict[str, Any]) -> tuple[int, ...]:
@@ -1675,39 +1719,6 @@ def _capture_unit_result_quality(record: Any) -> tuple[int, ...]:
     )
 
 
-def _write_raw_snapshot(path: str, data: Any) -> None:
-    """Atomically replace one raw snapshot using a temporary file under .tmp/."""
-    temp_dir = os.path.join(_ROOT, ".tmp")
-    os.makedirs(temp_dir, exist_ok=True)
-    descriptor, temporary = tempfile.mkstemp(
-        prefix="capture-raw-", suffix=".json.tmp", dir=temp_dir
-    )
-    try:
-        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
-            json.dump(data, stream, ensure_ascii=False, indent=1, default=str)
-        os.replace(temporary, path)
-    finally:
-        if os.path.exists(temporary):
-            os.remove(temporary)
-
-
-def _remove_unusable_meta(meta_path: str, update_error: Exception) -> None:
-    """Remove metadata that could not be updated, or abort if stale state remains."""
-    try:
-        os.remove(meta_path)
-    except FileNotFoundError:
-        return
-    except OSError as cleanup_error:
-        raise OSError(
-            f"cannot clear unusable capture metadata {meta_path!r} after "
-            f"{update_error!r}; aborting snapshot refresh"
-        ) from cleanup_error
-    print(
-        f"  ⚠ 元数据更新失败，已清除旧 meta.json，后续将重建: {update_error}",
-        flush=True,
-    )
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description="字段验证采集")
     # V17.4.x: 默认数据日=最近交易日(而非运行日) —— 周末/法定节假日运行时自动回退上一交易日,
@@ -1720,7 +1731,7 @@ def main() -> None:
     ap.add_argument(
         "--overwrite",
         action="store_true",
-        help="强制覆盖重采: 清空既有同数据日目标源 raw_*.json 与 meta 记录后重新采集; "
+        help="强制重采指定范围；新样本通过质量与日期检查后再替换旧样本; "
         "默认重复运行仅补不完整来源；盘后完整快照幂等跳过, 盘中→盘后刷新为收盘数据",
     )
     ap.add_argument(
@@ -1838,15 +1849,17 @@ def main() -> None:
             f" | 接口单元: {','.join(sorted(selected_unit_ids))}"
         )
     print(
-        f"▶ 采集开始: 数据日={args.date} (运行日={datetime.now().strftime('%Y%m%d')}) | 股票 {len(pool)} 只 | {startup_scope}",
+        f"▶ 采集开始: 数据日={args.date} (运行日={_beijing_now().strftime('%Y%m%d')}) | 股票 {len(pool)} 只 | {startup_scope}",
         flush=True,
     )
 
     out_dir = os.path.join(OUT_BASE, args.date)
     os.makedirs(out_dir, exist_ok=True)
     meta_path = os.path.join(out_dir, "meta.json")
+    CAPA.require_no_pending_capture_publication(out_dir)
+    pending_raw: dict[str, Any] = {}
 
-    _now = datetime.now()
+    _now = _beijing_now()
     meta = {
         "date": args.date,
         "data_date": args.date,
@@ -1869,7 +1882,7 @@ def main() -> None:
     # Same-data-date reruns merge prior source entries. The later collection pass
     # refreshes only missing/incomplete sources unless --overwrite is explicit.
     # --only always merges so unrelated sources and their provenance remain intact.
-    if os.path.isfile(meta_path) and (args.only or not args.overwrite):
+    if os.path.isfile(meta_path):
         try:
             with open(meta_path, encoding="utf-8") as f:
                 _prev = json.load(f)
@@ -1947,17 +1960,6 @@ def main() -> None:
             "08:00 后可用同一数据日执行 --only zhb 补采。",
             flush=True,
         )
-    active_source_names = set(collectors)
-    if not include_context:
-        active_source_names.difference_update(CONTEXT_ONLY_SOURCES)
-    source_names_to_refresh = set(active_source_names)
-    if not partial_scope:
-        # Pending endpoint probes are not part of the default network pass; preserve
-        # any prior explicit probe file and its evidence when refreshing other sources.
-        source_names_to_refresh.difference_update(NON_RAW_SOURCE_STATUS)
-    raw_clear_source_names = set(source_names_to_refresh)
-    if not include_context:
-        raw_clear_source_names.difference_update(CONTEXT_RAW_PATHS)
     existing_source_names = {
         os.path.basename(path)[len("raw_") : -len(".json")]
         for path in glob.glob(os.path.join(out_dir, "raw_*.json"))
@@ -1972,26 +1974,14 @@ def main() -> None:
     else:
         meta["data_date_domain"] = "trading"
 
-    # ── 幂等/覆盖：文件夹名已=数据日(交易日)。
-    #    盘后运行发现盘中已采快照 → 默认刷新为收盘数据(覆盖重采); 盘后→盘后默认幂等跳过; 盘中→盘中默认跳过。
-    #    --overwrite 强制重采(上方已清空目标源)。假日重复采集无同名覆盖问题(目录名=数据日)。 ──
+    # Overwrite forces selection, not deletion. Old raw and provenance remain
+    # intact until higher-quality results can be published.
+    guarded_refresh = bool(args.overwrite)
     _existing_raws = sorted(glob.glob(os.path.join(out_dir, "raw_*.json")))
-    if args.overwrite:
-        # 仅清空本次将重采源(raw + meta 记录), 保留其他源采集物, 避免误删增量补采之外的数据
-        _clear_raw = {os.path.join(out_dir, f"raw_{n}.json") for n in raw_clear_source_names}
-        _clear_existing_raw_files(_existing_raws, _clear_raw)
-        if os.path.isfile(meta_path):
-            try:
-                _m = json.load(open(meta_path, encoding="utf-8"))
-                for _n in [k for k in _m.get("sources", {}) if k in source_names_to_refresh]:
-                    del _m["sources"][_n]
-                with open(meta_path, "w", encoding="utf-8") as _f:
-                    json.dump(_m, _f, ensure_ascii=False, indent=1)
-            except Exception as meta_error:
-                _remove_unusable_meta(meta_path, meta_error)
-        _existing_raws = sorted(glob.glob(os.path.join(out_dir, "raw_*.json")))
-    if not partial_scope and (
-        _existing_raws or any(source in NON_RAW_SOURCE_STATUS for source in collectors)
+    if (
+        not args.overwrite
+        and not partial_scope
+        and (_existing_raws or any(source in NON_RAW_SOURCE_STATUS for source in collectors))
     ):
         _have = {os.path.basename(p)[len("raw_") : -len(".json")] for p in _existing_raws}
         snapshot_meta = {}
@@ -2051,25 +2041,8 @@ def main() -> None:
                     f"🔄 数据日 {args.date} 的已有快照为盘中数据，本次收盘后运行将刷新全部活动来源。",
                     flush=True,
                 )
-                _sources_to_refresh = set(collectors)
-                _clear_raw = {
-                    os.path.join(out_dir, f"raw_{name}.json") for name in raw_clear_source_names
-                }
-                _clear_existing_raw_files(_existing_raws, _clear_raw)
-                for name in _sources_to_refresh:
-                    meta.get("sources", {}).pop(name, None)
-                    meta.get("source_as_of_dates", {}).pop(name, None)
-                if os.path.isfile(meta_path):
-                    try:
-                        _m = json.load(open(meta_path, encoding="utf-8"))
-                        for _name in _sources_to_refresh:
-                            _m.get("sources", {}).pop(_name, None)
-                            _m.get("source_as_of_dates", {}).pop(_name, None)
-                        with open(meta_path, "w", encoding="utf-8") as _f:
-                            json.dump(_m, _f, ensure_ascii=False, indent=1)
-                    except Exception as meta_error:
-                        _remove_unusable_meta(meta_path, meta_error)
-                # The full active collector set remains selected for this refresh.
+                guarded_refresh = True
+                # Select all active collectors, without erasing the pre-close backup first.
             else:
                 _missing_sources = _incomplete_snapshot_sources(
                     collectors,
@@ -2085,9 +2058,6 @@ def main() -> None:
                         if name in _missing_sources
                     }
                     source_names_to_refresh = set(collectors)
-                    raw_clear_source_names = set(source_names_to_refresh)
-                    if not include_context:
-                        raw_clear_source_names.difference_update(CONTEXT_RAW_PATHS)
                     meta["collection_mode"] = "missing_source_supplement"
                     meta["supplemented_sources"] = sorted(source_names_to_refresh)
                     print(
@@ -2135,7 +2105,7 @@ def main() -> None:
             }
             print(f"  ⊘ {name}: context_only (默认跳过)", flush=True)
             continue
-        source_capture_started_at = datetime.now()
+        source_capture_started_at = _beijing_now()
         source_capture_meta = _source_capture_metadata(
             source_capture_started_at, args.date, data_date_domain
         )
@@ -2362,6 +2332,12 @@ def main() -> None:
             _uw = data.get("__unwired__") if isinstance(data, dict) else None
             if _uw:
                 _kind = _uw if _uw in {"deprecated", "pending_validation"} else "unwired"
+                if guarded_refresh and os.path.isfile(os.path.join(out_dir, f"raw_{name}.json")):
+                    meta["sources"][name] = {
+                        **previous_source_entry,
+                        "last_attempt": {**source_capture_meta, "ok": False, "status": _kind},
+                    }
+                    continue
                 meta["sources"][name] = {
                     "scheme": SOURCE_SCHEME.get(name, "unknown"),
                     "ok": False,
@@ -2408,7 +2384,7 @@ def main() -> None:
                 )
                 if isinstance(data, dict):
                     collected_data[name] = data
-                if not _write_raw:
+                if not _write_raw and not guarded_refresh:
                     previous_entry = meta.get("sources", {}).get(name)
                     if isinstance(previous_entry, dict):
                         for key in source_capture_meta:
@@ -2426,6 +2402,84 @@ def main() -> None:
                 _ok, _info = _apply_zhb_freshness(_ok, _info, data, args.date)
                 if _zhb_refresh_note is not None:
                     _info["refresh_attempt"] = _zhb_refresh_note
+            candidate_as_of_date = _source_as_of_date(name, data)
+            if not _write_raw and isinstance(_zhb_refresh_note, dict):
+                attempted = _zhb_refresh_note.get("attempted_freshness")
+                if isinstance(attempted, dict):
+                    candidate_as_of_date = attempted.get("actual_as_of_date")
+            candidate_day = _capture_candidate_date(candidate_as_of_date)
+            previous_day = _capture_candidate_date(
+                previous_source_entry.get("as_of_date") or previous_as_of_date
+            )
+            target_day = _normalize_fuyao_source_date(args.date)
+            if guarded_refresh:
+                actual_phase = classify_capture_market_phase(source_capture_started_at)
+                coverage = _capture_payload_coverage(data)
+                payload_issue = None
+                if not coverage:
+                    payload_issue = "empty_replacement_payload"
+                elif name not in EVENT_ONLY_CAPTURE_SOURCES and (
+                    (candidate_as_of_date and candidate_day != target_day)
+                    or (previous_day == target_day and candidate_day is None)
+                    or (
+                        previous_source_entry.get("data_market_phase") == "closed"
+                        and actual_phase
+                        in {
+                            "call_auction",
+                            "morning_session",
+                            "lunch_break",
+                            "afternoon_session",
+                            "unknown",
+                        }
+                    )
+                ):
+                    payload_issue = "replacement_date_or_phase_not_qualified"
+                if _ok and _write_raw and not payload_issue and os.path.isfile(path):
+                    try:
+                        with open(path, encoding="utf-8") as previous_stream:
+                            previous_raw_data = json.load(previous_stream)
+                            previous_coverage = _capture_payload_coverage(previous_raw_data)
+                    except (OSError, UnicodeError, json.JSONDecodeError):
+                        payload_issue = "existing_scope_unreadable"
+                    else:
+                        raw_previous_day = _capture_candidate_date(
+                            _source_as_of_date(name, previous_raw_data)
+                        )
+                        if (
+                            name not in EVENT_ONLY_CAPTURE_SOURCES
+                            and raw_previous_day == target_day
+                            and candidate_day is None
+                        ):
+                            payload_issue = "replacement_date_or_phase_not_qualified"
+                        elif previous_coverage - coverage:
+                            payload_issue = "replacement_payload_lost_coverage"
+                if payload_issue:
+                    _ok = False
+                    _info["status"] = "partial"
+                    _info["replacement_rejection"] = payload_issue
+                if (not _ok or not _write_raw) and os.path.isfile(path):
+                    meta["sources"][name] = {
+                        **previous_source_entry,
+                        "file": path,
+                        "last_attempt": {
+                            **source_capture_meta,
+                            "ok": False,
+                            **_info,
+                            "status": _info.get("status") if not _ok else "partial",
+                            "as_of_date": candidate_as_of_date,
+                            "previous_snapshot_preserved": True,
+                        },
+                    }
+                    for unit_id in unit_records:
+                        if unit_id in prior_capture_unit_records:
+                            meta["capture_units"][unit_id] = prior_capture_unit_records[unit_id]
+                        else:
+                            meta["capture_units"].pop(unit_id, None)
+                    collected_data.pop(name, None)
+                    print(
+                        f"  ⚠ {name}: replacement rejected; previous snapshot preserved", flush=True
+                    )
+                    continue
             preserve_previous_snapshot = False
             if (
                 not _ok
@@ -2454,7 +2508,7 @@ def main() -> None:
                 meta["source_as_of_dates"].pop(name, None)
                 _as_of_date = _source_as_of_date(name, data)
             if _write_raw and not preserve_previous_snapshot:
-                _write_raw_snapshot(path, data)
+                pending_raw[os.path.basename(path)] = data
             _entry = {
                 "scheme": _scheme,
                 "ok": _ok,
@@ -2570,6 +2624,23 @@ def main() -> None:
                 **source_capture_meta,
             }
             _raw_path = os.path.join(out_dir, f"raw_{name}.json")
+            if guarded_refresh and os.path.isfile(_raw_path):
+                meta["sources"][name] = {
+                    **previous_source_entry,
+                    "file": _raw_path,
+                    "last_attempt": {**_failed_entry, "previous_snapshot_preserved": True},
+                }
+                for unit_id in list(meta["capture_units"]):
+                    if CAPTURE_UNIT_CATALOG.get(unit_id, {}).get("collector") != name:
+                        continue
+                    if unit_id in prior_capture_unit_records:
+                        meta["capture_units"][unit_id] = prior_capture_unit_records[unit_id]
+                    else:
+                        meta["capture_units"].pop(unit_id)
+                collected_data.pop(name, None)
+                pending_raw.pop(os.path.basename(_raw_path), None)
+                print(f"  ✖ {name}: {e}; previous snapshot preserved", flush=True)
+                continue
             if (args.only or name in set(meta.get("supplemented_sources", []))) and os.path.isfile(
                 _raw_path
             ):
@@ -2593,6 +2664,10 @@ def main() -> None:
                 }
             meta["sources"][name] = _failed_entry
             print(f"  ✖ {name}: {e}", flush=True)
+
+    # Publish the raw generation and its source metadata before downstream
+    # validators re-open the archive. Auxiliary metadata is replaced separately.
+    CAPA.publish_capture_snapshots(out_dir, pending_raw, meta)
 
     # Persist AxData route bans independently of the daily validation eligibility
     # gate, so partial `--only` runs cannot forget a 403/429 observation.
@@ -2751,7 +2826,7 @@ def main() -> None:
             }
             print(f"  ⚠ Levistock 核验流程失败，不影响原始采集: {exc}", flush=True)
 
-    meta["end"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    meta["end"] = _beijing_now().strftime("%Y-%m-%d %H:%M:%S")
     meta["total_secs"] = round(time.time() - t0, 1)
     # A 方案: 本日各源字段体系(scheme)血缘总览, 供对撞工具/lint 直接读取
     # V17.2.9: 与已有 schemes 合并(--only 时不得丢失未采源的血缘标注)
@@ -2771,6 +2846,9 @@ def main() -> None:
     # V17.2.9: 本次运行的源级健康度汇总(--only 时只统计本次 collectors, 不误报历史源)
     # V17.2.12: unwired/deprecated 为 registry 已登记但无 producer / 已废弃的预期态, 不计入异常源。
     def _is_abnormal(s: dict) -> bool:
+        attempt = s.get("last_attempt")
+        if isinstance(attempt, dict) and attempt.get("previous_snapshot_preserved"):
+            return not attempt.get("ok", False)
         st = s.get("status")
         if st in ("ok", "unwired", "deprecated", "context_only"):
             return False
@@ -2789,8 +2867,7 @@ def main() -> None:
         "n_abnormal": len(_bad),
         "abnormal": _bad,
     }
-    with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=1)
+    CAPA.atomic_write_capture_json(meta_path, meta)
     _refresh_field_evidence_coverage(out_dir, meta)
     print(
         f"✔ 完成: {out_dir} | 总耗时 {meta['total_secs']}s | ZHB={meta.get('zhb_data_date')}",

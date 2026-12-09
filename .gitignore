@@ -48,6 +48,8 @@ docs/field_verification/**/raw_*.json
 # 原始接口响应和完整碰撞 JSON 属于可重建的本地采样产物；提交摘要、字典和研究状态
 docs/field_verification/**/raw/*.txt
 docs/field_verification/**/*candidate_raw.json
+# 全接口参考采样的原始载荷默认留在本机，既有跟踪证据保留；可提交摘要。
+docs/field_verification/**/reference_repository_capture.jsonl.gz
 docs/field_verification/**/*collision_report.json
 
 # Generated diagnostics and plain-text capture output are local artifacts.
@@ -99,3 +101,6 @@ credentials/eastmoney_cookie.txt
 
 # 本地保险备份(venv site-packages), 不入库
 .vendor_backup/
+
+# 局部同步工具状态；不纳入版本控制。
+/sync.ffs_db

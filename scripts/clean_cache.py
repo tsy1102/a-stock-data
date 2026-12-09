@@ -10,7 +10,7 @@
   python scripts/clean_cache.py --pattern <code>    # 配合 --category，按代码过滤
   python scripts/clean_cache.py --expired           # 仅清理过期条目
   python scripts/clean_cache.py --stats             # 查看缓存统计
-  python scripts/clean_cache.py --dry-run           # 仅显示统计，不实际清理
+  python scripts/clean_cache.py --dry-run           # 仅预览默认清理命令，不实际清理
 """
 
 import argparse
@@ -64,7 +64,7 @@ def main():
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="仅显示将要执行的命令，不实际执行（仅与 --stats 配合时直接显示统计）",
+        help="仅显示将要执行的命令，不实际执行",
     )
     parser.add_argument(
         "--yes",
@@ -74,23 +74,28 @@ def main():
     )
     args = parser.parse_args()
 
+    if args.pattern and not args.category:
+        parser.error("--pattern 必须配合 --category 使用")
+    if (args.expired and args.stats) or ((args.expired or args.stats) and args.category):
+        parser.error("--expired、--stats 和 --category 只能选择一种")
+
     # 构造传递给 stock_cache.py 的参数
-    if args.stats or args.dry_run:
+    if args.stats:
         action_args = ["stats"]
     elif args.expired:
         action_args = ["clear-expired"]
-    elif not args.category and not args.pattern:
+    elif not args.category:
         # 无参数 → 清空全部
         action_args = ["clear-all"]
     else:
-        if not args.category:
-            print("错误：--pattern 必须配合 --category 使用", file=sys.stderr)
-            sys.exit(1)
         action_args = ["clear", "--category", args.category]
         if args.pattern:
             action_args += ["--pattern", args.pattern]
 
-    cmd_desc = "python stock_cache.py " + " ".join(action_args)
+    cmd_desc = "python -m core.stock_cache " + " ".join(action_args)
+    if args.dry_run:
+        print(f"[dry-run] 将执行: {cmd_desc}")
+        return 0
 
     # M17 修复：clear-all / clear-expired 为破坏性操作，原无参直接清空全部缓存且无二次确认。
     # 非交互环境必须 --yes；交互环境(TTY)则显式询问确认，否则中止。
@@ -108,10 +113,6 @@ def main():
         if _ans != "y":
             print("已取消。")
             return 0
-
-    if args.dry_run:
-        print(f"[dry-run] 将执行: {cmd_desc}")
-        return 0
 
     print(f"→ {cmd_desc}", flush=True)
     return _run_stock_cache(action_args)

@@ -44,6 +44,7 @@ import core._tdx_handshake_patch  # noqa: F401  植入 2026-09 新式动态单�
 import os
 import io
 import zipfile
+import zlib
 
 # V16.4.0: 全市场解析结果持久化——键=zip 日期 + schema 版本
 # marshal 比 pickle 快 5-10 倍（数据全为 dict/float/str/int 内置类型）
@@ -91,7 +92,9 @@ def _zhb_parse_save(name: str, date: str, data) -> None:
 
 import time
 import threading
+import stat
 from datetime import date, datetime
+from functools import lru_cache
 from typing import Any, Dict, List, Optional
 
 from stock_common import _debug_log
@@ -2530,12 +2533,67 @@ def normalize_persistent_name(raw: str) -> str:
     return (st_prefix + s) if st_prefix else s
 
 
-def get_stock_name_from_zhb_offline_only(code: str) -> Optional[str]:
-    """仅查 ZHB 离线合并字典（不查持久化缓存）。供写回守卫使用。"""
-    zhb = get_zhb()
-    if zhb is None:
+_ZHB_NAME_MEMBERS = (
+    "profile.dat",
+    "relation.dat",
+    "othersg.cfg",
+    "xgsg.cfg",
+    "tdxbjmore.cfg",
+    "addedcode_bj.cfg",
+    "pttab.dat",
+    "tdxpkmore.cfg",
+)
+
+
+@lru_cache(maxsize=3)
+def _read_local_zhb_names(path: str, identity: tuple[int, ...]) -> Optional[Dict[str, str]]:
+    """Parse only the name sources, once per unchanged archive."""
+    archive = ZhbData()
+    try:
+        with zipfile.ZipFile(path) as package:
+            members = set(package.namelist())
+            for name in _ZHB_NAME_MEMBERS:
+                if name in members:
+                    archive.raw_files[name] = package.read(name)
+    except (OSError, EOFError, RuntimeError, NotImplementedError, zipfile.BadZipFile, zlib.error):
         return None
-    return zhb.get_stock_name(code)
+    return archive.stock_name_map
+
+
+def get_stock_name_from_zhb_offline_only(code: str) -> Optional[str]:
+    """Look up a name in retained memory/archives without the refresh path."""
+    from scripts.capture_retention import MIN_CAPTURE_DATE
+
+    floor = MIN_CAPTURE_DATE.strftime("%Y%m%d")
+    with _zhb_cache_lock:
+        memory = _zhb_memory_cache
+    if memory is not None and memory.date >= floor:
+        return memory.get_stock_name(code)
+
+    try:
+        filenames = sorted(os.listdir(_ZHB_CACHE_DIR), reverse=True)
+    except OSError:
+        return None
+
+    attempts = 0
+    for filename in filenames:
+        if _zhb_filename_data_date(filename) < floor:
+            continue
+        path = os.path.join(_ZHB_CACHE_DIR, filename)
+        try:
+            st = os.stat(path)
+        except OSError:
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            continue
+        identity = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        names = _read_local_zhb_names(path, identity)
+        if names is not None:
+            return names.get(code)
+        attempts += 1
+        if attempts >= 3:  # Same bounded fallback as get_zhb().
+            break
+    return None
 
 
 def cache_stock_name_from_network(code: str, name: str) -> None:

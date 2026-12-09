@@ -107,7 +107,7 @@ V9.1 更新：
   - 缓存层支持 trading_day 过期策略（F10 高频分类按交易日过期）
 
 使用方式与旧版兼容，新增混合模式：
-  python main.py --sht 600519 --med 002310 --lng 688088 --ful 600519
+  python main.py --sht 600519 --med 002310 --lng 688088
   python main.py --all 600519 000858
   python main.py --sht 111111 --all 555555     # 短线处理111111+555555，其他类型只处理555555
   python main.py --val --mak --no-upload
@@ -115,6 +115,8 @@ V9.1 更新：
 
 import argparse
 import asyncio
+import codecs
+import io
 import os
 import sys
 import time
@@ -135,7 +137,7 @@ ensure_utf8_stdio()
 # 新的混合模式参数处理策略：
 # 1. 如果指定了--all，则每个脚本类型的股票 = 单独指定股票 + --all股票
 # 2. 如果没有指定--all，则每个脚本类型使用单独指定的股票
-# 3. 支持空列表：例如--all []表示只处理所有类型的空列表（全市场扫描）
+# 3. 全市场报告通过 --val / --mak 单独启用，不由空 --all 触发
 # 4. 合并时自动去重：--sht 600519 --all 600519 → 短线只处理一次600519
 
 _SCRIPT_DIR = get_script_dir()
@@ -196,14 +198,13 @@ def parse_args():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 示例:
-  python main.py --sht 600519 002310 --med 002310 --lng 688088 --ful 600519 --val --mak
-      顺序运行: 短线 + 中线 + 长线 + 全维度分析 + 全市场选股 + 异动扫描
+  python main.py --sht 600519 002310 --med 002310 --lng 688088 --val --mak
+      启用: 短线、中线、长线、全市场选股和异动扫描
       注意: 每个脚本内部以 Semaphore(3) 并发 3 只股票 —— 脚本串行避免请求叠加被封
 
-  python main.py --all 600519 000858     所有报告共用同一股票列表（传统模式）
+  python main.py --all 600519 000858     短线、中线和长线报告共用同一股票列表
   python main.py --sht 111111 --all 555555  短线处理111111+555555，其他类型处理555555（混合模式）
   python main.py --sht 600519            只跑短线
-  python main.py --ful 600519           只跑全维度分析
   python main.py --val --no-upload        只跑全市场选股，不上传 GD
   python main.py --mak                    只跑异动扫描（不需要股票代码）
   python main.py --sht 600519 --med 600519 --lng 600519 --no-upload --concurrency 2
@@ -218,7 +219,7 @@ def parse_args():
     parser.add_argument(
         "--ful",
         nargs="*",
-        default=[],
+        default=None,
         help="V16.1 已下线：全维度报告不再生成，请用 --sht/--med/--lng",
     )
     parser.add_argument("--val", action="store_true", help="全市场选股报告（不需要股票代码）")
@@ -227,7 +228,7 @@ def parse_args():
         "--all",
         nargs="*",
         default=[],
-        help="所有报告共用此股票列表（将与单独指定的参数合并，支持混合批量处理）",
+        help="短线、中线和长线报告共用的股票列表（与各自参数合并）",
     )
     parser.add_argument(
         "-o",
@@ -248,12 +249,15 @@ def parse_args():
     return parser.parse_args()
 
 
+_REPORT_STDOUT_CHUNK_BYTES = 8192
+_REPORT_IDLE_TIMEOUT_SECONDS = 900  # 全市场策略阶段可能长时间无输出
+_REPORT_POLL_SECONDS = 5
+
+
 async def _run_script_async(
     script: str, stock_codes: list, output_dir: str, no_upload: bool, label: str
 ) -> tuple:
     """asyncio 子进程方式并发运行一个报告脚本。
-
-    asyncio 子进程方式并发运行一个报告脚本。
 
     在混合模式下，每个脚本会批量处理指定的股票代码列表，
     充分利用脚本内部的并发机制（Semaphore(3)）来提高效率。
@@ -278,7 +282,7 @@ async def _run_script_async(
     codes_str = " ".join(stock_codes) if stock_codes else "(无股票代码)"
     print(f"▶ [{label}] 启动: {script} {codes_str}", flush=True)
 
-    t0 = time.time()
+    t0 = time.monotonic()
     # V16.2.4 (B1): proc 预初始化 —— create_subprocess_exec 抛异常（OSError/权限）时
     # except 块引用 proc 不再 NameError 遮蔽真实异常
     proc = None
@@ -294,84 +298,90 @@ async def _run_script_async(
             env=sub_env,
         )
 
-        # 异步实时打印子进程输出（解决 Windows 缓冲问题）
-        # V17.0: 增加输出活性时间戳——供卡死检测使用(子进程每行输出更新)
-        _out_state = {"last_ts": time.time()}
+        last_output = time.monotonic()
 
         async def _drain_output() -> None:
+            nonlocal last_output
             if proc.stdout is None:
                 return
-            while True:
-                line = await proc.stdout.readline()
-                if not line:
-                    break
-                _out_state["last_ts"] = time.time()
-                # 子进程输出继承父进程控制台编码（Windows GBK / Linux UTF-8）
-                # V16.3 B3: 去掉 gbk 兜底分支——errors="replace" 永不抛 UnicodeDecodeError（不可达）
-                print(line.decode("utf-8", errors="replace").rstrip(), flush=True)
+            # readline() 默认不能处理超长行；按固定大小读取，未换行也算活跃。
+            # 增量解码保留跨块的 UTF-8 字符，不累计整行或整个日志。
+            utf8 = codecs.getincrementaldecoder("utf-8")(errors="replace")
+            decoder = io.IncrementalNewlineDecoder(utf8, translate=True)
+            needs_newline = False
+            while chunk := await proc.stdout.read(_REPORT_STDOUT_CHUNK_BYTES):
+                last_output = time.monotonic()
+                rendered = decoder.decode(chunk)
+                if rendered:
+                    print(rendered, end="", flush=True)
+                    needs_newline = not rendered.endswith("\n")
+            tail = decoder.decode(b"", final=True)
+            if tail or needs_newline:
+                print(tail, flush=True)
 
         drain_task = asyncio.create_task(_drain_output())
-        # V17.0: 去除固定超时(单一时间维度会误杀正常慢任务——35 只 sht 20 分钟持续有输出
-        # 曾被 875s 估算超时误杀, 历史 V15.4.2/V16.3 O39/V16.4.1 三度调参仍误伤)。
-        # 改为「输出活性检测」: 子进程持续输出=正常运行, 无限等待;
-        # 无任何输出超过 _STALL_TIMEOUT 判定卡死(正常脚本每只股票/每阶段都会打印进度)。
-        # M1 死分支修复：原外层 `except asyncio.TimeoutError: pass` 永触发（内层 wait_for
-        # 的 TimeoutError 已被内层 except 捕获），属死分支，移除外层 try/except。
-        _STALL_TIMEOUT = 900  # 无输出 15 分钟判定卡死(全市场 val 策略阶段可能静默较久)
-        rc = None
-        while True:
-            if time.time() - _out_state["last_ts"] > _STALL_TIMEOUT:
+        # 持续输出的慢任务不受总运行时长限制；超时只看最近一次成功读取。
+        while proc.returncode is None:
+            if drain_task.done():
+                drain_task.result()  # 读取失败立即报错，不等到空闲超时。
+            if time.monotonic() - last_output > _REPORT_IDLE_TIMEOUT_SECONDS:
                 print(
-                    f"⚠ [{label}] {script} 无输出 {_STALL_TIMEOUT}s，判定卡死，强制 kill",
+                    f"⚠ [{label}] {script} 无输出 {_REPORT_IDLE_TIMEOUT_SECONDS}s，判定卡死，强制 kill",
                     flush=True,
                 )
-                proc.kill()
+                try:
+                    proc.kill()
+                except ProcessLookupError:
+                    # 状态检查后自行退出时，保留实际退出码。
+                    break
                 await proc.wait()
-                drain_task.cancel()
-                return script, -1, time.time() - t0, label
+                return script, -1, time.monotonic() - t0, label
             try:
-                rc = await asyncio.wait_for(proc.wait(), timeout=5)
+                await asyncio.wait_for(proc.wait(), timeout=_REPORT_POLL_SECONDS)
                 break
             except asyncio.TimeoutError:
                 pass
+        rc = await proc.wait()
         # 等待输出排空
         try:
             await asyncio.wait_for(drain_task, timeout=5)
         except asyncio.TimeoutError:
             drain_task.cancel()
-        dt = time.time() - t0
+        dt = time.monotonic() - t0
         status = "完成" if rc == 0 else f"失败({rc})"
         print(f"✔ [{label}] {script} {status} ({dt:.1f}s)", flush=True)
         return script, rc, dt, label
-    except KeyboardInterrupt:
-        # V15.4.2 修复: Ctrl+C 时强制 kill 子进程，避免变成孤儿进程继续运行
-        # Windows 上 asyncio.run() 抛 KeyboardInterrupt 后不会自动 kill 子进程
+    except (asyncio.CancelledError, KeyboardInterrupt) as exc:
+        # asyncio.run() 通常先取消主任务；gather 将取消传递给报告任务。
+        # 中断时先回收仍在执行的报告，再保留取消语义让上层处理。
         if proc is not None and proc.returncode is None:
             try:
-                proc.kill()
+                try:
+                    proc.kill()
+                except ProcessLookupError:
+                    pass  # 进程可能在状态检查后自行退出。
                 await proc.wait()
-                # V16.3 B3: 原 'drain_task' in locals() 恒为 True（L309 已初始化）——死条件
-                # M8: 加 None 检查——KeyboardInterrupt 在 drain_task 赋值前触发时其为 None
-                if drain_task is not None and not drain_task.done():
-                    drain_task.cancel()
-                print(f"⚠ [{label}] {script} 被用户中断，已 kill 子进程", flush=True)
-            except Exception as _ke:
-                print(f"⚠ [{label}] {script} kill 子进程失败: {_ke}", flush=True)
-        else:
-            print(f"⚠ [{label}] {script} 被用户中断", flush=True)
-        return script, 130, time.time() - t0, label
+                print(f"⚠ [{label}] {script} 被用户中断，已回收子进程", flush=True)
+            except Exception as stop_error:
+                print(f"⚠ [{label}] {script} 回收子进程失败: {stop_error}", flush=True)
+        if isinstance(exc, asyncio.CancelledError):
+            raise
+        return script, 130, time.monotonic() - t0, label
     except Exception as e:
-        # V15.4.2 修复: 其他异常也尝试 kill 子进程
+        # 保留首次异常，进程已退出或终止失败不能遮蔽它。
         if proc is not None and proc.returncode is None:
             try:
                 proc.kill()
                 await proc.wait()
-            except Exception:
-                # V16.3 C5: kill 已失败(进程已退出/权限)——外部异常已由上层打印，
-                # 此处吞掉避免二次报错干扰主异常信息（有意容错）
+            except OSError:
                 pass
         print(f"✖ [{label}] {script} 运行异常: {e}", flush=True)
-        return script, 1, time.time() - t0, label
+        return script, 1, time.monotonic() - t0, label
+    finally:
+        if drain_task is not None:
+            if not drain_task.done():
+                drain_task.cancel()
+            await asyncio.gather(drain_task, return_exceptions=True)
 
 
 def _all_tasks_succeeded(results_raw: list, expected_count: int) -> bool:
@@ -408,26 +418,29 @@ def _plan_task_batches(tasks_info: list, concurrency: int) -> list[list]:
     return batches
 
 
-async def main_async():
+async def main_async(*, check_runtime_dependencies: bool = False):
     args = parse_args()
 
     # 清洗股票代码：提取6位数字、去重、过滤无效项
     args.sht = clean_codes(args.sht, verbose=True)
     args.med = clean_codes(args.med, verbose=True)
     args.lng = clean_codes(args.lng, verbose=True)
-    args.ful = clean_codes(args.ful, verbose=True)
     args.all = clean_codes(args.all, verbose=True)
 
-    # 判断运行模式
-    has_flag = any([args.sht, args.med, args.lng, args.ful, args.val, args.mak, args.all])
+    if args.ful is not None:
+        print(
+            "⚠ [ful] V16.1 已下线：全维度报告不再单独生成。技术/风险能力已并入 sht/med/lng。",
+            flush=True,
+        )
+        print("  → 请改用 --sht/--med/--lng 获取对应持有周期报告", flush=True)
 
-    if not has_flag:
-        # V16.4.1: 原注释"默认跑 --all 全市场扫描"与实际不符(args.all=[] → tasks_info 空 → exit);
-        # is_all_mode 死变量已删
-        args.all = []
-    else:
-        # 有参数时：如果指定了--all，则与单独指定参数共存
-        pass  # 混合模式：每个脚本类型 = 单独指定 + --all 合并
+    if not any((args.sht, args.med, args.lng, args.val, args.mak, args.all)):
+        print("  没有可运行的脚本，请检查参数，或用 --help 查看用法。", flush=True)
+        # 保留无参数调用的兼容行为；明确传参却未运行任务属于用法错误。
+        sys.exit(2 if len(sys.argv) > 1 else 0)
+
+    if check_runtime_dependencies:
+        check_dependencies()
 
     output_dir = ensure_output_dir(args.output)
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -453,7 +466,7 @@ async def main_async():
     # 构造所有待运行的任务
     # V10.0: 调整顺序为 val → mak → sht → med → lng → ful，
     #        让全市场扫描产生的缓存被后续单股分析脚本复用
-    tasks_info = []
+    tasks_info: list[tuple[str, list[str], str, bool, str]] = []
     suffix = "_research_report.py" if args.research else "_report.py"
 
     # 第一阶段：全市场扫描（产生大量缓存）
@@ -472,19 +485,7 @@ async def main_async():
         if codes:
             tasks_info.append((f"get_{horizon}{suffix}", codes, output_dir, args.no_upload, label))
 
-    # V16.1: FUL 已下线（引擎迁移至 sc_technical/sc_risk，能力并入 sht/med/lng）
-    if args.ful:
-        print(
-            "⚠ [ful] V16.1 已下线：全维度报告不再单独生成。技术/风险能力已并入 sht/med/lng。",
-            flush=True,
-        )
-        print("  → 请改用 --sht/--med/--lng 获取对应持有周期报告", flush=True)
-
-    if not tasks_info:
-        print("  没有可运行的脚本，请检查参数。", flush=True)
-        sys.exit(0)
-
-    total_t0 = time.time()
+    total_t0 = time.monotonic()
     task_batches = _plan_task_batches(tasks_info, conc)
     print(f"▶ 准备运行 {len(tasks_info)} 个报告脚本 (最多 {conc} 个并发进程)", flush=True)
 
@@ -506,14 +507,14 @@ async def main_async():
             print(f"  [第 {batch_idx} 批完成] 等待 2s 后启动下一批（避免来源请求突发）", flush=True)
             await asyncio.sleep(2.0)
 
-    total_time = time.time() - total_t0
-    results = {}
+    total_time = time.monotonic() - total_t0
+    results: dict[str, tuple[int, float, str]] = {}
     for item in results_raw:
         if isinstance(item, BaseException):
             print(f"  ✖ 任务异常: {item}", flush=True)
             continue
         script, rc, dt, label = item
-        results[script] = (rc, dt, label, [])
+        results[script] = (rc, dt, label)
 
     # 汇总
     print(f"{'=' * 60}", flush=True)
@@ -522,7 +523,7 @@ async def main_async():
         + f"(最多 {conc} 并发；HTTP来源组与Eastmoney全局/风险组分别做跨进程限流)",
         flush=True,
     )
-    for name, (rc, dt, label, _) in results.items():
+    for rc, dt, label in results.values():
         status = "OK" if rc == 0 else f"FAIL({rc})"
         print(f"  {label}: {status} ({dt:.1f}s)", flush=True)
     print(f"{'=' * 60}", flush=True)
@@ -551,12 +552,11 @@ async def main_async():
 def main():
     """同步入口（向后兼容）"""
     try:
-        asyncio.run(main_async())
+        asyncio.run(main_async(check_runtime_dependencies=True))
     except KeyboardInterrupt:
         print("\n用户中断，退出。", flush=True)
         sys.exit(130)
 
 
 if __name__ == "__main__":
-    check_dependencies()
     main()

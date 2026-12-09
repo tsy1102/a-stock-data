@@ -1091,6 +1091,8 @@ def get_stock_changes(change_type: str = "8201") -> List[Dict[str, Any]]:
         from stock_common.stock_calendar import get_last_trading_day
         from stock_common.sc_network import _quick_request
 
+        # 不为无法可靠标注日期的行情发起请求。
+        _date = get_last_trading_day().strftime("%m-%d")
         _params: Dict[str, Any] = {
             "type": change_type,
             "ut": "7eea3edcaed734bea9cbfc24409ed989",
@@ -1111,7 +1113,6 @@ def get_stock_changes(change_type: str = "8201") -> List[Dict[str, Any]]:
         resp.raise_for_status()
         body = resp.json().get("data") or {}
         items = body.get("allstock", []) or []
-        _date = get_last_trading_day().strftime("%m-%d")
         rows = []
         for item in items:
             if not isinstance(item, dict):

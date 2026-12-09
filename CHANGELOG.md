@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.2] - 2026-12-10
+
+### 字段轮转第 131 轮：KPL W8 公开资料复核
+- 复核 W8 大单净额、机构增仓 Q1、人气值和人气排名变化 4 条路径；官方产品资料提供标签和季度更新线索，但未精确映射到 W8 原始槽位，主字典仍有 320 条日常未验证路径。
+- 登记 KPH 开盘红与 KPL 开盘啦的网页产品边界，4 条路径保持 `unverified` 并按明确的新证据条件暂缓重复破解；不改采集与来源路由。
+- 详见[第 131 轮记录](docs/field_verification/research/20261210_unknown_field_rotation_round131.md)和[公开网页研究](docs/field_verification/adjudications/public_web/20261210_public_web_research.md)。
+
 ## [17.9.1] - 2026-12-10
 
 ### 字段轮转第 130 轮与证据复验

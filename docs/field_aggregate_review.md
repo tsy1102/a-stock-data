@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 849 条逐源记录。
+> 聚合歧义 185 个 code；聚合定义不完整 107 个 code；疑似合并文本 849 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1098,14 +1098,14 @@
 | 东财-ulist239(np/get) · `f136` | — | — | — | `unverified` |
 | 东财-资金流(em_fund_flow) · `f136` | fund_main_sell | 东方财富个股资金流分类口径下，当日主力类别卖出金额；留存可比较样本均满足 f136 = 超大单卖出 f139 + 大单卖出 f142。该值描述东方财富分类结果，不代表特定账户或真实机构身份。 | 元 | `verified` |
 
-### `f137` — incomplete
+### `f137` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_status_conflict；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f137` | fund_main_today | 主力资金净流入金额（当日）；与超大单和大单净流入之和一致，不表示投资者账户身份。 | 元 | `verified` |
-| 东财-ulist239(np/get) · `f137` | — | — | — | `conflict` |
+| 东财-ulist239(np/get) · `f137` | f137 | — | — | `unverified` |
 | 东财-资金流(em_fund_flow) · `f137` | fund_main_today | 主力资金净流入金额（当日）；与超大单和大单净流入之和一致，不表示投资者账户身份。 | 元 | `verified` |
 
 ### `f138` — incomplete
@@ -1140,26 +1140,26 @@
 
 ### `f140` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_status_conflict；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f140` | f140 | 板块领涨股代码 | - | `verified` |
 | 东财-push2(stock/get) · `f140` | fund_super_today | 东方财富“超大单”类别资金净流入金额（当日；不表示账户身份）。 | 元 | `verified` |
 | 东财-slist · `f140` | f140 | 板块龙头股代码 | — | `verified` |
-| 东财-ulist239(np/get) · `f140` | — | — | — | `conflict` |
+| 东财-ulist239(np/get) · `f140` | f140 | — | — | `unverified` |
 | 东财-资金流(em_fund_flow) · `f140` | fund_super_today | 东方财富“超大单”类别资金净流入金额（当日；不表示账户身份）。 | 元 | `verified` |
 
 ### `f141` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_status_conflict；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f141` | clist_leader_stock_market_id | 领涨股票的市场编号；与 f140 股票代码组合成东方财富 unify/r/{market}.{code} 行情路由。 | 市场编号 | `verified` |
 | 东财-push2(stock/get) · `f141` | fund_large_buy | 东方财富“大单”类别资金流入金额（当日，按该页面的资金流分类口径；不代表账户身份）。 | 元 | `verified` |
 | 东财-slist · `f141` | f141 | 板块龙头股的东财 secid 市场前缀，与同记录 f140 龙头股代码配套；0 表示深市或北交所，1 表示沪市；无龙头代码时返回 -。 | — | `verified` |
-| 东财-ulist239(np/get) · `f141` | — | — | — | `conflict` |
+| 东财-ulist239(np/get) · `f141` | f141 | — | — | `unverified` |
 | 东财-资金流(em_fund_flow) · `f141` | fund_large_buy | 东方财富“大单”类别资金流入金额（当日，按该页面的资金流分类口径；不代表账户身份）。 | 元 | `verified` |
 
 ### `f142` — ambiguous
@@ -1192,14 +1192,14 @@
 | 东财-ulist239(np/get) · `f144` | f144 | 最新价/现价 | 元 | `verified` |
 | 东财-资金流(em_fund_flow) · `f144` | fund_mid_buy | 东方财富个股资金流分类口径下，当日中单类别流入/买入金额；此分类不表示投资者账户身份。 | 元 | `verified` |
 
-### `f145` — incomplete
+### `f145` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_status_conflict；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f145` | fund_mid_sell | 东方财富个股资金流分类口径下，当日中单类别流出/卖出金额；此分类不表示投资者账户身份。 | 元 | `verified` |
-| 东财-ulist239(np/get) · `f145` | — | — | — | `conflict` |
+| 东财-ulist239(np/get) · `f145` | f145 | — | — | `unverified` |
 | 东财-资金流(em_fund_flow) · `f145` | fund_mid_sell | 东方财富个股资金流分类口径下，当日中单类别流出/卖出金额；此分类不表示投资者账户身份。 | 元 | `verified` |
 
 ### `f146` — ambiguous

@@ -2378,6 +2378,7 @@ def _validated_unverified_candidates(
     allowed_resolutions = {
         "registry_status_only_single_source",
         "aggregate_status_scope_unresolved",
+        "source_scoped_reference_status",
         "status_missing",
         "historical_meaning_withdrawn_unresolved",
         "runtime_path_unregistered",

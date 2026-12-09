@@ -1478,6 +1478,86 @@
         "开盘啦 KPL 第一方资料明确映射 W8 [59] 并说明比较时点、市场/板块范围及正负方向。",
         "取得同一 KPL 产品同一时点的排名基准和变化方向，能够覆盖 W8 样本股票并逐值解释 [59]；KPH 排名定义不得代替。"
       ]
+    },
+    {
+      "field_id": "ulist239.f137",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "轮动复核未找到同一 /api/qt/ulist.np/get 完整路径的命名锚或当前可逐值核验的正式参照。旧汇总把其他 endpoint 的 f137 语义并入该路径，现已按 ⚠️ 当前字段状态纠正为 unverified；来源状态修复不定义 f137 的业务含义。重复扫描相同材料不会提供新的区分证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/20261210_source_scope_status_resolution.md",
+          "sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_round129_remaining_unknowns.csv",
+          "sha256": "22a47b94102f1db0e81c231fd82b4371287b473600dfcf53ff08975c0c8e47d3"
+        }
+      ],
+      "reopen_when": [
+        "东方财富第一方资料精确说明 /api/qt/ulist.np/get::f137 的字段含义和单位，并能映射到该完整路径。",
+        "取得日期合格的 Ulist 原始 f137 非占位值，并有同 endpoint 官方命名字段可逐值核对；其他 endpoint 的 f137 不得代替。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f140",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "现有 Ulist 字段记录标注 20 股样本全空且无网页真值；相同空值不提供可区分语义的信息。状态已纠正为 unverified，字段本身不据空值证伪，也不从其他 endpoint 的 f140 继承释义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/20261210_source_scope_status_resolution.md",
+          "sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_round129_remaining_unknowns.csv",
+          "sha256": "22a47b94102f1db0e81c231fd82b4371287b473600dfcf53ff08975c0c8e47d3"
+        }
+      ],
+      "reopen_when": [
+        "日期和采集时段合格的 Ulist 原始响应中出现非空且变化的 f140 样本，覆盖至少两个证券或来源日。",
+        "东方财富第一方资料精确说明 /api/qt/ulist.np/get::f140 的字段含义、单位和适用范围。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f141",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "现有 Ulist 字段记录标注 20 股样本全空且无网页真值；同号 Push2 f141 是另一 endpoint 路径，不能赋予 Ulist f141 语义。状态已纠正为 unverified，等待新样本或精确官方契约。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/20261210_source_scope_status_resolution.md",
+          "sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_round129_remaining_unknowns.csv",
+          "sha256": "22a47b94102f1db0e81c231fd82b4371287b473600dfcf53ff08975c0c8e47d3"
+        }
+      ],
+      "reopen_when": [
+        "日期和采集时段合格的 Ulist 原始响应中出现非空且变化的 f141 样本，覆盖至少两个证券或来源日。",
+        "东方财富第一方资料精确说明 /api/qt/ulist.np/get::f141 的字段含义、单位和适用范围。"
+      ]
+    },
+    {
+      "field_id": "ulist239.f145",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "Ulist 参考表明确标注该位置与 Push2 f145 属异索引；跨 endpoint 同号值不能形成命名锚。当前完整路径仍未验证，暂停重复扫描同一批无新证据材料。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/20261210_source_scope_status_resolution.md",
+          "sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_round129_remaining_unknowns.csv",
+          "sha256": "22a47b94102f1db0e81c231fd82b4371287b473600dfcf53ff08975c0c8e47d3"
+        }
+      ],
+      "reopen_when": [
+        "同一 Ulist endpoint 的官方字段契约给出 f145 含义，或一个日期合格的同 endpoint 配套命名值可逐值验证。",
+        "不得以 Push2 / stock/get::f145 的同号标签或数值作为 Ulist f145 的释义。"
+      ]
     }
   ]
 }

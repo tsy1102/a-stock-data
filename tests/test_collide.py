@@ -1041,7 +1041,10 @@ def test_cracking_targets_require_exact_unverified_registry_identity():
     assert (collide.alias_src("ulist239.f63"), collide.code_of("ulist239.f63")) in (
         context["unverified_targets"]
     )
-    assert (collide.alias_src("ulist239.f145"), collide.code_of("ulist239.f145")) not in (
+    # The exact Ulist path is unverified even though the aggregate f145 row is
+    # verified for other Eastmoney endpoints. Its deferred review is applied
+    # after raw target selection, so source identity must remain in this set.
+    assert (collide.alias_src("ulist239.f145"), collide.code_of("ulist239.f145")) in (
         context["unverified_targets"]
     )
 
@@ -1054,7 +1057,7 @@ def test_cracking_targets_require_exact_unverified_registry_identity():
         target_identities=context["unverified_targets"],
     )
 
-    assert left_ids == ["ulist239.f63"]
+    assert set(left_ids) == {"ulist239.f63", "ulist239.f145"}
 
 
 def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():

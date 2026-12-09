@@ -1,4 +1,7 @@
-from scripts.reconcile_field_registry import reconcile_registry
+from scripts.reconcile_field_registry import (
+    reconcile_registry,
+    resolve_aggregate_scope_status_conflicts,
+)
 import pytest
 
 
@@ -78,7 +81,7 @@ def test_nonverified_aggregate_labels_are_not_distributed_to_multiple_sources(ag
     )
 
 
-def test_exact_source_evidence_preserves_verification_and_exposes_conflict():
+def test_exact_source_status_overrides_multi_source_aggregate_status():
     current = {
         "meta": {},
         "fields": [
@@ -98,11 +101,102 @@ def test_exact_source_evidence_preserves_verification_and_exposes_conflict():
     migrated, _ = reconcile_registry(current, extracted)
     by_source = {record["source"]: record for record in migrated["source_fields"]}
 
-    assert by_source["src-a"]["status"] == "conflict"
-    assert by_source["src-a"]["status_resolution"] == "status_conflict"
+    assert by_source["src-a"]["status"] == "unverified"
+    assert by_source["src-a"]["status_resolution"] == "source_scoped_reference_status"
     assert by_source["src-b"]["status"] == "verified"
     assert by_source["src-b"]["status_resolution"] == "matched"
-    assert migrated["fields"][0]["status"] == "conflict"
+    assert migrated["fields"][0]["status"] == "unverified"
+
+
+def test_exact_source_status_mismatch_with_single_source_remains_conflict():
+    current = {
+        "meta": {},
+        "fields": [
+            {"code": "value", "source": "src-a", "sources": ["src-a"], "status": "verified"}
+        ],
+        "mappings": [],
+    }
+    extracted = {"source_fields": [_reference("src-a", "value", ["unverified"])]}
+
+    migrated, _ = reconcile_registry(current, extracted)
+
+    record = migrated["source_fields"][0]
+    assert record["status"] == "conflict"
+    assert record["status_resolution"] == "status_conflict"
+
+
+def test_existing_aggregate_scope_conflicts_are_reconciled_with_audit_evidence():
+    source_a = {
+        "source": "src-a",
+        "code": "value",
+        "identity": "src-a::value",
+        "path": "value",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "conflict",
+        "status_resolution": "status_conflict",
+        "status_evidence": {
+            "reference_statuses": ["unverified"],
+            "reference_status_raw": ["different"],
+            "registry_aggregate_status": "verified",
+            "registry_aggregate_sources": ["src-a", "src-b"],
+            "values": ["unverified", "verified"],
+        },
+        "reference_evidence": [{"status": "unverified"}],
+        "attribute_conflicts": {},
+        "attribute_ambiguities": {},
+        "registry_aggregate": {
+            "code": "value",
+            "sources": ["src-a", "src-b"],
+            "status": "verified",
+        },
+    }
+    source_b = {
+        **source_a,
+        "source": "src-b",
+        "identity": "src-b::value",
+        "status": "verified",
+        "status_resolution": "matched",
+        "status_evidence": {
+            "reference_statuses": ["verified"],
+            "reference_status_raw": ["verified"],
+            "registry_aggregate_status": "verified",
+            "registry_aggregate_sources": ["src-a", "src-b"],
+            "values": ["verified"],
+        },
+        "reference_evidence": [{"status": "verified"}],
+    }
+    registry = {
+        "meta": {},
+        "fields": [],
+        "source_fields": [source_a, source_b],
+        "mappings": [],
+    }
+    extracted = {
+        "source_fields": [
+            _reference("src-a", "value", ["unverified"]),
+            _reference("src-b", "value", ["verified"]),
+        ]
+    }
+
+    updated, report = resolve_aggregate_scope_status_conflicts(
+        registry,
+        extracted,
+        evidence_ref="docs/field_verification/adjudications/example.md",
+        evidence_sha256="abc123",
+    )
+
+    assert report["resolved_count"] == 1
+    resolved = updated["source_fields"][0]
+    assert resolved["status"] == "unverified"
+    assert resolved["status_resolution"] == "source_scoped_reference_status"
+    assert resolved["status_evidence"]["registry_aggregate_status"] == "verified"
+    assert resolved["status_evidence"]["scope_resolution"]["evidence_sha256"] == "abc123"
+    assert updated["fields"][0]["status"] == "unverified"
+    assert updated["meta"]["source_field_stats"]["unverified"] == 1
 
 
 def test_aggregate_metadata_is_blank_when_any_source_row_is_blank():

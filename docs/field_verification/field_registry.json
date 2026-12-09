@@ -9,7 +9,6 @@
     "source_field_stats": {
       "aggregate_status_scope_unresolved": 156,
       "collector_output_container": 23,
-      "conflict": 4,
       "disproved": 402,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
@@ -28,9 +27,9 @@
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 206,
       "runtime_path_unregistered": 4,
-      "status_conflict": 4,
-      "unresolved": 6,
-      "unverified": 440,
+      "source_scoped_reference_status": 4,
+      "status_missing": 6,
+      "unverified": 444,
       "verified": 2121,
       "verified_by_empirical_addendum": 482,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -15682,14 +15681,13 @@
       "status": "conflict",
       "source_statuses": {
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "conflict",
+        "东财-ulist239(np/get)": "unverified",
         "东财-资金流(em_fund_flow)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_status_conflict",
         "source_statuses_differ",
         "unit_incomplete"
       ]
@@ -15792,16 +15790,14 @@
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
         "东财-slist": "verified",
-        "东财-ulist239(np/get)": "conflict",
+        "东财-ulist239(np/get)": "unverified",
         "东财-资金流(em_fund_flow)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
         "meaning_incomplete",
-        "source_status_conflict",
         "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
@@ -15827,16 +15823,14 @@
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
         "东财-slist": "verified",
-        "东财-ulist239(np/get)": "conflict",
+        "东财-ulist239(np/get)": "unverified",
         "东财-资金流(em_fund_flow)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
         "meaning_incomplete",
-        "source_status_conflict",
         "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
@@ -15933,14 +15927,13 @@
       "status": "conflict",
       "source_statuses": {
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "conflict",
+        "东财-ulist239(np/get)": "unverified",
         "东财-资金流(em_fund_flow)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_status_conflict",
         "source_statuses_differ",
         "unit_incomplete"
       ]
@@ -231671,22 +231664,21 @@
       "code": "f137",
       "identity": "东财-ulist239(np/get)::f137",
       "path": "f137",
-      "canonical": "",
+      "canonical": "f137",
       "meaning": "",
       "unit": "",
-      "section": "",
+      "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
         "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
       ],
-      "status": "conflict",
-      "status_resolution": "status_conflict",
+      "status": "unverified",
+      "status_resolution": "source_scoped_reference_status",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
         ],
         "reference_status_raw": [
-          "❌ 不同"
+          "⚠️"
         ],
         "registry_aggregate_status": "verified",
         "registry_aggregate_sources": [
@@ -231697,32 +231689,88 @@
         "values": [
           "unverified",
           "verified"
-        ]
+        ],
+        "scope_resolution": {
+          "rule": "source_scoped_reference_status",
+          "reason": "The current exact source reference is unverified. The differing registry status belongs to a multi-source aggregate and cannot override this full path. Stale reference projection details are retained below.",
+          "previous_status": "conflict",
+          "previous_status_resolution": "status_conflict",
+          "aggregate_status": "verified",
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        "source_reference_refresh": {
+          "previous": {
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [
+              "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+              "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+            ],
+            "reference_evidence": [
+              {
+                "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+                "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "❌ 不同",
+                "status": "unverified"
+              },
+              {
+                "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+                "canonical": "f137",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {
+              "canonical": [
+                "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "f137"
+              ]
+            },
+            "attribute_ambiguities": null
+          },
+          "previous_status_evidence": {
+            "reference_statuses": [
+              "unverified"
+            ],
+            "reference_status_raw": [
+              "❌ 不同"
+            ],
+            "values": [
+              "unverified",
+              "verified"
+            ]
+          },
+          "current_statuses": [
+            "unverified"
+          ],
+          "current_status_raw_values": [
+            "⚠️"
+          ],
+          "current_sections": [
+            "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+          ],
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        }
       },
       "reference_evidence": [
-        {
-          "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
-          "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "❌ 不同",
-          "status": "unverified"
-        },
         {
           "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
           "canonical": "f137",
           "meaning": "",
           "unit": "",
-          "status_raw": "",
-          "status": ""
+          "status_raw": "⚠️",
+          "status": "unverified"
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "f137"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f137",
         "sources": [
@@ -231736,7 +231784,8 @@
         "meaning": "",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "attribute_ambiguities": {}
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -232049,22 +232098,21 @@
       "code": "f140",
       "identity": "东财-ulist239(np/get)::f140",
       "path": "f140",
-      "canonical": "",
+      "canonical": "f140",
       "meaning": "",
       "unit": "",
-      "section": "",
+      "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
         "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
       ],
-      "status": "conflict",
-      "status_resolution": "status_conflict",
+      "status": "unverified",
+      "status_resolution": "source_scoped_reference_status",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
         ],
         "reference_status_raw": [
-          "❌ 不同"
+          "⚠️"
         ],
         "registry_aggregate_status": "verified",
         "registry_aggregate_sources": [
@@ -232077,32 +232125,88 @@
         "values": [
           "unverified",
           "verified"
-        ]
+        ],
+        "scope_resolution": {
+          "rule": "source_scoped_reference_status",
+          "reason": "The current exact source reference is unverified. The differing registry status belongs to a multi-source aggregate and cannot override this full path. Stale reference projection details are retained below.",
+          "previous_status": "conflict",
+          "previous_status_resolution": "status_conflict",
+          "aggregate_status": "verified",
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        "source_reference_refresh": {
+          "previous": {
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [
+              "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+              "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+            ],
+            "reference_evidence": [
+              {
+                "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+                "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "❌ 不同",
+                "status": "unverified"
+              },
+              {
+                "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+                "canonical": "f140",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {
+              "canonical": [
+                "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "f140"
+              ]
+            },
+            "attribute_ambiguities": null
+          },
+          "previous_status_evidence": {
+            "reference_statuses": [
+              "unverified"
+            ],
+            "reference_status_raw": [
+              "❌ 不同"
+            ],
+            "values": [
+              "unverified",
+              "verified"
+            ]
+          },
+          "current_statuses": [
+            "unverified"
+          ],
+          "current_status_raw_values": [
+            "⚠️"
+          ],
+          "current_sections": [
+            "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+          ],
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        }
       },
       "reference_evidence": [
-        {
-          "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
-          "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "❌ 不同",
-          "status": "unverified"
-        },
         {
           "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
           "canonical": "f140",
           "meaning": "",
           "unit": "",
-          "status_raw": "",
-          "status": ""
+          "status_raw": "⚠️",
+          "status": "unverified"
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "f140"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f140",
         "sources": [
@@ -232118,29 +232222,29 @@
         "meaning": "板块龙头股代码",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "attribute_ambiguities": {}
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f141",
       "identity": "东财-ulist239(np/get)::f141",
       "path": "f141",
-      "canonical": "",
+      "canonical": "f141",
       "meaning": "",
       "unit": "",
-      "section": "",
+      "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
         "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
       ],
-      "status": "conflict",
-      "status_resolution": "status_conflict",
+      "status": "unverified",
+      "status_resolution": "source_scoped_reference_status",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
         ],
         "reference_status_raw": [
-          "❌ 不同"
+          "⚠️"
         ],
         "registry_aggregate_status": "verified",
         "registry_aggregate_sources": [
@@ -232152,32 +232256,88 @@
         "values": [
           "unverified",
           "verified"
-        ]
+        ],
+        "scope_resolution": {
+          "rule": "source_scoped_reference_status",
+          "reason": "The current exact source reference is unverified. The differing registry status belongs to a multi-source aggregate and cannot override this full path. Stale reference projection details are retained below.",
+          "previous_status": "conflict",
+          "previous_status_resolution": "status_conflict",
+          "aggregate_status": "verified",
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        "source_reference_refresh": {
+          "previous": {
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [
+              "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+              "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+            ],
+            "reference_evidence": [
+              {
+                "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+                "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "❌ 不同",
+                "status": "unverified"
+              },
+              {
+                "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+                "canonical": "f141",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {
+              "canonical": [
+                "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "f141"
+              ]
+            },
+            "attribute_ambiguities": null
+          },
+          "previous_status_evidence": {
+            "reference_statuses": [
+              "unverified"
+            ],
+            "reference_status_raw": [
+              "❌ 不同"
+            ],
+            "values": [
+              "unverified",
+              "verified"
+            ]
+          },
+          "current_statuses": [
+            "unverified"
+          ],
+          "current_status_raw_values": [
+            "⚠️"
+          ],
+          "current_sections": [
+            "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+          ],
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        }
       },
       "reference_evidence": [
-        {
-          "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
-          "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "❌ 不同",
-          "status": "unverified"
-        },
         {
           "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
           "canonical": "f141",
           "meaning": "",
           "unit": "",
-          "status_raw": "",
-          "status": ""
+          "status_raw": "⚠️",
+          "status": "unverified"
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "f141"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f141",
         "sources": [
@@ -232192,7 +232352,8 @@
         "meaning": "",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "attribute_ambiguities": {}
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -232532,22 +232693,21 @@
       "code": "f145",
       "identity": "东财-ulist239(np/get)::f145",
       "path": "f145",
-      "canonical": "",
+      "canonical": "f145",
       "meaning": "",
       "unit": "",
-      "section": "",
+      "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
         "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
       ],
-      "status": "conflict",
-      "status_resolution": "status_conflict",
+      "status": "unverified",
+      "status_resolution": "source_scoped_reference_status",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
         ],
         "reference_status_raw": [
-          "❌ 不同"
+          "⚠️"
         ],
         "registry_aggregate_status": "verified",
         "registry_aggregate_sources": [
@@ -232558,32 +232718,88 @@
         "values": [
           "unverified",
           "verified"
-        ]
+        ],
+        "scope_resolution": {
+          "rule": "source_scoped_reference_status",
+          "reason": "The current exact source reference is unverified. The differing registry status belongs to a multi-source aggregate and cannot override this full path. Stale reference projection details are retained below.",
+          "previous_status": "conflict",
+          "previous_status_resolution": "status_conflict",
+          "aggregate_status": "verified",
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        },
+        "source_reference_refresh": {
+          "previous": {
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [
+              "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+              "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+            ],
+            "reference_evidence": [
+              {
+                "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
+                "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "❌ 不同",
+                "status": "unverified"
+              },
+              {
+                "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+                "canonical": "f145",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {
+              "canonical": [
+                "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+                "f145"
+              ]
+            },
+            "attribute_ambiguities": null
+          },
+          "previous_status_evidence": {
+            "reference_statuses": [
+              "unverified"
+            ],
+            "reference_status_raw": [
+              "❌ 不同"
+            ],
+            "values": [
+              "unverified",
+              "verified"
+            ]
+          },
+          "current_statuses": [
+            "unverified"
+          ],
+          "current_status_raw_values": [
+            "⚠️"
+          ],
+          "current_sections": [
+            "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+          ],
+          "evidence_ref": "docs\\field_verification\\adjudications\\20261210_source_scope_status_resolution.md",
+          "evidence_sha256": "7585ebae5a1ca20a4f03b773a80f97a510b5d910cb44c4d5922717be434410de"
+        }
       },
       "reference_evidence": [
-        {
-          "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
-          "canonical": "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "meaning": "",
-          "unit": "",
-          "status_raw": "❌ 不同",
-          "status": "unverified"
-        },
         {
           "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
           "canonical": "f145",
           "meaning": "",
           "unit": "",
-          "status_raw": "",
-          "status": ""
+          "status_raw": "⚠️",
+          "status": "unverified"
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "f145"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f145",
         "sources": [
@@ -232597,7 +232813,8 @@
         "meaning": "",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "attribute_ambiguities": {}
     },
     {
       "source": "东财-ulist239(np/get)",

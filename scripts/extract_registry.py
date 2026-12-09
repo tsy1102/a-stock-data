@@ -277,6 +277,8 @@ def normalize_status(raw: str) -> str:
     # 已弃用 / 未接入
     if "弃用" in t or "未接入" in t or "退役" in t or "deprecated" in t.lower():
         return "deprecated"
+    if "⚠" in t:
+        return "unverified"
     # 显式声明未实证/待核实/待破解/待数值对撞/疑点/常量占位/无信息量
     if (
         "未实证" in t
@@ -334,10 +336,11 @@ def _parse_align_id(idstr: str):
     return None, None
 
 
-# 状态标记（用于行内状态信号定位；⏸ 覆盖 ⏸️ 变体）
+# 状态标记（⚠ 表示未验证；⏸ 覆盖 ⏸️ 变体）
 _STATUS_MARKS = (
     "✅",
     "❌",
+    "⚠",
     "⏸",
     "证伪",
     "推翻",

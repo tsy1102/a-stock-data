@@ -42,6 +42,7 @@ def _source_field_counts(records: list[dict[str, Any]]) -> Counter:
 _STATUS_RESOLUTION_NOTES = {
     "registry_status_only_single_source": "只有来源自身状态，历史聚合信息不足以进一步归属",
     "aggregate_status_scope_unresolved": "历史聚合状态尚不能可靠映射到逐源身份",
+    "source_scoped_reference_status": "精确来源路径状态优先于多来源汇总状态；字段语义仍未验证",
     "matched": "历史逐源状态与聚合状态一致，但仍未定案",
     "status_missing": "缺少可用的历史状态记录",
     "reference_meaning_unresolved": "含义缺失或属性未能对齐，不能作为已定语义",

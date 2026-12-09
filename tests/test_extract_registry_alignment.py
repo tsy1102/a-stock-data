@@ -1,6 +1,11 @@
 from scripts import extract_registry as er
 
 
+def test_warning_marker_is_read_as_unverified_status():
+    assert er._row_status(["f137", "⚠️", "待破解"], 1) == "⚠️"
+    assert er.normalize_status("⚠️") == "unverified"
+
+
 def test_grouped_meaning_aligns_by_cardinality_and_composite_unit_stays_scalar():
     tokens = ["f1", "f2"]
 

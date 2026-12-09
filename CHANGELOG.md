@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.3] - 2026-12-10
+
+### 字段轮转第 132 轮：修正来源状态误冲突
+- 修复 `⚠️` 待破解标记未被注册表提取器识别的问题；按完整来源路径纠正 4 条东财 Ulist 字段的多来源汇总状态冲突，恢复为 `unverified` 并暂缓重复扫描直至出现新证据，不新增字段释义或映射。
+- 增加受证据记录约束的状态范围修复入口、保留旧投影证据，并补充单来源真实冲突与多来源同码场景回归。
+- 详见[状态范围裁决记录](docs/field_verification/adjudications/20261210_source_scope_status_resolution.md)和[第 132 轮记录](docs/field_verification/research/20261210_unknown_field_rotation_round132.md)。
+
 ## [17.9.2] - 2026-12-10
 
 ### 字段轮转第 131 轮：KPL W8 公开资料复核

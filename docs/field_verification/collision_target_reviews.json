@@ -1397,6 +1397,23 @@
         "东方财富第一方资料精确说明 /api/qt/ulist.np/get::f93 的语义与单位，并能映射到本项目完整路径。",
         "出现独立权威定义和可复现的逐值核验方法，足以区分具体候选释义。"
       ]
+    },
+    {
+      "field_id": "kpl_w8.close_seal_amount",
+      "status": "deferred",
+      "reviewed_on": "2026-12-09",
+      "rationale": "2026-12-04 的合格 W8 历史响应覆盖 27 只股票，只有 605018 一条非零值；该值及 max_seal_amount 与同数据日 KPL limit_up_detail 的 seal_amount/max_seal 精确相等。开盘啦官方产品文章确认涨停梯队使用封单金额概念，但没有把该术语映射到 W8 完整路径、位置 [28]、单位或历史响应日期口径。单个正值且没有精确第一方字段契约不足以确认该路径；保持 unverified，只暂缓重复碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261209_unknown_field_rotation_round122.md",
+          "sha256": "950d0e53975ec8f09c4230de0a588a140f4e12b29ba7446b5079f02555bf27ba"
+        }
+      ],
+      "reopen_when": [
+        "开盘啦第一方 API 或应用字段表明确把 ZhiShuStockList_W8 响应位置 [28] 定义为收盘封单金额，并说明单位和日期口径。",
+        "至少两个不同股票的合格非零样本覆盖至少两个不同交易日，并与开盘啦官方标注的同日收盘封单金额逐值相符。",
+        "开盘啦官方历史页面提供至少两个股票的同日带标签数值，可与保留 W8 原值和页面精度逐项核验。"
+      ]
     }
   ]
 }

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-09",
+  "evidence_file": "docs/field_verification/adjudications/20261209_kpl_w8_historical_public_ohlc.md",
+  "evidence_sha256": "87142717979ce3e567d9ee44b18529e3bbc7cf98d1ddf37744ddb95a76ca765b",
+  "decisions": [
+    {
+      "id": "20261209-kpl-w8-period-change-public-closed-row",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "period_change"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "period_change",
+        "meaning": "区间涨跌幅",
+        "unit": "%"
+      },
+      "canonical": "period_change",
+      "meaning": "该 Type=0 全日历史请求数据日的开盘至收盘涨跌幅，按 (收盘价÷当日开盘价－1)×100% 表示；其他区间或盘中刷新口径未确认。",
+      "unit": "%",
+      "section": "2026-12-09 KPL W8 公开收盘历史独立复验",
+      "rationale": "两份日期一致、盘后归档的 Type=0 响应，全部 50 行、27 股票。收盘价和当日涨跌均获逐股日期见证。独立历史开盘价与收盘价逐股复算 50/50；以昨收为分母的竞争换算仅 11/50，ZHB 固定交易日窗筛查也不能解释此槽。仅适用于该 W8 来源；不使用 12 月 7 日盘中采集，不建立其他来源等价映射。",
+      "sample": {
+        "scope": "2026-11-20 和 2026-12-04 两份历史 W8 Type=0 全部 50 行，以代码和日期核对独立历史日行情；逐股 CSV 包含输入、备择、误差与判定。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261209-kpl-w8-amplitude-public-closed-row",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "amplitude"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "amplitude",
+        "meaning": "振幅%",
+        "unit": "%"
+      },
+      "canonical": "amplitude",
+      "meaning": "该请求数据日的日振幅=(当日最高价－最低价)÷前收盘价×100%。",
+      "unit": "%",
+      "section": "2026-12-09 KPL W8 公开收盘历史独立复验",
+      "rationale": "两份日期一致、盘后归档的 Type=0 响应，全部 50 行、27 股票。收盘价和当日涨跌均获逐股日期见证。逐股 OHLC 与前收校验 50/50 支持以前收为分母，最低价分母 0/50。使用新取证的静态历史表，不使用已撤回的盘中缓存。仅适用于该 W8 来源；不使用 12 月 7 日盘中采集，不建立其他来源等价映射。",
+      "sample": {
+        "scope": "2026-11-20 和 2026-12-04 两份历史 W8 Type=0 全部 50 行，以代码和日期核对独立历史日行情；逐股 CSV 包含输入、备择、误差与判定。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261209-kpl-w8-real-turnover-rate-public-closed-row",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "real_turnover_rate"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "real_turnover_rate",
+        "meaning": "★实际换手率%",
+        "unit": "%"
+      },
+      "canonical": "real_turnover_rate",
+      "meaning": "该请求数据日以开盘啦口径实际流通股数为分母的换手率，单位百分比；实际流通股东筛选、尾数处理和盘中算法未公开。",
+      "unit": "%",
+      "section": "2026-12-09 KPL W8 公开收盘历史独立复验",
+      "rationale": "两份日期一致、盘后归档的 Type=0 响应，全部 50 行、27 股票。收盘价和当日涨跌均获逐股日期见证。公开成交股数显示精度和 W8 实际流通市值反推股数的复算区间 50/50 支持该口径；换用普通流通股分母 0/50，改用成交额÷实际流通市值 1/50。仅适用于该 W8 来源；不使用 12 月 7 日盘中采集，不建立其他来源等价映射。",
+      "sample": {
+        "scope": "2026-11-20 和 2026-12-04 两份历史 W8 Type=0 全部 50 行，以代码和日期核对独立历史日行情；逐股 CSV 包含输入、备择、误差与判定。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261209-kpl-w8-turnover-pct-public-closed-row",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "turnover_pct"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "turnover_pct",
+        "meaning": "换手率%",
+        "unit": "%"
+      },
+      "canonical": "turnover_pct",
+      "meaning": "该请求数据日以普通流通股数为分母的换手率，单位百分比；该结论不外推到盘中更新与精确舍入规则。",
+      "unit": "%",
+      "section": "2026-12-09 KPL W8 公开收盘历史独立复验",
+      "rationale": "两份日期一致、盘后归档的 Type=0 响应，全部 50 行、27 股票。收盘价和当日涨跌均获逐股日期见证。公开成交股数显示精度和 W8 普通流通市值反推股数的复算区间 50/50 支持该口径；换用实际流通股分母 0/50，改用成交额÷流通市值 2/50。仅适用于该 W8 来源；不使用 12 月 7 日盘中采集，不建立其他来源等价映射。",
+      "sample": {
+        "scope": "2026-11-20 和 2026-12-04 两份历史 W8 Type=0 全部 50 行，以代码和日期核对独立历史日行情；逐股 CSV 包含输入、备择、误差与判定。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    },
+    {
+      "id": "20261209-kpl-w8-vol-ratio-public-closed-row",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "vol_ratio"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "vol_ratio",
+        "meaning": "量比",
+        "unit": "—"
+      },
+      "canonical": "vol_ratio",
+      "meaning": "该请求数据日的盘后量比，无量纲；合格样本符合当日成交量÷前五个交易日平均日成交量，未证明盘中折算。",
+      "unit": "—",
+      "section": "2026-12-09 KPL W8 公开收盘历史独立复验",
+      "rationale": "两份日期一致、盘后归档的 Type=0 响应，全部 50 行、27 股票。收盘价和当日涨跌均获逐股日期见证。50/50 位于公开成交量显示精度产生的比值区间；把当日计入五日均值为 0/50。仅适用于该 W8 来源；不使用 12 月 7 日盘中采集，不建立其他来源等价映射。",
+      "sample": {
+        "scope": "2026-11-20 和 2026-12-04 两份历史 W8 Type=0 全部 50 行，以代码和日期核对独立历史日行情；逐股 CSV 包含输入、备择、误差与判定。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27
+      }
+    }
+  ]
+}

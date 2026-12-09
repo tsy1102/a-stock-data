@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### 字段轮转第 126 轮
+- 以 50 行已留存 W8 响应、日期化公开收盘行情和 ZHB 复核区间涨幅、振幅、两种换手率和量比。五项定案均不依赖先前撤回的盘中支撑材料。详见[第 126 轮证据](docs/field_verification/adjudications/20261209_kpl_w8_historical_public_ohlc.md)。
+
 ### 字段轮转第 124 轮
 - 按来源与实际日期重查全保留期证据，登记 329 个日常待核身份的覆盖；只退役市场源三个未限定的旧输出路径，不迁移 KPL 封单和换手字段语义。
 - 36 份 ZHB 归档中两项待核列仍恒空；东财研报枚举与行业码继续待精确证据。详见[第 124 轮记录](docs/field_verification/research/20261209_unknown_field_rotation_round124.md)。

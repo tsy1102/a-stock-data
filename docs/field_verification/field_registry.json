@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-09",
+    "updated": "2026-12-10",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
@@ -10,32 +10,32 @@
       "aggregate_status_scope_unresolved": 156,
       "collector_output_container": 23,
       "conflict": 4,
-      "disproved": 401,
+      "disproved": 402,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 1,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 674,
+      "matched": 667,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 110,
       "official_contract": 31,
       "project_derived_capture_output": 37,
       "reference_scope_reconciled": 3,
-      "reference_status_missing": 5,
+      "reference_status_missing": 4,
       "registry_status_only_single_source": 253,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 205,
-      "runtime_path_unregistered": 1,
+      "retired_legacy_path": 206,
+      "runtime_path_unregistered": 4,
       "status_conflict": 4,
       "unresolved": 6,
-      "unverified": 438,
+      "unverified": 440,
       "verified": 2121,
-      "verified_by_empirical_addendum": 471,
+      "verified_by_empirical_addendum": 482,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 764
+      "verified_by_source_contract": 760
     },
     "updated_at": "2026-12-09"
   },
@@ -5487,8 +5487,8 @@
       ],
       "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
       "canonical": "[36]",
-      "meaning": "成交量",
-      "unit": "手",
+      "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+      "unit": "科创板已核样本：股；其他已核沪深 A 股：手",
       "status_raw": "✅ L1",
       "status": "verified",
       "source_statuses": {
@@ -9545,7 +9545,7 @@
       ],
       "section": "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [7] change_pct_1d @ git commit 1349365; reviewed 2026-11-08",
       "canonical": "change_pct_1d",
-      "meaning": "T-1 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "status_raw": "",
       "status": "verified",
@@ -9563,7 +9563,7 @@
       ],
       "section": "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [8] change_pct_2d @ git commit 1349365; reviewed 2026-11-08",
       "canonical": "change_pct_2d",
-      "meaning": "T-2 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "status_raw": "",
       "status": "verified",
@@ -24282,6 +24282,27 @@
       ]
     },
     {
+      "code": "kpl_broken_ratio.__raw_response__.ttag",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
       "code": "kpl_broken_ratio.broken_ratio",
       "source": "市场源(market_sources)",
       "sources": [
@@ -24300,6 +24321,27 @@
       "aggregation_issues": []
     },
     {
+      "code": "kpl_sentiment.__raw_response__.ttag",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
       "code": "kpl_up_down.__raw_response__.list.color",
       "source": "市场源(market_sources)",
       "sources": [
@@ -24316,6 +24358,27 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
+    },
+    {
+      "code": "kpl_up_down.__raw_response__.ttag",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "kpl_up_down.broken_ratio",
@@ -34509,7 +34572,7 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.cash_reserve_wan",
-      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+      "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
       "unit": "万元",
       "status_raw": "✅",
       "status": "verified",
@@ -34707,7 +34770,7 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.change_pct",
-      "meaning": "涨跌幅",
+      "meaning": "记录行情日（stat.date）的涨跌幅；当该记录行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "status_raw": "✅ L1",
       "status": "verified",
@@ -34725,7 +34788,7 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.change_pct_1d",
-      "meaning": "T-1 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "status_raw": "✅",
       "status": "verified",
@@ -34743,7 +34806,7 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.change_pct_2d",
-      "meaning": "T-2 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "status_raw": "✅",
       "status": "verified",
@@ -37592,27 +37655,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "ttag",
-      "source": "市场源(market_sources)",
-      "sources": [
-        "市场源(market_sources)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "市场源(market_sources)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "turnover",
@@ -44494,13 +44536,16 @@
       "ZHB-tdxstat"
     ],
     "stat.change_pct": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.change_pct_1d": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.change_pct_2d": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.change_ytd": [
       "ZHB"
@@ -46548,6 +46593,30 @@
     ],
     "[12]": [
       "新浪(hq.sinajs)"
+    ],
+    "[2]": [
+      "新浪(hq.sinajs)"
+    ],
+    "[4]": [
+      "腾讯(qt.gtimg)"
+    ],
+    "[6]": [
+      "腾讯(qt.gtimg)"
+    ],
+    "[36]": [
+      "腾讯(qt.gtimg)"
+    ],
+    "[31]": [
+      "腾讯(qt.gtimg)"
+    ],
+    "[32]": [
+      "腾讯(qt.gtimg)"
+    ],
+    "change_pct_1d": [
+      "ZHB-tdxstat"
+    ],
+    "change_pct_2d": [
+      "ZHB-tdxstat"
     ]
   },
   "mappings": [
@@ -141842,12 +141911,13 @@
       "identity": "ZHB-tdxstat::[24]",
       "path": "[24]",
       "canonical": "[24]",
-      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+      "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
       "unit": "万元",
       "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
       "sections": [
         "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
-        "2026-12-09 ZHB 原始采集与发行人报告独立复验"
+        "2026-12-09 ZHB 原始采集与发行人报告独立复验",
+        "2026-12-09 ZHB 财务银行口径补证"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
@@ -141868,21 +141938,22 @@
           "verified"
         ],
         "adjudication_ids": [
-          "20261209-zhb-independent-cash-column"
+          "20261209-zhb-independent-cash-column",
+          "20261209-zhb-bank-cash-column"
         ],
         "evidence_basis": "empirical_source_field_semantics",
         "evidence_level": "E3",
-        "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
-        "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+        "evidence_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+        "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
         "sample": {
-          "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+          "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
           "comparison_count": 4,
           "matched_count": 4,
           "counterexample_count": 0,
           "official_report_count": 4,
-          "excluded_count": 1,
-          "observation_count": 5,
-          "stock_count": 4
+          "excluded_count": 0,
+          "observation_count": 4,
+          "stock_count": 2
         }
       },
       "reference_evidence": [
@@ -141927,6 +141998,41 @@
             "excluded_count": 1,
             "observation_count": 5,
             "stock_count": 4
+          }
+        },
+        {
+          "section": "2026-12-09 ZHB 财务银行口径补证",
+          "canonical": "[24]",
+          "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-bank-cash-column",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+          "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
+          "metadata_change": {
+            "before": {
+              "canonical": "[24]",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            },
+            "after": {
+              "canonical": "[24]",
+              "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 0,
+            "observation_count": 4,
+            "stock_count": 2
           }
         }
       ],
@@ -141987,6 +142093,49 @@
             "excluded_count": 1,
             "observation_count": 5,
             "stock_count": 4
+          }
+        },
+        {
+          "id": "20261209-zhb-bank-cash-column",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+          "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "[24]",
+            "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+            "unit": "万元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[24]",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            },
+            "after": {
+              "canonical": "[24]",
+              "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "平安银行和建设银行两个报告期的四份发行人财报中，合并表两个项目相加后一致，银行单体合计和已比较现金等价物均不符。36 个保留包中 72 行 [24] 数值及无缩放输出吻合；由同包报告期字段和 [14] 扣非净利润的同报告期金额共同锁定期别。非银行定义沿用首批实证，不扩大适用范围。",
+          "sample": {
+            "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 0,
+            "observation_count": 4,
+            "stock_count": 2
           }
         }
       ]
@@ -144496,14 +144645,16 @@
       "identity": "ZHB-tdxstat::change_pct_1d",
       "path": "change_pct_1d",
       "canonical": "change_pct_1d",
-      "meaning": "T-1 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "section": "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [7] change_pct_1d @ git commit 1349365; reviewed 2026-11-08",
       "sections": [
+        "2026-12-09 ZHB 涨跌幅别名及交易所历史行情复验",
+        "2026-12-10 ZHB 归档日与记录行情日语义消歧",
         "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [7] change_pct_1d @ git commit 1349365; reviewed 2026-11-08"
       ],
       "status": "verified",
-      "status_resolution": "verified_by_source_contract",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -144513,14 +144664,31 @@
           "ZHB-tdxstat"
         ],
         "values": [
-          "unverified"
+          "verified"
         ],
         "adjudication_ids": [
-          "20261108-zhb-tdxstat-alias-change-pct-1d"
+          "20261108-zhb-tdxstat-alias-change-pct-1d",
+          "20261209-zhb-market-alias-01",
+          "20261210-zhb-record-date-03"
         ],
         "source_contract_adjudication_ids": [
           "20261108-zhb-tdxstat-alias-change-pct-1d"
-        ]
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+        "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+        "sample": {
+          "scope": "沿用同记录 stat.change_pct_1d 的 503 组来源内别名复验；以 stat.date 为记录行情日，官方值按其前一个有效交易日对齐。18 只股票、28 个交易日；本决定仅澄清该语义日期锚。",
+          "comparison_count": 503,
+          "matched_count": 503,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "observation_count": 592,
+          "stock_count": 18,
+          "distinct_trade_date_count": 28,
+          "repeat_archive_observation_count": 89
+        }
       },
       "reference_evidence": [
         {
@@ -144558,6 +144726,78 @@
             "locator": "§3 表格 ZHB-tdxstat::change_pct_1d 行",
             "observed_pairs": 220,
             "mismatches": 0
+          }
+        },
+        {
+          "section": "2026-12-09 ZHB 涨跌幅别名及交易所历史行情复验",
+          "canonical": "change_pct_1d",
+          "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-market-alias-01",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_zhb_aliases.md",
+          "evidence_sha256": "ea2b43e0de4d3d3ee54ba5b4254ef14d55d9162c41d0f00a931af00e9dac0b28",
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_1d",
+              "meaning": "T-1 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "ZHB 包日期不早于 2026-10-15、记录日期和目标交易日在保留边界内的沪深 A 股样本；18 只股票，按股票×官方交易日去重。文件包日期独立保留，stat.date/full.date 用作记录行情日；T-1 按交易所日线回看一个有效交易日。所有比较还要求 full 与 stat 同记录精确相等。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 89
+          }
+        },
+        {
+          "section": "2026-12-10 ZHB 归档日与记录行情日语义消歧",
+          "canonical": "change_pct_1d",
+          "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-zhb-record-date-03",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_1d",
+              "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "沿用同记录 stat.change_pct_1d 的 503 组来源内别名复验；以 stat.date 为记录行情日，官方值按其前一个有效交易日对齐。18 只股票、28 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 89
           }
         }
       ],
@@ -144617,6 +144857,94 @@
             "observed_pairs": 220,
             "mismatches": 0
           }
+        },
+        {
+          "id": "20261209-zhb-market-alias-01",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_zhb_alias_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_zhb_aliases.md",
+          "evidence_sha256": "ea2b43e0de4d3d3ee54ba5b4254ef14d55d9162c41d0f00a931af00e9dac0b28",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_source_contract",
+          "previous_metadata": {
+            "canonical": "change_pct_1d",
+            "meaning": "T-1 日涨跌幅",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_1d",
+              "meaning": "T-1 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "保留期内每个合格 ZHB 股票记录的 full.change_pct_1d 与 stat.change_pct_1d 精确一致；按该记录日期回看一个有效交易日后，与上交所/深交所对应日涨跌幅的全部 503 组独立股票日样本吻合，无反例。别名沿用已实证嵌套锚的完整语义；ZHB full/stat 是同一提供方记录，不计为两个提供方或新增跨源映射。",
+          "sample": {
+            "scope": "ZHB 包日期不早于 2026-10-15、记录日期和目标交易日在保留边界内的沪深 A 股样本；18 只股票，按股票×官方交易日去重。文件包日期独立保留，stat.date/full.date 用作记录行情日；T-1 按交易所日线回看一个有效交易日。所有比较还要求 full 与 stat 同记录精确相等。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 89
+          }
+        },
+        {
+          "id": "20261210-zhb-record-date-03",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "research/20261210_zhb_record_date_decisions.json",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "change_pct_1d",
+            "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_1d",
+              "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "该修订只消除日期轴命名歧义，不改变字段值、来源内别名关系、样本范围或匹配结论。原批次复演以同一记录的 stat.date/full.date 作为记录行情日，并按记录行情日对齐当日、前一或前二有效交易日的官方行情；归档包日期和 as_of_date 仍单独保留。",
+          "sample": {
+            "scope": "沿用同记录 stat.change_pct_1d 的 503 组来源内别名复验；以 stat.date 为记录行情日，官方值按其前一个有效交易日对齐。18 只股票、28 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 89
+          }
         }
       ]
     },
@@ -144626,14 +144954,16 @@
       "identity": "ZHB-tdxstat::change_pct_2d",
       "path": "change_pct_2d",
       "canonical": "change_pct_2d",
-      "meaning": "T-2 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "section": "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [8] change_pct_2d @ git commit 1349365; reviewed 2026-11-08",
       "sections": [
+        "2026-12-09 ZHB 涨跌幅别名及交易所历史行情复验",
+        "2026-12-10 ZHB 归档日与记录行情日语义消歧",
         "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [8] change_pct_2d @ git commit 1349365; reviewed 2026-11-08"
       ],
       "status": "verified",
-      "status_resolution": "verified_by_source_contract",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -144643,14 +144973,31 @@
           "ZHB-tdxstat"
         ],
         "values": [
-          "unverified"
+          "verified"
         ],
         "adjudication_ids": [
-          "20261108-zhb-tdxstat-alias-change-pct-2d"
+          "20261108-zhb-tdxstat-alias-change-pct-2d",
+          "20261209-zhb-market-alias-02",
+          "20261210-zhb-record-date-05"
         ],
         "source_contract_adjudication_ids": [
           "20261108-zhb-tdxstat-alias-change-pct-2d"
-        ]
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+        "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+        "sample": {
+          "scope": "沿用同记录 stat.change_pct_2d 的 485 组来源内别名复验；以 stat.date 为记录行情日，官方值按其前两个有效交易日对齐。18 只股票、27 个交易日；本决定仅澄清该语义日期锚。",
+          "comparison_count": 485,
+          "matched_count": 485,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 557,
+          "stock_count": 18,
+          "distinct_trade_date_count": 27,
+          "repeat_archive_observation_count": 72
+        }
       },
       "reference_evidence": [
         {
@@ -144688,6 +145035,78 @@
             "locator": "§3 表格 ZHB-tdxstat::change_pct_2d 行",
             "observed_pairs": 220,
             "mismatches": 0
+          }
+        },
+        {
+          "section": "2026-12-09 ZHB 涨跌幅别名及交易所历史行情复验",
+          "canonical": "change_pct_2d",
+          "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-market-alias-02",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_zhb_aliases.md",
+          "evidence_sha256": "ea2b43e0de4d3d3ee54ba5b4254ef14d55d9162c41d0f00a931af00e9dac0b28",
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_2d",
+              "meaning": "T-2 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "ZHB 包日期不早于 2026-10-15、记录日期和目标交易日在保留边界内的沪深 A 股样本；18 只股票，按股票×官方交易日去重。文件包日期独立保留，stat.date/full.date 用作记录行情日；T-2 按交易所日线回看两个有效交易日。所有比较还要求 full 与 stat 同记录精确相等。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18,
+            "distinct_trade_date_count": 27,
+            "repeat_archive_observation_count": 72
+          }
+        },
+        {
+          "section": "2026-12-10 ZHB 归档日与记录行情日语义消歧",
+          "canonical": "change_pct_2d",
+          "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-zhb-record-date-05",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_2d",
+              "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "沿用同记录 stat.change_pct_2d 的 485 组来源内别名复验；以 stat.date 为记录行情日，官方值按其前两个有效交易日对齐。18 只股票、27 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18,
+            "distinct_trade_date_count": 27,
+            "repeat_archive_observation_count": 72
           }
         }
       ],
@@ -144746,6 +145165,94 @@
             "locator": "§3 表格 ZHB-tdxstat::change_pct_2d 行",
             "observed_pairs": 220,
             "mismatches": 0
+          }
+        },
+        {
+          "id": "20261209-zhb-market-alias-02",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_zhb_alias_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_zhb_aliases.md",
+          "evidence_sha256": "ea2b43e0de4d3d3ee54ba5b4254ef14d55d9162c41d0f00a931af00e9dac0b28",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_source_contract",
+          "previous_metadata": {
+            "canonical": "change_pct_2d",
+            "meaning": "T-2 日涨跌幅",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_2d",
+              "meaning": "T-2 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "保留期内每个合格 ZHB 股票记录的 full.change_pct_2d 与 stat.change_pct_2d 精确一致；按该记录日期回看两个有效交易日后，与上交所/深交所对应日涨跌幅的全部 485 组独立股票日样本吻合，无反例。别名沿用已实证嵌套锚的完整语义；ZHB full/stat 是同一提供方记录，不计为两个提供方或新增跨源映射。",
+          "sample": {
+            "scope": "ZHB 包日期不早于 2026-10-15、记录日期和目标交易日在保留边界内的沪深 A 股样本；18 只股票，按股票×官方交易日去重。文件包日期独立保留，stat.date/full.date 用作记录行情日；T-2 按交易所日线回看两个有效交易日。所有比较还要求 full 与 stat 同记录精确相等。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18,
+            "distinct_trade_date_count": 27,
+            "repeat_archive_observation_count": 72
+          }
+        },
+        {
+          "id": "20261210-zhb-record-date-05",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "research/20261210_zhb_record_date_decisions.json",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "change_pct_2d",
+            "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "change_pct_2d",
+              "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "该修订只消除日期轴命名歧义，不改变字段值、来源内别名关系、样本范围或匹配结论。原批次复演以同一记录的 stat.date/full.date 作为记录行情日，并按记录行情日对齐当日、前一或前二有效交易日的官方行情；归档包日期和 as_of_date 仍单独保留。",
+          "sample": {
+            "scope": "沿用同记录 stat.change_pct_2d 的 485 组来源内别名复验；以 stat.date 为记录行情日，官方值按其前两个有效交易日对齐。18 只股票、27 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18,
+            "distinct_trade_date_count": 27,
+            "repeat_archive_observation_count": 72
           }
         }
       ]
@@ -146082,12 +146589,13 @@
       "identity": "ZHB-tdxstat::stat.cash_reserve_wan",
       "path": "stat.cash_reserve_wan",
       "canonical": "stat.cash_reserve_wan",
-      "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+      "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
       "unit": "万元",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
         "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
-        "2026-12-09 ZHB 原始采集与发行人报告独立复验"
+        "2026-12-09 ZHB 原始采集与发行人报告独立复验",
+        "2026-12-09 ZHB 财务银行口径补证"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
@@ -146106,21 +146614,22 @@
           "verified"
         ],
         "adjudication_ids": [
-          "20261209-zhb-independent-cash-alias"
+          "20261209-zhb-independent-cash-alias",
+          "20261209-zhb-bank-cash-alias"
         ],
         "evidence_basis": "empirical_source_field_semantics",
         "evidence_level": "E3",
-        "evidence_file": "research/20261209_verified_revalidation/batch01_zhb_finance.md",
-        "evidence_sha256": "e1f197cb0417360fa73de8b7f94d9ff2fa8b12e2de27b0488afa2e041bfb7191",
+        "evidence_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+        "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
         "sample": {
-          "scope": "四家非银行发行人 2026 年三季度末的 4 个独立证券/科目，22 个留存包内持续匹配；1 个银行证券另列为无法同口径比较，不计为命中或同口径反证。",
+          "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
           "comparison_count": 4,
           "matched_count": 4,
           "counterexample_count": 0,
           "official_report_count": 4,
-          "excluded_count": 1,
-          "observation_count": 5,
-          "stock_count": 4
+          "excluded_count": 0,
+          "observation_count": 4,
+          "stock_count": 2
         }
       },
       "reference_evidence": [
@@ -146165,6 +146674,41 @@
             "excluded_count": 1,
             "observation_count": 5,
             "stock_count": 4
+          }
+        },
+        {
+          "section": "2026-12-09 ZHB 财务银行口径补证",
+          "canonical": "stat.cash_reserve_wan",
+          "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-bank-cash-alias",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+          "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            },
+            "after": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 0,
+            "observation_count": 4,
+            "stock_count": 2
           }
         }
       ],
@@ -146223,6 +146767,49 @@
             "excluded_count": 1,
             "observation_count": 5,
             "stock_count": 4
+          }
+        },
+        {
+          "id": "20261209-zhb-bank-cash-alias",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+          "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "stat.cash_reserve_wan",
+            "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+            "unit": "万元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+              "unit": "万元"
+            },
+            "after": {
+              "canonical": "stat.cash_reserve_wan",
+              "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "平安银行和建设银行两个报告期的四份发行人财报中，合并表两个项目相加后一致，银行单体合计和已比较现金等价物均不符。36 个保留包中 72 行 [24] 数值及无缩放输出吻合；由同包报告期字段和 [14] 扣非净利润的同报告期金额共同锁定期别。非银行定义沿用首批实证，不扩大适用范围。",
+          "sample": {
+            "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
+            "comparison_count": 4,
+            "matched_count": 4,
+            "counterexample_count": 0,
+            "official_report_count": 4,
+            "excluded_count": 0,
+            "observation_count": 4,
+            "stock_count": 2
           }
         }
       ]
@@ -147163,14 +147750,16 @@
       "identity": "ZHB-tdxstat::stat.change_pct",
       "path": "stat.change_pct",
       "canonical": "stat.change_pct",
-      "meaning": "涨跌幅",
+      "meaning": "记录行情日（stat.date）的涨跌幅；当该记录行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
-        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
+        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 沪深历史日行情及除息反证",
+        "2026-12-10 ZHB 归档日与记录行情日语义消歧"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147184,7 +147773,26 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-07",
+          "20261210-zhb-record-date-01"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+        "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+        "sample": {
+          "scope": "保留期内 ZHB 记录按股票×官方交易日去重；以 stat.date 为该值指向的记录行情日，并要求 full.date 与 stat.date 相同。归档包日期单独保留。18 只股票、28 个交易日；本决定仅澄清该语义日期锚，不新增样本。",
+          "comparison_count": 504,
+          "matched_count": 504,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "observation_count": 594,
+          "stock_count": 18,
+          "distinct_trade_date_count": 28,
+          "repeat_archive_observation_count": 90
+        }
       },
       "reference_evidence": [
         {
@@ -147194,6 +147802,76 @@
           "unit": "%",
           "status_raw": "✅ L1",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "stat.change_pct",
+          "meaning": "来源数据日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-07",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct",
+              "meaning": "涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct",
+              "meaning": "来源数据日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 504,
+            "matched_count": 504,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 594,
+            "stock_count": 18
+          }
+        },
+        {
+          "section": "2026-12-10 ZHB 归档日与记录行情日语义消歧",
+          "canonical": "stat.change_pct",
+          "meaning": "记录行情日（stat.date）的涨跌幅；当该记录行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-zhb-record-date-01",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct",
+              "meaning": "来源数据日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct",
+              "meaning": "记录行情日（stat.date）的涨跌幅；当该记录行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "保留期内 ZHB 记录按股票×官方交易日去重；以 stat.date 为该值指向的记录行情日，并要求 full.date 与 stat.date 相同。归档包日期单独保留。18 只股票、28 个交易日；本决定仅澄清该语义日期锚，不新增样本。",
+            "comparison_count": 504,
+            "matched_count": 504,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 594,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 90
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -147208,7 +147886,95 @@
         "meaning": "涨跌幅",
         "unit": "%",
         "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-07",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "stat.change_pct",
+            "meaning": "涨跌幅",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct",
+              "meaning": "涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct",
+              "meaning": "来源数据日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 504,
+            "matched_count": 504,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 594,
+            "stock_count": 18
+          }
+        },
+        {
+          "id": "20261210-zhb-record-date-01",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "research/20261210_zhb_record_date_decisions.json",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "stat.change_pct",
+            "meaning": "来源数据日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct",
+              "meaning": "来源数据日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct",
+              "meaning": "记录行情日（stat.date）的涨跌幅；当该记录行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "该修订只消除日期轴命名歧义，不改变字段值、来源内别名关系、样本范围或匹配结论。原批次复演以同一记录的 stat.date/full.date 作为记录行情日，并按记录行情日对齐当日、前一或前二有效交易日的官方行情；归档包日期和 as_of_date 仍单独保留。",
+          "sample": {
+            "scope": "保留期内 ZHB 记录按股票×官方交易日去重；以 stat.date 为该值指向的记录行情日，并要求 full.date 与 stat.date 相同。归档包日期单独保留。18 只股票、28 个交易日；本决定仅澄清该语义日期锚，不新增样本。",
+            "comparison_count": 504,
+            "matched_count": 504,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 594,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 90
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -147216,15 +147982,17 @@
       "identity": "ZHB-tdxstat::stat.change_pct_1d",
       "path": "stat.change_pct_1d",
       "canonical": "stat.change_pct_1d",
-      "meaning": "T-1 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
         "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 沪深历史日行情及除息反证",
+        "2026-12-10 ZHB 归档日与记录行情日语义消歧",
         "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [7] change_pct_1d @ git commit 1349365; reviewed 2026-11-08"
       ],
       "status": "verified",
-      "status_resolution": "verified_by_source_contract",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147240,11 +148008,28 @@
           "verified"
         ],
         "adjudication_ids": [
-          "20261108-zhb-tdxstat-anchor-change-pct-1d-metadata-correction"
+          "20261108-zhb-tdxstat-anchor-change-pct-1d-metadata-correction",
+          "20261209-market-reference-units-08",
+          "20261210-zhb-record-date-02"
         ],
         "source_contract_adjudication_ids": [
           "20261108-zhb-tdxstat-anchor-change-pct-1d-metadata-correction"
-        ]
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+        "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+        "sample": {
+          "scope": "保留期内沪深 A 股 ZHB 记录按股票×官方交易日去重；以 stat.date 为记录行情日，按其前一个有效交易日对齐官方行情，并要求 full 与 stat 同记录精确相等。18 只股票、28 个交易日；本决定仅澄清该语义日期锚。",
+          "comparison_count": 503,
+          "matched_count": 503,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "observation_count": 592,
+          "stock_count": 18,
+          "distinct_trade_date_count": 28,
+          "repeat_archive_observation_count": 89
+        }
       },
       "reference_evidence": [
         {
@@ -147282,6 +148067,76 @@
               "meaning": "T-1 日涨跌幅",
               "unit": "%"
             }
+          }
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "stat.change_pct_1d",
+          "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-08",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "T-1 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18
+          }
+        },
+        {
+          "section": "2026-12-10 ZHB 归档日与记录行情日语义消歧",
+          "canonical": "stat.change_pct_1d",
+          "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-zhb-record-date-02",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "保留期内沪深 A 股 ZHB 记录按股票×官方交易日去重；以 stat.date 为记录行情日，按其前一个有效交易日对齐官方行情，并要求 full 与 stat 同记录精确相等。18 只股票、28 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 89
           }
         }
       ],
@@ -147345,6 +148200,92 @@
             },
             "rationale": "原始列 [7] 明确对应昨日涨跌幅；保留期样本中的完整路径别名另以 220 组精确值确认。将旧的宽泛释义补足为 T-1 日，不改变数值口径或运行逻辑。"
           }
+        },
+        {
+          "id": "20261209-market-reference-units-08",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_source_contract",
+          "previous_metadata": {
+            "canonical": "stat.change_pct_1d",
+            "meaning": "T-1 日涨跌幅",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "T-1 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18
+          }
+        },
+        {
+          "id": "20261210-zhb-record-date-02",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "research/20261210_zhb_record_date_decisions.json",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "stat.change_pct_1d",
+            "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_1d",
+              "meaning": "记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "该修订只消除日期轴命名歧义，不改变字段值、来源内别名关系、样本范围或匹配结论。原批次复演以同一记录的 stat.date/full.date 作为记录行情日，并按记录行情日对齐当日、前一或前二有效交易日的官方行情；归档包日期和 as_of_date 仍单独保留。",
+          "sample": {
+            "scope": "保留期内沪深 A 股 ZHB 记录按股票×官方交易日去重；以 stat.date 为记录行情日，按其前一个有效交易日对齐官方行情，并要求 full 与 stat 同记录精确相等。18 只股票、28 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 503,
+            "matched_count": 503,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "observation_count": 592,
+            "stock_count": 18,
+            "distinct_trade_date_count": 28,
+            "repeat_archive_observation_count": 89
+          }
         }
       ]
     },
@@ -147354,15 +148295,17 @@
       "identity": "ZHB-tdxstat::stat.change_pct_2d",
       "path": "stat.change_pct_2d",
       "canonical": "stat.change_pct_2d",
-      "meaning": "T-2 日涨跌幅",
+      "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
       "unit": "%",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
         "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 沪深历史日行情及除息反证",
+        "2026-12-10 ZHB 归档日与记录行情日语义消歧",
         "source contract: 本项目 ZHB tdxstat 原始列解析契约 · core/zhb_client.py::_parse_tdxstat#_parse_tdxstat [8] change_pct_2d @ git commit 1349365; reviewed 2026-11-08"
       ],
       "status": "verified",
-      "status_resolution": "verified_by_source_contract",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147378,11 +148321,28 @@
           "verified"
         ],
         "adjudication_ids": [
-          "20261108-zhb-tdxstat-anchor-change-pct-2d-metadata-correction"
+          "20261108-zhb-tdxstat-anchor-change-pct-2d-metadata-correction",
+          "20261209-market-reference-units-09",
+          "20261210-zhb-record-date-04"
         ],
         "source_contract_adjudication_ids": [
           "20261108-zhb-tdxstat-anchor-change-pct-2d-metadata-correction"
-        ]
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+        "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+        "sample": {
+          "scope": "保留期内沪深 A 股 ZHB 记录按股票×官方交易日去重；以 stat.date 为记录行情日，按其前两个有效交易日对齐官方行情，并要求 full 与 stat 同记录精确相等。18 只股票、27 个交易日；本决定仅澄清该语义日期锚。",
+          "comparison_count": 485,
+          "matched_count": 485,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 557,
+          "stock_count": 18,
+          "distinct_trade_date_count": 27,
+          "repeat_archive_observation_count": 72
+        }
       },
       "reference_evidence": [
         {
@@ -147420,6 +148380,76 @@
               "meaning": "T-2 日涨跌幅",
               "unit": "%"
             }
+          }
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "stat.change_pct_2d",
+          "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-09",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "T-2 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18
+          }
+        },
+        {
+          "section": "2026-12-10 ZHB 归档日与记录行情日语义消歧",
+          "canonical": "stat.change_pct_2d",
+          "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-zhb-record-date-04",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "保留期内沪深 A 股 ZHB 记录按股票×官方交易日去重；以 stat.date 为记录行情日，按其前两个有效交易日对齐官方行情，并要求 full 与 stat 同记录精确相等。18 只股票、27 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18,
+            "distinct_trade_date_count": 27,
+            "repeat_archive_observation_count": 72
           }
         }
       ],
@@ -147482,6 +148512,92 @@
               "unit": "%"
             },
             "rationale": "原始列 [8] 明确对应前日涨跌幅（T-2）；保留期样本中的完整路径别名另以 220 组精确值确认。将旧的宽泛释义补足为 T-2 日，不改变数值口径或运行逻辑。"
+          }
+        },
+        {
+          "id": "20261209-market-reference-units-09",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_source_contract",
+          "previous_metadata": {
+            "canonical": "stat.change_pct_2d",
+            "meaning": "T-2 日涨跌幅",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "T-2 日涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18
+          }
+        },
+        {
+          "id": "20261210-zhb-record-date-04",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "research/20261210_zhb_record_date_decisions.json",
+          "evidence_file": "adjudications/20261210_zhb_record_date_wording.md",
+          "evidence_sha256": "5ca9adefcf77ffb104279dfdf1ab4ec0be263461071f3ed00fe423790f0ba56d",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "stat.change_pct_2d",
+            "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "stat.change_pct_2d",
+              "meaning": "记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "该修订只消除日期轴命名歧义，不改变字段值、来源内别名关系、样本范围或匹配结论。原批次复演以同一记录的 stat.date/full.date 作为记录行情日，并按记录行情日对齐当日、前一或前二有效交易日的官方行情；归档包日期和 as_of_date 仍单独保留。",
+          "sample": {
+            "scope": "保留期内沪深 A 股 ZHB 记录按股票×官方交易日去重；以 stat.date 为记录行情日，按其前两个有效交易日对齐官方行情，并要求 full 与 stat 同记录精确相等。18 只股票、27 个交易日；本决定仅澄清该语义日期锚。",
+            "comparison_count": 485,
+            "matched_count": 485,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 557,
+            "stock_count": 18,
+            "distinct_trade_date_count": 27,
+            "repeat_archive_observation_count": 72
           }
         }
       ]
@@ -303460,18 +304576,23 @@
       "identity": "市场源(market_sources)::ttag",
       "path": "ttag",
       "canonical": "",
-      "meaning": "",
+      "meaning": "历史未限定叶名，已拆分为三个不同端点的响应封套完整路径：kpl_sentiment.__raw_response__.ttag（ChangeStatistics）、kpl_up_down.__raw_response__.ttag（MoodNumCount）和 kpl_broken_ratio.__raw_response__.ttag（RiseFallAnalysis）。旧裸身份无法唯一指向其中一条路径，仅作退役记录；不定义业务或协议语义。",
       "unit": "",
       "section": "",
       "sections": [],
-      "status": "unverified",
-      "status_resolution": "reference_status_missing",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
-        "values": []
+        "values": [
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261209-market-sources-ttag-path-split",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261209_market_sources_ttag_path_identity.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -303489,6 +304610,140 @@
         {
           "file": "docs/field_verification/20261016/raw_market_sources.json",
           "path": "kpl_up_down.__raw_response__.ttag"
+        }
+      ],
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "reference_status_missing",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": []
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": null
+      },
+      "adjudication_evidence": {
+        "id": "20261209-market-sources-ttag-path-split",
+        "decision": "disproved",
+        "decision_date": "2026-12-09",
+        "decision_note": "docs/field_verification/adjudications/20261209_market_sources_ttag_path_identity.md",
+        "reason": "保留期 32 个完整 market_sources 原始响应中，裸叶名 ttag 只出现在三个不同端点的响应封套完整路径 kpl_sentiment.__raw_response__.ttag（ChangeStatistics）、kpl_up_down.__raw_response__.ttag（MoodNumCount）和 kpl_broken_ratio.__raw_response__.ttag（RiseFallAnalysis）；没有证据证明它们是同一业务字段。仅退役无法唯一指向一条路径的裸身份，三条完整路径独立保留为未验证。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261209_market_sources_ttag_path_identity.md",
+          "docs/field_verification/research/20261209_market_sources_ttag_path_audit.csv",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_kpl.py",
+          "docs/field_verification/20261208/raw_market_sources.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "raw_file_count": 32,
+        "structured_evidence": "docs/field_verification/research/20261209_market_sources_ttag_path_audit.csv",
+        "structured_evidence_sha256": "DB73A8AA3C596812F4B1222A87F7C88770BD5676FD576F08432EBADD89011BFF"
+      }
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "kpl_sentiment.__raw_response__.ttag",
+      "identity": "市场源(market_sources)::kpl_sentiment.__raw_response__.ttag",
+      "path": "kpl_sentiment.__raw_response__.ttag",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261208/raw_market_sources.json",
+          "path": "kpl_sentiment.__raw_response__.ttag"
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "kpl_up_down.__raw_response__.ttag",
+      "identity": "市场源(market_sources)::kpl_up_down.__raw_response__.ttag",
+      "path": "kpl_up_down.__raw_response__.ttag",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261208/raw_market_sources.json",
+          "path": "kpl_up_down.__raw_response__.ttag"
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "kpl_broken_ratio.__raw_response__.ttag",
+      "identity": "市场源(market_sources)::kpl_broken_ratio.__raw_response__.ttag",
+      "path": "kpl_broken_ratio.__raw_response__.ttag",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261208/raw_market_sources.json",
+          "path": "kpl_broken_ratio.__raw_response__.ttag"
         }
       ]
     },
@@ -322290,14 +323545,15 @@
       "identity": "新浪(hq.sinajs)::[2]",
       "path": "[2]",
       "canonical": "[2]",
-      "meaning": "昨收盘",
+      "meaning": "新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
       "unit": "元",
       "section": "12.2 新浪 hq.sinajs.cn 完整字段字典（33-34 字段）",
       "sections": [
-        "12.2 新浪 hq.sinajs.cn 完整字段字典（33-34 字段）"
+        "12.2 新浪 hq.sinajs.cn 完整字段字典（33-34 字段）",
+        "2026-12-09 沪深历史日行情及除息反证"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -322315,7 +323571,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-01"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+        "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+          "comparison_count": 575,
+          "matched_count": 575,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 575,
+          "stock_count": 18
+        }
       },
       "reference_evidence": [
         {
@@ -322325,6 +323597,40 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "[2]",
+          "meaning": "新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-01",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "[2]",
+              "meaning": "昨收盘",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "[2]",
+              "meaning": "新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -322343,7 +323649,51 @@
         "meaning": "BetaValue（Beta 系数）",
         "unit": "YYYYMMDD",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-01",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[2]",
+            "meaning": "昨收盘",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[2]",
+              "meaning": "昨收盘",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "[2]",
+              "meaning": "新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
+        }
+      ]
     },
     {
       "source": "新浪(hq.sinajs)",
@@ -330154,14 +331504,15 @@
       "identity": "腾讯(qt.gtimg)::[31]",
       "path": "[31]",
       "canonical": "[31]",
-      "meaning": "涨跌额",
+      "meaning": "涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。",
       "unit": "元",
       "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
       "sections": [
-        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）"
+        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
+        "2026-12-09 沪深历史日行情及除息反证"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -330177,7 +331528,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-05"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+        "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+          "comparison_count": 575,
+          "matched_count": 575,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 575,
+          "stock_count": 18
+        }
       },
       "reference_evidence": [
         {
@@ -330187,6 +331554,40 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "[31]",
+          "meaning": "涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-05",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "[31]",
+              "meaning": "涨跌额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "[31]",
+              "meaning": "涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -330203,7 +331604,51 @@
         "meaning": "连板类计数(口径待终核: 当日涨停时==[33]连板数, 非涨停日保留历史高位值>count)",
         "unit": "元",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-05",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[31]",
+            "meaning": "涨跌额",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[31]",
+              "meaning": "涨跌额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "[31]",
+              "meaning": "涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
+        }
+      ]
     },
     {
       "source": "腾讯(qt.gtimg)",
@@ -330211,14 +331656,15 @@
       "identity": "腾讯(qt.gtimg)::[32]",
       "path": "[32]",
       "canonical": "[32]",
-      "meaning": "涨跌幅",
+      "meaning": "涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。",
       "unit": "%",
       "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
       "sections": [
-        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）"
+        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
+        "2026-12-09 沪深历史日行情及除息反证"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -330234,7 +331680,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-06"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+        "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+          "comparison_count": 575,
+          "matched_count": 575,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 575,
+          "stock_count": 18
+        }
       },
       "reference_evidence": [
         {
@@ -330244,6 +331706,40 @@
           "unit": "%",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "[32]",
+          "meaning": "涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-06",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "[32]",
+              "meaning": "涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "[32]",
+              "meaning": "涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -330260,7 +331756,51 @@
         "meaning": "待破解",
         "unit": "%",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-06",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[32]",
+            "meaning": "涨跌幅",
+            "unit": "%"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[32]",
+              "meaning": "涨跌幅",
+              "unit": "%"
+            },
+            "after": {
+              "canonical": "[32]",
+              "meaning": "涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
+        }
+      ]
     },
     {
       "source": "腾讯(qt.gtimg)",
@@ -330433,14 +331973,15 @@
       "identity": "腾讯(qt.gtimg)::[36]",
       "path": "[36]",
       "canonical": "[36]",
-      "meaning": "成交量",
-      "unit": "手",
+      "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+      "unit": "科创板已核样本：股；其他已核沪深 A 股：手",
       "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
       "sections": [
-        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）"
+        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
+        "2026-12-09 沪深历史日行情及除息反证"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -330454,7 +331995,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-04"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+        "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+          "comparison_count": 575,
+          "matched_count": 575,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 575,
+          "stock_count": 18
+        }
       },
       "reference_evidence": [
         {
@@ -330464,6 +332021,40 @@
           "unit": "手",
           "status_raw": "✅ L1",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "[36]",
+          "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+          "unit": "科创板已核样本：股；其他已核沪深 A 股：手",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-04",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "[36]",
+              "meaning": "成交量",
+              "unit": "手"
+            },
+            "after": {
+              "canonical": "[36]",
+              "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+              "unit": "科创板已核样本：股；其他已核沪深 A 股：手"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -330478,7 +332069,51 @@
         "meaning": "成交量",
         "unit": "手",
         "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-04",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[36]",
+            "meaning": "成交量",
+            "unit": "手"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[36]",
+              "meaning": "成交量",
+              "unit": "手"
+            },
+            "after": {
+              "canonical": "[36]",
+              "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+              "unit": "科创板已核样本：股；其他已核沪深 A 股：手"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
+        }
+      ]
     },
     {
       "source": "腾讯(qt.gtimg)",
@@ -331245,14 +332880,15 @@
       "identity": "腾讯(qt.gtimg)::[4]",
       "path": "[4]",
       "canonical": "[4]",
-      "meaning": "昨收盘",
+      "meaning": "腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
       "unit": "元",
       "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
       "sections": [
-        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）"
+        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
+        "2026-12-09 沪深历史日行情及除息反证"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -331270,7 +332906,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-02"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+        "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+          "comparison_count": 575,
+          "matched_count": 575,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 575,
+          "stock_count": 18
+        }
       },
       "reference_evidence": [
         {
@@ -331280,6 +332932,40 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "[4]",
+          "meaning": "腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-02",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "[4]",
+              "meaning": "昨收盘",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "[4]",
+              "meaning": "腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -331298,7 +332984,51 @@
         "meaning": "数据快照日期",
         "unit": "float",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-02",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[4]",
+            "meaning": "昨收盘",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[4]",
+              "meaning": "昨收盘",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "[4]",
+              "meaning": "腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
+        }
+      ]
     },
     {
       "source": "腾讯(qt.gtimg)",
@@ -332425,14 +334155,15 @@
       "identity": "腾讯(qt.gtimg)::[6]",
       "path": "[6]",
       "canonical": "[6]",
-      "meaning": "成交量",
-      "unit": "手",
+      "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+      "unit": "科创板已核样本：股；其他已核沪深 A 股：手",
       "section": "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
       "sections": [
-        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）"
+        "12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段）",
+        "2026-12-09 沪深历史日行情及除息反证"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -332450,7 +334181,23 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-market-reference-units-03"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+        "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+        "sample": {
+          "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+          "comparison_count": 575,
+          "matched_count": 575,
+          "counterexample_count": 0,
+          "official_report_count": 3,
+          "observation_count": 575,
+          "stock_count": 18
+        }
       },
       "reference_evidence": [
         {
@@ -332460,6 +334207,40 @@
           "unit": "手",
           "status_raw": "茅台 35268。2026-08-29 单位实测(20 股, 用\"成交额÷(量×现价)\"反推每手股数): 主板/创业板/北交所 ≈100(手) ✔; 科创板 688 段 = 1.02/1.01/1.02/1.01/1.01 → 单位是「股」(688327 [6]=37,403,900 股, 同期 push2 f47=374,039 手, 恰差 100×)。原因: 科创板最小交易单位非 100 股/手。✅ 代码已修复(V17.0.12, 2026-08-29): 新增 `core/tdx_client.py:_tencent_volume_divisor(code)`(688 段返回 100.0), 在 `stock_common/sc_datasource.get_tencent_quote` 中对 [6] 做 ÷100 归一。专项测试 `tests/core/test_core_tencent_volume_unit.py` 8 例全过; 全量回归 277 passed / 45 deselected / 0 failed(基线 269 + 新增 8)。修复前腾讯作为行情兜底源时科创板 volume_hand 被放大 100×。注: `core/tdx_client.py` 的批量路径与单只路径不输出 volume_hand(仅用 raw 值做僵尸数据 ==0 判据), 故无需换算。2026-09-01 fuyao 官方锚多日对撞（6 日 20/20，20260827 19/20）：`fuyao snapshot.volume ÷ 段自适应除数 == [6]`，除数 688→1.0 / 其余→100.0。逐股点名确认 688 段单位=股，共 5/5 全中：`688327 / 688426 / 688500 / 688553 / 688589`；其余 15 只（000007/000037/000568/002034/002827/300031/300788/301091/600309/600519/600675/601288/603221/920118/920508）单位=手。创业板 300/301 与北交所 920 均为手（此前仅知 688 例外，本次逐股实证覆盖全部板块）",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 沪深历史日行情及除息反证",
+          "canonical": "[6]",
+          "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+          "unit": "科创板已核样本：股；其他已核沪深 A 股：手",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-market-reference-units-03",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "metadata_change": {
+            "before": {
+              "canonical": "[6]",
+              "meaning": "成交量",
+              "unit": "手"
+            },
+            "after": {
+              "canonical": "[6]",
+              "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+              "unit": "科创板已核样本：股；其他已核沪深 A 股：手"
+            }
+          },
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -332478,7 +334259,51 @@
         "meaning": "T 日涨跌幅 (%)",
         "unit": "float",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-market-reference-units-03",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "research/20261209_verified_revalidation/batch03_market_decisions.json",
+          "evidence_file": "research/20261209_verified_revalidation/batch03_market.md",
+          "evidence_sha256": "81e2e029db4401e0b42bda9b0a6892382f48950f2c1daaf1f308dfe5393ec02b",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[6]",
+            "meaning": "成交量",
+            "unit": "手"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[6]",
+              "meaning": "成交量",
+              "unit": "手"
+            },
+            "after": {
+              "canonical": "[6]",
+              "meaning": "成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。",
+              "unit": "科创板已核样本：股；其他已核沪深 A 股：手"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "逐证券与实际行情日比对留存数据和交易所原始行情；成交量按各板块的竞争单位检验，除息基准用发行人正式公告及前一日实际收盘交叉复算。两个腾讯位置不是独立数据来源。",
+          "sample": {
+            "scope": "2026-10-15 至 2026-12-08 已收盘沪深 A 股，精确来源路径；北交所、可转债与未对齐样本不覆盖。",
+            "comparison_count": 575,
+            "matched_count": 575,
+            "counterexample_count": 0,
+            "official_report_count": 3,
+            "observation_count": 575,
+            "stock_count": 18
+          }
+        }
+      ]
     },
     {
       "source": "腾讯(qt.gtimg)",

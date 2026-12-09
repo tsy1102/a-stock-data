@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 838 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 849 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -247,7 +247,7 @@
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| ZHB-tdxstat · `[24]` | [24] | 合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。 | 万元 | `verified` |
+| ZHB-tdxstat · `[24]` | [24] | 合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。 | 万元 | `verified` |
 | 新浪(hq.sinajs) · `[24]` | [24] | 卖三档委托数量 | 股 | `verified` |
 | 腾讯(qt.gtimg) · `[24]` | [24] | 卖三档委托数量 | 手 | `verified` |
 
@@ -310,7 +310,7 @@
 | ZHB-tdxstat · `[2]` | [2] | BetaValue（Beta 系数） | — | `verified` |
 | ZHB-tdxstat2 · `[2]` | [2] | 数据日期 | YYYYMMDD | `verified` |
 | ZHB-tipinfo · `[2]` | [2] | 财报报告期截止日 | YYYYMMDD | `verified` |
-| 新浪(hq.sinajs) · `[2]` | [2] | 昨收盘 | 元 | `verified` |
+| 新浪(hq.sinajs) · `[2]` | [2] | 新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | 元 | `verified` |
 | 腾讯(qt.gtimg) · `[2]` | [2] | 股票代码 | - | `verified` |
 
 ### `[30]` — ambiguous
@@ -331,7 +331,7 @@
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[31]` | [31] | “几天几板”统计中的天数（通达信 LastStartZT，官方接口说明为“几天”；精确窗口边界未公开） | 天 | `verified` |
 | 新浪(hq.sinajs) · `[31]` | [31] | 时间 | HH:MM:SS | `verified` |
-| 腾讯(qt.gtimg) · `[31]` | [31] | 涨跌额 | 元 | `verified` |
+| 腾讯(qt.gtimg) · `[31]` | [31] | 涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。 | 元 | `verified` |
 
 ### `[32]` — ambiguous
 
@@ -341,7 +341,7 @@
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[32]` | [32] | “几天几板”统计中的涨停板数（通达信 LastZTHzNum，官方接口说明为“几板”；精确统计口径未公开） | 板 | `verified` |
 | 新浪(hq.sinajs) · `[32]` | quote_trading_status_code | 新浪实时行情交易状态码。本次保留样本中 00 表示常规交易状态（439/439 条均有正成交量）；03 表示停牌（唯一样本与发行人停牌公告、独立行情标记一致）。只确认已观察的 00、03，不外推未观察代码。 | - | `verified` |
-| 腾讯(qt.gtimg) · `[32]` | [32] | 涨跌幅 | % | `verified` |
+| 腾讯(qt.gtimg) · `[32]` | [32] | 涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。 | % | `verified` |
 
 ### `[33]` — ambiguous
 
@@ -384,7 +384,7 @@
 | ZHB-tdxstat2 · `[4]` | [4] | 当日涨跌停封单额（涨停为正，跌停为负） | 万元 | `verified` |
 | ZHB-tipinfo · `[4]` | [4] | 财报预约披露日 | YYYYMMDD | `verified` |
 | 新浪(hq.sinajs) · `[4]` | [4] | 最高价 | 元 | `verified` |
-| 腾讯(qt.gtimg) · `[4]` | [4] | 昨收盘 | 元 | `verified` |
+| 腾讯(qt.gtimg) · `[4]` | [4] | 腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | 元 | `verified` |
 
 ### `[58]` — incomplete
 
@@ -426,7 +426,7 @@
 | ZHB-tdxstat2 · `[6]` | [6] | 前一交易日涨跌停封单额（涨停为正，跌停为负） | 万元 | `verified` |
 | ZHB-tipinfo · `[6]` | [6] | 近 2 年最近龙虎榜日期（通达信 TopDate_Recent） | — | `verified` |
 | 新浪(hq.sinajs) · `[6]` | [6] | 买一价 | 元 | `verified` |
-| 腾讯(qt.gtimg) · `[6]` | [6] | 成交量 | 手 | `verified` |
+| 腾讯(qt.gtimg) · `[6]` | [6] | 成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。 | 科创板已核样本：股；其他已核沪深 A 股：手 | `verified` |
 
 ### `[7]` — ambiguous
 
@@ -3055,16 +3055,21 @@
 | ZHB-tdxstat | `[14]` | [14] | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | `verified` |
 | ZHB-tdxstat | `[16]` | [16] | 研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。 | `verified` |
 | ZHB-tdxstat | `[22]` | [22] | 形态/板块代码 ShapeValue | `verified` |
-| ZHB-tdxstat | `[24]` | [24] | 合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。 | `verified` |
+| ZHB-tdxstat | `[24]` | [24] | 合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。 | `verified` |
 | ZHB-tdxstat | `[31]` | [31] | “几天几板”统计中的天数（通达信 LastStartZT，官方接口说明为“几天”；精确窗口边界未公开） | `verified` |
 | ZHB-tdxstat | `[32]` | [32] | “几天几板”统计中的涨停板数（通达信 LastZTHzNum，官方接口说明为“几板”；精确统计口径未公开） | `verified` |
 | ZHB-tdxstat | `[5]` | [5] | 连涨/连跌天数 | `verified` |
 | ZHB-tdxstat | `[9]` | [9] | 市盈率（静态/LYR） | `verified` |
 | ZHB-tdxstat | `change_30d` | change_20d | 与同来源同路径 change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
+| ZHB-tdxstat | `change_pct_1d` | change_pct_1d | 记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。 | `verified` |
+| ZHB-tdxstat | `change_pct_2d` | change_pct_2d | 记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。 | `verified` |
 | ZHB-tdxstat | `change_ytd` | change_ytd | 年初至今涨跌幅（YTD，%）；历史对照支持该字段类别，但复权基准未证实与其他来源相同。 | `verified` |
 | ZHB-tdxstat | `pe_lyr` | pe_lyr | 静态市盈率（LYR/上一完整年度业绩口径）；180 组、9 个来源日期与已验证静态 PE 参照相符，最大差 0.006 倍；精度差异不证明跨源逐值相同。 | `verified` |
-| ZHB-tdxstat | `stat.cash_reserve_wan` | stat.cash_reserve_wan | 合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。 | `verified` |
+| ZHB-tdxstat | `stat.cash_reserve_wan` | stat.cash_reserve_wan | 合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。 | `verified` |
 | ZHB-tdxstat | `stat.change_30d` | stat.change_20d | 与同来源同路径 stat.change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
+| ZHB-tdxstat | `stat.change_pct` | stat.change_pct | 记录行情日（stat.date）的涨跌幅；当该记录行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。 | `verified` |
+| ZHB-tdxstat | `stat.change_pct_1d` | stat.change_pct_1d | 记录行情日（stat.date）之前第一个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。 | `verified` |
+| ZHB-tdxstat | `stat.change_pct_2d` | stat.change_pct_2d | 记录行情日（stat.date）之前第二个有效交易日的涨跌幅；当所指向的行情日为已核现金分红除息日时，使用除息参考价而非上一交易日的实际收盘价。 | `verified` |
 | ZHB-tdxstat | `stat.net_profit_kcf` | stat.net_profit_kcf | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | `verified` |
 | ZHB-tdxstat | `stat.other_qy_jzc` | stat.other_qy_jzc | 其他权益工具；直接读取原始 [34]，保留历史兼容键。 | `verified` |
 | ZHB-tdxstat | `stat.pre_receive_zj` | stat.pre_receive_zj | 合同负债；直接读取原始 [25]，保留历史兼容键。 | `verified` |
@@ -3630,6 +3635,7 @@
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | `unverified` |
 | 开盘红(Levistock适配) | `zt` | kph_market_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。 | `verified` |
 | 新浪(hq.sinajs) | `[12]` | [12] | 买二档委托数量；是单一数量槽，不含买二报价。 | `verified` |
+| 新浪(hq.sinajs) | `[2]` | [2] | 新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | `verified` |
 | 新浪(hq.sinajs) | `[32]` | quote_trading_status_code | 新浪实时行情交易状态码。本次保留样本中 00 表示常规交易状态（439/439 条均有正成交量）；03 表示停牌（唯一样本与发行人停牌公告、独立行情标记一致）。只确认已观察的 00、03，不外推未观察代码。 | `verified` |
 | 新浪(扩展API) | `ask` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
 | 新浪(扩展API) | `ask_vol` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
@@ -3668,9 +3674,14 @@
 | 百度(baidu) | `ma20avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | `unverified` |
 | 百度(baidu) | `ma5avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | `unverified` |
 | 腾讯(qt.gtimg) | `[19]` | [19]-[28] | 卖一~卖五 价/量 | `verified` |
+| 腾讯(qt.gtimg) | `[31]` | [31] | 涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。 | `verified` |
+| 腾讯(qt.gtimg) | `[32]` | [32] | 涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。 | `verified` |
 | 腾讯(qt.gtimg) | `[35]` | [35] | 价格/量/额 汇总 | `verified` |
+| 腾讯(qt.gtimg) | `[36]` | [36] | 成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。 | `verified` |
+| 腾讯(qt.gtimg) | `[4]` | [4] | 腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | `verified` |
 | 腾讯(qt.gtimg) | `[53]` | [53] | 市盈率(静态/年报 LYR) | `verified` |
 | 腾讯(qt.gtimg) | `[62]` | [62] | 年初至今涨跌幅(YTD, 前复权)（≡ push2 f122 / ulist f25 同源同值） | `verified` |
+| 腾讯(qt.gtimg) | `[6]` | [6] | 成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。 | `verified` |
 | 腾讯(qt.gtimg) | `[71]` | [71] | 近60交易日涨跌幅(前复权)（≡ push2 f121 / ulist f24 同值 84-86%） | `verified` |
 | 腾讯(qt.gtimg) | `[84]` | [84] | 状态码(2026-08-15 20股破译): W=未盈利(688553)/U=同股不同权(688327 UW)/Y=科创板(688 全部)/D/F/N=交易状态(沪市恒定); 深市=空; 北交所920=NBFND | `verified` |
 | 腾讯(qt.gtimg) | `[86]` | [86] 竞价失衡方向信号 | 方向级的收盘竞价失衡信号：在保留期内359条有信息样本中，[86]的正负号均与同条[3]-[85]同向。该关系与交易所公开的竞价参考价及未匹配量机制相容，但不证明[86]的数值就是未匹配量。尚未确认买卖侧、精确算法、单位、具体竞价阶段或腾讯官方字段标签。 | `verified` |

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-09",
+  "evidence_basis": "empirical_source_field_semantics",
+  "evidence_file": "docs/field_verification/research/20261209_verified_revalidation/batch03_zhb_aliases.md",
+  "evidence_sha256": "ea2b43e0de4d3d3ee54ba5b4254ef14d55d9162c41d0f00a931af00e9dac0b28",
+  "decisions": [
+    {
+      "id": "20261209-zhb-market-alias-01",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "change_pct_1d"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "change_pct_1d",
+        "meaning": "T-1 日涨跌幅",
+        "unit": "%"
+      },
+      "canonical": "change_pct_1d",
+      "meaning": "来源数据日之前第一个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+      "unit": "%",
+      "section": "2026-12-09 ZHB 涨跌幅别名及交易所历史行情复验",
+      "rationale": "保留期内每个合格 ZHB 股票记录的 full.change_pct_1d 与 stat.change_pct_1d 精确一致；按该记录日期回看一个有效交易日后，与上交所/深交所对应日涨跌幅的全部 503 组独立股票日样本吻合，无反例。别名沿用已实证嵌套锚的完整语义；ZHB full/stat 是同一提供方记录，不计为两个提供方或新增跨源映射。",
+      "sample": {
+        "scope": "ZHB 包日期不早于 2026-10-15、记录日期和目标交易日在保留边界内的沪深 A 股样本；18 只股票，按股票×官方交易日去重。文件包日期独立保留，stat.date/full.date 用作记录行情日；T-1 按交易所日线回看一个有效交易日。所有比较还要求 full 与 stat 同记录精确相等。",
+        "comparison_count": 503,
+        "matched_count": 503,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "observation_count": 592,
+        "stock_count": 18,
+        "distinct_trade_date_count": 28,
+        "repeat_archive_observation_count": 89
+      }
+    },
+    {
+      "id": "20261209-zhb-market-alias-02",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "change_pct_2d"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "change_pct_2d",
+        "meaning": "T-2 日涨跌幅",
+        "unit": "%"
+      },
+      "canonical": "change_pct_2d",
+      "meaning": "来源数据日之前第二个交易日的涨跌幅；在已核现金分红除息日，使用除息参考价而非上一交易日的实际收盘价。",
+      "unit": "%",
+      "section": "2026-12-09 ZHB 涨跌幅别名及交易所历史行情复验",
+      "rationale": "保留期内每个合格 ZHB 股票记录的 full.change_pct_2d 与 stat.change_pct_2d 精确一致；按该记录日期回看两个有效交易日后，与上交所/深交所对应日涨跌幅的全部 485 组独立股票日样本吻合，无反例。别名沿用已实证嵌套锚的完整语义；ZHB full/stat 是同一提供方记录，不计为两个提供方或新增跨源映射。",
+      "sample": {
+        "scope": "ZHB 包日期不早于 2026-10-15、记录日期和目标交易日在保留边界内的沪深 A 股样本；18 只股票，按股票×官方交易日去重。文件包日期独立保留，stat.date/full.date 用作记录行情日；T-2 按交易所日线回看两个有效交易日。所有比较还要求 full 与 stat 同记录精确相等。",
+        "comparison_count": 485,
+        "matched_count": 485,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "observation_count": 557,
+        "stock_count": 18,
+        "distinct_trade_date_count": 27,
+        "repeat_archive_observation_count": 72
+      }
+    }
+  ]
+}

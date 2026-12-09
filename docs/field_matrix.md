@@ -6,13 +6,13 @@
 
 ### 零·B 字段×源总表（自动生成，勿手改）
 
-> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2147 个字段 / 2419 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
+> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2155 个字段 / 2430 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
 
 > 来源展示顺序为易→难的风险参考，不代表运行时调用优先级；TDX-0x0010/F10 与 TDX-eltdx 属同一来源族，不能按独立来源计证据。（V17.0.7 层级定案；2026-09-07 thsdk 已退役，不再列为活体源）：ZHB（离线零网络）→ TDX TCP（0x0010/F10/eltdx）→ 腾讯（不封 IP）→ **同花顺-fuyao（官方 REST，盘后可查+独立风控域，V17.0.7 升为财务 TTM 族主源）** → 新浪 → 巨潮 → 东财（限流最严）→ 其他。
 
 > 字段名基于章节标题分类推断，精确接口见各节；正文修改后重跑本脚本即同步。
 
-**B.1 多来源字段（209 个；表示登记了多个来源标签，不等同于独立来源，也不是运行时 fallback 表）**
+**B.1 多来源字段（212 个；表示登记了多个来源标签，不等同于独立来源，也不是运行时 fallback 表）**
 
 | 字段 | 登记来源标签数 | 来源标签（按风险参考顺序） |
 |:---|:---:|:---|
@@ -170,6 +170,9 @@
 | stat.cash_reserve_wan | 2 | ZHB、ZHB-tdxstat |
 | stat.change_20k_bar | 2 | ZHB、ZHB-tdxstat |
 | stat.change_60k_bar | 2 | ZHB、ZHB-tdxstat |
+| stat.change_pct | 2 | ZHB、ZHB-tdxstat |
+| stat.change_pct_1d | 2 | ZHB、ZHB-tdxstat |
+| stat.change_pct_2d | 2 | ZHB、ZHB-tdxstat |
 | stat.net_profit_kcf | 2 | ZHB、ZHB-tdxstat |
 | stat.other_qy_jzc | 2 | ZHB、ZHB-tdxstat |
 | stat.pre_receive_zj | 2 | ZHB、ZHB-tdxstat |
@@ -226,15 +229,15 @@
 | 返回 | 2 | 腾讯、新浪 |
 | 连板天数 | 2 | 同花顺-fuyao、东财 |
 
-**B.2 单来源关系字段（1938 个；仅登记一个来源标签）**
+**B.2 单来源关系字段（1943 个；仅登记一个来源标签）**
 
-- **ZHB（80）**：A 实时、B 准实时、C 日频、D 静态、PE TTM、shareholder_change_date、shareholder_change_shares_wan、stat.board_count、stat.change_10d、stat.change_10k_bar、stat.change_20d、stat.change_30d、stat.change_30k_bar、stat.change_5d、stat.change_5k_bar、stat.change_60d、stat.change_pct、stat.change_pct_1d、stat.change_pct_2d、stat.change_ytd、stat.code、stat.date、stat.dividend_yield、stat.employee_count、stat.free_ltgb、stat.market、stat.pe_dynamic、stat.pe_ttm、stat.shape_value、stat.streak_days、stat.unknown_2、stat.unknown_26、stat.unseal_date、stat.zt_count、stat.zt_lianban、stat.zt_streak_cycle、stat.zt_type_code、stat2.amount、stat2.amount_1d、stat2.amount_2d、stat2.change_250k_bar、stat2.change_30k_bar、stat2.change_30k_bar_ref、stat2.change_mtd、stat2.code、stat2.date、stat2.industry_code、stat2.ipo_price、stat2.low_52w、stat2.main_net_buy_amount、stat2.main_net_buy_amount_1d、stat2.main_net_buy_hands、stat2.main_net_buy_hands_1d、stat2.market、stat2.zt_seal_amount、stat2.zt_seal_amount_1d、stat2.zt_seal_amount_2d、tipinfo.code、tipinfo.disclose_date、tipinfo.div_amount
-  - … 其余 20 个见正文
+- **ZHB（77）**：A 实时、B 准实时、C 日频、D 静态、PE TTM、shareholder_change_date、shareholder_change_shares_wan、stat.board_count、stat.change_10d、stat.change_10k_bar、stat.change_20d、stat.change_30d、stat.change_30k_bar、stat.change_5d、stat.change_5k_bar、stat.change_60d、stat.change_ytd、stat.code、stat.date、stat.dividend_yield、stat.employee_count、stat.free_ltgb、stat.market、stat.pe_dynamic、stat.pe_ttm、stat.shape_value、stat.streak_days、stat.unknown_2、stat.unknown_26、stat.unseal_date、stat.zt_count、stat.zt_lianban、stat.zt_streak_cycle、stat.zt_type_code、stat2.amount、stat2.amount_1d、stat2.amount_2d、stat2.change_250k_bar、stat2.change_30k_bar、stat2.change_30k_bar_ref、stat2.change_mtd、stat2.code、stat2.date、stat2.industry_code、stat2.ipo_price、stat2.low_52w、stat2.main_net_buy_amount、stat2.main_net_buy_amount_1d、stat2.main_net_buy_hands、stat2.main_net_buy_hands_1d、stat2.market、stat2.zt_seal_amount、stat2.zt_seal_amount_1d、stat2.zt_seal_amount_2d、tipinfo.code、tipinfo.disclose_date、tipinfo.div_amount、tipinfo.div_date、tipinfo.eps、tipinfo.equity_incentive_date
+  - … 其余 17 个见正文
 - **TDX-0x0010/F10（161）**：*ST湘邮、BKFenShiZhiBo、C中芯、DR 茅台、GetBaseFaceListZDEvnArtNew、GetDayBaseFaceListZDEvnArt、GetDayNewHigh_W28、GetGPCPHBTS_Tag、GetInfo、GetPanKou、GetStockList、GetYTFP_BKHX、GetYTFP_SCTD、Index、InfoBKR、MarketStockZDNum、NewGetList、N百花医药、ST百花医药、SharpWithdrawal、SonPlate_Info、Theme、XD、XR、[..、[verify、all、api、axdata_verify.md)、axdata_verify.md](verify、balance_sheet` 资产负债表、belong、cash_flow` 现金流量表、client_fields_enum.md)、client_fields_enum.md](verify、color、comment_desire、comment_focus、comment_org、comment_score、cunhuo、dates、em_indicators.md)、em_indicators.md](verify、em_tableheader_ids.md)、em_tableheader_ids.md](verify、field_verification、ft_daec_market_snapshot、ft_daec_prev_closes、ft_daec_stocks_all、ft_limit_event_timeline_3s、ft_limit_up_pool_yesterday、ft_stock_comment_em、ft_stock_comment_score_em、ftshare_fields_mirror.md)、ftshare_fields_mirror.md](verify、fuyao_api_full.md)、fuyao_api_full.md](verify、getLongByPlate、getPlateDayChart
   - … 其余 101 个见正文
 - **TDX-eltdx（227）**：AuctionPoint.index、AuctionPoint.matched_volume、AuctionPoint.minute_of_day_raw、AuctionPoint.price、AuctionPoint.price_milli、AuctionPoint.record_hex、AuctionPoint.reserved_zero_0e、AuctionPoint.second_raw、AuctionPoint.time_label、AuctionPoint.time_seconds、AuctionPoint.unmatched_direction_raw、AuctionPoint.unmatched_volume、Enum `Market、FinanceInfo`（财务）、FundFlow、HistoricalFundFlow、KlineCategory、MarketStat、SecurityBar`（K 线）、SecurityInfo`（证券列表）、SecurityQuote`（五档）、XdxrRecord`（除权除息）、absolute_index、active1、active2、adjust、adjust_mode、adjust_mode_raw、after_outer_raw、alignment_status、amount_raw、auction_matched_volume、auction_unmatched_signed_volume、auctions.series（0x056a）、beta_60d、business_composition、buy1_vol、buy_levels、c1_value~c4_value、category、current_hand、dividend_financing、down_count、eltdx_auction_prev_volume_ratio、eltdx_f10_cache_list_request_action、eltdx_f10_cache_list_request_bin、eltdx_f10_cache_list_request_qsid、eltdx_f10_mg_hk_page2_cache_marker、eltdx_f10_news_announcement_issue_date、eltdx_f10_news_announcement_source_label、eltdx_f10_news_announcement_title、eltdx_f10_news_distribution_time、eltdx_f10_news_record_id、eltdx_f10_news_source_table_id、eltdx_f10_raw_column_names、eltdx_f10_raw_error_code、eltdx_f10_raw_result_rows、eltdx_f10_response_entry、eltdx_f10_response_error_code、eltdx_f10_result_set_columns
   - … 其余 167 个见正文
-- **腾讯（14）**：[0] 市场标识、[29][54][55][77][78] 占位符、[40] 停牌标记、[56] Beta 族、[76] A股流通股本、[7]、[85] 收盘参考基准价（L2 机制确认）、[86] 竞价失衡方向信号、[87] 科创板标记、[87] 科创板相关标记、[8]、分钟 K线、实测、月 K线
+- **腾讯（19）**：[0] 市场标识、[29][54][55][77][78] 占位符、[31]、[32]、[36]、[40] 停牌标记、[4]、[56] Beta 族、[6]、[76] A股流通股本、[7]、[85] 收盘参考基准价（L2 机制确认）、[86] 竞价失衡方向信号、[87] 科创板标记、[87] 科创板相关标记、[8]、分钟 K线、实测、月 K线
 - **FTShare REST（17）**：avg、bid_ask_ratio、board、change_rate_day10、change_rate_day120、change_rate_day20、change_rate_day5、change_rate_day60、change_rate_ytd、float_a_shares、listing_date、shares、st、status、symbol_id、tradable_a_market_cap、ts_millis
 - **同花顺-fuyao（182）**：K线、PB、ROA、`big_order_flow(ths_code)`、a-share、a-share-index、a-share/financials/indicators、accounts_receivable、adjustment-factors、anomaly-analysis-list、anomaly-analysis-stock、auction、auction.auction_price、auction.float_market_cap、auction_final.auction_amount、auction_final.auction_pct、auction_final.auction_price、auction_final.auction_turnover_pct、auction_final.auction_unmatched、auction_final.auction_volume、auction_final.auction_volume_ratio、auction_final.auction_yesterday_ratio_pct、auction_final.float_market_cap、auction_final.last_price、auction_final.open_price、auction_final.pre_close_price、balance-sheets、calendar、cash-flow、cash-flow-statements、cash-flow.cash_meet_invest_ratio、cash-flow.cash_operating_index、cash-flow.net_profit_cash_content、cash-flow.operating_cash_flow_net_divide_income、cash_equivalents_net_addition、catalog、close_price、constituents、corporate-actions、currency、download-url、dragon-tiger-list、dragon_tiger.board_type、dragon_tiger.count、dragon_tiger.hot_money_items、dragon_tiger.stock_count、dragon_tiger.stock_items[].concept_list、dragon_tiger.stock_items[].hot_money_net_value、dragon_tiger.stock_items[].org_net_value、dragon_tiger.timestamp、dragon_tiger.trade_date、dump、fflow 历史资金流窗口、financials、fuyao.hot_list_hour.rank、fuyao_meta_ticker_asset_type、fuyao_meta_ticker_exchange_suffix、get 财务 TTM 族、growth、growth.calculate_operating_income_yoy_growth_ratio
   - … 其余 122 个见正文
@@ -252,7 +255,7 @@
   - … 其余 411 个见正文
 - **TDX(双命名源)（188）**：ActiveCapital、Amount、Average、BCancel、Before5MinNow、BetaValue、CJJEPre1、CJJEPre3、CashZJ、ConZAFDateNum、DTDate_Recent、DTPrice、DYRatio、DownHome、DynaPE、ErrorId、EverZTCount、FCAmo、FCb、FDEPre1、FDEPre2、FN202、FN281、FN4、FN8、FreeLtgb、FzAmo、Fzhsl、HisHigh、HisLow、HqDate、IPO_Price、InOutFlag、Inside、IsKzz、IsT0Fund、IsZCZGP、ItemNum、J_mggjj、J_mgjzc、J_mgwfp、J_zgb、Jjjz、KfEarnMoney、Kzz_HSCode、L2OrderNum、L2TicNum、LastClose、LastStartZT、LastZTHzNum、Ltgb、Ltsz、MA5Value、MainBusiness、Max、Min、MorePE、More_YJL、Name、NoticeDate_Recent
   - … 其余 128 个见正文
-- **ZHB-tdxstat（6）**：change_10d、change_20d、change_5d、change_60d、change_ytd、pe_lyr
+- **ZHB-tdxstat（8）**：change_10d、change_20d、change_5d、change_60d、change_pct_1d、change_pct_2d、change_ytd、pe_lyr
 - **ZHB-tdxstat2（1）**：low_52w
 - **ZHB-tipinfo（5）**：[13]、equity_incentive_date、forecast_date_recent、forecast_type、suspend_major_event_date
 - **reports（11）**：column、indvIsNew、上一年度实际每股收益、研报 PDF 附件大小、研报 PDF 附件页数、研报目标价区间上限、研报目标价区间下限、研报详情页路由参数值、研报附件类型代码、首次公开发行价格、首次公开发行市盈率
@@ -272,7 +275,7 @@
   - … 其余 39 个见正文
 - **开盘啦(kpl_limit_up_detail)（5）**：has_intraday_limit_up_break、kpl_category_limit_up_stock_count、kpl_limit_up_sequence_label、sector_code、zt_time
 - **开盘红(Levistock适配)（18）**：kph_market_fall_interval_stock_count_distribution、kph_market_fall_stock_count、kph_market_flat_stock_count、kph_market_limit_down_stock_count、kph_market_limit_up_stock_count、kph_market_non_st_limit_down_stock_count、kph_market_non_st_limit_up_stock_count、kph_market_popularity_assessment_text、kph_market_rise_interval_stock_count_distribution、kph_market_rise_stock_count、kph_market_st_limit_down_stock_count、kph_market_st_limit_up_stock_count、reason_detail、reason_short、前一交易日沪市成交额、前一交易日沪深两市合计成交额、沪市成交额、沪深两市合计成交额
-- **新浪(hq.sinajs)（3）**：[12]、[18]、quote_trading_status_code
+- **新浪(hq.sinajs)（4）**：[12]、[18]、[2]、quote_trading_status_code
 - **新浪(研报列表)（3）**：sina_research_report_category、sina_research_report_id、sina_research_report_publication_date
 - **财联社(cls)（9）**：cls_telegraph_display_level_code、cls_telegraph_publish_time、cls_telegraph_related_security_change_pct、cls_telegraph_related_stock_code、cls_telegraph_related_stock_name、cls_telegraph_related_stocks、cls_telegraph_subject_id、cls_telegraph_subject_name、cls_telegraph_subjects
 

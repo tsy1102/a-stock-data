@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-09",
+  "evidence_basis": "empirical_source_field_semantics",
+  "evidence_file": "docs/field_verification/research/20261209_verified_revalidation/batch02b_zhb_bank_cash.md",
+  "evidence_sha256": "1ec694bdb59e3fb535c3118b7d6f2365dd82c6804820997524d94f2217f345f2",
+  "decisions": [
+    {
+      "id": "20261209-zhb-bank-cash-column",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "[24]"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "[24]",
+        "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+        "unit": "万元"
+      },
+      "canonical": "[24]",
+      "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB 财务银行口径补证",
+      "rationale": "平安银行和建设银行两个报告期的四份发行人财报中，合并表两个项目相加后一致，银行单体合计和已比较现金等价物均不符。36 个保留包中 72 行 [24] 数值及无缩放输出吻合；由同包报告期字段和 [14] 扣非净利润的同报告期金额共同锁定期别。非银行定义沿用首批实证，不扩大适用范围。",
+      "sample": {
+        "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 4,
+        "excluded_count": 0,
+        "observation_count": 4,
+        "stock_count": 2
+      }
+    },
+    {
+      "id": "20261209-zhb-bank-cash-alias",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "stat.cash_reserve_wan"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "stat.cash_reserve_wan",
+        "meaning": "合并资产负债表的货币资金（已核准 2026 年三季报非银行样本）；银行口径未复验通过。",
+        "unit": "万元"
+      },
+      "canonical": "stat.cash_reserve_wan",
+      "meaning": "合并资产负债表口径：已核非银行样本为货币资金；已核银行样本为现金及存放中央银行款项与存放同业款项之和（非现金及现金等价物）。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB 财务银行口径补证",
+      "rationale": "平安银行和建设银行两个报告期的四份发行人财报中，合并表两个项目相加后一致，银行单体合计和已比较现金等价物均不符。36 个保留包中 72 行 [24] 数值及无缩放输出吻合；由同包报告期字段和 [14] 扣非净利润的同报告期金额共同锁定期别。非银行定义沿用首批实证，不扩大适用范围。",
+      "sample": {
+        "scope": "36 包 72 行，去重后的两家银行 2026H1、2026Q3 四个证券×报告期；比较合并报表列，按百万元转万元；保留首批非银行证据。",
+        "comparison_count": 4,
+        "matched_count": 4,
+        "counterexample_count": 0,
+        "official_report_count": 4,
+        "excluded_count": 0,
+        "observation_count": 4,
+        "stock_count": 2
+      }
+    }
+  ]
+}

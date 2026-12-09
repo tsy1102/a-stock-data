@@ -98,14 +98,26 @@ def _inside_verification_dir(
     path_value: str, label: str, relative_base: Path | None = None
 ) -> tuple[Path, str]:
     candidate = Path(path_value)
-    if not candidate.is_absolute():
-        candidate = (relative_base or REPO_ROOT) / candidate
-    resolved = candidate.resolve()
-    try:
-        relative = resolved.relative_to(VERIFY_DIR.resolve())
-    except ValueError as exc:
-        raise ValueError(f"{label} must be inside docs/field_verification") from exc
-    return resolved, relative.as_posix()
+    if candidate.is_absolute():
+        candidates = [candidate]
+    else:
+        base = relative_base or REPO_ROOT
+        candidates = [base / candidate]
+        # Adjudication records persist paths relative to VERIFY_DIR. When those
+        # records are replayed later, also resolve that stored form instead of
+        # interpreting it as a repository-root path.
+        if relative_base is None:
+            candidates.append(VERIFY_DIR / candidate)
+
+    verification_root = VERIFY_DIR.resolve()
+    for candidate_path in candidates:
+        resolved = candidate_path.resolve()
+        try:
+            relative = resolved.relative_to(verification_root)
+        except ValueError:
+            continue
+        return resolved, relative.as_posix()
+    raise ValueError(f"{label} must be inside docs/field_verification")
 
 
 def apply_adjudications(

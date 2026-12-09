@@ -1382,6 +1382,16 @@ def _source_contract_history_matches_decision(
         )
     except (KeyError, TypeError, ValueError):
         return False
+    same_source_alias = decision.get("same_source_alias")
+    if isinstance(same_source_alias, dict):
+        same_source_alias = copy.deepcopy(same_source_alias)
+        alias_evidence_path = same_source_alias.get("evidence_path")
+        if isinstance(alias_evidence_path, str):
+            alias_evidence_path = alias_evidence_path.strip().replace("\\", "/")
+            verification_prefix = "docs/field_verification/"
+            if alias_evidence_path.startswith(verification_prefix):
+                alias_evidence_path = alias_evidence_path[len(verification_prefix) :]
+            same_source_alias["evidence_path"] = alias_evidence_path
     expected = {
         "id": decision.get("id"),
         "action": decision.get("action"),
@@ -1408,6 +1418,11 @@ def _source_contract_history_matches_decision(
             value = decision.get("previous_attribute_conflicts")
         elif optional_key == "metadata_correction":
             value = metadata_correction
+        elif optional_key == "same_source_alias":
+            # Source-contract applications persist evidence paths relative to
+            # VERIFY_DIR, while older decision files may spell the same path
+            # from the repository root. Compare their normalized identities.
+            value = same_source_alias
         else:
             value = decision.get(optional_key)
         if value is not None:

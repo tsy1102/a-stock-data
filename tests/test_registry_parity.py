@@ -1684,7 +1684,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 81
+    assert len(captured) == 84
     expected_unregistered_paths = {
         (
             "市场源(market_sources)",
@@ -1694,6 +1694,18 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "docs/field_verification/20261203/raw_market_sources.json",
             "docs/field_verification/20261204/raw_market_sources.json",
         ],
+        (
+            "市场源(market_sources)",
+            "kpl_broken_ratio.__raw_response__.ttag",
+        ): ["docs/field_verification/20261208/raw_market_sources.json"],
+        (
+            "市场源(market_sources)",
+            "kpl_sentiment.__raw_response__.ttag",
+        ): ["docs/field_verification/20261208/raw_market_sources.json"],
+        (
+            "市场源(market_sources)",
+            "kpl_up_down.__raw_response__.ttag",
+        ): ["docs/field_verification/20261208/raw_market_sources.json"],
     }
     unregistered_paths = {
         (row["source"], row["code"])
@@ -2438,7 +2450,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     unverified = [row for row in captured if row["status"] == "unverified"]
     assert {(row["source"], row["code"]) for row in unverified} == {
         ("市场源(market_sources)", "col_11"),
-        ("市场源(market_sources)", "ttag"),
+        ("市场源(market_sources)", "kpl_broken_ratio.__raw_response__.ttag"),
+        ("市场源(market_sources)", "kpl_sentiment.__raw_response__.ttag"),
+        ("市场源(market_sources)", "kpl_up_down.__raw_response__.ttag"),
         (
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.continuous_rate",

@@ -782,7 +782,7 @@ ZHB-tdxstat::[20],not_yet_revalidated,,
 ZHB-tdxstat::[21],not_yet_revalidated,,
 ZHB-tdxstat::[22],not_yet_revalidated,,
 ZHB-tdxstat::[23],not_yet_revalidated,,
-ZHB-tdxstat::[24],matched_scoped_bank_unresolved,"2026Q3; tested non-banks only for matched [24], bank separate",batch01_zhb_finance.md
+ZHB-tdxstat::[24],matched_scoped,2026Q3 non-banks; Ping An and CCB 2026H1 and Q3 bank composite,batch02b_zhb_bank_cash.md
 ZHB-tdxstat::[25],matched_scoped,2026Q3; issuer samples in batch01,batch01_zhb_finance.md
 ZHB-tdxstat::[26],not_yet_revalidated,,
 ZHB-tdxstat::[27],not_yet_revalidated,,
@@ -820,7 +820,7 @@ ZHB-tdxstat::market,not_yet_revalidated,,
 ZHB-tdxstat::pe_lyr,not_yet_revalidated,,
 ZHB-tdxstat::pe_ttm,not_yet_revalidated,,
 ZHB-tdxstat::stat.board_count,not_yet_revalidated,,
-ZHB-tdxstat::stat.cash_reserve_wan,matched_scoped_bank_unresolved,"2026Q3; tested non-banks only for matched [24], bank separate",batch01_zhb_finance.md
+ZHB-tdxstat::stat.cash_reserve_wan,matched_scoped,2026Q3 non-banks; Ping An and CCB 2026H1 and Q3 bank composite,batch02b_zhb_bank_cash.md
 ZHB-tdxstat::stat.change_10d,not_yet_revalidated,,
 ZHB-tdxstat::stat.change_10k_bar,not_yet_revalidated,,
 ZHB-tdxstat::stat.change_20d,not_yet_revalidated,,

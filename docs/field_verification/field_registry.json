@@ -17,7 +17,7 @@
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 683,
+      "matched": 676,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 110,
       "official_contract": 31,
@@ -32,7 +32,7 @@
       "unresolved": 6,
       "unverified": 438,
       "verified": 2121,
-      "verified_by_empirical_addendum": 462,
+      "verified_by_empirical_addendum": 469,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 764
@@ -4782,7 +4782,7 @@
         "腾讯(qt.gtimg)"
       ],
       "section": "",
-      "canonical": "",
+      "canonical": "[12]",
       "meaning": "",
       "unit": "",
       "status_raw": "",
@@ -4796,7 +4796,6 @@
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_differs",
         "meaning_differs",
         "unit_differs",
         "unit_incomplete"
@@ -4858,8 +4857,7 @@
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "meaning_differs",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -34890,8 +34888,8 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.net_profit_kcf",
-      "meaning": "扣非净利润",
-      "unit": "元",
+      "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+      "unit": "万元",
       "status_raw": "✅",
       "status": "verified",
       "source_statuses": {
@@ -34908,8 +34906,8 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.other_qy_jzc",
-      "meaning": "其他权益净资产",
-      "unit": "元",
+      "meaning": "其他权益工具；直接读取原始 [34]，保留历史兼容键。",
+      "unit": "万元",
       "status_raw": "✅",
       "status": "verified",
       "source_statuses": {
@@ -34962,8 +34960,8 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.pre_receive_zj",
-      "meaning": "预收资金",
-      "unit": "元",
+      "meaning": "合同负债；直接读取原始 [25]，保留历史兼容键。",
+      "unit": "万元",
       "status_raw": "✅",
       "status": "verified",
       "source_statuses": {
@@ -34980,8 +34978,8 @@
       ],
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "canonical": "stat.rd_input_fee",
-      "meaning": "研发投入",
-      "unit": "元",
+      "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+      "unit": "万元",
       "status_raw": "✅",
       "status": "verified",
       "source_statuses": {
@@ -40763,10 +40761,12 @@
       "ZHB-tipinfo"
     ],
     "[14]": [
+      "ZHB-tdxstat",
       "ZHB-tipinfo",
       "新浪(hq.sinajs)"
     ],
     "[16]": [
+      "ZHB-tdxstat",
       "新浪(hq.sinajs)"
     ],
     "[18]": [
@@ -44523,10 +44523,12 @@
       "ZHB"
     ],
     "stat.net_profit_kcf": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.other_qy_jzc": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.pe_dynamic": [
       "ZHB"
@@ -44535,10 +44537,12 @@
       "ZHB"
     ],
     "stat.pre_receive_zj": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.rd_input_fee": [
-      "ZHB"
+      "ZHB",
+      "ZHB-tdxstat"
     ],
     "stat.shape_value": [
       "ZHB"
@@ -46540,6 +46544,9 @@
     ],
     "cls_telegraph_related_stock_name": [
       "财联社(cls)"
+    ],
+    "[12]": [
+      "新浪(hq.sinajs)"
     ]
   },
   "mappings": [
@@ -140977,14 +140984,15 @@
       "identity": "ZHB-tdxstat::[14]",
       "path": "[14]",
       "canonical": "[14]",
-      "meaning": "扣非净利润 (万元) = 官方 KfEarnMoney",
-      "unit": "",
+      "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+      "unit": "万元",
       "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
       "sections": [
-        "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
+        "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
+        "2026-12-09 ZHB tdxstat 逐源元数据复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -141002,7 +141010,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-master-audit-positional-net-profit-excluding-nonrecurring"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+        "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+        "sample": {
+          "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+          "comparison_count": 2,
+          "matched_count": 2,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 0,
+          "observation_count": 2,
+          "stock_count": 2
+        }
       },
       "reference_evidence": [
         {
@@ -141012,6 +141037,41 @@
           "unit": "",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+          "canonical": "[14]",
+          "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-master-audit-positional-net-profit-excluding-nonrecurring",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "metadata_change": {
+            "before": {
+              "canonical": "[14]",
+              "meaning": "扣非净利润 (万元) = 官方 KfEarnMoney",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "[14]",
+              "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -141030,7 +141090,52 @@
         "meaning": "扣非净利润 (万元) = 官方 KfEarnMoney",
         "unit": "万元",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-master-audit-positional-net-profit-excluding-nonrecurring",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_zhb_alias_metadata_review.json",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[14]",
+            "meaning": "扣非净利润 (万元) = 官方 KfEarnMoney",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[14]",
+              "meaning": "扣非净利润 (万元) = 官方 KfEarnMoney",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "[14]",
+              "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "留存包茅台与万科 [14] 均匹配公开三季报年初至报告期末归母扣非净利，按万元换算；不是单季度。不改变解析器的值、键名或调用，不新增跨来源映射。",
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -141099,14 +141204,15 @@
       "identity": "ZHB-tdxstat::[16]",
       "path": "[16]",
       "canonical": "[16]",
-      "meaning": "研发投入 RDInputFee（万元）",
-      "unit": "",
+      "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+      "unit": "万元",
       "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
       "sections": [
-        "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
+        "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)",
+        "2026-12-09 ZHB tdxstat 逐源元数据复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -141124,7 +141230,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-master-audit-positional-rd-expense"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+        "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+        "sample": {
+          "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+          "comparison_count": 2,
+          "matched_count": 2,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 0,
+          "observation_count": 2,
+          "stock_count": 2
+        }
       },
       "reference_evidence": [
         {
@@ -141134,6 +141257,41 @@
           "unit": "",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+          "canonical": "[16]",
+          "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-master-audit-positional-rd-expense",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "metadata_change": {
+            "before": {
+              "canonical": "[16]",
+              "meaning": "研发投入 RDInputFee（万元）",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "[16]",
+              "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -141152,7 +141310,52 @@
         "meaning": "研发投入 RDInputFee（万元）",
         "unit": "元",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-master-audit-positional-rd-expense",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_zhb_alias_metadata_review.json",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[16]",
+            "meaning": "研发投入 RDInputFee（万元）",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[16]",
+              "meaning": "研发投入 RDInputFee（万元）",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "[16]",
+              "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "留存包茅台与万科 [16] 均匹配公开三季报合并利润表研发费用，按万元换算；官方指标说明也是研发费用。不改变解析器的值、键名或调用，不新增跨来源映射。",
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -147548,14 +147751,15 @@
       "identity": "ZHB-tdxstat::stat.net_profit_kcf",
       "path": "stat.net_profit_kcf",
       "canonical": "stat.net_profit_kcf",
-      "meaning": "扣非净利润",
-      "unit": "元",
+      "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+      "unit": "万元",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
-        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
+        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 ZHB tdxstat 逐源元数据复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147569,7 +147773,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-master-audit-alias-net-profit-excluding-nonrecurring"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+        "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+        "sample": {
+          "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+          "comparison_count": 2,
+          "matched_count": 2,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 0,
+          "observation_count": 2,
+          "stock_count": 2
+        }
       },
       "reference_evidence": [
         {
@@ -147579,6 +147800,41 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+          "canonical": "stat.net_profit_kcf",
+          "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-master-audit-alias-net-profit-excluding-nonrecurring",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.net_profit_kcf",
+              "meaning": "扣非净利润",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.net_profit_kcf",
+              "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -147593,7 +147849,52 @@
         "meaning": "扣非净利润",
         "unit": "元",
         "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-master-audit-alias-net-profit-excluding-nonrecurring",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_zhb_alias_metadata_review.json",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "stat.net_profit_kcf",
+            "meaning": "扣非净利润",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.net_profit_kcf",
+              "meaning": "扣非净利润",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.net_profit_kcf",
+              "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "解析器原样读取 [14]；同包茅台与万科与公开三季报年初至报告期末归母扣非净利按万元精度相符。不改变解析器的值、键名或调用，不新增跨来源映射。",
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -147601,14 +147902,15 @@
       "identity": "ZHB-tdxstat::stat.other_qy_jzc",
       "path": "stat.other_qy_jzc",
       "canonical": "stat.other_qy_jzc",
-      "meaning": "其他权益净资产",
-      "unit": "元",
+      "meaning": "其他权益工具；直接读取原始 [34]，保留历史兼容键。",
+      "unit": "万元",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
-        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
+        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 ZHB tdxstat 逐源元数据复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147622,7 +147924,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-master-audit-other-equity-instruments"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+        "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+        "sample": {
+          "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 1,
+          "excluded_count": 0,
+          "observation_count": 1,
+          "stock_count": 1
+        }
       },
       "reference_evidence": [
         {
@@ -147632,6 +147951,41 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+          "canonical": "stat.other_qy_jzc",
+          "meaning": "其他权益工具；直接读取原始 [34]，保留历史兼容键。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-master-audit-other-equity-instruments",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.other_qy_jzc",
+              "meaning": "其他权益净资产",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.other_qy_jzc",
+              "meaning": "其他权益工具；直接读取原始 [34]，保留历史兼容键。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 0,
+            "observation_count": 1,
+            "stock_count": 1
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -147646,7 +148000,52 @@
         "meaning": "其他权益净资产",
         "unit": "元",
         "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-master-audit-other-equity-instruments",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_zhb_alias_metadata_review.json",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "stat.other_qy_jzc",
+            "meaning": "其他权益净资产",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.other_qy_jzc",
+              "meaning": "其他权益净资产",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.other_qy_jzc",
+              "meaning": "其他权益工具；直接读取原始 [34]，保留历史兼容键。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "留存包平安银行 000001 的原列值与三季报其他权益工具按万元换算吻合；逐文件核实 [34] 到该兼容键无缩放。不改变解析器的值、键名或调用，不新增跨来源映射。",
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 0,
+            "observation_count": 1,
+            "stock_count": 1
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -147760,14 +148159,15 @@
       "identity": "ZHB-tdxstat::stat.pre_receive_zj",
       "path": "stat.pre_receive_zj",
       "canonical": "stat.pre_receive_zj",
-      "meaning": "预收资金",
-      "unit": "元",
+      "meaning": "合同负债；直接读取原始 [25]，保留历史兼容键。",
+      "unit": "万元",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
-        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
+        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 ZHB tdxstat 逐源元数据复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147781,7 +148181,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-master-audit-contract-liabilities"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+        "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+        "sample": {
+          "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+          "comparison_count": 1,
+          "matched_count": 1,
+          "counterexample_count": 0,
+          "official_report_count": 1,
+          "excluded_count": 0,
+          "observation_count": 1,
+          "stock_count": 1
+        }
       },
       "reference_evidence": [
         {
@@ -147791,6 +148208,41 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+          "canonical": "stat.pre_receive_zj",
+          "meaning": "合同负债；直接读取原始 [25]，保留历史兼容键。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-master-audit-contract-liabilities",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.pre_receive_zj",
+              "meaning": "预收资金",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.pre_receive_zj",
+              "meaning": "合同负债；直接读取原始 [25]，保留历史兼容键。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 0,
+            "observation_count": 1,
+            "stock_count": 1
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -147805,7 +148257,52 @@
         "meaning": "预收资金",
         "unit": "元",
         "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-master-audit-contract-liabilities",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_zhb_alias_metadata_review.json",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "stat.pre_receive_zj",
+            "meaning": "预收资金",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.pre_receive_zj",
+              "meaning": "预收资金",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.pre_receive_zj",
+              "meaning": "合同负债；直接读取原始 [25]，保留历史兼容键。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "留存包万科 000002 的原列值与三季报合同负债按万元换算吻合；逐文件核实 [25] 到该兼容键无缩放。不改变解析器的值、键名或调用，不新增跨来源映射。",
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 1,
+            "matched_count": 1,
+            "counterexample_count": 0,
+            "official_report_count": 1,
+            "excluded_count": 0,
+            "observation_count": 1,
+            "stock_count": 1
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -147813,14 +148310,15 @@
       "identity": "ZHB-tdxstat::stat.rd_input_fee",
       "path": "stat.rd_input_fee",
       "canonical": "stat.rd_input_fee",
-      "meaning": "研发投入",
-      "unit": "元",
+      "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+      "unit": "万元",
       "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
       "sections": [
-        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
+        "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕",
+        "2026-12-09 ZHB tdxstat 逐源元数据复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -147834,7 +148332,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-zhb-master-audit-alias-rd-expense"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+        "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+        "sample": {
+          "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+          "comparison_count": 2,
+          "matched_count": 2,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 0,
+          "observation_count": 2,
+          "stock_count": 2
+        }
       },
       "reference_evidence": [
         {
@@ -147844,6 +148359,41 @@
           "unit": "元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+          "canonical": "stat.rd_input_fee",
+          "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+          "unit": "万元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-zhb-master-audit-alias-rd-expense",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.rd_input_fee",
+              "meaning": "研发投入",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.rd_input_fee",
+              "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+              "unit": "万元"
+            }
+          },
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -147858,7 +148408,52 @@
         "meaning": "研发投入",
         "unit": "元",
         "section": "1.1 tdxstat.cfg 标准契约表（stat.*，20260918 对撞定案）🆕"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-zhb-master-audit-alias-rd-expense",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_zhb_alias_metadata_review.json",
+          "evidence_file": "adjudications/20261209_zhb_alias_metadata_review.md",
+          "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "stat.rd_input_fee",
+            "meaning": "研发投入",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "stat.rd_input_fee",
+              "meaning": "研发投入",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "stat.rd_input_fee",
+              "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+              "unit": "万元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "解析器原样读取 [16]；两家发行人合并利润表研发费用逐股按万元精度吻合。不改变解析器的值、键名或调用，不新增跨来源映射。",
+          "sample": {
+            "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+            "comparison_count": 2,
+            "matched_count": 2,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 0,
+            "observation_count": 2,
+            "stock_count": 2
+          }
+        }
+      ]
     },
     {
       "source": "ZHB-tdxstat",
@@ -319388,15 +319983,16 @@
       "code": "[12]",
       "identity": "新浪(hq.sinajs)::[12]",
       "path": "[12]",
-      "canonical": "[12]-[19]",
-      "meaning": "买二~买五 量/价",
-      "unit": "股/元",
+      "canonical": "[12]",
+      "meaning": "买二档委托数量；是单一数量槽，不含买二报价。",
+      "unit": "股",
       "section": "12.2 新浪 hq.sinajs.cn 完整字段字典（33-34 字段）",
       "sections": [
-        "12.2 新浪 hq.sinajs.cn 完整字段字典（33-34 字段）"
+        "12.2 新浪 hq.sinajs.cn 完整字段字典（33-34 字段）",
+        "2026-12-09 新浪 A 股盘口买二档数量复核"
       ],
       "status": "verified",
-      "status_resolution": "matched",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "verified"
@@ -319414,7 +320010,24 @@
         ],
         "values": [
           "verified"
-        ]
+        ],
+        "adjudication_ids": [
+          "20261209-sina-buy2-quantity-metadata-correction"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261209_sina_buy2_quantity_review.md",
+        "evidence_sha256": "02d2144f2b4a367cdb532ad0a2cb72ca77005c27140271e0c1e3a224dbe57373",
+        "sample": {
+          "scope": "32份成功盘后新浪原始归档，640条逐证券结构观测；606条同证券、来源日期及买二报价可对齐的比较。",
+          "comparison_count": 606,
+          "matched_count": 606,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 34,
+          "observation_count": 640,
+          "stock_count": 20
+        }
       },
       "reference_evidence": [
         {
@@ -319424,6 +320037,41 @@
           "unit": "股/元",
           "status_raw": "✅",
           "status": "verified"
+        },
+        {
+          "section": "2026-12-09 新浪 A 股盘口买二档数量复核",
+          "canonical": "[12]",
+          "meaning": "买二档委托数量；是单一数量槽，不含买二报价。",
+          "unit": "股",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-09",
+          "status": "verified",
+          "adjudication_id": "20261209-sina-buy2-quantity-metadata-correction",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261209_sina_buy2_quantity_review.md",
+          "evidence_sha256": "02d2144f2b4a367cdb532ad0a2cb72ca77005c27140271e0c1e3a224dbe57373",
+          "metadata_change": {
+            "before": {
+              "canonical": "[12]-[19]",
+              "meaning": "买二~买五 量/价",
+              "unit": "股/元"
+            },
+            "after": {
+              "canonical": "[12]",
+              "meaning": "买二档委托数量；是单一数量槽，不含买二报价。",
+              "unit": "股"
+            }
+          },
+          "sample": {
+            "scope": "32份成功盘后新浪原始归档，640条逐证券结构观测；606条同证券、来源日期及买二报价可对齐的比较。",
+            "comparison_count": 606,
+            "matched_count": 606,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 34,
+            "observation_count": 640,
+            "stock_count": 20
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -319442,7 +320090,52 @@
         "meaning": "新股开板日 (YYYYMMDD)",
         "unit": "float",
         "section": "1. `tdxstat.cfg` (个股综合统计快照，35 个字段，7,951 行)"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261209-sina-buy2-quantity-metadata-correction",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex master dictionary audit",
+          "reviewed_on": "2026-12-09",
+          "decision_file": "adjudications/20261209_sina_buy2_quantity_review.json",
+          "evidence_file": "adjudications/20261209_sina_buy2_quantity_review.md",
+          "evidence_sha256": "02d2144f2b4a367cdb532ad0a2cb72ca77005c27140271e0c1e3a224dbe57373",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "[12]-[19]",
+            "meaning": "买二~买五 量/价",
+            "unit": "股/元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "[12]-[19]",
+              "meaning": "买二~买五 量/价",
+              "unit": "股/元"
+            },
+            "after": {
+              "canonical": "[12]",
+              "meaning": "买二档委托数量；是单一数量槽，不含买二报价。",
+              "unit": "股"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "留存的新浪 A 股同一行情响应中 [12] 是 [11] 买一价与 [13] 买二价之间的单一非负整数数量槽。按同证券、两源实际数据日期及同值的正买二报价固定比较口径，腾讯买二量的手制显示可由新浪 [12] 股数换算复算，606/606 无反例。两平台只用作数量尺度交叉核对，不建立字段等价映射；限定在已留存 A 股行情模板。",
+          "sample": {
+            "scope": "32份成功盘后新浪原始归档，640条逐证券结构观测；606条同证券、来源日期及买二报价可对齐的比较。",
+            "comparison_count": 606,
+            "matched_count": 606,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 34,
+            "observation_count": 640,
+            "stock_count": 20
+          }
+        }
+      ]
     },
     {
       "source": "新浪(hq.sinajs)",

@@ -996,7 +996,8 @@ def get_em_board_members(board_code: str) -> List[Dict[str, Any]]:
                     "change_pct": _safe_float(item.get("f3", 0)),
                     # f20=总市值(元)，转换为亿元
                     "mcap_yi": _safe_float(item.get("f20", 0)) / 1e8,
-                    "turnover": _safe_float(item.get("f184", 0)),  # 换手率
+                    # clist/get 的 f184 是主力净占比（%），不是换手率。
+                    "turnover": _safe_float(item.get("f184", 0)),  # 历史兼容键，不可当换手率使用
                     # V17.0.15: f9 = 市盈率(动态)，与 TDX 主路径 pe_dynamic 口径一致
                     "pe": _safe_float(item.get("f9", 0)),
                     # V17.0.15: f23 = 市净率 PB（原被误当 PE 使用，见上方 fields 注释）

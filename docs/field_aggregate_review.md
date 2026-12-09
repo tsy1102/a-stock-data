@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 830 条逐源记录。
+> 聚合歧义 183 个 code；聚合定义不完整 109 个 code；疑似合并文本 836 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -92,14 +92,14 @@
 
 ### `[12]` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[12]` | [12] | 新股开板日 (YYYYMMDD) | — | `verified` |
 | ZHB-tdxstat2 · `[12]` | [12] | 近250根K线涨跌幅(年线) | float | `verified` |
 | ZHB-tipinfo · `[12]` | [12] | 业绩预告类型代码 | — | `verified` |
-| 新浪(hq.sinajs) · `[12]` | [12]-[19] | 买二~买五 量/价 | 股/元 | `verified` |
+| 新浪(hq.sinajs) · `[12]` | [12] | 买二档委托数量；是单一数量槽，不含买二报价。 | 股 | `verified` |
 | 腾讯(qt.gtimg) · `[12]` | [12] | 买2量 | 手 | `verified` |
 
 ### `[13]` — ambiguous
@@ -116,11 +116,11 @@
 
 ### `[14]` — ambiguous
 
-聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| ZHB-tdxstat · `[14]` | [14] | 扣非净利润 (万元) = 官方 KfEarnMoney | — | `verified` |
+| ZHB-tdxstat · `[14]` | [14] | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | 万元 | `verified` |
 | ZHB-tdxstat2 · `[14]` | [14] | 当日开盘集合竞价成交额 | 万元 | `verified` |
 | ZHB-tipinfo · `[14]` | [14] | 对应限售股上市流通事件的股份数量，单位万股。两个公告样本均与事件总数量吻合，ZHB 值按 0.01 万股粒度保留；多事件或分项数量的选取规则尚未确认。 | 万股 | `verified` |
 | 新浪(hq.sinajs) · `[14]` | [14] | 买三档委托数量 | 股 | `verified` |
@@ -144,7 +144,7 @@
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| ZHB-tdxstat · `[16]` | [16] | 研发投入 RDInputFee（万元） | — | `verified` |
+| ZHB-tdxstat · `[16]` | [16] | 研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。 | 万元 | `verified` |
 | ZHB-tdxstat2 · `[16]` | [16] | IPO 发行价 = 官方 IPO_Price | 元 | `verified` |
 | ZHB-tipinfo · `[16]` | [16] | (老)增发募集金额(万元) | — | `verified` |
 | 新浪(hq.sinajs) · `[16]` | [16] | 买四档委托数量 | 股 | `verified` |
@@ -3052,6 +3052,8 @@
 | TDX-eltdx(适配层) | `zhu_ying_li_run_raw_float` | zhu_ying_li_run_raw_float | 营业成本原始值（保留样本对应报告营业成本；上游标签“主营利润”冲突） | `verified` |
 | TDX-eltdx(适配层) | `zong_xian_jin_liu_raw_float` | zong_xian_jin_liu_raw_float | 总现金流；样本中对应经营、投资、筹资三类活动净现金流量之和，不含汇率变动影响 | `verified` |
 | TDX-eltdx(适配层) | `zong_zi_chan_raw_float` | zong_zi_chan_raw_float | 总资产原始值；样本对应季报资产总计 | `verified` |
+| ZHB-tdxstat | `[14]` | [14] | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | `verified` |
+| ZHB-tdxstat | `[16]` | [16] | 研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。 | `verified` |
 | ZHB-tdxstat | `[22]` | [22] | 形态/板块代码 ShapeValue | `verified` |
 | ZHB-tdxstat | `[31]` | [31] | “几天几板”统计中的天数（通达信 LastStartZT，官方接口说明为“几天”；精确窗口边界未公开） | `verified` |
 | ZHB-tdxstat | `[32]` | [32] | “几天几板”统计中的涨停板数（通达信 LastZTHzNum，官方接口说明为“几板”；精确统计口径未公开） | `verified` |
@@ -3061,6 +3063,10 @@
 | ZHB-tdxstat | `change_ytd` | change_ytd | 年初至今涨跌幅（YTD，%）；历史对照支持该字段类别，但复权基准未证实与其他来源相同。 | `verified` |
 | ZHB-tdxstat | `pe_lyr` | pe_lyr | 静态市盈率（LYR/上一完整年度业绩口径）；180 组、9 个来源日期与已验证静态 PE 参照相符，最大差 0.006 倍；精度差异不证明跨源逐值相同。 | `verified` |
 | ZHB-tdxstat | `stat.change_30d` | stat.change_20d | 与同来源同路径 stat.change_20d 完全重复的历史兼容键，不是独立的 30 日涨跌幅 | `disproved` |
+| ZHB-tdxstat | `stat.net_profit_kcf` | stat.net_profit_kcf | 扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。 | `verified` |
+| ZHB-tdxstat | `stat.other_qy_jzc` | stat.other_qy_jzc | 其他权益工具；直接读取原始 [34]，保留历史兼容键。 | `verified` |
+| ZHB-tdxstat | `stat.pre_receive_zj` | stat.pre_receive_zj | 合同负债；直接读取原始 [25]，保留历史兼容键。 | `verified` |
+| ZHB-tdxstat | `stat.rd_input_fee` | stat.rd_input_fee | 研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。 | `verified` |
 | ZHB-tdxstat | `stat.streak_days` | stat.streak_days | 连涨/连跌天数（正值为连涨，负值为连跌） | `verified` |
 | ZHB-tdxstat | `stat.zt_type_code` | stat.zt_type_code | 行情状态/涨跌强度分档码 | `verified` |
 | ZHB-tdxstat | `streak_days` | streak_days | 连涨/连跌天数（正值为连涨，负值为连跌） | `verified` |
@@ -3621,7 +3627,7 @@
 | 开盘红(Levistock适配) | `themes` | themes | 开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。 | `verified` |
 | 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | `unverified` |
 | 开盘红(Levistock适配) | `zt` | kph_market_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。 | `verified` |
-| 新浪(hq.sinajs) | `[12]` | [12]-[19] | 买二~买五 量/价 | `verified` |
+| 新浪(hq.sinajs) | `[12]` | [12] | 买二档委托数量；是单一数量槽，不含买二报价。 | `verified` |
 | 新浪(hq.sinajs) | `[32]` | quote_trading_status_code | 新浪实时行情交易状态码。本次保留样本中 00 表示常规交易状态（439/439 条均有正成交量）；03 表示停牌（唯一样本与发行人停牌公告、独立行情标记一致）。只确认已观察的 00、03，不外推未观察代码。 | `verified` |
 | 新浪(扩展API) | `ask` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
 | 新浪(扩展API) | `ask_vol` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |

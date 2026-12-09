@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### 主字段字典质量复核
+- 核对 2,121 条已验证逐源记录，修正新浪买二档数量及 ZHB 原始列和活动别名的会计含义、单位；保留历史版本、原有运行时接口和证据。精简字典入口，修正元数据阻断说明。详见[复核记录](docs/FIELD_DICTIONARY_AUDIT_20261209.md)。
+
 ### 字段轮转第 128 轮
 - 分离财联社电报的专题编号和专题名称、关联证券代码和证券名称，定案四个精确输出路径并退役三个歧义旧裸名。详见[结构及公开样本核验](docs/field_verification/adjudications/20261209_cls_telegraph_nested_identity.md)。
 

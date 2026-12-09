@@ -42,7 +42,9 @@ def test_metadata_gap_report_lists_only_verified_missing_descriptions():
     assert "source-a" in rendered and "verified.missing" in rendered
     assert "source-c" not in rendered
     assert "逐源状态仍保留原始登记" in rendered
-    assert "退出破解目标" in rendered and "不会作为碰撞锚" in rendered
+    assert "退出默认破解目标" in rendered
+    assert "语义问题阻止作为碰撞锚" in rendered
+    assert "只有规范名缺口时不自动阻止" in rendered
 
 
 def test_question_mark_verified_meaning_stays_in_metadata_review_not_cracking_targets():
@@ -296,6 +298,19 @@ def test_field_dictionary_distinguishes_sources_from_framework_and_historical_re
     assert "Levistock历史未归属 | 历史未归属（不作来源锚）" in rendered
     assert "AxData 是多提供方接口框架" in rendered
     assert "field_aggregate_review.md" in rendered
+    assert "[逐源注册表](field_verification/field_registry.json)" in rendered
+    assert "单独缺规范名不阻止作为锚点" in rendered
+    assert "历史证据" in rendered
+    assert "主要章节" not in rendered
+    assert "interface inventory" not in rendered
+
+
+def test_dictionary_table_cell_preserves_escaped_pipes_and_zero():
+    from scripts.gen_field_dict import _cell
+
+    assert _cell("0|1") == r"0\|1"
+    assert _cell(r"0\|1") == r"0\|1"
+    assert _cell(0) == "0"
 
 
 def test_historical_source_fields_are_not_in_daily_unknown_queue():

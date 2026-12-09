@@ -30,7 +30,8 @@ import source_lineage_api as sla
 
 
 def _cell(value: Any) -> str:
-    text = str(value or "").replace("\r", " ").replace("\n", " ").replace("|", "\\|")
+    text = str("" if value is None else value).replace("\r", " ").replace("\n", " ")
+    text = re.sub(r"\\*\|", lambda m: m[0] if len(m[0]) % 2 == 0 else "\\" + m[0], text)
     return text.strip() or "—"
 
 
@@ -111,71 +112,49 @@ def render_field_dict(registry: dict[str, Any]) -> str:
     missing_meaning = sum(
         "meaning_missing" in fra.source_field_semantic_issues(record) for record in verified_records
     )
-    missing_canonical = sum(not record.get("canonical") for record in verified_records)
+    missing_canonical = sum(
+        not str(record.get("canonical") or "").strip() for record in verified_records
+    )
+    semantic_blocked = sum(
+        bool(fra.source_field_semantic_issues(record)) for record in verified_records
+    )
     sources = registry.get("sources", [])
     verify_sources = [source for source in sources if source.get("verify_file")]
     lines = [
         "# 主字段字典",
         "",
-        "> 本页是字段治理入口与权威规则索引。机器字段记录以 `field_registry.json` 为准；",
-        "> 字段状态、来源路径和证据均按 `(source, 完整 code path)` 登记。",
-        "> 本页及矩阵/待破解队列由 `scripts/gen_field_dict.py` 生成，请勿手改。",
+        "> 以 [逐源注册表](field_verification/field_registry.json) 为字段权威；按 `(source, 完整 code path)` 查定义、状态和证据，不按短码混用。本页由 `scripts/gen_field_dict.py` 生成。",
         "",
         "## 权威顺序",
         "",
-        "1. `field_verification/field_registry.json`：逐源字段、完整路径、状态与证据的机器权威。",
-        "2. `field_verification/source_lineage.json`：运行时来源别名、独立来源族与仓库关系。",
-        "3. `field_verification/source_identity_reclassifications.json`：旧混合来源字段在历史档案与当前来源身份之间的显式映射。",
-        "4. 本页：治理入口；`field_matrix.md` 与 `unknown_fields.md` 是 registry 派生视图。",
-        "5. `field_source_reference.md`：重整前完整原文，逐字节保留作历史证据；不得用它覆盖当前状态。",
-        "",
-        "## 状态与锚点规则",
-        "",
-        "- 普通来源的 `verified` 字段要成为独立来源碰撞锚，还要求含义非空且非占位、含义/单位无冲突或对齐歧义、来源独立性已确认，并且运行时来源与完整路径精确匹配。",
-        "- `source_role=documented_contract_anchor` 且字段证据为 `official_contract` 时，官方文档可直接确认该来源字段含义；同提供方范围内的多日强匹配单列 `L1-C`，不作为跨提供方证据，也不自动定案。",
-        "- `verified` 字段无论锚点元数据是否完整，都会退出破解目标；含义/单位缺口进入元数据复核视图，运行时身份歧义在碰撞诊断中单独列出，均未解决前不作锚。规范名别名差异本身不阻止锚。",
-        "- `unverified`、`candidate` 是默认破解目标；`conflict` 可作为待复核目标但不能作锚，碰撞候选不能替代证据冲突复核。",
-        "- `disproved` 单独归档，不进入默认破解队列。",
-        "- 未登记来源、路径不完整或来源独立性未确认时，不参与默认 L1 定案。",
-        "- AxData 是多提供方接口框架；当前 `stock_shortline_indicators_tdx` 属于 TDX 来源族。AxData 接口盘点只作框架参考，不能作为独立来源或锚；详见 [`axdata_field_reconciliation_20261010.md`](axdata_field_reconciliation_20261010.md)。",
-        "- Levistock 是多源客户端包装库。已归属的 KPH 记录映射到 KPH 来源族；FTShare 私有托管 MCP 集成已退役，其字段仅留作历史证据，底层来源未确认、不作独立锚。其余历史记录保留为未归属证据，不计为 Levistock 数据源；字段映射见 [`source_identity_reclassifications.json`](field_verification/source_identity_reclassifications.json) 与 [`levistock_source_reconciliation_20261010.md`](levistock_source_reconciliation_20261010.md)。",
+        "1. [字段注册表](field_verification/field_registry.json)：当前定义、状态与证据；[来源谱系](field_verification/source_lineage.json)与[历史身份重分类](field_verification/source_identity_reclassifications.json)分别说明来源身份与旧记录归属。",
+        "2. [字段矩阵](field_matrix.md)、[待核队列](unknown_fields.md)和下列专题视图从注册表派生，不能反向覆盖逐源定义。",
+        "3. [历史正文](field_source_reference.md)保留历次原文和交叉引用。历史注释与当前裁决不一致时，以注册表及当前证据为准。",
         "",
         "## 当前覆盖",
         "",
-        f"- 来源身份与参考登记：{len(sources)} 项；是否可作独立锚由来源谱系单独判定。",
-        f"- 逐源字段路径：{len(records)} 条；verified {counts['verified']}、unverified {counts['unverified']}、candidate {counts['candidate']}、conflict {counts['conflict']}、disproved {counts['disproved']}。",
-        "- 矩阵：[`field_matrix.md`](field_matrix.md)。",
-        "- 待破解与状态冲突：[`unknown_fields.md`](unknown_fields.md)。",
-        "- 来源与 GitHub 仓库映射：[`source_repository_map.md`](source_repository_map.md)。",
-        f"- 已验证字段描述缺口：{missing_meaning} 条含义为空/占位、{missing_canonical} 条缺少规范名，见 [`field_metadata_gaps.md`](field_metadata_gaps.md)；质量问题会阻止其作为碰撞锚。",
-        "- 同短 code 的聚合歧义、缺失定义和疑似合并文本单独列在 [`field_aggregate_review.md`](field_aggregate_review.md)；该清单不覆盖逐源定义，也不自动拆分字段。",
-        "- 完整历史正文：[`field_source_reference.md`](field_source_reference.md)。",
+        f"- 来源身份与参考登记 {len(sources)} 项；逐源路径 {len(records)} 条：verified {counts['verified']}、unverified {counts['unverified']}、candidate {counts['candidate']}、conflict {counts['conflict']}、disproved {counts['disproved']}（含历史登记，日常口径见待核队列）。",
+        f"- [已验证字段元数据复核](field_metadata_gaps.md)：{semantic_blocked} 条有阻止作为锚点的语义缺口或冲突，其中 {missing_meaning} 条释义为空或占位；另按维度统计 {missing_canonical} 条缺规范名（可能重叠）。单独缺规范名不阻止作为锚点。",
+        "- [同码歧义复核](field_aggregate_review.md)供辨别跨来源同名、异义与疑似合并文本，不改变字段状态。",
+        "- [来源与仓库索引](source_repository_map.md)列出完整来源关系；下表只列有分字典的来源。",
         "",
-        "## 规则和方法",
+        "## 状态与锚点规则",
         "",
-        "- 对撞规则：[`field_verification/COLLISION_RULES.md`](field_verification/COLLISION_RULES.md)。",
-        "- 破解方法：[`field_verification/CRACKING_METHODOLOGY.md`](field_verification/CRACKING_METHODOLOGY.md)。",
-        "- 字段验证记录：[`field_verification/`](field_verification/)。每条结论须保留日期、样本、来源和证据。",
-        "- 已验证字段描述缺口：[`field_metadata_gaps.md`](field_metadata_gaps.md)。",
-        "- 对撞结果不会自动定案；人工复核和注册表同步流程见 [`field_verification/ADJUDICATION_WORKFLOW.md`](field_verification/ADJUDICATION_WORKFLOW.md)。",
-        "- 无独立数值锚但有权威单源接口/协议定义的字段，可按上游契约流程核验；该结论不建立跨源映射或来源锚。",
-        "- 来源分组及 GitHub 对应关系以 `field_verification/source_lineage.json` 为准；未确认项明确标为 unconfirmed。",
+        "- `verified` 表示退出默认待核，不等于可作锚。普通锚须同时具备明确释义、无含义/单位冲突、已确认的来源独立性及精确运行路径。",
+        "- `unverified`、`candidate` 是默认候选；`conflict` 可复核但不能作锚；`disproved` 不进入默认队列。碰撞不自动定案。",
+        "- 官方契约可单独确认来源内定义；同一提供方内的强匹配按 `L1-C` 管理，不建立跨源证据或映射。详见[碰撞规则](field_verification/COLLISION_RULES.md)、[破解方法](field_verification/CRACKING_METHODOLOGY.md)和[人工定案流程](field_verification/ADJUDICATION_WORKFLOW.md)。",
+        "- AxData 是多提供方接口框架；Levistock 是客户端包装库；已退役的私有 FTShare 与其 REST 契约锚分开登记。包装层不自动算作独立数据源。",
         "",
         "## 来源身份与框架参考索引",
         "",
-        "登记类别说明：框架、包装适配器、服务接口与历史未归属记录均明确标注；跨源定案仍按来源谱系的 `independence_family` 和 `anchor_eligible` 判定。",
-        "",
-        "| 来源身份 | 登记性质 | 分字典 | 主要章节 |",
-        "|:--|:--|:--|:--|",
+        "| 来源身份 | 登记性质 | 分字典 |",
+        "|:--|:--|:--|",
     ]
     for source in verify_sources:
         verify_file = _cell(source.get("verify_file"))
         name = _cell(source.get("name"))
-        section = _cell((source.get("section_patterns") or [""])[0])
         role = _cell(_source_role_label(source))
-        lines.append(
-            f"| {name} | {role} | [verify/{verify_file}](verify/{verify_file}) | {section} |"
-        )
+        lines.append(f"| {name} | {role} | [verify/{verify_file}](verify/{verify_file}) |")
     lines.extend(
         [
             "",
@@ -468,7 +447,7 @@ def render_field_metadata_gaps(registry: dict[str, Any]) -> str:
     lines = [
         "# 已验证字段的元数据与锚点复核",
         "",
-        "> 由 `field_registry.json.source_fields` 自动生成；逐源状态仍保留原始登记。下表中的 verified 记录退出破解目标，但不会作为碰撞锚，直到元数据缺口解决。运行时来源身份歧义另见碰撞报告诊断，不属于本元数据清单。",
+        "> 由 `field_registry.json.source_fields` 自动生成；逐源状态仍保留原始登记。下表中的 verified 记录仍退出默认破解目标。释义或单位等语义问题阻止作为碰撞锚；只有规范名缺口时不自动阻止。运行时来源身份歧义另见碰撞诊断。",
         "> 规范名别名差异单独审查，不自动阻止锚；含义/单位冲突、无法对齐或含义为空/占位会阻止锚。",
         "> 请依据来源定义、原始样本和已存证据逐条复核，禁止按相邻字段或字段代码猜测含义。",
         "",

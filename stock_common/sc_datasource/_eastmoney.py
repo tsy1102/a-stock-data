@@ -320,6 +320,8 @@ def get_em_batch_quotes(codes: List[str]) -> Dict[str, Dict[str, Any]]:
                         "mcap_yi": mcap_yi,
                         "float_mcap_yi": float_mcap_yi,
                         # V16.1: 扩展字段（val 横截面初筛用）
+                        # Ulist f55 是流动负债，不是 stock/get f55 的每股收益；
+                        # 这里仅保留历史回传行为，不能把该值用于每股收益计算。
                         "eps": _safe_float(item.get("f55", 0)),
                         "bps": _safe_float(item.get("f92", 0)),
                         "dividend_yield": _safe_float(item.get("f126", 0)),
@@ -1069,6 +1071,7 @@ def get_board_fund_flow(board_type: str = "industry", top_n: int = 20) -> List[D
                     "large_net_wan": _safe_float(item.get("f69", 0)) / 1e4,
                     "medium_net_wan": _safe_float(item.get("f72", 0)) / 1e4,
                     "small_net_wan": _safe_float(item.get("f75", 0)) / 1e4,
+                    # clist/get f184 是主力净占比（%）；turnover 是历史键。
                     "turnover": _safe_float(item.get("f184", 0)),
                 }
             )

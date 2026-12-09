@@ -118,6 +118,8 @@ _FIN_MAP = [
     ("wu_xing_zi_chan_raw_float", "wuxingzichan", "qy2jiao"),
     ("gu_dong_ren_shu_raw_float", "gudongrenshu", "raw"),
     ("liu_dong_fu_zhai_raw_float", "liudongfuzhai", "qy2jiao"),
+    # 该 ELTDX 输入是少数股东权益（千元）。输出沿用旧拼写并转成角，
+    # 不能据此认作长期负债；不要外推到其他 TDX 后端。
     ("chang_qi_fu_zhai_raw_float", "changqifuzhai", "qy2jiao"),
     ("zi_ben_gong_ji_jin_raw_float", "zibengongjijin", "qy2jiao"),
     ("jing_zi_chan_raw_float", "jingzichan", "qy2jiao"),

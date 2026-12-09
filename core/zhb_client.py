@@ -885,7 +885,7 @@ class ZhbData:
                  交易日数（18/24精确匹配Col12-f189；300750=8连板✓ 001223首日开板=0✓）
             [14] net_profit_kcf  扣非净利润(万元) ★2026-08-03联网确认(东财KCFJCXSYJLR 14/14匹配)
             [15] employee_count  员工人数
-            [16] rd_input_fee    研发投入(万元) ★2026-08-04官方TdxQuant确认
+            [16] rd_input_fee    研发费用（万元；三季报样本为累计口径） ★2026-08-04官方TdxQuant确认
             [17] change_20k_bar  近20根日K线涨跌幅(含当日, 交易日口径) ★V16.2.18修正
                  (injoyai 130日日线核验MAE0.23；原误标change_20d)
             [18] change_20d      20日涨跌幅 ★V16.3 O28修正：实为"截至T-1的20根K线"
@@ -1004,7 +1004,7 @@ class ZhbData:
                 "zt_lianban": _safe_cast(parts, 33, int),
                 # V17.2.7(2026-09-12) 补抽 8 个历史遗漏列(原 docstring 已定义但解析器未抽取):
                 #   Col[2]=unknown_2(BetaValue 贝塔系数；官方未说明周期/基准) / Col[11]=free_ltgb(自由流通股本万股,官方确认)
-                #   Col[16]=rd_input_fee(研发投入万元,官方确认) / Col[22]=shape_value(个股形态/板块代码,官方L1)
+                #   Col[16]=rd_input_fee(研发费用，万元，不等同研发投入总额) / Col[22]=shape_value(个股形态/板块代码,官方L1)
                 #   Col[23]=zt_type_code(当日行情类型分档码) / Col[25]=pre_receive_zj(合同负债万元; 历史兼容键名)
                 #   Col[26]=unknown_26(YearZTDay 年涨停天数) / Col[34]=other_qy_jzc(其他权益工具万元; 历史兼容键名)
                 "unknown_2": _safe_cast(parts, 2, float),

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex master dictionary audit",
+  "reviewed_on": "2026-12-09",
+  "evidence_basis": "empirical_source_field_semantics",
+  "evidence_file": "docs/field_verification/adjudications/20261209_zhb_alias_metadata_review.md",
+  "evidence_sha256": "159c0d623eeb8e7d25dddbdf727ba08a48947d7bef2ba42399f310d98310b2e5",
+  "decisions": [
+    {
+      "id": "20261209-zhb-master-audit-contract-liabilities",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "stat.pre_receive_zj"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "stat.pre_receive_zj",
+        "meaning": "预收资金",
+        "unit": "元"
+      },
+      "canonical": "stat.pre_receive_zj",
+      "meaning": "合同负债；直接读取原始 [25]，保留历史兼容键。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+      "rationale": "留存包万科 000002 的原列值与三季报合同负债按万元换算吻合；逐文件核实 [25] 到该兼容键无缩放。不改变解析器的值、键名或调用，不新增跨来源映射。",
+      "sample": {
+        "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 1,
+        "excluded_count": 0,
+        "observation_count": 1,
+        "stock_count": 1
+      }
+    },
+    {
+      "id": "20261209-zhb-master-audit-other-equity-instruments",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "stat.other_qy_jzc"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "stat.other_qy_jzc",
+        "meaning": "其他权益净资产",
+        "unit": "元"
+      },
+      "canonical": "stat.other_qy_jzc",
+      "meaning": "其他权益工具；直接读取原始 [34]，保留历史兼容键。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+      "rationale": "留存包平安银行 000001 的原列值与三季报其他权益工具按万元换算吻合；逐文件核实 [34] 到该兼容键无缩放。不改变解析器的值、键名或调用，不新增跨来源映射。",
+      "sample": {
+        "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+        "comparison_count": 1,
+        "matched_count": 1,
+        "counterexample_count": 0,
+        "official_report_count": 1,
+        "excluded_count": 0,
+        "observation_count": 1,
+        "stock_count": 1
+      }
+    },
+    {
+      "id": "20261209-zhb-master-audit-positional-net-profit-excluding-nonrecurring",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "[14]"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "[14]",
+        "meaning": "扣非净利润 (万元) = 官方 KfEarnMoney",
+        "unit": ""
+      },
+      "canonical": "[14]",
+      "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+      "rationale": "留存包茅台与万科 [14] 均匹配公开三季报年初至报告期末归母扣非净利，按万元换算；不是单季度。不改变解析器的值、键名或调用，不新增跨来源映射。",
+      "sample": {
+        "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 0,
+        "observation_count": 2,
+        "stock_count": 2
+      }
+    },
+    {
+      "id": "20261209-zhb-master-audit-alias-net-profit-excluding-nonrecurring",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "stat.net_profit_kcf"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "stat.net_profit_kcf",
+        "meaning": "扣非净利润",
+        "unit": "元"
+      },
+      "canonical": "stat.net_profit_kcf",
+      "meaning": "扣除非经常性损益的归母净利润；三季报证据对应年初至报告期末累计口径。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+      "rationale": "解析器原样读取 [14]；同包茅台与万科与公开三季报年初至报告期末归母扣非净利按万元精度相符。不改变解析器的值、键名或调用，不新增跨来源映射。",
+      "sample": {
+        "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 0,
+        "observation_count": 2,
+        "stock_count": 2
+      }
+    },
+    {
+      "id": "20261209-zhb-master-audit-positional-rd-expense",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "[16]"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "[16]",
+        "meaning": "研发投入 RDInputFee（万元）",
+        "unit": ""
+      },
+      "canonical": "[16]",
+      "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+      "rationale": "留存包茅台与万科 [16] 均匹配公开三季报合并利润表研发费用，按万元换算；官方指标说明也是研发费用。不改变解析器的值、键名或调用，不新增跨来源映射。",
+      "sample": {
+        "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 0,
+        "observation_count": 2,
+        "stock_count": 2
+      }
+    },
+    {
+      "id": "20261209-zhb-master-audit-alias-rd-expense",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "ZHB-tdxstat",
+        "code": "stat.rd_input_fee"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "stat.rd_input_fee",
+        "meaning": "研发投入",
+        "unit": "元"
+      },
+      "canonical": "stat.rd_input_fee",
+      "meaning": "研发费用；三季报证据对应年初至报告期末利润表累计金额，不等于全部研发投入。",
+      "unit": "万元",
+      "section": "2026-12-09 ZHB tdxstat 逐源元数据复核",
+      "rationale": "解析器原样读取 [16]；两家发行人合并利润表研发费用逐股按万元精度吻合。不改变解析器的值、键名或调用，不新增跨来源映射。",
+      "sample": {
+        "scope": "精确到 2026-11-06 本地归档证券行的公开三季报会计金额比对；其他归档仅用于原列到别名的结构验证。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 0,
+        "observation_count": 2,
+        "stock_count": 2
+      }
+    }
+  ]
+}

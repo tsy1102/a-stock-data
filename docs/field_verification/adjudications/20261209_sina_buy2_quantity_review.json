@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex master dictionary audit",
+  "reviewed_on": "2026-12-09",
+  "evidence_basis": "empirical_source_field_semantics",
+  "evidence_file": "docs/field_verification/adjudications/20261209_sina_buy2_quantity_review.md",
+  "evidence_sha256": "02d2144f2b4a367cdb532ad0a2cb72ca77005c27140271e0c1e3a224dbe57373",
+  "decisions": [
+    {
+      "id": "20261209-sina-buy2-quantity-metadata-correction",
+      "target": {
+        "source": "新浪(hq.sinajs)",
+        "code": "[12]"
+      },
+      "action": "verify_empirical_source_semantics",
+      "previous_status": "verified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "[12]-[19]",
+        "meaning": "买二~买五 量/价",
+        "unit": "股/元"
+      },
+      "canonical": "[12]",
+      "meaning": "买二档委托数量；是单一数量槽，不含买二报价。",
+      "unit": "股",
+      "section": "2026-12-09 新浪 A 股盘口买二档数量复核",
+      "rationale": "留存的新浪 A 股同一行情响应中 [12] 是 [11] 买一价与 [13] 买二价之间的单一非负整数数量槽。按同证券、两源实际数据日期及同值的正买二报价固定比较口径，腾讯买二量的手制显示可由新浪 [12] 股数换算复算，606/606 无反例。两平台只用作数量尺度交叉核对，不建立字段等价映射；限定在已留存 A 股行情模板。",
+      "sample": {
+        "scope": "32份成功盘后新浪原始归档，640条逐证券结构观测；606条同证券、来源日期及买二报价可对齐的比较。",
+        "comparison_count": 606,
+        "matched_count": 606,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 34,
+        "observation_count": 640,
+        "stock_count": 20
+      }
+    }
+  ]
+}

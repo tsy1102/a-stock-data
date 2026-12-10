@@ -2824,16 +2824,16 @@
       "field_id": "开盘啦(kpl_limit_up_detail)::max_seal",
       "status": "deferred",
       "reviewed_on": "2026-12-11",
-      "rationale": "The former meaning relied on cross-provider KPH numeric equality. Keep the exact KPL field unresolved until KPL-specific path documentation or same-product page evidence resolves it.",
+      "rationale": "开盘啦公开逆向文档将 DailyLimitPerformance 的 row[7] 标为最大封单，但其历史请求使用 c=HisHomeDingPan；项目历史请求代码则使用 host=his、c=HomeDingPan。样本证明 row[7] 与项目 max_seal 提取一致，但尚未证明这两个路由的响应字段契约等价，因此维持未验证。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/adjudications/20261211_kpl_cross_provider_semantics_correction.md",
-          "sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41"
+          "path": "docs/field_verification/research/20261211_kpl_max_seal_round146.md",
+          "sha256": "644067832fab7ec319cc0abb8c549030890f34f5e33e0cd49e04b16999ea529d"
         }
       ],
       "reopen_when": [
-        "KPL 精确接口资料或官方页面明确标记最大封单字段、金额单位和统计时点。",
-        "同一 KPL 路径的多日样本可与 KPL 官方页面标签和值逐股票核对；不得使用 KPH 值作为语义锚。"
+        "取得针对项目实际 host=his、c=HomeDingPan 路由的字段标签，或有可审计证据证明其与 c=HisHomeDingPan 历史路由的 row[7] 契约一致。",
+        "取得同一 KPL 路由、同股票同来源日期的官方页面/接口标签与值，核对 row[7] 的最大封单含义和单位；采样时窗可明确保留未知，不要求强行补齐。"
       ]
     },
     {

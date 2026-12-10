@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.17] - 2026-12-11
+
+### 字段轮转第 146 轮：复核 KPL 最大封单路由
+- 公共 KPL 逆向文档把 `a=DailyLimitPerformance` 的 row[7] 标为“最大封单”，但其历史请求使用 `c=HisHomeDingPan`；项目历史采集代码使用 `host=his`、`c=HomeDingPan`。虽然留存的 2,426 条 raw 行副本均与项目 row[7]/col_07 提取相符，仍缺路由契约等价证据，不能直接定案。
+- `开盘啦(kpl_limit_up_detail)::max_seal` 保持未验证；日常未知路径仍为 320。本轮不改采集代码或样本，不运行采集；将路由等价列为继续核验条件。
+- 证据见[第 146 轮研究](docs/field_verification/research/20261211_kpl_max_seal_round146.md)。
+
 ## [17.9.16] - 2026-12-11
 
 ### 字段轮转第 145 轮：来源内定案 KPL `seal_amount`

@@ -4,18 +4,9 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 185 个 code；聚合定义不完整 106 个 code；疑似合并文本 849 条逐源记录。
+> 聚合歧义 185 个 code；聚合定义不完整 101 个 code；疑似合并文本 849 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
-
-### `DTJS` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `DTJS` | kpl_rise_fall_limit_down_stock_count | 开盘啦 MoodNumCount.list.DTJS 返回的市场跌停股票家数。项目保留期内 25 个完整响应的原始值均与同次采集中的已定案 KPL RiseFallAnalysis.info[0][1]（kpl_broken_ratio.dt）完全相等。开盘啦官方市场情绪功能将跌停作为独立股票类别。只确认该来源路径的跌停计数角色，不确定证券全集、特殊证券/涨跌幅规则或精确统计时点，也不代表其他来源采用相同口径。 | 只 | `verified` |
-| 开盘啦(kpl) · `DTJS` | — | — | — | `unverified` |
 
 ### `Day` — ambiguous
 
@@ -35,24 +26,6 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `Name` | Name | 证券名称 | — | `verified` |
 | 开盘啦(kpl) · `Name` | — | — | — | `unverified` |
-
-### `SZJS` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `SZJS` | kpl_market_rise_stock_count | 开盘啦 MoodNumCount.list.SZJS 返回的市场上涨股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 rise_num 完全一致，最新 2026-11-27 原始值 5382 与中国证券报当日公开上涨股票数相同。只确认上涨股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | 只 | `verified` |
-| 开盘啦(kpl) · `SZJS` | — | — | — | `unverified` |
-
-### `XDJS` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `XDJS` | kpl_market_fall_stock_count | 开盘啦 MoodNumCount.list.XDJS 返回的市场下跌股票家数。开盘啦官方市场情绪功能包含涨跌家数；项目保留期内 25 个完整响应的原始值均与 get_kpl_up_down() 输出的 fall_num 完全一致，最新 2026-11-27 原始值 181 与中国证券报当日公开下跌股票数相同。只确认下跌股票计数角色，不确定其证券全集、停牌/平盘及特殊证券处理或精确统计时点。 | 只 | `verified` |
-| 开盘啦(kpl) · `XDJS` | — | — | — | `unverified` |
 
 ### `[0]` — ambiguous
 
@@ -580,15 +553,6 @@
 | TDX(双命名源) · `bid_vol1` | bid1_vol | 买1档买盘委托量 | 手 | `verified` |
 | TDX-eltdx(适配层) · `bid_vol1` | bid_vol1 | 买一委托量 | — | `verified` |
 
-### `bl` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `bl` | kpl_market_total_turnover_change_pct | KPL MoodNumCount 原始键 list.bl 表示全市场成交金额相对前一交易日的百分比变动，按 (qscln / q_zrcs - 1) × 100 计算并保留两位小数。本记录的 capture_evidence 将该源字段唯一定位到 raw_market_sources.json 的 kpl_up_down.__raw_response__.list.bl；它与规范化路径 kpl_up_down.broken_ratio 是同一响应叶值，不是另一指标。定义限于本项目当前适配器 VerSion=5.23.0.4 / apiv=w44，不外推其他版本。 | %（百分数） | `verified` |
-| 开盘啦(kpl) · `bl` | — | — | — | `unverified` |
-
 ### `change` — ambiguous
 
 聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
@@ -620,15 +584,6 @@
 |:--|:--|:--|:--|:--|
 | FTShare REST · `change_rate` | change_rate | 日涨跌幅；0.03 表示 3% | 比率 | `verified` |
 | 东财-热榜(em_hot) · `change_rate` | latest / change_rate | 现价 / 涨跌幅 | — | `verified` |
-
-### `circulation_value` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `circulation_value` | kpl_sector_circulation_value | 开盘啦精选板块 Type=1 的流通值（流通市值）字段；接口逆向文档将同一响应 row[10] 标为该标签，本项目适配器将此槽位映射至 circulation_value。成分范围、汇总算法、单位及来源数据日期未确认。 | — | `verified` |
-| 开盘啦(kpl) · `circulation_value` | — | — | — | `unverified` |
 
 ### `close` — ambiguous
 
@@ -2547,22 +2502,20 @@
 
 ### `q_zrcs` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `q_zrcs` | kpl_previous_session_market_total_turnover_amount | KPL MoodNumCount.list.q_zrcs 返回该响应对应市场日前一交易日的全市场成交金额。8个有独立来源日期见证的保留批次均支持该关系；原始整数按万元解释。部分相邻批次间以同一 KPL 源的前一日 qscln 对照，公开金额对照的差异按原显示精度保留，不推断未验证的证券范围或残差成因。 | 万元（MoodNumCount 原始整数） | `verified` |
-| 开盘啦(kpl) · `q_zrcs` | — | — | — | `unverified` |
 | 开盘红(Levistock适配) · `q_zrcs` | 前一交易日沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | 万元（KPH 原始响应值） | `verified` |
 
 ### `qscln` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `qscln` | kpl_market_total_turnover_amount | KPL MoodNumCount.list.qscln 返回的全市场成交金额。8个有独立来源日期见证的保留批次与公开收盘成交额支持该释义；原始整数按万元解释。历史样本最大差异为1.3967亿元（2026-11-18，相对差异0.01012%），原因未查明并保留为来源口径或精度残差。2026-11-27公开披露精度较粗，原始值与披露量级相符，不称作精确相等。结论不外推到更细证券类别范围。 | 万元（MoodNumCount 原始整数） | `verified` |
-| 开盘啦(kpl) · `qscln` | — | — | — | `unverified` |
 | 开盘红(Levistock适配) · `qscln` | 沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或未观察到的市场类别口径。 | 万元（KPH 原始响应值） | `verified` |
 
 ### `rank` — ambiguous
@@ -2683,14 +2636,13 @@
 
 ### `time` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `time` | time | 日K时间戳；按上海时区记录，本批样本时间为15:00 | ISO 8601 日期时间（Asia/Shanghai） | `verified` |
 | 东财-热榜(em_hot) · `time` | time | 分钟时间点 | — | `verified` |
 | 市场源(market_sources) · `time` | time | 时间 | — | `verified` |
-| 开盘啦(kpl) · `time` | — | — | — | `unverified` |
 | 财联社(cls) · `time` | cls_telegraph_publish_time | 财联社电报页面展示的发布时间。采集器将 CLS roll_data[].ctime（Unix 秒）格式化为 YYYY-MM-DD HH:MM:SS。当前主机按东八区输出。正文事件时间和采集开始时间另行记录。时间文本不代表采集目录目标数据日。 | 东八区本地日期时间文本（YYYY-MM-DD HH:MM:SS） | `verified` |
 
 ### `title` — ambiguous

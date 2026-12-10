@@ -40,6 +40,17 @@ def test_kph_ladder_catalog_does_not_treat_request_date_as_source_date():
     assert "request date is not response-date evidence" in contract
 
 
+def test_market_source_stock_changes_catalog_confirms_eastmoney_route_only():
+    spec = capture_catalog.CAPTURE_UNIT_CATALOG["market_sources.stock_changes_8201"]
+
+    assert spec["interface_id"] == "stock_common.get_stock_changes(8201)"
+    assert spec["provider_hint"] == "Eastmoney Push2EX"
+    assert spec["identity_status"] == "confirmed"
+    assert spec["output_paths"] == [("stock_changes_8201",)]
+    assert "project-generated from get_last_trading_day()" in spec["source_date_contract"]
+    assert "not source-date evidence" in spec["source_date_contract"]
+
+
 def test_lhb_catalog_scopes_eastmoney_identity_and_row_date_contract():
     spec = capture_catalog.CAPTURE_UNIT_CATALOG["market_sources.dragon_tiger_today"]
 

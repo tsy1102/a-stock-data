@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.6] - 2026-12-10
+
+### 字段轮转第 135 轮：收敛 KPL 旧标签与复合采集路径
+- 将 7 条 `开盘啦(kpl)` 裸字段身份收敛到唯一的 `market_sources` KPL 精确路径；另退役 `list` 响应容器身份，并纠正 `time` 的旧 KPL 归属。既有精确字段定义保留，不新增跨来源映射。
+- 明确 `stock_changes_8201` 子接口来自 Eastmoney Push2EX；适配器生成的 `date` 仍不作为来源日期证据。
+- 日常未验证路径由 316 条降至 307 条；其余 103 条 KPL 历史候选无保留期 raw 命中，继续待新证据。详见[第 135 轮记录](docs/field_verification/research/20261210_unknown_field_rotation_round135.md)。
+
 ## [17.9.5] - 2026-12-10
 
 ### 字段轮转第 134 轮：退役六条未限定 KPL 旧身份

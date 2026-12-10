@@ -98,9 +98,14 @@ CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
     "market_sources.stock_changes_8201": {
         "collector": "market_sources",
         "interface_id": "stock_common.get_stock_changes(8201)",
-        "provider_hint": "unconfirmed",
-        "identity_status": "unconfirmed",
+        "provider_hint": "Eastmoney Push2EX",
+        "identity_status": "confirmed",
         "data_domain": "trading",
+        "source_date_contract": (
+            "the endpoint response has no explicit trade date; the adapter's date field is "
+            "project-generated from get_last_trading_day() and is not source-date evidence. "
+            "Do not use it as source_as_of_date without an independent event-date witness"
+        ),
         "output_paths": [("stock_changes_8201",)],
     },
     "market_sources.kpl_sentiment": {

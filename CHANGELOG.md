@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.9.8] - 2026-12-10
+
+### 字段轮转第 137 轮：补充复核 ZHB `tipinfo.dat` 恒空列
+- 按文件名数据日扫描保留期内 36 个 ZHB 压缩包、203,625 条 `tipinfo.dat` 记录；原始列 `[17]`、`[18]` 均无非空值。两字段保持 `unverified` 和低信息暂缓，不推测含义、不改变采集或注册表状态。
+- 逐包日期、行宽、行数及 SHA-256 见[归档审计表](docs/field_verification/research/20261210_zhb_tipinfo_17_18_current_archive_audit_round137.csv)，结论见[第 137 轮记录](docs/field_verification/research/20261210_unknown_field_rotation_round137.md)。
+
 ## [17.9.7] - 2026-12-10
 
 ### 字段轮转第 136 轮：暂缓无 raw 观测的 Push2 字段

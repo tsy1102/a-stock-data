@@ -23,15 +23,15 @@
       "project_derived_capture_output": 37,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 4,
-      "registry_status_only_single_source": 246,
+      "registry_status_only_single_source": 244,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 223,
       "runtime_path_unregistered": 4,
       "source_scoped_reference_status": 4,
       "unresolved": 6,
-      "unverified": 427,
-      "verified": 2122,
-      "verified_by_empirical_addendum": 483,
+      "unverified": 425,
+      "verified": 2124,
+      "verified_by_empirical_addendum": 485,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 760
@@ -10115,12 +10115,13 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
         "meaning_incomplete",
+        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -27352,12 +27353,12 @@
       ],
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "canonical": "max_seal_amount",
-      "meaning": "最大封单额",
+      "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
       "unit": "元",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "开盘啦(kpl_w8)": "unverified"
+        "开盘啦(kpl_w8)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46517,6 +46518,12 @@
     ],
     "change_pct_2d": [
       "ZHB-tdxstat"
+    ],
+    "close_seal_amount": [
+      "开盘啦(kpl_w8)"
+    ],
+    "max_seal_amount": [
+      "开盘啦(kpl_w8)"
     ]
   },
   "mappings": [
@@ -345317,17 +345324,136 @@
       "identity": "开盘啦(kpl_w8)::close_seal_amount",
       "path": "close_seal_amount",
       "canonical": "close_seal_amount",
-      "meaning": "收盘封单额",
+      "meaning": "该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-10 KPL W8 封单字段历史实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261210-kpl-w8-close-seal-amount-round139"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261210_unknown_field_rotation_round139.md",
+        "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+        "sample": {
+          "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[28] 的正值/零值与收盘是否等于该股涨停价逐行对比。",
+          "comparison_count": 50,
+          "matched_count": 50,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 50,
+          "stock_count": 27,
+          "sample_trade_dates": [
+            "2026-11-20",
+            "2026-12-04"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-10 KPL W8 封单字段历史实证",
+          "canonical": "close_seal_amount",
+          "meaning": "该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-kpl-w8-close-seal-amount-round139",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_unknown_field_rotation_round139.md",
+          "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+          "metadata_change": {
+            "before": {
+              "canonical": "close_seal_amount",
+              "meaning": "收盘封单额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "close_seal_amount",
+              "meaning": "该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[28] 的正值/零值与收盘是否等于该股涨停价逐行对比。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261210-kpl-w8-close-seal-amount-round139",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic review",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kpl_w8_seal_fields_round139.json",
+          "evidence_file": "research/20261210_unknown_field_rotation_round139.md",
+          "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "close_seal_amount",
+            "meaning": "收盘封单额",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "close_seal_amount",
+              "meaning": "收盘封单额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "close_seal_amount",
+              "meaning": "该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "开盘啦官方产品说明明确将涨停梯队的封单金额用于评价个股强度；固定版本第三方 W8 位置表将 [28] 标为收盘封单(元)，仅作字段定位线索。两份合格 W8 Type=0 历史响应共 50 行、27 股，request Date 与响应 Day 逐批一致；逐股公开历史 OHLC 覆盖 50/50。全样本中 [28] 正值仅 605018 一行，且该行收盘正好等于前收计算的涨停价；其余 49 行 [28]=0 且收盘未处于涨停价，50/50 无反例。该正值还与同一提供方 KPL 另一接口同日同股数值精确相同。结合三个触板后破板的样本 [28]=0、[29]>0，可区分收盘封单金额与日内最大封单金额。仅确认 W8 Type=0 历史路径，不外推其他 Type 或盘中时点；不使用 KPH 数据，不建立映射。",
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[28] 的正值/零值与收盘是否等于该股涨停价逐行对比。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",
@@ -346337,17 +346463,136 @@
       "identity": "开盘啦(kpl_w8)::max_seal_amount",
       "path": "max_seal_amount",
       "canonical": "max_seal_amount",
-      "meaning": "最大封单额",
+      "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
       "unit": "元",
       "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "2026-12-10 KPL W8 封单字段历史实证"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
-      "status_evidence": {},
-      "reference_evidence": [],
-      "attribute_conflicts": {}
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261210-kpl-w8-max-seal-amount-round139"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261210_unknown_field_rotation_round139.md",
+        "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+        "sample": {
+          "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[29] 的正值/零值与日最高价是否触及该股涨停价逐行对比。",
+          "comparison_count": 50,
+          "matched_count": 50,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 50,
+          "stock_count": 27,
+          "sample_trade_dates": [
+            "2026-11-20",
+            "2026-12-04"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-10 KPL W8 封单字段历史实证",
+          "canonical": "max_seal_amount",
+          "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-kpl-w8-max-seal-amount-round139",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_unknown_field_rotation_round139.md",
+          "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+          "metadata_change": {
+            "before": {
+              "canonical": "max_seal_amount",
+              "meaning": "最大封单额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "max_seal_amount",
+              "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[29] 的正值/零值与日最高价是否触及该股涨停价逐行对比。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261210-kpl-w8-max-seal-amount-round139",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic review",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kpl_w8_seal_fields_round139.json",
+          "evidence_file": "research/20261210_unknown_field_rotation_round139.md",
+          "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "max_seal_amount",
+            "meaning": "最大封单额",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "max_seal_amount",
+              "meaning": "最大封单额",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "max_seal_amount",
+              "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "开盘啦官方产品说明明确将涨停梯队的封单金额用于评价个股强度；固定版本第三方 W8 位置表将 [29] 标为最大封单(元)，仅作字段定位线索。两份合格 W8 Type=0 历史响应共 50 行、27 股，request Date 与响应 Day 逐批一致；逐股公开历史 OHLC 覆盖 50/50。全样本中 [29] 的 4 个正值恰好对应最高价触及计算涨停价的 4 行，另外 46 行均为 0 且最高价未触及涨停价，50/50 无反例。三个触板后破板样本 [28]=0 而 [29]>0；唯一收盘封板样本 [28] 小于 [29]。这与日内最大封单金额而非收盘封单金额相符。一个同日同股的同提供方 KPL 路线数值相同仅作一致性旁证；本裁决不使用 KPH 数据，不创建映射，不外推其他 Type 或盘中时点。",
+          "sample": {
+            "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[29] 的正值/零值与日最高价是否触及该股涨停价逐行对比。",
+            "comparison_count": 50,
+            "matched_count": 50,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 50,
+            "stock_count": 27,
+            "sample_trade_dates": [
+              "2026-11-20",
+              "2026-12-04"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_w8)",

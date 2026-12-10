@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic review",
+  "reviewed_on": "2026-12-10",
+  "evidence_file": "docs/field_verification/research/20261210_unknown_field_rotation_round139.md",
+  "evidence_sha256": "43d24bf22e376d3019f67e610c0126278cb7bcbdbb1e3fb7943823d667455b54",
+  "decisions": [
+    {
+      "id": "20261210-kpl-w8-close-seal-amount-round139",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "close_seal_amount"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "close_seal_amount",
+        "meaning": "收盘封单额",
+        "unit": "元"
+      },
+      "canonical": "close_seal_amount",
+      "meaning": "该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。",
+      "unit": "元",
+      "section": "2026-12-10 KPL W8 封单字段历史实证",
+      "rationale": "开盘啦官方产品说明明确将涨停梯队的封单金额用于评价个股强度；固定版本第三方 W8 位置表将 [28] 标为收盘封单(元)，仅作字段定位线索。两份合格 W8 Type=0 历史响应共 50 行、27 股，request Date 与响应 Day 逐批一致；逐股公开历史 OHLC 覆盖 50/50。全样本中 [28] 正值仅 605018 一行，且该行收盘正好等于前收计算的涨停价；其余 49 行 [28]=0 且收盘未处于涨停价，50/50 无反例。该正值还与同一提供方 KPL 另一接口同日同股数值精确相同。结合三个触板后破板的样本 [28]=0、[29]>0，可区分收盘封单金额与日内最大封单金额。仅确认 W8 Type=0 历史路径，不外推其他 Type 或盘中时点；不使用 KPH 数据，不建立映射。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[28] 的正值/零值与收盘是否等于该股涨停价逐行对比。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27,
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "external_evidence": [
+        {
+          "url": "https://www.kaipanla.com/article/39873",
+          "claim": "开盘啦官方产品说明称涨停梯队可横向比较封单金额；该网页不提供 W8 API 字段级映射。"
+        },
+        {
+          "url": "https://github.com/Rainynitesky/kaipanla-data-parser/blob/7bfae30ab420e10af816584b7aa77e21c25c9e14/README.md#L325-L346",
+          "claim": "固定版本的第三方逆向文档将 W8 [28] 标为收盘封单(元)，并称字段位置来自 Bind 映射；仅作为定位线索。"
+        },
+        {
+          "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml",
+          "claim": "上交所现行规则提供价格涨跌幅限制价格公式和 A 股 0.01 元最小变动单位，并规定科创板 20% 涨跌幅限制。"
+        },
+        {
+          "url": "https://investor.szse.cn/knowledge/qa/t20230306_599093.html",
+          "claim": "深交所主板股票普通股价格涨跌幅限制为 10%。"
+        },
+        {
+          "url": "https://docs.static.szse.cn/www/lawrules/service/member/W020260424702381159118.pdf#page=4",
+          "claim": "深交所 2026 年交易规则规定创业板涨跌幅限制比例为 20%。"
+        }
+      ]
+    },
+    {
+      "id": "20261210-kpl-w8-max-seal-amount-round139",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_w8)",
+        "code": "max_seal_amount"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "max_seal_amount",
+        "meaning": "最大封单额",
+        "unit": "元"
+      },
+      "canonical": "max_seal_amount",
+      "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
+      "unit": "元",
+      "section": "2026-12-10 KPL W8 封单字段历史实证",
+      "rationale": "开盘啦官方产品说明明确将涨停梯队的封单金额用于评价个股强度；固定版本第三方 W8 位置表将 [29] 标为最大封单(元)，仅作字段定位线索。两份合格 W8 Type=0 历史响应共 50 行、27 股，request Date 与响应 Day 逐批一致；逐股公开历史 OHLC 覆盖 50/50。全样本中 [29] 的 4 个正值恰好对应最高价触及计算涨停价的 4 行，另外 46 行均为 0 且最高价未触及涨停价，50/50 无反例。三个触板后破板样本 [28]=0 而 [29]>0；唯一收盘封板样本 [28] 小于 [29]。这与日内最大封单金额而非收盘封单金额相符。一个同日同股的同提供方 KPL 路线数值相同仅作一致性旁证；本裁决不使用 KPH 数据，不创建映射，不外推其他 Type 或盘中时点。",
+      "sample": {
+        "scope": "2026-11-20 与 2026-12-04 两份 W8 Type=0 完整历史响应的全部 50 行；按请求 Date、响应 Day、股票代码与数据日公开 OHLC 对齐。全量行保留在审计 CSV；[29] 的正值/零值与日最高价是否触及该股涨停价逐行对比。",
+        "comparison_count": 50,
+        "matched_count": 50,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 50,
+        "stock_count": 27,
+        "sample_trade_dates": [
+          "2026-11-20",
+          "2026-12-04"
+        ]
+      },
+      "external_evidence": [
+        {
+          "url": "https://www.kaipanla.com/article/39873",
+          "claim": "开盘啦官方产品说明称涨停梯队可横向比较封单金额；该网页不提供 W8 API 字段级映射。"
+        },
+        {
+          "url": "https://github.com/Rainynitesky/kaipanla-data-parser/blob/7bfae30ab420e10af816584b7aa77e21c25c9e14/README.md#L325-L346",
+          "claim": "固定版本的第三方逆向文档将 W8 [29] 标为最大封单(元)，并称字段位置来自 Bind 映射；仅作为定位线索。"
+        },
+        {
+          "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml",
+          "claim": "上交所现行规则提供价格涨跌幅限制价格公式和 A 股 0.01 元最小变动单位，并规定科创板 20% 涨跌幅限制。"
+        },
+        {
+          "url": "https://investor.szse.cn/knowledge/qa/t20230306_599093.html",
+          "claim": "深交所主板股票普通股价格涨跌幅限制为 10%。"
+        },
+        {
+          "url": "https://docs.static.szse.cn/www/lawrules/service/member/W020260424702381159118.pdf#page=4",
+          "claim": "深交所 2026 年交易规则规定创业板涨跌幅限制比例为 20%。"
+        }
+      ]
+    }
+  ]
+}

@@ -1191,7 +1191,8 @@ def kpl_get_real_ranking_info(date: str = "", index: int = 0) -> Optional[Dict[s
 def kpl_get_stock_list_w8(
     plate_id: str, date: str = "", stock_type: int = 0
 ) -> Optional[Dict[str, Any]]:
-    """板块成分股详情(63字段, 需遍历 Type 0~19 合并去重)。
+    """板块成分股详情(字段参考表列出63项，留存原始行有70个槽位)。
+    需遍历 Type 0~19 合并去重。
     域名必须用 apphis.longhuvip.com；响应 key 是小写 list。"""
     result = _kpl_post(
         _KPL_HIS,

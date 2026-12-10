@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 185 个 code；聚合定义不完整 101 个 code；疑似合并文本 850 条逐源记录。
+> 聚合歧义 185 个 code；聚合定义不完整 101 个 code；疑似合并文本 852 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3521,8 +3521,10 @@
 | 开盘啦(kpl_w8) | `actual_float_mv` | actual_float_mv | 开盘啦 W8 按其自身口径统计的实际流通市值，单位元；历史样本支持其由收盘价乘以该来源纳入的实际流通股数形成。股东纳入/排除规则及股本更新时点未确认，不等同于已验证的交易所指数自由流通量口径。 | `verified` |
 | 开盘啦(kpl_w8) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
 | 开盘啦(kpl_w8) | `circ_mv` | circ_mv | 该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。 | `verified` |
+| 开盘啦(kpl_w8) | `close_seal_amount` | close_seal_amount | 该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。 | `verified` |
 | 开盘啦(kpl_w8) | `limit_pattern_text` | limit_pattern_text | 涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。 | `verified` |
 | 开盘啦(kpl_w8) | `main_net` | main_net | 主力净额（主力买入额 + 主力卖出额；卖出额为负值） | `verified` |
+| 开盘啦(kpl_w8) | `max_seal_amount` | max_seal_amount | 该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。 | `verified` |
 | 开盘啦(kpl_w8) | `net_flow_ratio` | net_flow_ratio | 净流占比 = 同条 W8 记录 main_net / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。 | `verified` |
 | 开盘啦(kpl_w8) | `period_change` | period_change | 该 Type=0 全日历史请求数据日的开盘至收盘涨跌幅，按 (收盘价÷当日开盘价－1)×100% 表示；其他区间或盘中刷新口径未确认。 | `verified` |
 | 开盘啦(kpl_w8) | `real_turnover_rate` | real_turnover_rate | 该请求数据日以开盘啦口径实际流通股数为分母的换手率，单位百分比；实际流通股东筛选、尾数处理和盘中算法未公开。 | `verified` |

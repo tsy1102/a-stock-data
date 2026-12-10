@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.9.12] - 2026-12-10
+
+### 字段轮转第 141 轮：暂缓 KPL W8 `speed` 路径
+- 复核 2026-10-15 至 2026-12-08 的 35 个交易日全历史碰撞；当前自动候选为 0。随后独立审查 KPL W8 `speed`：两份历史响应共 50 行均有变化值，但官网没有 W8 `[9]` 的字段路径、公式、单位或窗口定义；第三方槽位表仅作定位线索。
+- `开盘啦(kpl_w8)::speed` 保持 `unverified` 并按可重开条件暂缓；没有更新主字典。日常未验证路径仍为 305。详见[第 141 轮研究](docs/field_verification/research/20261210_unknown_field_rotation_round141.md)及[逐行样本表](docs/field_verification/research/20261210_kpl_w8_speed_samples_round141.csv)。
+
 ## [17.9.11] - 2026-12-10
 
 ### 字段轮转第 140 轮：暂缓 KPL 三条响应封套 `ttag` 路径

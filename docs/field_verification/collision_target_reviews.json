@@ -2441,6 +2441,27 @@
         "可复核的精确 endpoint 逆向资料给出字段映射，并能用独立样本或代码路径验证。",
         "后续经授权采集同时记录逐请求 HTTP 耗时、来源日期和 ttag，产生可重复且可区分候选含义的证据；相关性本身不自动定案。"
       ]
+    },
+    {
+      "field_id": "kpl_w8.speed",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "两批 KPL W8 历史 Type=0 响应共 50 行，槽位 [9] 均非空且随股票变化；但仅有两个历史截面，无法识别涨速的时间窗口、采样时点或单位。开盘啦官方市场情绪说明未映射 W8 [9]，第三方槽位表只作定位线索。保留 unverified，暂停重复扫描当前两份样本。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261210_kpl_w8_speed_public_web_research.md",
+          "sha256": "f7034a1c98d3ffa8a2f6e953d1d1599fa04debfa4459400b1ce70b6508bcee5f"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_w8_speed_samples_round141.csv",
+          "sha256": "9d124353a1cc45aa94c23fbb91959cc233e172f6669b2126b0f0d592a22c6eea"
+        }
+      ],
+      "reopen_when": [
+        "开盘啦官方接口资料明确映射 ZhiShuStockList_W8 的槽位 [9]，并说明字段单位、计算窗口或刷新口径。",
+        "获得带精确采集时刻的 KPL 同源 W8 多时点样本，并能与开盘啦官方标签和值逐股票、同日期/阶段核验候选公式。",
+        "开盘啦官方产品页面或协议直接展示与该精确 W8 路径对应的可核对值。"
+      ]
     }
   ]
 }

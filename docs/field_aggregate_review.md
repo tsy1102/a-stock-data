@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 185 个 code；聚合定义不完整 107 个 code；疑似合并文本 849 条逐源记录。
+> 聚合歧义 185 个 code；聚合定义不完整 106 个 code；疑似合并文本 849 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -725,15 +725,6 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `eps_raw` | eps_raw | 每股收益原始值 | 元/股 | `verified` |
 | TDX-eltdx(适配层) · `eps_raw` | eps_raw | 每股收益原始值；样本对应最近已披露报告期的年初至报告期末累计值，接口未区分基本与稀释口径 | 元/股 | `verified` |
-
-### `errcode` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `errcode` | kpl_response_error_code | 开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 "0" 作为成功条件；缺失或非 "0" 进入错误处理分支。非零编码的具体含义未确认。 | — | `verified` |
-| 开盘啦(kpl) · `errcode` | — | — | — | `unverified` |
 
 ### `f1` — incomplete
 
@@ -2662,7 +2653,6 @@
 |:--|:--|:--|:--|:--|
 | FTShare REST · `status` | status | 证券状态 | — | `verified` |
 | 市场源(market_sources) · `status` | — | — | — | `unverified` |
-| 开盘啦(kpl) · `status` | — | — | — | `unverified` |
 
 ### `stock_count` — ambiguous
 
@@ -2744,12 +2734,11 @@
 
 ### `turnover` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `turnover` | turnover | 成交额 | 元 | `verified` |
-| 开盘啦(kpl) · `turnover` | — | — | — | `unverified` |
 | 开盘红 · `turnover` | amount | 成交额；与 KPL amount 370 组、8 个交易日逐值一致 | 元 | `verified` |
 | 开盘红(Levistock适配) · `turnover` | turnover / turnover_rate | 成交额 / 换手率% | — | `unverified` |
 | 新浪(扩展API) · `turnover` | turnover | 换手率原始值（万分比；换算为百分数时原值除以100） | 万分比 | `verified` |

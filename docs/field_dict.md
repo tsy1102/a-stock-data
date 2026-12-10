@@ -10,7 +10,7 @@
 
 ## 当前覆盖
 
-- 来源身份与参考登记 38 项；逐源路径 2967 条：verified 2121、unverified 442、candidate 0、conflict 0、disproved 404（含历史登记，日常口径见待核队列）。
+- 来源身份与参考登记 38 项；逐源路径 2967 条：verified 2121、unverified 436、candidate 0、conflict 0、disproved 410（含历史登记，日常口径见待核队列）。
 - [已验证字段元数据复核](field_metadata_gaps.md)：155 条有阻止作为锚点的语义缺口或冲突，其中 154 条释义为空或占位；另按维度统计 24 条缺规范名（可能重叠）。单独缺规范名不阻止作为锚点。
 - [同码歧义复核](field_aggregate_review.md)供辨别跨来源同名、异义与疑似合并文本，不改变字段状态。
 - [来源与仓库索引](source_repository_map.md)列出完整来源关系；下表只列有分字典的来源。

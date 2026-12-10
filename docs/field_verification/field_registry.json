@@ -10947,27 +10947,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "color",
-      "source": "开盘啦(kpl)",
-      "sources": [
-        "开盘啦(kpl)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "开盘啦(kpl)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "column",
       "source": "reports",
       "sources": [
@@ -14393,27 +14372,21 @@
     },
     {
       "code": "errcode",
-      "source": null,
+      "source": "市场源(market_sources)",
       "sources": [
-        "市场源(market_sources)",
-        "开盘啦(kpl)"
+        "市场源(market_sources)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "2026-11-29 KPL errcode 响应状态字段来源内核验",
+      "canonical": "kpl_response_error_code",
+      "meaning": "开盘啦上游 JSON 响应信封中的错误码。当前适配器以字符串 \"0\" 作为成功条件；缺失或非 \"0\" 进入错误处理分支。非零编码的具体含义未确认。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "市场源(market_sources)": "verified",
-        "开盘啦(kpl)": "unverified"
+        "市场源(market_sources)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "error_code",
@@ -22558,27 +22531,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "info",
-      "source": "开盘啦(kpl)",
-      "sources": [
-        "开盘啦(kpl)"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "开盘啦(kpl)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "infoCode",
@@ -35667,8 +35619,7 @@
       "sources": [
         "FTShare",
         "FTShare REST",
-        "市场源(market_sources)",
-        "开盘啦(kpl)"
+        "市场源(market_sources)"
       ],
       "section": "",
       "canonical": "",
@@ -35679,8 +35630,7 @@
       "source_statuses": {
         "FTShare": "unverified",
         "FTShare REST": "verified",
-        "市场源(market_sources)": "unverified",
-        "开盘啦(kpl)": "unverified"
+        "市场源(market_sources)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -37651,7 +37601,6 @@
       "source": null,
       "sources": [
         "FTShare REST",
-        "开盘啦(kpl)",
         "开盘红",
         "开盘红(Levistock适配)",
         "新浪(扩展API)"
@@ -37664,7 +37613,6 @@
       "status": "conflict",
       "source_statuses": {
         "FTShare REST": "verified",
-        "开盘啦(kpl)": "unverified",
         "开盘红": "verified",
         "开盘红(Levistock适配)": "unverified",
         "新浪(扩展API)": "verified"
@@ -37672,9 +37620,7 @@
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
         "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
@@ -38279,10 +38225,9 @@
     },
     {
       "code": "value",
-      "source": null,
+      "source": "TDX-eltdx(适配层)",
       "sources": [
-        "TDX-eltdx(适配层)",
-        "开盘啦(kpl)"
+        "TDX-eltdx(适配层)"
       ],
       "section": "",
       "canonical": "",
@@ -38291,8 +38236,7 @@
       "status_raw": "",
       "status": "unverified",
       "source_statuses": {
-        "TDX-eltdx(适配层)": "unverified",
-        "开盘啦(kpl)": "unverified"
+        "TDX-eltdx(适配层)": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -310187,23 +310131,28 @@
       "identity": "开盘啦(kpl)::color",
       "path": "color",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的歧义历史身份：保留期成功归档中 color 出现在 KPL 涨跌统计、板块轮动矩阵和由矩阵生成的 Top 投影三条完整路径；不选择单一接口或字段语义。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-10 KPL 未限定旧字段身份路径审计",
+      "sections": [
+        "2026-12-10 KPL 未限定旧字段身份路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "市场源(market_sources)",
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "kpl-market-sources-color-legacy-20261210",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -310219,7 +310168,89 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "color",
+          "sources": [
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "color",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-color-legacy-20261210",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+        "reason": "已退役的歧义历史身份：保留期成功归档中 color 出现在 KPL 涨跌统计、板块轮动矩阵和由矩阵生成的 Top 投影三条完整路径；不选择单一接口或字段语义。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+          "docs/field_verification/research/20261210_kpl_legacy_field_archive_manifest.csv",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "docs/axdata_interface_crosswalk.json",
+          "docs/field_verification/field_registry.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 32,
+        "closed_ok_capture_count": 30,
+        "closed_partial_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+        "structured_evidence_sha256": "edc6f6aa8476b67e617d4ca61a6a80c0dd94fd7eff0306d44de874775d539e4e",
+        "archive_manifest_sha256": "1655f0113c76a86eb9d78dbc5c749236100cf5b0691a6a979c77567565df8195"
+      },
+      "adjudications": [
+        {
+          "id": "kpl-market-sources-color-legacy-20261210",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex source-identity audit",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_sha256": "f21fb6d1ddf97d2c13507bff4f0406ca34a836fff409298dce3e7976f7161d9f",
+          "rationale": "已退役的歧义历史身份：保留期成功归档中 color 出现在 KPL 涨跌统计、板块轮动矩阵和由矩阵生成的 Top 投影三条完整路径；不选择单一接口或字段语义。",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -310819,22 +310850,27 @@
       "identity": "开盘啦(kpl)::errcode",
       "path": "errcode",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的歧义历史身份：裸 errcode 出现在 kpl_up_down、kpl_sentiment、kpl_broken_ratio 三个 KPL 响应封套；具体端点身份未限定，既有市场源精确路径裁决保持不变。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-10 KPL 未限定旧字段身份路径审计",
+      "sections": [
+        "2026-12-10 KPL 未限定旧字段身份路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "kpl-market-sources-errcode-legacy-20261210",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -310849,7 +310885,87 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "errcode",
+          "sources": [
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-errcode-legacy-20261210",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+        "reason": "已退役的歧义历史身份：裸 errcode 出现在 kpl_up_down、kpl_sentiment、kpl_broken_ratio 三个 KPL 响应封套；具体端点身份未限定，既有市场源精确路径裁决保持不变。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+          "docs/field_verification/research/20261210_kpl_legacy_field_archive_manifest.csv",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "docs/axdata_interface_crosswalk.json",
+          "docs/field_verification/field_registry.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 32,
+        "closed_ok_capture_count": 30,
+        "closed_partial_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+        "structured_evidence_sha256": "edc6f6aa8476b67e617d4ca61a6a80c0dd94fd7eff0306d44de874775d539e4e",
+        "archive_manifest_sha256": "1655f0113c76a86eb9d78dbc5c749236100cf5b0691a6a979c77567565df8195"
+      },
+      "adjudications": [
+        {
+          "id": "kpl-market-sources-errcode-legacy-20261210",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex source-identity audit",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_sha256": "f21fb6d1ddf97d2c13507bff4f0406ca34a836fff409298dce3e7976f7161d9f",
+          "rationale": "已退役的歧义历史身份：裸 errcode 出现在 kpl_up_down、kpl_sentiment、kpl_broken_ratio 三个 KPL 响应封套；具体端点身份未限定，既有市场源精确路径裁决保持不变。",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -310971,22 +311087,27 @@
       "identity": "开盘啦(kpl)::info",
       "path": "info",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的歧义历史身份：裸 info 出现在 kpl_sentiment 与 kpl_broken_ratio 两个不同 KPL 响应封套；无法由旧身份确定载荷路径。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-10 KPL 未限定旧字段身份路径审计",
+      "sections": [
+        "2026-12-10 KPL 未限定旧字段身份路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "kpl-market-sources-info-legacy-20261210",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -311001,7 +311122,87 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "info",
+          "sources": [
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-info-legacy-20261210",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+        "reason": "已退役的歧义历史身份：裸 info 出现在 kpl_sentiment 与 kpl_broken_ratio 两个不同 KPL 响应封套；无法由旧身份确定载荷路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+          "docs/field_verification/research/20261210_kpl_legacy_field_archive_manifest.csv",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "docs/axdata_interface_crosswalk.json",
+          "docs/field_verification/field_registry.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 32,
+        "closed_ok_capture_count": 30,
+        "closed_partial_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+        "structured_evidence_sha256": "edc6f6aa8476b67e617d4ca61a6a80c0dd94fd7eff0306d44de874775d539e4e",
+        "archive_manifest_sha256": "1655f0113c76a86eb9d78dbc5c749236100cf5b0691a6a979c77567565df8195"
+      },
+      "adjudications": [
+        {
+          "id": "kpl-market-sources-info-legacy-20261210",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex source-identity audit",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_sha256": "f21fb6d1ddf97d2c13507bff4f0406ca34a836fff409298dce3e7976f7161d9f",
+          "rationale": "已退役的歧义历史身份：裸 info 出现在 kpl_sentiment 与 kpl_broken_ratio 两个不同 KPL 响应封套；无法由旧身份确定载荷路径。",
+          "previous_status": "unverified",
+          "previous_status_resolution": "registry_status_only_single_source",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -312185,24 +312386,29 @@
       "identity": "开盘啦(kpl)::status",
       "path": "status",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的歧义历史身份：成功归档中的 status 分别是项目生成的 KPH 探测元数据和 CLS 响应字段；没有唯一 KPL 业务路径。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-10 KPL 未限定旧字段身份路径审计",
+      "sections": [
+        "2026-12-10 KPL 未限定旧字段身份路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "Levistock历史未归属",
           "市场源(market_sources)",
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "kpl-market-sources-status-legacy-20261210",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -312219,7 +312425,91 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "status",
+          "sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-status-legacy-20261210",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+        "reason": "已退役的歧义历史身份：成功归档中的 status 分别是项目生成的 KPH 探测元数据和 CLS 响应字段；没有唯一 KPL 业务路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+          "docs/field_verification/research/20261210_kpl_legacy_field_archive_manifest.csv",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "docs/axdata_interface_crosswalk.json",
+          "docs/field_verification/field_registry.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 32,
+        "closed_ok_capture_count": 30,
+        "closed_partial_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+        "structured_evidence_sha256": "edc6f6aa8476b67e617d4ca61a6a80c0dd94fd7eff0306d44de874775d539e4e",
+        "archive_manifest_sha256": "1655f0113c76a86eb9d78dbc5c749236100cf5b0691a6a979c77567565df8195"
+      },
+      "adjudications": [
+        {
+          "id": "kpl-market-sources-status-legacy-20261210",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex source-identity audit",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_sha256": "f21fb6d1ddf97d2c13507bff4f0406ca34a836fff409298dce3e7976f7161d9f",
+          "rationale": "已退役的歧义历史身份：成功归档中的 status 分别是项目生成的 KPH 探测元数据和 CLS 响应字段；没有唯一 KPL 业务路径。",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -312815,16 +313105,18 @@
       "identity": "开盘啦(kpl)::turnover",
       "path": "turnover",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的歧义历史身份：完整路径审计仅在独立 raw_kph.json 的 KPH 个股记录中观察到 turnover；KPL 与 market_sources 成功归档没有该字段，不将 KPH 同名值映射给 KPL。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-10 KPL 未限定旧字段身份路径审计",
+      "sections": [
+        "2026-12-10 KPL 未限定旧字段身份路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "同花顺-fuyao",
           "开盘红(Levistock适配)",
@@ -312832,8 +313124,11 @@
           "新浪(扩展API)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "kpl-market-sources-turnover-legacy-20261210",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -312851,7 +313146,93 @@
         "meaning": "成交额 / 换手率%",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl)",
+            "新浪(扩展API)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "turnover",
+          "sources": [
+            "同花顺-fuyao",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl)",
+            "新浪(扩展API)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "turnover / turnover_rate",
+          "meaning": "成交额 / 换手率%",
+          "unit": "",
+          "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-turnover-legacy-20261210",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+        "reason": "已退役的歧义历史身份：完整路径审计仅在独立 raw_kph.json 的 KPH 个股记录中观察到 turnover；KPL 与 market_sources 成功归档没有该字段，不将 KPH 同名值映射给 KPL。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+          "docs/field_verification/research/20261210_kpl_legacy_field_archive_manifest.csv",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "docs/axdata_interface_crosswalk.json",
+          "docs/field_verification/field_registry.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 32,
+        "closed_ok_capture_count": 30,
+        "closed_partial_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+        "structured_evidence_sha256": "edc6f6aa8476b67e617d4ca61a6a80c0dd94fd7eff0306d44de874775d539e4e",
+        "archive_manifest_sha256": "1655f0113c76a86eb9d78dbc5c749236100cf5b0691a6a979c77567565df8195"
+      },
+      "adjudications": [
+        {
+          "id": "kpl-market-sources-turnover-legacy-20261210",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex source-identity audit",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_sha256": "f21fb6d1ddf97d2c13507bff4f0406ca34a836fff409298dce3e7976f7161d9f",
+          "rationale": "已退役的歧义历史身份：完整路径审计仅在独立 raw_kph.json 的 KPH 个股记录中观察到 turnover；KPL 与 market_sources 成功归档没有该字段，不将 KPH 同名值映射给 KPL。",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",
@@ -312935,24 +313316,29 @@
       "identity": "开盘啦(kpl)::value",
       "path": "value",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的歧义历史身份：裸 value 出现在板块轮动矩阵单元和采集器从矩阵生成的 Top 投影；旧身份无法唯一指向具体路径。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-10 KPL 未限定旧字段身份路径审计",
+      "sections": [
+        "2026-12-10 KPL 未限定旧字段身份路径审计"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "TDX-eltdx(适配层)",
           "市场源(market_sources)",
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "kpl-market-sources-value-legacy-20261210",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -312969,7 +313355,91 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "value",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "value",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "kpl-market-sources-value-legacy-20261210",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+        "reason": "已退役的歧义历史身份：裸 value 出现在板块轮动矩阵单元和采集器从矩阵生成的 Top 投影；旧身份无法唯一指向具体路径。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+          "docs/field_verification/research/20261210_kpl_legacy_field_archive_manifest.csv",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/capture_field_probe.py",
+          "scripts/levistock_daily_probe.py",
+          "docs/axdata_interface_crosswalk.json",
+          "docs/field_verification/field_registry.json"
+        ],
+        "sample_floor": "20261015",
+        "capture_directory_count": 32,
+        "closed_capture_count": 32,
+        "closed_ok_capture_count": 30,
+        "closed_partial_count": 2,
+        "structured_evidence": "docs/field_verification/research/20261210_kpl_legacy_field_path_audit.csv",
+        "structured_evidence_sha256": "edc6f6aa8476b67e617d4ca61a6a80c0dd94fd7eff0306d44de874775d539e4e",
+        "archive_manifest_sha256": "1655f0113c76a86eb9d78dbc5c749236100cf5b0691a6a979c77567565df8195"
+      },
+      "adjudications": [
+        {
+          "id": "kpl-market-sources-value-legacy-20261210",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewer": "Codex source-identity audit",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_file": "docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md",
+          "evidence_sha256": "f21fb6d1ddf97d2c13507bff4f0406ca34a836fff409298dce3e7976f7161d9f",
+          "rationale": "已退役的歧义历史身份：裸 value 出现在板块轮动矩阵单元和采集器从矩阵生成的 Top 投影；旧身份无法唯一指向具体路径。",
+          "previous_status": "unverified",
+          "previous_status_resolution": "aggregate_status_scope_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",

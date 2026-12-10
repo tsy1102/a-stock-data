@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.9.5] - 2026-12-10
+
+### 字段轮转第 134 轮：退役六条未限定 KPL 旧身份
+- 复核 32 个保留期采集批次的 raw 路径与来源状态，确认 `color`、`errcode`、`info`、`status`、`turnover`、`value` 六条旧身份不能唯一归属到 KPL 精确业务路径；将旧身份退出默认破解队列，不改精确路径的语义，也不跨来源映射。
+- 日常未验证路径从 322 条降至 316 条。路径清单、归档哈希与裁决依据见[身份裁决](docs/field_verification/adjudications/20261210_kpl_unqualified_legacy_paths.md)及[第 134 轮记录](docs/field_verification/research/20261210_unknown_field_rotation_round134.md)。
+
 ## [17.9.4] - 2026-12-10
 
 ### 字段轮转第 133 轮：退役歧义 KPL 历史身份

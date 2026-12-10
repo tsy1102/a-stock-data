@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-11",
+  "evidence_file": "docs/field_verification/research/20261211_kpl_seal_amount_round145.md",
+  "evidence_sha256": "e410b32e67857bb3b9e9ce151ef16c7e7f64a4c66bdd0b6483118144adf1b392",
+  "decisions": [
+    {
+      "id": "20261211-kpl-daily-limit-seal-amount-round145",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "seal_amount"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "historical_meaning_withdrawn_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_limit_up_seal_amount",
+      "meaning": "KPL DailyLimitPerformance 个股涨停明细中的封单金额；单位为人民币元。该历史接口的具体采样时点和封单统计口径未公开。",
+      "unit": "元",
+      "section": "2026-12-11 KPL DailyLimitPerformance seal_amount 来源内定案",
+      "rationale": "开盘啦官方产品资料将完整连板梯队的‘封单金额’明确作为涨停板强弱指标；项目适配器把该精确接口 row[6] 映射为 seal_amount。保留期内 32 个来源日的 2456 条记录均为正数且不超过同记录 max_seal；所有保留 raw 位置副本均由 row[6]/col_06 精确对应。唯一同股同日同产品 W8 重合的 2026-12-04 长华集团数值与已定案的 W8 close_seal_amount、row[28] 精确相同，支持人民币元单位。此路线单例不计为独立来源或接口等价证明；不据此指定具体采样时点或封单算法。",
+      "sample": {
+        "scope": "2026-10-15 至 2026-12-08 的 32 个来源日期合格 KPL DailyLimitPerformance 响应；逐批核对 raw/meta 日期并检查全部 2456 条 seal_amount、同一行 max_seal、保留的 row[6]/col_06；另审查 2026-12-04 长华集团同产品 W8 路线的精确重合。",
+        "comparison_count": 2456,
+        "matched_count": 2456,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 2456,
+        "stock_count": 1291,
+        "sample_trade_dates": [
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-23",
+          "2026-10-26",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-08"
+        ]
+      },
+      "external_evidence": [
+        {
+          "url": "https://www.kaipanla.com/article/39873",
+          "claim": "开盘啦官方说明完整连板梯队可比较涨停时间、封单、主力净额，并明确以封单金额观察涨停板强弱；未公布 API 列号和单位合同。"
+        },
+        {
+          "url": "https://www.kaipanla.com/article/35181",
+          "claim": "开盘啦官方复盘说明将涨停封单列入涨停复盘指标；未公布 DailyLimitPerformance 数组列号合同。"
+        }
+      ]
+    },
+    {
+      "id": "20261211-kpl-zt-time-evidence-refresh-round145",
+      "action": "append_empirical_source_evidence",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "zt_time"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "kpl_limit_up_event_time",
+        "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+        "unit": "Unix 秒"
+      },
+      "canonical": "kpl_limit_up_event_time",
+      "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+      "unit": "Unix 秒",
+      "section": "2026-12-11 KPL zt_time 同记录日期证据补记",
+      "rationale": "本轮对 R144 采集清单复核发现以下旧版目录的 meta.sources.kpl 未提供 n_error 键：2026-10-19；这些目录的 status=ok、ok=true，且 sources.as_of_date、raw_kpl.trade_date、raw_kpl.capture_date 均与目录日一致。R144 报告将‘存在时 n_error=0’写成了每批都有显式 n_error=0；本证据补清旧版元数据边界，并使用 32 个合格来源日的 2456 条样本重新核实 zt_time 北京日期与来源数据日逐项一致。定义、单位和字段状态不变。",
+      "sample": {
+        "scope": "与本轮 seal_amount 同批的 32 个日期合格 KPL 归档；逐批检查 n_error 可用性、status/ok 和三处来源日期，并重核 2456 条 zt_time 的 Unix 秒转换日期及 row[4]/col_04 原始位置副本。",
+        "comparison_count": 2456,
+        "matched_count": 2456,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 2456,
+        "stock_count": 1291,
+        "sample_trade_dates": [
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-23",
+          "2026-10-26",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-08"
+        ]
+      }
+    }
+  ]
+}

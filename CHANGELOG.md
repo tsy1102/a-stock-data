@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.16] - 2026-12-11
+
+### 字段轮转第 145 轮：来源内定案 KPL `seal_amount`
+- 开盘啦官方产品说明将连板梯队“封单金额”明确作为涨停强度观察项。保留期 32 个合格 KPL 来源日、2,456 条 `DailyLimitPerformance` 记录中，`seal_amount` 全部为正且不超过同一行 `max_seal`；2,426 条有原始位置副本的记录与 `row[6]` / `col_06` 逐值对应。2026-12-04 长华集团一条同产品 KPL W8 路线值与已核定封单金额精确匹配。
+- 将 `开盘啦(kpl_limit_up_detail)::seal_amount` 定义为 KPL 涨停明细封单金额，单位元；不推断采样时点/计算口径，也不创建跨来源映射。日常未验证路径由 321 降至 320；`max_seal` 保持未知。
+- 同批复核修正 R144 的旧版 metadata 描述：2026-10-19 缺少 `n_error` 键，但 `status=ok`、`ok=true` 且数据日字段一致；已在 KPL `zt_time` 当前 E3 证据中补记，不改变其定义或日期见证范围。未运行采集。
+- 证据与边界见[第 145 轮研究](docs/field_verification/research/20261211_kpl_seal_amount_round145.md)、[采集清单](docs/field_verification/research/20261211_kpl_seal_amount_capture_manifest_round145.csv)、[逐条样本](docs/field_verification/research/20261211_kpl_seal_amount_samples_round145.csv)和[裁决记录](docs/field_verification/adjudications/20261211_kpl_seal_amount_round145.json)。
+
 ## [17.9.15] - 2026-12-11
 
 ### 字段轮转第 144 轮：来源内定案 KPL `zt_time`

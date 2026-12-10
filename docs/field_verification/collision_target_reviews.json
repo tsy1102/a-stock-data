@@ -2366,6 +2366,81 @@
         "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
         "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
       ]
+    },
+    {
+      "field_id": "market_sources.kpl_sentiment.__raw_response__.ttag",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "30/31 条响应存在数值；30 条日期标记与目录日一致；14 组逐接口耗时配对的 Pearson r=0.2931。 KPL ChangeStatistics 的响应封套数值键。公开样例没有字段定义，客户端总耗时不足以证明 ttag 单位或语义。 本轮将完整路径暂缓轮转，保留未验证状态；不将其称为业务字段，也不猜测服务端耗时。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_kpl_ttag_response_envelope_round140.md",
+          "sha256": "b52c26b8ac8d2bad111e6bf0951229e9635865e14611fb2d225dbc4a1ea78819"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_ttag_response_envelope_round140.csv",
+          "sha256": "ca9f884fd30a8f8c2432d683bd2c3238ef43d46064ba7977064b03a7b8f2baba"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261209_market_sources_ttag_path_identity.md",
+          "sha256": "7b0dd06f4519daf00b36a1f3cc32b8a740dbc8a7ec1f3efc191d37d201b53267"
+        }
+      ],
+      "reopen_when": [
+        "开盘啦第一方资料或客户端定义明确说明本 endpoint 的 ttag 语义、单位及适用范围。",
+        "可复核的精确 endpoint 逆向资料给出字段映射，并能用独立样本或代码路径验证。",
+        "后续经授权采集同时记录逐请求 HTTP 耗时、来源日期和 ttag，产生可重复且可区分候选含义的证据；相关性本身不自动定案。"
+      ]
+    },
+    {
+      "field_id": "market_sources.kpl_up_down.__raw_response__.ttag",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "31/31 条响应存在数值；该 endpoint 响应没有日期标记；14 组逐接口耗时配对的 Pearson r=0.0555。 KPL MoodNumCount 的响应封套数值键。来源数据日和字段语义均无精确响应锚，公开样例没有字段定义。 本轮将完整路径暂缓轮转，保留未验证状态；不将其称为业务字段，也不猜测服务端耗时。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_kpl_ttag_response_envelope_round140.md",
+          "sha256": "b52c26b8ac8d2bad111e6bf0951229e9635865e14611fb2d225dbc4a1ea78819"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_ttag_response_envelope_round140.csv",
+          "sha256": "ca9f884fd30a8f8c2432d683bd2c3238ef43d46064ba7977064b03a7b8f2baba"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261209_market_sources_ttag_path_identity.md",
+          "sha256": "7b0dd06f4519daf00b36a1f3cc32b8a740dbc8a7ec1f3efc191d37d201b53267"
+        }
+      ],
+      "reopen_when": [
+        "开盘啦第一方资料或客户端定义明确说明本 endpoint 的 ttag 语义、单位及适用范围。",
+        "可复核的精确 endpoint 逆向资料给出字段映射，并能用独立样本或代码路径验证。",
+        "后续经授权采集同时记录逐请求 HTTP 耗时、来源日期和 ttag，产生可重复且可区分候选含义的证据；相关性本身不自动定案。"
+      ]
+    },
+    {
+      "field_id": "market_sources.kpl_broken_ratio.__raw_response__.ttag",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "31/31 条响应存在数值；31 条日期标记与目录日一致；14 组逐接口耗时配对的 Pearson r=-0.1610。 KPL RiseFallAnalysis 的响应封套数值键。日期同响应标记不能说明 ttag 业务含义或单位，公开样例没有字段定义。 本轮将完整路径暂缓轮转，保留未验证状态；不将其称为业务字段，也不猜测服务端耗时。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_kpl_ttag_response_envelope_round140.md",
+          "sha256": "b52c26b8ac8d2bad111e6bf0951229e9635865e14611fb2d225dbc4a1ea78819"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_ttag_response_envelope_round140.csv",
+          "sha256": "ca9f884fd30a8f8c2432d683bd2c3238ef43d46064ba7977064b03a7b8f2baba"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261209_market_sources_ttag_path_identity.md",
+          "sha256": "7b0dd06f4519daf00b36a1f3cc32b8a740dbc8a7ec1f3efc191d37d201b53267"
+        }
+      ],
+      "reopen_when": [
+        "开盘啦第一方资料或客户端定义明确说明本 endpoint 的 ttag 语义、单位及适用范围。",
+        "可复核的精确 endpoint 逆向资料给出字段映射，并能用独立样本或代码路径验证。",
+        "后续经授权采集同时记录逐请求 HTTP 耗时、来源日期和 ttag，产生可重复且可区分候选含义的证据；相关性本身不自动定案。"
+      ]
     }
   ]
 }

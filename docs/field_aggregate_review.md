@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 178 个 code；聚合定义不完整 106 个 code；疑似合并文本 836 条逐源记录。
+> 聚合歧义 179 个 code；聚合定义不完整 105 个 code；疑似合并文本 837 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2328,14 +2328,14 @@
 | 开盘啦(kpl_limit_up_detail) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 | 开盘啦(kpl_w8) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 
-### `main_inflow` — incomplete
+### `main_inflow` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `main_inflow` | kpl_sector_main_net | 开盘啦精选板块实时排名主力净额；正值表示净流入，负值表示净流出。底层金额单位未确认。 | — | `verified` |
-| 开盘啦(kpl_limit_up_detail) · `main_inflow` | — | — | — | `unverified` |
+| 开盘啦(kpl_limit_up_detail) · `main_inflow` | kpl_limit_up_stock_net_inflow | KPL DailyLimitPerformance 个股涨停明细中的主力净额；同一记录等于主力买入额与主力卖出额之和，卖出分量以负值表示。 | 元 | `verified` |
 
 ### `main_net_buy_hands` — incomplete
 
@@ -3484,6 +3484,7 @@
 | 开盘啦(kpl) | `tip` | kpl_market_sentiment_guidance_text | ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `amount` | amount | 开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | `verified` |
+| 开盘啦(kpl_limit_up_detail) | `main_inflow` | kpl_limit_up_stock_net_inflow | KPL DailyLimitPerformance 个股涨停明细中的主力净额；同一记录等于主力买入额与主力卖出额之和，卖出分量以负值表示。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_15` | limit_up_streak_count | 当前连续涨停板数（当前连板数）；不是 N 天 M 板标签中的窗口涨停次数 M | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_16` | has_intraday_limit_up_break | 涨停个股在当日是否曾发生炸板的二值状态标记（1=东财官方涨停股池“炸板次数”>0，0=炸板次数=0）。2026-11-12、11-16、11-17 三个完整数据日全量逐股对照 106/106 命中；不代表炸板次数或具体时点，也不等同于进入东财“炸板股池”。开盘啦未公开该原始列标签，这是实证释义，不是 KPL 官方接口契约。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_17` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | `verified` |

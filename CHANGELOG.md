@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.14] - 2026-12-11
+
+### 字段轮转第 143 轮：来源内定案 KPL `main_inflow`
+- 以 KPL `DailyLimitPerformance` 同接口、日期合格的 32 个采集日和 2,456 条记录，确认 `开盘啦(kpl_limit_up_detail)::main_inflow` 为个股主力净额、单位元；全部记录满足净额等于主力买入额与主力卖出额之和，2,430 条非零记录无反例，2,426 条保留原始行的样本逐值对应 `row[8]` / `raw_columns.col_08`。
+- 定案限定于 KPL 精确来源路径，不使用 KPH、东财或第三方仓库作语义证据，不推断 KPL 主力分类算法。日常未验证路径从 323 降至 322；未运行采集。
+- 证据与逐条样本见[第 143 轮研究](docs/field_verification/research/20261211_kpl_main_inflow_round143.md)、[采集清单](docs/field_verification/research/20261211_kpl_main_inflow_capture_manifest_round143.csv)和[裁决记录](docs/field_verification/adjudications/20261211_kpl_main_inflow_round143.json)。
+- 修复 registry parity 对“撤回旧释义后再以新来源内证据重新定案”的历史状态校验：保留原撤回快照，并仅在当前有效的后续裁决证据明确关联时允许其覆盖；新增回归测试。
+
 ## [17.9.13] - 2026-12-11
 
 ### 字段轮转第 142 轮复核：撤回过度定案并隔离跨提供方映射

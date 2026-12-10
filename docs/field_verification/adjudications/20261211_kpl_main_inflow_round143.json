@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-11",
+  "evidence_file": "docs/field_verification/research/20261211_kpl_main_inflow_round143.md",
+  "evidence_sha256": "860efb8f9143ce960e8be6b5c13456afddcaa783ce9f82c4de2a4a7d5262d099",
+  "decisions": [
+    {
+      "id": "20261211-kpl-daily-limit-main-inflow",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "main_inflow"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "historical_meaning_withdrawn_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_limit_up_stock_net_inflow",
+      "meaning": "KPL DailyLimitPerformance 个股涨停明细中的主力净额；同一记录等于主力买入额与主力卖出额之和，卖出分量以负值表示。",
+      "unit": "元",
+      "section": "2026-12-11 KPL DailyLimitPerformance main_inflow 来源内定案",
+      "rationale": "KPL 官网自身把同产品资金栏标为主力净额、主力买入和主力卖出。组成字段 main_buy/main_sell 已有来源内裁决确认语义、符号和元单位。保留期内 32 个来源日期、2456 条同接口记录 2456/2456 满足 main_inflow = main_buy + main_sell，2430 条非零记录无反例；有原始行的 2426 条中，row[8] 与 raw_columns.col_08 均逐值匹配 main_inflow。本裁决只确认精确 KPL 路径，不使用 KPH、东财或其他提供方数值，也不推断主力分类算法。",
+      "sample": {
+        "scope": "保留期内 2026-10-15 至 2026-12-08 的 32 个 KPL 来源交易日；raw_kpl.trade_date、raw_kpl.capture_date 与 sources.kpl.as_of_date 均逐目录核对；DailyLimitPerformance main_inflow、main_buy、main_sell 及原始 row[8]/col_08",
+        "comparison_count": 2456,
+        "matched_count": 2456,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 2456,
+        "stock_count": 1291,
+        "sample_trade_dates": [
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-23",
+          "2026-10-26",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-08"
+        ]
+      }
+    }
+  ]
+}

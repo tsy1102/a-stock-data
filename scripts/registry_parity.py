@@ -2207,9 +2207,10 @@ def _validated_empirical_semantics_withdrawals(
     """Replay reviewed semantic withdrawals that remove stale matrix aliases.
 
     A withdrawal is intentionally separate from active E3 decisions: its target
-    is no longer verified, so the active-adjudication replay cannot discover it.
-    The referenced correction report must prove the prior state, restored state,
-    and each removed projection.
+    may later be verified again, so the active-adjudication replay cannot by
+    itself discover the historical matrix removal. The referenced correction
+    report must prove the prior and restored states; a later verified E3 event
+    may supersede that restored snapshot only when current status evidence names it.
     """
     verification_root = Path(REPO_ROOT, "docs", "field_verification").resolve()
     rows = {(row["source"], row["code"]): row for row in source_records}
@@ -2339,6 +2340,47 @@ def _validated_empirical_semantics_withdrawals(
             previous_snapshot = correction.get("previous")
             restored_status = correction.get("restored_status")
             restored_resolution = correction.get("restored_status_resolution")
+            history = current_row.get("adjudications", []) if current_row else []
+            history = history if isinstance(history, list) else []
+            withdrawal_index = next(
+                (
+                    index
+                    for index, item in enumerate(history)
+                    if isinstance(item, dict) and item.get("id") == withdrawal_record.get("id")
+                ),
+                None,
+            )
+            status_evidence = current_row.get("status_evidence", {}) if current_row else {}
+            status_evidence = status_evidence if isinstance(status_evidence, dict) else {}
+            active_adjudication_ids = status_evidence.get("adjudication_ids", [])
+            active_adjudication_ids = (
+                active_adjudication_ids if isinstance(active_adjudication_ids, list) else []
+            )
+            later_verified_evidence = (
+                withdrawal_index is not None
+                and current_row is not None
+                and current_row.get("status") == "verified"
+                and current_row.get("status_resolution") == "verified_by_empirical_addendum"
+                and any(
+                    isinstance(item, dict)
+                    and item.get("action")
+                    in {
+                        "verify_empirical_source_semantics",
+                        "append_empirical_source_evidence",
+                        "empirical_semantic_adjudication",
+                    }
+                    and item.get("status") == "verified"
+                    and item.get("id") in active_adjudication_ids
+                    and item.get("evidence_file") == status_evidence.get("evidence_file")
+                    and item.get("evidence_sha256") == status_evidence.get("evidence_sha256")
+                    for item in history[withdrawal_index + 1 :]
+                )
+            )
+            restored_snapshot_is_current = (
+                current_row is not None
+                and current_row.get("status") == restored_status
+                and current_row.get("status_resolution") == restored_resolution
+            )
             if (
                 current_row is None
                 or not isinstance(previous_snapshot, dict)
@@ -2346,14 +2388,8 @@ def _validated_empirical_semantics_withdrawals(
                 or previous_snapshot.get("status_resolution") != "verified_by_empirical_addendum"
                 or not isinstance(restored_status, str)
                 or not isinstance(restored_resolution, str)
-                or current_row.get("status") != restored_status
-                or current_row.get("status_resolution") != restored_resolution
-                or withdrawal_record.get("id")
-                not in [
-                    item.get("id")
-                    for item in current_row.get("adjudications", [])
-                    if isinstance(item, dict)
-                ]
+                or not (restored_snapshot_is_current or later_verified_evidence)
+                or withdrawal_index is None
                 or withdrawal_record.get("restored_status") != restored_status
                 or withdrawal_record.get("restored_status_resolution") != restored_resolution
                 or normalize_path(withdrawal_record.get("evidence_file")) != report_rel

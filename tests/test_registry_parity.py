@@ -304,6 +304,33 @@ def test_empirical_semantics_withdrawal_removals_are_replayed(monkeypatch, tmp_p
     assert problems == []
     assert removals == {"metric": {"source-a"}}
 
+    verified_evidence = adjudication_dir / "verification.md"
+    verified_evidence.write_text("# New verified semantics\n", encoding="utf-8")
+    verified_digest = next(iter(text_file_sha256_candidates(verified_evidence)))
+    row["status"] = "verified"
+    row["status_resolution"] = "verified_by_empirical_addendum"
+    row["status_evidence"] = {
+        "adjudication_ids": ["verification-2"],
+        "evidence_file": "adjudications/verification.md",
+        "evidence_sha256": verified_digest,
+    }
+    row["adjudications"].append(
+        {
+            "id": "verification-2",
+            "action": "verify_empirical_source_semantics",
+            "status": "verified",
+            "evidence_file": "adjudications/verification.md",
+            "evidence_sha256": verified_digest,
+        }
+    )
+
+    removals, problems = registry_parity._validated_empirical_semantics_withdrawals(
+        {"source_fields": [row]}, [row]
+    )
+
+    assert problems == []
+    assert removals == {"metric": {"source-a"}}
+
 
 def test_empirical_semantics_withdrawals_have_reviewed_matrix_removals():
     registry = registry_parity.fra.load_registry()
@@ -335,7 +362,7 @@ def test_empirical_semantics_withdrawals_have_reviewed_matrix_removals():
     }
 
 
-def test_kpl_semantic_withdrawal_restores_exact_paths_to_unverified():
+def test_kpl_semantic_withdrawal_restores_unknowns_and_allows_new_main_inflow_evidence():
     registry = registry_parity.fra.load_registry()
     expected_codes = {"zt_time", "max_seal", "seal_amount", "main_inflow", "turnover_real"}
     rows = {
@@ -345,12 +372,17 @@ def test_kpl_semantic_withdrawal_restores_exact_paths_to_unverified():
     }
 
     assert set(rows) == expected_codes
-    assert all(row["status"] == "unverified" for row in rows.values())
+    assert rows["main_inflow"]["status"] == "verified"
+    assert rows["main_inflow"]["canonical"] == "kpl_limit_up_stock_net_inflow"
+    assert all(rows[code]["status"] == "unverified" for code in expected_codes - {"main_inflow"})
     assert all(
-        row["status_resolution"] == "historical_meaning_withdrawn_unresolved"
-        for row in rows.values()
+        rows[code]["status_resolution"] == "historical_meaning_withdrawn_unresolved"
+        for code in expected_codes - {"main_inflow"}
     )
-    assert all(not row.get("canonical") and not row.get("meaning") for row in rows.values())
+    assert all(
+        not rows[code].get("canonical") and not rows[code].get("meaning")
+        for code in expected_codes - {"main_inflow"}
+    )
 
 
 def test_kpl_amount_anchor_remains_independently_verified():

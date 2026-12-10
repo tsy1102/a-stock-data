@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 185 个 code；聚合定义不完整 101 个 code；疑似合并文本 852 条逐源记录。
+> 聚合歧义 178 个 code；聚合定义不完整 106 个 code；疑似合并文本 836 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -466,7 +466,7 @@
 | ZHB-tdxstat2 · `amount` | amount | T日总成交额 | 万元 | `verified` |
 | 东财-push2ex · `amount` | amount | 成交额 | 元 | `verified` |
 | 市场源(market_sources) · `amount` | amount | 成交额 | — | `verified` |
-| 开盘啦(kpl_limit_up_detail) · `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | 元 | `verified` |
+| 开盘啦(kpl_limit_up_detail) · `amount` | amount | 开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。 | 元 | `verified` |
 | 开盘啦(kpl_w8) · `amount` | amount | 该请求数据日的个股成交额 | 元 | `verified` |
 
 ### `amount_1d` — incomplete
@@ -2213,13 +2213,13 @@
 | TDX-eltdx(适配层) · `high` | high | 日K最高价 | 元 | `verified` |
 | 同花顺-fuyao · `high` | — | — | — | `unverified` |
 
-### `industry_id` — ambiguous
+### `industry_id` — incomplete
 
-聚合问题：meaning_differs；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 开盘红 · `industry_id` | industry_id | 行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码 | — | `verified` |
+| 开盘红 · `industry_id` | — | — | — | `unverified` |
 | 开盘红(Levistock适配) · `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | — | `verified` |
 
 ### `ipo_date` — ambiguous
@@ -2276,7 +2276,7 @@
 |:--|:--|:--|:--|:--|
 | 东财-push2ex · `limit_count` | limit_up_streak_count | 当前连续涨停板数（当前连板数）；与同数据日 KPL col_15 的三个有效日期 271 组对照逐值相等。11 月 5 日次日回查存在集合和值差异，已单独记录且不计入正证据。 | 板 | `verified` |
 | 市场源(market_sources) · `limit_count` | limit_count | 连板数 | — | `verified` |
-| 开盘红 · `limit_count` | limit_count | 连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致 | 板 | `verified` |
+| 开盘红 · `limit_count` | limit_count | 开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。 | 板 | `verified` |
 | 开盘红(Levistock适配) · `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | 板 | `verified` |
 
 ### `limit_tag` — ambiguous
@@ -2285,7 +2285,7 @@
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 开盘红 · `limit_tag` | limit_tag | 连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致 | — | `verified` |
+| 开盘红 · `limit_tag` | limit_tag | 开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。 | — | `verified` |
 | 开盘红(Levistock适配) · `limit_tag` | limit_tag | 开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。 | — | `verified` |
 
 ### `limit_time` — ambiguous
@@ -2295,7 +2295,7 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | Unix 秒 | `verified` |
-| 开盘红 · `limit_time` | limit_time | 涨停时间；与 KPL zt_time 370 组、8 个交易日逐值一致 | Unix 秒 | `verified` |
+| 开盘红 · `limit_time` | limit_time | 开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。 | Unix 秒 | `verified` |
 | 开盘红(Levistock适配) · `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | Unix 秒 | `verified` |
 
 ### `limit_up_count` — incomplete
@@ -2328,14 +2328,14 @@
 | 开盘啦(kpl_limit_up_detail) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 | 开盘啦(kpl_w8) · `main_buy` | main_buy | 主力买入额 | 元 | `verified` |
 
-### `main_inflow` — ambiguous
+### `main_inflow` — incomplete
 
-聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `main_inflow` | kpl_sector_main_net | 开盘啦精选板块实时排名主力净额；正值表示净流入，负值表示净流出。底层金额单位未确认。 | — | `verified` |
-| 开盘啦(kpl_limit_up_detail) · `main_inflow` | main_inflow | 主力净流入；与 KPH net_inflow 两日逐值一致 | 元 | `verified` |
+| 开盘啦(kpl_limit_up_detail) · `main_inflow` | — | — | — | `unverified` |
 
 ### `main_net_buy_hands` — incomplete
 
@@ -2369,14 +2369,14 @@
 | 东财-热榜(em_hot) · `market` | market | 市场 | — | `verified` |
 | 市场源(market_sources) · `market` | market | 市场 | — | `verified` |
 
-### `market_cap` — ambiguous
+### `market_cap` — incomplete
 
-聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `market_cap` | market_cap | 总市值 | 元 | `verified` |
-| 开盘红 · `market_cap` | float_market_value | 流通市值；与 KPL 实际流通字段 369/370 逐值一致；1 组相差约 0.8025%，不按舍入等价处理 | 元 | `verified` |
+| 开盘红 · `market_cap` | — | — | — | `unverified` |
 
 ### `name` — ambiguous
 
@@ -2391,15 +2391,6 @@
 | 同花顺-fuyao · `name` | name | A股证券显示名称；官方涨跌停池与竞价接口称股票简称/名称，估值快照称本地 A 股代码表中的股票名称。 | — | `verified` |
 | 市场源(market_sources) · `name` | name | 股票名称 | — | `verified` |
 | 开盘啦(kpl_w8) · `name` | name | 股票名称 | — | `verified` |
-
-### `net_inflow` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 开盘红 · `net_inflow` | main_inflow | 主力净流入；与 KPL main_inflow 370 组、8 个交易日逐值一致 | 元 | `verified` |
-| 开盘红(Levistock适配) · `net_inflow` | net_inflow / market_cap | 待破解 | — | `unverified` |
 
 ### `open` — ambiguous
 
@@ -2421,15 +2412,6 @@
 |:--|:--|:--|:--|:--|
 | TDX(双命名源) · `open_amount` | open_amount | 个股集合竞价成交金额快照值 | 元 | `verified` |
 | TDX-eltdx(适配层) · `open_amount` | open_amount | 开盘金额 | 元 | `verified` |
-
-### `open_time` — ambiguous
-
-聚合问题：canonical_incomplete；meaning_differs；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 开盘红 · `open_time` | — | 开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验 | — | `unverified` |
-| 开盘红(Levistock适配) · `open_time` | limit_time / open_time | 待破解 | — | `unverified` |
 
 ### `pct` — ambiguous
 
@@ -2547,7 +2529,7 @@
 |:--|:--|:--|:--|:--|
 | 东财-热榜(em_hot) · `reason` | reason | 题材归因 | — | `verified` |
 | 市场源(market_sources) · `reason` | — | — | — | `unverified` |
-| 开盘红 · `reason` | limit_up_reason | 涨停原因；与 KPL reason 367/370 逐字一致，3 组文本差异保留来源原值 | — | `verified` |
+| 开盘红 · `reason` | limit_up_reason | 开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。 | — | `verified` |
 
 ### `rise_speed` — ambiguous
 
@@ -2558,26 +2540,24 @@
 | TDX(双命名源) · `rise_speed` | rise_speed | 涨速百分比指标；具体计算窗口及与官方协议槽位的对应关系未确认（AxData TDX 快照模型语义，不证明当前项目采集路径） | % | `verified` |
 | TDX-eltdx(适配层) · `rise_speed` | rise_speed | 涨速指标 | — | `verified` |
 
-### `seal_amount` — ambiguous
+### `seal_amount` — incomplete
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `seal_amount` | seal_amount | 当前买一档挂单金额；不代表涨停总封单金额 | 元 | `verified` |
-| 开盘啦(kpl_limit_up_detail) · `seal_amount` | seal_amount | 封单量；与 KPH seal_amount 三个交易日逐股逐值一致，计量单位未确认 | — | `verified` |
-| 开盘红 · `seal_amount` | seal_amount | 封单量；与 KPL seal_amount 370 组、8 个交易日逐值一致，计量单位未确认 | — | `verified` |
-| 开盘红(Levistock适配) · `seal_amount` | seal_amount / seal_money | 待破解 | — | `unverified` |
+| 开盘啦(kpl_limit_up_detail) · `seal_amount` | — | — | — | `unverified` |
+| 开盘红 · `seal_amount` | — | — | — | `unverified` |
 
-### `seal_money` — ambiguous
+### `seal_money` — incomplete
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `seal_money` | seal_money | 当前封单额，单位元。 | 元 | `verified` |
-| 开盘红 · `seal_money` | max_seal | 封单金额；与 KPL max_seal 370 组、8 个交易日逐值一致 | 元 | `verified` |
-| 开盘红(Levistock适配) · `seal_money` | seal_amount / seal_money | 待破解 | — | `unverified` |
+| 开盘红 · `seal_money` | — | — | — | `unverified` |
 
 ### `sector` — incomplete
 
@@ -2631,7 +2611,7 @@
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 开盘红 · `themes` | themes | 题材标签列表；与 KPL sector 完整列表 360/370 一致、至少一项重合 369/370；保留来源标签口径差异 | — | `verified` |
+| 开盘红 · `themes` | themes | 开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。 | — | `verified` |
 | 开盘红(Levistock适配) · `themes` | themes | 开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。 | — | `verified` |
 
 ### `time` — ambiguous
@@ -2686,25 +2666,24 @@
 
 ### `turnover` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `turnover` | turnover | 成交额 | 元 | `verified` |
-| 开盘红 · `turnover` | amount | 成交额；与 KPL amount 370 组、8 个交易日逐值一致 | 元 | `verified` |
-| 开盘红(Levistock适配) · `turnover` | turnover / turnover_rate | 成交额 / 换手率% | — | `unverified` |
+| 开盘红 · `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。 | 元 | `verified` |
 | 新浪(扩展API) · `turnover` | turnover | 换手率原始值（万分比；换算为百分数时原值除以100） | 万分比 | `verified` |
 
 ### `turnover_rate` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `turnover_rate` | turnover_rate | 换手率 | — | `verified` |
 | 东财-push2ex · `turnover_rate` | limit_pool_turnover_rate | 东财涨停股池个股当日换手率；官方页面值以百分比显示。本裁决只确认该来源路径对应官方涨停池“换手率”列，不推断自由流通或其他计算口径。 | % | `verified` |
 | 东财-热榜(em_hot) · `turnover_rate` | turnover_rate | 换手率% | — | `verified` |
-| 开盘红 · `turnover_rate` | turnover_real | 实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致 | % | `verified` |
+| 开盘红 · `turnover_rate` | — | — | — | `unverified` |
 
 ### `type` — ambiguous
 
@@ -3503,10 +3482,8 @@
 | 开盘啦(kpl) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |
 | 开盘啦(kpl) | `strong` | kpl_market_sentiment_score | ChangeStatistics 返回的市场情绪指标分值。21 个成功保留响应均为 0–100 范围内整数；具体公式、归一化方法和刷新规则未公开，不解释为百分比或概率。 | `verified` |
 | 开盘啦(kpl) | `tip` | kpl_market_sentiment_guidance_text | ChangeStatistics 响应返回的市场情绪指标解释提示文本，说明高于 75 与低于 25 时的观察方向；它是说明文字，不是逐日统计值。 | `verified` |
-| 开盘啦(kpl_limit_up_detail) | `amount` | amount | 成交额；与 KPH turnover 两日逐值一致 | `verified` |
+| 开盘啦(kpl_limit_up_detail) | `amount` | amount | 开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | `verified` |
-| 开盘啦(kpl_limit_up_detail) | `main_inflow` | main_inflow | 主力净流入；与 KPH net_inflow 两日逐值一致 | `verified` |
-| 开盘啦(kpl_limit_up_detail) | `max_seal` | max_seal | 最大封单金额；与 KPH seal_money 三个交易日逐股逐值一致 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_15` | limit_up_streak_count | 当前连续涨停板数（当前连板数）；不是 N 天 M 板标签中的窗口涨停次数 M | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_16` | has_intraday_limit_up_break | 涨停个股在当日是否曾发生炸板的二值状态标记（1=东财官方涨停股池“炸板次数”>0，0=炸板次数=0）。2026-11-12、11-16、11-17 三个完整数据日全量逐股对照 106/106 命中；不代表炸板次数或具体时点，也不等同于进入东财“炸板股池”。开盘啦未公开该原始列标签，这是实证释义，不是 KPL 官方接口契约。 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_17` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | `verified` |
@@ -3514,9 +3491,6 @@
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_19` | sector_code | 行业/板块分类代码（具体分类体系与层级未确认；不与 KPH industry_id 保证逐值等同） | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_20` | kpl_category_limit_up_stock_count | 同一来源交易日内，按 raw_columns.col_19 分类代码分组后，该代码对应的 KPL DailyLimitPerformance 涨停梯队返回记录数（采集器合并 PidType=1..5 响应）；不确认 col_19 的具体分类体系/层级，也不等同于 KPH 或开盘红的同名计数 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_21` | price | 现价（元；数据日收盘后采集时对应当日收盘价） | `verified` |
-| 开盘啦(kpl_limit_up_detail) | `seal_amount` | seal_amount | 封单量；与 KPH seal_amount 三个交易日逐股逐值一致，计量单位未确认 | `verified` |
-| 开盘啦(kpl_limit_up_detail) | `turnover_real` | turnover_real | 实际换手率；与 KPH turnover_rate 两日逐值一致 | `verified` |
-| 开盘啦(kpl_limit_up_detail) | `zt_time` | limit_time | 涨停时间；与 KPH limit_time 两日逐值一致 | `verified` |
 | 开盘啦(kpl_w8) | `Day` | w8_response_data_date | W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。 | `verified` |
 | 开盘啦(kpl_w8) | `actual_float_mv` | actual_float_mv | 开盘啦 W8 按其自身口径统计的实际流通市值，单位元；历史样本支持其由收盘价乘以该来源纳入的实际流通股数形成。股东纳入/排除规则及股本更新时点未确认，不等同于已验证的交易所指数自由流通量口径。 | `verified` |
 | 开盘啦(kpl_w8) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |
@@ -3532,20 +3506,14 @@
 | 开盘啦(kpl_w8) | `total_mv` | total_mv | 该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。 | `verified` |
 | 开盘啦(kpl_w8) | `turnover_pct` | turnover_pct | 该请求数据日以普通流通股数为分母的换手率，单位百分比；该结论不外推到盘中更新与精确舍入规则。 | `verified` |
 | 开盘啦(kpl_w8) | `vol_ratio` | vol_ratio | 该请求数据日的盘后量比，无量纲；合格样本符合当日成交量÷前五个交易日平均日成交量，未证明盘中折算。 | `verified` |
-| 开盘红 | `industry_id` | industry_id | 行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码 | `verified` |
 | 开盘红 | `industry_limit_up_count` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
-| 开盘红 | `limit_count` | limit_count | 连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致 | `verified` |
-| 开盘红 | `limit_tag` | limit_tag | 连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致 | `verified` |
-| 开盘红 | `limit_time` | limit_time | 涨停时间；与 KPL zt_time 370 组、8 个交易日逐值一致 | `verified` |
-| 开盘红 | `market_cap` | float_market_value | 流通市值；与 KPL 实际流通字段 369/370 逐值一致；1 组相差约 0.8025%，不按舍入等价处理 | `verified` |
-| 开盘红 | `net_inflow` | main_inflow | 主力净流入；与 KPL main_inflow 370 组、8 个交易日逐值一致 | `verified` |
+| 开盘红 | `limit_count` | limit_count | 开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。 | `verified` |
+| 开盘红 | `limit_tag` | limit_tag | 开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。 | `verified` |
+| 开盘红 | `limit_time` | limit_time | 开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。 | `verified` |
 | 开盘红 | `open_time` | — | 开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验 | `unverified` |
-| 开盘红 | `reason` | limit_up_reason | 涨停原因；与 KPL reason 367/370 逐字一致，3 组文本差异保留来源原值 | `verified` |
-| 开盘红 | `seal_amount` | seal_amount | 封单量；与 KPL seal_amount 370 组、8 个交易日逐值一致，计量单位未确认 | `verified` |
-| 开盘红 | `seal_money` | max_seal | 封单金额；与 KPL max_seal 370 组、8 个交易日逐值一致 | `verified` |
-| 开盘红 | `themes` | themes | 题材标签列表；与 KPL sector 完整列表 360/370 一致、至少一项重合 369/370；保留来源标签口径差异 | `verified` |
-| 开盘红 | `turnover` | amount | 成交额；与 KPL amount 370 组、8 个交易日逐值一致 | `verified` |
-| 开盘红 | `turnover_rate` | turnover_real | 实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致 | `verified` |
+| 开盘红 | `reason` | limit_up_reason | 开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。 | `verified` |
+| 开盘红 | `themes` | themes | 开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。 | `verified` |
+| 开盘红 | `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]` | reason_short | 开盘红 KPH HisLimitResumption 历史涨停记录中的简短原因标签文本；只确认文本角色，不推断分类全集、排序或事实准确性。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]` | reason_detail | 开盘红 KPH HisLimitResumption 历史涨停记录中的详细原因说明文本；只确认文本角色，不表示说明中的事实已逐条核实。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]` | limit_time | 涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。 | `verified` |
@@ -3558,14 +3526,10 @@
 | 开盘红(Levistock适配) | `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | `verified` |
 | 开盘红(Levistock适配) | `limit_tag` | limit_tag | 开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。 | `verified` |
 | 开盘红(Levistock适配) | `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | `verified` |
-| 开盘红(Levistock适配) | `net_inflow` | net_inflow / market_cap | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `open_time` | limit_time / open_time | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `q_zrcs` | 前一交易日沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | `verified` |
 | 开盘红(Levistock适配) | `qscln` | 沪深两市合计成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪深两市合计成交额；保留样本与公开统计对应，不含北交所成交额。观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或未观察到的市场类别口径。 | `verified` |
 | 开盘红(Levistock适配) | `rise_dist` | kph_market_rise_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的上涨区间计数映射；每个上游正向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的上涨总数减去涨停数。精确区间边界、键是否表示涨幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | `verified` |
 | 开盘红(Levistock适配) | `s_zrcs` | 前一交易日沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日之前一个 A 股交易日的沪市成交额；“前一日”按交易日历，不按自然日减一天。观察到的原始响应整数单位为万元。样本只支持请求日期对齐的语义核验，不证明 KPH 独立来源实际数据日。 | `verified` |
-| 开盘红(Levistock适配) | `seal_amount` | seal_amount / seal_money | 待破解 | `unverified` |
-| 开盘红(Levistock适配) | `seal_money` | seal_amount / seal_money | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sell_amount` | buy_amount / sell_amount | 待破解 | `unverified` |
 | 开盘红(Levistock适配) | `sign` | kph_market_popularity_assessment_text | 开盘红 KPH market_emotion_kph 返回的市场人气判断文字标签；保留样本出现“市场人气高涨”“市场人气一般”“市场人气低迷”。仅确认此精确适配路径的文字标签角色，不定义标签阈值、算法、统计范围或来源实际数据日。 | `verified` |
 | 开盘红(Levistock适配) | `sjdt` | kph_market_non_st_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的非 ST 跌停股票计数。保留的三批样本中与 stdt 共同构成 dt；仅确认 KPH 路径字段角色，不确认证券全集、ST 识别规则或跌停判定细则。 | `verified` |
@@ -3574,7 +3538,6 @@
 | 开盘红(Levistock适配) | `stzt` | kph_market_st_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的 ST 涨停股票计数。保留的三批样本中与已定案 sjzt 相加等于 zt；仅确认 KPH 路径字段角色，不确认 ST 识别规则或涨停判定细则。 | `verified` |
 | 开盘红(Levistock适配) | `szln` | 沪市成交额 | 固定 Levistock 0.1.8 KPH 适配输出中，对应请求交易日的沪市成交额；观察到的原始响应整数单位为万元。该结论不确认开盘红官方 API schema、字段底层来源、独立来源实际数据日或更细的统计范围。 | `verified` |
 | 开盘红(Levistock适配) | `themes` | themes | 开盘红 KPH HisLimitResumption 涨停记录关联的题材/概念标签文本；只确认标签角色，不推断概念库、更新时间、排序或成员覆盖规则。 | `verified` |
-| 开盘红(Levistock适配) | `turnover` | turnover / turnover_rate | 成交额 / 换手率% | `unverified` |
 | 开盘红(Levistock适配) | `zt` | kph_market_limit_up_stock_count | 开盘红 KPH market_emotion_kph 返回的涨停股票总数。保留样本满足 zt = sjzt + stzt；具体证券全集和涨停判定口径未公开。 | `verified` |
 | 新浪(hq.sinajs) | `[12]` | [12] | 买二档委托数量；是单一数量槽，不含买二报价。 | `verified` |
 | 新浪(hq.sinajs) | `[2]` | [2] | 新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | `verified` |

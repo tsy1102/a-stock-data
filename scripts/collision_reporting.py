@@ -252,13 +252,14 @@ def append_temporal_evidence_report(report_md, l1_relations, l1_contract_relatio
         lines.extend(
             [
                 "",
-                "| 同源行日期锚 | 来源 | 行数 | 确认 | 冲突 | 无效锚 | 覆盖字段样本 |",
-                "|:--|:--|--:|--:|--:|--:|--:|",
+                "| 同源行日期锚 | 来源 | 证据范围 | 行数 | 确认 | 冲突 | 无效锚 | 覆盖字段样本 |",
+                "|:--|:--|:--|--:|--:|--:|--:|--:|",
             ]
         )
         for witness_type, source, data in sorted(row_witness_rows):
             lines.append(
-                f"| `{witness_type}` | `{source}` | {data.get('witness_rows', 0)} | "
+                f"| `{witness_type}` | `{source}` | `{data.get('evidence_scope', 'verified_field_semantics')}` | "
+                f"{data.get('witness_rows', 0)} | "
                 f"{data.get('date_confirmed_rows', 0)} | {data.get('date_mismatch_rows', 0)} | "
                 f"{data.get('invalid_timestamp_rows', data.get('invalid_date_rows', 0))} | "
                 f"{data.get('field_samples_updated', 0)} |"

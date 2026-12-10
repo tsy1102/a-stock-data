@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-11",
+  "evidence_file": "docs/field_verification/research/20261211_kph_source_local_semantics_revision.md",
+  "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
+  "decisions": [
+    {
+      "id": "20261211-kph-limit-count-source-local-revision",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "开盘红",
+        "code": "limit_count"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "limit_count",
+        "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+        "unit": "板"
+      },
+      "canonical": "limit_count",
+      "meaning": "开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。",
+      "unit": "板",
+      "section": "KPH 来源内释义修订（2026-12-11）",
+      "rationale": "精确 KPH 解析路径将 HisDaBanList row[9]/row[10] 映射到该字段。保留期内全部 723 个唯一来源日-证券样本的标签与计数关系吻合，0 反例；定义仅覆盖直接观察到的文本和计数规则，不涉及 N 天窗口算法。删除历史释义中的 KPL 数值依据，不建立 KPH-KPL 映射。",
+      "sample": {
+        "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
+        "comparison_count": 723,
+        "matched_count": 723,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 162,
+        "stock_count": 551,
+        "observation_count": 885
+      }
+    },
+    {
+      "id": "20261211-kph-limit-tag-source-local-revision",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "开盘红",
+        "code": "limit_tag"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "limit_tag",
+        "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+        "unit": ""
+      },
+      "canonical": "limit_tag",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。",
+      "unit": "",
+      "section": "KPH 来源内释义修订（2026-12-11）",
+      "rationale": "精确 KPH 解析路径将 HisDaBanList row[9]/row[10] 映射到该字段。保留期内全部 723 个唯一来源日-证券样本的标签与计数关系吻合，0 反例；定义仅覆盖直接观察到的文本和计数规则，不涉及 N 天窗口算法。删除历史释义中的 KPL 数值依据，不建立 KPH-KPL 映射。",
+      "sample": {
+        "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
+        "comparison_count": 723,
+        "matched_count": 723,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 162,
+        "stock_count": 551,
+        "observation_count": 885
+      }
+    },
+    {
+      "id": "20261211-kph-turnover-source-local-revision",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "开盘红",
+        "code": "turnover"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "amount",
+        "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+        "unit": "元"
+      },
+      "canonical": "amount",
+      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+      "unit": "元",
+      "section": "KPH 来源内释义修订（2026-12-11）",
+      "rationale": "保留期 7 条 KPH 样本覆盖 6 个来源数据日和 4 只证券；分别与有官方 Amount 定义的 TDX ZHB 成交额锚对齐后，全部支持当日成交额角色及人民币元单位。最大绝对差 133 元、最大相对差 0.00000543%；保留差值，不将其归因于舍入。裁决只确认 KPH 自身路径语义，不建立 KPH-TDX 映射，也不使用 KPL 值。",
+      "sample": {
+        "scope": "保留期 KPH::turnover 与来源日期相同的 ZHB-tdxstat2::stat2.amount 官方定义锚，按证券和来源日去重；TDX 万元值乘 10000 换算为元。只纳入 KPH 记录，不纳入同一审计中的 KPL 对照。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 4,
+        "sample_trade_dates": [
+          "2026-10-27",
+          "2026-10-30",
+          "2026-11-02",
+          "2026-11-11",
+          "2026-11-17",
+          "2026-11-23"
+        ],
+        "overlap_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

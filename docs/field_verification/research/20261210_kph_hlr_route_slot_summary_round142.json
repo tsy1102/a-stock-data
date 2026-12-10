@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "kind": "same_provider_route_slot_semantics_audit",
+  "reviewed_on": "2026-12-10",
+  "provider_family": "kph",
+  "source": "开盘红(Levistock适配)",
+  "endpoint": "GetPlateInfo_w38/HisLimitResumption",
+  "data_date": "2026-11-26",
+  "response": {
+    "date": "2026-11-26",
+    "errcode": "0",
+    "group_count": 14,
+    "row_count": 68,
+    "unique_symbol_count": 68,
+    "row_widths": [
+      20
+    ],
+    "timestamp_shanghai_date_counts": {
+      "2026-11-26": 68
+    },
+    "captured_at_local": "2026-11-27T05:30:16+08:00"
+  },
+  "same_provider_pair": {
+    "route": "开盘红::HisHomeDingPan/HisDaBanList",
+    "data_date": "2026-11-26",
+    "capture_phase": "closed",
+    "captured_at": "2026-11-27 16:50:59",
+    "eligible_same_symbol_rows": 58,
+    "unmatched_rows_excluded": 10,
+    "comparison_count": 58,
+    "counterexample_count": 0
+  },
+  "exact_slot_comparisons": {
+    "8": {
+      "anchor_field": "seal_amount",
+      "matched": 58,
+      "compared": 58,
+      "counterexamples": 0,
+      "canonical": "seal_amount",
+      "unit": ""
+    },
+    "12": {
+      "anchor_field": "net_inflow",
+      "matched": 58,
+      "compared": 58,
+      "counterexamples": 0,
+      "canonical": "main_inflow",
+      "unit": "元"
+    },
+    "13": {
+      "anchor_field": "turnover",
+      "matched": 58,
+      "compared": 58,
+      "counterexamples": 0,
+      "canonical": "amount",
+      "unit": "元"
+    },
+    "14": {
+      "anchor_field": "turnover_rate",
+      "matched": 58,
+      "compared": 58,
+      "counterexamples": 0,
+      "canonical": "turnover_real",
+      "unit": "%"
+    },
+    "15": {
+      "anchor_field": "market_cap",
+      "matched": 58,
+      "compared": 58,
+      "counterexamples": 0,
+      "canonical": "float_market_value",
+      "unit": "元"
+    }
+  },
+  "low_information_slots": {
+    "2": {
+      "observed": {
+        "0": 68
+      },
+      "state": "unverified_deferred"
+    },
+    "3": {
+      "observed": {
+        "empty_string": 68
+      },
+      "state": "unverified_deferred"
+    },
+    "4": {
+      "observed": {
+        "0": 68
+      },
+      "state": "unverified_deferred"
+    },
+    "5": {
+      "observed": {
+        "0": 68
+      },
+      "state": "unverified_deferred"
+    },
+    "7": {
+      "observed": {
+        "0": 68
+      },
+      "state": "unverified_deferred"
+    },
+    "18": {
+      "observed": {
+        "0": 30,
+        "1": 38
+      },
+      "first_board": {
+        "0": 21,
+        "1": 28
+      },
+      "other_board": {
+        "0": 9,
+        "1": 10
+      },
+      "state": "unverified_deferred"
+    },
+    "19": {
+      "observed": {
+        "empty_string": 68
+      },
+      "state": "unverified_deferred"
+    }
+  },
+  "files": {
+    "20261127_kph_his_limit_resumption_20261126_response.json": {
+      "sha256": "4c93597d6dd88249c618c62e0ac5841d11f8844523e13a81607a1e10d2266041"
+    },
+    "20261127_kph_his_limit_resumption_20261126_manifest.json": {
+      "sha256": "69ccedfb55a835429878c31315a96d84a0cdd7d7137f3aa05255a546780cd700"
+    },
+    "20261127/raw_kph.json": {
+      "sha256": "1f74f3cd2e5dd425768d54be5fed97f61d4aedcc3082108b7bdac9264ad3a743"
+    },
+    "20261127/meta.json": {
+      "sha256": "007a0565d03babca480133902a5fe076dacf35e2f68a69b30ce89d5fe80ff216"
+    },
+    "20261210_kph_hlr_route_slot_audit_round142.csv": {
+      "sha256": "fbe787f3a9ff994a9974c8322d91dc3b198c4992f238458d78af74e61495eb42"
+    }
+  },
+  "report": {
+    "path": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+    "sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1"
+  },
+  "interpretation_boundary": "KPH same-provider route correspondence only; does not prove endpoints are substitutable; no KPL, TDX, Eastmoney, or other provider values used in comparisons."
+}

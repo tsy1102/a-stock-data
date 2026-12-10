@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from scripts import registry_parity
+from scripts.evidence_hash import text_file_sha256_candidates
 
 
 def test_eltdx_scheme_label_is_not_an_unknown_response_path():
@@ -223,6 +224,147 @@ def test_field_matrix_rejects_a_removal_outside_the_historical_baseline(monkeypa
     )
 
     assert any("不在历史基线" in problem for problem in problems)
+
+
+def test_field_matrix_accepts_a_reviewed_withdrawal_of_a_prior_addendum(monkeypatch):
+    monkeypatch.setattr(registry_parity.gm, "build_matrix_from_md", lambda: ({}, 0))
+
+    problems = registry_parity.check_field_matrix(
+        {"field_matrix": {}},
+        removals={"metric": {"source-a"}},
+        reviewed_removals={"metric": {"source-a"}},
+    )
+
+    assert problems == []
+
+
+def test_empirical_semantics_withdrawal_removals_are_replayed(monkeypatch, tmp_path):
+    verification_root = tmp_path / "docs" / "field_verification"
+    adjudication_dir = verification_root / "adjudications"
+    adjudication_dir.mkdir(parents=True)
+    evidence_path = adjudication_dir / "withdrawal.md"
+    evidence_path.write_text("# Reviewed withdrawal\n", encoding="utf-8")
+    evidence_digest = next(iter(text_file_sha256_candidates(evidence_path)))
+    decision_path = adjudication_dir / "withdrawal.json"
+    decision_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "report": {
+                    "path": "adjudications/withdrawal.md",
+                    "sha256": evidence_digest,
+                },
+                "field_status_corrections": [
+                    {
+                        "identity": "source-a::legacy_metric",
+                        "previous": {
+                            "source": "source-a",
+                            "code": "legacy_metric",
+                            "canonical": "metric",
+                            "status": "verified",
+                            "status_resolution": "verified_by_empirical_addendum",
+                        },
+                        "restored_status": "unverified",
+                        "restored_status_resolution": "status_missing",
+                    }
+                ],
+                "matrix_projection_removals": [{"canonical": "metric", "source": "source-a"}],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    row = {
+        "source": "source-a",
+        "code": "legacy_metric",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status": "unverified",
+        "status_resolution": "status_missing",
+        "adjudications": [
+            {
+                "id": "withdrawal-1",
+                "action": "withdraw_empirical_source_semantics",
+                "status": "withdrawn",
+                "decision_file": "adjudications/withdrawal.json",
+                "evidence_file": "adjudications/withdrawal.md",
+                "evidence_sha256": evidence_digest,
+                "restored_status": "unverified",
+                "restored_status_resolution": "status_missing",
+            }
+        ],
+    }
+    monkeypatch.setattr(registry_parity, "REPO_ROOT", str(tmp_path))
+
+    removals, problems = registry_parity._validated_empirical_semantics_withdrawals(
+        {"source_fields": [row]}, [row]
+    )
+
+    assert problems == []
+    assert removals == {"metric": {"source-a"}}
+
+
+def test_empirical_semantics_withdrawals_have_reviewed_matrix_removals():
+    registry = registry_parity.fra.load_registry()
+
+    removals, problems = registry_parity._validated_empirical_semantics_withdrawals(
+        registry, registry["source_fields"]
+    )
+
+    assert problems == []
+    assert removals == {
+        "float_market_value": {"开盘红(Levistock适配)"},
+        "main_inflow": {
+            "开盘红",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl_limit_up_detail)",
+        },
+        "seal_amount": {
+            "开盘红",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl_limit_up_detail)",
+        },
+        "amount": {"开盘红(Levistock适配)"},
+        "max_seal": {"开盘红", "开盘啦(kpl_limit_up_detail)"},
+        "turnover_real": {
+            "开盘红",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl_limit_up_detail)",
+        },
+    }
+
+
+def test_kpl_semantic_withdrawal_restores_exact_paths_to_unverified():
+    registry = registry_parity.fra.load_registry()
+    expected_codes = {"zt_time", "max_seal", "seal_amount", "main_inflow", "turnover_real"}
+    rows = {
+        row["code"]: row
+        for row in registry["source_fields"]
+        if row.get("source") == "开盘啦(kpl_limit_up_detail)" and row.get("code") in expected_codes
+    }
+
+    assert set(rows) == expected_codes
+    assert all(row["status"] == "unverified" for row in rows.values())
+    assert all(
+        row["status_resolution"] == "historical_meaning_withdrawn_unresolved"
+        for row in rows.values()
+    )
+    assert all(not row.get("canonical") and not row.get("meaning") for row in rows.values())
+
+
+def test_kpl_amount_anchor_remains_independently_verified():
+    registry = registry_parity.fra.load_registry()
+    row = next(
+        row
+        for row in registry["source_fields"]
+        if row.get("source") == "开盘啦(kpl_limit_up_detail)" and row.get("code") == "amount"
+    )
+
+    assert row["status"] == "verified"
+    assert row["canonical"] == "amount"
+    assert "KPL DailyLimitPerformance" in row["meaning"]
+    assert "KPH" not in row["meaning"]
 
 
 def test_strict_parity_count_target_keeps_missing_pairs_visible():
@@ -1684,28 +1826,64 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 85
+    assert len(captured) == 97
     expected_unregistered_paths = {
         (
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.continuous_rate",
         ): [
-            "docs/field_verification/20261127/raw_market_sources.json",
-            "docs/field_verification/20261203/raw_market_sources.json",
-            "docs/field_verification/20261204/raw_market_sources.json",
+            {
+                "file": "docs/field_verification/20261127/raw_market_sources.json",
+                "path": "cls_market_emotion.limit_up_board.高度板.continuous_rate",
+            },
+            {
+                "file": "docs/field_verification/20261203/raw_market_sources.json",
+                "path": "cls_market_emotion.limit_up_board.高度板.continuous_rate",
+            },
+            {
+                "file": "docs/field_verification/20261204/raw_market_sources.json",
+                "path": "cls_market_emotion.limit_up_board.高度板.continuous_rate",
+            },
         ],
         (
             "市场源(market_sources)",
             "kpl_broken_ratio.__raw_response__.ttag",
-        ): ["docs/field_verification/20261208/raw_market_sources.json"],
+        ): [
+            {
+                "file": "docs/field_verification/20261208/raw_market_sources.json",
+                "path": "kpl_broken_ratio.__raw_response__.ttag",
+            }
+        ],
         (
             "市场源(market_sources)",
             "kpl_sentiment.__raw_response__.ttag",
-        ): ["docs/field_verification/20261208/raw_market_sources.json"],
+        ): [
+            {
+                "file": "docs/field_verification/20261208/raw_market_sources.json",
+                "path": "kpl_sentiment.__raw_response__.ttag",
+            }
+        ],
         (
             "市场源(market_sources)",
             "kpl_up_down.__raw_response__.ttag",
-        ): ["docs/field_verification/20261208/raw_market_sources.json"],
+        ): [
+            {
+                "file": "docs/field_verification/20261208/raw_market_sources.json",
+                "path": "kpl_up_down.__raw_response__.ttag",
+            }
+        ],
+        **{
+            (
+                "开盘红(Levistock适配)",
+                f"GetPlateInfo_w38.HisLimitResumption.list[].StockList[][{slot}]",
+            ): [
+                {
+                    "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+                    "path": f"list[].StockList[][{slot}]",
+                }
+            ]
+            for slot in (2, 3, 4, 5, 7, 8, 12, 13, 14, 15, 18, 19)
+        },
     }
     unregistered_paths = {
         (row["source"], row["code"])
@@ -1735,14 +1913,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             continue
         assert row["status"] == "unverified"
         assert row["canonical"] == row["meaning"] == row["unit"] == ""
-        expected_files = expected_unregistered_paths[(row["source"], row["code"])]
-        assert row["capture_evidence"] == [
-            {
-                "file": file,
-                "path": row["code"],
-            }
-            for file in expected_files
-        ]
+        assert row["capture_evidence"] == expected_unregistered_paths[(row["source"], row["code"])]
     expected_cls_ladder_count_paths = {
         f"cls_market_emotion.limit_up_board.{tier}.count"
         for tier in ("一板", "二板", "三板", "高度板")
@@ -2477,6 +2648,13 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.continuous_rate",
         ),
+        *{
+            (
+                "开盘红(Levistock适配)",
+                f"GetPlateInfo_w38.HisLimitResumption.list[].StockList[][{slot}]",
+            )
+            for slot in (2, 3, 4, 5, 7, 8, 12, 13, 14, 15, 18, 19)
+        },
     }
     for row in unverified:
         assert row["status"] == "unverified"

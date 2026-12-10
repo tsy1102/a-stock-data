@@ -205,33 +205,37 @@ def test_kph_collision_requires_explicit_complete_pagination():
     assert complete_store["kph.industry_limit_up_count"]["vals"]
 
 
-def test_verified_kph_kpl_dictionary_paths_are_independent_anchors():
+def test_verified_kph_kpl_anchors_exclude_withdrawn_cross_provider_meanings():
     from scripts import collide
 
     context = collide.load_registry_context()
     assert context["safe_to_run"] is True
     assert {
-        ("kph", code)
-        for code in (
-            "limit_time",
-            "seal_amount",
-            "seal_money",
-            "net_inflow",
-            "turnover",
-            "turnover_rate",
-        )
+        ("kph", code) for code in ("limit_time", "turnover", "limit_tag", "limit_count", "themes")
     } <= context["anchors"]
+    assert ("kph", "reason") in context["anchors"]
+    assert {
+        ("kph", code) for code in ("seal_amount", "seal_money", "net_inflow", "turnover_rate")
+    } <= context["unverified_targets"]
+    assert (
+        not {("kph", code) for code in ("seal_amount", "seal_money", "net_inflow", "turnover_rate")}
+        & context["anchors"]
+    )
+
+    assert {("kpl", code) for code in ("amount", "amplitude", "main_buy", "main_sell")} <= context[
+        "anchors"
+    ]
     assert {
         ("kpl", code)
-        for code in (
-            "zt_time",
-            "max_seal",
-            "seal_amount",
-            "main_inflow",
-            "amount",
-            "turnover_real",
-        )
-    } <= context["anchors"]
+        for code in ("zt_time", "max_seal", "seal_amount", "main_inflow", "turnover_real")
+    } <= context["unverified_targets"]
+    assert (
+        not {
+            ("kpl", code)
+            for code in ("zt_time", "max_seal", "seal_amount", "main_inflow", "turnover_real")
+        }
+        & context["anchors"]
+    )
 
 
 def test_flatten_skips_only_ineligible_source_subtree_and_hides_metadata():

@@ -1,17 +1,17 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "source_of_truth": "field_registry.json",
     "generated_by": "manual source-identity reconciliation; see source_identity_reclassifications.json",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 146,
+      "aggregate_status_scope_unresolved": 143,
       "collector_output_container": 23,
-      "disproved": 419,
+      "disproved": 424,
       "empirical_duplicate_alias": 3,
-      "historical_meaning_withdrawn_unresolved": 1,
+      "historical_meaning_withdrawn_unresolved": 6,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
@@ -23,15 +23,16 @@
       "project_derived_capture_output": 37,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 4,
-      "registry_status_only_single_source": 244,
+      "registry_status_only_single_source": 242,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 223,
-      "runtime_path_unregistered": 4,
+      "retired_legacy_path": 228,
+      "runtime_path_unregistered": 16,
       "source_scoped_reference_status": 4,
+      "status_missing": 6,
       "unresolved": 6,
-      "unverified": 425,
-      "verified": 2124,
-      "verified_by_empirical_addendum": 485,
+      "unverified": 443,
+      "verified": 2113,
+      "verified_by_empirical_addendum": 474,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 760
@@ -1736,6 +1737,90 @@
       ]
     },
     {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
       "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]",
       "source": "开盘红(Levistock适配)",
       "sources": [
@@ -1772,6 +1857,132 @@
       "aggregation_issues": []
     },
     {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][18]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][19]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][2]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][3]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][4]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][5]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
       "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
       "source": "开盘红(Levistock适配)",
       "sources": [
@@ -1788,6 +1999,48 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][7]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "HOLDER_TOTAL_NUM",
@@ -22357,18 +22610,20 @@
         "开盘红(Levistock适配)"
       ],
       "section": "",
-      "canonical": "industry_id",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
-        "开盘红": "verified",
+        "开盘红": "unverified",
         "开盘红(Levistock适配)": "verified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "meaning_differs"
+        "canonical_incomplete",
+        "meaning_incomplete",
+        "source_statuses_differ"
       ]
     },
     {
@@ -26552,20 +26807,17 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
         "市场源(market_sources)": "verified",
-        "开盘啦(kpl_limit_up_detail)": "verified"
+        "开盘啦(kpl_limit_up_detail)": "unverified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_differs",
         "canonical_incomplete",
-        "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
+        "source_statuses_differ"
       ]
     },
     {
@@ -27088,17 +27340,15 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
         "FTShare REST": "verified",
         "Levistock历史未归属": "unverified",
-        "开盘红": "verified"
+        "开盘红": "unverified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_differs",
         "canonical_incomplete",
-        "meaning_differs",
         "meaning_incomplete",
         "source_statuses_differ",
         "unit_incomplete"
@@ -27334,16 +27584,19 @@
         "开盘啦(kpl_limit_up_detail)"
       ],
       "section": "KPH/KPL 封单映射纠错（2026-10-22，三交易日）",
-      "canonical": "max_seal",
-      "meaning": "最大封单金额；与 KPH seal_money 三个交易日逐股逐值一致",
-      "unit": "元",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "status_raw": "",
-      "status": "verified",
+      "status": "unverified",
       "source_statuses": {
-        "开盘啦(kpl_limit_up_detail)": "verified"
+        "开盘啦(kpl_limit_up_detail)": "unverified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "max_seal_amount",
@@ -27590,27 +27843,23 @@
     },
     {
       "code": "net_inflow",
-      "source": null,
+      "source": "开盘红",
       "sources": [
-        "开盘红",
-        "开盘红(Levistock适配)"
+        "开盘红"
       ],
-      "section": "",
+      "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
-        "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红": "unverified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
-        "source_statuses_differ",
-        "unit_incomplete"
+        "canonical_incomplete",
+        "meaning_incomplete"
       ]
     },
     {
@@ -28298,25 +28547,22 @@
     },
     {
       "code": "open_time",
-      "source": null,
+      "source": "开盘红",
       "sources": [
-        "开盘红",
-        "开盘红(Levistock适配)"
+        "开盘红"
       ],
-      "section": "",
+      "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
       "canonical": "",
-      "meaning": "",
+      "meaning": "开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
-        "开盘红": "unverified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红": "unverified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_differs"
+        "canonical_incomplete"
       ]
     },
     {
@@ -32447,25 +32693,23 @@
       "sources": [
         "TDX-eltdx(适配层)",
         "开盘啦(kpl_limit_up_detail)",
-        "开盘红",
-        "开盘红(Levistock适配)"
+        "开盘红"
       ],
       "section": "",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
         "TDX-eltdx(适配层)": "verified",
-        "开盘啦(kpl_limit_up_detail)": "verified",
-        "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘啦(kpl_limit_up_detail)": "unverified",
+        "开盘红": "unverified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
+        "canonical_incomplete",
+        "meaning_incomplete",
         "source_statuses_differ",
         "unit_incomplete"
       ]
@@ -32475,24 +32719,22 @@
       "source": null,
       "sources": [
         "同花顺-fuyao",
-        "开盘红",
-        "开盘红(Levistock适配)"
+        "开盘红"
       ],
       "section": "",
       "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "conflict",
+      "status": "unverified",
       "source_statuses": {
         "同花顺-fuyao": "verified",
-        "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified"
+        "开盘红": "unverified"
       },
-      "aggregation_status": "ambiguous",
+      "aggregation_status": "incomplete",
       "aggregation_issues": [
-        "canonical_differs",
-        "meaning_differs",
+        "canonical_incomplete",
+        "meaning_incomplete",
         "source_statuses_differ",
         "unit_incomplete"
       ]
@@ -37571,7 +37813,6 @@
       "sources": [
         "FTShare REST",
         "开盘红",
-        "开盘红(Levistock适配)",
         "新浪(扩展API)"
       ],
       "section": "",
@@ -37583,16 +37824,13 @@
       "source_statuses": {
         "FTShare REST": "verified",
         "开盘红": "verified",
-        "开盘红(Levistock适配)": "unverified",
         "新浪(扩展API)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
         "meaning_differs",
-        "source_statuses_differ",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -37641,7 +37879,7 @@
         "Levistock历史未归属": "unverified",
         "东财-push2ex": "verified",
         "东财-热榜(em_hot)": "verified",
-        "开盘红": "verified"
+        "开盘红": "unverified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -37699,16 +37937,19 @@
         "开盘啦(kpl_limit_up_detail)"
       ],
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
-      "canonical": "turnover_real",
-      "meaning": "实际换手率；与 KPH turnover_rate 两日逐值一致",
-      "unit": "%",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "status_raw": "",
-      "status": "verified",
+      "status": "unverified",
       "source_statuses": {
-        "开盘啦(kpl_limit_up_detail)": "verified"
+        "开盘啦(kpl_limit_up_detail)": "unverified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "type",
@@ -39692,16 +39933,19 @@
         "开盘啦(kpl_limit_up_detail)"
       ],
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
-      "canonical": "limit_time",
-      "meaning": "涨停时间；与 KPH limit_time 两日逐值一致",
-      "unit": "Unix 秒",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "status_raw": "",
-      "status": "verified",
+      "status": "unverified",
       "source_statuses": {
-        "开盘啦(kpl_limit_up_detail)": "verified"
+        "开盘啦(kpl_limit_up_detail)": "unverified"
       },
-      "aggregation_status": "consistent",
-      "aggregation_issues": []
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "ztjs",
@@ -43060,10 +43304,6 @@
     "main_indicators` 主要财务指标": [
       "TDX-0x0010/F10"
     ],
-    "main_inflow": [
-      "开盘啦(kpl_limit_up_detail)",
-      "开盘红"
-    ],
     "main_net": [
       "开盘啦(kpl_w8)"
     ],
@@ -43198,10 +43438,6 @@
     ],
     "market_wind_stocks_cls(plate_code)": [
       "TDX-0x0010/F10"
-    ],
-    "max_seal": [
-      "开盘啦(kpl_limit_up_detail)",
-      "开盘红"
     ],
     "mediaName": [
       "东财"
@@ -44025,9 +44261,7 @@
     "seal_amount": [
       "AxData",
       "TDX-eltdx",
-      "东财-push2ex",
-      "开盘啦(kpl_limit_up_detail)",
-      "开盘红"
+      "东财-push2ex"
     ],
     "seal_money": [
       "开盘红"
@@ -45017,10 +45251,6 @@
     "turnover_ratio_pct": [
       "同花顺-fuyao"
     ],
-    "turnover_real": [
-      "开盘啦(kpl_limit_up_detail)",
-      "开盘红"
-    ],
     "ulist239_change_6_intervals_pct": [
       "东财-ulist239(np/get)"
     ],
@@ -45253,9 +45483,6 @@
     ],
     "zt": [
       "开盘红"
-    ],
-    "zt_time": [
-      "开盘啦(kpl_limit_up_detail)"
     ],
     "ztp": [
       "东财"
@@ -56309,78 +56536,6 @@
     },
     {
       "from": {
-        "source": "开盘红",
-        "code": "limit_time"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "zt_time"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "docs/verify/kph_kpl_history_verify.md"
-    },
-    {
-      "from": {
-        "source": "开盘红",
-        "code": "seal_amount"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "seal_amount"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "docs/field_verification/adjudications/20261022_kph_kpl_seal_mapping_correction.md"
-    },
-    {
-      "from": {
-        "source": "开盘红",
-        "code": "seal_money"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "max_seal"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "docs/field_verification/adjudications/20261022_kph_kpl_seal_mapping_correction.md"
-    },
-    {
-      "from": {
-        "source": "开盘红",
-        "code": "net_inflow"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "main_inflow"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "docs/verify/kph_kpl_history_verify.md"
-    },
-    {
-      "from": {
-        "source": "开盘红",
-        "code": "turnover"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "amount"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "docs/verify/kph_kpl_history_verify.md"
-    },
-    {
-      "from": {
-        "source": "开盘红",
-        "code": "turnover_rate"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "turnover_real"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "docs/verify/kph_kpl_history_verify.md"
-    },
-    {
-      "from": {
         "source": "ZHB-tdxstat2",
         "code": "amount"
       },
@@ -56729,18 +56884,6 @@
     },
     {
       "from": {
-        "source": "东财-push2ex",
-        "code": "limit_fund"
-      },
-      "to": {
-        "source": "开盘啦(kpl_limit_up_detail)",
-        "code": "seal_amount"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "adjudication:adjudications/20261020_20261019_l1.json#20261020-push2ex-limit-fund-kpl-seal-amount;report:20261019/20261019_collision_report.json"
-    },
-    {
-      "from": {
         "source": "TDX(双命名源)",
         "code": "zhongguben"
       },
@@ -56846,18 +56989,6 @@
       },
       "relation": "same_number_same_meaning",
       "evidence": "adjudication:adjudications/20261106_historical_recrack_adjudications.json#historical-recrack-ulist-f3-20261106;report:20261106/historical_second_pass_reviewed/20261106_collision_report.json"
-    },
-    {
-      "from": {
-        "source": "push2ex",
-        "code": "limit_count"
-      },
-      "to": {
-        "source": "kpl",
-        "code": "raw_columns.col_15"
-      },
-      "relation": "same_number_same_meaning",
-      "evidence": "2026-11-06 E3 人工映射定案：同数据日 271/271 组精确相等；证据见 docs/field_verification/adjudications/20261106_push2ex_kpl_limit_count_mapping.json"
     },
     {
       "from": {
@@ -314779,31 +314910,35 @@
       "identity": "开盘啦(kpl_limit_up_detail)::amount",
       "path": "amount",
       "canonical": "amount",
-      "meaning": "成交额；与 KPH turnover 两日逐值一致",
+      "meaning": "开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。",
       "unit": "元",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
         "2026-12-07 KPH/KPL 成交额的通达信官方锚点复核",
-        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
+        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+        "KPL 成交额来源内释义修订（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "adjudications/20261207_kph_kpl_turnover_tdx_anchor.md",
+        "evidence_file": "research/20261211_kpl_amount_tdx_anchor_revision.md",
         "values": [
           "verified"
         ],
         "adjudication_ids": [
-          "20261207-kpl-amount-tdx-anchor"
+          "20261207-kpl-amount-tdx-anchor",
+          "20261211-kpl-amount-tdx-anchor-source-local-revision"
         ],
         "evidence_basis": "empirical_source_field_semantics",
-        "evidence_sha256": "4d295290bbbe7ad7fc785662261cf36bd41ab76d649f6cc374802a867a5c4259",
+        "evidence_sha256": "212eeba437e52dfaa7ce1c6cad8e9e33689e55657d635a963554f5823fe71ed6",
         "sample": {
-          "scope": "保留期内 raw_kpl.trade_date == raw_zhb.zhb_date 的样本；仅纳入相同证券代码且双方有数值的开盘啦(kpl_limit_up_detail)::amount 与 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元；按来源数据日和证券代码去重。",
+          "scope": "保留期内 raw_kpl.trade_date == raw_zhb.zhb_date 的样本；相同证券代码下对照开盘啦(kpl_limit_up_detail)::amount 与已验证 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元，按来源数据日和证券代码去重。",
           "comparison_count": 12,
           "matched_count": 12,
           "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
           "stock_count": 5,
           "sample_trade_dates": [
             "2026-10-16",
@@ -314905,6 +315040,62 @@
               1
             ]
           }
+        },
+        {
+          "section": "KPL 成交额来源内释义修订（2026-12-11）",
+          "canonical": "amount",
+          "meaning": "开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
+          "status": "verified",
+          "adjudication_id": "20261211-kpl-amount-tdx-anchor-source-local-revision",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261211_kpl_amount_tdx_anchor_revision.md",
+          "evidence_sha256": "212eeba437e52dfaa7ce1c6cad8e9e33689e55657d635a963554f5823fe71ed6",
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "成交额；与 KPH turnover 两日逐值一致",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "保留期内 raw_kpl.trade_date == raw_zhb.zhb_date 的样本；相同证券代码下对照开盘啦(kpl_limit_up_detail)::amount 与已验证 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元，按来源数据日和证券代码去重。",
+            "comparison_count": 12,
+            "matched_count": 12,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 5,
+            "sample_trade_dates": [
+              "2026-10-16",
+              "2026-10-23",
+              "2026-10-30",
+              "2026-11-17",
+              "2026-11-19",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-11-30"
+            ],
+            "overlap_counts": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -314946,6 +315137,70 @@
             "comparison_count": 12,
             "matched_count": 12,
             "counterexample_count": 0,
+            "stock_count": 5,
+            "sample_trade_dates": [
+              "2026-10-16",
+              "2026-10-23",
+              "2026-10-30",
+              "2026-11-17",
+              "2026-11-19",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-11-30"
+            ],
+            "overlap_counts": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "20261211-kpl-amount-tdx-anchor-source-local-revision",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_amount_tdx_anchor_revision.json",
+          "evidence_file": "research/20261211_kpl_amount_tdx_anchor_revision.md",
+          "evidence_sha256": "212eeba437e52dfaa7ce1c6cad8e9e33689e55657d635a963554f5823fe71ed6",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "amount",
+            "meaning": "成交额；与 KPH turnover 两日逐值一致",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "成交额；与 KPH turnover 两日逐值一致",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "KPL 自身 amount 路径的释义由保留期 12 组同证券、同来源数据日样本与已验证 TDX Amount 官方定义锚支持；去掉此前对不同来源 KPH turnover 数值相等的描述。TDX 单位换算后的最大差 119 元、最大相对差 0.00000678%，保留差异，不把它解释成舍入。该决定不表示 KPL 与 TDX 同源或可替代。",
+          "sample": {
+            "scope": "保留期内 raw_kpl.trade_date == raw_zhb.zhb_date 的样本；相同证券代码下对照开盘啦(kpl_limit_up_detail)::amount 与已验证 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元，按来源数据日和证券代码去重。",
+            "comparison_count": 12,
+            "matched_count": 12,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
             "stock_count": 5,
             "sample_trade_dates": [
               "2026-10-16",
@@ -315242,42 +315497,26 @@
       "code": "main_inflow",
       "identity": "开盘啦(kpl_limit_up_detail)::main_inflow",
       "path": "main_inflow",
-      "canonical": "main_inflow",
-      "meaning": "主力净流入；与 KPH net_inflow 两日逐值一致",
-      "unit": "元",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
         "20261023/20261023_collision_report.json",
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "historical_meaning_withdrawn_unresolved",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/verify/kph_kpl_history_verify.md",
-        "sample_trade_dates": [
-          "2026-09-29",
-          "2026-09-30"
-        ],
-        "overlap_counts": [
-          45,
-          40
-        ],
-        "adjudication_ids": [
-          "20261023-kpl-col08-net-inflow-link"
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "20261023/20261023_collision_report.json",
-          "canonical": "main_inflow",
-          "meaning": "主力净流入；与 KPH net_inflow 两日逐值一致",
-          "unit": "元",
-          "status_raw": "人工复核 2026-10-23：20261023-kpl-col08-net-inflow-link",
-          "status": "verified",
-          "adjudication_id": "20261023-kpl-col08-net-inflow-link"
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -315322,6 +315561,27 @@
             "source": "开盘红",
             "code": "net_inflow"
           }
+        },
+        {
+          "id": "20261211-kpl-withdraw-main_inflow",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.json",
+          "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
+          "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
+          "evidence_basis": "methodological_review",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "main_inflow",
+            "meaning": "主力净流入；与 KPH net_inflow 两日逐值一致",
+            "unit": "元"
+          },
+          "restored_status": "unverified",
+          "restored_status_resolution": "historical_meaning_withdrawn_unresolved",
+          "rationale": "The former meaning relied on numerical equality to the distinct KPH provider; equality is not a KPL semantic definition."
         }
       ]
     },
@@ -315462,44 +315722,26 @@
       "code": "max_seal",
       "identity": "开盘啦(kpl_limit_up_detail)::max_seal",
       "path": "max_seal",
-      "canonical": "max_seal",
-      "meaning": "最大封单金额；与 KPH seal_money 三个交易日逐股逐值一致",
-      "unit": "元",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH/KPL 封单映射纠错（2026-10-22，三交易日）",
       "sections": [
         "20261023/20261023_collision_report.json",
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "historical_meaning_withdrawn_unresolved",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261022_kph_kpl_seal_mapping_correction.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45
-        ],
-        "adjudication_ids": [
-          "20261023-kpl-col07-seal-money-link"
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "20261023/20261023_collision_report.json",
-          "canonical": "max_seal",
-          "meaning": "最大封单金额；与 KPH seal_money 三个交易日逐股逐值一致",
-          "unit": "元",
-          "status_raw": "人工复核 2026-10-23：20261023-kpl-col07-seal-money-link",
-          "status": "verified",
-          "adjudication_id": "20261023-kpl-col07-seal-money-link"
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -315544,6 +315786,27 @@
             "source": "开盘红",
             "code": "seal_money"
           }
+        },
+        {
+          "id": "20261211-kpl-withdraw-max_seal",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.json",
+          "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
+          "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
+          "evidence_basis": "methodological_review",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "max_seal",
+            "meaning": "最大封单金额；与 KPH seal_money 三个交易日逐股逐值一致",
+            "unit": "元"
+          },
+          "restored_status": "unverified",
+          "restored_status_resolution": "historical_meaning_withdrawn_unresolved",
+          "rationale": "The former meaning relied on numerical equality to the distinct KPH provider; equality is not a KPL semantic definition."
         }
       ]
     },
@@ -317511,73 +317774,75 @@
       "code": "seal_amount",
       "identity": "开盘啦(kpl_limit_up_detail)::seal_amount",
       "path": "seal_amount",
-      "canonical": "seal_amount",
-      "meaning": "封单量；与 KPH seal_amount 三个交易日逐股逐值一致，计量单位未确认",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
       "section": "KPH/KPL 封单映射纠错（2026-10-22，三交易日）",
       "sections": [
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "historical_meaning_withdrawn_unresolved",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261022_kph_kpl_seal_mapping_correction.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
       "reference_evidence": [],
-      "attribute_conflicts": {}
+      "attribute_conflicts": {},
+      "adjudications": [
+        {
+          "id": "20261211-kpl-withdraw-seal_amount",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.json",
+          "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
+          "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
+          "evidence_basis": "methodological_review",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "seal_amount",
+            "meaning": "封单量；与 KPH seal_amount 三个交易日逐股逐值一致，计量单位未确认",
+            "unit": ""
+          },
+          "restored_status": "unverified",
+          "restored_status_resolution": "historical_meaning_withdrawn_unresolved",
+          "rationale": "The former meaning relied on numerical equality to the distinct KPH provider; equality is not a KPL semantic definition."
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl_limit_up_detail)",
       "code": "turnover_real",
       "identity": "开盘啦(kpl_limit_up_detail)::turnover_real",
       "path": "turnover_real",
-      "canonical": "turnover_real",
-      "meaning": "实际换手率；与 KPH turnover_rate 两日逐值一致",
-      "unit": "%",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
         "20261023/20261023_collision_report.json",
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "historical_meaning_withdrawn_unresolved",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/verify/kph_kpl_history_verify.md",
-        "sample_trade_dates": [
-          "2026-09-29",
-          "2026-09-30"
-        ],
-        "overlap_counts": [
-          45,
-          40
-        ],
-        "adjudication_ids": [
-          "20261023-kpl-col14-turnover-link"
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "20261023/20261023_collision_report.json",
-          "canonical": "turnover_real",
-          "meaning": "实际换手率；与 KPH turnover_rate 两日逐值一致",
-          "unit": "%",
-          "status_raw": "人工复核 2026-10-23：20261023-kpl-col14-turnover-link",
-          "status": "verified",
-          "adjudication_id": "20261023-kpl-col14-turnover-link"
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -317622,6 +317887,27 @@
             "source": "开盘红",
             "code": "turnover_rate"
           }
+        },
+        {
+          "id": "20261211-kpl-withdraw-turnover_real",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.json",
+          "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
+          "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
+          "evidence_basis": "methodological_review",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "turnover_real",
+            "meaning": "实际换手率；与 KPH turnover_rate 两日逐值一致",
+            "unit": "%"
+          },
+          "restored_status": "unverified",
+          "restored_status_resolution": "historical_meaning_withdrawn_unresolved",
+          "rationale": "The former meaning relied on numerical equality to the distinct KPH provider; equality is not a KPL semantic definition."
         }
       ]
     },
@@ -317630,42 +317916,26 @@
       "code": "zt_time",
       "identity": "开盘啦(kpl_limit_up_detail)::zt_time",
       "path": "zt_time",
-      "canonical": "limit_time",
-      "meaning": "涨停时间；与 KPH limit_time 两日逐值一致",
-      "unit": "Unix 秒",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
         "20261023/20261023_collision_report.json",
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "historical_meaning_withdrawn_unresolved",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/verify/kph_kpl_history_verify.md",
-        "sample_trade_dates": [
-          "2026-09-29",
-          "2026-09-30"
-        ],
-        "overlap_counts": [
-          45,
-          40
-        ],
-        "adjudication_ids": [
-          "20261023-kpl-col04-limit-time-link"
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
-      "reference_evidence": [
-        {
-          "section": "20261023/20261023_collision_report.json",
-          "canonical": "limit_time",
-          "meaning": "涨停时间；与 KPH limit_time 两日逐值一致",
-          "unit": "Unix 秒",
-          "status_raw": "人工复核 2026-10-23：20261023-kpl-col04-limit-time-link",
-          "status": "verified",
-          "adjudication_id": "20261023-kpl-col04-limit-time-link"
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -317710,6 +317980,27 @@
             "source": "开盘红",
             "code": "limit_time"
           }
+        },
+        {
+          "id": "20261211-kpl-withdraw-zt_time",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.json",
+          "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
+          "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
+          "evidence_basis": "methodological_review",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "limit_time",
+            "meaning": "涨停时间；与 KPH limit_time 两日逐值一致",
+            "unit": "Unix 秒"
+          },
+          "restored_status": "unverified",
+          "restored_status_resolution": "historical_meaning_withdrawn_unresolved",
+          "rationale": "The former meaning relied on numerical equality to the distinct KPH provider; equality is not a KPL semantic definition."
         }
       ]
     },
@@ -317718,81 +318009,26 @@
       "code": "industry_id",
       "identity": "开盘红::industry_id",
       "path": "industry_id",
-      "canonical": "industry_id",
-      "meaning": "行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
-      "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
-        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）"
+        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+        "KPH 本地字段释义复核（2026-12-11）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "status_missing",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261106_historical_second_pass.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03",
-          "2026-11-04"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41,
-          50
-        ],
-        "comparison_count": 420,
-        "exact_matches": 417,
-        "mismatch_count": 3,
-        "mismatches": [
-          {
-            "code": "920690",
-            "date": "2026-10-16",
-            "kpl_col_19": "801829",
-            "kph_industry_id": "801199"
-          },
-          {
-            "code": "603110",
-            "date": "2026-11-02",
-            "kpl_col_19": "801660",
-            "kph_industry_id": "803023"
-          },
-          {
-            "code": "603466",
-            "date": "2026-11-02",
-            "kpl_col_19": "801159",
-            "kph_industry_id": "803029"
-          }
-        ],
-        "report_sha256": "e3fd803b1d7129b716a24bbe6a48b2324e852587408e0507d5220cb6d9151af5",
-        "relation_conclusion": "rejected_non_equivalent; retain source codes separately"
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
       },
-      "reference_evidence": [
-        {
-          "section": "2026-11-06 KPL/KPH 行业分类代码二次对照",
-          "canonical": "industry_id",
-          "meaning": "行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码",
-          "unit": "",
-          "status": "verified",
-          "status_raw": "E3：9 个来源日期、420 组来源日期对齐样本；确认行业 ID 语义并明确与 KPL 不保证逐值等价",
-          "adjudication_id": "20261106-kph-industry-id-non-equivalence-recheck",
-          "evidence_basis": "empirical_source_field_semantics_with_non_equivalence_guard",
-          "evidence_file": "docs/field_verification/adjudications/20261106_historical_second_pass.md",
-          "evidence_level": "E3",
-          "report_sha256": "e3fd803b1d7129b716a24bbe6a48b2324e852587408e0507d5220cb6d9151af5"
-        }
-      ],
+      "reference_evidence": [],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -317816,8 +318052,80 @@
             "previous_meaning": "行业分类 ID；与 KPL sector_code 367/370 逐值一致；3 组分类代码差异保留来源原值",
             "updated_meaning": "行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码"
           }
+        },
+        {
+          "id": "20261211-kph-withdraw-industry-id-cross-provider-only",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "status_missing",
+          "rationale": "The prior E3 evidence used KPL code equality only; it rejects field equivalence but does not define the KPH industry_id path."
         }
-      ]
+      ],
+      "superseded_status_evidence": {
+        "source": "开盘红",
+        "code": "industry_id",
+        "identity": "开盘红::industry_id",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "industry_id",
+        "meaning": "行业分类 ID；作为开盘红 KPH HisDaBanList 自身记录的分类键。分类体系和层级未确认，不表示与其他来源代码等价。",
+        "unit": "",
+        "status_evidence": {
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261120_kph_levistock_industry_id_alias.md",
+          "comparison_count": 420,
+          "exact_matches": 417,
+          "mismatch_count": 3,
+          "mismatches": [
+            {
+              "code": "920690",
+              "date": "2026-10-16",
+              "kpl_col_19": "801829",
+              "kph_industry_id": "801199"
+            },
+            {
+              "code": "603110",
+              "date": "2026-11-02",
+              "kpl_col_19": "801660",
+              "kph_industry_id": "803023"
+            },
+            {
+              "code": "603466",
+              "date": "2026-11-02",
+              "kpl_col_19": "801159",
+              "kph_industry_id": "803029"
+            }
+          ],
+          "report_sha256": "e3fd803b1d7129b716a24bbe6a48b2324e852587408e0507d5220cb6d9151af5",
+          "relation_conclusion": "rejected_non_equivalent; retain source codes separately",
+          "evidence_sha256": "bc6feb77db7c34935bdfed75c6dca2d055e6992005dc998bfe04c95b15aa3cc8",
+          "evidence_basis": "empirical_source_field_semantics",
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "KPH 本地字段释义复核（2026-12-11）",
+            "canonical": "industry_id",
+            "meaning": "行业分类 ID；作为开盘红 KPH HisDaBanList 自身记录的分类键。分类体系和层级未确认，不表示与其他来源代码等价。",
+            "unit": "",
+            "status": "verified",
+            "status_raw": "source-local evidence; cross-provider equality excluded",
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "evidence_file": "docs/field_verification/adjudications/20261120_kph_levistock_industry_id_alias.md",
+            "evidence_sha256": "bc6feb77db7c34935bdfed75c6dca2d055e6992005dc998bfe04c95b15aa3cc8"
+          }
+        ]
+      }
     },
     {
       "source": "开盘红",
@@ -317969,69 +318277,53 @@
       "identity": "开盘红::limit_count",
       "path": "limit_count",
       "canonical": "limit_count",
-      "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+      "meaning": "开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。",
       "unit": "板",
-      "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
         "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
-        "KPH HisDaBanList limit_tag / limit_count 同源样本补充（2026-11-24）"
+        "KPH HisDaBanList limit_tag / limit_count 同源样本补充（2026-11-24）",
+        "KPH 本地字段释义复核（2026-12-11）",
+        "KPH 来源内释义修订（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "research/20261124_kph_his_daban_list_tag_count_audit.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
-        ],
+        "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
         "values": [
           "verified"
         ],
         "adjudication_ids": [
-          "20261124-kph-his-daban-limit_count-followup"
+          "20261124-kph-his-daban-limit_count-followup",
+          "20261211-kph-limit-count-source-local-revision"
         ],
         "evidence_basis": "empirical_source_field_semantics",
-        "evidence_sha256": "c3566377090ca1625c0a717008ed7709444aac8da42a22a1e2d6a9d21b9efa4e",
+        "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
         "sample": {
-          "scope": "项目开盘红 KPH HisHomeDingPan/HisDaBanList 路径；保留样本 21 个非空请求批次、885 条观测，按来源 trade_date 与逐行 __identity__.trade_date 确认日期，去重后比较 723 个唯一来源日-证券记录。",
+          "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
           "comparison_count": 723,
           "matched_count": 723,
           "counterexample_count": 0,
           "official_report_count": 0,
           "excluded_count": 162,
-          "stock_count": 551
+          "stock_count": 551,
+          "observation_count": 885
         }
       },
       "reference_evidence": [
         {
-          "section": "KPH HisDaBanList limit_tag / limit_count 同源样本补充（2026-11-24）",
+          "section": "KPH 来源内释义修订（2026-12-11）",
           "canonical": "limit_count",
-          "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+          "meaning": "开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。",
           "unit": "板",
-          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-24",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
           "status": "verified",
-          "adjudication_id": "20261124-kph-his-daban-limit_count-followup",
+          "adjudication_id": "20261211-kph-limit-count-source-local-revision",
           "evidence_basis": "empirical_source_field_semantics",
           "evidence_level": "E3",
-          "evidence_file": "research/20261124_kph_his_daban_list_tag_count_audit.md",
-          "evidence_sha256": "c3566377090ca1625c0a717008ed7709444aac8da42a22a1e2d6a9d21b9efa4e",
+          "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+          "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
           "metadata_change": {
             "before": {
               "canonical": "limit_count",
@@ -318040,18 +318332,19 @@
             },
             "after": {
               "canonical": "limit_count",
-              "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+              "meaning": "开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。",
               "unit": "板"
             }
           },
           "sample": {
-            "scope": "项目开盘红 KPH HisHomeDingPan/HisDaBanList 路径；保留样本 21 个非空请求批次、885 条观测，按来源 trade_date 与逐行 __identity__.trade_date 确认日期，去重后比较 723 个唯一来源日-证券记录。",
+            "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
             "comparison_count": 723,
             "matched_count": 723,
             "counterexample_count": 0,
             "official_report_count": 0,
             "excluded_count": 162,
-            "stock_count": 551
+            "stock_count": 551,
+            "observation_count": 885
           }
         }
       ],
@@ -318098,6 +318391,49 @@
             "excluded_count": 162,
             "stock_count": 551
           }
+        },
+        {
+          "id": "20261211-kph-limit-count-source-local-revision",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_source_local_semantics_revision.json",
+          "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+          "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "limit_count",
+            "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+            "unit": "板"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_count",
+              "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+              "unit": "板"
+            },
+            "after": {
+              "canonical": "limit_count",
+              "meaning": "开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。",
+              "unit": "板"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确 KPH 解析路径将 HisDaBanList row[9]/row[10] 映射到该字段。保留期内全部 723 个唯一来源日-证券样本的标签与计数关系吻合，0 反例；定义仅覆盖直接观察到的文本和计数规则，不涉及 N 天窗口算法。删除历史释义中的 KPL 数值依据，不建立 KPH-KPL 映射。",
+          "sample": {
+            "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
+            "comparison_count": 723,
+            "matched_count": 723,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 162,
+            "stock_count": 551,
+            "observation_count": 885
+          }
         }
       ]
     },
@@ -318107,69 +318443,53 @@
       "identity": "开盘红::limit_tag",
       "path": "limit_tag",
       "canonical": "limit_tag",
-      "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。",
       "unit": "",
-      "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
         "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
-        "KPH HisDaBanList limit_tag / limit_count 同源样本补充（2026-11-24）"
+        "KPH HisDaBanList limit_tag / limit_count 同源样本补充（2026-11-24）",
+        "KPH 本地字段释义复核（2026-12-11）",
+        "KPH 来源内释义修订（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "research/20261124_kph_his_daban_list_tag_count_audit.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
-        ],
+        "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
         "values": [
           "verified"
         ],
         "adjudication_ids": [
-          "20261124-kph-his-daban-limit_tag-followup"
+          "20261124-kph-his-daban-limit_tag-followup",
+          "20261211-kph-limit-tag-source-local-revision"
         ],
         "evidence_basis": "empirical_source_field_semantics",
-        "evidence_sha256": "c3566377090ca1625c0a717008ed7709444aac8da42a22a1e2d6a9d21b9efa4e",
+        "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
         "sample": {
-          "scope": "项目开盘红 KPH HisHomeDingPan/HisDaBanList 路径；保留样本 21 个非空请求批次、885 条观测，按来源 trade_date 与逐行 __identity__.trade_date 确认日期，去重后比较 723 个唯一来源日-证券记录。",
+          "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
           "comparison_count": 723,
           "matched_count": 723,
           "counterexample_count": 0,
           "official_report_count": 0,
           "excluded_count": 162,
-          "stock_count": 551
+          "stock_count": 551,
+          "observation_count": 885
         }
       },
       "reference_evidence": [
         {
-          "section": "KPH HisDaBanList limit_tag / limit_count 同源样本补充（2026-11-24）",
+          "section": "KPH 来源内释义修订（2026-12-11）",
           "canonical": "limit_tag",
-          "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+          "meaning": "开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。",
           "unit": "",
-          "status_raw": "E3 empirical source-field semantic adjudication 2026-11-24",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
           "status": "verified",
-          "adjudication_id": "20261124-kph-his-daban-limit_tag-followup",
+          "adjudication_id": "20261211-kph-limit-tag-source-local-revision",
           "evidence_basis": "empirical_source_field_semantics",
           "evidence_level": "E3",
-          "evidence_file": "research/20261124_kph_his_daban_list_tag_count_audit.md",
-          "evidence_sha256": "c3566377090ca1625c0a717008ed7709444aac8da42a22a1e2d6a9d21b9efa4e",
+          "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+          "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
           "metadata_change": {
             "before": {
               "canonical": "limit_tag",
@@ -318178,18 +318498,19 @@
             },
             "after": {
               "canonical": "limit_tag",
-              "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+              "meaning": "开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。",
               "unit": ""
             }
           },
           "sample": {
-            "scope": "项目开盘红 KPH HisHomeDingPan/HisDaBanList 路径；保留样本 21 个非空请求批次、885 条观测，按来源 trade_date 与逐行 __identity__.trade_date 确认日期，去重后比较 723 个唯一来源日-证券记录。",
+            "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
             "comparison_count": 723,
             "matched_count": 723,
             "counterexample_count": 0,
             "official_report_count": 0,
             "excluded_count": 162,
-            "stock_count": 551
+            "stock_count": 551,
+            "observation_count": 885
           }
         }
       ],
@@ -318236,6 +318557,49 @@
             "excluded_count": 162,
             "stock_count": 551
           }
+        },
+        {
+          "id": "20261211-kph-limit-tag-source-local-revision",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_source_local_semantics_revision.json",
+          "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+          "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "limit_tag",
+            "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "limit_tag",
+              "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_tag",
+              "meaning": "开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "精确 KPH 解析路径将 HisDaBanList row[9]/row[10] 映射到该字段。保留期内全部 723 个唯一来源日-证券样本的标签与计数关系吻合，0 反例；定义仅覆盖直接观察到的文本和计数规则，不涉及 N 天窗口算法。删除历史释义中的 KPL 数值依据，不建立 KPH-KPL 映射。",
+          "sample": {
+            "scope": "KPH HisHomeDingPan/HisDaBanList 保留期内 21 个非空批次；885 条原始观测按来源数据日和证券代码去重为 723 条唯一记录，覆盖 551 只证券与 17 个数据日；逐条解析 tag 计数并与 count 比较。",
+            "comparison_count": 723,
+            "matched_count": 723,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 162,
+            "stock_count": 551,
+            "observation_count": 885
+          }
         }
       ]
     },
@@ -318245,39 +318609,38 @@
       "identity": "开盘红::limit_time",
       "path": "limit_time",
       "canonical": "limit_time",
-      "meaning": "涨停时间；与 KPL zt_time 370 组、8 个交易日逐值一致",
+      "meaning": "开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。",
       "unit": "Unix 秒",
-      "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
-        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
+        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+        "KPH 本地字段释义复核（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "evidence_file": "docs/field_verification/adjudications/20261119_kph_get_zttt_limit_time_empirical.md",
+        "evidence_sha256": "cff59cb51fcad79347c314babdde0f32d17534e3b4793bc4a4bc6692df306a8c",
+        "evidence_basis": "empirical_source_field_semantics",
+        "values": [
+          "verified"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "KPH 本地字段释义复核（2026-12-11）",
+          "canonical": "limit_time",
+          "meaning": "开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。",
+          "unit": "Unix 秒",
+          "status": "verified",
+          "status_raw": "source-local evidence; cross-provider equality excluded",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261119_kph_get_zttt_limit_time_empirical.md",
+          "evidence_sha256": "cff59cb51fcad79347c314babdde0f32d17534e3b4793bc4a4bc6692df306a8c"
+        }
+      ],
       "attribute_conflicts": {}
     },
     {
@@ -318285,82 +318648,154 @@
       "code": "market_cap",
       "identity": "开盘红::market_cap",
       "path": "market_cap",
-      "canonical": "float_market_value",
-      "meaning": "流通市值；与 KPL 实际流通字段 369/370 逐值一致；1 组相差约 0.8025%，不按舍入等价处理",
-      "unit": "元",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
       "sections": [
         "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "status_missing",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
       "reference_evidence": [],
-      "attribute_conflicts": {}
+      "attribute_conflicts": {},
+      "superseded_status_evidence": {
+        "source": "开盘红",
+        "code": "market_cap",
+        "identity": "开盘红::market_cap",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "float_market_value",
+        "meaning": "流通市值；与 KPL 实际流通字段 369/370 逐值一致；1 组相差约 0.8025%，不按舍入等价处理",
+        "unit": "元",
+        "status_evidence": {
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+          "sample_trade_dates": [
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-21",
+            "2026-10-23",
+            "2026-10-28",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03"
+          ],
+          "overlap_counts": [
+            50,
+            40,
+            45,
+            50,
+            50,
+            44,
+            50,
+            41
+          ]
+        },
+        "reference_evidence": []
+      },
+      "adjudications": [
+        {
+          "id": "20261211-kph-withdraw-market_cap",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "status_missing",
+          "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        }
+      ]
     },
     {
       "source": "开盘红",
       "code": "net_inflow",
       "identity": "开盘红::net_inflow",
       "path": "net_inflow",
-      "canonical": "main_inflow",
-      "meaning": "主力净流入；与 KPL main_inflow 370 组、8 个交易日逐值一致",
-      "unit": "元",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "status_missing",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
       "reference_evidence": [],
-      "attribute_conflicts": {}
+      "attribute_conflicts": {},
+      "superseded_status_evidence": {
+        "source": "开盘红",
+        "code": "net_inflow",
+        "identity": "开盘红::net_inflow",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "main_inflow",
+        "meaning": "主力净流入；与 KPL main_inflow 370 组、8 个交易日逐值一致",
+        "unit": "元",
+        "status_evidence": {
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+          "sample_trade_dates": [
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-21",
+            "2026-10-23",
+            "2026-10-28",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03"
+          ],
+          "overlap_counts": [
+            50,
+            40,
+            45,
+            50,
+            50,
+            44,
+            50,
+            41
+          ]
+        },
+        "reference_evidence": []
+      },
+      "adjudications": [
+        {
+          "id": "20261211-kph-withdraw-net_inflow",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "status_missing",
+          "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        }
+      ]
     },
     {
       "source": "开盘红",
@@ -318417,39 +318852,38 @@
       "identity": "开盘红::reason",
       "path": "reason",
       "canonical": "limit_up_reason",
-      "meaning": "涨停原因；与 KPL reason 367/370 逐字一致，3 组文本差异保留来源原值",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。",
       "unit": "",
-      "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
-        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）"
+        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+        "KPH 本地字段释义复核（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "evidence_file": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
+        "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+        "evidence_basis": "empirical_source_field_semantics",
+        "values": [
+          "verified"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "KPH 本地字段释义复核（2026-12-11）",
+          "canonical": "limit_up_reason",
+          "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。",
+          "unit": "",
+          "status": "verified",
+          "status_raw": "source-local evidence; cross-provider equality excluded",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+        }
+      ],
       "attribute_conflicts": {}
     },
     {
@@ -318457,82 +318891,154 @@
       "code": "seal_amount",
       "identity": "开盘红::seal_amount",
       "path": "seal_amount",
-      "canonical": "seal_amount",
-      "meaning": "封单量；与 KPL seal_amount 370 组、8 个交易日逐值一致，计量单位未确认",
+      "canonical": "",
+      "meaning": "",
       "unit": "",
       "section": "KPH/KPL 封单映射纠错（2026-10-22，三交易日）",
       "sections": [
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "status_missing",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
       "reference_evidence": [],
-      "attribute_conflicts": {}
+      "attribute_conflicts": {},
+      "superseded_status_evidence": {
+        "source": "开盘红",
+        "code": "seal_amount",
+        "identity": "开盘红::seal_amount",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "seal_amount",
+        "meaning": "封单量；与 KPL seal_amount 370 组、8 个交易日逐值一致，计量单位未确认",
+        "unit": "",
+        "status_evidence": {
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+          "sample_trade_dates": [
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-21",
+            "2026-10-23",
+            "2026-10-28",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03"
+          ],
+          "overlap_counts": [
+            50,
+            40,
+            45,
+            50,
+            50,
+            44,
+            50,
+            41
+          ]
+        },
+        "reference_evidence": []
+      },
+      "adjudications": [
+        {
+          "id": "20261211-kph-withdraw-seal_amount",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "status_missing",
+          "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        }
+      ]
     },
     {
       "source": "开盘红",
       "code": "seal_money",
       "identity": "开盘红::seal_money",
       "path": "seal_money",
-      "canonical": "max_seal",
-      "meaning": "封单金额；与 KPL max_seal 370 组、8 个交易日逐值一致",
-      "unit": "元",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH/KPL 封单映射纠错（2026-10-22，三交易日）",
       "sections": [
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "status_missing",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
       "reference_evidence": [],
-      "attribute_conflicts": {}
+      "attribute_conflicts": {},
+      "superseded_status_evidence": {
+        "source": "开盘红",
+        "code": "seal_money",
+        "identity": "开盘红::seal_money",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "max_seal",
+        "meaning": "封单金额；与 KPL max_seal 370 组、8 个交易日逐值一致",
+        "unit": "元",
+        "status_evidence": {
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+          "sample_trade_dates": [
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-21",
+            "2026-10-23",
+            "2026-10-28",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03"
+          ],
+          "overlap_counts": [
+            50,
+            40,
+            45,
+            50,
+            50,
+            44,
+            50,
+            41
+          ]
+        },
+        "reference_evidence": []
+      },
+      "adjudications": [
+        {
+          "id": "20261211-kph-withdraw-seal_money",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "status_missing",
+          "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        }
+      ]
     },
     {
       "source": "开盘红",
@@ -318540,39 +319046,38 @@
       "identity": "开盘红::themes",
       "path": "themes",
       "canonical": "themes",
-      "meaning": "题材标签列表；与 KPL sector 完整列表 360/370 一致、至少一项重合 369/370；保留来源标签口径差异",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。",
       "unit": "",
-      "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
-        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）"
+        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+        "KPH 本地字段释义复核（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "evidence_file": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
+        "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+        "evidence_basis": "empirical_source_field_semantics",
+        "values": [
+          "verified"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "KPH 本地字段释义复核（2026-12-11）",
+          "canonical": "themes",
+          "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。",
+          "unit": "",
+          "status": "verified",
+          "status_raw": "source-local evidence; cross-provider equality excluded",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+        }
+      ],
       "attribute_conflicts": {}
     },
     {
@@ -318581,31 +319086,36 @@
       "identity": "开盘红::turnover",
       "path": "turnover",
       "canonical": "amount",
-      "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
       "unit": "元",
-      "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+      "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
         "2026-12-07 KPH/KPL 成交额的通达信官方锚点复核",
-        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
+        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+        "KPH 本地字段释义复核（2026-12-11）",
+        "KPH 来源内释义修订（2026-12-11）"
       ],
       "status": "verified",
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "adjudications/20261207_kph_kpl_turnover_tdx_anchor.md",
+        "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
         "values": [
           "verified"
         ],
         "adjudication_ids": [
-          "20261207-kph-turnover-tdx-anchor"
+          "20261207-kph-turnover-tdx-anchor",
+          "20261211-kph-turnover-source-local-revision"
         ],
         "evidence_basis": "empirical_source_field_semantics",
-        "evidence_sha256": "4d295290bbbe7ad7fc785662261cf36bd41ab76d649f6cc374802a867a5c4259",
+        "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
         "sample": {
-          "scope": "保留期内 raw_kph.trade_date == raw_zhb.zhb_date 的样本；仅纳入相同证券代码且双方有数值的开盘红::turnover 与 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元；按来源数据日和证券代码去重。",
+          "scope": "保留期 KPH::turnover 与来源日期相同的 ZHB-tdxstat2::stat2.amount 官方定义锚，按证券和来源日去重；TDX 万元值乘 10000 换算为元。只纳入 KPH 记录，不纳入同一审计中的 KPL 对照。",
           "comparison_count": 7,
           "matched_count": 7,
           "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
           "stock_count": 4,
           "sample_trade_dates": [
             "2026-10-27",
@@ -318643,17 +319153,17 @@
       },
       "reference_evidence": [
         {
-          "section": "2026-12-07 KPH/KPL 成交额的通达信官方锚点复核",
+          "section": "KPH 来源内释义修订（2026-12-11）",
           "canonical": "amount",
-          "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+          "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
           "unit": "元",
-          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-07",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
           "status": "verified",
-          "adjudication_id": "20261207-kph-turnover-tdx-anchor",
+          "adjudication_id": "20261211-kph-turnover-source-local-revision",
           "evidence_basis": "empirical_source_field_semantics",
           "evidence_level": "E3",
-          "evidence_file": "adjudications/20261207_kph_kpl_turnover_tdx_anchor.md",
-          "evidence_sha256": "4d295290bbbe7ad7fc785662261cf36bd41ab76d649f6cc374802a867a5c4259",
+          "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+          "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
           "metadata_change": {
             "before": {
               "canonical": "amount",
@@ -318662,15 +319172,17 @@
             },
             "after": {
               "canonical": "amount",
-              "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+              "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
               "unit": "元"
             }
           },
           "sample": {
-            "scope": "保留期内 raw_kph.trade_date == raw_zhb.zhb_date 的样本；仅纳入相同证券代码且双方有数值的开盘红::turnover 与 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元；按来源数据日和证券代码去重。",
+            "scope": "保留期 KPH::turnover 与来源日期相同的 ZHB-tdxstat2::stat2.amount 官方定义锚，按证券和来源日去重；TDX 万元值乘 10000 换算为元。只纳入 KPH 记录，不纳入同一审计中的 KPL 对照。",
             "comparison_count": 7,
             "matched_count": 7,
             "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
             "stock_count": 4,
             "sample_trade_dates": [
               "2026-10-27",
@@ -318748,6 +319260,64 @@
               2
             ]
           }
+        },
+        {
+          "id": "20261211-kph-turnover-source-local-revision",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_source_local_semantics_revision.json",
+          "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+          "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "amount",
+            "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "保留期 7 条 KPH 样本覆盖 6 个来源数据日和 4 只证券；分别与有官方 Amount 定义的 TDX ZHB 成交额锚对齐后，全部支持当日成交额角色及人民币元单位。最大绝对差 133 元、最大相对差 0.00000543%；保留差值，不将其归因于舍入。裁决只确认 KPH 自身路径语义，不建立 KPH-TDX 映射，也不使用 KPL 值。",
+          "sample": {
+            "scope": "保留期 KPH::turnover 与来源日期相同的 ZHB-tdxstat2::stat2.amount 官方定义锚，按证券和来源日去重；TDX 万元值乘 10000 换算为元。只纳入 KPH 记录，不纳入同一审计中的 KPL 对照。",
+            "comparison_count": 7,
+            "matched_count": 7,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 4,
+            "sample_trade_dates": [
+              "2026-10-27",
+              "2026-10-30",
+              "2026-11-02",
+              "2026-11-11",
+              "2026-11-17",
+              "2026-11-23"
+            ],
+            "overlap_counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ]
+          }
         }
       ]
     },
@@ -318756,41 +319326,77 @@
       "code": "turnover_rate",
       "identity": "开盘红::turnover_rate",
       "path": "turnover_rate",
-      "canonical": "turnover_real",
-      "meaning": "实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致",
-      "unit": "%",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "verified",
-      "status_resolution": "verified_by_empirical_addendum",
+      "status": "unverified",
+      "status_resolution": "status_missing",
       "status_evidence": {
-        "evidence_level": "E3",
-        "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-        "sample_trade_dates": [
-          "2026-10-16",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-23",
-          "2026-10-28",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-03"
-        ],
-        "overlap_counts": [
-          50,
-          40,
-          45,
-          50,
-          50,
-          44,
-          50,
-          41
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
         ]
       },
       "reference_evidence": [],
-      "attribute_conflicts": {}
+      "attribute_conflicts": {},
+      "superseded_status_evidence": {
+        "source": "开盘红",
+        "code": "turnover_rate",
+        "identity": "开盘红::turnover_rate",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "turnover_real",
+        "meaning": "实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致",
+        "unit": "%",
+        "status_evidence": {
+          "evidence_level": "E3",
+          "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+          "sample_trade_dates": [
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-21",
+            "2026-10-23",
+            "2026-10-28",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03"
+          ],
+          "overlap_counts": [
+            50,
+            40,
+            45,
+            50,
+            50,
+            44,
+            50,
+            41
+          ]
+        },
+        "reference_evidence": []
+      },
+      "adjudications": [
+        {
+          "id": "20261211-kph-withdraw-turnover_rate",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "status_missing",
+          "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",
@@ -320646,15 +321252,15 @@
       "code": "net_inflow",
       "identity": "开盘红(Levistock适配)::net_inflow",
       "path": "net_inflow",
-      "canonical": "net_inflow / market_cap",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "已退役的歧义裸路径；KPH HisLimitResumption 的 net_inflow 与 market_cap 分别位于 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12] 和 [][15]。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
         "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -320663,8 +321269,11 @@
           "开盘红(Levistock适配)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261210-kph-hlr-retire-net-inflow",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md"
       },
       "reference_evidence": [
         {
@@ -320688,6 +321297,76 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+      },
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "net_inflow",
+        "identity": "开盘红(Levistock适配)::net_inflow",
+        "path": "net_inflow",
+        "canonical": "net_inflow / market_cap",
+        "meaning": "待破解",
+        "unit": "",
+        "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "net_inflow / market_cap",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "net_inflow",
+          "sources": [
+            "开盘红(Levistock适配)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "net_inflow / market_cap",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261210-kph-hlr-retire-net-inflow",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+        "reason": "旧定义把 net_inflow/market_cap 合成一个 canonical；完整 KPH 20 槽位行将两个数值分开放在 [12] 与 [15]。",
+        "evidence_files": [
+          "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_audit_round142.csv",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_manifest.json",
+          "docs/field_verification/20261127/raw_kph.json",
+          "docs/field_verification/20261127/meta.json",
+          "stock_common/sc_datasource/_kph.py",
+          "docs/field_source_reference.md",
+          "docs/field_verification/source_lineage.json"
+        ],
+        "sample_floor": "20261015",
+        "structured_evidence": "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json"
       }
     },
     {
@@ -320744,15 +321423,15 @@
       "code": "open_time",
       "identity": "开盘红(Levistock适配)::open_time",
       "path": "open_time",
-      "canonical": "limit_time / open_time",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "已退役的歧义裸路径；不能区分 KPH HisLimitResumption 的 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6] 与 [][7]。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
         "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -320761,8 +321440,11 @@
           "开盘红(Levistock适配)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261210-kph-hlr-retire-open-time",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md"
       },
       "reference_evidence": [
         {
@@ -320786,6 +321468,76 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+      },
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "open_time",
+        "identity": "开盘红(Levistock适配)::open_time",
+        "path": "open_time",
+        "canonical": "limit_time / open_time",
+        "meaning": "待破解",
+        "unit": "",
+        "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "limit_time / open_time",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "open_time",
+          "sources": [
+            "开盘红(Levistock适配)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "limit_time / open_time",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261210-kph-hlr-retire-open-time",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+        "reason": "旧身份把两个时间候选合并；完整 KPH 20 槽位行分别记录 [6] 与 [7]，不得任选一个继承。",
+        "evidence_files": [
+          "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_audit_round142.csv",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_manifest.json",
+          "docs/field_verification/20261127/raw_kph.json",
+          "docs/field_verification/20261127/meta.json",
+          "stock_common/sc_datasource/_kph.py",
+          "docs/field_source_reference.md",
+          "docs/field_verification/source_lineage.json"
+        ],
+        "sample_floor": "20261015",
+        "structured_evidence": "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json"
       }
     },
     {
@@ -321669,15 +322421,15 @@
       "code": "seal_amount",
       "identity": "开盘红(Levistock适配)::seal_amount",
       "path": "seal_amount",
-      "canonical": "seal_amount / seal_money",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "已退役的歧义裸路径；KPH HisLimitResumption 的封单候选精确路径为 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]；其他 KPH 路线的 seal_money 不转移到该路径。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
         "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -321688,8 +322440,11 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261210-kph-hlr-retire-seal-amount",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md"
       },
       "reference_evidence": [
         {
@@ -321715,6 +322470,80 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+      },
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "seal_amount",
+        "identity": "开盘红(Levistock适配)::seal_amount",
+        "path": "seal_amount",
+        "canonical": "seal_amount / seal_money",
+        "meaning": "待破解",
+        "unit": "",
+        "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "seal_amount / seal_money",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "seal_amount",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "开盘红(Levistock适配)",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "seal_amount / seal_money",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261210-kph-hlr-retire-seal-amount",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+        "reason": "旧定义把 seal_amount/seal_money 合成一个 canonical；完整 KPH 响应中可核验的封单候选是 [8]，其他路线字段不能填补本端点槽位。",
+        "evidence_files": [
+          "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_audit_round142.csv",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_manifest.json",
+          "docs/field_verification/20261127/raw_kph.json",
+          "docs/field_verification/20261127/meta.json",
+          "stock_common/sc_datasource/_kph.py",
+          "docs/field_source_reference.md",
+          "docs/field_verification/source_lineage.json"
+        ],
+        "sample_floor": "20261015",
+        "structured_evidence": "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json"
       }
     },
     {
@@ -321722,15 +322551,15 @@
       "code": "seal_money",
       "identity": "开盘红(Levistock适配)::seal_money",
       "path": "seal_money",
-      "canonical": "seal_amount / seal_money",
-      "meaning": "待破解",
+      "canonical": "",
+      "meaning": "已退役的歧义裸路径；KPH HisLimitResumption 20 槽位行中没有独立的 seal_money 对象字段；不能把其他 KPH 路线的 seal_money 值归给该旧身份。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
         "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -321740,8 +322569,11 @@
           "开盘红(Levistock适配)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261210-kph-hlr-retire-seal-money",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md"
       },
       "reference_evidence": [
         {
@@ -321766,6 +322598,78 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+      },
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "seal_money",
+        "identity": "开盘红(Levistock适配)::seal_money",
+        "path": "seal_money",
+        "canonical": "seal_amount / seal_money",
+        "meaning": "待破解",
+        "unit": "",
+        "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "开盘红(Levistock适配)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "seal_amount / seal_money",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "seal_money",
+          "sources": [
+            "同花顺-fuyao",
+            "开盘红(Levistock适配)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "seal_amount / seal_money",
+          "meaning": "待破解",
+          "unit": "",
+          "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261210-kph-hlr-retire-seal-money",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+        "reason": "旧定义把 seal_amount/seal_money 合成一个 canonical；完整 KPH HisLimitResumption 响应行只有 20 槽位，没有独立对象键 seal_money；其他路线不得投射进本路径。",
+        "evidence_files": [
+          "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_audit_round142.csv",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_manifest.json",
+          "docs/field_verification/20261127/raw_kph.json",
+          "docs/field_verification/20261127/meta.json",
+          "stock_common/sc_datasource/_kph.py",
+          "docs/field_source_reference.md",
+          "docs/field_verification/source_lineage.json"
+        ],
+        "sample_floor": "20261015",
+        "structured_evidence": "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json"
       }
     },
     {
@@ -322952,15 +323856,15 @@
       "code": "turnover",
       "identity": "开盘红(Levistock适配)::turnover",
       "path": "turnover",
-      "canonical": "turnover / turnover_rate",
-      "meaning": "成交额 / 换手率%",
+      "canonical": "",
+      "meaning": "已退役的歧义裸路径；KPH HisLimitResumption 的 turnover 与 turnover_rate 分别位于 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13] 和 [][14]。",
       "unit": "",
       "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
       "sections": [
         "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -322972,8 +323876,11 @@
           "新浪(扩展API)"
         ],
         "values": [
-          "unverified"
-        ]
+          "disproved"
+        ],
+        "adjudication_evidence_id": "20261210-kph-hlr-retire-turnover",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md"
       },
       "reference_evidence": [
         {
@@ -323000,6 +323907,82 @@
         "meaning": "成交额 / 换手率%",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+      },
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "turnover",
+        "identity": "开盘红(Levistock适配)::turnover",
+        "path": "turnover",
+        "canonical": "turnover / turnover_rate",
+        "meaning": "成交额 / 换手率%",
+        "unit": "",
+        "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl)",
+            "新浪(扩展API)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "turnover / turnover_rate",
+            "meaning": "成交额 / 换手率%",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "turnover",
+          "sources": [
+            "同花顺-fuyao",
+            "开盘红(Levistock适配)",
+            "开盘啦(kpl)",
+            "新浪(扩展API)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "turnover / turnover_rate",
+          "meaning": "成交额 / 换手率%",
+          "unit": "",
+          "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "20261210-kph-hlr-retire-turnover",
+        "decision": "disproved",
+        "decision_date": "2026-12-10",
+        "decision_note": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+        "reason": "旧定义把 turnover/turnover_rate 合成一个 canonical；完整 KPH 20 槽位行将两个数值分开放在 [13] 与 [14]。",
+        "evidence_files": [
+          "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_audit_round142.csv",
+          "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_manifest.json",
+          "docs/field_verification/20261127/raw_kph.json",
+          "docs/field_verification/20261127/meta.json",
+          "stock_common/sc_datasource/_kph.py",
+          "docs/field_source_reference.md",
+          "docs/field_verification/source_lineage.json"
+        ],
+        "sample_floor": "20261015",
+        "structured_evidence": "docs/field_verification/research/20261210_kph_hlr_route_slot_summary_round142.json"
       }
     },
     {
@@ -349573,6 +350556,1184 @@
           }
         }
       ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+        "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][12]"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261210-kph-hlr-net-inflow-slot",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kph_hlr_route_slots_round142.json",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "main_inflow",
+              "meaning": "KPH 历史涨停记录的主力净流入金额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 net_inflow 在 2026-11-26 同股同数据日 58/58 精确一致。资金统计算法未确认。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "完整 KPH 响应中 [12] 与项目 KPH 直连接口已验证 net_inflow 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义登记为主力净流入金额，单位元；不推断流量分档算法、计算窗口或统计时点，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        },
+        {
+          "id": "20261211-kph-withdraw-GetPlateInfo_w38_HisLimitResumption_list_StockList12",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "runtime_path_unregistered",
+          "rationale": "Same-provider route equality on one data date is a route clue, not a semantic definition."
+        }
+      ],
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]",
+        "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "main_inflow",
+        "meaning": "KPH 历史涨停记录的主力净流入金额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 net_inflow 在 2026-11-26 同股同数据日 58/58 精确一致。资金统计算法未确认。",
+        "unit": "元",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": [
+            "verified"
+          ],
+          "adjudication_ids": [
+            "20261210-kph-hlr-net-inflow-slot"
+          ],
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          },
+          "sample_trade_dates": [
+            "2026-11-26"
+          ],
+          "overlap_counts": [
+            58
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+            "canonical": "main_inflow",
+            "meaning": "KPH 历史涨停记录的主力净流入金额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 net_inflow 在 2026-11-26 同股同数据日 58/58 精确一致。资金统计算法未确认。",
+            "unit": "元",
+            "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+            "status": "verified",
+            "adjudication_id": "20261210-kph-hlr-net-inflow-slot",
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+            "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+            "metadata_change": {
+              "before": {
+                "canonical": "",
+                "meaning": "",
+                "unit": ""
+              },
+              "after": {
+                "canonical": "main_inflow",
+                "meaning": "KPH 历史涨停记录的主力净流入金额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 net_inflow 在 2026-11-26 同股同数据日 58/58 精确一致。资金统计算法未确认。",
+                "unit": "元"
+              }
+            },
+            "sample": {
+              "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+              "comparison_count": 58,
+              "matched_count": 58,
+              "counterexample_count": 0,
+              "official_report_count": 0,
+              "excluded_count": 10,
+              "stock_count": 58,
+              "sample_trade_dates": [
+                "2026-11-26"
+              ],
+              "overlap_counts": [
+                58
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+        "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][13]"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261210-kph-hlr-turnover-slot",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kph_hlr_route_slots_round142.json",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "KPH 历史涨停记录的成交额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover 在 2026-11-26 同股同数据日 58/58 精确一致。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "完整 KPH 响应中 [13] 与项目 KPH 直连接口已验证 turnover 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义和单位登记为成交额、元；不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        },
+        {
+          "id": "20261211-kph-withdraw-GetPlateInfo_w38_HisLimitResumption_list_StockList13",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "runtime_path_unregistered",
+          "rationale": "Same-provider route equality on one data date is a route clue, not a semantic definition."
+        }
+      ],
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]",
+        "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "amount",
+        "meaning": "KPH 历史涨停记录的成交额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover 在 2026-11-26 同股同数据日 58/58 精确一致。",
+        "unit": "元",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": [
+            "verified"
+          ],
+          "adjudication_ids": [
+            "20261210-kph-hlr-turnover-slot"
+          ],
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          },
+          "sample_trade_dates": [
+            "2026-11-26"
+          ],
+          "overlap_counts": [
+            58
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+            "canonical": "amount",
+            "meaning": "KPH 历史涨停记录的成交额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover 在 2026-11-26 同股同数据日 58/58 精确一致。",
+            "unit": "元",
+            "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+            "status": "verified",
+            "adjudication_id": "20261210-kph-hlr-turnover-slot",
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+            "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+            "metadata_change": {
+              "before": {
+                "canonical": "",
+                "meaning": "",
+                "unit": ""
+              },
+              "after": {
+                "canonical": "amount",
+                "meaning": "KPH 历史涨停记录的成交额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover 在 2026-11-26 同股同数据日 58/58 精确一致。",
+                "unit": "元"
+              }
+            },
+            "sample": {
+              "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+              "comparison_count": 58,
+              "matched_count": 58,
+              "counterexample_count": 0,
+              "official_report_count": 0,
+              "excluded_count": 10,
+              "stock_count": 58,
+              "sample_trade_dates": [
+                "2026-11-26"
+              ],
+              "overlap_counts": [
+                58
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+        "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][14]"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261210-kph-hlr-turnover-rate-slot",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kph_hlr_route_slots_round142.json",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "turnover_real",
+              "meaning": "KPH 历史涨停记录的实际换手率；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover_rate 在 2026-11-26 同股同数据日 58/58 精确一致。分母与统计时点未确认。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "完整 KPH 响应中 [14] 与项目 KPH 直连接口已验证 turnover_rate 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义和百分比单位登记；不推断流通股口径、分母更新时间或统计时点，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        },
+        {
+          "id": "20261211-kph-withdraw-GetPlateInfo_w38_HisLimitResumption_list_StockList14",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "runtime_path_unregistered",
+          "rationale": "Same-provider route equality on one data date is a route clue, not a semantic definition."
+        }
+      ],
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]",
+        "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "turnover_real",
+        "meaning": "KPH 历史涨停记录的实际换手率；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover_rate 在 2026-11-26 同股同数据日 58/58 精确一致。分母与统计时点未确认。",
+        "unit": "%",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": [
+            "verified"
+          ],
+          "adjudication_ids": [
+            "20261210-kph-hlr-turnover-rate-slot"
+          ],
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          },
+          "sample_trade_dates": [
+            "2026-11-26"
+          ],
+          "overlap_counts": [
+            58
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+            "canonical": "turnover_real",
+            "meaning": "KPH 历史涨停记录的实际换手率；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover_rate 在 2026-11-26 同股同数据日 58/58 精确一致。分母与统计时点未确认。",
+            "unit": "%",
+            "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+            "status": "verified",
+            "adjudication_id": "20261210-kph-hlr-turnover-rate-slot",
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+            "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+            "metadata_change": {
+              "before": {
+                "canonical": "",
+                "meaning": "",
+                "unit": ""
+              },
+              "after": {
+                "canonical": "turnover_real",
+                "meaning": "KPH 历史涨停记录的实际换手率；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover_rate 在 2026-11-26 同股同数据日 58/58 精确一致。分母与统计时点未确认。",
+                "unit": "%"
+              }
+            },
+            "sample": {
+              "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+              "comparison_count": 58,
+              "matched_count": 58,
+              "counterexample_count": 0,
+              "official_report_count": 0,
+              "excluded_count": 10,
+              "stock_count": 58,
+              "sample_trade_dates": [
+                "2026-11-26"
+              ],
+              "overlap_counts": [
+                58
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+        "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][15]"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261210-kph-hlr-market-cap-slot",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kph_hlr_route_slots_round142.json",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "float_market_value",
+              "meaning": "KPH 历史涨停记录的流通市值；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 market_cap 在 2026-11-26 同股同数据日 58/58 精确一致。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "完整 KPH 响应中 [15] 与项目 KPH 直连接口已验证 market_cap 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义和单位登记为流通市值、元；本结论不推断市值计算时点，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        },
+        {
+          "id": "20261211-kph-withdraw-GetPlateInfo_w38_HisLimitResumption_list_StockList15",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "runtime_path_unregistered",
+          "rationale": "Same-provider route equality on one data date is a route clue, not a semantic definition."
+        }
+      ],
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]",
+        "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "float_market_value",
+        "meaning": "KPH 历史涨停记录的流通市值；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 market_cap 在 2026-11-26 同股同数据日 58/58 精确一致。",
+        "unit": "元",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": [
+            "verified"
+          ],
+          "adjudication_ids": [
+            "20261210-kph-hlr-market-cap-slot"
+          ],
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          },
+          "sample_trade_dates": [
+            "2026-11-26"
+          ],
+          "overlap_counts": [
+            58
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+            "canonical": "float_market_value",
+            "meaning": "KPH 历史涨停记录的流通市值；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 market_cap 在 2026-11-26 同股同数据日 58/58 精确一致。",
+            "unit": "元",
+            "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+            "status": "verified",
+            "adjudication_id": "20261210-kph-hlr-market-cap-slot",
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+            "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+            "metadata_change": {
+              "before": {
+                "canonical": "",
+                "meaning": "",
+                "unit": ""
+              },
+              "after": {
+                "canonical": "float_market_value",
+                "meaning": "KPH 历史涨停记录的流通市值；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 market_cap 在 2026-11-26 同股同数据日 58/58 精确一致。",
+                "unit": "元"
+              }
+            },
+            "sample": {
+              "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+              "comparison_count": 58,
+              "matched_count": 58,
+              "counterexample_count": 0,
+              "official_report_count": 0,
+              "excluded_count": 10,
+              "stock_count": 58,
+              "sample_trade_dates": [
+                "2026-11-26"
+              ],
+              "overlap_counts": [
+                58
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][18]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][18]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][18]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][18]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][19]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][19]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][19]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][19]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][2]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][2]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][2]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][2]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][3]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][3]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][3]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][3]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][4]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][4]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][4]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][4]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][5]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][5]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][5]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][5]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][7]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][7]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][7]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][7]"
+        }
+      ]
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption route slot audit round 142",
+        "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验"
+      ],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][8]"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261210-kph-hlr-seal-amount-slot",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kph_hlr_route_slots_round142.json",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "seal_amount",
+              "meaning": "KPH 历史涨停记录的封单量；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 seal_amount 在 2026-11-26 同股同数据日 58/58 精确一致。计量单位未确认。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "完整 KPH 响应中 [8] 与项目 KPH 直连接口已验证 seal_amount 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。路径和数据日均精确；该结论只把 [8] 映射到当前 KPH 自有路线字段语义，不推断单位，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        },
+        {
+          "id": "20261211-kph-withdraw-GetPlateInfo_w38_HisLimitResumption_list_StockList8",
+          "action": "withdraw_empirical_source_semantics",
+          "status": "withdrawn",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kph_route_evidence_correction.json",
+          "evidence_file": "adjudications/20261211_kph_route_evidence_correction.md",
+          "evidence_sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186",
+          "evidence_basis": "methodological_review",
+          "restored_status": "unverified",
+          "restored_status_resolution": "runtime_path_unregistered",
+          "rationale": "Same-provider route equality on one data date is a route clue, not a semantic definition."
+        }
+      ],
+      "superseded_status_evidence": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]",
+        "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "canonical": "seal_amount",
+        "meaning": "KPH 历史涨停记录的封单量；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 seal_amount 在 2026-11-26 同股同数据日 58/58 精确一致。计量单位未确认。",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": null,
+          "registry_aggregate_sources": [],
+          "values": [
+            "verified"
+          ],
+          "adjudication_ids": [
+            "20261210-kph-hlr-seal-amount-slot"
+          ],
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+          "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+          "sample": {
+            "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          },
+          "sample_trade_dates": [
+            "2026-11-26"
+          ],
+          "overlap_counts": [
+            58
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+            "canonical": "seal_amount",
+            "meaning": "KPH 历史涨停记录的封单量；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 seal_amount 在 2026-11-26 同股同数据日 58/58 精确一致。计量单位未确认。",
+            "unit": "",
+            "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+            "status": "verified",
+            "adjudication_id": "20261210-kph-hlr-seal-amount-slot",
+            "evidence_basis": "empirical_source_field_semantics",
+            "evidence_level": "E3",
+            "evidence_file": "research/20261210_kph_hlr_route_slots_round142.md",
+            "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+            "metadata_change": {
+              "before": {
+                "canonical": "",
+                "meaning": "",
+                "unit": ""
+              },
+              "after": {
+                "canonical": "seal_amount",
+                "meaning": "KPH 历史涨停记录的封单量；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 seal_amount 在 2026-11-26 同股同数据日 58/58 精确一致。计量单位未确认。",
+                "unit": ""
+              }
+            },
+            "sample": {
+              "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+              "comparison_count": 58,
+              "matched_count": 58,
+              "counterexample_count": 0,
+              "official_report_count": 0,
+              "excluded_count": 10,
+              "stock_count": 58,
+              "sample_trade_dates": [
+                "2026-11-26"
+              ],
+              "overlap_counts": [
+                58
+              ]
+            }
+          }
+        ]
+      }
     }
   ],
   "source_field_addenda": [
@@ -351351,33 +353512,11 @@
       "source": "开盘啦(kpl_limit_up_detail)",
       "code": "amount",
       "canonical": "amount",
-      "meaning": "成交额；与 KPH turnover 两日逐值一致",
+      "meaning": "开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。",
       "unit": "元",
       "evidence_level": "E3",
-      "evidence_file": "docs/verify/kph_kpl_history_verify.md",
+      "evidence_file": "docs/field_verification/research/20261211_kpl_amount_tdx_anchor_revision.md",
       "matrix_field": "amount",
-      "matrix_source": "开盘啦(kpl_limit_up_detail)"
-    },
-    {
-      "source": "开盘啦(kpl_limit_up_detail)",
-      "code": "main_inflow",
-      "canonical": "main_inflow",
-      "meaning": "主力净流入；与 KPH net_inflow 两日逐值一致",
-      "unit": "元",
-      "evidence_level": "E3",
-      "evidence_file": "docs/verify/kph_kpl_history_verify.md",
-      "matrix_field": "main_inflow",
-      "matrix_source": "开盘啦(kpl_limit_up_detail)"
-    },
-    {
-      "source": "开盘啦(kpl_limit_up_detail)",
-      "code": "max_seal",
-      "canonical": "max_seal",
-      "meaning": "最大封单金额；与 KPH seal_money 三个交易日逐股逐值一致",
-      "unit": "元",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261022_kph_kpl_seal_mapping_correction.md",
-      "matrix_field": "max_seal",
       "matrix_source": "开盘啦(kpl_limit_up_detail)"
     },
     {
@@ -351436,57 +353575,13 @@
       "matrix_source": "开盘啦(kpl_limit_up_detail)"
     },
     {
-      "source": "开盘啦(kpl_limit_up_detail)",
-      "code": "seal_amount",
-      "canonical": "seal_amount",
-      "meaning": "封单量；与 KPH seal_amount 三个交易日逐股逐值一致，计量单位未确认",
-      "unit": "",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261022_kph_kpl_seal_mapping_correction.md",
-      "matrix_field": "seal_amount",
-      "matrix_source": "开盘啦(kpl_limit_up_detail)"
-    },
-    {
-      "source": "开盘啦(kpl_limit_up_detail)",
-      "code": "turnover_real",
-      "canonical": "turnover_real",
-      "meaning": "实际换手率；与 KPH turnover_rate 两日逐值一致",
-      "unit": "%",
-      "evidence_level": "E3",
-      "evidence_file": "docs/verify/kph_kpl_history_verify.md",
-      "matrix_field": "turnover_real",
-      "matrix_source": "开盘啦(kpl_limit_up_detail)"
-    },
-    {
-      "source": "开盘啦(kpl_limit_up_detail)",
-      "code": "zt_time",
-      "canonical": "limit_time",
-      "meaning": "涨停时间；与 KPH limit_time 两日逐值一致",
-      "unit": "Unix 秒",
-      "evidence_level": "E3",
-      "evidence_file": "docs/verify/kph_kpl_history_verify.md",
-      "matrix_field": "zt_time",
-      "matrix_source": "开盘啦(kpl_limit_up_detail)"
-    },
-    {
-      "source": "开盘红",
-      "code": "industry_id",
-      "canonical": "industry_id",
-      "meaning": "行业分类 ID；与 KPL sector_code 在来源日期对齐的 420 组对照中 417 组相同、3 组不同；分类体系或层级未确认，保留各来源原码",
-      "unit": "",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261106_historical_second_pass.md",
-      "matrix_field": "industry_id",
-      "matrix_source": "开盘红"
-    },
-    {
       "source": "开盘红",
       "code": "limit_count",
       "canonical": "limit_count",
-      "meaning": "连板数；从 KPL 原始 row[18] 的 N天M板解析 M，30 个可解析值 30/30 一致",
+      "meaning": "开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。",
       "unit": "板",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+      "evidence_file": "docs/field_verification/research/20261124_kph_his_daban_list_tag_count_audit.md",
       "matrix_field": "limit_count",
       "matrix_source": "开盘红"
     },
@@ -351494,10 +353589,10 @@
       "source": "开盘红",
       "code": "limit_tag",
       "canonical": "limit_tag",
-      "meaning": "连板标签；与 KPL 原始 row[18] 可见的 33 条非空值 33/33 一致",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。",
       "unit": "",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+      "evidence_file": "docs/field_verification/research/20261124_kph_his_daban_list_tag_count_audit.md",
       "matrix_field": "limit_tag",
       "matrix_source": "开盘红"
     },
@@ -351505,76 +353600,32 @@
       "source": "开盘红",
       "code": "limit_time",
       "canonical": "limit_time",
-      "meaning": "涨停时间；与 KPL zt_time 370 组、8 个交易日逐值一致",
+      "meaning": "开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。",
       "unit": "Unix 秒",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+      "evidence_file": "docs/field_verification/adjudications/20261119_kph_get_zttt_limit_time_empirical.md",
       "matrix_field": "limit_time",
-      "matrix_source": "开盘红"
-    },
-    {
-      "source": "开盘红",
-      "code": "market_cap",
-      "canonical": "float_market_value",
-      "meaning": "流通市值；与 KPL 实际流通字段 369/370 逐值一致；1 组相差约 0.8025%，不按舍入等价处理",
-      "unit": "元",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-      "matrix_field": "market_cap",
-      "matrix_source": "开盘红"
-    },
-    {
-      "source": "开盘红",
-      "code": "net_inflow",
-      "canonical": "main_inflow",
-      "meaning": "主力净流入；与 KPL main_inflow 370 组、8 个交易日逐值一致",
-      "unit": "元",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-      "matrix_field": "main_inflow",
       "matrix_source": "开盘红"
     },
     {
       "source": "开盘红",
       "code": "reason",
       "canonical": "limit_up_reason",
-      "meaning": "涨停原因；与 KPL reason 367/370 逐字一致，3 组文本差异保留来源原值",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。",
       "unit": "",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+      "evidence_file": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
       "matrix_field": "reason",
-      "matrix_source": "开盘红"
-    },
-    {
-      "source": "开盘红",
-      "code": "seal_amount",
-      "canonical": "seal_amount",
-      "meaning": "封单量；与 KPL seal_amount 370 组、8 个交易日逐值一致，计量单位未确认",
-      "unit": "",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-      "matrix_field": "seal_amount",
-      "matrix_source": "开盘红"
-    },
-    {
-      "source": "开盘红",
-      "code": "seal_money",
-      "canonical": "max_seal",
-      "meaning": "封单金额；与 KPL max_seal 370 组、8 个交易日逐值一致",
-      "unit": "元",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-      "matrix_field": "max_seal",
       "matrix_source": "开盘红"
     },
     {
       "source": "开盘红",
       "code": "themes",
       "canonical": "themes",
-      "meaning": "题材标签列表；与 KPL sector 完整列表 360/370 一致、至少一项重合 369/370；保留来源标签口径差异",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。",
       "unit": "",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+      "evidence_file": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
       "matrix_field": "themes",
       "matrix_source": "开盘红"
     },
@@ -351582,22 +353633,11 @@
       "source": "开盘红",
       "code": "turnover",
       "canonical": "amount",
-      "meaning": "成交额；与 KPL amount 370 组、8 个交易日逐值一致",
+      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
       "unit": "元",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
+      "evidence_file": "docs/field_verification/adjudications/20261207_kph_kpl_turnover_tdx_anchor.md",
       "matrix_field": "amount",
-      "matrix_source": "开盘红"
-    },
-    {
-      "source": "开盘红",
-      "code": "turnover_rate",
-      "canonical": "turnover_real",
-      "meaning": "实际换手率；与 KPL turnover_real 370 组、8 个交易日逐值一致",
-      "unit": "%",
-      "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-      "matrix_field": "turnover_real",
       "matrix_source": "开盘红"
     },
     {

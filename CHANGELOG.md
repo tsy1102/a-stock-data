@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.13] - 2026-12-11
+
+### 字段轮转第 142 轮复核：撤回过度定案并隔离跨提供方映射
+- 复核发现 58/58 的 KPH 同日异路吻合只能证明路线对应线索，不能证明业务释义、单位或接口可替代。`HisLimitResumption` 的 `[8]`、`[12]`–`[15]` 恢复为未验证；原始配对表和摘要保留为审计材料。
+- 撤回 8 条以数值对照建立的 KPH–KPL / 东财–KPL 活动映射；另将仅由跨来源对照支持的 5 条 KPH 裸路径释义、1 条 `industry_id` E3 定案和 5 条 KPL 字段释义恢复为未验证。5 条 KPL 路径是 `zt_time`、`max_seal`、`seal_amount`、`main_inflow`、`turnover_real`；其完整采集身份保留，当前语义和单位清空并重新进入破解目标。6 条有来源内或官方锚点支撑的 KPH 定义改为来源本地表述。详见[KPH 更正记录](docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md)和[KPL 更正记录](docs/field_verification/adjudications/20261211_kpl_cross_provider_semantics_correction.md)。
+- KPL `amount` 仍由 TDX/ZHB Amount 官方定义锚的 12 组同日样本支持；仅将当前释义收窄为 KPL `DailyLimitPerformance` 当日成交额，保留人民币元单位，不据此建立来源替代关系。KPL `zt_time` 业务释义保持未验证；单独保留 22 个归档日、1,259/1,259 行与目录目标数据日吻合的日期部分证据，明确响应 `trade_date` 是由 `zt_time` 派生、不能重复计为独立印证，并把同一行日期继承绑定到本轮更正记录哈希。为待重验路径登记重开条件，并从矩阵移除 9 条 KPH、4 条 KPL 过时语义配对；另退回一条误投影为矩阵 `zt_time` 的旧 KPL 补录。字段矩阵为 2,153 个字段 / 2,423 条配对 / 209 个多源字段。
+- 当前日常未验证路径为 323；本轮未运行采集。历史 KPH/KPL 数值相等仅作为路线研究线索，不参与跨来源碰撞或字段语义定案。
+
 ## [17.9.12] - 2026-12-10
 
 ### 字段轮转第 141 轮：暂缓 KPL W8 `speed` 路径

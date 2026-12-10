@@ -18,6 +18,8 @@
 > **2026-11-23 H股报价映射复核**：按 2026-10-15 后留存的 601288/01288 同记录样本，撤回 33 条由旧 hub 复议建立的精确 `same_number_same_meaning` 关系：27 条有 9/9 日期合格直接非空反例，另 6 条通过明确保留的 `push2_full.f250 ↔ push2.f250` 精确别名链产生同样反例。另 133 条关系没有非空可比值，本轮保留未决，不视为已证实或已证伪。`push2.f250 ↔ ulist239.f185`、`push2_full.f250 ↔ push2.f250` 及其可复核别名链保留。完整边审计见[CSV](../field_verification/research/20261123_eastmoney_hshare_mapping_edge_audit.csv)，字段证据见[裁决](../field_verification/adjudications/20261123_eastmoney_hshare_quote_semantics.md)，精确撤回清单见[JSON](../field_verification/adjudications/20261123_eastmoney_hshare_mapping_withdrawal.json)。
 > **2026-11-24 未决关系状态更正**：11 月 23 日审计中 133 条无非空可比值的关系已从活动对齐表和 registry `mappings` 移出；这是“停用待核”，不是判定不等价。原始端点、旧 relation/evidence 与逐边样本审计均保存在[更正记录](../field_verification/adjudications/20261124_eastmoney_hshare_unresolved_mappings.md)、[结构化清单](../field_verification/adjudications/20261124_eastmoney_hshare_unresolved_mappings.json)和[原边审计 CSV](../field_verification/research/20261123_eastmoney_hshare_mapping_edge_audit.csv)。未修改两端来源字段状态；已确认的 `push2.f250 ↔ ulist239.f185` 等关系保留。
 
+> **2026-12-11 跨提供方关系停用**：push2ex.limit_count 与 kpl.raw_columns.col_15 已从活动映射移除。原 271/271 数值吻合只留作历史线索，不再用于自动碰撞配对或候选抑制；本次不判定字段语义必然不同。详见[来源边界更正](../field_verification/adjudications/20261211_kph_route_evidence_correction.md)。
+>
 | 源A.字段A | 源B.字段B | 关系 | 中文语义 | 证据 |
 |---|---|---|---|---|
 | fuyao.snapshot.price_change | push2.f169 | 异号同义 | 涨跌额 | 20260918 对撞 L1·hit=1.0·5d |
@@ -502,7 +504,6 @@
 | push2ex.limit_count | zhb.full.zt_lianban | 同义 | 码级同义 | 20260924 对撞 L1等价(hub误伤复议)·hit=1.00·7d |
 | push2ex.limit_count | zhb.stat.zt_lianban | 同义 | 码级同义 | 20260924 对撞 L1等价(hub误伤复议)·hit=1.00·7d |
 | push2ex.limit_count | eltdx.limit_ladder.ladder_level | 同义 | 码级同义 | 20260924 对撞 L1等价(hub误伤复议)·hit=1.00·5d |
-| push2ex.limit_count | kpl.raw_columns.col_15 | 同义 | 码级同义 | 2026-11-06 同数据日 271/271 精确相等；`adjudications/20261106_push2ex_kpl_limit_count_mapping.json` |
 | sina[1] | fuyao.snapshot.open_price | 同义 | 码级同义 | 20260924 对撞 L1等价(hub误伤复议)·hit=1.00·10d |
 | sina[1] | fuyao.auction_final.open_price | 同义 | 码级同义 | 20260924 对撞 L1等价(hub误伤复议)·hit=1.00·10d |
 | sina[1] | push2_full.f46 | 同义 | 码级同义 | 20260924 对撞 L1等价(hub误伤复议)·hit=1.00·7d |

@@ -531,7 +531,7 @@ def test_row_timestamp_witness_requires_same_capture_folder(tmp_path):
     )
 
 
-def test_kpl_limit_time_confirms_event_date_only_for_same_capture_row():
+def test_kpl_zt_time_date_only_evidence_confirms_same_capture_row_without_semantics():
     policy = TP.load_policy()
     registry = FRA.load_registry()
     lineage = SLA.load_source_lineage()
@@ -539,7 +539,30 @@ def test_kpl_limit_time_confirms_event_date_only_for_same_capture_row():
     witness = runtime_index["kpl"]
     assert witness["source"] == "开盘啦(kpl_limit_up_detail)"
     assert witness["code"] == "zt_time"
-    assert witness["date_origin"] == "record.event_date"
+    assert witness["date_origin"] == "record.timestamp"
+    assert witness["evidence_scope"] == "date_only_evidence"
+    assert witness["date_only_evidence"]["sample_count"] == 1259
+    assert witness["date_only_evidence"]["matched_count"] == 1259
+
+    unreviewed_policy = json.loads(json.dumps(policy))
+    kpl_witness = next(
+        item
+        for item in unreviewed_policy["row_timestamp_witnesses"]
+        if item["source"] == "开盘啦(kpl_limit_up_detail)"
+    )
+    kpl_witness.pop("date_only_evidence")
+    with pytest.raises(TP.TemporalPolicyError, match="date_only_evidence"):
+        TP.build_runtime_timestamp_witness_index(unreviewed_policy, registry, lineage)
+
+    tampered_policy = json.loads(json.dumps(policy))
+    tampered_witness = next(
+        item
+        for item in tampered_policy["row_timestamp_witnesses"]
+        if item["source"] == "开盘啦(kpl_limit_up_detail)"
+    )
+    tampered_witness["date_only_evidence"]["evidence_sha256"] = "0" * 64
+    with pytest.raises(TP.TemporalPolicyError, match="哈希变化"):
+        TP.build_runtime_timestamp_witness_index(tampered_policy, registry, lineage)
 
     key = ("002420", "T:20261119")
     same_folder = {
@@ -570,7 +593,11 @@ def test_kpl_limit_time_confirms_event_date_only_for_same_capture_row():
 
     same_meta = store["kpl.raw_columns.col_02"]["sample_meta"][key]
     other_meta = store["kpl.other_capture_field"]["sample_meta"][key]
-    assert same_meta["as_of_date_origin"] == "record.event_date"
+    assert same_meta["as_of_date_origin"] == "record.timestamp"
+    assert same_meta["row_timestamp_witness"]["evidence_scope"] == "date_only_evidence"
+    assert same_meta["row_timestamp_witness"]["evidence_file"].endswith(
+        "20261211_kpl_cross_provider_semantics_correction.md"
+    )
     assert TP.l1_date_eligible(store["kpl.raw_columns.col_02"], same_meta)
     assert other_meta["as_of_date_origin"] == "folder_inferred"
     assert not TP.l1_date_eligible(store["kpl.other_capture_field"], other_meta)
@@ -717,7 +744,10 @@ def test_report_explains_semantic_only_l1_without_claiming_date_confirmation():
     assert "semantic_only_date_unconfirmed" in markdown
     assert "不证明数据新鲜度" in markdown
     assert "same_source_dates_inferred" in markdown
-    assert "| `row_date_witnesses` | `东财-ulist239(np/get)` | 2 | 1 | 1 | 0 | 40 |" in markdown
+    assert (
+        "| `row_date_witnesses` | `东财-ulist239(np/get)` | `verified_field_semantics` | "
+        "2 | 1 | 1 | 0 | 40 |"
+    ) in markdown
     assert "`unknown.name` ↔ `ftshare_rest.name`" in markdown
 
 

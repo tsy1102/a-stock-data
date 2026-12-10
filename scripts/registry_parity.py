@@ -53,6 +53,7 @@ import field_registry_api as fra
 import public_web_adjudications as pwa
 import apply_collision_adjudications as aca
 import capture_retention
+from evidence_hash import text_file_sha256_candidates
 
 
 def _compatibility_projection_issues(registry: dict, source_records: list[dict]) -> list[str]:
@@ -308,6 +309,7 @@ def main(argv=None):
         matrix_addenda,
         empirical_matrix_removals,
         source_records=source_records,
+        reviewed_removals=empirical_matrix_removals,
     )
     print(f"parity[field_matrix]: {'PASS' if not fm_problems else 'FAIL'}")
     for p in fm_problems:
@@ -2190,7 +2192,205 @@ def _validated_empirical_source_semantics_adjudications(
                 if isinstance(canonical, str) and isinstance(source, str):
                     matrix_removals.setdefault(canonical, set()).add(matrix_source_label(source))
 
+    withdrawal_removals, withdrawal_problems = _validated_empirical_semantics_withdrawals(
+        reg, source_records
+    )
+    for field, sources in withdrawal_removals.items():
+        matrix_removals.setdefault(field, set()).update(sources)
+    problems.extend(withdrawal_problems)
     return declared, matrix_addenda, matrix_removals, problems
+
+
+def _validated_empirical_semantics_withdrawals(
+    reg: dict, source_records: list[dict]
+) -> tuple[dict[str, set[str]], list[str]]:
+    """Replay reviewed semantic withdrawals that remove stale matrix aliases.
+
+    A withdrawal is intentionally separate from active E3 decisions: its target
+    is no longer verified, so the active-adjudication replay cannot discover it.
+    The referenced correction report must prove the prior state, restored state,
+    and each removed projection.
+    """
+    verification_root = Path(REPO_ROOT, "docs", "field_verification").resolve()
+    rows = {(row["source"], row["code"]): row for row in source_records}
+    withdrawal_actions: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
+    documents: dict[str, tuple[Path, dict[str, Any]]] = {}
+    problems: list[str] = []
+
+    def normalize_path(value: object) -> str | None:
+        if not isinstance(value, str) or not value.strip():
+            return None
+        normalized = value.strip().replace("\\", "/")
+        prefix = "docs/field_verification/"
+        if normalized.startswith(prefix):
+            normalized = normalized[len(prefix) :]
+        return normalized
+
+    for pair, row in rows.items():
+        history = row.get("adjudications", [])
+        if not isinstance(history, list):
+            continue
+        for action in history:
+            if (
+                not isinstance(action, dict)
+                or action.get("action") != "withdraw_empirical_source_semantics"
+            ):
+                continue
+            decision_rel = normalize_path(action.get("decision_file"))
+            evidence_rel = normalize_path(action.get("evidence_file"))
+            decision_path = (
+                _safe_repo_path(verification_root, decision_rel) if decision_rel else None
+            )
+            evidence_path = (
+                _safe_repo_path(verification_root, evidence_rel) if evidence_rel else None
+            )
+            digest = action.get("evidence_sha256")
+            if (
+                action.get("status") != "withdrawn"
+                or not isinstance(action.get("id"), str)
+                or not action.get("id")
+                or decision_path is None
+                or not decision_path.is_file()
+                or evidence_path is None
+                or not evidence_path.is_file()
+                or not isinstance(digest, str)
+                or digest not in text_file_sha256_candidates(evidence_path)
+            ):
+                problems.append(f"{pair[0]}::{pair[1]} 语义撤回记录路径、状态或证据哈希无效")
+                continue
+            key = str(decision_path)
+            if key not in documents:
+                try:
+                    with decision_path.open(encoding="utf-8") as stream:
+                        document = json.load(stream)
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    problems.append(f"语义撤回决策文件无法读取 {decision_rel}: {exc}")
+                    continue
+                if not isinstance(document, dict):
+                    problems.append(f"语义撤回决策文件必须是对象: {decision_rel}")
+                    continue
+                documents[key] = (decision_path, document)
+            actions_for_file = withdrawal_actions.setdefault(key, {})
+            if pair in actions_for_file:
+                problems.append(f"语义撤回目标重复引用: {pair[0]}::{pair[1]}")
+                continue
+            actions_for_file[pair] = action
+
+    matrix_removals: dict[str, set[str]] = {}
+    for key, (decision_path, document) in documents.items():
+        decision_rel = decision_path.relative_to(verification_root).as_posix()
+        report = document.get("report")
+        report_rel = normalize_path(report.get("path")) if isinstance(report, dict) else None
+        report_path = _safe_repo_path(verification_root, report_rel) if report_rel else None
+        report_digest = report.get("sha256") if isinstance(report, dict) else None
+        if (
+            document.get("schema_version") != 1
+            or not isinstance(report_digest, str)
+            or report_path is None
+            or not report_path.is_file()
+            or report_digest not in text_file_sha256_candidates(report_path)
+        ):
+            problems.append(f"语义撤回决策报告路径或 SHA-256 无效: {decision_rel}")
+            continue
+
+        corrections = document.get("field_status_corrections")
+        if not isinstance(corrections, list):
+            problems.append(f"语义撤回缺少 field_status_corrections: {decision_rel}")
+            continue
+        actions_for_file = withdrawal_actions.get(key, {})
+        correction_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
+        for correction in corrections:
+            if not isinstance(correction, dict) or not isinstance(correction.get("identity"), str):
+                problems.append(f"语义撤回字段快照格式无效: {decision_rel}")
+                continue
+            source, separator, code = correction["identity"].partition("::")
+            pair = (source, code)
+            previous_snapshot = correction.get("previous")
+            if not separator or not source or not code or pair in correction_by_pair:
+                problems.append(
+                    f"语义撤回字段身份无效或重复: {decision_rel} {correction['identity']}"
+                )
+                continue
+            if (
+                not isinstance(previous_snapshot, dict)
+                or (
+                    previous_snapshot.get("source"),
+                    previous_snapshot.get("code"),
+                )
+                != pair
+            ):
+                problems.append(
+                    f"语义撤回字段旧状态身份不一致: {decision_rel} {correction['identity']}"
+                )
+                continue
+            correction_by_pair[pair] = correction
+
+        if set(correction_by_pair) != set(actions_for_file):
+            missing = sorted(set(correction_by_pair) - set(actions_for_file))
+            extra = sorted(set(actions_for_file) - set(correction_by_pair))
+            problems.append(
+                f"语义撤回文档与 registry 历史覆盖不一致 {decision_rel}: 缺少 {missing[:5]}，多出 {extra[:5]}"
+            )
+            continue
+
+        for pair, correction in correction_by_pair.items():
+            current_row = rows.get(pair)
+            withdrawal_record = actions_for_file[pair]
+            previous_snapshot = correction.get("previous")
+            restored_status = correction.get("restored_status")
+            restored_resolution = correction.get("restored_status_resolution")
+            if (
+                current_row is None
+                or not isinstance(previous_snapshot, dict)
+                or previous_snapshot.get("status") != "verified"
+                or previous_snapshot.get("status_resolution") != "verified_by_empirical_addendum"
+                or not isinstance(restored_status, str)
+                or not isinstance(restored_resolution, str)
+                or current_row.get("status") != restored_status
+                or current_row.get("status_resolution") != restored_resolution
+                or withdrawal_record.get("id")
+                not in [
+                    item.get("id")
+                    for item in current_row.get("adjudications", [])
+                    if isinstance(item, dict)
+                ]
+                or withdrawal_record.get("restored_status") != restored_status
+                or withdrawal_record.get("restored_status_resolution") != restored_resolution
+                or normalize_path(withdrawal_record.get("evidence_file")) != report_rel
+                or withdrawal_record.get("evidence_sha256") != report_digest
+            ):
+                problems.append(f"语义撤回状态快照与 registry 不一致: {pair[0]}::{pair[1]}")
+
+        declared_removals = document.get("matrix_projection_removals", [])
+        if not isinstance(declared_removals, list):
+            problems.append(f"语义撤回矩阵删除项必须是数组: {decision_rel}")
+            continue
+        seen_removals: set[tuple[str, str]] = set()
+        for removal in declared_removals:
+            if not isinstance(removal, dict):
+                problems.append(f"语义撤回矩阵删除项格式无效: {decision_rel}")
+                continue
+            canonical, source = removal.get("canonical"), removal.get("source")
+            if not isinstance(canonical, str) or not isinstance(source, str):
+                problems.append(f"语义撤回矩阵删除项来源或规范名无效: {removal!r}")
+                continue
+            matrix_pair = (source, canonical)
+            if (
+                not source
+                or not canonical
+                or matrix_pair in seen_removals
+                or not any(
+                    identity[0] == source
+                    and correction.get("previous", {}).get("canonical") == canonical
+                    for identity, correction in correction_by_pair.items()
+                )
+            ):
+                problems.append(f"语义撤回矩阵删除项无对应的旧字段释义或重复: {removal!r}")
+                continue
+            seen_removals.add(matrix_pair)
+            matrix_removals.setdefault(canonical, set()).add(source)
+
+    return matrix_removals, problems
 
 
 def _validated_capture_path_addenda(
@@ -2439,6 +2639,7 @@ def check_field_matrix(
     removals: dict | None = None,
     *,
     source_records: list[dict] | None = None,
+    reviewed_removals: dict | None = None,
 ) -> list:
     """§零·B 投影 parity：registry.field_matrix 须与 gen_field_matrix.build_matrix_from_md 同构。
 
@@ -2451,6 +2652,12 @@ def check_field_matrix(
     base_sets = {key: set(value) for key, value in ns.items()}
     historical_sets = {key: set(value) for key, value in ns.items()}
     for field, sources in (addenda or {}).items():
+        base_sets.setdefault(field, set()).update(sources)
+    # Withdrawn projections can have originated in a prior E3 addendum rather
+    # than the Markdown baseline. The caller supplies these only after replaying
+    # the referenced withdrawal decisions and their evidence hashes.
+    for field, sources in (reviewed_removals or {}).items():
+        historical_sets.setdefault(field, set()).update(sources)
         base_sets.setdefault(field, set()).update(sources)
     problems = []
 

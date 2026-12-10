@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy_version": "2026-12-03-provider-local-collision-date-evidence",
+  "policy_version": "2026-12-11-separate-kpl-date-only-evidence",
   "default_class": "unclassified",
   "classes": {
     "intraday_sensitive": "盘中或每日变化的敏感行情字段；L1 必须有明确来源日期且样本阶段已收盘。",
@@ -603,9 +603,17 @@
       "code": "zt_time",
       "timestamp_format": "unix_seconds",
       "unit": "Unix 秒",
-      "meaning_contains": "涨停时间",
-      "date_origin": "record.event_date",
-      "reason": "zt_time 是已验证的涨停事件时间，不代表接口最后更新时间。保留期内 22 个交易日、1,259/1,259 行的北京时间日期均与目录数据日及响应 trade_date 一致；只为同一 kpl 证券/交易日行、同一 capture_folder 的字段确认 record.event_date，不跨采集目录、来源或接口继承。证据：research/20261123_kpl_row_timestamp_date_anchor_audit.md。"
+      "date_origin": "record.timestamp",
+      "reason": "业务释义和事件口径仍未验证；仅凭哈希绑定的 KPL 来源内审计确认同一行 Unix 时间戳的北京时间日期与归档目录目标数据日 1259/1259 匹配。响应 trade_date 由该时间戳派生，不视为独立印证。只可为同一证券/交易日键、同一 capture_folder 的字段确认 record.timestamp 日期，不作字段语义锚。",
+      "registry_status": "unverified",
+      "date_only_evidence": {
+        "basis": "source_internal_row_date_alignment",
+        "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
+        "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
+        "sample_count": 1259,
+        "matched_count": 1259,
+        "distinct_data_dates": 22
+      }
     }
   ],
   "row_date_witnesses": [

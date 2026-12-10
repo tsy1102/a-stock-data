@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-10",
+  "evidence_file": "docs/field_verification/research/20261210_kph_hlr_route_slots_round142.md",
+  "evidence_sha256": "a2de70525028ab0d4cfa5028a71a4f581134b1baa2a1a69f32eb4cd57e07d0b1",
+  "decisions": [
+    {
+      "id": "20261210-kph-hlr-seal-amount-slot",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][8]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "seal_amount",
+      "meaning": "KPH 历史涨停记录的封单量；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 seal_amount 在 2026-11-26 同股同数据日 58/58 精确一致。计量单位未确认。",
+      "unit": "",
+      "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+      "rationale": "完整 KPH 响应中 [8] 与项目 KPH 直连接口已验证 seal_amount 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。路径和数据日均精确；该结论只把 [8] 映射到当前 KPH 自有路线字段语义，不推断单位，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+        "comparison_count": 58,
+        "matched_count": 58,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 10,
+        "stock_count": 58,
+        "sample_trade_dates": ["2026-11-26"],
+        "overlap_counts": [58]
+      },
+      "external_evidence": [
+        {"url": "https://www.kaipanhong.com/article/40387", "claim": "开盘红官方功能页确认 KPH 复盘啦和涨停天梯产品语境；不提供本 API 槽位表。"},
+        {"url": "https://electkismet.github.io/AxData/interfaces/kph_limit_up_history.html", "claim": "第三方 AxData 文档将另一条 KPH 路线字段命名为 seal_amount；只作路线标签参考，不视作 KPH 官方 schema。"}
+      ]
+    },
+    {
+      "id": "20261210-kph-hlr-net-inflow-slot",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "main_inflow",
+      "meaning": "KPH 历史涨停记录的主力净流入金额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 net_inflow 在 2026-11-26 同股同数据日 58/58 精确一致。资金统计算法未确认。",
+      "unit": "元",
+      "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+      "rationale": "完整 KPH 响应中 [12] 与项目 KPH 直连接口已验证 net_inflow 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义登记为主力净流入金额，单位元；不推断流量分档算法、计算窗口或统计时点，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+        "comparison_count": 58,
+        "matched_count": 58,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 10,
+        "stock_count": 58,
+        "sample_trade_dates": ["2026-11-26"],
+        "overlap_counts": [58]
+      },
+      "external_evidence": [
+        {"url": "https://www.kaipanhong.com/article/40387", "claim": "开盘红官方功能页确认 KPH 复盘啦和涨停梯队产品语境；不提供本 API 槽位表或资金算法。"},
+        {"url": "https://electkismet.github.io/AxData/interfaces/kph_limit_up_history.html", "claim": "第三方 AxData 文档将另一条 KPH 路线字段命名为 net_inflow、单位元；只作路线标签参考，不视作 KPH 官方 schema。"}
+      ]
+    },
+    {
+      "id": "20261210-kph-hlr-turnover-slot",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][13]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "amount",
+      "meaning": "KPH 历史涨停记录的成交额；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover 在 2026-11-26 同股同数据日 58/58 精确一致。",
+      "unit": "元",
+      "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+      "rationale": "完整 KPH 响应中 [13] 与项目 KPH 直连接口已验证 turnover 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义和单位登记为成交额、元；不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+        "comparison_count": 58,
+        "matched_count": 58,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 10,
+        "stock_count": 58,
+        "sample_trade_dates": ["2026-11-26"],
+        "overlap_counts": [58]
+      },
+      "external_evidence": [
+        {"url": "https://www.kaipanhong.com/article/40387", "claim": "开盘红官方功能页确认 KPH 复盘啦和涨停梯队产品语境；不提供本 API 槽位表。"},
+        {"url": "https://electkismet.github.io/AxData/interfaces/kph_limit_up_history.html", "claim": "第三方 AxData 文档将另一条 KPH 路线字段命名为 turnover、单位元；只作路线标签参考，不视作 KPH 官方 schema。"}
+      ]
+    },
+    {
+      "id": "20261210-kph-hlr-turnover-rate-slot",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][14]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "turnover_real",
+      "meaning": "KPH 历史涨停记录的实际换手率；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 turnover_rate 在 2026-11-26 同股同数据日 58/58 精确一致。分母与统计时点未确认。",
+      "unit": "%",
+      "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+      "rationale": "完整 KPH 响应中 [14] 与项目 KPH 直连接口已验证 turnover_rate 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义和百分比单位登记；不推断流通股口径、分母更新时间或统计时点，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+        "comparison_count": 58,
+        "matched_count": 58,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 10,
+        "stock_count": 58,
+        "sample_trade_dates": ["2026-11-26"],
+        "overlap_counts": [58]
+      },
+      "external_evidence": [
+        {"url": "https://www.kaipanhong.com/article/40387", "claim": "开盘红官方功能页确认 KPH 复盘啦和涨停梯队产品语境；不提供本 API 槽位表或换手率计算口径。"},
+        {"url": "https://electkismet.github.io/AxData/interfaces/kph_limit_up_history.html", "claim": "第三方 AxData 文档将另一条 KPH 路线字段命名为 turnover_rate、百分比数值；只作路线标签参考，不视作 KPH 官方 schema。"}
+      ]
+    },
+    {
+      "id": "20261210-kph-hlr-market-cap-slot",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][15]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "canonical": "float_market_value",
+      "meaning": "KPH 历史涨停记录的流通市值；与开盘红 KPH HisHomeDingPan/HisDaBanList 路径的 market_cap 在 2026-11-26 同股同数据日 58/58 精确一致。",
+      "unit": "元",
+      "section": "2026-12-10 KPH HisLimitResumption 同提供方路线槽位核验",
+      "rationale": "完整 KPH 响应中 [15] 与项目 KPH 直连接口已验证 market_cap 字段按同一证券代码、同一数据日配对后 58/58 精确相同，另 10 条无同日对照并排除。按当前 KPH 注册表中该精确 KPH 字段的已验证释义和单位登记为流通市值、元；本结论不推断市值计算时点，不使用 KPL 或其他提供方数据，也不证明两个接口可替代。",
+      "sample": {
+        "scope": "KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 2026-11-26 完整响应，14 组 68 条唯一记录；逐行时间戳日期 68/68 为 2026-11-26。与项目自有 KPH HisHomeDingPan/HisDaBanList raw 同股同数据日比较，58 条合格、10 条无同日配对排除。",
+        "comparison_count": 58,
+        "matched_count": 58,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 10,
+        "stock_count": 58,
+        "sample_trade_dates": ["2026-11-26"],
+        "overlap_counts": [58]
+      },
+      "external_evidence": [
+        {"url": "https://www.kaipanhong.com/article/40387", "claim": "开盘红官方功能页确认 KPH 复盘啦和涨停天梯产品语境；不提供本 API 槽位表。"},
+        {"url": "https://electkismet.github.io/AxData/interfaces/kph_limit_up_history.html", "claim": "第三方 AxData 文档将另一条 KPH 路线字段命名为 market_cap / 流通市值、单位元；只作路线标签参考，不视作 KPH 官方 schema。"}
+      ]
+    }
+  ]
+}

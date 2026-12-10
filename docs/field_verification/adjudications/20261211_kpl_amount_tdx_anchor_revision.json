@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-11",
+  "evidence_file": "docs/field_verification/research/20261211_kpl_amount_tdx_anchor_revision.md",
+  "evidence_sha256": "212eeba437e52dfaa7ce1c6cad8e9e33689e55657d635a963554f5823fe71ed6",
+  "decisions": [
+    {
+      "id": "20261211-kpl-amount-tdx-anchor-source-local-revision",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "amount"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "amount",
+        "meaning": "成交额；与 KPH turnover 两日逐值一致",
+        "unit": "元"
+      },
+      "canonical": "amount",
+      "meaning": "开盘啦 KPL DailyLimitPerformance 当日成交额；原值为人民币元。",
+      "unit": "元",
+      "section": "KPL 成交额来源内释义修订（2026-12-11）",
+      "rationale": "KPL 自身 amount 路径的释义由保留期 12 组同证券、同来源数据日样本与已验证 TDX Amount 官方定义锚支持；去掉此前对不同来源 KPH turnover 数值相等的描述。TDX 单位换算后的最大差 119 元、最大相对差 0.00000678%，保留差异，不把它解释成舍入。该决定不表示 KPL 与 TDX 同源或可替代。",
+      "sample": {
+        "scope": "保留期内 raw_kpl.trade_date == raw_zhb.zhb_date 的样本；相同证券代码下对照开盘啦(kpl_limit_up_detail)::amount 与已验证 ZHB-tdxstat2::stat2.amount。TDX 万元值乘 10000 转为元，按来源数据日和证券代码去重。",
+        "comparison_count": 12,
+        "matched_count": 12,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 5,
+        "sample_trade_dates": [
+          "2026-10-16",
+          "2026-10-23",
+          "2026-10-30",
+          "2026-11-17",
+          "2026-11-19",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30"
+        ],
+        "overlap_counts": [1, 1, 1, 1, 2, 1, 2, 1, 1]
+      }
+    }
+  ]
+}

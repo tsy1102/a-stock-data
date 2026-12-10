@@ -110,15 +110,52 @@ def load_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
             raise TemporalPolicyError("当前只支持 Unix 秒行时间戳见证")
         unit = witness.get("unit")
         meaning_contains = witness.get("meaning_contains")
+        date_only_evidence = witness.get("date_only_evidence")
         if not isinstance(unit, str) or not unit.strip():
             raise TemporalPolicyError("行时间戳见证必须有 unit")
-        if not isinstance(meaning_contains, str) or not meaning_contains.strip():
-            raise TemporalPolicyError("行时间戳见证必须有 meaning_contains")
+        if date_only_evidence is None:
+            if not isinstance(meaning_contains, str) or not meaning_contains.strip():
+                raise TemporalPolicyError("语义已验证的行时间戳见证必须有 meaning_contains")
+        else:
+            if meaning_contains is not None:
+                raise TemporalPolicyError("date_only_evidence 不得声明字段业务释义")
+            if witness.get("registry_status") != "unverified":
+                raise TemporalPolicyError("date_only_evidence 必须明确绑定 unverified 注册状态")
+            if not isinstance(date_only_evidence, dict) or set(date_only_evidence) != {
+                "basis",
+                "evidence_file",
+                "evidence_sha256",
+                "sample_count",
+                "matched_count",
+                "distinct_data_dates",
+            }:
+                raise TemporalPolicyError("date_only_evidence 结构无效")
+            if date_only_evidence.get("basis") != "source_internal_row_date_alignment":
+                raise TemporalPolicyError("date_only_evidence basis 无效")
+            evidence_file = date_only_evidence.get("evidence_file")
+            evidence_sha256 = date_only_evidence.get("evidence_sha256")
+            if (
+                not isinstance(evidence_file, str)
+                or not evidence_file.strip()
+                or Path(evidence_file).is_absolute()
+                or ".." in Path(evidence_file).parts
+                or not isinstance(evidence_sha256, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", evidence_sha256)
+            ):
+                raise TemporalPolicyError("date_only_evidence 文件路径或 SHA-256 无效")
+            for count_key in ("sample_count", "matched_count", "distinct_data_dates"):
+                count = date_only_evidence.get(count_key)
+                if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+                    raise TemporalPolicyError(f"date_only_evidence {count_key} 必须是正整数")
+            if date_only_evidence["matched_count"] != date_only_evidence["sample_count"]:
+                raise TemporalPolicyError("date_only_evidence 必须覆盖全部审计样本")
         date_origin = witness.get("date_origin", "record.timestamp")
         if date_origin not in {"record.timestamp", "record.event_date"}:
             raise TemporalPolicyError(
                 "行时间戳见证 date_origin 只允许 record.timestamp 或 record.event_date"
             )
+        if date_only_evidence is not None and date_origin != "record.timestamp":
+            raise TemporalPolicyError("date_only_evidence 只能授予 record.timestamp 日期")
         identity = (source, code)
         if identity in witness_seen:
             raise TemporalPolicyError(f"行时间戳见证身份重复: {source}::{code}")
@@ -674,13 +711,32 @@ def build_runtime_timestamp_witness_index(
         record = records.get((source, code))
         if record is None:
             raise TemporalPolicyError(f"行时间戳见证不在逐源注册表中: {source}::{code}")
-        if record.get("status") != "verified":
-            raise TemporalPolicyError(f"行时间戳见证字段未验证: {source}::{code}")
-        if record.get("unit") != witness["unit"]:
-            raise TemporalPolicyError(f"行时间戳见证单位变化: {source}::{code}")
-        meaning = record.get("meaning")
-        if not isinstance(meaning, str) or witness["meaning_contains"] not in meaning:
-            raise TemporalPolicyError(f"行时间戳见证语义变化: {source}::{code}")
+        date_only_evidence = witness.get("date_only_evidence")
+        if record.get("status") == "verified":
+            if date_only_evidence is not None:
+                raise TemporalPolicyError(f"date_only_evidence 注册状态已不匹配: {source}::{code}")
+            if record.get("unit") != witness["unit"]:
+                raise TemporalPolicyError(f"行时间戳见证单位变化: {source}::{code}")
+            meaning = record.get("meaning")
+            meaning_contains = witness.get("meaning_contains")
+            if (
+                not isinstance(meaning_contains, str)
+                or not isinstance(meaning, str)
+                or meaning_contains not in meaning
+            ):
+                raise TemporalPolicyError(f"行时间戳见证语义变化: {source}::{code}")
+            evidence_scope = "verified_field_semantics"
+        elif record.get("status") == "unverified":
+            if witness.get("registry_status") != "unverified":
+                raise TemporalPolicyError(f"行时间戳见证字段未验证: {source}::{code}")
+            if record.get("status_resolution") != "historical_meaning_withdrawn_unresolved":
+                raise TemporalPolicyError(
+                    f"date_only_evidence 注册表状态处置变化: {source}::{code}"
+                )
+            date_only_evidence = _validated_date_only_timestamp_evidence(witness, source, code)
+            evidence_scope = "date_only_evidence"
+        else:
+            raise TemporalPolicyError(f"行时间戳见证字段状态不允许: {source}::{code}")
         aliases = SLA.runtime_aliases_for_source(source, lineage)
         if not aliases:
             raise TemporalPolicyError(f"行时间戳见证来源没有运行时别名: {source}")
@@ -694,8 +750,69 @@ def build_runtime_timestamp_witness_index(
                 "code": code,
                 "timestamp_format": witness["timestamp_format"],
                 "date_origin": witness.get("date_origin", "record.timestamp"),
+                "evidence_scope": evidence_scope,
+                "date_only_evidence": date_only_evidence,
             }
     return runtime_index
+
+
+def _validated_date_only_timestamp_evidence(
+    witness: dict[str, Any], source: str, code: str
+) -> dict[str, Any]:
+    """Allow an unverified field to witness only its audited same-row date."""
+    evidence = witness.get("date_only_evidence")
+    if not isinstance(evidence, dict) or set(evidence) != {
+        "basis",
+        "evidence_file",
+        "evidence_sha256",
+        "sample_count",
+        "matched_count",
+        "distinct_data_dates",
+    }:
+        raise TemporalPolicyError(f"未验证行时间戳缺少 date_only_evidence: {source}::{code}")
+    if evidence.get("basis") != "source_internal_row_date_alignment":
+        raise TemporalPolicyError(f"date_only_evidence basis 无效: {source}::{code}")
+    evidence_root = Path(__file__).resolve().parents[1] / "docs" / "field_verification"
+    evidence_file = evidence.get("evidence_file")
+    if not isinstance(evidence_file, str) or not evidence_file.strip():
+        raise TemporalPolicyError(f"date_only_evidence 路径缺失: {source}::{code}")
+    relative_path = Path(evidence_file)
+    if relative_path.is_absolute() or ".." in relative_path.parts:
+        raise TemporalPolicyError(f"date_only_evidence 路径无效: {source}::{code}")
+    evidence_path = (evidence_root / relative_path).resolve()
+    if evidence_root.resolve() not in evidence_path.parents:
+        raise TemporalPolicyError("date_only_evidence 路径越出字段验证目录")
+    expected_digest = evidence.get("evidence_sha256")
+    if (
+        not isinstance(expected_digest, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", expected_digest)
+        or expected_digest not in text_file_sha256_candidates(evidence_path)
+    ):
+        raise TemporalPolicyError(f"date_only_evidence 哈希变化: {source}::{code}")
+    try:
+        evidence_text = evidence_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise TemporalPolicyError(f"读取 date_only_evidence 失败: {evidence_path}: {exc}") from exc
+    normalized_text = evidence_text.replace(",", "")
+    sample_count = evidence.get("sample_count")
+    matched_count = evidence.get("matched_count")
+    distinct_data_dates = evidence.get("distinct_data_dates")
+    if (
+        any(
+            isinstance(value, bool) or not isinstance(value, int) or value <= 0
+            for value in (sample_count, matched_count, distinct_data_dates)
+        )
+        or matched_count != sample_count
+    ):
+        raise TemporalPolicyError(f"date_only_evidence 样本门槛无效: {source}::{code}")
+    if (
+        source not in evidence_text
+        or code not in evidence_text
+        or f"{matched_count}/{sample_count}" not in normalized_text
+        or f"{distinct_data_dates} 个归档数据日" not in evidence_text
+    ):
+        raise TemporalPolicyError(f"date_only_evidence 范围或样本门槛不符: {source}::{code}")
+    return evidence
 
 
 def build_runtime_date_witness_index(
@@ -1037,7 +1154,7 @@ def _apply_row_timestamp_witnesses(
 ) -> tuple[dict[str, Any], list[str]]:
     """Confirm daily sample dates only when the same-row timestamp agrees."""
     witness_index = build_runtime_timestamp_witness_index(policy, registry, lineage)
-    by_source: dict[str, dict[str, int]] = {}
+    by_source: dict[str, dict[str, Any]] = {}
     diagnostics: list[str] = []
     for alias, witness in witness_index.items():
         witness_info = store.get(witness["field_id"])
@@ -1046,6 +1163,7 @@ def _apply_row_timestamp_witnesses(
                 f"{alias}: 已配置行时间戳见证，但碰撞样本未包含 {witness['field_id']}"
             )
             by_source[witness["source"]] = {
+                "evidence_scope": witness["evidence_scope"],
                 "witness_rows": 0,
                 "date_confirmed_rows": 0,
                 "date_mismatch_rows": 0,
@@ -1058,6 +1176,7 @@ def _apply_row_timestamp_witnesses(
         witness_values = witness_info.get("vals", {})
         source_fields = [info for info in store.values() if info.get("src") == alias]
         counts = {
+            "evidence_scope": witness["evidence_scope"],
             "witness_rows": 0,
             "date_confirmed_rows": 0,
             "date_mismatch_rows": 0,
@@ -1104,12 +1223,18 @@ def _apply_row_timestamp_witnesses(
                 if metadata_day is None:
                     metadata_day = indexed_day
                 matches = row_matches and timestamp_text == metadata_day
-                metadata["row_timestamp_witness"] = {
+                witness_metadata = {
                     "source": witness["source"],
                     "code": witness["code"],
                     "timestamp_date": timestamp_text,
                     "indexed_date": indexed_day,
+                    "evidence_scope": witness["evidence_scope"],
                 }
+                date_only_evidence = witness.get("date_only_evidence")
+                if isinstance(date_only_evidence, dict):
+                    witness_metadata["evidence_file"] = date_only_evidence["evidence_file"]
+                    witness_metadata["evidence_sha256"] = date_only_evidence["evidence_sha256"]
+                metadata["row_timestamp_witness"] = witness_metadata
                 if matches:
                     metadata["as_of_date_origin"] = witness.get("date_origin", "record.timestamp")
                     row_updates += 1
@@ -1124,7 +1249,7 @@ def _apply_row_timestamp_witnesses(
         by_source[witness["source"]] = counts
         if counts["date_confirmed_rows"] or counts["date_mismatch_rows"]:
             diagnostics.append(
-                f"{witness['source']} 行时间戳日期见证："
+                f"{witness['source']} 行时间戳日期见证（{witness['evidence_scope']}）："
                 f"确认 {counts['date_confirmed_rows']} 行，"
                 f"日期冲突 {counts['date_mismatch_rows']} 行，"
                 f"无效时间戳 {counts['invalid_timestamp_rows']} 行，"

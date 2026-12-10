@@ -1583,6 +1583,806 @@
         "取得同一 W8 数据日、同一股票范围的开盘啦官方页面显示，并能逐值比对该字段及区分候选窗口。",
         "出现新的 W8 保留样本且同时取得第一方显示值或可证伪的来源内定义；单纯数值变化不触发重开。"
       ]
+    },
+    {
+      "field_id": "push2.f1",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f2",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f3",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f4",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f7",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f8",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f9",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f10",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f23",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f24",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f25",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f26",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f27",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f29",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f41",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f53",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f54",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f56",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f64",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f65",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f66",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f69",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f70",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f72",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f73",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f74",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f75",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f76",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f77",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f81",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f82",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f83",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f87",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f100",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f102",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f150",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f151",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f155",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f157",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
+    },
+    {
+      "field_id": "push2.f216",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "七个来源日期合格的 stock/get 批次覆盖 140 个证券日记录；适配器显式请求 f1-f250，但该精确字段键没有出现在这些响应中。缺失响应路径不证明字段无效或已退役；保留主字典 unverified，仅暂缓重复碰撞，按重开条件等待可辨识的新证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_unknown_fields_round136.csv",
+          "sha256": "86a5f3f5588dc8ebbc6d9b347b0900d0784398591d818ea31e77b0f8dd3b1d41"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_push2_stock_get_sample_manifest_round136.csv",
+          "sha256": "f09b67a591cfc11ff27b70999932d785f877981ad328a39838ec1d2e38f3bd88"
+        }
+      ],
+      "reopen_when": [
+        "同一东财 /api/qt/stock/get 精确路径在至少 3 个数据日期合格的保留 raw 中返回该字段；每条样本须由同一证券行的 f86 与来源日期核准。",
+        "取得东财第一方资料对精确 stock/get f 字段及其含义/单位的定义，并能用合格同来源日期样本核对公开标签或真值。"
+      ]
     }
   ]
 }

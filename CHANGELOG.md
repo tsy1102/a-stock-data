@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [17.9.9] - 2026-12-10
+
+### 字段轮转第 138 轮：定案 KPH 历史涨停时间路径
+- 为 KPH `GetPlateInfo_w38/HisLimitResumption` 的完整路径 `StockList[][6]` 定案“涨停时间 / Unix 秒”。归档完整响应 68/68 行日期符合，和项目自身 KPH 历史路径的 58 组同股同日样本 58/58 精确一致；不推断首次/末次封板口径，不使用 KPL 数据。其余近邻字段仍待 KPH 精确字段证据。
+- 逐行样本和边界见[第 138 轮记录](docs/field_verification/research/20261210_unknown_field_rotation_round138.md)及[样本审计表](docs/field_verification/research/20261210_kph_his_limit_resumption_limit_time_samples_round138.csv)。未验证总数维持 427，日常待破解队列 307。
+
 ## [17.9.8] - 2026-12-10
 
 ### 字段轮转第 137 轮：补充复核 ZHB `tipinfo.dat` 恒空列

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-10",
+  "evidence_file": "docs/field_verification/research/20261210_unknown_field_rotation_round138.md",
+  "evidence_sha256": "0649c120ef46d9ab479330cc49e3d9e4c48fd261e736d62df2bf6cec99dd38e6",
+  "decisions": [
+    {
+      "id": "20261210-kph-hlr-limit-time-slot",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "limit_time",
+      "meaning": "涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。",
+      "unit": "Unix 秒",
+      "section": "2026-12-10 KPH HisLimitResumption 涨停时间路径核验",
+      "rationale": "开盘红 KPH 官方《功能介绍：复盘啦》明确说明涨停天梯按涨停高度和日内涨停时间排序，但没有公开 API 字段级 schema。固定 Levistock 版本只用于定位 GetPlateInfo_w38/HisLimitResumption 请求路由；[6] 的字段角色由归档响应和同提供方路线实值对照确定。2026-11-26 的 KPH 完整响应中 68/68 行 [6] 均是可解析 Unix 秒，且北京时间日期 68/68 与响应日期相同；与项目自身 KPH HisHomeDingPan/HisDaBanList 路径按同股同数据日配对，58/58 精确相等，另 10 行无同日配对数据。该结论不使用 KPL 或 TDX 值，不创建跨源映射，也不推断首次/末次封板口径。",
+      "sample": {
+        "scope": "复用 KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 的 2026-11-26 完整解码响应；14 组共 68 个唯一证券行，StockList[][6] 的北京时间日期 68/68 与响应日期一致。对照项目自有 KPH HisHomeDingPan/HisDaBanList raw，按同股票与同来源数据日配对；58 条有配对，10 条无配对并排除。",
+        "comparison_count": 58,
+        "matched_count": 58,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 10,
+        "stock_count": 58,
+        "sample_trade_dates": [
+          "2026-11-26"
+        ],
+        "overlap_counts": [
+          58
+        ]
+      },
+      "external_evidence": [
+        {
+          "url": "https://www.kaipanhong.com/article/40387",
+          "claim": "开盘红官方产品说明明确写出涨停天梯按涨停高度、日内涨停时间排序；页面提供产品角色证据，不是 API 字段表。"
+        },
+        {
+          "url": "https://github.com/fleetinglife/levistock/blob/808d8187a6dd2a781dc51efeb1581f35d68e66c7/levistock/stock/stock_fupanla_kph.py#L646-L699",
+          "claim": "固定第三方包装源码用于定位历史接口 action/controller 路由；不用于声称 [6] 是官方 schema 字段名。"
+        }
+      ]
+    }
+  ]
+}

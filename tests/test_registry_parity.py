@@ -1684,7 +1684,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 84
+    assert len(captured) == 85
     expected_unregistered_paths = {
         (
             "市场源(market_sources)",
@@ -1713,7 +1713,23 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["status_resolution"] == "runtime_path_unregistered"
     }
     assert unregistered_paths == set(expected_unregistered_paths)
-    assert len(captured) - len(unregistered_paths) == 80
+    assert len(captured) - len(unregistered_paths) == 81
+    kph_hlr_limit_time = next(
+        row
+        for row in captured
+        if row["source"] == "开盘红(Levistock适配)"
+        and row["code"] == "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]"
+    )
+    assert kph_hlr_limit_time["status"] == "verified"
+    assert kph_hlr_limit_time["canonical"] == "limit_time"
+    assert kph_hlr_limit_time["unit"] == "Unix 秒"
+    assert kph_hlr_limit_time["status_resolution"] == "verified_by_empirical_addendum"
+    assert kph_hlr_limit_time["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+            "path": "list[].StockList[][6]",
+        }
+    ]
     for row in captured:
         if row["status_resolution"] != "runtime_path_unregistered":
             continue
@@ -1962,6 +1978,10 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_20"),
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_21"),
         ("开盘啦(kpl_limit_up_detail)", "raw_columns.col_22"),
+        (
+            "开盘红(Levistock适配)",
+            "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
+        ),
     }
     market_count_decisions = {
         "cls_market_emotion.up_down_dis.rise_num": "cls_market_emotion_rise_stock_count",

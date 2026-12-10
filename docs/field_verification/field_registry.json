@@ -28,10 +28,10 @@
       "retired_legacy_path": 223,
       "runtime_path_unregistered": 4,
       "source_scoped_reference_status": 4,
-      "status_missing": 6,
+      "unresolved": 6,
       "unverified": 427,
-      "verified": 2121,
-      "verified_by_empirical_addendum": 482,
+      "verified": 2122,
+      "verified_by_empirical_addendum": 483,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 760
@@ -1763,6 +1763,24 @@
       "canonical": "reason_detail",
       "meaning": "开盘红 KPH HisLimitResumption 历史涨停记录中的详细原因说明文本；只确认文本角色，不表示说明中的事实已逐条核实。",
       "unit": "",
+      "status_raw": "",
+      "status": "verified",
+      "source_statuses": {
+        "开盘红(Levistock适配)": "verified"
+      },
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
+    },
+    {
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
+      "source": "开盘红(Levistock适配)",
+      "sources": [
+        "开盘红(Levistock适配)"
+      ],
+      "section": "2026-12-10 KPH HisLimitResumption 涨停时间路径核验",
+      "canonical": "limit_time",
+      "meaning": "涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。",
+      "unit": "Unix 秒",
       "status_raw": "",
       "status": "verified",
       "source_statuses": {
@@ -318766,6 +318784,159 @@
       },
       "reference_evidence": [],
       "attribute_conflicts": {}
+    },
+    {
+      "source": "开盘红(Levistock适配)",
+      "code": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
+      "identity": "开盘红(Levistock适配)::GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
+      "path": "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
+      "canonical": "limit_time",
+      "meaning": "涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。",
+      "unit": "Unix 秒",
+      "section": "2026-12-10 KPH HisLimitResumption 涨停时间路径核验",
+      "sections": [
+        "2026-12-10 KPH HisLimitResumption 涨停时间路径核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261210-kph-hlr-limit-time-slot"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261210_unknown_field_rotation_round138.md",
+        "evidence_sha256": "0649c120ef46d9ab479330cc49e3d9e4c48fd261e736d62df2bf6cec99dd38e6",
+        "sample": {
+          "scope": "复用 KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 的 2026-11-26 完整解码响应；14 组共 68 个唯一证券行，StockList[][6] 的北京时间日期 68/68 与响应日期一致。对照项目自有 KPH HisHomeDingPan/HisDaBanList raw，按同股票与同来源数据日配对；58 条有配对，10 条无配对并排除。",
+          "comparison_count": 58,
+          "matched_count": 58,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 10,
+          "stock_count": 58,
+          "sample_trade_dates": [
+            "2026-11-26"
+          ],
+          "overlap_counts": [
+            58
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-26"
+        ],
+        "overlap_counts": [
+          58
+        ]
+      },
+      "reference_evidence": [
+        {
+          "section": "2026-12-10 KPH HisLimitResumption 涨停时间路径核验",
+          "canonical": "limit_time",
+          "meaning": "涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。",
+          "unit": "Unix 秒",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-10",
+          "status": "verified",
+          "adjudication_id": "20261210-kph-hlr-limit-time-slot",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261210_unknown_field_rotation_round138.md",
+          "evidence_sha256": "0649c120ef46d9ab479330cc49e3d9e4c48fd261e736d62df2bf6cec99dd38e6",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_time",
+              "meaning": "涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。",
+              "unit": "Unix 秒"
+            }
+          },
+          "sample": {
+            "scope": "复用 KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 的 2026-11-26 完整解码响应；14 组共 68 个唯一证券行，StockList[][6] 的北京时间日期 68/68 与响应日期一致。对照项目自有 KPH HisHomeDingPan/HisDaBanList raw，按同股票与同来源数据日配对；58 条有配对，10 条无配对并排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        }
+      ],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/research/20261127_kph_his_limit_resumption_20261126_response.json",
+          "path": "list[].StockList[][6]"
+        }
+      ],
+      "adjudications": [
+        {
+          "id": "20261210-kph-hlr-limit-time-slot",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-10",
+          "decision_file": "adjudications/20261210_kph_his_limit_resumption_limit_time.json",
+          "evidence_file": "research/20261210_unknown_field_rotation_round138.md",
+          "evidence_sha256": "0649c120ef46d9ab479330cc49e3d9e4c48fd261e736d62df2bf6cec99dd38e6",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "limit_time",
+              "meaning": "涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。",
+              "unit": "Unix 秒"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "开盘红 KPH 官方《功能介绍：复盘啦》明确说明涨停天梯按涨停高度和日内涨停时间排序，但没有公开 API 字段级 schema。固定 Levistock 版本只用于定位 GetPlateInfo_w38/HisLimitResumption 请求路由；[6] 的字段角色由归档响应和同提供方路线实值对照确定。2026-11-26 的 KPH 完整响应中 68/68 行 [6] 均是可解析 Unix 秒，且北京时间日期 68/68 与响应日期相同；与项目自身 KPH HisHomeDingPan/HisDaBanList 路径按同股同数据日配对，58/58 精确相等，另 10 行无同日配对数据。该结论不使用 KPL 或 TDX 值，不创建跨源映射，也不推断首次/末次封板口径。",
+          "sample": {
+            "scope": "复用 KPH apphis.kaipanhong.com GetPlateInfo_w38/HisLimitResumption 的 2026-11-26 完整解码响应；14 组共 68 个唯一证券行，StockList[][6] 的北京时间日期 68/68 与响应日期一致。对照项目自有 KPH HisHomeDingPan/HisDaBanList raw，按同股票与同来源数据日配对；58 条有配对，10 条无配对并排除。",
+            "comparison_count": 58,
+            "matched_count": 58,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 10,
+            "stock_count": 58,
+            "sample_trade_dates": [
+              "2026-11-26"
+            ],
+            "overlap_counts": [
+              58
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "开盘红(Levistock适配)",

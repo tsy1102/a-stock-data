@@ -1558,6 +1558,31 @@
         "同一 Ulist endpoint 的官方字段契约给出 f145 含义，或一个日期合格的同 endpoint 配套命名值可逐值验证。",
         "不得以 Push2 / stock/get::f145 的同号标签或数值作为 Ulist f145 的释义。"
       ]
+    },
+    {
+      "field_id": "kpl_w8.lead_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-10",
+      "rationale": "现有 W8 样本有变化，但数值不能确定计数窗口、对象范围或‘领涨’口径。开盘啦官方产品说明没有把该术语映射到 W8 完整路径；第三方 Tushare kpl_list 与抓包接口清单是其他接口/参考资料，不足以证明 W8 字段。保留 unverified，暂停重复扫描同两份样本，等待能逐值绑定到该接口的官方标签或同日官方页面。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261210_kpl_unresolved_fields_followup.md",
+          "sha256": "fe66215fc43360e8e9cecd5de726c75c27e483956b58bc5bb05553211faa05c3"
+        },
+        {
+          "path": "docs/field_verification/research/20261205_kpl_w8_20261120_sample.json",
+          "sha256": "ca695dab9f69bb906e384b895a3143267e318d1f65aee0721ffc072f2f6bf625"
+        },
+        {
+          "path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
+          "sha256": "b4e568cba404dd1ac515c84a586606e22b942af59f46bd6520f1d2a5c43250e5"
+        }
+      ],
+      "reopen_when": [
+        "出现开盘啦官方资料对 ZhiShuStockList_W8 精确字段路径的标签、计数范围和时间窗口说明。",
+        "取得同一 W8 数据日、同一股票范围的开盘啦官方页面显示，并能逐值比对该字段及区分候选窗口。",
+        "出现新的 W8 保留样本且同时取得第一方显示值或可证伪的来源内定义；单纯数值变化不触发重开。"
+      ]
     }
   ]
 }

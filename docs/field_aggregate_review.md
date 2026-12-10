@@ -642,7 +642,7 @@
 
 ### `code` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
@@ -654,7 +654,6 @@
 | 东财-热榜(em_hot) · `code` | — | — | — | `verified` |
 | 巨潮(cninfo) · `code` | code | 问答所属的六位股票代码 | 6位字符串 | `verified` |
 | 市场源(market_sources) · `code` | code | 股票代码 | — | `verified` |
-| 开盘啦(kpl) · `code` | code | 股票代码 | — | `unverified` |
 | 开盘啦(kpl_w8) · `code` | code | 股票代码 | — | `verified` |
 
 ### `content` — incomplete
@@ -2795,12 +2794,11 @@
 
 ### `vol_ratio` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 市场源(market_sources) · `vol_ratio` | kpl_sector_volume_ratio | 开盘啦精选板块榜单的板块量比值。精确接口为 RealRankingInfo / ZhiShuRanking / ZSType=7，项目适配器将响应 row[9] 映射至 vol_ratio。具体计算公式、参照时段、板块聚合方式和来源数据日期未确认。 | 比值（无量纲；公式未公开） | `verified` |
-| 开盘啦(kpl) · `vol_ratio` | vol_ratio | 量比 | — | `unverified` |
 | 开盘啦(kpl_w8) · `vol_ratio` | vol_ratio | 该请求数据日的盘后量比，无量纲；合格样本符合当日成交量÷前五个交易日平均日成交量，未证明盘中折算。 | — | `verified` |
 
 ### `volume` — ambiguous

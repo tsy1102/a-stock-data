@@ -604,16 +604,8 @@
       "timestamp_format": "unix_seconds",
       "unit": "Unix 秒",
       "date_origin": "record.timestamp",
-      "reason": "业务释义和事件口径仍未验证；仅凭哈希绑定的 KPL 来源内审计确认同一行 Unix 时间戳的北京时间日期与归档目录目标数据日 1259/1259 匹配。响应 trade_date 由该时间戳派生，不视为独立印证。只可为同一证券/交易日键、同一 capture_folder 的字段确认 record.timestamp 日期，不作字段语义锚。",
-      "registry_status": "unverified",
-      "date_only_evidence": {
-        "basis": "source_internal_row_date_alignment",
-        "evidence_file": "adjudications/20261211_kpl_cross_provider_semantics_correction.md",
-        "evidence_sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41",
-        "sample_count": 1259,
-        "matched_count": 1259,
-        "distinct_data_dates": 22
-      }
+      "meaning_contains": "涨停时间",
+      "reason": "逐源注册表已通过开盘啦官方复盘标签、KPL 同接口原始响应路径和保留期逐日样本验证 zt_time 为涨停时间戳；仅当同一证券行时间戳日期与碰撞交易日键及样本来源日期一致时，为同一 KPL 记录确认日期。响应 trade_date 由该时间戳派生，不视为独立印证。只为同一证券/交易日键、同一 capture_folder 的字段确认 record.timestamp 日期，不推断首次/末次触板口径。"
     }
   ],
   "row_date_witnesses": [

@@ -531,7 +531,7 @@ def test_row_timestamp_witness_requires_same_capture_folder(tmp_path):
     )
 
 
-def test_kpl_zt_time_date_only_evidence_confirms_same_capture_row_without_semantics():
+def test_kpl_zt_time_verified_semantics_witness_confirms_same_capture_row():
     policy = TP.load_policy()
     registry = FRA.load_registry()
     lineage = SLA.load_source_lineage()
@@ -540,9 +540,8 @@ def test_kpl_zt_time_date_only_evidence_confirms_same_capture_row_without_semant
     assert witness["source"] == "开盘啦(kpl_limit_up_detail)"
     assert witness["code"] == "zt_time"
     assert witness["date_origin"] == "record.timestamp"
-    assert witness["evidence_scope"] == "date_only_evidence"
-    assert witness["date_only_evidence"]["sample_count"] == 1259
-    assert witness["date_only_evidence"]["matched_count"] == 1259
+    assert witness["evidence_scope"] == "verified_field_semantics"
+    assert witness["date_only_evidence"] is None
 
     unreviewed_policy = json.loads(json.dumps(policy))
     kpl_witness = next(
@@ -550,8 +549,8 @@ def test_kpl_zt_time_date_only_evidence_confirms_same_capture_row_without_semant
         for item in unreviewed_policy["row_timestamp_witnesses"]
         if item["source"] == "开盘啦(kpl_limit_up_detail)"
     )
-    kpl_witness.pop("date_only_evidence")
-    with pytest.raises(TP.TemporalPolicyError, match="date_only_evidence"):
+    kpl_witness["meaning_contains"] = "不是实际含义"
+    with pytest.raises(TP.TemporalPolicyError, match="行时间戳见证语义变化"):
         TP.build_runtime_timestamp_witness_index(unreviewed_policy, registry, lineage)
 
     tampered_policy = json.loads(json.dumps(policy))
@@ -560,8 +559,8 @@ def test_kpl_zt_time_date_only_evidence_confirms_same_capture_row_without_semant
         for item in tampered_policy["row_timestamp_witnesses"]
         if item["source"] == "开盘啦(kpl_limit_up_detail)"
     )
-    tampered_witness["date_only_evidence"]["evidence_sha256"] = "0" * 64
-    with pytest.raises(TP.TemporalPolicyError, match="哈希变化"):
+    tampered_witness["unit"] = "毫秒"
+    with pytest.raises(TP.TemporalPolicyError, match="行时间戳见证单位变化"):
         TP.build_runtime_timestamp_witness_index(tampered_policy, registry, lineage)
 
     key = ("002420", "T:20261119")
@@ -594,10 +593,8 @@ def test_kpl_zt_time_date_only_evidence_confirms_same_capture_row_without_semant
     same_meta = store["kpl.raw_columns.col_02"]["sample_meta"][key]
     other_meta = store["kpl.other_capture_field"]["sample_meta"][key]
     assert same_meta["as_of_date_origin"] == "record.timestamp"
-    assert same_meta["row_timestamp_witness"]["evidence_scope"] == "date_only_evidence"
-    assert same_meta["row_timestamp_witness"]["evidence_file"].endswith(
-        "20261211_kpl_cross_provider_semantics_correction.md"
-    )
+    assert same_meta["row_timestamp_witness"]["evidence_scope"] == "verified_field_semantics"
+    assert "evidence_file" not in same_meta["row_timestamp_witness"]
     assert TP.l1_date_eligible(store["kpl.raw_columns.col_02"], same_meta)
     assert other_meta["as_of_date_origin"] == "folder_inferred"
     assert not TP.l1_date_eligible(store["kpl.other_capture_field"], other_meta)

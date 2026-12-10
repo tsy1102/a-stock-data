@@ -2867,22 +2867,6 @@
         "KPL 精确接口资料或官方页面明确标记该字段并说明换手分母和更新时间。",
         "同一 KPL 路径的多日样本可与 KPL 官方页面标签和值逐股票核对；不得使用 KPH 值作为语义锚。"
       ]
-    },
-    {
-      "field_id": "开盘啦(kpl_limit_up_detail)::zt_time",
-      "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "The former meaning relied on cross-provider KPH numeric equality. Keep the exact KPL field unresolved until KPL-specific path documentation or same-product page evidence resolves it.",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/adjudications/20261211_kpl_cross_provider_semantics_correction.md",
-          "sha256": "eee27458329306535ca1974d89b29d293e043d53259740b171c2863fd16d2e41"
-        }
-      ],
-      "reopen_when": [
-        "KPL 精确接口资料或 KPL 官方产品页面明确标记对应字段，并能核对事件日、时区和首次/末次封板口径。",
-        "同一 KPL 路径的多日样本与 KPL 官方页面逐股票核对，能区分涨停时点候选；不得使用 KPH 值作为语义锚。"
-      ]
     }
   ]
 }

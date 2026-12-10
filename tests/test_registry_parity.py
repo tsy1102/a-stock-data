@@ -362,7 +362,7 @@ def test_empirical_semantics_withdrawals_have_reviewed_matrix_removals():
     }
 
 
-def test_kpl_semantic_withdrawal_restores_unknowns_and_allows_new_main_inflow_evidence():
+def test_kpl_semantic_withdrawal_restores_unknowns_and_allows_new_source_local_evidence():
     registry = registry_parity.fra.load_registry()
     expected_codes = {"zt_time", "max_seal", "seal_amount", "main_inflow", "turnover_real"}
     rows = {
@@ -374,14 +374,18 @@ def test_kpl_semantic_withdrawal_restores_unknowns_and_allows_new_main_inflow_ev
     assert set(rows) == expected_codes
     assert rows["main_inflow"]["status"] == "verified"
     assert rows["main_inflow"]["canonical"] == "kpl_limit_up_stock_net_inflow"
-    assert all(rows[code]["status"] == "unverified" for code in expected_codes - {"main_inflow"})
+    assert rows["zt_time"]["status"] == "verified"
+    assert rows["zt_time"]["canonical"] == "kpl_limit_up_event_time"
+    assert rows["zt_time"]["unit"] == "Unix 秒"
+    unresolved_codes = expected_codes - {"main_inflow", "zt_time"}
+    assert all(rows[code]["status"] == "unverified" for code in unresolved_codes)
     assert all(
         rows[code]["status_resolution"] == "historical_meaning_withdrawn_unresolved"
-        for code in expected_codes - {"main_inflow"}
+        for code in unresolved_codes
     )
     assert all(
         not rows[code].get("canonical") and not rows[code].get("meaning")
-        for code in expected_codes - {"main_inflow"}
+        for code in unresolved_codes
     )
 
 

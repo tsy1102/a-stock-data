@@ -223,13 +223,14 @@ def test_verified_kph_kpl_anchors_exclude_withdrawn_cross_provider_meanings():
     )
 
     assert {
-        ("kpl", code) for code in ("amount", "amplitude", "main_buy", "main_sell", "main_inflow")
+        ("kpl", code)
+        for code in ("amount", "amplitude", "main_buy", "main_sell", "main_inflow", "zt_time")
     } <= context["anchors"]
-    assert {
-        ("kpl", code) for code in ("zt_time", "max_seal", "seal_amount", "turnover_real")
-    } <= context["unverified_targets"]
+    assert {("kpl", code) for code in ("max_seal", "seal_amount", "turnover_real")} <= context[
+        "unverified_targets"
+    ]
     assert (
-        not {("kpl", code) for code in ("zt_time", "max_seal", "seal_amount", "turnover_real")}
+        not {("kpl", code) for code in ("max_seal", "seal_amount", "turnover_real")}
         & context["anchors"]
     )
 

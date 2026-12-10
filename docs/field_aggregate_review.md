@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 179 个 code；聚合定义不完整 105 个 code；疑似合并文本 837 条逐源记录。
+> 聚合歧义 179 个 code；聚合定义不完整 105 个 code；疑似合并文本 838 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3492,6 +3492,7 @@
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_19` | sector_code | 行业/板块分类代码（具体分类体系与层级未确认；不与 KPH industry_id 保证逐值等同） | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_20` | kpl_category_limit_up_stock_count | 同一来源交易日内，按 raw_columns.col_19 分类代码分组后，该代码对应的 KPL DailyLimitPerformance 涨停梯队返回记录数（采集器合并 PidType=1..5 响应）；不确认 col_19 的具体分类体系/层级，也不等同于 KPH 或开盘红的同名计数 | `verified` |
 | 开盘啦(kpl_limit_up_detail) | `raw_columns.col_21` | price | 现价（元；数据日收盘后采集时对应当日收盘价） | `verified` |
+| 开盘啦(kpl_limit_up_detail) | `zt_time` | kpl_limit_up_event_time | KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。 | `verified` |
 | 开盘啦(kpl_w8) | `Day` | w8_response_data_date | W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。 | `verified` |
 | 开盘啦(kpl_w8) | `actual_float_mv` | actual_float_mv | 开盘啦 W8 按其自身口径统计的实际流通市值，单位元；历史样本支持其由收盘价乘以该来源纳入的实际流通股数形成。股东纳入/排除规则及股本更新时点未确认，不等同于已验证的交易所指数自由流通量口径。 | `verified` |
 | 开盘啦(kpl_w8) | `board_tag` | board_tag | 个股所属题材/概念标签列表 | `verified` |

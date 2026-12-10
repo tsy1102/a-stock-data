@@ -11,7 +11,7 @@
       "collector_output_container": 23,
       "disproved": 424,
       "empirical_duplicate_alias": 3,
-      "historical_meaning_withdrawn_unresolved": 5,
+      "historical_meaning_withdrawn_unresolved": 4,
       "identity_reclassified_pending": 9,
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
@@ -30,9 +30,9 @@
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 442,
-      "verified": 2114,
-      "verified_by_empirical_addendum": 475,
+      "unverified": 441,
+      "verified": 2115,
+      "verified_by_empirical_addendum": 476,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 760
@@ -39936,19 +39936,16 @@
         "开盘啦(kpl_limit_up_detail)"
       ],
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kpl_limit_up_event_time",
+      "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+      "unit": "Unix 秒",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "开盘啦(kpl_limit_up_detail)": "unverified"
+        "开盘啦(kpl_limit_up_detail)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ztjs",
@@ -46756,6 +46753,9 @@
       "开盘啦(kpl_w8)"
     ],
     "kpl_limit_up_stock_net_inflow": [
+      "开盘啦(kpl_limit_up_detail)"
+    ],
+    "kpl_limit_up_event_time": [
       "开盘啦(kpl_limit_up_detail)"
     ]
   },
@@ -318155,26 +318155,182 @@
       "code": "zt_time",
       "identity": "开盘啦(kpl_limit_up_detail)::zt_time",
       "path": "zt_time",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kpl_limit_up_event_time",
+      "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+      "unit": "Unix 秒",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
+        "2026-12-11 KPL DailyLimitPerformance zt_time 来源内定案",
         "20261023/20261023_collision_report.json",
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
       ],
-      "status": "unverified",
-      "status_resolution": "historical_meaning_withdrawn_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "unverified"
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261211-kpl-daily-limit-zt-time-round144"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261211_kpl_zt_time_round144.md",
+        "evidence_sha256": "da9a8e78ba70cb0bc8d89b3b105722490f1bde063d6380548151b35ceec3e376",
+        "sample": {
+          "scope": "保留期内 2026-10-15 至 2026-12-08 的 32 个 KPL 来源交易日；raw_kpl.trade_date、raw_kpl.capture_date、sources.kpl.as_of_date 逐目录核对；DailyLimitPerformance zt_time、raw row[4]、raw_columns.col_04",
+          "comparison_count": 2456,
+          "matched_count": 2456,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "observation_count": 2456,
+          "stock_count": 1291,
+          "sample_trade_dates": [
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-23",
+            "2026-10-26",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-12",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27",
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-08"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-23",
+          "2026-10-26",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-08"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "2026-12-11 KPL DailyLimitPerformance zt_time 来源内定案",
+          "canonical": "kpl_limit_up_event_time",
+          "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+          "unit": "Unix 秒",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
+          "status": "verified",
+          "adjudication_id": "20261211-kpl-daily-limit-zt-time-round144",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261211_kpl_zt_time_round144.md",
+          "evidence_sha256": "da9a8e78ba70cb0bc8d89b3b105722490f1bde063d6380548151b35ceec3e376",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_limit_up_event_time",
+              "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+              "unit": "Unix 秒"
+            }
+          },
+          "sample": {
+            "scope": "保留期内 2026-10-15 至 2026-12-08 的 32 个 KPL 来源交易日；raw_kpl.trade_date、raw_kpl.capture_date、sources.kpl.as_of_date 逐目录核对；DailyLimitPerformance zt_time、raw row[4]、raw_columns.col_04",
+            "comparison_count": 2456,
+            "matched_count": 2456,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 2456,
+            "stock_count": 1291,
+            "sample_trade_dates": [
+              "2026-10-15",
+              "2026-10-16",
+              "2026-10-19",
+              "2026-10-20",
+              "2026-10-21",
+              "2026-10-23",
+              "2026-10-26",
+              "2026-10-28",
+              "2026-10-29",
+              "2026-10-30",
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-09",
+              "2026-11-10",
+              "2026-11-12",
+              "2026-11-16",
+              "2026-11-17",
+              "2026-11-18",
+              "2026-11-19",
+              "2026-11-24",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-11-30",
+              "2026-12-01",
+              "2026-12-02",
+              "2026-12-03",
+              "2026-12-04",
+              "2026-12-08"
+            ]
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "adjudications": [
         {
@@ -318240,6 +318396,83 @@
           "restored_status": "unverified",
           "restored_status_resolution": "historical_meaning_withdrawn_unresolved",
           "rationale": "The former meaning relied on numerical equality to the distinct KPH provider; equality is not a KPL semantic definition."
+        },
+        {
+          "id": "20261211-kpl-daily-limit-zt-time-round144",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_kpl_zt_time_round144.json",
+          "evidence_file": "research/20261211_kpl_zt_time_round144.md",
+          "evidence_sha256": "da9a8e78ba70cb0bc8d89b3b105722490f1bde063d6380548151b35ceec3e376",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "historical_meaning_withdrawn_unresolved",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kpl_limit_up_event_time",
+              "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+              "unit": "Unix 秒"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "开盘啦官方复盘说明明确将涨停时间列为涨停复盘要素。保留期内 32 个来源日期、2456 条同接口记录的 zt_time 均为正整数 Unix 秒；转换为北京时间后日期 2456/2456 与逐批确认的来源数据日一致。有原始位置副本的 2426 条中，row[4] 与 raw_columns.col_04 均精确对应 zt_time。本裁决仅确认精确 KPL 路径及时间单位，不推断首次/末次封板口径，不使用其他提供方数值。",
+          "sample": {
+            "scope": "保留期内 2026-10-15 至 2026-12-08 的 32 个 KPL 来源交易日；raw_kpl.trade_date、raw_kpl.capture_date、sources.kpl.as_of_date 逐目录核对；DailyLimitPerformance zt_time、raw row[4]、raw_columns.col_04",
+            "comparison_count": 2456,
+            "matched_count": 2456,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "observation_count": 2456,
+            "stock_count": 1291,
+            "sample_trade_dates": [
+              "2026-10-15",
+              "2026-10-16",
+              "2026-10-19",
+              "2026-10-20",
+              "2026-10-21",
+              "2026-10-23",
+              "2026-10-26",
+              "2026-10-28",
+              "2026-10-29",
+              "2026-10-30",
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-09",
+              "2026-11-10",
+              "2026-11-12",
+              "2026-11-16",
+              "2026-11-17",
+              "2026-11-18",
+              "2026-11-19",
+              "2026-11-24",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-11-30",
+              "2026-12-01",
+              "2026-12-02",
+              "2026-12-03",
+              "2026-12-04",
+              "2026-12-08"
+            ]
+          }
         }
       ]
     },

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.15] - 2026-12-11
+
+### 字段轮转第 144 轮：来源内定案 KPL `zt_time`
+- 开盘啦官方复盘说明列出“涨停时间”要素；保留期内 32 个来源日的 2,456 条 KPL `DailyLimitPerformance` 样本均为 Unix 秒，转换后的北京时间日期与逐批确认的来源日一致，且落在 A 股交易时段；有原始位置副本的 2,426 条均逐值对应 `row[4]` / `raw_columns.col_04`。
+- 将 `开盘啦(kpl_limit_up_detail)::zt_time` 定义为 KPL 涨停时间戳（Unix 秒，UTC+8 显示），不推断首次/末次触板口径，不与 KPH 或其他来源建立映射。日常未验证路径从 322 降至 321；未运行采集。
+- 同步将该时间戳的同记录日期见证从旧的“仅日期证据”切换为注册表已验证语义，并调整相应回归，继续限定同证券、同交易日键和同采集目录。
+- 证据及边界见[第 144 轮研究](docs/field_verification/research/20261211_kpl_zt_time_round144.md)、[采集清单](docs/field_verification/research/20261211_kpl_zt_time_capture_manifest_round144.csv)、[逐条样本](docs/field_verification/research/20261211_kpl_zt_time_samples_round144.csv)和[裁决记录](docs/field_verification/adjudications/20261211_kpl_zt_time_round144.json)。
+
 ## [17.9.14] - 2026-12-11
 
 ### 字段轮转第 143 轮：来源内定案 KPL `main_inflow`

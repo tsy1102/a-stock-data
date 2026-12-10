@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-11",
+  "evidence_file": "docs/field_verification/research/20261211_kpl_zt_time_round144.md",
+  "evidence_sha256": "da9a8e78ba70cb0bc8d89b3b105722490f1bde063d6380548151b35ceec3e376",
+  "decisions": [
+    {
+      "id": "20261211-kpl-daily-limit-zt-time-round144",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "zt_time"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "historical_meaning_withdrawn_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_limit_up_event_time",
+      "meaning": "KPL DailyLimitPerformance 个股涨停明细所记录的涨停时间；原值为 Unix 秒，按北京时间 UTC+8 显示。首次触板/最终封板选点规则未公开。",
+      "unit": "Unix 秒",
+      "section": "2026-12-11 KPL DailyLimitPerformance zt_time 来源内定案",
+      "rationale": "开盘啦官方复盘说明明确将涨停时间列为涨停复盘要素。保留期内 32 个来源日期、2456 条同接口记录的 zt_time 均为正整数 Unix 秒；转换为北京时间后日期 2456/2456 与逐批确认的来源数据日一致。有原始位置副本的 2426 条中，row[4] 与 raw_columns.col_04 均精确对应 zt_time。本裁决仅确认精确 KPL 路径及时间单位，不推断首次/末次封板口径，不使用其他提供方数值。",
+      "sample": {
+        "scope": "保留期内 2026-10-15 至 2026-12-08 的 32 个 KPL 来源交易日；raw_kpl.trade_date、raw_kpl.capture_date、sources.kpl.as_of_date 逐目录核对；DailyLimitPerformance zt_time、raw row[4]、raw_columns.col_04",
+        "comparison_count": 2456,
+        "matched_count": 2456,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "observation_count": 2456,
+        "stock_count": 1291,
+        "sample_trade_dates": [
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-23",
+          "2026-10-26",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-08"
+        ]
+      },
+      "external_evidence": [
+        {
+          "url": "https://www.kaipanla.com/article/35181",
+          "claim": "开盘啦官方复盘说明将涨停时间列为涨停复盘要素；未公开 DailyLimitPerformance 数组列号合同。"
+        }
+      ]
+    }
+  ]
+}

@@ -615,9 +615,29 @@ def select_method_candidate_frontier(method_candidates_by_left, global_candidate
 
 
 def load_field_coverage_index(
-    folder_paths, trading_dates, event_start, event_end, registry_statuses=None
+    folder_paths,
+    trading_dates,
+    event_start,
+    event_end,
+    registry_statuses=None,
+    *,
+    refresh_stale_cache=False,
 ):
     coverage_root = os.path.join(ROOT, ".tmp", "field_evidence_coverage")
+    refresh_options = {}
+    if refresh_stale_cache:
+        try:
+            from scripts import field_evidence_coverage as FEC
+        except ModuleNotFoundError:
+            import field_evidence_coverage as FEC
+
+        refresh_options = {
+            "refresh_stale_cache": True,
+            "cache_fingerprint": FEC.coverage_input_fingerprint(),
+            "refresh_coverage": lambda folder, metadata: FEC.refresh_daily_coverage(
+                folder, metadata, data_dir=DATA_DIR
+            ),
+        }
     return CCT.load_field_coverage_index(
         folder_paths,
         trading_dates,
@@ -625,6 +645,7 @@ def load_field_coverage_index(
         event_end,
         coverage_root,
         registry_statuses=registry_statuses,
+        **refresh_options,
     )
 
 
@@ -1185,7 +1206,9 @@ def run(args):
         diagnostics.append("注册表或来源谱系未通过完整性校验；本轮不执行字段对撞")
     target_reviews, target_review_warnings, _target_reviews_valid = CTR.load_reviews()
     diagnostics.extend(target_review_warnings)
-    left_ids, deferred_target_reviews = CTR.filter_targets(left_ids, target_reviews)
+    left_ids, deferred_target_reviews = CTR.filter_targets(
+        left_ids, target_reviews, lineage=_SOURCE_LINEAGE
+    )
     if deferred_target_reviews:
         diagnostics.append(
             f"字段级搁置目标={len(deferred_target_reviews)}；详情及重开条件见候选覆盖报告"
@@ -1449,6 +1472,7 @@ def run(args):
         folder_window.event_start,
         folder_window.event_end,
         registry_statuses=registry_context["source_field_statuses"],
+        refresh_stale_cache=True,
     )
     diagnostics.extend(field_coverage_index["diagnostics"])
     candidate_triage = build_candidate_triage(

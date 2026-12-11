@@ -9,6 +9,8 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from scripts import source_lineage_api as SLA
+
 SCHEMA_VERSION = 1
 VERIFY_DIR = Path(__file__).resolve().parents[1] / "docs" / "field_verification"
 STATE_PATH = VERIFY_DIR / "collision_target_reviews.json"
@@ -128,15 +130,76 @@ def load_reviews(
 
 
 def filter_targets(
-    field_ids: list[str], reviews: dict[str, dict[str, Any]]
+    field_ids: list[str],
+    reviews: dict[str, dict[str, Any]],
+    *,
+    lineage: dict[str, Any] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
-    """Remove only exact, currently evidenced deferred field identities."""
+    """Remove currently evidenced deferred identities across registered aliases.
+
+    Collision reports use runtime IDs such as ``kpl.max_seal`` while review
+    decisions may retain registry IDs such as
+    ``开盘啦(kpl_limit_up_detail)::max_seal``. Resolve both through the
+    confirmed source-lineage aliases and the exact runtime path normalizer so
+    a valid deferral applies to the same field without crossing providers.
+    """
+    if lineage is None:
+        lineage = SLA.load_source_lineage()
+
+    def identity_keys(field_id: str) -> set[tuple[str, str]]:
+        if "::" in field_id:
+            source, code = field_id.split("::", 1)
+        else:
+            source, separator, code = field_id.partition(".")
+            if not separator:
+                bracket = field_id.find("[")
+                if bracket <= 0:
+                    return {(field_id, "")}
+                source, code = field_id[:bracket], field_id[bracket:]
+        if not source or not code:
+            return set()
+
+        runtime_sources = lineage.get("runtime_sources", {})
+        aliases = (
+            [source]
+            if source in runtime_sources
+            else SLA.runtime_aliases_for_source(source, lineage)
+        )
+        if not aliases:
+            return {(source, code)}
+        return {
+            (alias, SLA.normalize_runtime_field_code(alias, code))
+            for alias in aliases
+            if alias in runtime_sources
+        }
+
+    normalized_reviews = [(identity_keys(field_id), review) for field_id, review in reviews.items()]
     active: list[str] = []
     deferred: list[dict[str, Any]] = []
+    deferred_review_ids: set[str] = set()
     for field_id in field_ids:
-        review = reviews.get(field_id)
-        if review is None or review.get("status") != "deferred":
+        target_keys = identity_keys(field_id)
+        matching = [
+            review
+            for review_keys, review in normalized_reviews
+            if target_keys and target_keys.intersection(review_keys)
+        ]
+        if not matching:
             active.append(field_id)
+            continue
+
+        # A newer explicit activation reopens the identity even if an older
+        # alias spelling remains deferred. On the same review date, prefer
+        # active so conflicting aliases fail open instead of suppressing work.
+        review = max(
+            matching,
+            key=lambda item: (item.get("reviewed_on", ""), item.get("status") == "active"),
+        )
+        if review.get("status") == "deferred":
+            review_id = review.get("field_id")
+            if isinstance(review_id, str) and review_id not in deferred_review_ids:
+                deferred.append(review)
+                deferred_review_ids.add(review_id)
         else:
-            deferred.append(review)
+            active.append(field_id)
     return active, deferred

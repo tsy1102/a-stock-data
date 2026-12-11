@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -22,12 +23,35 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DEFAULT_DATA_DIR = os.path.join(REPO_ROOT, "docs", "field_verification")
 LOCAL_STATE_DIR = os.path.join(REPO_ROOT, ".tmp", "field_evidence_coverage")
 TRADING_WINDOW_DAYS = 7
+COVERAGE_ALGORITHM_VERSION = 1
 ZHB_BRANCH_SOURCES = {
     "stat": "ZHB-tdxstat",
     "stat2": "ZHB-tdxstat2",
     "tipinfo": "ZHB-tipinfo",
 }
 COMPOSITE_TEXT = re.compile(r"[/／+＋、;；]|(?:或|兼)")
+
+
+def coverage_input_fingerprint() -> str:
+    """Identify the registry and policies that determine cached field coverage."""
+    inputs = (
+        "docs/field_verification/field_registry.json",
+        "docs/field_verification/source_lineage.json",
+        "docs/field_verification/temporal_policy.json",
+        "scripts/capture_retention.py",
+        "scripts/collision_dates.py",
+    )
+    digest = hashlib.sha256()
+    digest.update(f"coverage-algorithm:{COVERAGE_ALGORITHM_VERSION}\0".encode("ascii"))
+    for relative in inputs:
+        path = os.path.join(REPO_ROOT, *relative.split("/"))
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        with open(path, "rb") as handle:
+            digest.update(handle.read())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
 
 sys.path.insert(0, SCRIPT_DIR)
 import collision_dates as cdates
@@ -442,6 +466,7 @@ def build_field_coverage(
     target_counts = Counter(row["identity_status"] for row in field_rows)
     summary = {
         "status": "ok",
+        "input_fingerprint": coverage_input_fingerprint(),
         "report_date": report_date.isoformat(),
         "date_policy": "same as collision_dates; source_as_of or record event date required for qualified coverage",
         "trading_window_days": TRADING_WINDOW_DAYS,

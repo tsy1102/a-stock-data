@@ -2924,6 +2924,30 @@
         "东方财富第一方契约明确区分 fltt=2、fields=f1-f250 下 stock/get::f2 的响应含义与普通 fltt=1 报价项及十档上下文。",
         "后续合格项目 raw 在相同 endpoint/参数下出现非占位 data.f2，并有同记录 f86 日期见证及已验证行情锚可作值级核对。"
       ]
+    },
+    {
+      "field_id": "新浪(hq.sinajs)::[36]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-11",
+      "rationale": "32 个来源日期上仅覆盖两只北交所证券，两只股票同日 [36] 值完全相同；3 组可比较的新浪官方契约锚均未命中，未找到北交所扩展槽位 [36] 的官方定义。保持 unverified；没有新增独立证券或槽位契约前，暂停重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261211_collision_target_alias_cache_round157.md",
+          "sha256": "139fdb2598f69459fc0a307854a36079ccd8727f7872838479ec9a5b40fcbf38"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_sina_field36_samples_round157.csv",
+          "sha256": "37d50fb2655cff4bc454fa2bea93a36d628e29936dfd171f93e28ae8b9945728"
+        },
+        {
+          "path": "docs/field_verification/20261211/round157_cache_refresh_closed_loop/20261211_collision_report.json",
+          "sha256": "7df78f5016880ac3cf5ad7f51ed468d1dbc79de17671a51d81fad12a3e63d347"
+        }
+      ],
+      "reopen_when": [
+        "新浪或北交所官方资料精确定义 hq.sinajs.cn 北交所扩展槽位 [36]。",
+        "新增足量、来源日期合格且值有区分度的北交所证券样本，能对照官方同记录字段并满足项目的信息配对规则。"
+      ]
     }
   ]
 }

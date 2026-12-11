@@ -88,3 +88,80 @@ def test_repository_review_ledger_defers_its_evidenced_target():
     assert warnings == []
     assert active == []
     assert [review["field_id"] for review in deferred] == ["ulist239.f63"]
+
+
+def test_registry_source_review_matches_runtime_alias_without_crossing_providers():
+    review = {
+        "field_id": "开盘红::market_cap",
+        "status": "deferred",
+        "reviewed_on": "2026-12-11",
+    }
+
+    active, deferred = target_reviews.filter_targets(
+        ["kph.market_cap", "kpl.market_cap"],
+        {review["field_id"]: review},
+    )
+
+    assert active == ["kpl.market_cap"]
+    assert [row["field_id"] for row in deferred] == ["开盘红::market_cap"]
+
+
+def test_kpl_raw_column_review_matches_its_named_runtime_alias():
+    review = {
+        "field_id": "开盘啦(kpl_limit_up_detail)::max_seal",
+        "status": "deferred",
+        "reviewed_on": "2026-12-11",
+    }
+
+    active, deferred = target_reviews.filter_targets(
+        ["kpl.raw_columns.col_07", "kpl.max_seal"],
+        {review["field_id"]: review},
+    )
+
+    assert active == []
+    assert [row["field_id"] for row in deferred] == [review["field_id"]]
+
+
+def test_newer_active_alias_review_reopens_deferred_identity():
+    deferred = {
+        "field_id": "开盘啦(kpl_limit_up_detail)::max_seal",
+        "status": "deferred",
+        "reviewed_on": "2026-12-10",
+    }
+    active_review = {
+        "field_id": "kpl.max_seal",
+        "status": "active",
+        "reviewed_on": "2026-12-11",
+    }
+
+    active, deferred_rows = target_reviews.filter_targets(
+        ["kpl.raw_columns.col_07"],
+        {deferred["field_id"]: deferred, active_review["field_id"]: active_review},
+    )
+
+    assert active == ["kpl.raw_columns.col_07"]
+    assert deferred_rows == []
+
+
+def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields():
+    loaded, warnings, usable = target_reviews.load_reviews()
+    targets = [
+        "kph.market_cap",
+        "kph.turnover_rate",
+        "kpl.max_seal",
+        "kpl.raw_columns.col_07",
+        "kpl.turnover_real",
+        "kpl.raw_columns.col_14",
+    ]
+
+    active, deferred = target_reviews.filter_targets(targets, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {row["field_id"] for row in deferred} == {
+        "开盘红::market_cap",
+        "开盘红::turnover_rate",
+        "开盘啦(kpl_limit_up_detail)::max_seal",
+        "开盘啦(kpl_limit_up_detail)::turnover_real",
+    }

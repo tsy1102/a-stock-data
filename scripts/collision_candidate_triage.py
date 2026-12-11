@@ -22,6 +22,10 @@ def load_field_coverage_index(
     event_end,
     coverage_root,
     registry_statuses=None,
+    *,
+    refresh_stale_cache=False,
+    cache_fingerprint=None,
+    refresh_coverage=None,
 ):
     """Read cached sample coverage while resolving field status from today's registry."""
     selected_day_keys = {f"T:{str(value).replace('-', '')}" for value in trading_dates}
@@ -39,7 +43,10 @@ def load_field_coverage_index(
     source_statuses = defaultdict(lambda: defaultdict(set))
     diagnostics = []
     coverage_paths = set()
+    attempted_coverage_paths = set()
     stale_registry_statuses = set()
+    cache_refresh_count = 0
+    cache_refresh_failures = 0
     metadata_count = 0
     metadata_errors = 0
     for folder in folder_paths:
@@ -82,24 +89,71 @@ def load_field_coverage_index(
 
         coverage_meta = metadata.get("field_evidence_coverage")
         if not isinstance(coverage_meta, dict):
-            continue
+            coverage_meta = {}
         report_day = re.sub(r"[^0-9]", "", str(coverage_meta.get("report_date") or capture_day))
         if not re.fullmatch(r"\d{8}", report_day):
             continue
         coverage_path = os.path.join(coverage_root, f"coverage_{report_day}.json")
-        if coverage_path in coverage_paths or not os.path.isfile(coverage_path):
+        if coverage_path in attempted_coverage_paths:
             continue
-        coverage_paths.add(coverage_path)
-        try:
-            with open(coverage_path, encoding="utf-8") as handle:
-                coverage_doc = json.load(handle)
-        except (OSError, ValueError, TypeError) as exc:
-            diagnostics.append(f"字段覆盖详情读取失败：{os.path.basename(coverage_path)} ({exc})")
+        attempted_coverage_paths.add(coverage_path)
+
+        def read_coverage(path):
+            try:
+                with open(path, encoding="utf-8") as handle:
+                    document = json.load(handle)
+            except (OSError, ValueError, TypeError):
+                return None
+            if not isinstance(document, dict) or not isinstance(document.get("fields"), list):
+                return None
+            return document
+
+        def read_fingerprint(document):
+            summary = document.get("summary")
+            return summary.get("input_fingerprint") if isinstance(summary, dict) else None
+
+        coverage_doc = read_coverage(coverage_path)
+        cache_stale = coverage_doc is None or (
+            refresh_stale_cache and read_fingerprint(coverage_doc) != cache_fingerprint
+        )
+        if refresh_stale_cache and cache_stale:
+            folder_day = re.sub(r"[^0-9]", "", os.path.basename(os.path.normpath(folder_path)))
+            refresh_path = os.path.join(coverage_root, f"coverage_{folder_day}.json")
+            try:
+                if refresh_coverage is None:
+                    raise RuntimeError("缺少字段覆盖缓存刷新函数")
+                refresh_result = refresh_coverage(folder_path, metadata)
+                if not isinstance(refresh_result, dict) or refresh_result.get("status") != "ok":
+                    raise RuntimeError(
+                        str(
+                            refresh_result.get("status")
+                            if isinstance(refresh_result, dict)
+                            else "invalid result"
+                        )
+                    )
+                refreshed_doc = read_coverage(refresh_path)
+                if refreshed_doc is None or read_fingerprint(refreshed_doc) != cache_fingerprint:
+                    raise RuntimeError("刷新后的覆盖缓存缺失或输入指纹不匹配")
+                coverage_doc = refreshed_doc
+                coverage_path = refresh_path
+                cache_refresh_count += 1
+            except Exception as exc:
+                cache_refresh_failures += 1
+                diagnostics.append(
+                    f"字段覆盖缓存过期且刷新失败，已跳过旧索引：{os.path.basename(refresh_path)} ({exc})"
+                )
+                continue
+        elif cache_stale:
+            diagnostics.append(
+                f"字段覆盖索引缺失、格式无效或输入指纹过期：{os.path.basename(coverage_path)}"
+            )
             continue
+
         rows = coverage_doc.get("fields") if isinstance(coverage_doc, dict) else None
         if not isinstance(rows, list):
             diagnostics.append(f"字段覆盖详情格式无效：{os.path.basename(coverage_path)}")
             continue
+        coverage_paths.add(coverage_path)
         for row in rows:
             if not isinstance(row, dict):
                 continue
@@ -173,6 +227,8 @@ def load_field_coverage_index(
             "coverage_identity_count": len(coverage_records),
             "detail_status": "available" if coverage_paths else "unavailable",
             "stale_registry_status_count": len(stale_registry_statuses),
+            "cache_refresh_count": cache_refresh_count,
+            "cache_refresh_failures": cache_refresh_failures,
         },
         "diagnostics": diagnostics
         + (

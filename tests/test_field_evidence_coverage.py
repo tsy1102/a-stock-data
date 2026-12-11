@@ -1,9 +1,16 @@
 import datetime as dt
 import json
+import re
 from types import SimpleNamespace
 
 from scripts import field_evidence_coverage as coverage
 from scripts import temporal_policy as temporal_policy
+
+
+def test_coverage_input_fingerprint_is_a_stable_sha256():
+    fingerprint = coverage.coverage_input_fingerprint()
+
+    assert re.fullmatch(r"[0-9a-f]{64}", fingerprint)
 
 
 def _lineage(*sources):

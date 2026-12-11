@@ -8,7 +8,12 @@ import pytest
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
-from scripts import collision_candidate_reviews, collision_dates, collision_rules
+from scripts import (
+    collision_candidate_reviews,
+    collision_candidate_triage,
+    collision_dates,
+    collision_rules,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -2220,6 +2225,96 @@ def test_local_field_coverage_uses_current_registry_status_over_stale_cache(tmp_
     assert target["sources"][0]["registry_status"] == "verified"
     assert index["summary"]["stale_registry_status_count"] == 1
     assert any("已按当前逐源注册表状态校正" in item for item in index["diagnostics"])
+
+
+def test_stale_field_coverage_cache_is_refreshed_before_collision_triage(tmp_path):
+    folder = tmp_path / "docs" / "field_verification" / "20261019"
+    folder.mkdir(parents=True)
+    coverage_dir = tmp_path / ".tmp" / "field_evidence_coverage"
+    coverage_dir.mkdir(parents=True)
+    meta = {
+        "data_date": "2026-10-19",
+        "field_evidence_coverage": {"report_date": "2026-10-19", "status": "ok"},
+    }
+    (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    cache_path = coverage_dir / "coverage_20261019.json"
+    cache_path.write_text(
+        json.dumps({"fields": [], "summary": {"input_fingerprint": "old"}}),
+        encoding="utf-8",
+    )
+    fresh_fingerprint = "current-registry-policy-fingerprint"
+
+    def refresh(folder_path, metadata):
+        cache_path.write_text(
+            json.dumps(
+                {
+                    "summary": {"input_fingerprint": fresh_fingerprint},
+                    "fields": [
+                        {
+                            "source": "Foo",
+                            "code": "bar",
+                            "registry_status": "unverified",
+                            "identity_status": "mapped",
+                            "runtime_aliases": ["foo"],
+                            "source_as_of_days": ["T:20261019"],
+                            "candidate_days": ["T:20261019"],
+                            "source_as_of_sample_counts": {"T:20261019": 20},
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        return {"status": "ok"}
+
+    index = collision_candidate_triage.load_field_coverage_index(
+        [str(folder)],
+        ["2026-10-19"],
+        date(2026, 10, 13),
+        date(2026, 10, 19),
+        str(coverage_dir),
+        refresh_stale_cache=True,
+        cache_fingerprint=fresh_fingerprint,
+        refresh_coverage=refresh,
+    )
+
+    assert index["summary"]["cache_refresh_count"] == 1
+    assert index["summary"]["cache_refresh_failures"] == 0
+    assert index["records"][("Foo", "bar")]["source_as_of_days"] == {"T:20261019"}
+
+
+def test_malformed_field_coverage_summary_is_refreshed_without_crashing(tmp_path):
+    folder = tmp_path / "docs" / "field_verification" / "20261019"
+    folder.mkdir(parents=True)
+    coverage_dir = tmp_path / ".tmp" / "field_evidence_coverage"
+    coverage_dir.mkdir(parents=True)
+    meta = {"data_date": "2026-10-19"}
+    (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    cache_path = coverage_dir / "coverage_20261019.json"
+    cache_path.write_text(json.dumps({"fields": [], "summary": []}), encoding="utf-8")
+    fresh_fingerprint = "current-registry-policy-fingerprint"
+
+    def refresh(folder_path, metadata):
+        cache_path.write_text(
+            json.dumps({"summary": {"input_fingerprint": fresh_fingerprint}, "fields": []}),
+            encoding="utf-8",
+        )
+        return {"status": "ok"}
+
+    index = collision_candidate_triage.load_field_coverage_index(
+        [str(folder)],
+        ["2026-10-19"],
+        date(2026, 10, 13),
+        date(2026, 10, 19),
+        str(coverage_dir),
+        refresh_stale_cache=True,
+        cache_fingerprint=fresh_fingerprint,
+        refresh_coverage=refresh,
+    )
+
+    assert index["summary"]["cache_refresh_count"] == 1
+    assert index["summary"]["cache_refresh_failures"] == 0
+    assert index["summary"]["detail_status"] == "available"
 
 
 def test_candidate_triage_reports_provider_local_contract_scope():

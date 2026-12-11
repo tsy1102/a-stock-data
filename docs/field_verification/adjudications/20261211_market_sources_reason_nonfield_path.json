@@ -1,0 +1,68 @@
+{
+  "audit_date": "2026-12-11",
+  "retention_floor": "2026-10-15",
+  "source": "市场源(market_sources)",
+  "action": "disprove_non_field_schema_tokens",
+  "qualified_batches": 29,
+  "raw_batches_scanned": 32,
+  "unique_raw_hashes": 32,
+  "raw_response_reason_key_hits": 0,
+  "raw_exact_scalar_value_reason_hits": 0,
+  "raw_project_metadata_reason_key_hits": 5,
+  "evidence_files": [
+    "docs/field_verification/adjudications/20261211_market_sources_reason_nonfield_path.md",
+    "docs/field_verification/adjudications/20261211_market_sources_reason_nonfield_path.json",
+    "docs/field_verification/research/20261211_market_sources_reason_manifest_round148.csv",
+    "docs/field_verification/research/20261211_market_sources_reason_audit_round148.json",
+    "docs/field_verification/source_lineage.json",
+    "scripts/capture_field_probe.py",
+    "scripts/capture_archive.py",
+    "scripts/levistock_daily_probe.py"
+  ],
+  "scope_note": "仅排除精确身份 市场源(market_sources)::reason；保留其他来源的 reason 字段、历史原始归档、采集器元数据及字段定义。",
+  "decisions": [
+    {
+      "source": "市场源(market_sources)",
+      "code_path": "reason",
+      "identity": "市场源(market_sources)::reason",
+      "previous": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "reason",
+          "sources": [
+            "开盘红(Levistock适配)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "reason",
+          "meaning": "题材归因",
+          "unit": "",
+          "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+        }
+      },
+      "decision": "disproved",
+      "status_resolution": "not_field_schema_token",
+      "adjudication_evidence_id": "market-sources-reason-nonfield-20261211:市场源(market_sources)::reason",
+      "reason": "保留期内 29 个 market_sources 成功且 n_error=0 的完整 raw 响应树中，reason 作为上游响应对象键命中 0 次，作为精确标量值命中 0 次。32 批 raw 中仅有 5 次键命中，均位于采集器自写的 $.__source_meta__.levistock_daily_candidate.reason；该本地状态由候选探针生成，不是提供方响应字段。只排除精确身份 市场源(market_sources)::reason，不调整其他来源同名路径、别名、映射或字段释义。"
+    }
+  ]
+}

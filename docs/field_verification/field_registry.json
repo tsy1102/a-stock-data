@@ -7,9 +7,9 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 143,
+      "aggregate_status_scope_unresolved": 142,
       "collector_output_container": 23,
-      "disproved": 424,
+      "disproved": 425,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 3,
       "identity_reclassified_pending": 9,
@@ -18,7 +18,7 @@
       "manual_semantic_retraction": 4,
       "matched": 667,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 110,
+      "not_field_schema_token": 111,
       "official_contract": 31,
       "project_derived_capture_output": 37,
       "reference_scope_reconciled": 3,
@@ -30,7 +30,7 @@
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 440,
+      "unverified": 439,
       "verified": 2116,
       "verified_by_empirical_addendum": 477,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -32144,7 +32144,6 @@
       "source": null,
       "sources": [
         "东财-热榜(em_hot)",
-        "市场源(market_sources)",
         "开盘红"
       ],
       "section": "",
@@ -32155,16 +32154,12 @@
       "status": "conflict",
       "source_statuses": {
         "东财-热榜(em_hot)": "verified",
-        "市场源(market_sources)": "unverified",
         "开盘红": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
-        "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ"
+        "meaning_differs"
       ]
     },
     {
@@ -301929,11 +301924,14 @@
       "canonical": "",
       "meaning": "",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-11 market_sources 非字段路径裁决",
+      "sections": [
+        "2026-12-11 market_sources 非字段路径裁决"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
+        "adjudication_evidence_id": "market-sources-reason-nonfield-20261211:市场源(market_sources)::reason",
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": "verified",
@@ -301943,7 +301941,7 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "verified"
+          "not_field_schema_token"
         ]
       },
       "reference_evidence": [],
@@ -301961,6 +301959,59 @@
         "meaning": "题材归因",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "开盘红(Levistock适配)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "registry_aggregate": {
+          "code": "reason",
+          "sources": [
+            "开盘红(Levistock适配)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "reason",
+          "meaning": "题材归因",
+          "unit": "",
+          "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-reason-nonfield-20261211:市场源(market_sources)::reason",
+        "decision": "disproved",
+        "decision_date": "2026-12-11",
+        "decision_note": "docs/field_verification/adjudications/20261211_market_sources_reason_nonfield_path.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261211_market_sources_reason_nonfield_path.md",
+          "docs/field_verification/adjudications/20261211_market_sources_reason_nonfield_path.json",
+          "docs/field_verification/research/20261211_market_sources_reason_manifest_round148.csv",
+          "docs/field_verification/research/20261211_market_sources_reason_audit_round148.json",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_field_probe.py",
+          "scripts/capture_archive.py",
+          "scripts/levistock_daily_probe.py"
+        ],
+        "reason": "保留期内 29 个 market_sources 成功且 n_error=0 的完整 raw 响应树中，reason 作为上游响应对象键命中 0 次，作为精确标量值命中 0 次。32 批 raw 中仅有 5 次键命中，均位于采集器自写的 $.__source_meta__.levistock_daily_candidate.reason；该本地状态由候选探针生成，不是提供方响应字段。只排除精确身份 市场源(market_sources)::reason，不调整其他来源同名路径、别名、映射或字段释义。",
+        "sample_as_of_dates": [],
+        "sample_count_per_path": 0
       }
     },
     {

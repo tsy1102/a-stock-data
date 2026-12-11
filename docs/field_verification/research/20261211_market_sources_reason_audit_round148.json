@@ -1,0 +1,110 @@
+{
+  "audit_date": "2026-12-11",
+  "retention_floor": "2026-10-15",
+  "source": "市场源(market_sources)",
+  "code_path": "reason",
+  "identity": "市场源(market_sources)::reason",
+  "action": "disprove_non_field_schema_tokens",
+  "raw_batches": 32,
+  "qualified_batches": 29,
+  "qualified_data_date_range": [
+    "20261015",
+    "20261208"
+  ],
+  "date_directories_without_raw_market_sources": 18,
+  "unique_raw_hashes": 32,
+  "raw_total_key_entries_scanned": 596548,
+  "raw_response_reason_key_hits": 0,
+  "raw_response_reason_key_paths": {},
+  "raw_project_metadata_reason_key_hits": 5,
+  "raw_project_metadata_reason_key_paths": {
+    "$.__source_meta__.levistock_daily_candidate.reason": 5
+  },
+  "raw_exact_scalar_value_reason_hits": 0,
+  "raw_exact_scalar_value_reason_paths": {},
+  "raw_response_error_marker_batches": [
+    {
+      "folder": "20261026",
+      "paths": "$.kpl_sentiment.__error__"
+    },
+    {
+      "folder": "20261202",
+      "paths": "$.kpl_plate_strength.__error__"
+    }
+  ],
+  "excluded_batches": [
+    {
+      "folder": "20261019",
+      "status": "ok",
+      "n_error": "",
+      "reason": "market_sources_n_error_nonzero_or_missing",
+      "raw_error_paths": ""
+    },
+    {
+      "folder": "20261026",
+      "status": "partial",
+      "n_error": "1",
+      "reason": "market_sources_not_success;market_sources_n_error_nonzero_or_missing;raw_response_error_marker_present",
+      "raw_error_paths": "$.kpl_sentiment.__error__"
+    },
+    {
+      "folder": "20261202",
+      "status": "partial",
+      "n_error": "1",
+      "reason": "market_sources_not_success;market_sources_n_error_nonzero_or_missing;raw_response_error_marker_present",
+      "raw_error_paths": "$.kpl_plate_strength.__error__"
+    }
+  ],
+  "meta_json_is_project_metadata": true,
+  "meta_total_key_entries_scanned": 55097,
+  "meta_reason_key_hits_total": 425,
+  "meta_exact_scalar_value_reason_hits_total": 38,
+  "meta_levistock_candidate_reason_key_batches": 7,
+  "meta_sources_market_sources_reason_key_batches": 0,
+  "meta_exact_value_reason_paths": {
+    "$.axdata_capture_endpoint_identities.kph_limit_up_history.unresolved_fields[*]": 10,
+    "$.axdata_validation.endpoint_identities.kph_limit_up_history.unresolved_fields[*]": 19,
+    "$.axdata_capture_identity_plan.endpoints.kph_limit_up_history.identity.unresolved_fields[*]": 9
+  },
+  "manifest": "docs/field_verification/research/20261211_market_sources_reason_manifest_round148.csv",
+  "raw_and_meta_hashes_in_manifest": true,
+  "structural_audit_only": true,
+  "as_of_date_inferred": false,
+  "sampled_raw_batches": [
+    {
+      "folder": "20261016",
+      "raw_sha256": "bdfd31b107d4eb1822cb8ea650a5b20d35a81dbea04bb42dc2932776224d65a3",
+      "path": "$.__source_meta__.levistock_daily_candidate.reason",
+      "status": "ok",
+      "qualified": true
+    },
+    {
+      "folder": "20261106",
+      "raw_sha256": "35aaa6b640280c38a7338dbf5a887c44859472131735c739613c14213cde73aa",
+      "path": "$.__source_meta__.levistock_daily_candidate.reason",
+      "status": "ok",
+      "qualified": true
+    },
+    {
+      "folder": "20261127",
+      "raw_sha256": "e46aa0b81cc6337c2c5e56cde8efe884eaa84d47387909ff5404cb7387b1ba13",
+      "path": "$.__source_meta__.levistock_daily_candidate.reason",
+      "status": "ok",
+      "qualified": true
+    },
+    {
+      "folder": "20261203",
+      "raw_sha256": "3bef4c676f8db55eecd5d07ec35d140aeb935dcc1b7aa24c3996b35271ceb99d",
+      "path": "$.__source_meta__.levistock_daily_candidate.reason",
+      "status": "ok",
+      "qualified": true
+    },
+    {
+      "folder": "20261204",
+      "raw_sha256": "8ff31237cda566b1fd46046a718f0ae9fcec8e9faa3d84ac3f6b39e2e3a164f1",
+      "path": "$.__source_meta__.levistock_daily_candidate.reason",
+      "status": "ok",
+      "qualified": true
+    }
+  ]
+}

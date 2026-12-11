@@ -2523,12 +2523,11 @@
 
 ### `reason` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-热榜(em_hot) · `reason` | reason | 题材归因 | — | `verified` |
-| 市场源(market_sources) · `reason` | — | — | — | `unverified` |
 | 开盘红 · `reason` | limit_up_reason | 开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。 | — | `verified` |
 
 ### `rise_speed` — ambiguous

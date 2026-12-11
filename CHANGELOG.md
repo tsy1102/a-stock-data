@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.19] - 2026-12-11
+
+### 字段轮转第 148 轮：排除 `market_sources::reason` 元数据路径
+- 审计保留期内 32 批 `raw_market_sources`，其中 29 批满足成功、零错误及目录日期一致条件；完整响应树中 `reason` 响应键和精确字符串值均为零命中。5 次同名键命中仅位于采集器自写的 `__source_meta__.levistock_daily_candidate.reason`。
+- 仅将 `市场源(market_sources)::reason` 从 `unverified` 裁定为 `disproved / not_field_schema_token`；其他来源的同名字段保持不变，日常未知字段数由 320 降至 319。本轮不采集、不补采，也不推断来源数据日期。
+- 证据见[第 148 轮报告](docs/field_verification/research/20261211_market_sources_reason_round148.md)、[逐批清单](docs/field_verification/research/20261211_market_sources_reason_manifest_round148.csv)、[结构审计](docs/field_verification/research/20261211_market_sources_reason_audit_round148.json)及[裁决记录](docs/field_verification/adjudications/20261211_market_sources_reason_nonfield_path.json)。
+
 ## [17.9.18] - 2026-12-11
 
 ### 字段轮转第 147 轮：审查 KPL 板块 `col_11`

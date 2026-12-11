@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.23] - 2026-12-11
+
+### 字段轮转第 152 轮：核实 Push2 `f2` 缺席与十档请求范围
+- 审计保留期内 30 个 `stock/get` 归档，11 批完整成功样本的 220 条记录均由同记录 `f86` 确认来源数据日；当前 `fltt=2` 响应没有 `data.f2`。
+- 公开逆向资料提示 `f1/f2` 可能属于 `fltt=1` 十档盘口扩展，但不是东财字段合同。保留 `东财-push2(stock/get)::f2` 为未验证，不错误退役或沿用其他接口的 `f2` 释义；暂缓重复分析当前样本。
+- 未运行东财接口请求，未修改采集参数、限流或主字典；日常未知路径保持 317。证据见[第 152 轮研究](docs/field_verification/research/20261211_push2_f2_l2_capture_scope_round152.md)、[逐批清单](docs/field_verification/research/20261211_push2_f2_manifest_round152.csv)及[逐股样本](docs/field_verification/research/20261211_push2_f2_samples_round152.csv)。
+
 ## [17.9.22] - 2026-12-11
 
 ### 字段轮转第 151 轮：将 SSE `sse_raw` 归类为项目输出

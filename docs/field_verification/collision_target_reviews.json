@@ -2851,6 +2851,31 @@
         "KPL 精确接口资料或官方页面明确标记该字段并说明换手分母和更新时间。",
         "同一 KPL 路径的多日样本可与 KPL 官方页面标签和值逐股票核对；不得使用 KPH 值作为语义锚。"
       ]
+    },
+    {
+      "field_id": "市场源(market_sources)::col_11",
+      "status": "deferred",
+      "reviewed_on": "2026-12-11",
+      "rationale": "保留期内检查了 KPL kpl_plate_strength 精确采集路径。Type=1 与 Type=5 分路由分析；Type=1 来源日期未确认，Type=5 的 5 个日期合格批次仍按项目规则排除正式字段碰撞。600/600 行 raw slot 11 与 col_11 一致，但官方资料没有精确槽位释义；第三方将 row[11] 标为待定。大单净额/成交额等直接候选未获样本支持，保持 unverified，暂停重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261211_kpl_col11_round147.md",
+          "sha256": "11c98780676a37eb139fbe1f2330165eac50b5548c3ef83c393b201b84f0bb86"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_kpl_col11_manifest_round147.csv",
+          "sha256": "676c354cf015c16332c8e2699d456bbcd2e5905d92043552a830773609fcbd75"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_kpl_col11_samples_round147.csv",
+          "sha256": "d314eb1d7adce0c80e00c47f47fe24657fe45f9dd818aefe0ffff318ddd7e698"
+        }
+      ],
+      "reopen_when": [
+        "开盘啦官方资料或官方页面精确标注 RealRankingInfo/ZSType=7 的 row[11] 含义与单位。",
+        "取得来源日期合格的 Type=1 raw，并能与官方同日同板块页面/应用的明确标签和值逐条对照。",
+        "取得针对 Type=5 的独立字段定义，或证明其与 Type=1 row[11] 契约等价的可审计证据。"
+      ]
     }
   ]
 }

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.18] - 2026-12-11
+
+### 字段轮转第 147 轮：审查 KPL 板块 `col_11`
+- 将 25 批 Type=1 实时响应与 5 批日期确认的 Type=5 历史响应分开检查；保留 600 行槽位核对和逐批 raw/meta 哈希。Type=1 样本来源日期未确认，Type=5 按项目规则不继承 Type=1 字段裁决。
+- `市场源(market_sources)::col_11` 缺少官方精确列义；第三方解析器也标为待定，直接“大单净额/成交额”候选未通过同路由样本检查。保持未验证并登记暂缓，未知路径总数仍为 320；本轮未采集数据。
+- 证据见[第 147 轮研究](docs/field_verification/research/20261211_kpl_col11_round147.md)、[采集清单](docs/field_verification/research/20261211_kpl_col11_manifest_round147.csv)和[逐行样本](docs/field_verification/research/20261211_kpl_col11_samples_round147.csv)。
+
 ## [17.9.17] - 2026-12-11
 
 ### 字段轮转第 146 轮：复核 KPL 最大封单路由

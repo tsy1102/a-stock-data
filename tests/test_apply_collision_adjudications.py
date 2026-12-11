@@ -1426,6 +1426,72 @@ def test_source_contract_corrects_established_metadata_only_with_explicit_snapsh
     assert stats["metadata_corrected"] == 1
 
 
+def test_source_contract_matrix_reconciliation_removes_reviewed_retired_alias():
+    registry, original_document = _source_contract_inputs()
+    registry, _ = apply_source_contract_adjudications(
+        registry, original_document, "adjudications/source_contract.json"
+    )
+    retired = {
+        "source": "target-source",
+        "code": "legacy.metric",
+        "identity": "target-source::legacy.metric",
+        "path": "legacy.metric",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "superseded_status_evidence": {
+            "source": "target-source",
+            "code": "legacy.metric",
+            "status": "unverified",
+        },
+        "adjudication_evidence": {"decision": "disproved"},
+        "adjudications": [],
+    }
+    registry["source_fields"].append(retired)
+    registry["field_matrix"]["legacy.metric"] = ["target-source"]
+    target = next(row for row in registry["source_fields"] if row["code"] == "unknown.value")
+    original = original_document["decisions"][0]
+    decision = {
+        "id": "20261018-reconcile-retired-matrix-alias",
+        "action": "reconcile_source_contract_matrix",
+        "target": {"source": target["source"], "code": target["code"]},
+        "previous_status": "verified",
+        "previous_status_resolution": "verified_by_source_contract",
+        "previous": {
+            "canonical": target["canonical"],
+            "meaning": target["meaning"],
+            "unit": target["unit"],
+        },
+        "canonical": target["canonical"],
+        "meaning": target["meaning"],
+        "unit": target["unit"],
+        "rationale": "仅移除已审计退役身份的旧矩阵投影，不改动字段定义。",
+        "source_contract": original["source_contract"],
+        "matrix_projection_removals": [{"canonical": "legacy.metric", "source": "target-source"}],
+    }
+    document = {
+        "schema_version": 1,
+        "evidence_basis": "source_contract",
+        "reviewer": "reviewer",
+        "reviewed_on": "2026-10-18",
+        "decisions": [decision],
+    }
+
+    updated, stats = apply_source_contract_adjudications(
+        registry, document, "adjudications/matrix_reconciliation.json"
+    )
+
+    assert "legacy.metric" not in updated["field_matrix"]
+    reconciled = next(row for row in updated["source_fields"] if row["code"] == "unknown.value")
+    assert reconciled["status_resolution"] == "verified_by_source_contract"
+    assert reconciled["adjudications"][-1]["matrix_projection_removals"] == [
+        {"canonical": "legacy.metric", "source": "target-source"}
+    ]
+    assert stats["matrix_projections_reconciled"] == 1
+
+
 def test_cli_previews_source_contract_without_collision_report_or_file_changes(
     tmp_path, monkeypatch, capsys
 ):

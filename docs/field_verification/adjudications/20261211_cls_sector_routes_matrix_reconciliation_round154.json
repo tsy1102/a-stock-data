@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-11",
+  "decisions": [
+    {
+      "id": "20261211-cls-route-matrix-reconciliation-round154",
+      "action": "reconcile_source_contract_matrix",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "market_wind_cls[].catalyst",
+        "path": "market_wind_cls[].catalyst"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "market_wind_cls[].catalyst",
+        "meaning": "财联社当日风口板块的解释文本，呈现行业、政策、企业动态等驱动线索；属于财联社编辑解读，不代表已独立证实的因果关系。",
+        "unit": "文本"
+      },
+      "canonical": "market_wind_cls[].catalyst",
+      "meaning": "财联社当日风口板块的解释文本，呈现行业、政策、企业动态等驱动线索；属于财联社编辑解读，不代表已独立证实的因果关系。",
+      "unit": "文本",
+      "rationale": "只清除本轮已审计路径拆分所退役的 CLS 裸叶名矩阵投影；字段释义、完整路径、状态和来源身份均保持原定案不变。旧身份及替代路径见 20261211_cls_sector_routes_legacy_path_split_round154.json 与配套报告。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/today_tuyere/*/interpret -> market_wind_cls[].catalyst",
+        "locator": "/data/today_tuyere/*/interpret; response JSON path and Levistock output mapping",
+        "url": "https://api3.cls.cn/v2/todayTuyere"
+      },
+      "matrix_projection_removals": [
+        {"canonical": "catalyst", "source": "财联社"},
+        {"canonical": "cur_heat", "source": "财联社"},
+        {"canonical": "is_new", "source": "财联社"},
+        {"canonical": "plate_code", "source": "财联社"},
+        {"canonical": "plate_name", "source": "财联社"},
+        {"canonical": "plates", "source": "财联社"},
+        {"canonical": "rank", "source": "财联社"},
+        {"canonical": "rank_change", "source": "财联社"},
+        {"canonical": "trade_date", "source": "财联社"}
+      ]
+    }
+  ]
+}

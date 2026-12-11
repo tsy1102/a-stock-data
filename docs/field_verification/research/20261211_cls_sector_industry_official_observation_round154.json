@@ -1,0 +1,1164 @@
+{
+  "endpoint": "https://x-quote.cls.cn/web_quote/plate/plate_list",
+  "request_started_at_utc": "2026-12-11T08:38:04.818617+00:00",
+  "response_received_at_utc": "2026-12-11T08:38:05.373249+00:00",
+  "http_status": 200,
+  "transport": "requests.Session.trust_env=False; project CLS cross-process limiter reserved",
+  "response_sha256": "c87feff788b7dc818eb082c11806779599158032832ac2bf2e94ab7ad39121fe",
+  "response_bytes": 20399,
+  "response": {
+    "code": 200,
+    "msg": "",
+    "data": {
+      "is_all": 1,
+      "plate_data": [
+        {
+          "secu_name": "公用事业",
+          "secu_code": "cls82353",
+          "limit_up": 54,
+          "limit_down": 4,
+          "main_fund_diff": -90943813,
+          "trade_status": "ENDTR",
+          "limit_up_num": 4,
+          "limit_down_num": 0,
+          "change": 0.0238,
+          "first_stock": {
+            "last_px": 11.99,
+            "secu_code": "sz003039",
+            "secu_name": "顺控发展",
+            "trade_status": "ENDTR",
+            "change": 0.1,
+            "tr": 0.0101
+          }
+        },
+        {
+          "secu_name": "社会服务",
+          "secu_code": "cls82117",
+          "limit_up": 62,
+          "limit_down": 18,
+          "main_fund_diff": 158833530,
+          "trade_status": "ENDTR",
+          "limit_up_num": 7,
+          "limit_down_num": 0,
+          "change": 0.0214,
+          "first_stock": {
+            "last_px": 44.15,
+            "secu_code": "sz301287",
+            "secu_name": "康力源",
+            "trade_status": "ENDTR",
+            "change": 0.2001,
+            "tr": 0.2727
+          }
+        },
+        {
+          "secu_name": "家用电器",
+          "secu_code": "cls82401",
+          "limit_up": 77,
+          "limit_down": 18,
+          "main_fund_diff": -2219714447,
+          "trade_status": "ENDTR",
+          "limit_up_num": 2,
+          "limit_down_num": 1,
+          "change": 0.0212,
+          "first_stock": {
+            "last_px": 16.79,
+            "secu_code": "sz301187",
+            "secu_name": "欧圣电气",
+            "trade_status": "ENDTR",
+            "change": 0.1186,
+            "tr": 0.052
+          }
+        },
+        {
+          "secu_name": "影视院线",
+          "secu_code": "cls82033",
+          "limit_up": 21,
+          "limit_down": 3,
+          "main_fund_diff": 252396720,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": 0.0184,
+          "first_stock": {
+            "last_px": 18.55,
+            "secu_code": "sh603103",
+            "secu_name": "横店影视",
+            "trade_status": "ENDTR",
+            "change": 0.1002,
+            "tr": 0.0276
+          }
+        },
+        {
+          "secu_name": "农林牧渔",
+          "secu_code": "cls82218",
+          "limit_up": 94,
+          "limit_down": 17,
+          "main_fund_diff": 517130536,
+          "trade_status": "ENDTR",
+          "limit_up_num": 5,
+          "limit_down_num": 0,
+          "change": 0.0175,
+          "first_stock": {
+            "last_px": 11.4,
+            "secu_code": "sz300313",
+            "secu_name": "天山生物",
+            "trade_status": "ENDTR",
+            "change": 0.2,
+            "tr": 0.1353
+          }
+        },
+        {
+          "secu_name": "商贸零售",
+          "secu_code": "cls82132",
+          "limit_up": 82,
+          "limit_down": 21,
+          "main_fund_diff": 271206517,
+          "trade_status": "ENDTR",
+          "limit_up_num": 3,
+          "limit_down_num": 0,
+          "change": 0.0171,
+          "first_stock": {
+            "last_px": 5.12,
+            "secu_code": "sh600712",
+            "secu_name": "南宁百货",
+            "trade_status": "ENDTR",
+            "change": 0.1011,
+            "tr": 0.133
+          }
+        },
+        {
+          "secu_name": "纺服行业",
+          "secu_code": "cls82313",
+          "limit_up": 69,
+          "limit_down": 19,
+          "main_fund_diff": 684432742,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0163,
+          "first_stock": {
+            "last_px": 23.66,
+            "secu_code": "sz300577",
+            "secu_name": "开润股份",
+            "trade_status": "ENDTR",
+            "change": 0.1553,
+            "tr": 0.1571
+          }
+        },
+        {
+          "secu_name": "出版",
+          "secu_code": "cls82035",
+          "limit_up": 24,
+          "limit_down": 4,
+          "main_fund_diff": -293659638,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0148,
+          "first_stock": {
+            "last_px": 7.5,
+            "secu_code": "sh601019",
+            "secu_name": "山东出版",
+            "trade_status": "ENDTR",
+            "change": 0.0359,
+            "tr": 0.0241
+          }
+        },
+        {
+          "secu_name": "轻工制造",
+          "secu_code": "cls82155",
+          "limit_up": 145,
+          "limit_down": 39,
+          "main_fund_diff": 604819199,
+          "trade_status": "ENDTR",
+          "limit_up_num": 7,
+          "limit_down_num": 0,
+          "change": 0.0145,
+          "first_stock": {
+            "last_px": 3.81,
+            "secu_code": "sz002162",
+            "secu_name": "悦心健康",
+            "trade_status": "ENDTR",
+            "change": 0.1012,
+            "tr": 0.0284
+          }
+        },
+        {
+          "secu_name": "汽车整车",
+          "secu_code": "cls80089",
+          "limit_up": 34,
+          "limit_down": 7,
+          "main_fund_diff": -321135706,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": 0.0142,
+          "first_stock": {
+            "last_px": 6.89,
+            "secu_code": "sh600818",
+            "secu_name": "ST中路  ",
+            "trade_status": "ENDTR",
+            "change": 0.1006,
+            "tr": 0.0216
+          }
+        },
+        {
+          "secu_name": "食品饮料行业",
+          "secu_code": "cls82091",
+          "limit_up": 94,
+          "limit_down": 34,
+          "main_fund_diff": -1120254307,
+          "trade_status": "ENDTR",
+          "limit_up_num": 4,
+          "limit_down_num": 0,
+          "change": 0.0118,
+          "first_stock": {
+            "last_px": 13.06,
+            "secu_code": "sh603696",
+            "secu_name": "安记食品",
+            "trade_status": "ENDTR",
+            "change": 0.1003,
+            "tr": 0.1391
+          }
+        },
+        {
+          "secu_name": "铁路公路",
+          "secu_code": "cls82225",
+          "limit_up": 30,
+          "limit_down": 8,
+          "main_fund_diff": -193309170,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0118,
+          "first_stock": {
+            "last_px": 5.11,
+            "secu_code": "sh600676",
+            "secu_name": "久事动娱",
+            "trade_status": "ENDTR",
+            "change": 0.0668,
+            "tr": 0.0194
+          }
+        },
+        {
+          "secu_name": "文化传媒",
+          "secu_code": "cls80155",
+          "limit_up": 97,
+          "limit_down": 29,
+          "main_fund_diff": -335354712,
+          "trade_status": "ENDTR",
+          "limit_up_num": 2,
+          "limit_down_num": 0,
+          "change": 0.0113,
+          "first_stock": {
+            "last_px": 18.55,
+            "secu_code": "sh603103",
+            "secu_name": "横店影视",
+            "trade_status": "ENDTR",
+            "change": 0.1002,
+            "tr": 0.0276
+          }
+        },
+        {
+          "secu_name": "美容护理",
+          "secu_code": "cls82269",
+          "limit_up": 27,
+          "limit_down": 9,
+          "main_fund_diff": 367702799,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0109,
+          "first_stock": {
+            "last_px": 8.08,
+            "secu_code": "sz301009",
+            "secu_name": "可靠股份",
+            "trade_status": "ENDTR",
+            "change": 0.0453,
+            "tr": 0.0645
+          }
+        },
+        {
+          "secu_name": "交运设备",
+          "secu_code": "cls82168",
+          "limit_up": 247,
+          "limit_down": 97,
+          "main_fund_diff": 349951763,
+          "trade_status": "ENDTR",
+          "limit_up_num": 4,
+          "limit_down_num": 0,
+          "change": 0.0083,
+          "first_stock": {
+            "last_px": 6.89,
+            "secu_code": "sh600818",
+            "secu_name": "ST中路  ",
+            "trade_status": "ENDTR",
+            "change": 0.1006,
+            "tr": 0.0216
+          }
+        },
+        {
+          "secu_name": "煤炭采选",
+          "secu_code": "cls82237",
+          "limit_up": 29,
+          "limit_down": 6,
+          "main_fund_diff": 107487896,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0075,
+          "first_stock": {
+            "last_px": 4.41,
+            "secu_code": "sh600121",
+            "secu_name": "郑州煤电",
+            "trade_status": "ENDTR",
+            "change": 0.0376,
+            "tr": 0.0868
+          }
+        },
+        {
+          "secu_name": "交通运输",
+          "secu_code": "cls82231",
+          "limit_up": 81,
+          "limit_down": 43,
+          "main_fund_diff": -805216781,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 1,
+          "change": 0.0067,
+          "first_stock": {
+            "last_px": 5.11,
+            "secu_code": "sh600676",
+            "secu_name": "久事动娱",
+            "trade_status": "ENDTR",
+            "change": 0.0668,
+            "tr": 0.0194
+          }
+        },
+        {
+          "secu_name": "电新行业",
+          "secu_code": "cls82346",
+          "limit_up": 266,
+          "limit_down": 159,
+          "main_fund_diff": 2170033513,
+          "trade_status": "ENDTR",
+          "limit_up_num": 5,
+          "limit_down_num": 1,
+          "change": 0.0059,
+          "first_stock": {
+            "last_px": 24.2,
+            "secu_code": "sz301222",
+            "secu_name": "浙江恒威",
+            "trade_status": "ENDTR",
+            "change": 0.1437,
+            "tr": 0.0712
+          }
+        },
+        {
+          "secu_name": "电网设备",
+          "secu_code": "cls82333",
+          "limit_up": 96,
+          "limit_down": 61,
+          "main_fund_diff": -161859774,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": 0.0054,
+          "first_stock": {
+            "last_px": 12.3,
+            "secu_code": "sh603191",
+            "secu_name": "望变电气",
+            "trade_status": "ENDTR",
+            "change": 0.1002,
+            "tr": 0.1192
+          }
+        },
+        {
+          "secu_name": "化学制药",
+          "secu_code": "cls82055",
+          "limit_up": 98,
+          "limit_down": 51,
+          "main_fund_diff": 235890039,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": 0.0046,
+          "first_stock": {
+            "last_px": 6.6,
+            "secu_code": "sz002099",
+            "secu_name": "海翔药业",
+            "trade_status": "ENDTR",
+            "change": 0.1,
+            "tr": 0.026
+          }
+        },
+        {
+          "secu_name": "基础化工",
+          "secu_code": "cls82384",
+          "limit_up": 262,
+          "limit_down": 174,
+          "main_fund_diff": 882191968,
+          "trade_status": "ENDTR",
+          "limit_up_num": 3,
+          "limit_down_num": 1,
+          "change": 0.0044,
+          "first_stock": {
+            "last_px": 25.38,
+            "secu_code": "sz300741",
+            "secu_name": "华宝股份",
+            "trade_status": "ENDTR",
+            "change": 0.1195,
+            "tr": 0.0652
+          }
+        },
+        {
+          "secu_name": "环保",
+          "secu_code": "cls82321",
+          "limit_up": 79,
+          "limit_down": 44,
+          "main_fund_diff": -133696146,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 1,
+          "change": 0.004,
+          "first_stock": {
+            "last_px": 14.74,
+            "secu_code": "sz001230",
+            "secu_name": "劲旅环境",
+            "trade_status": "ENDTR",
+            "change": 0.1,
+            "tr": 0.0471
+          }
+        },
+        {
+          "secu_name": "医药",
+          "secu_code": "cls82056",
+          "limit_up": 298,
+          "limit_down": 197,
+          "main_fund_diff": -1839633368,
+          "trade_status": "ENDTR",
+          "limit_up_num": 3,
+          "limit_down_num": 1,
+          "change": 0.0037,
+          "first_stock": {
+            "last_px": 5.25,
+            "secu_code": "sh600682",
+            "secu_name": "南京新百",
+            "trade_status": "ENDTR",
+            "change": 0.1006,
+            "tr": 0.0259
+          }
+        },
+        {
+          "secu_name": "建筑材料",
+          "secu_code": "cls82290",
+          "limit_up": 50,
+          "limit_down": 27,
+          "main_fund_diff": 474365335,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0035,
+          "first_stock": {
+            "last_px": 2.96,
+            "secu_code": "sz002694",
+            "secu_name": "*ST顾地",
+            "trade_status": "ENDTR",
+            "change": 0.0725,
+            "tr": 0.0059
+          }
+        },
+        {
+          "secu_name": "石油石化",
+          "secu_code": "cls82099",
+          "limit_up": 26,
+          "limit_down": 16,
+          "main_fund_diff": -1233263253,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": 0.0028,
+          "first_stock": {
+            "last_px": 4.01,
+            "secu_code": "sz002476",
+            "secu_name": "新叶股份",
+            "trade_status": "ENDTR",
+            "change": 0.0722,
+            "tr": 0.0256
+          }
+        },
+        {
+          "secu_name": "建筑工程",
+          "secu_code": "cls82280",
+          "limit_up": 99,
+          "limit_down": 59,
+          "main_fund_diff": -188940369,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 2,
+          "change": 0.0026,
+          "first_stock": {
+            "last_px": 14.94,
+            "secu_code": "sh601886",
+            "secu_name": "江河集团",
+            "trade_status": "ENDTR",
+            "change": 0.0779,
+            "tr": 0.0368
+          }
+        },
+        {
+          "secu_name": "钢铁",
+          "secu_code": "cls80028",
+          "limit_up": 19,
+          "limit_down": 19,
+          "main_fund_diff": -59472361,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": 0.0016,
+          "first_stock": {
+            "last_px": 5.92,
+            "secu_code": "sh600126",
+            "secu_name": "杭钢股份",
+            "trade_status": "ENDTR",
+            "change": 0.1004,
+            "tr": 0.0377
+          }
+        },
+        {
+          "secu_name": "银行",
+          "secu_code": "cls80079",
+          "limit_up": 23,
+          "limit_down": 13,
+          "main_fund_diff": -2476776273,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0001,
+          "first_stock": {
+            "last_px": 6.42,
+            "secu_code": "sh601187",
+            "secu_name": "厦门银行",
+            "trade_status": "ENDTR",
+            "change": 0.0207,
+            "tr": 0.0228
+          }
+        },
+        {
+          "secu_name": "多元金融",
+          "secu_code": "cls80484",
+          "limit_up": 12,
+          "limit_down": 10,
+          "main_fund_diff": -145868346,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0005,
+          "first_stock": {
+            "last_px": 8.41,
+            "secu_code": "sh600830",
+            "secu_name": "香溢融通",
+            "trade_status": "ENDTR",
+            "change": 0.0281,
+            "tr": 0.0346
+          }
+        },
+        {
+          "secu_name": "航运港口",
+          "secu_code": "cls82221",
+          "limit_up": 15,
+          "limit_down": 21,
+          "main_fund_diff": -908224178,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0006,
+          "first_stock": {
+            "last_px": 9.27,
+            "secu_code": "sz000905",
+            "secu_name": "厦门港务",
+            "trade_status": "ENDTR",
+            "change": 0.0416,
+            "tr": 0.0648
+          }
+        },
+        {
+          "secu_name": "电力设备",
+          "secu_code": "cls82337",
+          "limit_up": 44,
+          "limit_down": 51,
+          "main_fund_diff": -675095773,
+          "trade_status": "ENDTR",
+          "limit_up_num": 2,
+          "limit_down_num": 1,
+          "change": -0.0007,
+          "first_stock": {
+            "last_px": 20.34,
+            "secu_code": "sz002623",
+            "secu_name": "亚玛顿",
+            "trade_status": "ENDTR",
+            "change": 0.1001,
+            "tr": 0.0974
+          }
+        },
+        {
+          "secu_name": "专用设备",
+          "secu_code": "cls82181",
+          "limit_up": 107,
+          "limit_down": 87,
+          "main_fund_diff": -278189330,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 1,
+          "change": -0.001,
+          "first_stock": {
+            "last_px": 40.24,
+            "secu_code": "sh603337",
+            "secu_name": "杰克科技",
+            "trade_status": "ENDTR",
+            "change": 0.057,
+            "tr": 0.0228
+          }
+        },
+        {
+          "secu_name": "生物制品",
+          "secu_code": "cls82054",
+          "limit_up": 24,
+          "limit_down": 37,
+          "main_fund_diff": -385125196,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": -0.0015,
+          "first_stock": {
+            "last_px": 5.25,
+            "secu_code": "sh600682",
+            "secu_name": "南京新百",
+            "trade_status": "ENDTR",
+            "change": 0.1006,
+            "tr": 0.0259
+          }
+        },
+        {
+          "secu_name": "通用设备",
+          "secu_code": "cls80574",
+          "limit_up": 132,
+          "limit_down": 154,
+          "main_fund_diff": -367433518,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": -0.0019,
+          "first_stock": {
+            "last_px": 12.89,
+            "secu_code": "sz000530",
+            "secu_name": "冰山冷热",
+            "trade_status": "ENDTR",
+            "change": 0.0998,
+            "tr": 0.1809
+          }
+        },
+        {
+          "secu_name": "非银金融",
+          "secu_code": "cls81990",
+          "limit_up": 27,
+          "limit_down": 43,
+          "main_fund_diff": -862252309,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0019,
+          "first_stock": {
+            "last_px": 8.41,
+            "secu_code": "sh600830",
+            "secu_name": "香溢融通",
+            "trade_status": "ENDTR",
+            "change": 0.0281,
+            "tr": 0.0346
+          }
+        },
+        {
+          "secu_name": "证券",
+          "secu_code": "cls81985",
+          "limit_up": 15,
+          "limit_down": 28,
+          "main_fund_diff": -767878493,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0021,
+          "first_stock": {
+            "last_px": 6.42,
+            "secu_code": "sh601990",
+            "secu_name": "南京证券",
+            "trade_status": "ENDTR",
+            "change": 0.0239,
+            "tr": 0.016
+          }
+        },
+        {
+          "secu_name": "机械设备",
+          "secu_code": "cls82187",
+          "limit_up": 287,
+          "limit_down": 308,
+          "main_fund_diff": -1151565207,
+          "trade_status": "ENDTR",
+          "limit_up_num": 2,
+          "limit_down_num": 1,
+          "change": -0.0021,
+          "first_stock": {
+            "last_px": 56.26,
+            "secu_code": "sh688290",
+            "secu_name": "景业智能",
+            "trade_status": "ENDTR",
+            "change": 0.109,
+            "tr": 0.0325
+          }
+        },
+        {
+          "secu_name": "机场",
+          "secu_code": "cls80137",
+          "limit_up": 3,
+          "limit_down": 2,
+          "main_fund_diff": -45723238,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0023,
+          "first_stock": {
+            "last_px": 14.07,
+            "secu_code": "sh600897",
+            "secu_name": "厦门空港",
+            "trade_status": "ENDTR",
+            "change": 0.0115,
+            "tr": 0.0071
+          }
+        },
+        {
+          "secu_name": "电机",
+          "secu_code": "cls81901",
+          "limit_up": 12,
+          "limit_down": 14,
+          "main_fund_diff": 165671595,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0024,
+          "first_stock": {
+            "last_px": 23.47,
+            "secu_code": "sh600580",
+            "secu_name": "卧龙电驱",
+            "trade_status": "ENDTR",
+            "change": 0.038,
+            "tr": 0.033
+          }
+        },
+        {
+          "secu_name": "房地产",
+          "secu_code": "cls82000",
+          "limit_up": 39,
+          "limit_down": 53,
+          "main_fund_diff": -811261612,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 1,
+          "change": -0.0027,
+          "first_stock": {
+            "last_px": 4.0,
+            "secu_code": "sh600658",
+            "secu_name": "电子城  ",
+            "trade_status": "ENDTR",
+            "change": 0.0989,
+            "tr": 0.0732
+          }
+        },
+        {
+          "secu_name": "光学光电子",
+          "secu_code": "cls82252",
+          "limit_up": 33,
+          "limit_down": 63,
+          "main_fund_diff": -192639818,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": -0.0056,
+          "first_stock": {
+            "last_px": 32.11,
+            "secu_code": "sz301321",
+            "secu_name": "翰博高新",
+            "trade_status": "ENDTR",
+            "change": 0.0528,
+            "tr": 0.0315
+          }
+        },
+        {
+          "secu_name": "工业金属",
+          "secu_code": "cls82010",
+          "limit_up": 13,
+          "limit_down": 45,
+          "main_fund_diff": -583724161,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.01,
+          "first_stock": {
+            "last_px": 0.94,
+            "secu_code": "sz002501",
+            "secu_name": "*ST利源",
+            "trade_status": "ENDTR",
+            "change": 0.0805,
+            "tr": 0.0253
+          }
+        },
+        {
+          "secu_name": "IT服务",
+          "secu_code": "cls82303",
+          "limit_up": 37,
+          "limit_down": 90,
+          "main_fund_diff": -3318856607,
+          "trade_status": "ENDTR",
+          "limit_up_num": 4,
+          "limit_down_num": 0,
+          "change": -0.0103,
+          "first_stock": {
+            "last_px": 24.24,
+            "secu_code": "sz300766",
+            "secu_name": "每日互动",
+            "trade_status": "ENDTR",
+            "change": 0.2,
+            "tr": 0.2271
+          }
+        },
+        {
+          "secu_name": "非金属材料",
+          "secu_code": "cls82361",
+          "limit_up": 5,
+          "limit_down": 11,
+          "main_fund_diff": -70231271,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0108,
+          "first_stock": {
+            "last_px": 326.61,
+            "secu_code": "sz301716",
+            "secu_name": "鸿富诚",
+            "trade_status": "ENDTR",
+            "change": 0.0096,
+            "tr": 0.1066
+          }
+        },
+        {
+          "secu_name": "国防军工",
+          "secu_code": "cls82198",
+          "limit_up": 31,
+          "limit_down": 107,
+          "main_fund_diff": -1806415860,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": -0.012,
+          "first_stock": {
+            "last_px": 89.95,
+            "secu_code": "sz001270",
+            "secu_name": "铖昌科技",
+            "trade_status": "ENDTR",
+            "change": 0.058,
+            "tr": 0.085
+          }
+        },
+        {
+          "secu_name": "能源金属",
+          "secu_code": "cls82013",
+          "limit_up": 1,
+          "limit_down": 12,
+          "main_fund_diff": -198330800,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0124,
+          "first_stock": {
+            "last_px": 32.18,
+            "secu_code": "sz002756",
+            "secu_name": "永兴材料",
+            "trade_status": "ENDTR",
+            "change": 0.0012,
+            "tr": 0.0341
+          }
+        },
+        {
+          "secu_name": "计算机",
+          "secu_code": "cls82304",
+          "limit_up": 91,
+          "limit_down": 275,
+          "main_fund_diff": -7495510240,
+          "trade_status": "ENDTR",
+          "limit_up_num": 4,
+          "limit_down_num": 1,
+          "change": -0.0125,
+          "first_stock": {
+            "last_px": 24.24,
+            "secu_code": "sz300766",
+            "secu_name": "每日互动",
+            "trade_status": "ENDTR",
+            "change": 0.2,
+            "tr": 0.2271
+          }
+        },
+        {
+          "secu_name": "有色金属",
+          "secu_code": "cls80132",
+          "limit_up": 25,
+          "limit_down": 129,
+          "main_fund_diff": -2500849852,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0141,
+          "first_stock": {
+            "last_px": 0.94,
+            "secu_code": "sz002501",
+            "secu_name": "*ST利源",
+            "trade_status": "ENDTR",
+            "change": 0.0805,
+            "tr": 0.0253
+          }
+        },
+        {
+          "secu_name": "小金属",
+          "secu_code": "cls82016",
+          "limit_up": 4,
+          "limit_down": 22,
+          "main_fund_diff": -495393054,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0147,
+          "first_stock": {
+            "last_px": 11.86,
+            "secu_code": "920068.BJ",
+            "secu_name": "天工股份",
+            "trade_status": "ENDTR",
+            "change": 0.0119,
+            "tr": 0.0058
+          }
+        },
+        {
+          "secu_name": "电子",
+          "secu_code": "cls82261",
+          "limit_up": 117,
+          "limit_down": 408,
+          "main_fund_diff": -4205018722,
+          "trade_status": "ENDTR",
+          "limit_up_num": 4,
+          "limit_down_num": 1,
+          "change": -0.0147,
+          "first_stock": {
+            "last_px": 66.0,
+            "secu_code": "sh688798",
+            "secu_name": "艾为电子",
+            "trade_status": "ENDTR",
+            "change": 0.2,
+            "tr": 0.0903
+          }
+        },
+        {
+          "secu_name": "通信",
+          "secu_code": "cls82074",
+          "limit_up": 24,
+          "limit_down": 96,
+          "main_fund_diff": -908514989,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": -0.0175,
+          "first_stock": {
+            "last_px": 17.38,
+            "secu_code": "sz002017",
+            "secu_name": "东信和平",
+            "trade_status": "ENDTR",
+            "change": 0.1,
+            "tr": 0.1346
+          }
+        },
+        {
+          "secu_name": "半导体",
+          "secu_code": "cls82245",
+          "limit_up": 25,
+          "limit_down": 158,
+          "main_fund_diff": 17600810,
+          "trade_status": "ENDTR",
+          "limit_up_num": 1,
+          "limit_down_num": 0,
+          "change": -0.0236,
+          "first_stock": {
+            "last_px": 66.0,
+            "secu_code": "sh688798",
+            "secu_name": "艾为电子",
+            "trade_status": "ENDTR",
+            "change": 0.2,
+            "tr": 0.0903
+          }
+        },
+        {
+          "secu_name": "电子化学品",
+          "secu_code": "cls82247",
+          "limit_up": 4,
+          "limit_down": 25,
+          "main_fund_diff": -640006369,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0239,
+          "first_stock": {
+            "last_px": 12.55,
+            "secu_code": "sh603002",
+            "secu_name": "宏昌电子",
+            "trade_status": "ENDTR",
+            "change": 0.0097,
+            "tr": 0.0271
+          }
+        },
+        {
+          "secu_name": "贵金属",
+          "secu_code": "cls80114",
+          "limit_up": 0,
+          "limit_down": 15,
+          "main_fund_diff": -889357245,
+          "trade_status": "ENDTR",
+          "limit_up_num": 0,
+          "limit_down_num": 0,
+          "change": -0.0404,
+          "first_stock": {
+            "last_px": 25.35,
+            "secu_code": "sz000975",
+            "secu_name": "山金国际",
+            "trade_status": "ENDTR",
+            "change": -0.0163,
+            "tr": 0.0203
+          }
+        }
+      ],
+      "main_fund_diff": {
+        "top_main_fund_diff": [
+          {
+            "secu_name": "电新行业",
+            "secu_code": "cls82346",
+            "limit_up": 266,
+            "limit_down": 159,
+            "main_fund_diff": 2170033513,
+            "trade_status": "ENDTR",
+            "limit_up_num": 5,
+            "limit_down_num": 1,
+            "change": 0.0059,
+            "first_stock": {
+              "last_px": 24.2,
+              "secu_code": "sz301222",
+              "secu_name": "浙江恒威",
+              "trade_status": "ENDTR",
+              "change": 0.1437,
+              "tr": 0.0712
+            }
+          },
+          {
+            "secu_name": "电力",
+            "secu_code": "cls80145",
+            "limit_up": 108,
+            "limit_down": 27,
+            "main_fund_diff": 1928112126,
+            "trade_status": "ENDTR",
+            "limit_up_num": 5,
+            "limit_down_num": 0,
+            "change": 0.0146,
+            "first_stock": {
+              "last_px": 9.21,
+              "secu_code": "sh600396",
+              "secu_name": "华电辽能",
+              "trade_status": "ENDTR",
+              "change": 0.1004,
+              "tr": 0.0637
+            }
+          },
+          {
+            "secu_name": "北京国资",
+            "secu_code": "cls80213",
+            "limit_up": 25,
+            "limit_down": 19,
+            "main_fund_diff": 1927871991,
+            "trade_status": "ENDTR",
+            "limit_up_num": 1,
+            "limit_down_num": 0,
+            "change": 0.0027,
+            "first_stock": {
+              "last_px": 4.0,
+              "secu_code": "sh600658",
+              "secu_name": "电子城  ",
+              "trade_status": "ENDTR",
+              "change": 0.0989,
+              "tr": 0.0732
+            }
+          }
+        ],
+        "last_main_fund_diff": [
+          {
+            "secu_name": "华为产业链",
+            "secu_code": "cls80405",
+            "limit_up": 248,
+            "limit_down": 499,
+            "main_fund_diff": -12014208531,
+            "trade_status": "ENDTR",
+            "limit_up_num": 8,
+            "limit_down_num": 4,
+            "change": -0.0092,
+            "first_stock": {
+              "last_px": 24.24,
+              "secu_code": "sz300766",
+              "secu_name": "每日互动",
+              "trade_status": "ENDTR",
+              "change": 0.2,
+              "tr": 0.2271
+            }
+          },
+          {
+            "secu_name": "算力工程",
+            "secu_code": "cls80550",
+            "limit_up": 130,
+            "limit_down": 311,
+            "main_fund_diff": -11925780458,
+            "trade_status": "ENDTR",
+            "limit_up_num": 5,
+            "limit_down_num": 3,
+            "change": -0.0125,
+            "first_stock": {
+              "last_px": 5.92,
+              "secu_code": "sh600126",
+              "secu_name": "杭钢股份",
+              "trade_status": "ENDTR",
+              "change": 0.1004,
+              "tr": 0.0377
+            }
+          },
+          {
+            "secu_name": "国企改革",
+            "secu_code": "cls80218",
+            "limit_up": 792,
+            "limit_down": 541,
+            "main_fund_diff": -10475651158,
+            "trade_status": "ENDTR",
+            "limit_up_num": 21,
+            "limit_down_num": 1,
+            "change": 0.0033,
+            "first_stock": {
+              "last_px": 5.12,
+              "secu_code": "sh600712",
+              "secu_name": "南宁百货",
+              "trade_status": "ENDTR",
+              "change": 0.1011,
+              "tr": 0.133
+            }
+          }
+        ]
+      }
+    }
+  }
+}

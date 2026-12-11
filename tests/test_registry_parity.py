@@ -173,6 +173,29 @@ def test_field_matrix_treats_eltdx_adapter_as_the_same_source_family(monkeypatch
     assert problems == []
 
 
+def test_field_matrix_treats_cls_runtime_identity_as_its_display_family(monkeypatch):
+    monkeypatch.setattr(
+        registry_parity.gm,
+        "build_matrix_from_md",
+        lambda: ({"sector.value": {"财联社"}}, 1),
+    )
+
+    problems = registry_parity.check_field_matrix(
+        {"field_matrix": {"sector.value": ["财联社(cls)"]}}
+    )
+
+    assert problems == []
+
+
+def test_empirical_replay_compares_matrix_in_the_dedicated_projection_gate():
+    replayed = {"source_fields": [{"code": "value"}], "field_matrix": {"value": ["source-a"]}}
+    current = {"source_fields": [{"code": "value"}], "field_matrix": {}}
+
+    assert registry_parity._registry_replay_matches_except_field_matrix(replayed, current)
+    current["source_fields"][0]["code"] = "changed"
+    assert not registry_parity._registry_replay_matches_except_field_matrix(replayed, current)
+
+
 def test_field_matrix_accepts_a_reviewed_historical_projection_removal(monkeypatch):
     monkeypatch.setattr(
         registry_parity.gm,
@@ -1233,8 +1256,10 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     )
     declared_pairs = e3_pairs | contract_pairs | observation_pairs
 
-    pairs, matrix, problems = registry_parity._validated_source_contract_adjudications(
-        registry, records, base_pairs, declared_pairs
+    pairs, matrix, matrix_removals, problems = (
+        registry_parity._validated_source_contract_adjudications(
+            registry, records, base_pairs, declared_pairs
+        )
     )
 
     assert problems == []
@@ -1272,7 +1297,9 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-06 ELTDX F10 source-contract review adds 13 exact response/news paths.
     # The 2026-12-06 F10 request/news review adds five exact paths.
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
-    assert len(pairs) == 295
+    # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
+    assert len(pairs) == 304
+    assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
         ("TDX-eltdx(适配层)", "quote_snapshot.sell_levels[].volume"),
@@ -1679,7 +1706,7 @@ def test_source_contract_parity_rejects_registry_adjudication_tampering():
     )
     target["adjudications"][0]["rationale"] = "tampered"
 
-    _, _, problems = registry_parity._validated_source_contract_adjudications(
+    _, _, _, problems = registry_parity._validated_source_contract_adjudications(
         registry, registry_parity.fra.source_field_records(registry), set(), set()
     )
 
@@ -1868,8 +1895,26 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 98
+    assert len(captured) == 100
     expected_unregistered_paths = {
+        (
+            "财联社(cls)",
+            "get_sector_heat[].rank_change",
+        ): [
+            {
+                "file": "docs/field_verification/20261201/levistock_candidate_raw.json",
+                "path": "payload[].rank_change",
+            }
+        ],
+        (
+            "财联社(cls)",
+            "get_sector_heat[].is_new",
+        ): [
+            {
+                "file": "docs/field_verification/20261201/levistock_candidate_raw.json",
+                "path": "payload[].is_new",
+            }
+        ],
         (
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.continuous_rate",
@@ -2702,6 +2747,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
 
     unverified = [row for row in captured if row["status"] == "unverified"]
     assert {(row["source"], row["code"]) for row in unverified} == {
+        ("财联社(cls)", "get_sector_heat[].is_new"),
+        ("财联社(cls)", "get_sector_heat[].rank_change"),
         ("市场源(market_sources)", "col_11"),
         ("市场源(market_sources)", "kpl_broken_ratio.__raw_response__.ttag"),
         ("市场源(market_sources)", "kpl_sentiment.__raw_response__.ttag"),

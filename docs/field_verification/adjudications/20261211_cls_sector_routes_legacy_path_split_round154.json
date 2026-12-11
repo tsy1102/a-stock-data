@@ -1,0 +1,1877 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-11",
+  "retention_floor": "2026-10-15",
+  "action": "retire_legacy_unqualified_cls_route_identities",
+  "decision": "disproved",
+  "status_resolution": "retired_legacy_path",
+  "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+  "audit_file": "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+  "evidence_files": [
+    "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+    "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+    "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+    "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+    "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+    "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+    "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+    "docs/verify/levistock_field_verify.md",
+    "docs/field_source_reference.md",
+    "requirements.txt",
+    "stock_common/sc_datasource/_misc.py",
+    "scripts/levistock_daily_probe.py",
+    "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md"
+  ],
+  "fields": [
+    {
+      "source": "财联社(cls)",
+      "code": "catalyst",
+      "identity": "财联社(cls)::catalyst",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "catalyst",
+        "identity": "财联社(cls)::catalyst",
+        "path": "catalyst",
+        "canonical": "catalyst",
+        "meaning": "催化剂描述",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "catalyst",
+            "meaning": "催化剂描述",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "catalyst",
+          "sources": [
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "replacement_paths": [
+        "market_wind_cls[].catalyst"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "catalyst",
+        "identity": "财联社(cls)::catalyst",
+        "path": "catalyst",
+        "canonical": "market_wind_cls[].catalyst",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 market_wind_cls[].catalyst。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::catalyst"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "catalyst",
+            "meaning": "催化剂描述",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "catalyst",
+          "sources": [
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "catalyst",
+          "identity": "财联社(cls)::catalyst",
+          "path": "catalyst",
+          "canonical": "catalyst",
+          "meaning": "催化剂描述",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "registry_status_only_single_source",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "unverified",
+            "registry_aggregate_sources": [
+              "财联社(cls)"
+            ],
+            "values": [
+              "unverified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "catalyst",
+              "meaning": "催化剂描述",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "catalyst",
+            "sources": [
+              "财联社(cls)"
+            ],
+            "status": "unverified",
+            "status_raw": "",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": ""
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::catalyst",
+          "reason": "注册表旧身份 'catalyst' 是未限定叶名，已按精确接口映射拆分为: market_wind_cls[].catalyst。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "market_wind_cls[].catalyst"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::catalyst"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "cur_heat",
+      "identity": "财联社(cls)::cur_heat",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "cur_heat",
+        "identity": "财联社(cls)::cur_heat",
+        "path": "cur_heat",
+        "canonical": "rank / cur_heat",
+        "meaning": "当前热度排名 / 热度值",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "rank / cur_heat",
+            "meaning": "当前热度排名 / 热度值",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "cur_heat",
+          "sources": [
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "replacement_paths": [
+        "get_sector_heat[].cur_heat"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "cur_heat",
+        "identity": "财联社(cls)::cur_heat",
+        "path": "cur_heat",
+        "canonical": "get_sector_heat[].cur_heat",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].cur_heat。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::cur_heat"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "rank / cur_heat",
+            "meaning": "当前热度排名 / 热度值",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "cur_heat",
+          "sources": [
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "cur_heat",
+          "identity": "财联社(cls)::cur_heat",
+          "path": "cur_heat",
+          "canonical": "rank / cur_heat",
+          "meaning": "当前热度排名 / 热度值",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "registry_status_only_single_source",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "unverified",
+            "registry_aggregate_sources": [
+              "财联社(cls)"
+            ],
+            "values": [
+              "unverified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "rank / cur_heat",
+              "meaning": "当前热度排名 / 热度值",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "cur_heat",
+            "sources": [
+              "财联社(cls)"
+            ],
+            "status": "unverified",
+            "status_raw": "",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": ""
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::cur_heat",
+          "reason": "注册表旧身份 'cur_heat' 是未限定叶名，已按精确接口映射拆分为: get_sector_heat[].cur_heat。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "get_sector_heat[].cur_heat"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::cur_heat"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "is_new",
+      "identity": "财联社(cls)::is_new",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "is_new",
+        "identity": "财联社(cls)::is_new",
+        "path": "is_new",
+        "canonical": "is_new",
+        "meaning": "是否新上榜（1=是）",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "东财-热榜(em_hot)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "is_new",
+            "meaning": "是否新上榜（1=是）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "is_new",
+          "sources": [
+            "同花顺-fuyao",
+            "东财-热榜(em_hot)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅ V17.0.1h",
+          "canonical": "is_new",
+          "meaning": "是否新股",
+          "unit": "",
+          "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+        }
+      },
+      "replacement_paths": [
+        "get_sector_heat[].is_new"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "is_new",
+        "identity": "财联社(cls)::is_new",
+        "path": "is_new",
+        "canonical": "get_sector_heat[].is_new",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].is_new。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "东财-热榜(em_hot)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::is_new"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "is_new",
+            "meaning": "是否新上榜（1=是）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "is_new",
+          "sources": [
+            "同花顺-fuyao",
+            "东财-热榜(em_hot)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅ V17.0.1h",
+          "canonical": "is_new",
+          "meaning": "是否新股",
+          "unit": "",
+          "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "is_new",
+          "identity": "财联社(cls)::is_new",
+          "path": "is_new",
+          "canonical": "is_new",
+          "meaning": "是否新上榜（1=是）",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "verified",
+            "registry_aggregate_sources": [
+              "同花顺-fuyao",
+              "东财-热榜(em_hot)",
+              "财联社(cls)"
+            ],
+            "values": [
+              "verified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "is_new",
+              "meaning": "是否新上榜（1=是）",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "is_new",
+            "sources": [
+              "同花顺-fuyao",
+              "东财-热榜(em_hot)",
+              "财联社(cls)"
+            ],
+            "status": "verified",
+            "status_raw": "✅ V17.0.1h",
+            "canonical": "is_new",
+            "meaning": "是否新股",
+            "unit": "",
+            "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::is_new",
+          "reason": "注册表旧身份 'is_new' 是未限定叶名，已按精确接口映射拆分为: get_sector_heat[].is_new。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "get_sector_heat[].is_new"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::is_new"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "plate_code",
+      "identity": "财联社(cls)::plate_code",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "plate_code",
+        "identity": "财联社(cls)::plate_code",
+        "path": "plate_code",
+        "canonical": "plate_code / plate_name",
+        "meaning": "板块代码 / 名称（风口板块）",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "plate_code / plate_name",
+            "meaning": "板块代码 / 名称（风口板块）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plate_code",
+          "sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "plate_code",
+          "meaning": "板块代码",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "replacement_paths": [
+        "market_wind_cls[].plate_code",
+        "get_sector_heat[].plate_code",
+        "get_sector_rotation[].plates[].plate_code"
+      ],
+      "ambiguous": true,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "plate_code",
+        "identity": "财联社(cls)::plate_code",
+        "path": "plate_code",
+        "canonical": "",
+        "meaning": "已退役的未限定歧义身份；不得把同名字段视作同一字段。当前拆分路径：market_wind_cls[].plate_code；get_sector_heat[].plate_code；get_sector_rotation[].plates[].plate_code。释义分别以完整路径登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::plate_code"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "plate_code / plate_name",
+            "meaning": "板块代码 / 名称（风口板块）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plate_code",
+          "sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "plate_code",
+          "meaning": "板块代码",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "plate_code",
+          "identity": "财联社(cls)::plate_code",
+          "path": "plate_code",
+          "canonical": "plate_code / plate_name",
+          "meaning": "板块代码 / 名称（风口板块）",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "verified",
+            "registry_aggregate_sources": [
+              "Levistock历史未归属",
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "values": [
+              "verified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "plate_code / plate_name",
+              "meaning": "板块代码 / 名称（风口板块）",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "plate_code",
+            "sources": [
+              "Levistock历史未归属",
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "status": "verified",
+            "status_raw": "✅",
+            "canonical": "plate_code",
+            "meaning": "板块代码",
+            "unit": "",
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::plate_code",
+          "reason": "注册表旧身份 'plate_code' 是未限定叶名，已按精确接口映射拆分为: market_wind_cls[].plate_code; get_sector_heat[].plate_code; get_sector_rotation[].plates[].plate_code。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "market_wind_cls[].plate_code",
+            "get_sector_heat[].plate_code",
+            "get_sector_rotation[].plates[].plate_code"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::plate_code"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "plate_name",
+      "identity": "财联社(cls)::plate_name",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "plate_name",
+        "identity": "财联社(cls)::plate_name",
+        "path": "plate_name",
+        "canonical": "plate_code / plate_name",
+        "meaning": "板块代码 / 名称（风口板块）",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "plate_code / plate_name",
+            "meaning": "板块代码 / 名称（风口板块）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plate_name",
+          "sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "plate_name",
+          "meaning": "板块名称",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "replacement_paths": [
+        "market_wind_cls[].plate_name",
+        "get_sector_heat[].plate_name",
+        "get_sector_rotation[].plates[].plate_name"
+      ],
+      "ambiguous": true,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "plate_name",
+        "identity": "财联社(cls)::plate_name",
+        "path": "plate_name",
+        "canonical": "",
+        "meaning": "已退役的未限定歧义身份；不得把同名字段视作同一字段。当前拆分路径：market_wind_cls[].plate_name；get_sector_heat[].plate_name；get_sector_rotation[].plates[].plate_name。释义分别以完整路径登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::plate_name"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "plate_code / plate_name",
+            "meaning": "板块代码 / 名称（风口板块）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plate_name",
+          "sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅",
+          "canonical": "plate_name",
+          "meaning": "板块名称",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "plate_name",
+          "identity": "财联社(cls)::plate_name",
+          "path": "plate_name",
+          "canonical": "plate_code / plate_name",
+          "meaning": "板块代码 / 名称（风口板块）",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "verified",
+            "registry_aggregate_sources": [
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "values": [
+              "verified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "plate_code / plate_name",
+              "meaning": "板块代码 / 名称（风口板块）",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "plate_name",
+            "sources": [
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "status": "verified",
+            "status_raw": "✅",
+            "canonical": "plate_name",
+            "meaning": "板块名称",
+            "unit": "",
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::plate_name",
+          "reason": "注册表旧身份 'plate_name' 是未限定叶名，已按精确接口映射拆分为: market_wind_cls[].plate_name; get_sector_heat[].plate_name; get_sector_rotation[].plates[].plate_name。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "market_wind_cls[].plate_name",
+            "get_sector_heat[].plate_name",
+            "get_sector_rotation[].plates[].plate_name"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::plate_name"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "plates",
+      "identity": "财联社(cls)::plates",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "plates",
+        "identity": "财联社(cls)::plates",
+        "path": "plates",
+        "canonical": "trade_date / plates",
+        "meaning": "轮动日期 / 当日 top10 板块列表",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "trade_date / plates",
+            "meaning": "轮动日期 / 当日 top10 板块列表",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plates",
+          "sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "plates",
+          "meaning": "相关板块列表",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "replacement_paths": [
+        "get_sector_rotation[].plates"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "plates",
+        "identity": "财联社(cls)::plates",
+        "path": "plates",
+        "canonical": "get_sector_rotation[].plates",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 get_sector_rotation[].plates。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::plates"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "trade_date / plates",
+            "meaning": "轮动日期 / 当日 top10 板块列表",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "plates",
+          "sources": [
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "plates",
+          "meaning": "相关板块列表",
+          "unit": "",
+          "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "plates",
+          "identity": "财联社(cls)::plates",
+          "path": "plates",
+          "canonical": "trade_date / plates",
+          "meaning": "轮动日期 / 当日 top10 板块列表",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "unverified",
+            "registry_aggregate_sources": [
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "values": [
+              "unverified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "trade_date / plates",
+              "meaning": "轮动日期 / 当日 top10 板块列表",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "plates",
+            "sources": [
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "status": "unverified",
+            "status_raw": "",
+            "canonical": "plates",
+            "meaning": "相关板块列表",
+            "unit": "",
+            "section": "12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）"
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::plates",
+          "reason": "注册表旧身份 'plates' 是未限定叶名，已按精确接口映射拆分为: get_sector_rotation[].plates。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "get_sector_rotation[].plates"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::plates"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "rank",
+      "identity": "财联社(cls)::rank",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "rank",
+        "identity": "财联社(cls)::rank",
+        "path": "rank",
+        "canonical": "rank / cur_heat",
+        "meaning": "当前热度排名 / 热度值",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "TDX-eltdx(适配层)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "rank / cur_heat",
+            "meaning": "当前热度排名 / 热度值",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "rank",
+          "sources": [
+            "同花顺-fuyao",
+            "TDX-eltdx(适配层)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅ 东财人气榜返回",
+          "canonical": "rank",
+          "meaning": "人气排名",
+          "unit": "-",
+          "section": "12.8.12h 东财人气榜 em_hot_rank 原始字段补录（V17.1.1 全量登记）"
+        }
+      },
+      "replacement_paths": [
+        "get_sector_heat[].rank"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "rank",
+        "identity": "财联社(cls)::rank",
+        "path": "rank",
+        "canonical": "get_sector_heat[].rank",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].rank。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "TDX-eltdx(适配层)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::rank"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "rank / cur_heat",
+            "meaning": "当前热度排名 / 热度值",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "rank",
+          "sources": [
+            "同花顺-fuyao",
+            "TDX-eltdx(适配层)",
+            "东财-热榜(em_hot)",
+            "市场源(market_sources)",
+            "财联社(cls)"
+          ],
+          "status": "verified",
+          "status_raw": "✅ 东财人气榜返回",
+          "canonical": "rank",
+          "meaning": "人气排名",
+          "unit": "-",
+          "section": "12.8.12h 东财人气榜 em_hot_rank 原始字段补录（V17.1.1 全量登记）"
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "rank",
+          "identity": "财联社(cls)::rank",
+          "path": "rank",
+          "canonical": "rank / cur_heat",
+          "meaning": "当前热度排名 / 热度值",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "verified",
+            "registry_aggregate_sources": [
+              "同花顺-fuyao",
+              "TDX-eltdx(适配层)",
+              "东财-热榜(em_hot)",
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "values": [
+              "verified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "rank / cur_heat",
+              "meaning": "当前热度排名 / 热度值",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "rank",
+            "sources": [
+              "同花顺-fuyao",
+              "TDX-eltdx(适配层)",
+              "东财-热榜(em_hot)",
+              "市场源(market_sources)",
+              "财联社(cls)"
+            ],
+            "status": "verified",
+            "status_raw": "✅ 东财人气榜返回",
+            "canonical": "rank",
+            "meaning": "人气排名",
+            "unit": "-",
+            "section": "12.8.12h 东财人气榜 em_hot_rank 原始字段补录（V17.1.1 全量登记）"
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::rank",
+          "reason": "注册表旧身份 'rank' 是未限定叶名，已按精确接口映射拆分为: get_sector_heat[].rank。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "get_sector_heat[].rank"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::rank"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "rank_change",
+      "identity": "财联社(cls)::rank_change",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "rank_change",
+        "identity": "财联社(cls)::rank_change",
+        "path": "rank_change",
+        "canonical": "rank_change",
+        "meaning": "排名变化（正=上升，负=下降）",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "rank_change",
+            "meaning": "排名变化（正=上升，负=下降）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "rank_change",
+          "sources": [
+            "同花顺-fuyao",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "replacement_paths": [
+        "get_sector_heat[].rank_change"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "rank_change",
+        "identity": "财联社(cls)::rank_change",
+        "path": "rank_change",
+        "canonical": "get_sector_heat[].rank_change",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].rank_change。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::rank_change"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "rank_change",
+            "meaning": "排名变化（正=上升，负=下降）",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "rank_change",
+          "sources": [
+            "同花顺-fuyao",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "rank_change",
+          "identity": "财联社(cls)::rank_change",
+          "path": "rank_change",
+          "canonical": "rank_change",
+          "meaning": "排名变化（正=上升，负=下降）",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "unverified",
+            "registry_aggregate_sources": [
+              "同花顺-fuyao",
+              "财联社(cls)"
+            ],
+            "values": [
+              "unverified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "rank_change",
+              "meaning": "排名变化（正=上升，负=下降）",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "rank_change",
+            "sources": [
+              "同花顺-fuyao",
+              "财联社(cls)"
+            ],
+            "status": "unverified",
+            "status_raw": "",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": ""
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::rank_change",
+          "reason": "注册表旧身份 'rank_change' 是未限定叶名，已按精确接口映射拆分为: get_sector_heat[].rank_change。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "get_sector_heat[].rank_change"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::rank_change"
+    },
+    {
+      "source": "财联社(cls)",
+      "code": "trade_date",
+      "identity": "财联社(cls)::trade_date",
+      "previous": {
+        "source": "财联社(cls)",
+        "code": "trade_date",
+        "identity": "财联社(cls)::trade_date",
+        "path": "trade_date",
+        "canonical": "trade_date / plates",
+        "meaning": "轮动日期 / 当日 top10 板块列表",
+        "unit": "",
+        "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+        "sections": [
+          "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+        ],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属",
+            "财联社(cls)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "trade_date / plates",
+            "meaning": "轮动日期 / 当日 top10 板块列表",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "trade_date",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "replacement_paths": [
+        "get_sector_rotation[].trade_date"
+      ],
+      "ambiguous": false,
+      "result": {
+        "source": "财联社(cls)",
+        "code": "trade_date",
+        "identity": "财联社(cls)::trade_date",
+        "path": "trade_date",
+        "canonical": "get_sector_rotation[].trade_date",
+        "meaning": "已退役的未限定旧身份；当前唯一对应路径为 get_sector_rotation[].trade_date。释义应以完整路径的新登记为准。",
+        "unit": "",
+        "section": "2026-12-11 CLS板块接口路径拆分第154轮",
+        "sections": [
+          "2026-12-11 CLS板块接口路径拆分第154轮"
+        ],
+        "status": "disproved",
+        "status_resolution": "retired_legacy_path",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属",
+            "财联社(cls)"
+          ],
+          "values": [
+            "retired_legacy_path"
+          ],
+          "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::trade_date"
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+            "canonical": "trade_date / plates",
+            "meaning": "轮动日期 / 当日 top10 板块列表",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "trade_date",
+          "sources": [
+            "TDX-eltdx(适配层)",
+            "Levistock历史未归属",
+            "财联社(cls)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        },
+        "superseded_status_evidence": {
+          "source": "财联社(cls)",
+          "code": "trade_date",
+          "identity": "财联社(cls)::trade_date",
+          "path": "trade_date",
+          "canonical": "trade_date / plates",
+          "meaning": "轮动日期 / 当日 top10 板块列表",
+          "unit": "",
+          "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+          "sections": [
+            "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕"
+          ],
+          "status": "unverified",
+          "status_resolution": "aggregate_status_scope_unresolved",
+          "status_evidence": {
+            "reference_statuses": [],
+            "reference_status_raw": [],
+            "registry_aggregate_status": "unverified",
+            "registry_aggregate_sources": [
+              "TDX-eltdx(适配层)",
+              "Levistock历史未归属",
+              "财联社(cls)"
+            ],
+            "values": [
+              "unverified"
+            ]
+          },
+          "reference_evidence": [
+            {
+              "section": "12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕",
+              "canonical": "trade_date / plates",
+              "meaning": "轮动日期 / 当日 top10 板块列表",
+              "unit": "",
+              "status_raw": "",
+              "status": ""
+            }
+          ],
+          "attribute_conflicts": {},
+          "registry_aggregate": {
+            "code": "trade_date",
+            "sources": [
+              "TDX-eltdx(适配层)",
+              "Levistock历史未归属",
+              "财联社(cls)"
+            ],
+            "status": "unverified",
+            "status_raw": "",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": ""
+          }
+        },
+        "adjudication_evidence": {
+          "decision": "disproved",
+          "decision_date": "2026-12-11",
+          "decision_note": "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+          "evidence_files": [
+            "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+            "docs/field_verification/research/20261211_cls_sector_routes_audit_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_routes_manifest_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_heat_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_sector_rotation_samples_round154.csv",
+            "docs/field_verification/research/20261211_cls_official_endpoint_observations_round154.json",
+            "docs/field_verification/research/20261211_cls_sector_industry_official_observation_round154.json",
+            "docs/verify/levistock_field_verify.md",
+            "docs/field_source_reference.md",
+            "requirements.txt",
+            "stock_common/sc_datasource/_misc.py",
+            "scripts/levistock_daily_probe.py",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.md",
+            "docs/field_verification/adjudications/20261211_cls_sector_routes_legacy_path_split_round154.json"
+          ],
+          "id": "cls-sector-routes-round154:财联社(cls)::trade_date",
+          "reason": "注册表旧身份 'trade_date' 是未限定叶名，已按精确接口映射拆分为: get_sector_rotation[].trade_date。旧叶名含义/路径范围不再作为当前字段身份；仅退役该 CLS 旧登记，完整路径新字段分别保留或定案，不对其他来源同名字段作处置。路径证据与来源限制见第154轮研究报告。 项目候选目录列表只记录实际日期化归档；本轮直接官方 API 观察单独留存在 research JSON。",
+          "sample_floor": "2026-10-15",
+          "capture_directories": [
+            "20261016",
+            "20261026",
+            "20261029",
+            "20261105",
+            "20261109",
+            "20261118",
+            "20261124",
+            "20261201",
+            "20261203"
+          ],
+          "observed_full_paths": [
+            "get_sector_rotation[].trade_date"
+          ]
+        }
+      },
+      "adjudication_evidence_id": "cls-sector-routes-round154:财联社(cls)::trade_date"
+    }
+  ]
+}

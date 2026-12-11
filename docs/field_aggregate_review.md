@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 180 个 code；聚合定义不完整 103 个 code；疑似合并文本 839 条逐源记录。
+> 聚合歧义 177 个 code；聚合定义不完整 103 个 code；疑似合并文本 837 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2233,13 +2233,12 @@
 
 ### `is_new` — ambiguous
 
-聚合问题：meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-热榜(em_hot) · `is_new` | is_new | 是否新股 | — | `verified` |
 | 同花顺-fuyao · `is_new` | is_new | 是否未开板新股，仅展示。 | 布尔值 | `verified` |
-| 财联社(cls) · `is_new` | is_new | 是否新上榜（1=是） | — | `unverified` |
 
 ### `jing_li_run_raw_float` — ambiguous
 
@@ -2433,24 +2432,6 @@
 | ZHB-tdxstat · `pe_ttm` | pe_ttm | 市盈率（TTM） | 倍 | `verified` |
 | 开盘啦(kpl_w8) · `pe_ttm` | pe_ttm | 滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。 | 倍 | `verified` |
 
-### `plate_code` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `plate_code` | plate_code | 板块代码 | — | `verified` |
-| 财联社(cls) · `plate_code` | plate_code / plate_name | 板块代码 / 名称（风口板块） | — | `unverified` |
-
-### `plate_name` — ambiguous
-
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 市场源(market_sources) · `plate_name` | plate_name | 板块名称 | — | `verified` |
-| 财联社(cls) · `plate_name` | plate_code / plate_name | 板块代码 / 名称（风口板块） | — | `unverified` |
-
 ### `pre_close_price` — ambiguous
 
 聚合问题：meaning_differs；聚合状态：`conflict`。
@@ -2502,7 +2483,7 @@
 
 ### `rank` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
@@ -2510,16 +2491,6 @@
 | 东财-热榜(em_hot) · `rank` | rank | 人气排名 | - | `verified` |
 | 同花顺-fuyao · `rank` | fuyao.hot_list_hour.rank | 同花顺 Fuyao `/api/a-share/special-data/hot-stock-list` 响应 `data.item[]` 的当前榜单名次；本项目调用 `period=hour`，释义仅适用于该小时榜路径，不与其他来源的 `rank` 建立映射。 | 名次 | `verified` |
 | 市场源(market_sources) · `rank` | rank | 排名 | — | `verified` |
-| 财联社(cls) · `rank` | rank / cur_heat | 当前热度排名 / 热度值 | — | `unverified` |
-
-### `rank_change` — ambiguous
-
-聚合问题：meaning_differs；source_statuses_differ；聚合状态：`conflict`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 同花顺-fuyao · `rank_change` | rank_change | 排名变化，正数表示上升，负数表示下降；上游缺失时为 `null`。 | — | `verified` |
-| 财联社(cls) · `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | `unverified` |
 
 ### `reason` — ambiguous
 
@@ -2646,13 +2617,12 @@
 
 ### `trade_date` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `trade_date` | trade_date | 连板天梯及题材强度结果对应的目标交易日；由 ShortlineIndicatorTable.target_trade_date 派生，题材强度 Helper 继承该日期 | 日期 | `verified` |
 | 同花顺-fuyao · `trade_date` | dragon_tiger.trade_date | 接口实际查询并返回的 A 股交易日；优先作为该龙虎榜响应自身的业务日期。 | 交易日 | `verified` |
-| 财联社(cls) · `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | `unverified` |
 
 ### `turnover` — ambiguous
 
@@ -3586,13 +3556,12 @@
 | 腾讯(qt.gtimg) | `[87]` | [87] 科创板标记 | 科创板相关标记；本次 18 个来源日中，3 只上交所公告确认的科创板样本均为 100，15 只非 688 对照证券均为空。上交所融资融券标的贵州茅台在相同来源日均为空，不支持通用两融资格标记解释。未证实腾讯官方字段契约、完整市场全集规则或其他枚举值。 | `verified` |
 | 腾讯(qt.gtimg) | `[9]` | [9]-[18] | 买一~买五 价/量 | `verified` |
 | 财联社(cls) | `brief` | title / brief | 标题 / 摘要 | `verified` |
-| 财联社(cls) | `cur_heat` | rank / cur_heat | 当前热度排名 / 热度值 | `unverified` |
+| 财联社(cls) | `get_sector_heat[].cur_heat` | get_sector_heat[].cur_heat | 财联社板块热度接口提供的当前热度数值；用于当前榜单排序。计算公式和公开物理量纲未见披露。 | `verified` |
+| 财联社(cls) | `get_sector_rotation[].plates` | get_sector_rotation[].plates | 该交易日接口返回的板块轮动条目列表；保留期逐日条数为 5–10，并非固定十条。 | `verified` |
+| 财联社(cls) | `get_sector_rotation[].plates[].change` | get_sector_rotation[].plates[].change | 该板块当日涨跌幅；数值按百分数表示（例如 2.38 表示 2.38%），正负号表示涨跌方向。 | `verified` |
 | 财联社(cls) | `level` | cls_telegraph_display_level_code | 财联社电报记录的网页展示等级代码。当前官方电报页对 A、B 使用红色文本，对 A 额外加粗；其他值走默认文本样式。官方页面脚本没有给出完整代码全集、代码业务名称、重要性排序或分类判定规则。 | `verified` |
+| 财联社(cls) | `market_wind_cls[].catalyst` | market_wind_cls[].catalyst | 财联社当日风口板块的解释文本，呈现行业、政策、企业动态等驱动线索；属于财联社编辑解读，不代表已独立证实的因果关系。 | `verified` |
 | 财联社(cls) | `pct` | cls_telegraph_related_security_change_pct | 财联社电报关联证券的日涨跌幅，按百分数原值返回（例如 9.98 表示 9.98%）。来源接口未提供逐响应 as_of_date；本裁决不把文章时间、采集时间或目录数据日用作该字段日期，三个指数日终差异仍未解释。 | `verified` |
-| 财联社(cls) | `plate_code` | plate_code / plate_name | 板块代码 / 名称（风口板块） | `unverified` |
-| 财联社(cls) | `plate_name` | plate_code / plate_name | 板块代码 / 名称（风口板块） | `unverified` |
-| 财联社(cls) | `plates` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | `unverified` |
-| 财联社(cls) | `rank` | rank / cur_heat | 当前热度排名 / 热度值 | `unverified` |
 | 财联社(cls) | `stock_list` | cls_telegraph_related_stocks | 财联社电报记录附加的关联证券列表，每项含证券代码和名称；`pct` 子路径已确认表示关联证券日涨跌幅、单位为百分数，但来源逐响应 as_of_date 仍未确认，不得用文章时间、采集时间或目录数据日替代。空列表仅表示该记录未返回关联项，不据此推断正文没有提及证券。 | `verified` |
 | 财联社(cls) | `subjects` | cls_telegraph_subjects | 财联社电报条目关联的主题/题材标签列表；每项含官方主题 ID 与名称。该裁决不外推完整分类体系或标签互斥规则。 | `verified` |
 | 财联社(cls) | `telegraph.[*].stock_list.[*].code` | cls_telegraph_related_stock_code | 电报关联股票的代码文本，含来源原样市场前缀或后缀；不重新格式化。 | `verified` |
@@ -3600,4 +3569,3 @@
 | 财联社(cls) | `telegraph.[*].subjects.[*].id` | cls_telegraph_subject_id | 该电报关联的财联社专题编号，原样取 subject_id；不是电报稿件号。 | `verified` |
 | 财联社(cls) | `telegraph.[*].subjects.[*].name` | cls_telegraph_subject_name | 该电报关联的财联社专题显示名，来自 subject_name；不是关联股票名。 | `verified` |
 | 财联社(cls) | `title` | title / brief | 标题 / 摘要 | `verified` |
-| 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | `unverified` |

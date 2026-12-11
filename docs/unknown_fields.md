@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2981；日常来源路径 2837：unverified 317、candidate 0、conflict 0、disproved 428；历史来源路径 144。
+> 注册字段路径 2995；日常来源路径 2851：unverified 310、candidate 0、conflict 0、disproved 437；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,19 +15,19 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 279 |
-| 含义栏有文本（仍未验证） | 38 |
+| 含义栏为空/占位 | 281 |
+| 含义栏有文本（仍未验证） | 29 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 102 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 95 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `historical_meaning_withdrawn_unresolved` | 3 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 159 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
-| `runtime_path_unregistered` | 17 | 按注册表原始状态判定代码保留 |
+| `registry_status_only_single_source` | 157 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `runtime_path_unregistered` | 19 | 按注册表原始状态判定代码保留 |
 | `source_scoped_reference_status` | 4 | 精确来源路径状态优先于多来源汇总状态；字段语义仍未验证 |
 | `status_missing` | 6 | 缺少可用的历史状态记录 |
 
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（317）
+## 三、待破解字段（310）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -349,19 +349,12 @@ _无记录。_
 | 百度(baidu) | `ma5avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | — | 含义栏为空/占位 | matched | 12.8.16 百度股市通（K线带MA）❌→⏸️ |
 | 腾讯(qt.gtimg) | `[29]` | — | 最近逐笔成交 | - | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段） |
 | 腾讯(qt.gtimg) | `[55]` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 财联社(cls) | `catalyst` | catalyst | 催化剂描述 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
-| 财联社(cls) | `cur_heat` | rank / cur_heat | 当前热度排名 / 热度值 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
+| 财联社(cls) | `get_sector_heat[].is_new` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | 12.10.5 板块轮动、热度与风口（财联社） |
+| 财联社(cls) | `get_sector_heat[].rank_change` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | 12.10.5 板块轮动、热度与风口（财联社） |
 | 财联社(cls) | `int` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 财联社(cls) | `is_new` | is_new | 是否新上榜（1=是） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `list` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 财联社(cls) | `plate_code` | plate_code / plate_name | 板块代码 / 名称（风口板块） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
-| 财联社(cls) | `plate_name` | plate_code / plate_name | 板块代码 / 名称（风口板块） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
-| 财联社(cls) | `plates` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
-| 财联社(cls) | `rank` | rank / cur_heat | 当前热度排名 / 热度值 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
-| 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
-| 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（428）
+## 四、已证伪（默认不重复破解）（437）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -790,9 +783,18 @@ _无记录。_
 | 新浪(扩展API) | `net_amount` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-12-05 Sina 扩展 API net_amount 非字段路径审计 |
 | 新浪(扩展API) | `report_type` | report_type | 项目采集器回显的请求类别，不是新浪原始报表字段：适配器把请求参数 report_type 写入返回包装对象，提供方报表数据位于 report_list。fzb 表示资产负债表请求，lrb 表示利润表请求，llb 表示现金流量表请求。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
 | 沪深交易所 | `sse_raw` | — | 项目在 raw_exchange.sse_raw 写入的文本包装值：将上交所 showTradePublicFile.do 响应 fileContents 列表用换行符拼接；不是上游响应中的独立键。保留期内唯一成功样本为空字符串，非空正文的内容语义未核。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 2026-12-11 SSE fileContents 项目输出路径身份审查 |
+| 财联社(cls) | `catalyst` | market_wind_cls[].catalyst | 已退役的未限定旧身份；当前唯一对应路径为 market_wind_cls[].catalyst。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
 | 财联社(cls) | `code` | telegraph.[*].stock_list.[*].code | 保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].stock_list.[*].code。只退役旧身份；按各自精确路径使用证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 财联社(cls) | `cur_heat` | get_sector_heat[].cur_heat | 已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].cur_heat。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
 | 财联社(cls) | `id` | telegraph.[*].subjects.[*].id | 保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].id。只退役旧身份；按各自精确路径使用证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 财联社(cls) | `is_new` | get_sector_heat[].is_new | 已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].is_new。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
 | 财联社(cls) | `name` | — | 保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].name、telegraph.[*].stock_list.[*].name。只退役旧身份；按各自精确路径使用证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 财联社(cls) | `plate_code` | — | 已退役的未限定歧义身份；不得把同名字段视作同一字段。当前拆分路径：market_wind_cls[].plate_code；get_sector_heat[].plate_code；get_sector_rotation[].plates[].plate_code。释义分别以完整路径登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
+| 财联社(cls) | `plate_name` | — | 已退役的未限定歧义身份；不得把同名字段视作同一字段。当前拆分路径：market_wind_cls[].plate_name；get_sector_heat[].plate_name；get_sector_rotation[].plates[].plate_name。释义分别以完整路径登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
+| 财联社(cls) | `plates` | get_sector_rotation[].plates | 已退役的未限定旧身份；当前唯一对应路径为 get_sector_rotation[].plates。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
+| 财联社(cls) | `rank` | get_sector_heat[].rank | 已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].rank。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
+| 财联社(cls) | `rank_change` | get_sector_heat[].rank_change | 已退役的未限定旧身份；当前唯一对应路径为 get_sector_heat[].rank_change。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
+| 财联社(cls) | `trade_date` | get_sector_rotation[].trade_date | 已退役的未限定旧身份；当前唯一对应路径为 get_sector_rotation[].trade_date。释义应以完整路径的新登记为准。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 CLS板块接口路径拆分第154轮 |
 
 ## 已退出来源字段（仅历史证据，不进入默认破解）
 

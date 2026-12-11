@@ -76,7 +76,11 @@ def _compatibility_projection_issues(registry: dict, source_records: list[dict])
 
 def _normalize_matrix_source(source: str) -> str:
     """Return the display-family name used by the field-matrix projection."""
-    return "TDX-eltdx" if source == "TDX-eltdx(适配层)" else source
+    aliases = {
+        "TDX-eltdx(适配层)": "TDX-eltdx",
+        "财联社(cls)": "财联社",
+    }
+    return aliases.get(source, source)
 
 
 def main(argv=None):
@@ -131,9 +135,12 @@ def main(argv=None):
         empirical_problems,
     ) = _validated_empirical_source_semantics_adjudications(reg, source_records)
     declared_pairs |= empirical_pairs
-    source_contract_pairs, source_contract_matrix, source_contract_problems = (
-        _validated_source_contract_adjudications(reg, source_records, base_pairs, declared_pairs)
-    )
+    (
+        source_contract_pairs,
+        source_contract_matrix,
+        source_contract_matrix_removals,
+        source_contract_problems,
+    ) = _validated_source_contract_adjudications(reg, source_records, base_pairs, declared_pairs)
     declared_pairs |= source_contract_pairs
     adjudication_pairs, adjudication_matrix, adjudication_problems = (
         _validated_adjudication_addenda(reg, source_records, base_pairs, declared_pairs)
@@ -304,12 +311,15 @@ def main(argv=None):
         print("  aggregate semantics PASS: fields 的定义、状态和歧义标记与 source_fields 一致")
 
     # ---- field_matrix 投影 parity（§零·B 生成一致性，G3 闸门）----
+    matrix_removals = {key: set(value) for key, value in empirical_matrix_removals.items()}
+    for key, value in source_contract_matrix_removals.items():
+        matrix_removals.setdefault(key, set()).update(value)
     fm_problems = check_field_matrix(
         reg,
         matrix_addenda,
-        empirical_matrix_removals,
+        matrix_removals,
         source_records=source_records,
-        reviewed_removals=empirical_matrix_removals,
+        reviewed_removals=matrix_removals,
     )
     print(f"parity[field_matrix]: {'PASS' if not fm_problems else 'FAIL'}")
     for p in fm_problems:
@@ -327,6 +337,15 @@ def _pairs_to_field_sources(pairs: set[tuple[str, str]]) -> dict[str, set[str]]:
     for source, code in pairs:
         out.setdefault(code, set()).add(source)
     return out
+
+
+def _registry_replay_matches_except_field_matrix(replayed: dict, current: dict) -> bool:
+    """Compare replayed registry evidence while validating the matrix separately."""
+    replayed_without_matrix = {
+        key: value for key, value in replayed.items() if key != "field_matrix"
+    }
+    current_without_matrix = {key: value for key, value in current.items() if key != "field_matrix"}
+    return replayed_without_matrix == current_without_matrix
 
 
 def _validated_non_field_schema_pairs(
@@ -948,18 +967,20 @@ def _validated_source_contract_adjudications(
     source_records: list[dict],
     base_pairs: set[tuple[str, str]],
     declared_pairs: set[tuple[str, str]],
-) -> tuple[set[tuple[str, str]], dict[str, set[str]], list[str]]:
+) -> tuple[set[tuple[str, str]], dict[str, set[str]], dict[str, set[str]], list[str]]:
     """Validate verified paths admitted by source-contract adjudication files."""
     source_actions = {
         "verify_source_contract",
         "correct_verified_metadata",
         "register_source_contract_field",
+        "reconcile_source_contract_matrix",
     }
     verification_root = Path(REPO_ROOT, "docs", "field_verification").resolve()
     rows = {(row["source"], row["code"]): row for row in source_records}
     baseline_matrix, _ = gm.build_matrix_from_md()
     declared: set[tuple[str, str]] = set()
     matrix_addenda: dict[str, set[str]] = {}
+    matrix_removals: dict[str, set[str]] = {}
     problems: list[str] = []
     seen_ids: set[str] = set()
     decision_cache: dict[str, dict[str, Any] | None] = {}
@@ -1261,7 +1282,7 @@ def _validated_source_contract_adjudications(
             (item["source"], item["code"]): item
             for item in fra.source_field_records(replayed_registry)
         }
-        for decision_id, (pair, row, adjudication, _, _, _) in active_file_rows.items():
+        for decision_id, (pair, row, adjudication, decision, _, _) in active_file_rows.items():
             replayed_row = replayed_rows.get(pair, {})
             expected_adjudications = [
                 item
@@ -1293,6 +1314,72 @@ def _validated_source_contract_adjudications(
             ]
             if len(replayed_refs) != 1 or persisted_refs != replayed_refs:
                 problems.append(f"{pair[0]}::{pair[1]} 注册表源契约引用证据不一致: {decision_id}")
+                invalid_pairs.add(pair)
+            if decision.get("action") == "reconcile_source_contract_matrix":
+                removals = decision.get("matrix_projection_removals")
+                if not isinstance(removals, list) or not removals:
+                    problems.append(f"{decision_id} 缺少来源契约矩阵投影移除清单")
+                    invalid_pairs.add(pair)
+                    continue
+                seen_removals: set[tuple[str, str]] = set()
+                row_removals: list[tuple[str, str]] = []
+                for removal in removals:
+                    if not isinstance(removal, dict):
+                        problems.append(f"{decision_id} 矩阵投影移除项格式无效")
+                        invalid_pairs.add(pair)
+                        continue
+                    canonical = removal.get("canonical")
+                    display_source = removal.get("source")
+                    if (
+                        not isinstance(canonical, str)
+                        or not canonical
+                        or not isinstance(display_source, str)
+                        or not display_source
+                    ):
+                        problems.append(f"{decision_id} 矩阵投影移除项缺少规范名或来源")
+                        invalid_pairs.add(pair)
+                        continue
+                    removal_pair = (canonical, display_source)
+                    retired = rows.get((pair[0], canonical))
+                    snapshot = (
+                        retired.get("superseded_status_evidence")
+                        if isinstance(retired, dict)
+                        else None
+                    )
+                    evidence = (
+                        retired.get("adjudication_evidence") if isinstance(retired, dict) else None
+                    )
+                    if (
+                        display_source != _normalize_matrix_source(pair[0])
+                        or removal_pair in seen_removals
+                        or not isinstance(retired, dict)
+                        or retired.get("status") != "disproved"
+                        or retired.get("status_resolution") != "retired_legacy_path"
+                        or not isinstance(snapshot, dict)
+                        or snapshot.get("source") != pair[0]
+                        or snapshot.get("code") != canonical
+                        or not isinstance(evidence, dict)
+                        or evidence.get("decision") != "disproved"
+                        or any(
+                            row.get("source") == pair[0]
+                            and row.get("canonical") == canonical
+                            and row.get("status") != "disproved"
+                            for row in rows.values()
+                        )
+                    ):
+                        problems.append(
+                            f"{decision_id} 矩阵移除项未对应已审计退役路径: "
+                            f"{pair[0]}::{canonical}"
+                        )
+                        invalid_pairs.add(pair)
+                        continue
+                    seen_removals.add(removal_pair)
+                    row_removals.append((canonical, display_source))
+                if pair not in invalid_pairs:
+                    for canonical, display_source in row_removals:
+                        matrix_removals.setdefault(canonical, set()).add(display_source)
+            elif decision.get("matrix_projection_removals"):
+                problems.append(f"{decision_id} 未授权 source-contract action 声明矩阵移除")
                 invalid_pairs.add(pair)
 
     declared.difference_update(invalid_pairs)
@@ -1332,7 +1419,7 @@ def _validated_source_contract_adjudications(
         ):
             matrix_addenda.setdefault(canonical, set()).add(pair[0])
 
-    return declared, matrix_addenda, problems
+    return declared, matrix_addenda, matrix_removals, problems
 
 
 def _source_contract_entry_superseded_by_empirical(
@@ -2178,8 +2265,8 @@ def _validated_empirical_source_semantics_adjudications(
         except (OSError, TypeError, ValueError, KeyError) as exc:
             problems.append(f"E3 决策重放失败 {decision_rel}: {exc}")
             continue
-        if replayed != reg:
-            problems.append(f"E3 决策重放会改动当前 registry: {decision_rel}")
+        if not _registry_replay_matches_except_field_matrix(replayed, reg):
+            problems.append(f"E3 决策重放会改动当前 registry 证据: {decision_rel}")
             continue
         decisions = document.get("decisions", [])
         for decision in decisions:

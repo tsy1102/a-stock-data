@@ -9,7 +9,7 @@
 |:---|:---|:---|:---|:---|
 | get_pmsl | - | List, date, Time, ttag, errcode | - | 5 顶层字段（List/date/Time/ttag/errcode）——盘面梳理 |
 | get_sector_heat | - | plate_code, rank, cur_heat, rank_change, is_new, plate_name | - | 6 字段——板块热度排行（rank/cur_heat/rank_change/is_new/plate_name/plate_code） |
-| get_sector_rotation | - | trade_date, plates | - | 2 字段——近 N 日 top10 板块（trade_date/plates） |
+| get_sector_rotation | - | trade_date, plates | - | 2 字段——近 N 日板块轮动（旧说明称 top10；见后续样本复核） |
 | get_zttt | - | StockList, ZhuShuList, Date, date, ttag, errcode | - | 6 顶层字段（StockList/ZhuShuList/Date/date/ttag/errcode）——涨停天梯 |
 | market_emotion_cls | - | market_degree, shsz_balance, shsz_balance_change_px, preview_balance, preview_balance_change_px, up_ratio, up_ratio_num, up_open_num, performance, up_open_ratio, profit_ratio, up_down_dis, limit_up_board | - | 实测 13 字段（README 12——补 preview_balance/preview_balance_change_px）——市场热度/封板率/连板梯队 |
 | market_emotion_kph | - | zt, dt, sjzt, sjdt, stzt, stdt, rise_num, fall_num, sign, flat, rise_dist, fall_dist, szln, qscln, s_zrcs, q_zrcs | - | 16 字段 ✓ README 一致——涨停/跌停/涨跌分布/成交额 |
@@ -34,6 +34,8 @@
 | stock_zt_pool_cls | - | secu_code, secu_name, last_px, change, up_reason | - | 5 字段——涨停池含**涨停原因 up_reason**（74 只/日） |
 | stock_zt_pool_em | - | date, stock_code, stock_name, market, price, change_pct, amount, circ_market, circ_share, turnover_rate, continuous, first_zt_time, last_zt_time, main_inflow, open_times, sector, zt_days, zt_count | - | 实测 18 字段（README 11——补 date/market/circ_market/circ_share/zt_days/zt_count）；74 只涨停（8/7） |
 | stocks_em | - | stock_code, stock_name, price, change_pct, change_amt, volume, amount, amplitude, turnover_rate, pe_ttm, volume_ratio, high, low, open, pre_close, total_market, circ_market, pb | - | README 19 字段 vs 实测 18（README 漏 amplitude）——东财 push2 ulist，字段与 stocks_all_em 同源；pe_ttm/pb/市值可交叉 ZHB |
+
+> 后续 CLS 路线复核发现，`get_sector_rotation` 保留期 18 个响应日期的列表各为 5–10 条，不是固定十条；响应内 `trade_date` 才是轮动日期。热度 `rank_change` 与 `is_new` 的官方板块口径尚未核实。当前路径定义和字段裁决见[第 154 轮报告](../field_verification/research/20261211_cls_sector_routes_round154.md)。
 
 ## 补充实测（历史类/新发现/工具——2026-08-09 第二轮）
 

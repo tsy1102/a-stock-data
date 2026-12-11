@@ -4551,16 +4551,40 @@ return result
 
 > 2026-11-27 对 KPH `GetPlateInfo_w38/HisLimitResumption` 完整响应的 68 条记录完成来源内核验：`limit_tag` / `limit_count` 68/68 对应，`themes` 68/68 为非空题材/概念文本。结论不外推至 KPH 其他端点或 KPL，也不推断 `N天M板` 的统计窗口算法；证据见[标签与板数研究](field_verification/research/20261127_kph_his_limit_resumption_semantics.md)及[题材字段研究](field_verification/research/20261127_kph_his_limit_resumption_themes_semantics.md)。
 
-#### 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕
+#### 12.10.5 财联社板块轮动、热度与风口
 
-| 字段 | 含义 |
-|:---|:---|
-| plate_code / plate_name | 板块代码 / 名称（风口板块）|
-| catalyst | 催化剂描述 |
-| rank / cur_heat | 当前热度排名 / 热度值 |
-| rank_change | 排名变化（正=上升，负=下降）|
-| is_new | 是否新上榜（1=是）|
-| trade_date / plates | 轮动日期 / 当日 top10 板块列表 |
+三条接口分开登记；同名 `plate_code` / `plate_name` 不代表同一响应路径。字段状态以注册表完整路径为准。
+
+**`market_wind_cls`（风口）**：官方 `data.today_tuyere[]` 的 `plate_code`、`title`、`interpret` 分别映射为以下输出路径：
+
+| 完整字段路径 | 含义 | 状态 |
+|:---|:---|:---:|
+| `market_wind_cls[].plate_code` | 财联社风口板块标识代码 | ✅ |
+| `market_wind_cls[].plate_name` | 财联社风口板块名称（上游 `title`） | ✅ |
+| `market_wind_cls[].catalyst` | 财联社当日风口驱动解释文本（上游 `interpret`），不代表独立证实的因果关系 | ✅ |
+
+**`get_sector_heat`（实时热度）**：
+
+| 完整字段路径 | 含义 | 状态 |
+|:---|:---|:---:|
+| `get_sector_heat[].plate_code` | 财联社板块标识代码 | ✅ |
+| `get_sector_heat[].plate_name` | 财联社板块名称 | ✅ |
+| `get_sector_heat[].rank` | 按当前热度值降序排列的榜单序号，首位为 1 | ✅ |
+| `get_sector_heat[].cur_heat` | 当前财联社热度数值；公式和物理量纲未公开 | ✅ |
+
+`get_sector_heat[].rank_change` 的方向和比较基准、`get_sector_heat[].is_new` 的判定条件待核。二者保留在未知字段队列，不在已定义字段矩阵中登记。
+
+**`get_sector_rotation`（按日轮动）**：
+
+| 完整字段路径 | 含义 | 状态 |
+|:---|:---|:---:|
+| `get_sector_rotation[].trade_date` | 响应记录对应的交易日期，使用接口内日期 | ✅ |
+| `get_sector_rotation[].plates` | 当日返回的板块条目列表；保留期样本为 5–10 条，非固定十条 | ✅ |
+| `get_sector_rotation[].plates[].plate_code` | 轮动条目的财联社板块标识代码 | ✅ |
+| `get_sector_rotation[].plates[].plate_name` | 轮动条目的财联社板块名称 | ✅ |
+| `get_sector_rotation[].plates[].change` | 当日涨跌幅百分数，例如 `2.38` 表示 `2.38%` | ✅ |
+
+字段拆分、保留期样本日期资格和官方同源对照见[第 154 轮研究报告](field_verification/research/20261211_cls_sector_routes_round154.md)；`rank_change` 与 `is_new` 暂不沿用第三方包装说明中的方向和含义猜测。
 
 #### 12.10.7a 市场源 market_sources 原始字段补录（V17.1.1 全量登记）
 

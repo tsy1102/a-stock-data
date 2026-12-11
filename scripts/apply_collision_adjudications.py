@@ -763,10 +763,12 @@ def apply_source_contract_adjudications(
             "verify_source_contract",
             "correct_verified_metadata",
             "register_source_contract_field",
+            "reconcile_source_contract_matrix",
         }:
             raise ValueError(
                 "source-contract workflow only accepts 'verify_source_contract', "
-                "'correct_verified_metadata', or 'register_source_contract_field'"
+                "'correct_verified_metadata', 'register_source_contract_field', or "
+                "'reconcile_source_contract_matrix'"
             )
 
         target_obj = _require_object(decision.get("target"), "decision.target")
@@ -894,6 +896,25 @@ def apply_source_contract_adjudications(
         metadata_correction = _validate_source_contract_metadata_correction(
             decision.get("metadata_correction"), previous_metadata, after_metadata
         )
+        matrix_projection_removals = _validate_source_contract_matrix_removals(
+            decision.get("matrix_projection_removals", []),
+            action=action,
+            target_source=target[0],
+            by_identity=by_identity,
+        )
+        if action == "reconcile_source_contract_matrix":
+            if (
+                previous_status != "verified"
+                or previous_resolution != "verified_by_source_contract"
+                or previous_metadata != after_metadata
+                or metadata_correction is not None
+                or same_source_alias is not None
+                or decision.get("previous_attribute_conflicts") is not None
+            ):
+                raise ValueError(
+                    "reconcile_source_contract_matrix must preserve an already verified "
+                    "source-contract field without semantic changes"
+                )
         previous_attribute_conflicts_raw = decision.get("previous_attribute_conflicts")
         previous_attribute_conflicts: dict[str, Any] | None = None
         if previous_attribute_conflicts_raw is not None:
@@ -962,6 +983,8 @@ def apply_source_contract_adjudications(
             adjudication["resolved_attribute_conflicts"] = copy.deepcopy(
                 previous_attribute_conflicts
             )
+        if matrix_projection_removals:
+            adjudication["matrix_projection_removals"] = copy.deepcopy(matrix_projection_removals)
 
         history = target_record.get("adjudications", [])
         if not isinstance(history, list):
@@ -1002,6 +1025,13 @@ def apply_source_contract_adjudications(
                 )
             if action in {"verify_source_contract", "register_source_contract_field"}:
                 _add_source_contract_matrix_source(updated, target[0], canonical)
+            for removal in matrix_projection_removals:
+                _remove_stale_field_matrix_projection(
+                    updated,
+                    removal["canonical"],
+                    removal["source"],
+                    must_exist=False,
+                )
             if action == "register_source_contract_field":
                 fields = updated.get("fields")
                 if isinstance(fields, list):
@@ -1074,6 +1104,13 @@ def apply_source_contract_adjudications(
         target_record.setdefault("adjudications", []).append(copy.deepcopy(adjudication))
         if action in {"verify_source_contract", "register_source_contract_field"}:
             _add_source_contract_matrix_source(updated, target[0], canonical)
+        for removal in matrix_projection_removals:
+            _remove_stale_field_matrix_projection(
+                updated,
+                removal["canonical"],
+                removal["source"],
+                must_exist=False,
+            )
 
         reference_evidence = target_record.setdefault("reference_evidence", [])
         if not isinstance(reference_evidence, list):
@@ -1117,7 +1154,12 @@ def apply_source_contract_adjudications(
             contract_ids.append(decision_id)
 
         affected_codes.add(target[1])
-        stats["source_contract_verified"] += 1
+        if action == "reconcile_source_contract_matrix":
+            stats["matrix_projections_reconciled"] = (
+                stats.get("matrix_projections_reconciled", 0) + 1
+            )
+        else:
+            stats["source_contract_verified"] += 1
         if previous_status == "conflict":
             stats["status_conflicts_resolved"] += 1
         if metadata_correction is not None:
@@ -1750,9 +1792,78 @@ def _sync_empirical_source_field_addenda(
 
 def _matrix_display_source(source: str) -> str:
     """Normalize a registry source identity to the display label used by field_matrix."""
-    if source == "TDX-eltdx(适配层)":
-        return "TDX-eltdx"
+    aliases = {
+        "TDX-eltdx(适配层)": "TDX-eltdx",
+        "财联社(cls)": "财联社",
+    }
+    if source in aliases:
+        return aliases[source]
     return source
+
+
+def _validate_source_contract_matrix_removals(
+    value: Any,
+    *,
+    action: str,
+    target_source: str,
+    by_identity: dict[tuple[str, str], dict[str, Any]],
+) -> list[dict[str, str]]:
+    """Validate projection cleanup tied to explicitly retired legacy identities."""
+    if not isinstance(value, list):
+        raise TypeError("decision.matrix_projection_removals must be a list")
+    if value and action != "reconcile_source_contract_matrix":
+        raise ValueError(
+            "matrix projection removals require action='reconcile_source_contract_matrix'"
+        )
+    if action == "reconcile_source_contract_matrix" and not value:
+        raise ValueError("reconcile_source_contract_matrix requires projection removals")
+
+    display_source = _matrix_display_source(target_source)
+    seen: set[tuple[str, str]] = set()
+    normalized: list[dict[str, str]] = []
+    for index, raw in enumerate(value):
+        removal = _require_object(raw, f"decision.matrix_projection_removals[{index}]")
+        canonical = _non_empty_string(removal.get("canonical"), "matrix removal canonical")
+        source = _non_empty_string(removal.get("source"), "matrix removal source")
+        pair = (canonical, source)
+        if pair in seen:
+            raise ValueError(f"duplicate field-matrix projection removal: {pair}")
+        seen.add(pair)
+        if source != display_source:
+            raise ValueError(
+                "source-contract matrix reconciliation may remove only the target source's "
+                "display projection"
+            )
+
+        retired = by_identity.get((target_source, canonical))
+        snapshot = retired.get("superseded_status_evidence") if isinstance(retired, dict) else None
+        evidence = retired.get("adjudication_evidence") if isinstance(retired, dict) else None
+        if (
+            not isinstance(retired, dict)
+            or retired.get("status") != "disproved"
+            or retired.get("status_resolution") != "retired_legacy_path"
+            or not isinstance(snapshot, dict)
+            or snapshot.get("source") != target_source
+            or snapshot.get("code") != canonical
+            or not isinstance(evidence, dict)
+            or evidence.get("decision") != "disproved"
+        ):
+            raise ValueError(
+                f"matrix projection removal must reference an evidenced retired legacy path: "
+                f"{target_source}::{canonical}"
+            )
+        if any(
+            row.get("source") == target_source
+            and row.get("canonical") == canonical
+            and row.get("status") != "disproved"
+            for row in by_identity.values()
+        ):
+            raise ValueError(
+                f"cannot remove a matrix projection still supported by an active source field: "
+                f"{target_source}::{canonical}"
+            )
+        normalized.append({"canonical": canonical, "source": source})
+    return normalized
 
 
 def _sync_manual_collision_matrix_projections(registry: dict[str, Any]) -> None:

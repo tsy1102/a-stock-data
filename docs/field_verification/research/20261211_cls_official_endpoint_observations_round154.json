@@ -1,0 +1,609 @@
+{
+  "observed_at_utc": "2026-12-11T08:40:58.036312+00:00",
+  "levistock_version_used_for_request_signing_and_adapter_map": "0.1.8",
+  "notice": "The network requests target official CLS endpoints. Levistock is used only to construct the public request signature and to document wrapper output mappings; it is not treated as an independent source or as an official CLS schema.",
+  "endpoints": [
+    {
+      "endpoint": "https://api3.cls.cn/v2/todayTuyere",
+      "request_started_at_utc": "2026-12-11T08:40:58.036312+00:00",
+      "response_received_at_utc": "2026-12-11T08:41:00.770542+00:00",
+      "http_status": 200,
+      "transport": "direct requests.Session(trust_env=False); project CLS cross-process limiter reserved",
+      "query_params_without_signature": {
+        "app": "cailianpress",
+        "sv": "8.7.4",
+        "os": "android",
+        "mb": "Xiaomi-2206123SC",
+        "ov": "32",
+        "channel": "8",
+        "motif": "0",
+        "net": "",
+        "province_code": "3205",
+        "token": "",
+        "uid": ""
+      },
+      "response_sha256": "da87c03d79d064d0a6da8f4954151603861a4d61397d2feb90bfeb12beac8c36",
+      "response_bytes": 743,
+      "response_status": 0,
+      "response_msg": "",
+      "response_data_count": 3,
+      "response": {
+        "errno": 0,
+        "msg": "",
+        "data": {
+          "today_tuyere": [
+            {
+              "id": 11,
+              "title": "旅游酒店",
+              "plate_code": "cls80058",
+              "subject_id": 1331,
+              "interpret": "在线旅游平台同程旅行近日发布的《2027元旦假期旅行趋势预测报告》显示，目前，该平台上“元旦”“跨年”等关键词搜索热度环比增长284%。"
+            },
+            {
+              "id": 13,
+              "title": "农业种植",
+              "plate_code": "cls80147",
+              "subject_id": 1385,
+              "interpret": "国家统计局：2026年全国粮食总产量72235万吨，比2025年增加747万吨，增长1.0%"
+            },
+            {
+              "id": 14,
+              "title": "电力",
+              "plate_code": "cls80145",
+              "subject_id": 1700,
+              "interpret": "国家能源局近日发布的数据显示，10月份，全社会用电量8709亿千瓦时，同比增长1.6%，较9月份回升0.4个百分点。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "https://x-quote.cls.cn/v2/quote/a/plate/plate_heat_list",
+      "request_started_at_utc": "2026-12-11T08:41:02.773571+00:00",
+      "response_received_at_utc": "2026-12-11T08:41:03.255238+00:00",
+      "http_status": 200,
+      "transport": "direct requests.Session(trust_env=False); project CLS cross-process limiter reserved",
+      "query_params_without_signature": {
+        "app": "cailianpress",
+        "sv": "8.7.4",
+        "os": "android",
+        "mb": "Xiaomi-2206123SC",
+        "ov": "32",
+        "channel": "8",
+        "motif": "0",
+        "net": "",
+        "province_code": "3205",
+        "token": "",
+        "uid": ""
+      },
+      "response_sha256": "2db0949631cd83094fa348e0cbb26028349a88be1b3f628ccb8d5fa98d41867a",
+      "response_bytes": 2545,
+      "response_status": 200,
+      "response_msg": "",
+      "response_data_count": 20,
+      "response": {
+        "code": 200,
+        "msg": "",
+        "data": [
+          {
+            "plate_code": "cls80058",
+            "rank": 1,
+            "cur_heat": 4818.7621512325,
+            "rank_change": 0,
+            "is_new": 0,
+            "plate_name": "旅游酒店"
+          },
+          {
+            "plate_code": "cls80032",
+            "rank": 2,
+            "cur_heat": 3931.3489837428,
+            "rank_change": 1,
+            "is_new": 0,
+            "plate_name": "食品饮料"
+          },
+          {
+            "plate_code": "cls81938",
+            "rank": 3,
+            "cur_heat": 3047.3837128702,
+            "rank_change": -1,
+            "is_new": 0,
+            "plate_name": "酿酒"
+          },
+          {
+            "plate_code": "cls80134",
+            "rank": 4,
+            "cur_heat": 2404.4533434102,
+            "rank_change": 0,
+            "is_new": 0,
+            "plate_name": "AMC"
+          },
+          {
+            "plate_code": "cls82477",
+            "rank": 5,
+            "cur_heat": 2149.8931718021,
+            "rank_change": 5,
+            "is_new": 0,
+            "plate_name": "冰雪产业"
+          },
+          {
+            "plate_code": "cls80145",
+            "rank": 6,
+            "cur_heat": 2036.3506281,
+            "rank_change": 90,
+            "is_new": 1,
+            "plate_name": "电力"
+          },
+          {
+            "plate_code": "cls80471",
+            "rank": 7,
+            "cur_heat": 1897.9506233427,
+            "rank_change": 6,
+            "is_new": 0,
+            "plate_name": "免税"
+          },
+          {
+            "plate_code": "cls80147",
+            "rank": 8,
+            "cur_heat": 1803.7005883607,
+            "rank_change": 54,
+            "is_new": 1,
+            "plate_name": "农业种植"
+          },
+          {
+            "plate_code": "cls80073",
+            "rank": 9,
+            "cur_heat": 1612.276495325,
+            "rank_change": -3,
+            "is_new": 0,
+            "plate_name": "量子科技"
+          },
+          {
+            "plate_code": "cls80095",
+            "rank": 10,
+            "cur_heat": 1579.3882503139,
+            "rank_change": -5,
+            "is_new": 0,
+            "plate_name": "小米概念"
+          },
+          {
+            "plate_code": "cls80573",
+            "rank": 11,
+            "cur_heat": 1540.3144138386,
+            "rank_change": 20,
+            "is_new": 1,
+            "plate_name": "商业零售"
+          },
+          {
+            "plate_code": "cls82603",
+            "rank": 12,
+            "cur_heat": 1481.16038112,
+            "rank_change": 0,
+            "is_new": 0,
+            "plate_name": "海洋经济"
+          },
+          {
+            "plate_code": "cls80131",
+            "rank": 13,
+            "cur_heat": 1464.6880989135,
+            "rank_change": -6,
+            "is_new": 0,
+            "plate_name": "房地产概念"
+          },
+          {
+            "plate_code": "cls80043",
+            "rank": 14,
+            "cur_heat": 1246.3271607696,
+            "rank_change": 7,
+            "is_new": 1,
+            "plate_name": "免疫治疗"
+          },
+          {
+            "plate_code": "cls80139",
+            "rank": 15,
+            "cur_heat": 1233.06585178,
+            "rank_change": 3,
+            "is_new": 0,
+            "plate_name": "航运"
+          },
+          {
+            "plate_code": "cls80052",
+            "rank": 16,
+            "cur_heat": 1221.8698400462,
+            "rank_change": -7,
+            "is_new": 0,
+            "plate_name": "西部开发"
+          },
+          {
+            "plate_code": "cls80089",
+            "rank": 17,
+            "cur_heat": 1211.37841616,
+            "rank_change": 3,
+            "is_new": 0,
+            "plate_name": "汽车整车"
+          },
+          {
+            "plate_code": "cls80279",
+            "rank": 18,
+            "cur_heat": 1187.7424918296,
+            "rank_change": 105,
+            "is_new": 1,
+            "plate_name": "包装印刷"
+          },
+          {
+            "plate_code": "cls82225",
+            "rank": 19,
+            "cur_heat": 1164.00575235,
+            "rank_change": 3,
+            "is_new": 1,
+            "plate_name": "铁路公路"
+          },
+          {
+            "plate_code": "cls82446",
+            "rank": 20,
+            "cur_heat": 1129.6437934146,
+            "rank_change": 17,
+            "is_new": 1,
+            "plate_name": "短剧"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "https://x-quote.cls.cn/v2/quote/a/plate/rotation",
+      "request_started_at_utc": "2026-12-11T08:41:05.257928+00:00",
+      "response_received_at_utc": "2026-12-11T08:41:05.755448+00:00",
+      "http_status": 200,
+      "transport": "direct requests.Session(trust_env=False); project CLS cross-process limiter reserved",
+      "query_params_without_signature": {
+        "app": "cailianpress",
+        "sv": "8.7.4",
+        "os": "android",
+        "mb": "Xiaomi-2206123SC",
+        "ov": "32",
+        "channel": "8",
+        "motif": "0",
+        "net": "",
+        "province_code": "3205",
+        "token": "",
+        "uid": "",
+        "days": "4"
+      },
+      "response_sha256": "5b5ba141b5eff1cc817e902d270e2e1234bbc01039517a7db60e4d85be71554d",
+      "response_bytes": 3244,
+      "response_status": 200,
+      "response_msg": "",
+      "response_data_count": 4,
+      "response": {
+        "code": 200,
+        "msg": "",
+        "data": [
+          {
+            "trade_date": "2026-12-11",
+            "plates": [
+              {
+                "plate_code": "cls80377",
+                "plate_name": "烟草",
+                "change": 2.53
+              },
+              {
+                "plate_code": "cls82353",
+                "plate_name": "公用事业",
+                "change": 2.38
+              },
+              {
+                "plate_code": "cls80573",
+                "plate_name": "商业零售",
+                "change": 2.25
+              },
+              {
+                "plate_code": "cls82477",
+                "plate_name": "冰雪产业",
+                "change": 1.86
+              },
+              {
+                "plate_code": "cls80545",
+                "plate_name": "电池",
+                "change": 1.83
+              },
+              {
+                "plate_code": "cls80032",
+                "plate_name": "食品饮料",
+                "change": 1.47
+              },
+              {
+                "plate_code": "cls80058",
+                "plate_name": "旅游酒店",
+                "change": 1.43
+              },
+              {
+                "plate_code": "cls80006",
+                "plate_name": "教育产业",
+                "change": 0.84
+              },
+              {
+                "plate_code": "cls80327",
+                "plate_name": "智能电网",
+                "change": 0.17
+              },
+              {
+                "plate_code": "cls80201",
+                "plate_name": "机器人概念",
+                "change": 0.0
+              }
+            ]
+          },
+          {
+            "trade_date": "2026-12-10",
+            "plates": [
+              {
+                "plate_code": "cls80058",
+                "plate_name": "旅游酒店",
+                "change": 4.05
+              },
+              {
+                "plate_code": "cls80032",
+                "plate_name": "食品饮料",
+                "change": 3.26
+              },
+              {
+                "plate_code": "cls80377",
+                "plate_name": "烟草",
+                "change": 2.45
+              },
+              {
+                "plate_code": "cls80164",
+                "plate_name": "婴童",
+                "change": 2.45
+              },
+              {
+                "plate_code": "cls81867",
+                "plate_name": "虚拟数字人",
+                "change": 1.89
+              },
+              {
+                "plate_code": "cls82056",
+                "plate_name": "医药",
+                "change": 1.75
+              },
+              {
+                "plate_code": "cls80025",
+                "plate_name": "PCB",
+                "change": 1.68
+              },
+              {
+                "plate_code": "cls80457",
+                "plate_name": "芯片产业链",
+                "change": 1.56
+              },
+              {
+                "plate_code": "cls80327",
+                "plate_name": "智能电网",
+                "change": 1.52
+              },
+              {
+                "plate_code": "cls80073",
+                "plate_name": "量子科技",
+                "change": 1.49
+              }
+            ]
+          },
+          {
+            "trade_date": "2026-12-09",
+            "plates": [
+              {
+                "plate_code": "cls80073",
+                "plate_name": "量子科技",
+                "change": 1.92
+              },
+              {
+                "plate_code": "cls80058",
+                "plate_name": "旅游酒店",
+                "change": 0.2
+              },
+              {
+                "plate_code": "cls80327",
+                "plate_name": "智能电网",
+                "change": -0.28
+              },
+              {
+                "plate_code": "cls80201",
+                "plate_name": "机器人概念",
+                "change": -0.52
+              },
+              {
+                "plate_code": "cls80457",
+                "plate_name": "芯片产业链",
+                "change": -0.66
+              },
+              {
+                "plate_code": "cls80210",
+                "plate_name": "福建",
+                "change": -0.69
+              },
+              {
+                "plate_code": "cls80405",
+                "plate_name": "华为产业链",
+                "change": -1.07
+              },
+              {
+                "plate_code": "cls80550",
+                "plate_name": "算力工程",
+                "change": -1.24
+              },
+              {
+                "plate_code": "cls80032",
+                "plate_name": "食品饮料",
+                "change": -2.1
+              }
+            ]
+          },
+          {
+            "trade_date": "2026-12-08",
+            "plates": [
+              {
+                "plate_code": "cls80235",
+                "plate_name": "大飞机",
+                "change": 5.4
+              },
+              {
+                "plate_code": "cls81377",
+                "plate_name": "黄金概念",
+                "change": 4.84
+              },
+              {
+                "plate_code": "cls82517",
+                "plate_name": "商业航天",
+                "change": 4.74
+              },
+              {
+                "plate_code": "cls80201",
+                "plate_name": "机器人概念",
+                "change": 4.31
+              },
+              {
+                "plate_code": "cls80053",
+                "plate_name": "核电",
+                "change": 4.24
+              },
+              {
+                "plate_code": "cls80397",
+                "plate_name": "消费电子",
+                "change": 4.24
+              },
+              {
+                "plate_code": "cls80189",
+                "plate_name": "光通信",
+                "change": 4.1
+              },
+              {
+                "plate_code": "cls80573",
+                "plate_name": "商业零售",
+                "change": 4.1
+              },
+              {
+                "plate_code": "cls80457",
+                "plate_name": "芯片产业链",
+                "change": 4.06
+              },
+              {
+                "plate_code": "cls80405",
+                "plate_name": "华为产业链",
+                "change": 3.66
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "wind_output_mapping": {
+    "data.today_tuyere[].plate_code": "market_wind_cls[].plate_code",
+    "data.today_tuyere[].title": "market_wind_cls[].plate_name",
+    "data.today_tuyere[].interpret": "market_wind_cls[].catalyst",
+    "sample_items": [
+      {
+        "plate_code": "cls80058",
+        "title": "旅游酒店",
+        "interpret": "在线旅游平台同程旅行近日发布的《2027元旦假期旅行趋势预测报告》显示，目前，该平台上“元旦”“跨年”等关键词搜索热度环比增长284%。"
+      },
+      {
+        "plate_code": "cls80147",
+        "title": "农业种植",
+        "interpret": "国家统计局：2026年全国粮食总产量72235万吨，比2025年增加747万吨，增长1.0%"
+      },
+      {
+        "plate_code": "cls80145",
+        "title": "电力",
+        "interpret": "国家能源局近日发布的数据显示，10月份，全社会用电量8709亿千瓦时，同比增长1.6%，较9月份回升0.4个百分点。"
+      }
+    ]
+  },
+  "heat_output_mapping": {
+    "data[].plate_code/plate_name/rank/cur_heat/rank_change/is_new": "get_sector_heat[] same keys",
+    "row_count": 20,
+    "sample_first": {
+      "plate_code": "cls80058",
+      "rank": 1,
+      "cur_heat": 4818.7621512325,
+      "rank_change": 0,
+      "is_new": 0,
+      "plate_name": "旅游酒店"
+    },
+    "sample_last": {
+      "plate_code": "cls82446",
+      "rank": 20,
+      "cur_heat": 1129.6437934146,
+      "rank_change": 17,
+      "is_new": 1,
+      "plate_name": "短剧"
+    },
+    "ranks_sequential": true,
+    "cur_heat_descending": true
+  },
+  "rotation_output_mapping": {
+    "data[].trade_date/plates[].plate_code/plate_name/change": "get_sector_rotation[] same keys",
+    "row_count": 4,
+    "rows": [
+      {
+        "trade_date": "2026-12-11",
+        "plates_count": 10,
+        "change_descending": true,
+        "first": {
+          "plate_code": "cls80377",
+          "plate_name": "烟草",
+          "change": 2.53
+        },
+        "last": {
+          "plate_code": "cls80201",
+          "plate_name": "机器人概念",
+          "change": 0.0
+        }
+      },
+      {
+        "trade_date": "2026-12-10",
+        "plates_count": 10,
+        "change_descending": true,
+        "first": {
+          "plate_code": "cls80058",
+          "plate_name": "旅游酒店",
+          "change": 4.05
+        },
+        "last": {
+          "plate_code": "cls80073",
+          "plate_name": "量子科技",
+          "change": 1.49
+        }
+      },
+      {
+        "trade_date": "2026-12-09",
+        "plates_count": 9,
+        "change_descending": true,
+        "first": {
+          "plate_code": "cls80073",
+          "plate_name": "量子科技",
+          "change": 1.92
+        },
+        "last": {
+          "plate_code": "cls80032",
+          "plate_name": "食品饮料",
+          "change": -2.1
+        }
+      },
+      {
+        "trade_date": "2026-12-08",
+        "plates_count": 10,
+        "change_descending": true,
+        "first": {
+          "plate_code": "cls80235",
+          "plate_name": "大飞机",
+          "change": 5.4
+        },
+        "last": {
+          "plate_code": "cls80405",
+          "plate_name": "华为产业链",
+          "change": 3.66
+        }
+      }
+    ]
+  }
+}

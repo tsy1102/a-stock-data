@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-11",
+  "decisions": [
+    {
+      "id": "20261211-cls-route-market_wind_cls-items-plate_code",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "market_wind_cls[].plate_code",
+        "path": "market_wind_cls[].plate_code"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "market_wind_cls[].plate_code",
+      "meaning": "财联社风口接口输出的板块标识代码。",
+      "unit": "代码",
+      "rationale": "官方响应键 plate_code；已与同一财联社 heat/rotation 路径的板块代码样本核对。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/today_tuyere/*/plate_code -> market_wind_cls[].plate_code",
+        "locator": "/data/today_tuyere/*/plate_code; response JSON path and Levistock output mapping",
+        "url": "https://api3.cls.cn/v2/todayTuyere"
+      }
+    },
+    {
+      "id": "20261211-cls-route-market_wind_cls-items-plate_name",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "market_wind_cls[].plate_name",
+        "path": "market_wind_cls[].plate_name"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "market_wind_cls[].plate_name",
+      "meaning": "财联社风口接口为板块标识提供的名称（上游 title 映射）。",
+      "unit": "文本",
+      "rationale": "财联社官方客户端 API 返回 title；Levistock 0.1.8 适配代码将 title 原样映射为 plate_name。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/today_tuyere/*/title -> market_wind_cls[].plate_name",
+        "locator": "/data/today_tuyere/*/title; response JSON path and Levistock output mapping",
+        "url": "https://api3.cls.cn/v2/todayTuyere"
+      }
+    },
+    {
+      "id": "20261211-cls-route-market_wind_cls-items-catalyst",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "market_wind_cls[].catalyst",
+        "path": "market_wind_cls[].catalyst"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "market_wind_cls[].catalyst",
+      "meaning": "财联社当日风口板块的解释文本，呈现行业、政策、企业动态等驱动线索；属于财联社编辑解读，不代表已独立证实的因果关系。",
+      "unit": "文本",
+      "rationale": "官方 API 的 interpret 被固定适配代码原样映射；财联社风口功能说明称其解读题材板块爆发逻辑，见 https://www.cls.cn/detail/2076310。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/today_tuyere/*/interpret -> market_wind_cls[].catalyst",
+        "locator": "/data/today_tuyere/*/interpret; response JSON path and Levistock output mapping",
+        "url": "https://api3.cls.cn/v2/todayTuyere"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_heat-items-plate_code",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_heat[].plate_code",
+        "path": "get_sector_heat[].plate_code"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_heat[].plate_code",
+      "meaning": "财联社板块热度列表中的板块标识代码。",
+      "unit": "代码",
+      "rationale": "当前官方热度响应中逐行含 plate_code；项目保留期热度样本与轮动样本共现的板块代码/名称一致。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/plate_code -> get_sector_heat[].plate_code",
+        "locator": "/data/*/plate_code; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/plate_heat_list"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_heat-items-plate_name",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_heat[].plate_name",
+        "path": "get_sector_heat[].plate_name"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_heat[].plate_name",
+      "meaning": "财联社板块热度列表中的板块名称。",
+      "unit": "文本",
+      "rationale": "当前官方热度响应中逐行含 plate_name；代码与名称在保留期轮动样本中未发生冲突。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/plate_name -> get_sector_heat[].plate_name",
+        "locator": "/data/*/plate_name; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/plate_heat_list"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_heat-items-rank",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_heat[].rank",
+        "path": "get_sector_heat[].rank"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_heat[].rank",
+      "meaning": "按当前财联社板块热度值降序排列的榜单序号，首位为 1。",
+      "unit": "序号",
+      "rationale": "四份保留期快照及本轮官方响应均从 1 连续编号，并与 cur_heat 降序一致。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/rank -> get_sector_heat[].rank",
+        "locator": "/data/*/rank; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/plate_heat_list"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_heat-items-cur_heat",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_heat[].cur_heat",
+        "path": "get_sector_heat[].cur_heat"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_heat[].cur_heat",
+      "meaning": "财联社板块热度接口提供的当前热度数值；用于当前榜单排序。计算公式和公开物理量纲未见披露。",
+      "unit": "",
+      "rationale": "官方接口响应字段为数值；四份保留期快照及本轮响应均按 cur_heat 降序排列。只确认来源内热度值，不推断算法、归一化方式或单位。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/cur_heat -> get_sector_heat[].cur_heat",
+        "locator": "/data/*/cur_heat; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/plate_heat_list"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_rotation-items-trade_date",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_rotation[].trade_date",
+        "path": "get_sector_rotation[].trade_date"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_rotation[].trade_date",
+      "meaning": "该条板块轮动记录所对应的交易日期，直接取响应内日期字段。",
+      "unit": "YYYY-MM-DD",
+      "rationale": "保留期原始响应与本轮官方响应均明确逐条返回 YYYY-MM-DD trade_date；不以目录日替代。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/trade_date -> get_sector_rotation[].trade_date",
+        "locator": "/data/*/trade_date; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/rotation"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_rotation-items-plates",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_rotation[].plates",
+        "path": "get_sector_rotation[].plates"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_rotation[].plates",
+      "meaning": "该交易日接口返回的板块轮动条目列表；保留期逐日条数为 5–10，并非固定十条。",
+      "unit": "数组",
+      "rationale": "18 个明确 trade_date 的保留期样本中各列表为 5–10 条；条目按 change 降序。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/plates -> get_sector_rotation[].plates",
+        "locator": "/data/*/plates; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/rotation"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_rotation-items-plates-items-plate_code",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_rotation[].plates[].plate_code",
+        "path": "get_sector_rotation[].plates[].plate_code"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_rotation[].plates[].plate_code",
+      "meaning": "该轮动条目的财联社板块标识代码。",
+      "unit": "代码",
+      "rationale": "保留期 160 条轮动条目和本轮官方响应逐项包含该标识；同一提供方内代码/名称关系无冲突。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/plates/*/plate_code -> get_sector_rotation[].plates[].plate_code",
+        "locator": "/data/*/plates/*/plate_code; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/rotation"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_rotation-items-plates-items-plate_name",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_rotation[].plates[].plate_name",
+        "path": "get_sector_rotation[].plates[].plate_name"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_rotation[].plates[].plate_name",
+      "meaning": "该轮动条目的财联社板块名称。",
+      "unit": "文本",
+      "rationale": "保留期 160 条轮动条目中 54 个代码均只对应一个名称；与热度和官方行业路线仅作同 CLS 提供方核对。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/plates/*/plate_name -> get_sector_rotation[].plates[].plate_name",
+        "locator": "/data/*/plates/*/plate_name; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/rotation"
+      }
+    },
+    {
+      "id": "20261211-cls-route-get_sector_rotation-items-plates-items-change",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "财联社(cls)",
+        "code": "get_sector_rotation[].plates[].change",
+        "path": "get_sector_rotation[].plates[].change"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "get_sector_rotation[].plates[].change",
+      "meaning": "该板块当日涨跌幅；数值按百分数表示（例如 2.38 表示 2.38%），正负号表示涨跌方向。",
+      "unit": "%",
+      "rationale": "本轮 2026-12-11 同一 CLS 板块代码 cls82353 / 公用事业在 rotation 的 change=2.38；官方行业行情端点同日同代码 change=0.0238，精确相差 100 倍。配合 18 个显式日期样本及适配器说明确认百分数尺度；不做跨提供方聚合。 原始官方端点响应 SHA-256 及留存项目候选样本见本轮研究报告、端点观察 JSON 与逐条 CSV。",
+      "source_contract": {
+        "authority": "财联社官方公开 API 实际响应；Levistock 0.1.8 仅用于确认其响应到候选输出的字段映射，不作为官方字段释义来源",
+        "revision": "财联社客户端 API 参数版本 sv=8.7.4；2026-12-11 盘后直连响应；Levistock 固定版本 0.1.8",
+        "path": "/data/*/plates/*/change -> get_sector_rotation[].plates[].change",
+        "locator": "/data/*/plates/*/change; response JSON path and Levistock output mapping",
+        "url": "https://x-quote.cls.cn/v2/quote/a/plate/rotation"
+      }
+    }
+  ]
+}

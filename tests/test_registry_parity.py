@@ -2378,8 +2378,15 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert sector_field["status_resolution"] == "verified_by_empirical_addendum"
     assert sector_field["canonical"] == "sector_code"
     assert sector_field["status_evidence"]["evidence_file"] == (
-        "docs/field_verification/adjudications/20261105_kpl_sector_code_semantics.md"
+        "research/20261211_market_sources_sector_code_round150.md"
     )
+    assert sector_field["meaning"] == (
+        "开盘啦 KPL DailyLimitPerformance 涨停明细 row[19] 的板块代码；"
+        "具体分类体系与层级未由官方接口文档确认。"
+    )
+    assert sector_field["status_evidence"]["sample"]["comparison_count"] == 2426
+    assert sector_field["status_evidence"]["sample"]["matched_count"] == 2426
+    assert sector_field["status_evidence"]["sample"]["counterexample_count"] == 0
     actual_float_mv = next(row for row in verified if row["code"] == "raw_columns.col_13")
     assert actual_float_mv["canonical"] == "actual_float_mv"
     assert actual_float_mv["meaning"] == "实际流通市值"
@@ -2954,3 +2961,36 @@ def test_cls_shsz_turnover_semantics_are_registered_with_hashed_samples():
                 "market_source_as_of_date": market_source.get("as_of_date") or "",
             }
             assert all(row[key] == value for key, value in current_meta_values.items())
+
+
+def test_market_sources_sector_code_legacy_path_retires_to_current_kpl_route():
+    registry = registry_parity.fra.load_registry()
+    rows = {
+        (row["source"], row["code"]): row
+        for row in registry_parity.fra.source_field_records(registry)
+    }
+    legacy = rows[("市场源(market_sources)", "sector_code")]
+    current = rows[("开盘啦(kpl_limit_up_detail)", "raw_columns.col_19")]
+
+    assert legacy["status"] == "disproved"
+    assert legacy["status_resolution"] == "retired_legacy_path"
+    assert legacy["canonical"] == "sector_code"
+    assert "开盘啦(kpl_limit_up_detail)::sector_code" in legacy["meaning"]
+    assert legacy["superseded_status_evidence"]["status"] == "unverified"
+    evidence = legacy["adjudication_evidence"]
+    assert evidence["decision"] == "disproved"
+    assert evidence["sample_floor"] == "2026-10-15"
+    assert evidence["eligible_batch_count"] == 30
+    assert evidence["raw_batch_count"] == 32
+    assert all(Path(path).is_file() for path in evidence["evidence_files"])
+    assert Path(evidence["decision_note"]).is_file()
+
+    assert current["status"] == "verified"
+    assert current["canonical"] == "sector_code"
+    assert "KPL DailyLimitPerformance" in current["meaning"]
+    assert current["status_evidence"]["evidence_basis"] == "empirical_source_field_semantics"
+    assert current["status_evidence"]["evidence_file"] == (
+        "research/20261211_market_sources_sector_code_round150.md"
+    )
+    assert current["status_evidence"]["sample"]["comparison_count"] == 2426
+    assert current["status_evidence"]["sample"]["sample_trade_dates"][-1] == "2026-12-08"

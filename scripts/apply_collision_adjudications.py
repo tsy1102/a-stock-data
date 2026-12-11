@@ -1678,6 +1678,7 @@ def apply_empirical_source_semantics_adjudications(
             and row.get("canonical")
         ):
             _sync_empirical_field_matrix(updated, row["source"], "", row["canonical"])
+            _sync_empirical_source_field_addenda(updated, row, repo_root)
 
     if affected_codes:
         _refresh_aggregate_projection(updated, affected_codes)
@@ -1701,6 +1702,50 @@ def _add_source_contract_matrix_source(
     if source not in sources:
         sources.append(source)
         sources.sort()
+
+
+def _sync_empirical_source_field_addenda(
+    registry: dict[str, Any], row: dict[str, Any], repo_root: Path
+) -> None:
+    """Keep legacy baseline addenda aligned with the active source-field E3 metadata."""
+    declarations = registry.get("source_field_addenda", [])
+    status_evidence = row.get("status_evidence")
+    if not isinstance(declarations, list) or not isinstance(status_evidence, dict):
+        return
+    evidence_file = status_evidence.get("evidence_file")
+    evidence_level = status_evidence.get("evidence_level")
+    if (
+        row.get("status") != "verified"
+        or row.get("status_resolution") != "verified_by_empirical_addendum"
+        or status_evidence.get("evidence_basis") != "empirical_source_field_semantics"
+        or evidence_level != "E3"
+        or not isinstance(evidence_file, str)
+        or not evidence_file
+    ):
+        return
+
+    evidence_path_value = Path(evidence_file)
+    if evidence_path_value.parts[:2] == ("docs", "field_verification"):
+        resolved_evidence_path, _ = _inside_verification_dir(
+            evidence_file, "empirical source-field addendum evidence", relative_base=repo_root
+        )
+    else:
+        resolved_evidence_path, _ = _inside_verification_dir(
+            evidence_file, "empirical source-field addendum evidence", relative_base=VERIFY_DIR
+        )
+    repo_relative_evidence = resolved_evidence_path.relative_to(repo_root.resolve()).as_posix()
+
+    source, code = row.get("source"), row.get("code")
+    for item in declarations:
+        if not isinstance(item, dict) or (item.get("source"), item.get("code")) != (source, code):
+            continue
+        prior_canonical = item.get("canonical")
+        for key in ("canonical", "meaning", "unit"):
+            item[key] = row.get(key, "")
+        item["evidence_level"] = evidence_level
+        item["evidence_file"] = repo_relative_evidence
+        if item.get("matrix_field") == prior_canonical:
+            item["matrix_field"] = row.get("canonical", "")
 
 
 def _matrix_display_source(source: str) -> str:

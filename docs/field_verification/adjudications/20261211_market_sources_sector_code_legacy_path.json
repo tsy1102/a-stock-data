@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-11",
+  "retention_floor": "2026-10-15",
+  "action": "retire_legacy_kpl_detail_path_after_collector_split",
+  "legacy_target": {
+    "identity": "市场源(market_sources)::sector_code",
+    "previous": {
+      "source": "市场源(market_sources)",
+      "code": "sector_code",
+      "identity": "市场源(market_sources)::sector_code",
+      "path": "sector_code",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "registry_status_only_single_source",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "市场源(market_sources)"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "sector_code",
+        "sources": [
+          "市场源(market_sources)"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "decision": "disproved",
+    "status_resolution": "retired_legacy_path",
+    "canonical": "sector_code",
+    "meaning": "已退役的旧 market_sources 聚合采集身份。旧采集器中的 KPL DailyLimitPerformance 明细已由 开盘啦(kpl_limit_up_detail)::sector_code 承接；原始 row[19] 同时记录为 raw_columns.col_19。此旧路径状态不表示当前 KPL 字段被证伪。",
+    "reason": "历史市场聚合采集器曾将 KPL get_kpl_limit_up_detail 输出置于 market_sources；当前生产入口显式禁用该聚合支路，并由独立 kpl collector 请求同一 DailyLimitPerformance 路径。保留期内 30 个成功零错误的 raw_market_sources 完整树没有 sector_code 或 kpl_limit_up_detail；另 2 个 partial 批次排除。当前 KPL 路径已有来源内 row[19] 释义。旧聚合标签不再产出此字段，故只退役旧身份，保留原状态快照；不创建跨来源映射。",
+    "evidence_id": "market-sources-sector-code-legacy-path-round150:市场源(market_sources)::sector_code"
+  },
+  "current_target": {
+    "identity": "开盘啦(kpl_limit_up_detail)::raw_columns.col_19",
+    "canonical": "sector_code",
+    "status": "verified",
+    "status_resolution": "verified_by_empirical_addendum",
+    "evidence_file": "docs/field_verification/research/20261211_market_sources_sector_code_round150.md",
+    "observed_rows": 2426,
+    "matched_rows": 2426,
+    "counterexamples": 0,
+    "sample_trade_dates": [
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-12",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-08"
+    ],
+    "provider_family": "kpl"
+  },
+  "sample_summary": {
+    "raw_market_sources_batches": 32,
+    "qualified_market_sources_batches": 30,
+    "partial_market_sources_batches": [
+      "20261026",
+      "20261202"
+    ],
+    "market_sources_sector_code_paths": {},
+    "market_sources_kpl_detail_root_present_count": 0,
+    "raw_kpl_batches": 32,
+    "qualified_raw_kpl_batches": 32,
+    "raw_kpl_trade_date_matches_folder": 32,
+    "raw_kpl_trade_date_matches_meta_as_of_date": 32,
+    "raw_kpl_rows": 2456,
+    "raw_kpl_sector_code_rows": 2426,
+    "raw_kpl_sector_code_equals_raw_columns_col_19": 2426,
+    "raw_kpl_distinct_stock_count": 1291,
+    "raw_kpl_unique_file_sha256_count": 32,
+    "raw_market_sources_unique_file_sha256_count": 32,
+    "capture_directories": [
+      "20261015",
+      "20261016",
+      "20261019",
+      "20261020",
+      "20261021",
+      "20261023",
+      "20261026",
+      "20261028",
+      "20261029",
+      "20261030",
+      "20261102",
+      "20261103",
+      "20261104",
+      "20261105",
+      "20261106",
+      "20261109",
+      "20261110",
+      "20261112",
+      "20261116",
+      "20261117",
+      "20261118",
+      "20261119",
+      "20261124",
+      "20261125",
+      "20261126",
+      "20261127",
+      "20261130",
+      "20261201",
+      "20261202",
+      "20261203",
+      "20261204",
+      "20261208"
+    ],
+    "source_as_of_date_inferred": false
+  },
+  "evidence_files": [
+    "docs/field_verification/research/20261211_market_sources_sector_code_round150.md",
+    "docs/field_verification/research/20261211_market_sources_sector_code_audit_round150.json",
+    "docs/field_verification/research/20261211_market_sources_sector_code_manifest_round150.csv",
+    "scripts/capture_field_probe.py",
+    "scripts/capture_verified_collectors.py",
+    "scripts/capture_catalog.py",
+    "stock_common/sc_kpl.py",
+    "docs/field_verification/source_lineage.json"
+  ],
+  "public_references": [
+    {
+      "url": "https://github.com/LowellLee/kpl/blob/master/KPL%E6%8E%A5%E5%8F%A3.md#L1447",
+      "finding": "非官方 KPL 接口逆向文档将 DailyLimitPerformance 示例的 row[19] 标为板块代码。"
+    },
+    {
+      "url": "https://www.kaipanla.com/article/38490",
+      "finding": "开盘啦官方产品说明支持板块/题材的产品语境，但没有公开该端点的原始列号 schema。"
+    }
+  ],
+  "source_as_of_date_inferred": false,
+  "mapping_created": false,
+  "collector_changed": false
+}

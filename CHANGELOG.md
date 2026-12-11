@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.21] - 2026-12-11
+
+### 字段轮转第 150 轮：核定 KPL 板块代码并清理旧聚合路径
+- 基于保留期内 32 个 KPL 成功批次，确认 `raw_columns.col_19` 是 `DailyLimitPerformance` 的板块代码；2,426 条非空值与同一响应行的 `sector_code` 完全一致。公开逆向文档提供 row[19] 标签，官方页面仅佐证板块/题材语境；未推断分类体系，也未使用 KPH 值。
+- 退役不再生产的 `市场源(market_sources)::sector_code` 旧身份，保留原状态快照；当前数据继续由独立 KPL 路由采集。日常未知字段数由 319 降至 318，无采集器或限流改动。
+- 修正 E3 释义修订后旧 `source_field_addenda` 投影未同步的问题，避免注册表 parity 仍引用修订前定义。
+- 证据见[第 150 轮研究](docs/field_verification/research/20261211_market_sources_sector_code_round150.md)、[逐批清单](docs/field_verification/research/20261211_market_sources_sector_code_manifest_round150.csv)、[结构审计](docs/field_verification/research/20261211_market_sources_sector_code_audit_round150.json)及[旧路径裁决](docs/field_verification/adjudications/20261211_market_sources_sector_code_legacy_path.json)。
+
 ## [17.9.20] - 2026-12-11
 
 ### 字段轮转第 149 轮：校正 `market_sources::status` 路径身份

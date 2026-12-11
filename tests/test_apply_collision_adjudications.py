@@ -1930,6 +1930,19 @@ def test_empirical_source_evidence_followup_rejects_metadata_changes(tmp_path, m
 
 def test_empirical_source_semantics_revision_updates_active_e3_metadata(tmp_path, monkeypatch):
     registry, first_document, verify_dir = _empirical_source_semantics_inputs(tmp_path)
+    registry["source_field_addenda"] = [
+        {
+            "source": "target-source",
+            "code": "finance.value",
+            "canonical": "old_metric",
+            "meaning": "旧释义",
+            "unit": "万元",
+            "evidence_level": "E3",
+            "evidence_file": "docs/field_verification/adjudications/old_evidence.md",
+            "matrix_field": "old_metric",
+            "matrix_source": "target-source",
+        }
+    ]
     monkeypatch.setattr(adjudication_module, "VERIFY_DIR", verify_dir)
     verified, _ = apply_empirical_source_semantics_adjudications(
         registry, first_document, "adjudications/e3.json", repo_root=tmp_path
@@ -1976,6 +1989,19 @@ def test_empirical_source_semantics_revision_updates_active_e3_metadata(tmp_path
     assert row["status_evidence"]["adjudication_ids"] == [
         "20261111-e3-source-field",
         "20261129-e3-source-field-revision",
+    ]
+    assert updated["source_field_addenda"] == [
+        {
+            "source": "target-source",
+            "code": "finance.value",
+            "canonical": "prior_year_profit",
+            "meaning": "上年同期归母净利润；来源值的观测时点尚未确认",
+            "unit": "元",
+            "evidence_level": "E3",
+            "evidence_file": "docs/field_verification/adjudications/e3_revision.md",
+            "matrix_field": "prior_year_profit",
+            "matrix_source": "target-source",
+        }
     ]
 
     replayed, replay_stats = apply_empirical_source_semantics_adjudications(

@@ -350,7 +350,7 @@ def collect_fuyao(
         get_fuyao_valuation,
         get_fuyao_fin_indicators,
         get_fuyao_auction_snapshot_envelope,
-        get_fuyao_auction_benchmark,
+        get_fuyao_auction_benchmark_envelope,
         get_fuyao_limit_pool,
         get_fuyao_anomaly,
         is_fuyao_enabled,
@@ -643,16 +643,32 @@ def collect_fuyao(
                         "tx65/tx66 L1 终判条件达成"
                     )
 
-    benchmark = run_unit(
+    benchmark_response_date = None
+    benchmark_response = run_unit(
         "short_term_benchmark",
-        lambda: call_api("short_term_benchmark", get_fuyao_auction_benchmark, td.isoformat()),
+        lambda: call_api(
+            "short_term_benchmark", get_fuyao_auction_benchmark_envelope, td.isoformat()
+        ),
     )
     if "fuyao.short_term_benchmark" in unit_times:
         unit_parameters["fuyao.short_term_benchmark"] = {"trade_date": td.isoformat()}
-        if isinstance(benchmark, list):
-            out["market"]["short_term_benchmark"] = benchmark[:80]
+        if isinstance(benchmark_response, dict) and "__error__" in benchmark_response:
+            out["market"]["short_term_benchmark"] = benchmark_response
         else:
-            out["market"]["short_term_benchmark"] = benchmark
+            benchmark = deps.fuyao_auction_items(benchmark_response)
+            out["market"]["short_term_benchmark"] = benchmark[:80]
+        if (
+            isinstance(benchmark_response, dict)
+            and benchmark_response.get("code") == 0
+            and isinstance(benchmark_response.get("data"), dict)
+        ):
+            benchmark_response_date = benchmark_response["data"].get("date")
+        if not isinstance(benchmark_response_date, str):
+            benchmark_response_date = None
+        if benchmark_response_date:
+            benchmark_response_date = benchmark_response_date.strip()
+        else:
+            benchmark_response_date = None
 
     for unit_name, kind, output_key in (
         ("limit_up_pool", "up", "limit_up_pool"),
@@ -756,6 +772,9 @@ def collect_fuyao(
                 if parsed_date is not None and parsed_date <= td:
                     source_as_of_date = parsed_date.isoformat()
                     source_as_of_date_basis = "response.trade_date"
+        elif unit_id == "fuyao.short_term_benchmark" and benchmark_response_date == td.isoformat():
+            source_as_of_date = benchmark_response_date
+            source_as_of_date_basis = "response.data.date"
         unit_evidence[unit_id] = build_capture_unit_evidence(
             unit_id,
             payload,

@@ -370,10 +370,17 @@ def get_fuyao_auction_snapshot(codes: List[str], stage: str = "final") -> List[D
     return _items(get_fuyao_auction_snapshot_envelope(codes, stage=stage))
 
 
-def get_fuyao_auction_benchmark(date: Optional[str] = None) -> List[Dict[str, Any]]:
-    """短线风向标竞价基准（date=YYYY-MM-DD；tags[]: "高开"/"放量"等——同花顺独家分类）。"""
+def get_fuyao_auction_benchmark_envelope(
+    date: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    """短线风向标竞价基准完整信封；保留 data.date 供来源日期核验。"""
     params = {"date": date} if date else {}
-    return _items(_fuyao_raw(EP_AUCTION_BENCH, params))
+    return _fuyao_raw(EP_AUCTION_BENCH, params)
+
+
+def get_fuyao_auction_benchmark(date: Optional[str] = None) -> List[Dict[str, Any]]:
+    """短线风向标竞价基准列表（date=YYYY-MM-DD；tags[] 为同花顺分类）。"""
+    return _items(get_fuyao_auction_benchmark_envelope(date))
 
 
 def get_fuyao_limit_pool(

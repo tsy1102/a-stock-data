@@ -239,6 +239,10 @@ CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
         "provider_hint": "Tonghuashun Fuyao",
         "identity_status": "confirmed",
         "data_domain": "trading",
+        "source_date_contract": (
+            "response.data.date is the final query date; only qualify benchmark items "
+            "when it exactly matches the requested trade date"
+        ),
         "output_paths": [("market", "short_term_benchmark")],
     },
     "fuyao.limit_up_pool": {

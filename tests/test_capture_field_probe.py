@@ -1159,6 +1159,25 @@ def test_fuyao_auction_legacy_api_still_returns_item_list(monkeypatch):
     assert callable(stock_common.get_fuyao_auction_snapshot_envelope)
 
 
+def test_fuyao_benchmark_envelope_preserves_query_date_and_legacy_list_api(monkeypatch):
+    items = [{"ticker": "600000", "auction_pct": 1.2}]
+    envelope = {"code": 0, "data": {"date": "2026-12-11", "item": items}}
+    calls = []
+
+    def fake_raw(path, params):
+        calls.append((path, params))
+        return envelope
+
+    monkeypatch.setattr(sc_fuyao, "_fuyao_raw", fake_raw)
+
+    assert stock_common.get_fuyao_auction_benchmark_envelope("2026-12-11") == envelope
+    assert stock_common.get_fuyao_auction_benchmark("2026-12-11") == items
+    assert calls == [
+        (sc_fuyao.EP_AUCTION_BENCH, {"date": "2026-12-11"}),
+        (sc_fuyao.EP_AUCTION_BENCH, {"date": "2026-12-11"}),
+    ]
+
+
 def test_fuyao_dragon_tiger_uses_official_date_parameter_and_keeps_full_stock_items(
     monkeypatch,
 ):
@@ -1222,7 +1241,14 @@ def test_collect_fuyao_preserves_auction_envelope_and_tags_rows(monkeypatch, inc
         }
 
     monkeypatch.setattr(stock_common, "get_fuyao_auction_snapshot_envelope", auction_envelope)
-    monkeypatch.setattr(stock_common, "get_fuyao_auction_benchmark", lambda _day: [])
+    monkeypatch.setattr(
+        stock_common,
+        "get_fuyao_auction_benchmark_envelope",
+        lambda _day: {
+            "code": 0,
+            "data": {"date": "2026-09-29", "date_ms": 1790640000000, "item": []},
+        },
+    )
     monkeypatch.setattr(
         stock_common,
         "get_fuyao_limit_pool",
@@ -1274,7 +1300,62 @@ def test_collect_fuyao_preserves_auction_envelope_and_tags_rows(monkeypatch, inc
         assert unit["request_parameters"] == {"date": "2026-09-29", "board_type": "all"}
         assert unit["source_as_of_date"] == "2026-09-29"
         assert unit["source_as_of_date_basis"] == "response.trade_date"
+    benchmark_unit = result["__capture_units__"]["fuyao.short_term_benchmark"]
+    assert benchmark_unit["source_as_of_date"] == "2026-09-29"
+    assert benchmark_unit["source_as_of_date_basis"] == "response.data.date"
+    assert "final query date" in benchmark_unit["source_date_contract"]
     assert ("hot_list_hour" in result["market"]) is include_context
+
+
+@pytest.mark.parametrize(
+    ("response_date", "expected_source_date"),
+    [("2026-09-29", "2026-09-29"), ("2026-09-28", None), ("invalid", None), (None, None)],
+)
+def test_fuyao_benchmark_date_qualifies_only_when_response_matches_requested_trade_date(
+    monkeypatch, response_date, expected_source_date
+):
+    monkeypatch.setattr(capture_probe, "_last_completed_trading_day", lambda: date(2026, 9, 29))
+    monkeypatch.setattr(stock_common, "is_fuyao_enabled", lambda: True)
+    monkeypatch.setattr(
+        stock_common,
+        "get_fuyao_auction_benchmark_envelope",
+        lambda requested_date: {
+            "code": 0,
+            "data": {"date": response_date, "item": [{"ticker": "600000", "auction_pct": 1.2}]},
+        },
+    )
+
+    result = capture_probe.collect_fuyao(
+        [{"code": "600000"}], selected_units={"fuyao.short_term_benchmark"}
+    )
+
+    unit = result["__capture_units__"]["fuyao.short_term_benchmark"]
+    assert result["market"]["short_term_benchmark"] == [{"ticker": "600000", "auction_pct": 1.2}]
+    assert unit["request_parameters"] == {"trade_date": "2026-09-29"}
+    assert unit["source_as_of_date"] == expected_source_date
+    assert unit["source_as_of_date_basis"] == (
+        "response.data.date" if expected_source_date else None
+    )
+
+
+def test_fuyao_benchmark_adapter_exception_remains_visible_in_raw_unit(monkeypatch):
+    monkeypatch.setattr(capture_probe, "_last_completed_trading_day", lambda: date(2026, 9, 29))
+    monkeypatch.setattr(stock_common, "is_fuyao_enabled", lambda: True)
+
+    def fail(_requested_date):
+        raise RuntimeError("benchmark transport failed")
+
+    monkeypatch.setattr(stock_common, "get_fuyao_auction_benchmark_envelope", fail)
+    result = capture_probe.collect_fuyao(
+        [{"code": "600000"}], selected_units={"fuyao.short_term_benchmark"}
+    )
+
+    assert result["market"]["short_term_benchmark"] == {
+        "__error__": "RuntimeError: benchmark transport failed"
+    }
+    unit = result["__capture_units__"]["fuyao.short_term_benchmark"]
+    assert unit["status"] == "failed"
+    assert unit["source_as_of_date"] is None
 
 
 def test_axdata_scheme_describes_its_local_shortline_source():

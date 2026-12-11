@@ -2948,6 +2948,366 @@
         "新浪或北交所官方资料精确定义 hq.sinajs.cn 北交所扩展槽位 [36]。",
         "新增足量、来源日期合格且值有区分度的北交所证券样本，能对照官方同记录字段并满足项目的信息配对规则。"
       ]
+    },
+    {
+      "field_id": "同花顺-fuyao::BPS",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`BPS` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `BPS` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::amount_1d",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`amount_1d` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `amount_1d` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::amount_2d",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`amount_2d` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `amount_2d` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::amplitude",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`amplitude` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `amplitude` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::date",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，裸 `date` 精确对象键/标量值均未出现。官方完整文档在多个端点定义了不同角色的 date；短线竞价基准的 data.date 是最终查询日期，但它仅代表该路由。当前身份不含 endpoint，不能把单一路由含义套给裸路径。保持 unverified，等待精确路由身份。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "注册表或采集记录将该身份限定到一个精确 Fuyao endpoint 和完整响应路径，并保留可核验的来源契约。",
+        "未来保留期样本记录该精确路径的响应值及同一接口的来源日期元数据，可据此复核日期业务角色。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::day",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`day` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `day` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::fund_large_buy",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`fund_large_buy` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::fund_large_sell",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`fund_large_sell` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::fund_mid_buy",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`fund_mid_buy` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::fund_mid_sell",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`fund_mid_sell` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::fund_super_buy",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`fund_super_buy` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::fund_super_sell",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`fund_super_sell` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::high",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，裸 `high` 精确对象键/标量值均未出现。当前公开快照及历史 K 线契约使用 `high_price`；这只能证明现行公开字段命名不同，不能证明裸路径曾由同一端点输出，也不能自动把含义转给裸路径。保持 unverified，等待精确来源路径证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "精确 Fuyao endpoint 的官方契约或原始响应明确出现该裸键，且项目适配器可追到完整输出路径。",
+        "找到保留期样本以外允许使用的历史路径变更证据时，先按当前样本边界重新审计后再作路径裁决。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::low",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，裸 `low` 精确对象键/标量值均未出现。当前公开快照及历史 K 线契约使用 `low_price`；这只能证明现行公开字段命名不同，不能证明裸路径曾由同一端点输出，也不能自动把含义转给裸路径。保持 unverified，等待精确来源路径证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "精确 Fuyao endpoint 的官方契约或原始响应明确出现该裸键，且项目适配器可追到完整输出路径。",
+        "找到保留期样本以外允许使用的历史路径变更证据时，先按当前样本边界重新审计后再作路径裁决。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::main_net_buy_hands",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`main_net_buy_hands` 精确对象键/标量值均未出现。官方公开 API 总览将主力资金路由标注为仅供同花顺 AI 客户端、暂未开放外部接入，未发现该键的公开精确响应契约；不以拼写猜测资金分层、方向、单位或统计窗口。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "获得官方授权客户端/接口的精确 endpoint、请求参数与该字段响应定义，并能确认其提供方路径。",
+        "保留期 raw 出现该精确键且 meta 记录 endpoint、响应状态和有效来源日期后，可建立路径级样本核验。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::open",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，裸 `open` 精确对象键/标量值均未出现。当前公开快照及历史 K 线契约使用 `open_price`；这只能证明现行公开字段命名不同，不能证明裸路径曾由同一端点输出，也不能自动把含义转给裸路径。保持 unverified，等待精确来源路径证据。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "精确 Fuyao endpoint 的官方契约或原始响应明确出现该裸键，且项目适配器可追到完整输出路径。",
+        "找到保留期样本以外允许使用的历史路径变更证据时，先按当前样本边界重新审计后再作路径裁决。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::zt_seal_amount_1d",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`zt_seal_amount_1d` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `zt_seal_amount_1d` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
+    },
+    {
+      "field_id": "同花顺-fuyao::zt_seal_amount_2d",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "保留期 32 个成功 Fuyao 来源日期批次、640 条股票记录中，`zt_seal_amount_2d` 精确对象键/标量值均未出现；本轮核对的官方公开接口契约也没有可唯一对应的 `zt_seal_amount_2d` 响应字段。现有证据不足以判定它是非字段、旧路径或某个相似字段的别名。保持 unverified，停止仅凭名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.md",
+          "sha256": "e35dce1343296fb3dca868fdda152dae3341259886da9464ea0c969318624a47"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_fuyao_unknown_path_coverage_round158.csv",
+          "sha256": "16c0b2a07175f6deecf7a0724fdb18e927df4e8bf07b6b51f30fd90d050abb64"
+        }
+      ],
+      "reopen_when": [
+        "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
+        "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
+      ]
     }
   ]
 }

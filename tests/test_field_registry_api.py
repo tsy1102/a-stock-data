@@ -46,6 +46,26 @@ def test_duplicate_source_path_identity_is_rejected():
         registry_api.source_field_records(registry)
 
 
+def test_disproved_non_field_records_are_kept_for_audit_but_excluded_from_field_views():
+    registry = {
+        "fields": [],
+        "source_fields": [
+            {
+                "source": "sina",
+                "code": "[58]",
+                "status": "disproved",
+                "status_resolution": "not_field_schema_token",
+            },
+            {"source": "tdx", "code": "value", "status": "verified"},
+        ],
+    }
+
+    assert len(registry_api.source_field_records(registry)) == 2
+    assert registry_api.field_source_map(registry) == {"value": {"tdx"}}
+    assert registry_api.fields_by_source(registry) == {"tdx": {"value"}}
+    assert registry_api.record_count(registry) == 1
+
+
 def test_legacy_registry_without_source_fields_keeps_aggregate_fallback():
     registry = {"fields": [{"code": "value", "sources": ["tdx", "sina"]}]}
 

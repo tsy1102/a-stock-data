@@ -71,6 +71,8 @@ def field_source_map(reg: Optional[dict] = None) -> Dict[str, Set[str]]:
     source_fields = source_field_records(reg)
     if "source_fields" in reg:
         for record in source_fields:
+            if is_disproved_non_field_identity(record):
+                continue
             out[record["code"]].add(record["source"])
         return dict(out)
     for r in reg["fields"]:
@@ -98,7 +100,7 @@ def record_count(reg: Optional[dict] = None) -> int:
         reg = load_registry()
     source_fields = source_field_records(reg)
     if "source_fields" in reg:
-        return len(source_fields)
+        return sum(not is_disproved_non_field_identity(record) for record in source_fields)
     return sum(len(r["sources"]) for r in reg["fields"])
 
 
@@ -116,6 +118,8 @@ def fields_by_source(reg: Optional[dict] = None) -> Dict[str, Set[str]]:
     source_fields = source_field_records(reg)
     if "source_fields" in reg:
         for record in source_fields:
+            if is_disproved_non_field_identity(record):
+                continue
             out[record["source"]].add(record["code"])
         return dict(out)
     for r in reg["fields"]:

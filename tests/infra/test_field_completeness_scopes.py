@@ -92,6 +92,49 @@ def test_known_same_level_field_sections_have_explicit_source_maps(monkeypatch):
     assert extractor.cell_token(finance_path, "TDX-eltdx(适配层)") == finance_path
 
 
+def test_positional_source_fields_ignore_cross_provider_index_citations(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    afc = importlib.import_module("audit_field_completeness")
+    sina_section = """
+| 索引 | 含义 | 验证依据 |
+|:--:|:--|:--|
+| [33] | 逐笔成交串 | 与腾讯 [58]/[59] 逐值核对 |
+| [34]-[38] | 北交所扩展槽 | 暂未解释 |
+
+本段也引用腾讯 [58]/[59]，这些不是新浪字段。
+"""
+    tencent_section = """
+| 索引 | 含义 | 验证依据 |
+|:--:|:--|:--|
+| [58] | 最新逐笔成交金额 | 与新浪 [33] 逐值核对 |
+| [59] | 最新逐笔成交量 | 与新浪 [33] 逐值核对 |
+"""
+    zhb_section = """
+| **[4]** | 日期 | 本地文本提及腾讯 [58] |
+"""
+
+    assert afc.reg_tokens_for_section("新浪(hq.sinajs)", sina_section) == {
+        f"[{index}]" for index in range(33, 39)
+    }
+    assert afc.reg_tokens_for_section("腾讯(qt.gtimg)", tencent_section) == {"[58]", "[59]"}
+    assert afc.reg_tokens_for_section("ZHB-tipinfo", zhb_section) == {"[4]"}
+
+
+def test_sina_registry_scope_matches_captured_route_slots():
+    import importlib
+
+    afc = importlib.import_module("audit_field_completeness")
+    registered = afc.registered_field_sets()
+    registry_registered = afc.registry_field_sets()
+
+    assert {f"[{index}]" for index in range(34, 39)} <= registered["新浪(hq.sinajs)"]
+    assert not {"[58]", "[59]"} & registered["新浪(hq.sinajs)"]
+    assert {"[58]", "[59]"} <= registered["腾讯(qt.gtimg)"]
+    assert registry_registered is not None
+    assert {f"[{index}]" for index in range(34, 39)} <= registry_registered["新浪(hq.sinajs)"]
+    assert not {"[58]", "[59]"} & registry_registered["新浪(hq.sinajs)"]
+
+
 def test_eastmoney_flow_daykline_fields_do_not_pollute_stock_get_identity(monkeypatch):
     monkeypatch.syspath_prepend("scripts")
     afc = importlib.import_module("audit_field_completeness")

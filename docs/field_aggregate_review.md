@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 177 个 code；聚合定义不完整 103 个 code；疑似合并文本 837 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 101 个 code；疑似合并文本 837 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -318,22 +318,59 @@
 
 ### `[33]` — ambiguous
 
-聚合问题：meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[33]` | [33] | 连板数 | — | `verified` |
-| 新浪(hq.sinajs) · `[33]` | [33] | 逐笔成交串 | - | `verified` |
+| 新浪(hq.sinajs) · `[33]` | [33] | — | — | `unverified` |
 | 腾讯(qt.gtimg) · `[33]` | [33] | 最高价 | 元 | `verified` |
 
 ### `[34]` — ambiguous
 
-聚合问题：meaning_differs；unit_differs；聚合状态：`conflict`。
+聚合问题：meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | ZHB-tdxstat · `[34]` | [34] | 其他权益工具（万元） | 万元 | `verified` |
+| 新浪(hq.sinajs) · `[34]` | [34] | 待破解 | - | `unverified` |
 | 腾讯(qt.gtimg) · `[34]` | [34] | 最低价 | 元 | `verified` |
+
+### `[35]` — ambiguous
+
+聚合问题：meaning_differs；source_statuses_differ；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 新浪(hq.sinajs) · `[35]` | [35] | 待破解 | - | `unverified` |
+| 腾讯(qt.gtimg) · `[35]` | [35] | 价格/量/额 汇总 | - | `verified` |
+
+### `[36]` — ambiguous
+
+聚合问题：meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 新浪(hq.sinajs) · `[36]` | [36] | 待破解 | - | `unverified` |
+| 腾讯(qt.gtimg) · `[36]` | [36] | 成交量；已核沪市科创板样本为股，其他已核沪深 A 股样本为整手量，不能统一按手换算。 | 科创板已核样本：股；其他已核沪深 A 股：手 | `verified` |
+
+### `[37]` — ambiguous
+
+聚合问题：meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 新浪(hq.sinajs) · `[37]` | [37] | 待破解 | - | `unverified` |
+| 腾讯(qt.gtimg) · `[37]` | [37] | 成交额（万元·取整） | 万元 | `verified` |
+
+### `[38]` — ambiguous
+
+聚合问题：meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
+
+| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
+|:--|:--|:--|:--|:--|
+| 新浪(hq.sinajs) · `[38]` | [38] | 待破解 | - | `unverified` |
+| 腾讯(qt.gtimg) · `[38]` | [38] | 换手率% | % | `verified` |
 
 ### `[3]` — ambiguous
 
@@ -358,24 +395,6 @@
 | ZHB-tipinfo · `[4]` | [4] | 财报预约披露日 | YYYYMMDD | `verified` |
 | 新浪(hq.sinajs) · `[4]` | [4] | 最高价 | 元 | `verified` |
 | 腾讯(qt.gtimg) · `[4]` | [4] | 腾讯即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | 元 | `verified` |
-
-### `[58]` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 新浪(hq.sinajs) · `[58]` | — | — | — | `unverified` |
-| 腾讯(qt.gtimg) · `[58]` | [58] | 最新逐笔成交金额 | 万元 | `verified` |
-
-### `[59]` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 新浪(hq.sinajs) · `[59]` | — | — | — | `unverified` |
-| 腾讯(qt.gtimg) · `[59]` | [59] | 最新逐笔成交量 | 手 | `verified` |
 
 ### `[5]` — ambiguous
 

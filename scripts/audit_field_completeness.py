@@ -1155,6 +1155,30 @@ def _eastmoney_kline_field_tokens(text):
     return tokens
 
 
+def _positional_table_tokens(text):
+    """Return positional field paths only from a table's first column.
+
+    Prose often cites another provider's index (for example Sina [33] beside
+    Tencent [58]/[59]). Those citations are evidence references, not fields in
+    the section's own response schema.
+    """
+    tokens = set()
+    for line in text.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if not cells:
+            continue
+        first_cell = re.sub(r"[`*]", "", cells[0])
+        for match in re.finditer(r"\[(\d+)\](?:\s*[-—–]\s*\[(\d+)\])?", first_cell):
+            start = int(match.group(1))
+            end = int(match.group(2) or start)
+            if end < start:
+                continue
+            tokens.update(f"[{index}]" for index in range(start, end + 1))
+    return tokens
+
+
 def reg_tokens_for_section(src, text):
     toks = set()
     if src in {"开盘啦(kpl)", "开盘啦(kpl_w8)"}:
@@ -1177,24 +1201,8 @@ def reg_tokens_for_section(src, text):
     ):
         for m in re.findall(r"\bf(\d+)\b", text):
             toks.add(f"f{m}")
-    if src == "腾讯(qt.gtimg)":
-        for m in re.findall(r"\[(\d+)\]", text):
-            toks.add(f"[{m}]")
-        for a, b in re.findall(r"\[(\d+)\]\s*[-—–]\s*\[(\d+)\]", text):
-            for i in range(int(a), int(b) + 1):
-                toks.add(f"[{i}]")
-    if src == "新浪(hq.sinajs)":
-        for m in re.findall(r"\[(\d+)\]", text):
-            toks.add(f"[{m}]")
-        for m in re.findall(r"字段\s*(\d+)", text):
-            toks.add(f"[{m}]")
-        for a, b in re.findall(r"\[(\d+)\]\s*[-—–]\s*\[(\d+)\]", text):
-            for i in range(int(a), int(b) + 1):
-                toks.add(f"[{i}]")
-    if src.startswith("ZHB-"):
-        # ZHB 表格首列加粗索引 **[N]**
-        for m in re.findall(r"\*\*\[(\d+)\]\*\*", text):
-            toks.add(f"[{m}]")
+    if src in {"腾讯(qt.gtimg)", "新浪(hq.sinajs)"} or src.startswith("ZHB-"):
+        toks |= _positional_table_tokens(text)
     # reports（东财 reportapi）：研报条目键为 **camelCase**（stockName / predictThisYearEps ...）。
     # 只从「表格首列」与「反引号」精确抽取，避免把正文英文单词当成已登记字段而制造假闭合。
     if src == "reports":

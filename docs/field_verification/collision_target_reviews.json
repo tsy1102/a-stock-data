@@ -2901,7 +2901,7 @@
       "field_id": "东财-push2(stock/get)::f2",
       "status": "deferred",
       "reviewed_on": "2026-12-11",
-      "rationale": "保留期内审计了 30 个 Push2 raw/meta 归档，只有 11 个完整成功、零错误且 f86 与 data_date 匹配的批次作为正式结构样本，共 220 行；其中 0 行含 data.f2。当前 collector 请求 f1-f250 但使用 fltt=2，并原样保存响应 data。公开第三方逆向资料称 f1/f2 属于 fltt=1 的十档盘口扩展字段；官方产品页只确认十档功能，没有 wire-key 对照。不得因缺席将其误退役，也不得借用 clist/ulist f2 释义。保持 unverified，暂停重复分析现有 fltt=2 样本。",
+      "rationale": "第 152 轮审计保留期内 30 个 Push2 raw/meta 归档；11 个完整成功且 f86 日期匹配的批次共 220 行，均未返回 data.f2。第 153 轮下载东方财富官网 vendor.js（SHA-256 见研究记录）：官方普通行情项 4 将 f2 用作最新价，并由 stock/get?invt=2&fltt=1 请求；这证明普通报价项上下文，但不等于项目 fltt=2、fields=f1-f250 响应中的路径契约。第三方实现还提出十档请求中的 f1/f2 买十价量解释，官网脚本未提供该键到十档值的直接映射。当前响应上下文存在未解差异；保持 unverified，不借用 clist/ulist 释义，不退役，也不重复扫描相同 fltt=2 样本。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261211_push2_f2_l2_capture_scope_round152.md",
@@ -2914,11 +2914,15 @@
         {
           "path": "docs/field_verification/research/20261211_push2_f2_samples_round152.csv",
           "sha256": "fa8d534a64601c7e840f3881798bf05deb1546b4e61a945288e07395d64eb801"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_push2_f2_official_context_round153.md",
+          "sha256": "28cbb8de09d5c564e5dc8e6aca3ecc8c9f8618e7831d621e737942283856fd36"
         }
       ],
       "reopen_when": [
-        "东方财富官方前端或接口说明精确映射 stock/get::f2，并说明买卖档位、价格/数量关系和单位。",
-        "在项目现有限流与可审计机制下取得 fltt=1 专用字段集合的 stock/get 响应，记录请求参数、权限/返回状态、f1/f2 原值及同记录 f86 日期；至少有可区分的非占位 f2 值。"
+        "东方财富第一方契约明确区分 fltt=2、fields=f1-f250 下 stock/get::f2 的响应含义与普通 fltt=1 报价项及十档上下文。",
+        "后续合格项目 raw 在相同 endpoint/参数下出现非占位 data.f2，并有同记录 f86 日期见证及已验证行情锚可作值级核对。"
       ]
     }
   ]

@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 2981；日常来源路径 2837：unverified 318、candidate 0、conflict 0、disproved 427；历史来源路径 144。
+> 注册字段路径 2981；日常来源路径 2837：unverified 317、candidate 0、conflict 0、disproved 428；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 280 |
+| 含义栏为空/占位 | 279 |
 | 含义栏有文本（仍未验证） | 38 |
 
 ### 历史状态证据的解析结果
@@ -26,7 +26,7 @@
 | `historical_meaning_withdrawn_unresolved` | 3 | 按注册表原始状态判定代码保留 |
 | `matched` | 22 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 160 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 159 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 17 | 按注册表原始状态判定代码保留 |
 | `source_scoped_reference_status` | 4 | 精确来源路径状态优先于多来源汇总状态；字段语义仍未验证 |
 | `status_missing` | 6 | 缺少可用的历史状态记录 |
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（318）
+## 三、待破解字段（317）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -344,7 +344,6 @@ _无记录。_
 | 新浪(扩展API) | `theory` | theory | 理论价值 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
 | 新浪(扩展API) | `theta` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
 | 新浪(扩展API) | `vega` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 沪深交易所 | `sse_raw` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 百度(baidu) | `ma10avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | — | 含义栏为空/占位 | matched | 12.8.16 百度股市通（K线带MA）❌→⏸️ |
 | 百度(baidu) | `ma20avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | — | 含义栏为空/占位 | matched | 12.8.16 百度股市通（K线带MA）❌→⏸️ |
 | 百度(baidu) | `ma5avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | — | 含义栏为空/占位 | matched | 12.8.16 百度股市通（K线带MA）❌→⏸️ |
@@ -362,7 +361,7 @@ _无记录。_
 | 财联社(cls) | `rank_change` | rank_change | 排名变化（正=上升，负=下降） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 | 财联社(cls) | `trade_date` | trade_date / plates | 轮动日期 / 当日 top10 板块列表 | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.10.5 板块轮动与热度（财联社 get_sector_rotation / get_sector_heat / market_wind_cls）🆕 |
 
-## 四、已证伪（默认不重复破解）（427）
+## 四、已证伪（默认不重复破解）（428）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -790,6 +789,7 @@ _无记录。_
 | 新浪(扩展API) | `date` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-12-05 Sina 扩展 API close/date 非字段路径审计 |
 | 新浪(扩展API) | `net_amount` | — | — | — | 非字段标记或清单（不是字段路径） | not_field_schema_token | 2026-12-05 Sina 扩展 API net_amount 非字段路径审计 |
 | 新浪(扩展API) | `report_type` | report_type | 项目采集器回显的请求类别，不是新浪原始报表字段：适配器把请求参数 report_type 写入返回包装对象，提供方报表数据位于 report_list。fzb 表示资产负债表请求，lrb 表示利润表请求，llb 表示现金流量表请求。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
+| 沪深交易所 | `sse_raw` | — | 项目在 raw_exchange.sse_raw 写入的文本包装值：将上交所 showTradePublicFile.do 响应 fileContents 列表用换行符拼接；不是上游响应中的独立键。保留期内唯一成功样本为空字符串，非空正文的内容语义未核。 | — | 项目派生采集值（不是上游原始字段） | project_derived_capture_output | 2026-12-11 SSE fileContents 项目输出路径身份审查 |
 | 财联社(cls) | `code` | telegraph.[*].stock_list.[*].code | 保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].stock_list.[*].code。只退役旧身份；按各自精确路径使用证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 财联社(cls) | `id` | telegraph.[*].subjects.[*].id | 保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].id。只退役旧身份；按各自精确路径使用证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 财联社(cls) | `name` | — | 保留期财联社电报中，该裸身份不在根级输出；实际完整路径为 telegraph.[*].subjects.[*].name、telegraph.[*].stock_list.[*].name。只退役旧身份；按各自精确路径使用证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |

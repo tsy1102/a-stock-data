@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.22] - 2026-12-11
+
+### 字段轮转第 151 轮：将 SSE `sse_raw` 归类为项目输出
+- 沿调用链确认 `沪深交易所::sse_raw` 由项目把上交所响应的 `fileContents` 列表以换行符拼接生成；它不是上游响应中的独立业务字段。将该精确路径移出未知字段队列，原始输出仍保留。
+- 保留期内仅有 1 个合格 `raw_exchange` 样本（2026-12-04，收盘、成功、零错误），其中 `sse_raw` 为空字符串；不对非空正文内容作语义推断。日常未知字段数由 318 降至 317。
+- 未改采集、限流、来源日期或其他来源字段。证据见[第 151 轮审计](docs/field_verification/research/20261211_exchange_sse_raw_round151.md)、[样本清单](docs/field_verification/research/20261211_exchange_sse_raw_manifest_round151.csv)和[路径裁决](docs/field_verification/adjudications/20261211_exchange_sse_raw_project_output.md)。
+
 ## [17.9.21] - 2026-12-11
 
 ### 字段轮转第 150 轮：核定 KPL 板块代码并清理旧聚合路径

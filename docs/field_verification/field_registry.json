@@ -34627,27 +34627,6 @@
       "aggregation_issues": []
     },
     {
-      "code": "sse_raw",
-      "source": "沪深交易所",
-      "sources": [
-        "沪深交易所"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "沪深交易所": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "st",
       "source": "FTShare REST",
       "sources": [
@@ -333525,21 +333504,24 @@
       "identity": "沪深交易所::sse_raw",
       "path": "sse_raw",
       "canonical": "",
-      "meaning": "",
+      "meaning": "项目在 raw_exchange.sse_raw 写入的文本包装值：将上交所 showTradePublicFile.do 响应 fileContents 列表用换行符拼接；不是上游响应中的独立键。保留期内唯一成功样本为空字符串，非空正文的内容语义未核。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-11 SSE fileContents 项目输出路径身份审查",
+      "sections": [
+        "2026-12-11 SSE fileContents 项目输出路径身份审查"
+      ],
+      "status": "disproved",
+      "status_resolution": "project_derived_capture_output",
       "status_evidence": {
+        "adjudication_evidence_id": "exchange-sse-raw-project-output-round151:沪深交易所::sse_raw",
+        "evidence_basis": "capture_output_provenance_review",
+        "evidence_file": "docs/field_verification/adjudications/20261211_exchange_sse_raw_project_output.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
-        "registry_aggregate_sources": [
-          "沪深交易所"
-        ],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
         "values": [
-          "unverified"
+          "project_derived_capture_output"
         ]
       },
       "reference_evidence": [],
@@ -333555,6 +333537,73 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "adjudication_evidence": {
+        "id": "exchange-sse-raw-project-output-round151:沪深交易所::sse_raw",
+        "decision": "disproved",
+        "decision_date": "2026-12-11",
+        "decision_note": "docs/field_verification/adjudications/20261211_exchange_sse_raw_project_output.md",
+        "reason": "_fetch_official_dragon_tiger() 解析 query.sse.com.cn 的 JSONP 后读取 data.fileContents，并以换行符拼成 sse_raw；dragon_tiger_backup() 与 collect_exchange() 只转交该本地包装值。保留期内唯一成功盘后归档的 sse_raw 是空字符串；该样本不定义非空正文内容，但当前调用链已足以证明 sse_raw 不是上游独立键。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261211_exchange_sse_raw_project_output.md",
+          "docs/field_verification/research/20261211_exchange_sse_raw_round151.md",
+          "docs/field_verification/research/20261211_exchange_sse_raw_manifest_round151.csv",
+          "docs/field_verification/20261204/raw_exchange.json",
+          "docs/field_verification/20261204/meta.json",
+          "stock_common/sc_datasource/_eastmoney.py",
+          "scripts/capture_http_collectors.py",
+          "scripts/capture_catalog.py",
+          "scripts/context_policy.py",
+          "docs/field_source_reference.md"
+        ],
+        "sample_floor": "2026-10-15",
+        "capture_directory_count": 1,
+        "raw_file_count": 1,
+        "successful_closed_sample_count": 1,
+        "sample_data_dates": [
+          "2026-12-04"
+        ],
+        "sse_raw_observation_count": 1,
+        "sse_raw_nonempty_count": 0,
+        "structured_evidence": "docs/field_verification/research/20261211_exchange_sse_raw_manifest_round151.csv"
+      },
+      "superseded_status_evidence": {
+        "source": "沪深交易所",
+        "code": "sse_raw",
+        "identity": "沪深交易所::sse_raw",
+        "path": "sse_raw",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "沪深交易所"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "sse_raw",
+          "sources": [
+            "沪深交易所"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
       }
     },
     {

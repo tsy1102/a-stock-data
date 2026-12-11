@@ -1,0 +1,21 @@
+{
+  "audit_date": "2026-12-11",
+  "retention_floor": "2026-10-15",
+  "legacy_identity": "市场源(market_sources)::status",
+  "observed_identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.status",
+  "raw_batches_scanned": 32,
+  "qualified_for_constant_audit": 30,
+  "target_path_hits": 32,
+  "qualified_value_distribution": {
+    "true:bool": 30
+  },
+  "unique_raw_sha256": 32,
+  "meta_data_date_mismatches": 0,
+  "all_status_key_paths": {
+    "$.__source_meta__.levistock_daily_candidate.status": 32,
+    "$.cls_market_emotion.up_down_dis.status": 32
+  },
+  "sample_qualification": "unit status ok + error_count=0 + collector_invoked, or aggregate source status ok + n_error=0 + no raw __error__ marker",
+  "source_as_of_date_inferred": false,
+  "manifest": "docs/field_verification/research/20261211_market_sources_status_manifest_round149.csv"
+}

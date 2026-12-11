@@ -7,9 +7,9 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 142,
+      "aggregate_status_scope_unresolved": 141,
       "collector_output_container": 23,
-      "disproved": 425,
+      "disproved": 426,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 3,
       "identity_reclassified_pending": 9,
@@ -25,8 +25,8 @@
       "reference_status_missing": 4,
       "registry_status_only_single_source": 242,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 228,
-      "runtime_path_unregistered": 16,
+      "retired_legacy_path": 229,
+      "runtime_path_unregistered": 17,
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
@@ -10707,6 +10707,27 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
+    },
+    {
+      "code": "cls_market_emotion.up_down_dis.status",
+      "source": "市场源(market_sources)",
+      "sources": [
+        "市场源(market_sources)"
+      ],
+      "section": "",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "status_raw": "",
+      "status": "unverified",
+      "source_statuses": {
+        "市场源(market_sources)": "unverified"
+      },
+      "aggregation_status": "incomplete",
+      "aggregation_issues": [
+        "canonical_incomplete",
+        "meaning_incomplete"
+      ]
     },
     {
       "code": "cls_market_emotion.up_down_dis.suspend_num",
@@ -35831,8 +35852,7 @@
       "source": null,
       "sources": [
         "FTShare",
-        "FTShare REST",
-        "市场源(market_sources)"
+        "FTShare REST"
       ],
       "section": "",
       "canonical": "",
@@ -35842,8 +35862,7 @@
       "status": "unverified",
       "source_statuses": {
         "FTShare": "unverified",
-        "FTShare REST": "verified",
-        "市场源(market_sources)": "unverified"
+        "FTShare REST": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -36018,8 +36037,8 @@
       "status_raw": "",
       "status": "conflict",
       "source_statuses": {
-        "开盘红(Levistock适配)": "unverified",
-        "同花顺-fuyao": "verified"
+        "同花顺-fuyao": "verified",
+        "开盘红(Levistock适配)": "unverified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -37661,8 +37680,8 @@
       "source_statuses": {
         "FTShare": "unverified",
         "TDX-eltdx(适配层)": "verified",
-        "财联社(cls)": "unverified",
-        "同花顺-fuyao": "verified"
+        "同花顺-fuyao": "verified",
+        "财联社(cls)": "unverified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -303513,12 +303532,14 @@
       "identity": "市场源(market_sources)::status",
       "path": "status",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的未限定旧路径身份。它不能唯一表示字段：实际响应路径是 cls_market_emotion.up_down_dis.status；项目元数据路径是 __source_meta__.levistock_daily_candidate.status（不是上游字段）。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-11 market_sources::status 裸路径身份退役与完整路径补录",
+      "sections": [
+        "2026-12-11 market_sources::status 裸路径身份退役与完整路径补录"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -303529,8 +303550,9 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "retired_legacy_path"
+        ],
+        "adjudication_evidence_id": "market-sources-status-legacy-path-round149:市场源(market_sources)::status"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -303547,6 +303569,105 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_date": "2026-12-11",
+        "decision_note": "docs/field_verification/adjudications/20261211_market_sources_status_legacy_path.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261211_market_sources_status_legacy_path.md",
+          "docs/field_verification/adjudications/20261211_market_sources_status_legacy_path.json",
+          "docs/field_verification/research/20261211_market_sources_status_round149.md",
+          "docs/field_verification/research/20261211_market_sources_status_manifest_round149.csv",
+          "docs/field_verification/research/20261211_market_sources_status_audit_round149.json",
+          "scripts/capture_catalog.py",
+          "stock_common/sc_datasource/_misc.py",
+          "scripts/levistock_daily_probe.py",
+          "scripts/capture_field_probe.py"
+        ],
+        "id": "market-sources-status-legacy-path-round149:市场源(market_sources)::status",
+        "reason": "完整 raw 树中没有独立根路径 status。该裸身份把上游响应键 cls_market_emotion.up_down_dis.status 与项目探测元数据 __source_meta__.levistock_daily_candidate.status 混为一体，无法唯一确定字段身份；保留期内所有实际运行路径已逐批列出。旧身份退役不转移释义，新完整响应路径单独保持未验证。",
+        "sample_floor": "20261015",
+        "capture_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261208"
+        ],
+        "eligible_batch_count": 30,
+        "raw_batch_count": 32,
+        "unique_raw_hash_count": 32,
+        "source_as_of_date_available": false,
+        "observed_full_paths": [
+          "cls_market_emotion.up_down_dis.status",
+          "__source_meta__.levistock_daily_candidate.status"
+        ]
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "status",
+          "sources": [
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
       }
     },
     {
@@ -307323,6 +307444,42 @@
             "excluded_count": 2,
             "observation_count": 26
           }
+        }
+      ]
+    },
+    {
+      "source": "市场源(market_sources)",
+      "code": "cls_market_emotion.up_down_dis.status",
+      "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.status",
+      "path": "cls_market_emotion.up_down_dis.status",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status": "unverified",
+      "status_resolution": "runtime_path_unregistered",
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": null,
+        "registry_aggregate_sources": [],
+        "values": [
+          "runtime_path_unregistered"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "attribute_ambiguities": {},
+      "registry_aggregate": null,
+      "capture_evidence": [
+        {
+          "file": "docs/field_verification/20261015/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.status"
+        },
+        {
+          "file": "docs/field_verification/20261208/raw_market_sources.json",
+          "path": "cls_market_emotion.up_down_dis.status"
         }
       ]
     },

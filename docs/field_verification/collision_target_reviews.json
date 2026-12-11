@@ -2876,6 +2876,26 @@
         "取得来源日期合格的 Type=1 raw，并能与官方同日同板块页面/应用的明确标签和值逐条对照。",
         "取得针对 Type=5 的独立字段定义，或证明其与 Type=1 row[11] 契约等价的可审计证据。"
       ]
+    },
+    {
+      "field_id": "market_sources.cls_market_emotion.up_down_dis.status",
+      "status": "deferred",
+      "reviewed_on": "2026-12-11",
+      "rationale": "该精确运行路径已观察到，但该采集单元的上游提供方身份尚未确认，公开客户端文档只说明父级涨跌分布对象。30 个合格采集批次中该值均为布尔 true，没有能区分字段语义的样本。保持 unverified，停止重复的名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261211_market_sources_status_round149.md",
+          "sha256": "195783cbbee7492c57852f0e2e2a36586fa8453dadcc6d55c2a5b22d80a05ba7"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_market_sources_status_manifest_round149.csv",
+          "sha256": "12014b1793c5f09ccf4eb6e01d7f8435b7e311e006f66e1bb7a03e5466ffd4bb"
+        }
+      ],
+      "reopen_when": [
+        "符合资格的该 CLS 采集单元样本出现布尔 true 以外的状态值。",
+        "该实际采集路由的上游提供方得到确认，且发布了针对 up_down_dis.status 完整路径的语义定义。"
+      ]
     }
   ]
 }

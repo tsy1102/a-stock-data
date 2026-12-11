@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-11",
+  "retention_floor": "2026-10-15",
+  "action": "retire_ambiguous_legacy_path_and_register_unverified_runtime_path",
+  "legacy_target": {
+    "identity": "市场源(market_sources)::status",
+    "previous": {
+      "status": "unverified",
+      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "",
+      "meaning": "",
+      "unit": "",
+      "section": "",
+      "sections": [],
+      "status_evidence": {
+        "reference_statuses": [],
+        "reference_status_raw": [],
+        "registry_aggregate_status": "unverified",
+        "registry_aggregate_sources": [
+          "Levistock历史未归属",
+          "市场源(market_sources)",
+          "开盘啦(kpl)"
+        ],
+        "values": [
+          "unverified"
+        ]
+      },
+      "reference_evidence": [],
+      "attribute_conflicts": {},
+      "registry_aggregate": {
+        "code": "status",
+        "sources": [
+          "Levistock历史未归属",
+          "市场源(market_sources)",
+          "开盘啦(kpl)"
+        ],
+        "status": "unverified",
+        "status_raw": "",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": ""
+      }
+    },
+    "decision": "disproved",
+    "status_resolution": "retired_legacy_path",
+    "canonical": "",
+    "meaning": "已退役的未限定旧路径身份。它不能唯一表示字段：实际响应路径是 cls_market_emotion.up_down_dis.status；项目元数据路径是 __source_meta__.levistock_daily_candidate.status（不是上游字段）。",
+    "reason": "完整 raw 树中没有独立根路径 status。该裸身份把上游响应键 cls_market_emotion.up_down_dis.status 与项目探测元数据 __source_meta__.levistock_daily_candidate.status 混为一体，无法唯一确定字段身份；保留期内所有实际运行路径已逐批列出。旧身份退役不转移释义，新完整响应路径单独保持未验证。",
+    "evidence_id": "market-sources-status-legacy-path-round149:市场源(market_sources)::status"
+  },
+  "new_target": {
+    "identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.status",
+    "path": "cls_market_emotion.up_down_dis.status",
+    "status": "unverified",
+    "status_resolution": "runtime_path_unregistered",
+    "canonical": "",
+    "meaning": "",
+    "unit": "",
+    "observed_batches": 32,
+    "qualified_batches": 30,
+    "qualified_value_distribution": {
+      "true:bool": 30
+    },
+    "disposition": "deferred_constant_value_no_semantic_contract"
+  },
+  "sample_summary": {
+    "audit_date": "2026-12-11",
+    "retention_floor": "2026-10-15",
+    "legacy_identity": "市场源(market_sources)::status",
+    "observed_identity": "市场源(market_sources)::cls_market_emotion.up_down_dis.status",
+    "raw_batches_scanned": 32,
+    "qualified_for_constant_audit": 30,
+    "target_path_hits": 32,
+    "qualified_value_distribution": {
+      "true:bool": 30
+    },
+    "unique_raw_sha256": 32,
+    "meta_data_date_mismatches": 0,
+    "all_status_key_paths": {
+      "$.__source_meta__.levistock_daily_candidate.status": 32,
+      "$.cls_market_emotion.up_down_dis.status": 32
+    },
+    "sample_qualification": "unit status ok + error_count=0 + collector_invoked, or aggregate source status ok + n_error=0 + no raw __error__ marker",
+    "source_as_of_date_inferred": false,
+    "manifest": "docs/field_verification/research/20261211_market_sources_status_manifest_round149.csv"
+  },
+  "observed_paths": [
+    {
+      "path": "$.cls_market_emotion.up_down_dis.status",
+      "role": "retained adapter response field",
+      "hits": 32,
+      "qualified_value": "boolean true",
+      "qualified_count": 30
+    },
+    {
+      "path": "$.__source_meta__.levistock_daily_candidate.status",
+      "role": "project-generated probe metadata; not provider response",
+      "hits": 32
+    }
+  ],
+  "evidence_files": [
+    "docs/field_verification/adjudications/20261211_market_sources_status_legacy_path.md",
+    "docs/field_verification/adjudications/20261211_market_sources_status_legacy_path.json",
+    "docs/field_verification/research/20261211_market_sources_status_round149.md",
+    "docs/field_verification/research/20261211_market_sources_status_manifest_round149.csv",
+    "docs/field_verification/research/20261211_market_sources_status_audit_round149.json",
+    "scripts/capture_catalog.py",
+    "stock_common/sc_datasource/_misc.py",
+    "scripts/levistock_daily_probe.py",
+    "scripts/capture_field_probe.py"
+  ],
+  "public_references": [
+    {
+      "url": "https://github.com/fleetinglife/levistock/blob/main/README.md",
+      "finding": "The third-party client documents only the parent up_down_dis as a distribution dictionary; it does not define the nested status member."
+    }
+  ],
+  "source_as_of_date_inferred": false,
+  "mapping_created": false,
+  "collector_changed": false
+}

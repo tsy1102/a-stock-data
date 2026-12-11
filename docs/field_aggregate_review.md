@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 180 个 code；聚合定义不完整 104 个 code；疑似合并文本 839 条逐源记录。
+> 聚合歧义 180 个 code；聚合定义不完整 103 个 code；疑似合并文本 839 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2576,15 +2576,6 @@
 | 东财-push2ex · `speed` | speed | 涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。 | % | `verified` |
 | 市场源(market_sources) · `speed` | kpl_sector_speed | 开盘啦精选板块 Type=1 的涨速字段；接口逆向文档将同一响应 row[4] 标为该标签，本项目适配器将此槽位映射至 speed。具体统计窗口、计算公式、单位及刷新时点未确认。 | — | `verified` |
 | 开盘啦(kpl_w8) · `speed` | speed | 涨速 | — | `unverified` |
-
-### `status` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| FTShare REST · `status` | status | 证券状态 | — | `verified` |
-| 市场源(market_sources) · `status` | — | — | — | `unverified` |
 
 ### `stock_count` — ambiguous
 

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.20] - 2026-12-11
+
+### 字段轮转第 149 轮：校正 `market_sources::status` 路径身份
+- 全树扫描保留期内 32 批 `raw_market_sources`：精确业务响应路径为 `cls_market_emotion.up_down_dis.status`，同名 `status` 还出现在项目生成的候选探测元数据中；旧的未限定路径无法唯一表示字段。
+- 将旧 `市场源(market_sources)::status` 退役为 `disproved / retired_legacy_path`，保留原状态快照；把精确响应路径作为 `unverified / runtime_path_unregistered` 加入主字典。30 个合格采集批次全部为布尔 `true`，公开文档未定义该子键，故维持未知并暂缓重复猜测；日常未知路径数仍为 319。
+- 证据见[第 149 轮研究](docs/field_verification/research/20261211_market_sources_status_round149.md)、[逐批清单](docs/field_verification/research/20261211_market_sources_status_manifest_round149.csv)、[结构审计](docs/field_verification/research/20261211_market_sources_status_audit_round149.json)和[路径裁决](docs/field_verification/adjudications/20261211_market_sources_status_legacy_path.json)。本轮没有采集或推断来源数据日。
+
 ## [17.9.19] - 2026-12-11
 
 ### 字段轮转第 148 轮：排除 `market_sources::reason` 元数据路径

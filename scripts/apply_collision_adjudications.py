@@ -1255,7 +1255,11 @@ def _sync_empirical_field_matrix(
             ):
                 raise TypeError(f"registry.field_matrix[{old_canonical!r}] must be a string list")
             if not still_used:
-                for stale_source in {source, matrix_source}:
+                for stale_source in {
+                    source,
+                    matrix_source,
+                    *_legacy_matrix_display_sources(source),
+                }:
                     if stale_source in old_sources:
                         old_sources.remove(stale_source)
                 if not old_sources:
@@ -1264,6 +1268,9 @@ def _sync_empirical_field_matrix(
     new_sources = field_matrix.setdefault(new_canonical, [])
     if not isinstance(new_sources, list) or any(not isinstance(item, str) for item in new_sources):
         raise TypeError(f"registry.field_matrix[{new_canonical!r}] must be a string list")
+    for legacy_source in _legacy_matrix_display_sources(source):
+        if legacy_source != matrix_source and legacy_source in new_sources:
+            new_sources.remove(legacy_source)
     if source != matrix_source and source in new_sources:
         new_sources.remove(source)
     if matrix_source not in new_sources:
@@ -1731,7 +1738,8 @@ def _add_source_contract_matrix_source(
     registry: dict[str, Any], source: str, canonical: str
 ) -> None:
     """Keep the field-matrix projection in sync with a verified source field."""
-    source = _matrix_display_source(source)
+    registry_source = source
+    source = _matrix_display_source(registry_source)
     field_matrix = registry.get("field_matrix")
     if field_matrix is None:
         field_matrix = {}
@@ -1741,6 +1749,9 @@ def _add_source_contract_matrix_source(
     sources = field_matrix.setdefault(canonical, [])
     if not isinstance(sources, list) or any(not isinstance(item, str) for item in sources):
         raise TypeError(f"registry.field_matrix[{canonical!r}] must be a list of source names")
+    for legacy_source in _legacy_matrix_display_sources(registry_source):
+        if legacy_source != source and legacy_source in sources:
+            sources.remove(legacy_source)
     if source not in sources:
         sources.append(source)
         sources.sort()
@@ -1794,11 +1805,16 @@ def _matrix_display_source(source: str) -> str:
     """Normalize a registry source identity to the display label used by field_matrix."""
     aliases = {
         "TDX-eltdx(适配层)": "TDX-eltdx",
-        "财联社(cls)": "财联社",
     }
     if source in aliases:
         return aliases[source]
     return source
+
+
+def _legacy_matrix_display_sources(source: str) -> tuple[str, ...]:
+    """Return retired display labels that can be removed during source re-projection."""
+    aliases = {"财联社(cls)": ("财联社",)}
+    return aliases.get(source, ())
 
 
 def _validate_source_contract_matrix_removals(
@@ -1818,7 +1834,10 @@ def _validate_source_contract_matrix_removals(
     if action == "reconcile_source_contract_matrix" and not value:
         raise ValueError("reconcile_source_contract_matrix requires projection removals")
 
-    display_source = _matrix_display_source(target_source)
+    display_sources = {
+        _matrix_display_source(target_source),
+        *_legacy_matrix_display_sources(target_source),
+    }
     seen: set[tuple[str, str]] = set()
     normalized: list[dict[str, str]] = []
     for index, raw in enumerate(value):
@@ -1829,7 +1848,7 @@ def _validate_source_contract_matrix_removals(
         if pair in seen:
             raise ValueError(f"duplicate field-matrix projection removal: {pair}")
         seen.add(pair)
-        if source != display_source:
+        if source not in display_sources:
             raise ValueError(
                 "source-contract matrix reconciliation may remove only the target source's "
                 "display projection"

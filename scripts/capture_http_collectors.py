@@ -21,7 +21,7 @@ class CaptureHttpDependencies:
     sina_paused_option_fields: Any
     sina_required_flow_fields: Any
     sina_unresolved_field_codes: Any
-    baidu_pending_field_codes: Any
+    baidu_ma_field_codes: Any
     parse_baidu_kline_probe: Callable[..., Any]
     last_completed_trading_day: Callable[..., Any]
     em_capture_pause_reason: Callable[..., Any]
@@ -406,23 +406,23 @@ def collect_sina_extended(pool: list, deps: CaptureHttpDependencies) -> dict:
 
 
 def collect_baidu(pool: list, deps: CaptureHttpDependencies, probe: bool = False) -> dict:
-    """Keep Baidu pending by default; explicit ``--only baidu`` enables one probe.
+    """Keep Baidu outside daily capture; explicit ``--only baidu`` enables a probe.
 
     The dead ``getrelatedblock`` concept endpoint is unrelated to this K-line URL.
     This collector makes at most one request per code and opens a local circuit after
     the first request/shape failure, marking remaining codes as deferred.
     """
-    BAIDU_PENDING_FIELD_CODES = deps.baidu_pending_field_codes
+    BAIDU_MA_FIELD_CODES = deps.baidu_ma_field_codes
     _parse_baidu_kline_probe = deps.parse_baidu_kline_probe
     if not probe:
         return {
             "__unwired__": "pending_validation",
             "registry_name": "百度(baidu)",
             "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
-            "pending_field_codes": list(BAIDU_PENDING_FIELD_CODES),
+            "research_field_codes": list(BAIDU_MA_FIELD_CODES),
             "reason": (
-                "K线端点当前无法在本机验证；默认不请求。显式运行 --only baidu 可限量复核；"
-                "getrelatedblock 失效不作为 K 线失效证据"
+                "百度 K 线仅作显式研究探测，不加入日常采集；接口可用性仍待验证。"
+                "getrelatedblock 是概念端点，与 K 线端点分离"
             ),
         }
 

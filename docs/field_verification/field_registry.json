@@ -16,7 +16,7 @@
       "manual_collision_adjudication": 29,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 667,
+      "matched": 664,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 111,
       "official_contract": 31,
@@ -30,9 +30,9 @@
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 430,
-      "verified": 2128,
-      "verified_by_empirical_addendum": 477,
+      "unverified": 427,
+      "verified": 2131,
+      "verified_by_empirical_addendum": 480,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
       "verified_by_source_contract": 772
@@ -26907,13 +26907,13 @@
         "百度(baidu)"
       ],
       "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
-      "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "close_sma_10d",
+      "meaning": "当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
       "status_raw": "⏸️",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "百度(baidu)": "unverified"
+        "百度(baidu)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -26925,13 +26925,13 @@
         "百度(baidu)"
       ],
       "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
-      "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "close_sma_20d",
+      "meaning": "当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
       "status_raw": "⏸️",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "百度(baidu)": "unverified"
+        "百度(baidu)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -26943,13 +26943,13 @@
         "百度(baidu)"
       ],
       "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
-      "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "close_sma_5d",
+      "meaning": "当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
       "status_raw": "⏸️",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "百度(baidu)": "unverified"
+        "百度(baidu)": "verified"
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
@@ -46936,6 +46936,15 @@
     ],
     "get_sector_rotation[].plates[].change": [
       "财联社(cls)"
+    ],
+    "close_sma_5d": [
+      "百度(baidu)"
+    ],
+    "close_sma_10d": [
+      "百度(baidu)"
+    ],
+    "close_sma_20d": [
+      "百度(baidu)"
     ]
   },
   "mappings": [
@@ -333919,15 +333928,15 @@
       "code": "ma10avgprice",
       "identity": "百度(baidu)::ma10avgprice",
       "path": "ma10avgprice",
-      "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "close_sma_10d",
+      "meaning": "当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
       "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
       "sections": [
         "12.8.16 百度股市通（K线带MA）❌→⏸️"
       ],
-      "status": "unverified",
-      "status_resolution": "matched",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
@@ -333940,8 +333949,25 @@
           "百度(baidu)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261211-baidu-ma10-close-sma-round155"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+        "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+        "sample": {
+          "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前9条日K线窗口，比较接口 ma10avgprice 与该窗口 close 算术平均，容差0.00501元。",
+          "comparison_count": 1992,
+          "matched_count": 1992,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 9,
+          "stock_count": 1,
+          "observation_count": 1992
+        }
       },
       "reference_evidence": [
         {
@@ -333951,6 +333977,41 @@
           "unit": "",
           "status_raw": "⏸️",
           "status": "unverified"
+        },
+        {
+          "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
+          "canonical": "close_sma_10d",
+          "meaning": "当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+          "unit": "元/股",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
+          "status": "verified",
+          "adjudication_id": "20261211-baidu-ma10-close-sma-round155",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+          "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+          "metadata_change": {
+            "before": {
+              "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_sma_10d",
+              "meaning": "当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+              "unit": "元/股"
+            }
+          },
+          "sample": {
+            "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前9条日K线窗口，比较接口 ma10avgprice 与该窗口 close 算术平均，容差0.00501元。",
+            "comparison_count": 1992,
+            "matched_count": 1992,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 9,
+            "stock_count": 1,
+            "observation_count": 1992
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -333965,22 +334026,67 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.8.16 百度股市通（K线带MA）❌→⏸️"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261211-baidu-ma10-close-sma-round155",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_baidu_ma_close_sma_round155.json",
+          "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+          "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_sma_10d",
+              "meaning": "当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+              "unit": "元/股"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目探测器将 newMarketData.keys 与 marketData 的分号分行、逗号分列逐位对应，精确提取 ma10avgprice。一次成功的 600519 响应中，对每个已形成的10行窗口重新计算 close 算术平均，1,992/1,992 个值均在0.00501元容差内，最大误差0.005元；没有反例。该结论只确认此来源路径的10日收盘均线语义；原始HTTP正文未保留，完整限制见证据报告，不据此判定来源已适合日常采集或与其他来源等价。",
+          "sample": {
+            "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前9条日K线窗口，比较接口 ma10avgprice 与该窗口 close 算术平均，容差0.00501元。",
+            "comparison_count": 1992,
+            "matched_count": 1992,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 9,
+            "stock_count": 1,
+            "observation_count": 1992
+          }
+        }
+      ]
     },
     {
       "source": "百度(baidu)",
       "code": "ma20avgprice",
       "identity": "百度(baidu)::ma20avgprice",
       "path": "ma20avgprice",
-      "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "close_sma_20d",
+      "meaning": "当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
       "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
       "sections": [
         "12.8.16 百度股市通（K线带MA）❌→⏸️"
       ],
-      "status": "unverified",
-      "status_resolution": "matched",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
@@ -333993,8 +334099,25 @@
           "百度(baidu)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261211-baidu-ma20-close-sma-round155"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+        "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+        "sample": {
+          "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前19条日K线窗口，比较接口 ma20avgprice 与该窗口 close 算术平均，容差0.00501元。",
+          "comparison_count": 1982,
+          "matched_count": 1982,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 19,
+          "stock_count": 1,
+          "observation_count": 1982
+        }
       },
       "reference_evidence": [
         {
@@ -334004,6 +334127,41 @@
           "unit": "",
           "status_raw": "⏸️",
           "status": "unverified"
+        },
+        {
+          "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
+          "canonical": "close_sma_20d",
+          "meaning": "当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+          "unit": "元/股",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
+          "status": "verified",
+          "adjudication_id": "20261211-baidu-ma20-close-sma-round155",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+          "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+          "metadata_change": {
+            "before": {
+              "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_sma_20d",
+              "meaning": "当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+              "unit": "元/股"
+            }
+          },
+          "sample": {
+            "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前19条日K线窗口，比较接口 ma20avgprice 与该窗口 close 算术平均，容差0.00501元。",
+            "comparison_count": 1982,
+            "matched_count": 1982,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 19,
+            "stock_count": 1,
+            "observation_count": 1982
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -334018,22 +334176,67 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.8.16 百度股市通（K线带MA）❌→⏸️"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261211-baidu-ma20-close-sma-round155",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_baidu_ma_close_sma_round155.json",
+          "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+          "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_sma_20d",
+              "meaning": "当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+              "unit": "元/股"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目探测器将 newMarketData.keys 与 marketData 的分号分行、逗号分列逐位对应，精确提取 ma20avgprice。一次成功的 600519 响应中，对每个已形成的20行窗口重新计算 close 算术平均，1,982/1,982 个值均在0.00501元容差内，最大误差0.005元；没有反例。该结论只确认此来源路径的20日收盘均线语义；原始HTTP正文未保留，完整限制见证据报告，不据此判定来源已适合日常采集或与其他来源等价。",
+          "sample": {
+            "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前19条日K线窗口，比较接口 ma20avgprice 与该窗口 close 算术平均，容差0.00501元。",
+            "comparison_count": 1982,
+            "matched_count": 1982,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 19,
+            "stock_count": 1,
+            "observation_count": 1982
+          }
+        }
+      ]
     },
     {
       "source": "百度(baidu)",
       "code": "ma5avgprice",
       "identity": "百度(baidu)::ma5avgprice",
       "path": "ma5avgprice",
-      "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
-      "meaning": "待破解",
-      "unit": "",
+      "canonical": "close_sma_5d",
+      "meaning": "当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
       "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
       "sections": [
         "12.8.16 百度股市通（K线带MA）❌→⏸️"
       ],
-      "status": "unverified",
-      "status_resolution": "matched",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
@@ -334046,8 +334249,25 @@
           "百度(baidu)"
         ],
         "values": [
-          "unverified"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261211-baidu-ma5-close-sma-round155"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+        "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+        "sample": {
+          "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前4条日K线窗口，比较接口 ma5avgprice 与该窗口 close 算术平均，容差0.00501元。",
+          "comparison_count": 1997,
+          "matched_count": 1997,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 4,
+          "stock_count": 1,
+          "observation_count": 1997
+        }
       },
       "reference_evidence": [
         {
@@ -334057,6 +334277,41 @@
           "unit": "",
           "status_raw": "⏸️",
           "status": "unverified"
+        },
+        {
+          "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
+          "canonical": "close_sma_5d",
+          "meaning": "当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+          "unit": "元/股",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-11",
+          "status": "verified",
+          "adjudication_id": "20261211-baidu-ma5-close-sma-round155",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+          "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+          "metadata_change": {
+            "before": {
+              "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_sma_5d",
+              "meaning": "当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+              "unit": "元/股"
+            }
+          },
+          "sample": {
+            "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前4条日K线窗口，比较接口 ma5avgprice 与该窗口 close 算术平均，容差0.00501元。",
+            "comparison_count": 1997,
+            "matched_count": 1997,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 4,
+            "stock_count": 1,
+            "observation_count": 1997
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -334071,7 +334326,52 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.8.16 百度股市通（K线带MA）❌→⏸️"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261211-baidu-ma5-close-sma-round155",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-11",
+          "decision_file": "adjudications/20261211_baidu_ma_close_sma_round155.json",
+          "evidence_file": "research/20261211_baidu_ma_close_sma_round155.md",
+          "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "matched",
+          "previous_metadata": {
+            "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+            "meaning": "待破解",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+              "meaning": "待破解",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "close_sma_5d",
+              "meaning": "当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+              "unit": "元/股"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "项目探测器将 newMarketData.keys 与 marketData 的分号分行、逗号分列逐位对应，精确提取 ma5avgprice。一次成功的 600519 响应中，对每个已形成的5行窗口重新计算 close 算术平均，1,997/1,997 个值均在0.00501元容差内，最大误差0.004元；没有反例。该结论只确认此来源路径的5日收盘均线语义；原始HTTP正文未保留，完整限制见证据报告，不据此判定来源已适合日常采集或与其他来源等价。",
+          "sample": {
+            "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前4条日K线窗口，比较接口 ma5avgprice 与该窗口 close 算术平均，容差0.00501元。",
+            "comparison_count": 1997,
+            "matched_count": 1997,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 4,
+            "stock_count": 1,
+            "observation_count": 1997
+          }
+        }
+      ]
     },
     {
       "source": "腾讯(qt.gtimg)",

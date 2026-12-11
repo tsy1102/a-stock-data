@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-11",
+  "evidence_file": "docs/field_verification/research/20261211_baidu_ma_close_sma_round155.md",
+  "evidence_sha256": "d24ebc82fbf2dcbc9cbcde095ecc1f3fd2ffdfa23755bc35715e91c8588dff05",
+  "decisions": [
+    {
+      "id": "20261211-baidu-ma5-close-sma-round155",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "百度(baidu)",
+        "code": "ma5avgprice"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "close_sma_5d",
+      "meaning": "当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
+      "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
+      "rationale": "项目探测器将 newMarketData.keys 与 marketData 的分号分行、逗号分列逐位对应，精确提取 ma5avgprice。一次成功的 600519 响应中，对每个已形成的5行窗口重新计算 close 算术平均，1,997/1,997 个值均在0.00501元容差内，最大误差0.004元；没有反例。该结论只确认此来源路径的5日收盘均线语义；原始HTTP正文未保留，完整限制见证据报告，不据此判定来源已适合日常采集或与其他来源等价。",
+      "sample": {
+        "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前4条日K线窗口，比较接口 ma5avgprice 与该窗口 close 算术平均，容差0.00501元。",
+        "comparison_count": 1997,
+        "matched_count": 1997,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 4,
+        "stock_count": 1,
+        "observation_count": 1997
+      }
+    },
+    {
+      "id": "20261211-baidu-ma10-close-sma-round155",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "百度(baidu)",
+        "code": "ma10avgprice"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "close_sma_10d",
+      "meaning": "当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
+      "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
+      "rationale": "项目探测器将 newMarketData.keys 与 marketData 的分号分行、逗号分列逐位对应，精确提取 ma10avgprice。一次成功的 600519 响应中，对每个已形成的10行窗口重新计算 close 算术平均，1,992/1,992 个值均在0.00501元容差内，最大误差0.005元；没有反例。该结论只确认此来源路径的10日收盘均线语义；原始HTTP正文未保留，完整限制见证据报告，不据此判定来源已适合日常采集或与其他来源等价。",
+      "sample": {
+        "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前9条日K线窗口，比较接口 ma10avgprice 与该窗口 close 算术平均，容差0.00501元。",
+        "comparison_count": 1992,
+        "matched_count": 1992,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 9,
+        "stock_count": 1,
+        "observation_count": 1992
+      }
+    },
+    {
+      "id": "20261211-baidu-ma20-close-sma-round155",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "百度(baidu)",
+        "code": "ma20avgprice"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "ma5avgprice/ma10avgprice/ma20avgprice",
+        "meaning": "待破解",
+        "unit": ""
+      },
+      "canonical": "close_sma_20d",
+      "meaning": "当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。",
+      "unit": "元/股",
+      "section": "12.8.16 百度股市通（K线带MA）❌→⏸️",
+      "rationale": "项目探测器将 newMarketData.keys 与 marketData 的分号分行、逗号分列逐位对应，精确提取 ma20avgprice。一次成功的 600519 响应中，对每个已形成的20行窗口重新计算 close 算术平均，1,982/1,982 个值均在0.00501元容差内，最大误差0.005元；没有反例。该结论只确认此来源路径的20日收盘均线语义；原始HTTP正文未保留，完整限制见证据报告，不据此判定来源已适合日常采集或与其他来源等价。",
+      "sample": {
+        "scope": "百度 PAE getstockquotation，代码600519，ktype=1；一个成功响应含2018-09-10至2026-12-11共2,001条日K线。对所有已形成的当前及此前19条日K线窗口，比较接口 ma20avgprice 与该窗口 close 算术平均，容差0.00501元。",
+        "comparison_count": 1982,
+        "matched_count": 1982,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 19,
+        "stock_count": 1,
+        "observation_count": 1982
+      }
+    }
+  ]
+}

@@ -18,6 +18,18 @@ from scripts.apply_collision_adjudications import (
 )
 
 
+def test_matrix_display_source_preserves_cls_registry_identity():
+    assert adjudication_module._matrix_display_source("财联社(cls)") == "财联社(cls)"
+
+
+def test_empirical_matrix_reprojection_removes_legacy_cls_display_alias():
+    registry = {"field_matrix": {"cls_metric": ["财联社", "财联社(cls)"]}}
+
+    adjudication_module._sync_empirical_field_matrix(registry, "财联社(cls)", "", "cls_metric")
+
+    assert registry["field_matrix"]["cls_metric"] == ["财联社(cls)"]
+
+
 def test_decision_and_report_paths_use_the_documented_bases():
     decision, decision_relative = _inside_verification_dir(
         "docs/field_verification/adjudications/review.json", "decision file"

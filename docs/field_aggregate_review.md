@@ -3538,9 +3538,9 @@
 | 沪深交易所 | `sse_e_interaction[].asker` | sse_e_interaction_questioner_display_name | 上证 e 互动条目中提问者的页面显示名；平台可能使用匿名账号名，不代表已核实的真实身份。 | `verified` |
 | 沪深交易所 | `zqdm` | zqdm / zqjc | 代码 / 简称 | `verified` |
 | 沪深交易所 | `zqjc` | zqdm / zqjc | 代码 / 简称 | `verified` |
-| 百度(baidu) | `ma10avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | `unverified` |
-| 百度(baidu) | `ma20avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | `unverified` |
-| 百度(baidu) | `ma5avgprice` | ma5avgprice/ma10avgprice/ma20avgprice | 待破解 | `unverified` |
+| 百度(baidu) | `ma10avgprice` | close_sma_10d | 当前及此前9条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。 | `verified` |
+| 百度(baidu) | `ma20avgprice` | close_sma_20d | 当前及此前19条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。 | `verified` |
+| 百度(baidu) | `ma5avgprice` | close_sma_5d | 当前及此前4条日K线的 close 值简单算术平均；字段显示精度为0.01元/股，半分钱边界舍入规则未核实。 | `verified` |
 | 腾讯(qt.gtimg) | `[19]` | [19]-[28] | 卖一~卖五 价/量 | `verified` |
 | 腾讯(qt.gtimg) | `[31]` | [31] | 涨跌额：最新价减前收基准价；已核现金分红除息日使用除息参考价。 | `verified` |
 | 腾讯(qt.gtimg) | `[32]` | [32] | 涨跌幅：以即时报价前收基准价为分母；已核现金分红除息日使用除息参考价。 | `verified` |

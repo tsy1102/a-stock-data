@@ -85,11 +85,14 @@ def test_sina_extended_registry_fields_have_explicit_capture_dispositions():
     assert not (captured & paused or captured & unresolved or paused & unresolved)
 
 
-def test_baidu_registry_fields_are_explicitly_pending_probe_validation():
+def test_baidu_registry_ma_fields_are_verified_while_source_stays_research_only():
     rows = [row for row in _registry()["source_fields"] if row["source"] == "百度(baidu)"]
     source = next(source for source in _registry()["sources"] if source["name"] == "百度(baidu)")
 
-    assert {row["code"] for row in rows} == set(capture.BAIDU_PENDING_FIELD_CODES)
+    assert {row["code"] for row in rows} == set(capture.BAIDU_MA_FIELD_CODES)
+    assert {row["status"] for row in rows} == {"verified"}
+    assert {row["status_resolution"] for row in rows} == {"verified_by_empirical_addendum"}
+    assert {row["unit"] for row in rows} == {"元/股"}
     assert source["status"] == "pending_validation"
 
 

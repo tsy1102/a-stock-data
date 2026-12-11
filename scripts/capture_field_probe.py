@@ -58,7 +58,7 @@ from scripts.context_policy import (
 )
 
 from scripts.capture_catalog import (
-    BAIDU_PENDING_FIELD_CODES,
+    BAIDU_MA_FIELD_CODES,
     CAPTURE_UNIT_CATALOG,
     EM_FULL_FIELDS,
     EVENT_ONLY_CAPTURE_SOURCES,
@@ -122,7 +122,7 @@ def _capture_http_dependencies() -> _capture_http_collectors.CaptureHttpDependen
         sina_paused_option_fields=SINA_PAUSED_OPTION_FIELDS,
         sina_required_flow_fields=SINA_REQUIRED_FLOW_FIELDS,
         sina_unresolved_field_codes=SINA_UNRESOLVED_FIELD_CODES,
-        baidu_pending_field_codes=BAIDU_PENDING_FIELD_CODES,
+        baidu_ma_field_codes=BAIDU_MA_FIELD_CODES,
         parse_baidu_kline_probe=_parse_baidu_kline_probe,
         last_completed_trading_day=_last_completed_trading_day,
         em_capture_pause_reason=_em_capture_pause_reason,
@@ -1223,7 +1223,7 @@ def _parse_baidu_kline_probe(payload: Any) -> Optional[Dict[str, Any]]:
     market_data = market.get("marketData")
     if not isinstance(keys, list) or not isinstance(market_data, str):
         return None
-    required_ma = set(BAIDU_PENDING_FIELD_CODES)
+    required_ma = set(BAIDU_MA_FIELD_CODES)
     if not required_ma.issubset({key for key in keys if isinstance(key, str)}):
         return None
     rows = [row for row in market_data.split(";") if row.strip()]

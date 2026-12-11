@@ -454,4 +454,4 @@ SINA_REQUIRED_FLOW_FIELDS = ("opendate", "trade", "netamount", "turnover")
 
 SINA_UNRESOLVED_FIELD_CODES: tuple[str, ...] = ()
 
-BAIDU_PENDING_FIELD_CODES = ("ma5avgprice", "ma10avgprice", "ma20avgprice")
+BAIDU_MA_FIELD_CODES = ("ma5avgprice", "ma10avgprice", "ma20avgprice")

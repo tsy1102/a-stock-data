@@ -4061,18 +4061,21 @@ ZHB 逐日落后一个交易日，符合「最近交易日快照」铁律；`fin
 #### 12.8.16 百度股市通（K线带MA）❌→⏸️
 
 > 接口：`https://finance.pae.baidu.com/selfselect/getstockquotation`
-> 项目状态：**真百度实现已删除**（CHANGELOG:1700 删 `_baidu_kline_full_fallback`），
-> `baidu_kline_full` 函数名保留但实现改为 TDX 适配器；`sc_network.py:170` 限流条目残留未清理
-> SKILL 标注：**百度 PAE `getrelatedblock`（概念归属）已失效**（ResultCode 10003）；K线带 MA 接口本身可用
+> 日常采集：百度生产采集已退出；`baidu_kline_full` 兼容入口当前走 TDX 适配器。百度 PAE K 线只由显式研究探测调用，不加入日常采集。
+> 端点边界：`getrelatedblock` 是概念归属接口；其失效不能说明本节 K 线端点失效。
+> 2026-12-11 对单只 600519 的一次成功响应进行了来源内均线复算；公式、样本边界和限制见[研究记录](field_verification/research/20261211_baidu_ma_close_sma_round155.md)。该次复算确认字段含义，不确认接口持续可用性。
+> 限流：研究探测经 `_quick_request` 使用 `stock_common/sc_network.py` 的域级策略；`core/tdx_client.py` 是独立限流层。本次没有调整任何限流设置。
 
-| 字段 | 含义 | 状态 |
-|:---|:---|:---:|
-| newMarketData.keys | 待破解| ⏸️ |
-| marketData | 分号分隔 K 线行 | ⏸️ |
-| **ma5avgprice/ma10avgprice/ma20avgprice** | 待破解 | ⏸️ |
+| 字段 | 含义 | 规范名 | 单位 | 状态 |
+|:---|:---|:---|:---|:---:|
+| `newMarketData.keys` | K 线列名，按位置解释 `marketData` 每行 | — | — | 已确认 |
+| `marketData` | 分号分隔 K 线记录，记录内字段按逗号分列 | — | — | 已确认 |
+| `ma5avgprice` | 当前及此前 4 条日 K 线的 `close` 值简单算术平均 | `close_sma_5d` | 元/股 | 来源内实证 |
+| `ma10avgprice` | 当前及此前 9 条日 K 线的 `close` 值简单算术平均 | `close_sma_10d` | 元/股 | 来源内实证 |
+| `ma20avgprice` | 当前及此前 19 条日 K 线的 `close` 值简单算术平均 | `close_sma_20d` | 元/股 | 来源内实证 |
 
-> 项目替代：TDX K线 + 本地 MA 计算（`tdx_get_latest_bar_with_ma`），功能等价，无需恢复百度
-> **残留待清理**：`sc_network.py:170`（rps=5.0）与 `tdx_client.py:125`（sleep_ms=0）仍保留百度限流条目，属死配置，可删
+> 字段显示为 0.01 元精度；半分钱边界的舍入规则、复权口径和其他证券的逐股表现未核实。
+> 项目日常报告仍使用现有 TDX 路径；本节没有验证跨源数值，也不声明百度与 TDX 可互换。百度来源状态仍为 `pending_validation`，默认探测关闭。
 
 #### 12.8.17 沪深交易所官方（龙虎榜/行情/公告备胎）✅
 

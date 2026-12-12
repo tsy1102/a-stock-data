@@ -1407,8 +1407,8 @@
     {
       "field_id": "reports.emIndustryCode",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "30 个保留期内合格研报归档共 12,001 次字段观测、447 个去重 (stock_code, infoCode) 记录，emIndustryCode 每条均为已存在的空字符串，没有非空代码可供核对。保持 unverified，等待实际取值或精确契约。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "30 个保留期内合格 qType=0 研报归档共 12,001 次字段观测、447 个去重 (stock_code, infoCode) 记录，emIndustryCode 每条均为空。另查同 URL 的 qType=1 行业研报 87 条，观察到 101011 与 101009001001；qType 和行业筛选改变了请求范围，且没有官方契约将这些值映射到当前 qType=0 字段身份，故保持 unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round78.md",
@@ -1421,18 +1421,27 @@
         {
           "path": "docs/field_verification/research/20261207_reports_low_information_audit.csv",
           "sha256": "954a856e7f9d3d26689645d61a593041d935e30281418c689e7bb680a9e5fcbb"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round175.md",
+          "sha256": "88132398132d646d5ba6c242de2bbdd9e862b7c793053f7442c4106d205e665a"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_reports_qtype1_industrycode_1032_round175.csv",
+          "sha256": "3b48d3d67d28d3861cb6f5ff74b6fd97dcc658d612d76c7f0e7155957a3a6d6a"
         }
       ],
       "reopen_when": [
-        "合格的 reports 原始记录出现非空 emIndustryCode 值，且可按官方行业编码定义逐项核对。",
-        "Eastmoney 官方接口资料精确说明 reports::emIndustryCode 的代码体系、适用对象和路径映射。"
+        "合格的 reports qType=0 原始记录出现非空 emIndustryCode 值，且可按官方行业编码定义逐项核对。",
+        "Eastmoney 官方接口资料精确说明 qType=0 reports::emIndustryCode 的代码体系、适用对象和路径映射。",
+        "若要研究 qType=1，先建立与 qType=0 分离的字段/样本身份，再按其自身接口契约和证据复核。"
       ]
     },
     {
       "field_id": "reports.orgType",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "30 个保留期内合格研报归档共 12,001 次字段观测、447 个去重 (stock_code, infoCode) 记录，orgType 全部为字符串 white，跨归档无值冲突。该恒定值不能区分业务分类、展示标记或其他含义；保留 unverified，停止重复同值碰撞。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "30 个保留期内合格 qType=0 研报归档共 12,001 次字段观测、447 个去重 (stock_code, infoCode) 记录，orgType 全部为 white。另查同 URL 的 qType=1 行业研报 87 条，orgType 仍全部为 white；该恒定值不能区分业务分类、展示标记或其他含义，qType=1 也不能替代当前 qType=0 路径契约，故保持 unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round78.md",
@@ -1445,11 +1454,20 @@
         {
           "path": "docs/field_verification/research/20261207_reports_low_information_audit.csv",
           "sha256": "954a856e7f9d3d26689645d61a593041d935e30281418c689e7bb680a9e5fcbb"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round175.md",
+          "sha256": "88132398132d646d5ba6c242de2bbdd9e862b7c793053f7442c4106d205e665a"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_reports_qtype1_industrycode_1032_round175.csv",
+          "sha256": "3b48d3d67d28d3861cb6f5ff74b6fd97dcc658d612d76c7f0e7155957a3a6d6a"
         }
       ],
       "reopen_when": [
-        "合格的 reports 原始记录中 orgType 出现不同的非空值，且能通过官方资料或来源内结构证据区分业务类别与展示标记。",
-        "Eastmoney 官方接口资料精确说明 reports::orgType 的语义，并能映射到项目当前 report/list 路径。"
+        "合格的 reports qType=0 原始记录中 orgType 出现不同的非空值，且能通过官方资料或来源内结构证据区分业务类别与展示标记。",
+        "Eastmoney 官方接口资料精确说明 qType=0 reports::orgType 的语义，并能映射到项目当前 report/list 路径。",
+        "若要研究 qType=1，先建立与 qType=0 分离的字段/样本身份，再按其自身接口契约和证据复核。"
       ]
     },
     {

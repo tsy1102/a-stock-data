@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.46] - 2026-12-13
+
+### 字段轮转第 175 轮：隔离东财研报 qType 请求范围
+- 针对东财 `report/list` 的 `qType=1` 风电设备样本进行只读定向核查：87 条记录的 `industryCode=1032`、`industryName=风电设备`；`emIndustryCode` 分布为 `101011` 86 条、`101009001001` 1 条，`orgType` 均为 `white`。
+- 通过东财行业研报页确认 `hyid=1032` 对应风电设备；该页面分类不构成 `emIndustryCode` 的字段契约。`qType=1` 与项目历史采集的个股 `qType=0` 参数范围不同，不跨范围定案。两个 qType=0 字段继续暂缓，主字典和注册表不变，未知字段仍为 309。
+- 记录定向样本与接口范围审查；未运行正式采集、健康检查或补采。详见[第 175 轮研究记录](docs/field_verification/research/20261213_unknown_field_rotation_round175.md)及[qType=1 样本表](docs/field_verification/research/20261213_reports_qtype1_industrycode_1032_round175.csv)。
+
 ## [17.9.45] - 2026-12-13
 
 ### 字段轮转第 174 轮：复核 KPL W8 `[50]` 大单净额线索

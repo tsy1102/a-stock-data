@@ -1,0 +1,6 @@
+field_id,official_page,observation_time,source_data_date,contract_code,official_page_label,page_value,page_unit,project_raw_value,path_mapping,status
+新浪(扩展API)::bid_vol,https://stock.finance.sina.com.cn/option/quotes.html,2026-12-12~20:07+08:00,2026-12-11,510050C2612A02650,买量,1,,not_available,not_verified,inconclusive
+新浪(扩展API)::bid,https://stock.finance.sina.com.cn/option/quotes.html,2026-12-12~20:07+08:00,2026-12-11,510050C2612A02650,买价,0.2592,,not_available,not_verified,inconclusive
+新浪(扩展API)::last,https://stock.finance.sina.com.cn/option/quotes.html,2026-12-12~20:07+08:00,2026-12-11,510050C2612A02650,最新价,0.2611,,not_available,not_verified,inconclusive
+新浪(扩展API)::ask,https://stock.finance.sina.com.cn/option/quotes.html,2026-12-12~20:07+08:00,2026-12-11,510050C2612A02650,卖价,0.2636,,not_available,not_verified,inconclusive
+新浪(扩展API)::ask_vol,https://stock.finance.sina.com.cn/option/quotes.html,2026-12-12~20:07+08:00,2026-12-11,510050C2612A02650,卖量,1,,not_available,not_verified,inconclusive

@@ -240,3 +240,47 @@ def test_round165_sina_slot36_stays_deferred_after_candidate_comparison():
         == "docs/field_verification/research/20261212_unknown_field_rotation_round165.md"
         for reference in deferred[0]["evidence_refs"]
     )
+
+
+def test_round166_sina_option_quote_paths_stay_deferred_without_raw_mapping():
+    expected_labels = {
+        "新浪(扩展API)::bid_vol": ("买量", "1"),
+        "新浪(扩展API)::bid": ("买价", "0.2592"),
+        "新浪(扩展API)::last": ("最新价", "0.2611"),
+        "新浪(扩展API)::ask": ("卖价", "0.2636"),
+        "新浪(扩展API)::ask_vol": ("卖量", "1"),
+    }
+    comparison_path = (
+        target_reviews.VERIFY_DIR / "research" / "20261212_sina_option_quote_columns_round166.csv"
+    )
+    with comparison_path.open("r", encoding="utf-8", newline="") as handle:
+        observations = {row["field_id"]: row for row in csv.DictReader(handle)}
+
+    field_ids = list(expected_labels)
+    loaded, warnings, usable = target_reviews.load_reviews()
+    active, deferred = target_reviews.filter_targets(field_ids, loaded)
+
+    assert set(observations) == set(expected_labels)
+    for field_id, (label, value) in expected_labels.items():
+        row = observations[field_id]
+        assert row["official_page_label"] == label
+        assert row["page_value"] == value
+        assert row["source_data_date"] == "2026-12-11"
+        assert row["project_raw_value"] == "not_available"
+        assert row["path_mapping"] == "not_verified"
+        assert row["status"] == "inconclusive"
+
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {row["field_id"] for row in deferred} == set(field_ids)
+    assert all(row["reviewed_on"] == "2026-12-12" for row in deferred)
+    assert all("不能绑定到注册表精确路径" in row["rationale"] for row in deferred)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/research/20261212_unknown_field_rotation_round166.md"
+            for reference in row["evidence_refs"]
+        )
+        for row in deferred
+    )

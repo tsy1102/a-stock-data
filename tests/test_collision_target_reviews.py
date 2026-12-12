@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 
@@ -184,3 +185,28 @@ def test_repository_w8_reviews_match_exact_registry_identities():
     assert warnings == []
     assert active == []
     assert {row["field_id"] for row in deferred} == set(fields)
+
+
+def test_round164_kpl_legacy_unhit_fields_are_deferred_exactly():
+    reconciliation_path = (
+        target_reviews.VERIFY_DIR
+        / "research"
+        / "20261212_kpl_legacy_unhit_reconciliation_round164.csv"
+    )
+    with reconciliation_path.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    field_ids = [row["field_id"] for row in rows]
+    loaded, warnings, usable = target_reviews.load_reviews()
+    active, deferred = target_reviews.filter_targets(field_ids, loaded)
+
+    assert len(field_ids) == 103
+    assert len(set(field_ids)) == 103
+    assert all(row["current_status"] == "unverified" for row in rows)
+    assert all(
+        row["prior_scan_disposition"] == "no_retained_raw_hit_keep_unverified" for row in rows
+    )
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {row["field_id"] for row in deferred} == set(field_ids)

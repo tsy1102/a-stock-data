@@ -3552,6 +3552,2478 @@
         "出现完整 ELTDX 响应路径及同记录上下文。",
         "有官方字段定义或可证伪的同路径样本对应关系。"
       ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Ad_x",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::BaceFaceList",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::BoomReason",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Boom_ZS",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::BuyIn",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::CQ",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::CYWWZS",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::D3",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::DJI",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::DT",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Date",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::DongXiang",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::FAIL",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::GNSM",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::ID",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::IncreaseAmount",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::IsBoom",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Item",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::JoinNum",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::LBstatus",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::LZInfo",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::List",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::List_Special",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Money",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Name",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::OHLC",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::PidType",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::PlateID",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::QD",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Reason",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::SCLT",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::ST",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Special",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::TTMPeRate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Theme",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Time",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Title",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Topic",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Tur",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Turnover",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::Vol",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::ZBL",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::ZT",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::ZTNum",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::actualcirculation_value",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::amount_in",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::apiv",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::avg_px",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::bal",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::bid",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::break_limit_up_times",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::buy_lock_volume_ratio",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::change_percent",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::circulation_amount",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::content",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::content2",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::cur_price",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::data",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::description",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::down_px",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::dyn_pb_rate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::entrust_rate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::fall_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::fields",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::hprice",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::institutionIncrease",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::jtPeRate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::last_px",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::limit_down_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::limit_up_broken_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::limit_up_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::lprice",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::market_temperature",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::market_value",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::nums",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::out",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::pankou",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::pe_rate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::phcj_volume",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::plate_type",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::preclose",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::prod_name",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::px_change",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::px_change_rate",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::real",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::rise_count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::state",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::state1",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::stateZT",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::status_color",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::stock_name",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::stockid",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::total_amount",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::total_shares",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::total_turnover",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::trend",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::turnover_ratio",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::up_px",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::vol",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::volRatio",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::weituo",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::yestRase",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
+    },
+    {
+      "field_id": "开盘啦(kpl)::yesterday_limit_up_avg_pcp",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
+          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
+          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
+        },
+        {
+          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
+          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        }
+      ],
+      "reopen_when": [
+        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
+        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
+      ]
     }
   ]
 }

@@ -5166,10 +5166,11 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 > ⚠️ 接入门槛极高：需 Android 模拟器 + mitmproxy 抓包 + Token 管理(过期需重新抓包) +
 > Dalvik UA 校验 + 多域名分工(apphwshhq/applhb/apphis)。不适合脚本自动化场景。
 
-#### 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）
+#### 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）
 
 > 域名必须用 `apphis.longhuvip.com`；Type 参数需遍历 0~19 合并去重才是完整个股列表。
 > 来源：kaipanla-data-parser README + crawler_batch.py 列名定义交叉确认。
+> 本表是第三方客户端映射，不是开盘啦官方 schema；项目存档的 2026-11-20 和 2026-12-04 原始回包行宽均为 70，第三方文档已标注到 `[62]`，没有给出更高槽位的含义。`[63]`–`[69]` 尚无可靠字段定义，且回包 schema 版本未确认。该客户端将父板块和子板块代码插入 CSV 行首，因此其 CSV 列索引比原始 API 槽位多 2；下表索引均指原始 API 数组。
 
 | 索引 | 字段名 | 含义 | 单位 | 对应项目字段 | 独有 |
 |:--:|:---|:---|:---:|:---|:---:|
@@ -5198,7 +5199,7 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 | [38] | circ_mv | 流通市值 | 元 | float_mcap_yi(f117) | |
 | [40] | lead_count | 领涨次数 | 次 | — | 🆕 |
 | [42] | inst_increase_q1 | 机构增仓Q1金额 | 元 | — | 🆕 |
-| [50] | big_order_net_3m | 300万以上大单净额 | 元 | — | 🆕 |
+| [50] | big_order_net_3m | 第三方候选：300万以上大单净额；W8官方槽位映射未核 | 元（候选） | — | 🆕 |
 | [53] | pb | 市净率 | 倍 | pb(f167) | |
 | [58] | popularity_value | 人气值 | — | em_hot 相关 | 🆕 |
 | [59] | popularity_rank_chg | 人气排名变化 | — | em_hot 相关 | 🆕 |
@@ -5224,7 +5225,7 @@ push2delay ulist **不成立**（分页上限+filter 失效），维持 V17.0.7 
 - [23] 涨停板阶段/梯队文本标签；当前仅确认样本“首板”，N 日窗口、非连续涨停统计及完整取值未确认
 - [40] 领涨次数：该股在板块内领涨的累计次数
 - [42] 机构增仓Q1金额：基金季报披露的机构增持数据
-- [50] 300万以上大单净额：大单阈值与东财不同
+- [50] 第三方候选为“300万以上大单净额”；W8 官方槽位映射、金额单位、方向与统计范围未核
 - [58]/[59] 人气值及排名变化：KPL 自有人气算法
 
 > **2026-12-06 资金流比例实证**：开盘啦(kpl_w8) [18] `sell_flow_ratio` = −[12] `main_sell` / [10] `actual_float_mv` × 100%，[19] `net_flow_ratio` = [13] `main_net` / [10] `actual_float_mv` × 100%，均按两位小数舍入。2026-11-20 与 2026-12-04 两份留存 W8 响应共 50 行全部命中、0 反例；这里只确认公式，不确认 [10] 的经济口径，也不据此判定各字段的业务日期。详见[实证记录](field_verification/adjudications/20261206_kpl_w8_flow_ratio_formulas.md)与[逐行审计 CSV](field_verification/research/20261206_kpl_w8_flow_ratio_formula_samples.csv)。
@@ -5254,7 +5255,7 @@ volRatio=量比, institutionIncrease=机构增仓 仅在 Socket 推送中——H
 | **ChangeStatistics** | HomeDingPan | apphwhq | ✅ | 市场情绪字段释义见[2026-11-24 来源内实证裁决](field_verification/adjudications/20261124_kpl_market_sentiment_fields.md)；已纠正旧表将 df_num 记为跌停数的冲突 |
 | RiseFallAnalysis | HomeDingPan | apphwhq | ✅ | 涨跌分析 |
 | RealRankingInfo | ZhiShuRanking | apphis | ✅ | 板块排行30只/页 |
-| **ZhiShuStockList_W8** | ZhiShuRanking | apphis | ✅ | **63字段个股详情** 无Token可用 |
+| **ZhiShuStockList_W8** | ZhiShuRanking | apphis | ✅ | 第三方映射列至 `[62]`；项目存档行宽 70 |
 | **GetYTFP_BKHX** | FuPanLa | apphis | ✅ | 复盘啦板块核心(涨停原因+题材) |
 | **GetYTFP_SCTD** | FuPanLa | apphis | ✅ | 复盘啦市场题材(几天几板 Tips) |
 | GetStockList | LongHuBang | applhb | ✅ | 龙虎榜58条 |

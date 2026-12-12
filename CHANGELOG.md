@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [17.9.45] - 2026-12-13
+
+### 字段轮转第 174 轮：复核 KPL W8 `[50]` 大单净额线索
+- 官方产品文章确认 KPL 大单净额随筛选门槛变化；固定版本第三方仓库把 W8 `[50]` 标为 300 万以上，但未提供其所称 `GetUserOptionB/Bind` 原始映射回包，无法独立复核。
+- 审计两份历史 W8 回包共 50 行，全部为数值（26 非零、24 为零），每行宽 70；旧参考仅列至 `[62]`，`[63]`–`[69]` 尚未映射。更正旧报告将非零计数误称为“非空”，字段仍 `unverified / deferred`，日常未知队列保持 309。
+- 同步修正 33 条 W8 路径的章节引用并重生成字段导航，避免主字典来源章节、来源参考和未知字段视图继续保留旧的“完整 63 字段”标题。
+- 注册表文件哈希随章节索引更新而变化；确认差异只涉及 W8 section 标签后，刷新 2 条财联社暂缓记录的注册表证据哈希，避免无关目标因整文件哈希失配而重新进入碰撞。
+- 未运行采集或补采；没有跨来源碰撞或主字典语义变更。详见[第 174 轮报告](docs/field_verification/research/20261213_unknown_field_rotation_round174.md)和[逐行样本表](docs/field_verification/research/20261213_kpl_w8_big_order_net_3m_samples_round174.csv)。
+- 完整离线验收通过：语法 336 文件、mypy 305 文件、Black 317 文件；AxData、数据访问、字典同步、canonical contract、registry parity 闸门通过；pytest 为 1,985 passed、1 skipped、52 deselected、12 subtests passed（702.52 秒）。
+
 ## [17.9.44] - 2026-12-13
 
 ### 字段轮转第 173 轮：核验 KPH 板块排行原始槽与成分接口

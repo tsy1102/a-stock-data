@@ -7077,7 +7077,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "actual_float_mv",
       "meaning": "开盘啦 W8 按其自身口径统计的实际流通市值，单位元；历史样本支持其由收盘价乘以该来源纳入的实际流通股数形成。股东纳入/排除规则及股本更新时点未确认，不等同于已验证的交易所指数自由流通量口径。",
       "unit": "元",
@@ -8943,7 +8943,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "big_order_net_3m",
       "meaning": "300万以上大单净额",
       "unit": "元",
@@ -9159,7 +9159,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "board_tag",
       "meaning": "个股所属题材/概念标签列表",
       "unit": "—",
@@ -23034,7 +23034,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "inst_increase_q1",
       "meaning": "机构增仓Q1金额",
       "unit": "元",
@@ -25187,7 +25187,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "lead_count",
       "meaning": "领涨次数",
       "unit": "次",
@@ -26082,7 +26082,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "limit_pattern_text",
       "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
       "unit": "文本",
@@ -27858,7 +27858,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "max_seal_amount",
       "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
       "unit": "元",
@@ -28083,7 +28083,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "net_flow_ratio",
       "meaning": "净流占比 = 同条 W8 记录 main_net / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。",
       "unit": "%",
@@ -29832,7 +29832,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "period_change",
       "meaning": "该 Type=0 全日历史请求数据日的开盘至收盘涨跌幅，按 (收盘价÷当日开盘价－1)×100% 表示；其他区间或盘中刷新口径未确认。",
       "unit": "%",
@@ -30276,7 +30276,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "popularity_rank_chg",
       "meaning": "人气排名变化",
       "unit": "—",
@@ -30294,7 +30294,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "popularity_value",
       "meaning": "人气值",
       "unit": "—",
@@ -32324,7 +32324,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "real_turnover_rate",
       "meaning": "该请求数据日以开盘啦口径实际流通股数为分母的换手率，单位百分比；实际流通股东筛选、尾数处理和盘中算法未公开。",
       "unit": "%",
@@ -33200,7 +33200,7 @@
       "sources": [
         "开盘啦(kpl_w8)"
       ],
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "canonical": "sell_flow_ratio",
       "meaning": "卖流占比 = −同条 W8 记录 main_sell / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。",
       "unit": "%",
@@ -348804,9 +348804,9 @@
       "canonical": "actual_float_mv",
       "meaning": "开盘啦 W8 按其自身口径统计的实际流通市值，单位元；历史样本支持其由收盘价乘以该来源纳入的实际流通股数形成。股东纳入/排除规则及股本更新时点未确认，不等同于已验证的交易所指数自由流通量口径。",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-07 KPL W8 actual_float_mv 来源内实证定案"
       ],
       "status": "verified",
@@ -348938,9 +348938,9 @@
       "canonical": "amount",
       "meaning": "该请求数据日的个股成交额",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-07 KPL W8 amount 来源内实证定案"
       ],
       "status": "verified",
@@ -349059,9 +349059,9 @@
       "canonical": "amplitude",
       "meaning": "该请求数据日的日振幅=(当日最高价－最低价)÷前收盘价×100%。",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-09 KPL W8 公开收盘历史独立复验"
       ],
       "status": "verified",
@@ -349341,9 +349341,9 @@
       "canonical": "big_order_net_3m",
       "meaning": "300万以上大单净额",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）"
       ],
       "status": "unverified",
       "status_resolution": "registry_status_only_single_source",
@@ -349359,9 +349359,9 @@
       "canonical": "board_tag",
       "meaning": "个股所属题材/概念标签列表",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -349523,9 +349523,9 @@
       "canonical": "change_pct",
       "meaning": "涨跌幅",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -349687,9 +349687,9 @@
       "canonical": "circ_mv",
       "meaning": "该请求数据日的流通市值，即当日收盘价 × 当日非限售普通股数量；接口以整数元返回，尾数处理规则未确认。",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-07 KPL W8 circ_mv 来源内实证定案"
       ],
       "status": "verified",
@@ -349824,9 +349824,9 @@
       "canonical": "close_seal_amount",
       "meaning": "该历史 W8 Type=0 请求数据日的收盘封单金额，单位元；留存样本中正值与收盘仍封在涨停价相符。具体采样时点、收盘集合竞价期间的快照规则未公开。",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-10 KPL W8 封单字段历史实证"
       ],
       "status": "verified",
@@ -349961,9 +349961,9 @@
       "canonical": "code",
       "meaning": "股票代码",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -350125,9 +350125,9 @@
       "canonical": "inst_increase_q1",
       "meaning": "机构增仓Q1金额",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）"
       ],
       "status": "unverified",
       "status_resolution": "registry_status_only_single_source",
@@ -350143,9 +350143,9 @@
       "canonical": "lead_count",
       "meaning": "领涨次数",
       "unit": "次",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）"
       ],
       "status": "unverified",
       "status_resolution": "registry_status_only_single_source",
@@ -350161,9 +350161,9 @@
       "canonical": "limit_pattern_text",
       "meaning": "涨停板阶段/梯队文本标签（如“首板”“连板”）；不确认 N 日统计窗口或完整取值。",
       "unit": "文本",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-07 KPL W8 limit_pattern_text 来源内语义核验"
       ],
       "status": "verified",
@@ -350282,9 +350282,9 @@
       "canonical": "main_buy",
       "meaning": "主力买入额",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -350539,9 +350539,9 @@
       "canonical": "main_net",
       "meaning": "主力净额（主力买入额 + 主力卖出额；卖出额为负值）",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -350706,9 +350706,9 @@
       "canonical": "main_sell",
       "meaning": "主力卖出额（卖出流出以负值表示）",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -350963,9 +350963,9 @@
       "canonical": "max_seal_amount",
       "meaning": "该历史 W8 Type=0 请求数据日的个股日内最大封单金额，单位元；不同于收盘封单金额。峰值采样频率、观察窗口和服务端聚合细节未公开。",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-10 KPL W8 封单字段历史实证"
       ],
       "status": "verified",
@@ -351100,9 +351100,9 @@
       "canonical": "name",
       "meaning": "股票名称",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -351264,9 +351264,9 @@
       "canonical": "net_flow_ratio",
       "meaning": "净流占比 = 同条 W8 记录 main_net / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 资金流比例公式实证"
       ],
       "status": "verified",
@@ -351385,9 +351385,9 @@
       "canonical": "pb",
       "meaning": "请求数据日的市净率：股票市值与归属于母公司股东的权益之比，等价于股价与每股净资产之比，单位倍。留存样本出现现金分红相关的分母调整迹象，但具体算法和调整生效时点未确认。",
       "unit": "倍",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-07 KPL W8 pb 来源内实证定案"
       ],
       "status": "verified",
@@ -351528,9 +351528,9 @@
       "canonical": "pe_dynamic",
       "meaning": "动态市盈率：总市值 ÷ 全年预估净利润（实际预测可基于最新报告期利润估算全年）。",
       "unit": "倍",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -351696,9 +351696,9 @@
       "canonical": "pe_static",
       "meaning": "静态市盈率（LYR）：总市值 ÷ 上一年度净利润。",
       "unit": "倍",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -351864,9 +351864,9 @@
       "canonical": "pe_ttm",
       "meaning": "滚动市盈率（PE TTM）：最新价 ÷ 最近四个季度每股收益。",
       "unit": "倍",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -352032,9 +352032,9 @@
       "canonical": "period_change",
       "meaning": "该 Type=0 全日历史请求数据日的开盘至收盘涨跌幅，按 (收盘价÷当日开盘价－1)×100% 表示；其他区间或盘中刷新口径未确认。",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-09 KPL W8 公开收盘历史独立复验"
       ],
       "status": "verified",
@@ -352153,9 +352153,9 @@
       "canonical": "popularity_rank_chg",
       "meaning": "人气排名变化",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）"
       ],
       "status": "unverified",
       "status_resolution": "registry_status_only_single_source",
@@ -352171,9 +352171,9 @@
       "canonical": "popularity_value",
       "meaning": "人气值",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）"
       ],
       "status": "unverified",
       "status_resolution": "registry_status_only_single_source",
@@ -352189,9 +352189,9 @@
       "canonical": "price",
       "meaning": "现价",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",
@@ -352353,9 +352353,9 @@
       "canonical": "real_turnover_rate",
       "meaning": "该请求数据日以开盘啦口径实际流通股数为分母的换手率，单位百分比；实际流通股东筛选、尾数处理和盘中算法未公开。",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-09 KPL W8 公开收盘历史独立复验"
       ],
       "status": "verified",
@@ -352557,9 +352557,9 @@
       "canonical": "sell_flow_ratio",
       "meaning": "卖流占比 = −同条 W8 记录 main_sell / 同条 W8 记录 actual_float_mv × 100%；按百分数保留两位小数。此裁决确认公式关系，不确认 actual_float_mv 位置 [10] 的经济口径。",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 资金流比例公式实证"
       ],
       "status": "verified",
@@ -352678,9 +352678,9 @@
       "canonical": "speed",
       "meaning": "涨速",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）"
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）"
       ],
       "status": "unverified",
       "status_resolution": "registry_status_only_single_source",
@@ -352696,9 +352696,9 @@
       "canonical": "total_mv",
       "meaning": "该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。",
       "unit": "元",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-07 KPL W8 total_mv 来源内实证定案"
       ],
       "status": "verified",
@@ -352829,9 +352829,9 @@
       "canonical": "turnover_pct",
       "meaning": "该请求数据日以普通流通股数为分母的换手率，单位百分比；该结论不外推到盘中更新与精确舍入规则。",
       "unit": "%",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-09 KPL W8 公开收盘历史独立复验"
       ],
       "status": "verified",
@@ -353018,9 +353018,9 @@
       "canonical": "vol_ratio",
       "meaning": "该请求数据日的盘后量比，无量纲；合格样本符合当日成交量÷前五个交易日平均日成交量，未证明盘中折算。",
       "unit": "—",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-09 KPL W8 公开收盘历史独立复验"
       ],
       "status": "verified",
@@ -353203,9 +353203,9 @@
       "canonical": "w8_response_data_date",
       "meaning": "W8 响应标示的目标数据日期，与请求 Date 参数一致；不代表自然采集日。",
       "unit": "YYYY-MM-DD",
-      "section": "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+      "section": "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
       "sections": [
-        "12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现）",
+        "12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]）",
         "2026-12-06 KPL W8 来源身份与字段实证核验"
       ],
       "status": "verified",

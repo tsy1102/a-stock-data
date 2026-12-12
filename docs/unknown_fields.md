@@ -293,12 +293,12 @@ _无记录。_
 | 开盘啦(kpl) | `yesterday_limit_up_avg_pcp` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl_limit_up_detail) | `max_seal` | — | — | — | 含义栏为空/占位 | historical_meaning_withdrawn_unresolved | 20261023/20261023_collision_report.json；KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日） |
 | 开盘啦(kpl_limit_up_detail) | `turnover_real` | — | — | — | 含义栏为空/占位 | historical_meaning_withdrawn_unresolved | 20261023/20261023_collision_report.json；KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日） |
-| 开盘啦(kpl_w8) | `big_order_net_3m` | big_order_net_3m | 300万以上大单净额 | 元 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现） |
-| 开盘啦(kpl_w8) | `inst_increase_q1` | inst_increase_q1 | 机构增仓Q1金额 | 元 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现） |
-| 开盘啦(kpl_w8) | `lead_count` | lead_count | 领涨次数 | 次 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现） |
-| 开盘啦(kpl_w8) | `popularity_rank_chg` | popularity_rank_chg | 人气排名变化 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现） |
-| 开盘啦(kpl_w8) | `popularity_value` | popularity_value | 人气值 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现） |
-| 开盘啦(kpl_w8) | `speed` | speed | 涨速 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 个股详情完整 63 字段定义表（最有价值的发现） |
+| 开盘啦(kpl_w8) | `big_order_net_3m` | big_order_net_3m | 300万以上大单净额 | 元 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
+| 开盘啦(kpl_w8) | `inst_increase_q1` | inst_increase_q1 | 机构增仓Q1金额 | 元 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
+| 开盘啦(kpl_w8) | `lead_count` | lead_count | 领涨次数 | 次 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
+| 开盘啦(kpl_w8) | `popularity_rank_chg` | popularity_rank_chg | 人气排名变化 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
+| 开盘啦(kpl_w8) | `popularity_value` | popularity_value | 人气值 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
+| 开盘啦(kpl_w8) | `speed` | speed | 涨速 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
 | 开盘红 | `industry_id` | — | — | — | 含义栏为空/占位 | status_missing | AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）；KPH 本地字段释义复核（2026-12-11） |
 | 开盘红 | `market_cap` | — | — | — | 含义栏为空/占位 | status_missing | AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日） |
 | 开盘红 | `net_inflow` | — | — | — | 含义栏为空/占位 | status_missing | KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日） |

@@ -204,21 +204,29 @@
     {
       "field_id": "开盘啦(kpl_w8)::big_order_net_3m",
       "status": "deferred",
-      "reviewed_on": "2026-12-10",
-      "rationale": "两批 W8 原始样本位置 [50] 可定位且出现多只非零值；开盘啦官方大单透视说明阈值档位影响净额，但没有将 300 万档精确映射到 W8 [50]，也没有同股票、同数据日的官方带值记录。保留未验证状态；重复扫描同两批文件不会补出路径映射。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 复核官方产品文章、固定版本第三方仓库映射说法及两份历史 W8 原始回包。第三方把 [50] 标为 300 万以上大单净额并称映射来自 GetUserOptionB/Bind，但未提供原始 Bind 回包；官方文章没有映射 W8 槽位或给出可与样本逐值核对的官方值。50 行 [50] 全为数值（26 非零、24 为零），数值结构无明显矛盾，但不能据此证明语义、单位、方向或统计范围。保留 unverified；不重复扫描现有样本，等待可复核的一方槽位映射和至少两只股票同股同日同条件的官方显示值。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
-          "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+          "sha256": "52ca6186ad363dfdc091a72913b09a2e9886bd32bc8772d6dec4d3c48ad10ada"
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
           "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round174.md",
+          "sha256": "74718327090e4db663b16746972a32a863d17ec54c818307acb58eebe622a0b2"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kpl_w8_big_order_net_3m_samples_round174.csv",
+          "sha256": "bdcdfa477fe7dca84664fac253e027640ac2191073b22b9df0d05f1f15493d6e"
         }
       ],
       "reopen_when": [
-        "开盘啦第一方契约明确把 ZhiShuStockList_W8 的位置 [50] 定义为 300 万以上大单净额并说明金额单位、方向和统计范围。",
-        "至少两个股票的合格 W8 原始值能与开盘啦官方同股票、同日期、同筛选档位显示值按页面精度逐项核对。"
+        "取得可归属到对应开盘啦 App/API 版本的第一方 PaiHangBangOption/GetUserOptionB 原始 Bind 回包或官方契约，明确 ZhiShuStockList_W8 原始 [50] 的字段映射、300 万门槛、金额单位、方向和统计范围。",
+        "至少两只股票的合格 W8 原始 [50] 值，可与开盘啦官方同股票、同业务日期、同筛选条件的显示值按页面精度逐项核对。"
       ]
     },
     {
@@ -229,7 +237,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
-          "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+          "sha256": "52ca6186ad363dfdc091a72913b09a2e9886bd32bc8772d6dec4d3c48ad10ada"
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
@@ -278,7 +286,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
-          "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+          "sha256": "52ca6186ad363dfdc091a72913b09a2e9886bd32bc8772d6dec4d3c48ad10ada"
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
@@ -298,7 +306,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
-          "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+          "sha256": "52ca6186ad363dfdc091a72913b09a2e9886bd32bc8772d6dec4d3c48ad10ada"
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
@@ -6333,7 +6341,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6365,7 +6373,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6397,7 +6405,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6429,7 +6437,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6461,7 +6469,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6493,7 +6501,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6525,7 +6533,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6557,7 +6565,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6589,7 +6597,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6621,7 +6629,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6653,7 +6661,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6685,7 +6693,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
+          "sha256": "cd30d406475570fcf78c93423bd058923a8a650c68701526a29ce090c9882613"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6777,7 +6785,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "f8e87e3e17842817d27060164268690b9b56d05979ef592897b25fc1327d752b"
+          "sha256": "f454099fa167a5ab9fe79fb4f57d5e8ece3dab6a092394e171a5231718dda984"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6801,7 +6809,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "f8e87e3e17842817d27060164268690b9b56d05979ef592897b25fc1327d752b"
+          "sha256": "f454099fa167a5ab9fe79fb4f57d5e8ece3dab6a092394e171a5231718dda984"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

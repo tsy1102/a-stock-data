@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.41] - 2026-12-13
+
+### 字段轮转第 170 轮：全历史碰撞并修复 KPL 暂缓路径映射
+- 全历史复核覆盖 36 个行情交易日、1,392 个字段和 2,233,446 条样本值；无符合碰撞门槛的新候选，主字典未知字段保持 309。新浪 `[33]` 的沪深字符串与北交所数值结构不同，现有证据不足以定案。
+- 修复 `市场源(market_sources)::col_11` 的暂缓审阅未匹配运行时 `market_sources.raw_columns.col_11` 的问题，并增加精确路径回归；未采集或补采。
+- 详见[第 170 轮总结](docs/field_verification/research/20261213_unknown_field_rotation_round170.md)及[全历史碰撞报告](docs/field_verification/collision_research_20261213/exploratory/20261213/round170_final/20261213_collision_report.md)。
+
 ## [17.9.40] - 2026-12-12
 
 ### 字段轮转第 169 轮：复核 KPH HisDaBanList 五字段并修复碰撞资格边界

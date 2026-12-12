@@ -6,15 +6,63 @@ import hashlib
 import json
 import re
 from datetime import date
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from scripts import field_registry_api as FRA
 from scripts import source_lineage_api as SLA
 
 SCHEMA_VERSION = 1
 VERIFY_DIR = Path(__file__).resolve().parents[1] / "docs" / "field_verification"
 STATE_PATH = VERIFY_DIR / "collision_target_reviews.json"
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
+_ZHB_RUNTIME_PATH_PREFIXES = {
+    "ZHB-tdxstat": "stat",
+    "ZHB-tdxstat2": "stat2",
+    "ZHB-tipinfo": "tipinfo",
+}
+
+
+@lru_cache(maxsize=1)
+def _market_sources_capture_aliases() -> dict[tuple[str, str], tuple[str, ...]]:
+    """Project exact KPL capture-evidence paths into market_sources runtime IDs.
+
+    The registry uses ``市场源(market_sources)::col_N`` for these legacy raw
+    slots, while collision snapshots retain them under
+    ``market_sources.raw_columns.col_N``. Keep this mapping evidence-bound to
+    the specific KPL endpoint recorded by each registry identity.
+    """
+    try:
+        registry = FRA.load_registry()
+        records = FRA.source_field_records(registry)
+    except (OSError, ValueError, TypeError):
+        return {}
+
+    aliases: dict[tuple[str, str], list[str]] = {}
+    prefix = "kpl_plate_strength.[*]."
+    for record in records:
+        source = record.get("source")
+        code = record.get("code")
+        if source != "市场源(market_sources)" or not isinstance(code, str):
+            continue
+        evidence = record.get("capture_evidence")
+        if not isinstance(evidence, list):
+            continue
+        for item in evidence:
+            if not isinstance(item, dict):
+                continue
+            path = item.get("path")
+            if not isinstance(path, str) or not path.startswith(prefix):
+                continue
+            runtime_path = path[len(prefix) :]
+            if runtime_path.rsplit(".", 1)[-1] != code:
+                continue
+            normalized = SLA.normalize_runtime_field_code("market_sources", runtime_path)
+            aliases.setdefault((source, code), [])
+            if normalized not in aliases[(source, code)]:
+                aliases[(source, code)].append(normalized)
+    return {identity: tuple(paths) for identity, paths in aliases.items()}
 
 
 def _valid_review(review: Any) -> tuple[bool, str | None]:
@@ -167,11 +215,25 @@ def filter_targets(
         )
         if not aliases:
             return {(source, code)}
-        return {
-            (alias, SLA.normalize_runtime_field_code(alias, code))
-            for alias in aliases
-            if alias in runtime_sources
-        }
+        identities = set()
+        for alias in aliases:
+            if alias not in runtime_sources:
+                continue
+            normalized_code = SLA.normalize_runtime_field_code(alias, code)
+            zhb_branch = _ZHB_RUNTIME_PATH_PREFIXES.get(source) if alias == "zhb" else None
+            if (
+                zhb_branch
+                and normalized_code != zhb_branch
+                and not normalized_code.startswith(f"{zhb_branch}.")
+            ):
+                normalized_code = f"{zhb_branch}.{normalized_code}"
+            identities.add((alias, normalized_code))
+            if alias == "market_sources":
+                identities.update(
+                    (alias, runtime_code)
+                    for runtime_code in _market_sources_capture_aliases().get((source, code), ())
+                )
+        return identities
 
     normalized_reviews = [(identity_keys(field_id), review) for field_id, review in reviews.items()]
     active: list[str] = []

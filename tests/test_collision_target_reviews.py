@@ -168,6 +168,33 @@ def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields()
     }
 
 
+def test_repository_zhb_tipinfo_deferrals_match_runtime_branch_paths():
+    loaded, warnings, usable = target_reviews.load_reviews()
+    targets = ["zhb.tipinfo.[17]", "zhb.tipinfo.[18]"]
+
+    active, deferred = target_reviews.filter_targets(targets, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {row["field_id"] for row in deferred} == {
+        "ZHB-tipinfo::[17]",
+        "ZHB-tipinfo::[18]",
+    }
+
+
+def test_repository_market_sources_kpl_col11_deferral_matches_raw_runtime_path():
+    loaded, warnings, usable = target_reviews.load_reviews()
+    targets = ["market_sources.raw_columns.col_11", "market_sources.raw_columns.col_12"]
+
+    active, deferred = target_reviews.filter_targets(targets, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert active == ["market_sources.raw_columns.col_12"]
+    assert [row["field_id"] for row in deferred] == ["市场源(market_sources)::col_11"]
+
+
 def test_repository_w8_reviews_match_exact_registry_identities():
     loaded, warnings, usable = target_reviews.load_reviews()
     fields = [

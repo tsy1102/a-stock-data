@@ -4648,6 +4648,8 @@ return result
 | avg_change | 待破解|
 | stock_count | ~~成分股数量~~（候选释义已撤回，字段含义仍未定；见[第73轮复核](field_verification/research/20261207_unknown_field_rotation_round73.md)） |
 
+> **2026-12-13 原始槽位复核：**KPH `sector_ranking_kph` 五个请求日共 250 行未包装响应中，`[2]==[17]`、`[6]==[7]+[8]`、`[3]==[18]` 均逐行成立；`[2]/[17]` 有负值，不能把适配器 `stock_count` 标签当作成分股数。KPH 成分接口两组返回行的成交额合计与排行 `[5]` 接近，但列表没有数据日回显或服务端总数，`avg_change` 也不等于两组返回成员涨幅的简单平均。第三方适配器名称不是官方契约；以上均为路径线索，不改变字段状态。详见[第173轮证据](field_verification/research/20261213_unknown_field_rotation_round173.md)。
+
 ---
 
 #### 12.10.8 实测结论（2026-08-05，levistock 0.1.7）✅

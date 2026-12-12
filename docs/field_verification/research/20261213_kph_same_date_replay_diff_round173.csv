@@ -1,0 +1,10 @@
+﻿requested_date,response_date_echoed,field,raw_slot,exactly_equal_rows,rows_compared,changed_rows
+2026-12-02,false,amount,2,50,50,0
+2026-12-02,false,change_pct,3,50,50,0
+2026-12-02,false,net_inflow,5,50,50,0
+2026-12-02,false,net_inflow_5d,6,7,50,43
+2026-12-02,false,buy_amount,7,5,50,45
+2026-12-02,false,sell_amount,8,5,50,45
+2026-12-02,false,avg_change,11,3,50,47
+2026-12-02,false,stock_count,17,50,50,0
+2026-12-02,false,change_pct2,18,50,50,0

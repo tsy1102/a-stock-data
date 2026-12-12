@@ -4,8 +4,8 @@
     {
       "field_id": "kph.avg_change",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "Levistock 将该输出解释为平均涨幅，但五批排行记录未附 KPH 同日成分股清单与个股涨幅，无法区分算术平均、市值加权或其他板块指标；第三方适配器说明不是 KPH 官方字段契约。保持 unverified，停止只依据名称重复猜测。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 KPH 历史成分接口对请求日 2026-12-02 的两板块返回 992/757 行；排行槽 [11] 分别为 2.32/0.47，返回成分涨幅槽 [6] 简单平均为 3.0331/0.6880。数组没有实际数据日回显，接口未提供全量总数，第三方映射也不是官方定义，无法确认完整成分集或加权公式。保持 unverified，停止只凭 avg_change 名称猜测。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
@@ -14,18 +14,26 @@
         {
           "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
           "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round173.md",
+          "sha256": "06d009c05775e7cb09fde7aa6aaa643931353a423946f736d23b77a9ec0cb763"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_member_route_checks_round173.csv",
+          "sha256": "97d81c50052c9d1d47fa35bb542bf72daa8300f8e9db4349e3443639ac0dea45"
         }
       ],
       "reopen_when": [
-        "KPH 官方定义给出 avg_change 的完整计算口径。",
-        "取得同日 KPH 板块成员及逐股涨幅后，可检验候选均值/加权公式并保留可证伪样本。"
+        "开盘红官方契约精确定义排行原始槽 [11] 的统计口径。",
+        "取得实际数据日可核验、完整的多板块成分响应，并能复算与排行槽 [11] 一致的唯一公式；不得仅凭单板块或非完整列表推断。"
       ]
     },
     {
       "field_id": "kph.buy_amount",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "五批共 250 行中 buy_amount + sell_amount 与 net_inflow_5d 逐行相等，但 Levistock 文档和数组映射来自同一包装实现，无法独立确定买卖方向、统计窗口、单位或是否属于五日累计。保持 unverified，等待来源精确契约或可复算的未包装 KPH 数据。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 五个请求日共 250 行未包装 KPH 数组中，槽 [6] 与 [7]+[8] 逐行相等；这没有独立定义 [7] 的买入方向、统计周期或单位。两组板块成员合计只对排行槽 [5] 显示近似关系，未核实到槽 [7]。日期是请求参数，不是已回显的来源实际日期。保持 unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
@@ -34,18 +42,30 @@
         {
           "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
           "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round173.md",
+          "sha256": "06d009c05775e7cb09fde7aa6aaa643931353a423946f736d23b77a9ec0cb763"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_sector_ranking_raw_slots_round173.csv",
+          "sha256": "93411345012b3cf116aab234442511e356711f405f75ad553f8745107ca024ad"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_same_date_replay_diff_round173.csv",
+          "sha256": "d15bb1d08acd05b737e8a37d93b09e4899ea896dec979d10ffac1d4fb0cac45b"
         }
       ],
       "reopen_when": [
-        "KPH 官方字段定义覆盖板块排行的精确买入列，并说明方向、窗口和单位。",
-        "取得带实际数据日的 KPH 原始响应和连续交易日资金列，可独立复算买入额及净流入关系。"
+        "开盘红官方资料精确定义该排行接口槽 [7] 的方向、窗口和单位。",
+        "获得来源实际日期可核验、完整的同板块 KPH 成分响应，能独立复算排行槽 [7] 的买入字段。"
       ]
     },
     {
       "field_id": "kph.net_inflow",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "五批共 250 行中 buy_amount + sell_amount 与 net_inflow 0/250 相等，而其与 net_inflow_5d 250/250 相等；单一离散探针不能区分字段是否错位、不同统计窗口或包装映射错误。保持 unverified，不用字段名定案。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 同提供方历史成分查询中，华为概念和化工返回成员槽 [7] 合计与排行槽 [5] 分别相差 135/127 元；这与 Levistock 对排行槽 [5] 的 net_inflow 命名冲突，提供了其更像成交额聚合的线索。响应未回显实际日期，成员完整性也未证实；本项目对应歧义裸路径已退役，不用此结果复活或迁移到其他接口。保持 deferred。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
@@ -54,18 +74,26 @@
         {
           "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
           "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round173.md",
+          "sha256": "06d009c05775e7cb09fde7aa6aaa643931353a423946f736d23b77a9ec0cb763"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_member_route_checks_round173.csv",
+          "sha256": "97d81c50052c9d1d47fa35bb542bf72daa8300f8e9db4349e3443639ac0dea45"
         }
       ],
       "reopen_when": [
-        "KPH 官方字段定义精确说明 net_inflow 的统计窗口、方向和单位。",
-        "取得含连续来源日期的 KPH 未包装响应，能区分当日与多日净流入候选并复算数值。"
+        "开盘红官方资料精确映射板块排行完整响应槽 [5] 并说明方向、统计窗口与单位。",
+        "精确接口路径重新登记后，取得实际数据日可核验且覆盖完整的同源排行及成分响应，能独立复算槽 [5]。"
       ]
     },
     {
       "field_id": "kph.net_inflow_5d",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "五批共 250 行中 net_inflow_5d 与 buy_amount + sell_amount 逐行相等，但买卖额字段的时间窗口未被独立确认；请求日期也不是响应内实际数据日。现有材料不能证明五日累计口径，保持 unverified 并停止重复同样的静态恒等检查。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 五个请求日共 250 行未包装 KPH 数组中，槽 [6]=[7]+[8] 逐行成立；但 [7]/[8] 的语义、单位和期间未由官方契约确认，不能将该恒等式解释为五日净流入。12-02 历史接口重放与归档在此字段仅 7/50 精确相同，故不得混入正式日期碰撞。保持 unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
@@ -74,11 +102,23 @@
         {
           "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
           "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round173.md",
+          "sha256": "06d009c05775e7cb09fde7aa6aaa643931353a423946f736d23b77a9ec0cb763"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_sector_ranking_raw_slots_round173.csv",
+          "sha256": "93411345012b3cf116aab234442511e356711f405f75ad553f8745107ca024ad"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_same_date_replay_diff_round173.csv",
+          "sha256": "d15bb1d08acd05b737e8a37d93b09e4899ea896dec979d10ffac1d4fb0cac45b"
         }
       ],
       "reopen_when": [
-        "KPH 官方契约将精确路径定义为五个已锚定交易日的累计净流入，并说明金额单位。",
-        "取得至少五个连续、来源日期已确认的同板块 KPH 资金数据，能从逐日原始值独立复算该字段。"
+        "开盘红官方契约将此完整排行路径定义为五个已锚定交易日的累计净额并给出单位。",
+        "获得响应可回显实际数据日的连续五个交易日原始数组，且能从同源日值独立复算槽 [6]。"
       ]
     },
     {
@@ -100,8 +140,8 @@
     {
       "field_id": "kph.sell_amount",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "五批共 250 行中 buy_amount + sell_amount 与 net_inflow_5d 逐行相等，但 Levistock 文档和数组映射来自同一包装实现，无法独立确定卖出方向、统计窗口、单位或是否属于五日累计。保持 unverified，等待来源精确契约或可复算的未包装 KPH 数据。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 五个请求日共 250 行未包装 KPH 数组中，槽 [6]=[7]+[8] 逐行成立；这没有独立定义 [8] 的卖出方向、统计周期或单位。历史成员合计没有证实排行槽 [8] 的对应关系。日期为请求参数，响应行不含可核验来源日。保持 unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
@@ -110,18 +150,30 @@
         {
           "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
           "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round173.md",
+          "sha256": "06d009c05775e7cb09fde7aa6aaa643931353a423946f736d23b77a9ec0cb763"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_sector_ranking_raw_slots_round173.csv",
+          "sha256": "93411345012b3cf116aab234442511e356711f405f75ad553f8745107ca024ad"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_same_date_replay_diff_round173.csv",
+          "sha256": "d15bb1d08acd05b737e8a37d93b09e4899ea896dec979d10ffac1d4fb0cac45b"
         }
       ],
       "reopen_when": [
-        "KPH 官方字段定义覆盖板块排行的精确卖出列，并说明方向、窗口和单位。",
-        "取得带实际数据日的 KPH 原始响应和连续交易日资金列，可独立复算卖出额及净流入关系。"
+        "开盘红官方资料精确定义该排行接口槽 [8] 的方向、窗口和单位。",
+        "取得来源实际日期可核验、完整的同板块 KPH 成分响应，能独立复算排行槽 [8] 的卖出字段。"
       ]
     },
     {
       "field_id": "kph.stock_count",
       "status": "deferred",
-      "reviewed_on": "2026-12-07",
-      "rationale": "五批 KPH sector_ranking_kph 参考探针共 250 行，stock_count 与适配器 amount 250/250 相同且有 120 个负值，已足以撤回成分股数量猜测；样本仅是 Levistock 重命名后的输出，没有 KPH 官方列契约或未包装原始行，不能据此补写其他语义。保留 unverified，暂停重复碰撞。",
+      "reviewed_on": "2026-12-13",
+      "rationale": "2026-12-13 对五个请求日共 250 行未包装 KPH 数组直接核验，原始槽 [2]==[17] 为 250/250，且有 9 行为负；12-02 两板块成分接口返回 992/757 行，而排行槽 [17] 为 19108/832。成分接口未回显来源日期或官方总数，故已撤回“成分股数量”候选，但槽 [17] 的真实语义仍未知。保持 unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261207_unknown_field_rotation_round77.md",
@@ -130,11 +182,23 @@
         {
           "path": "docs/field_verification/research/20261207_kph_sector_rank_relations.csv",
           "sha256": "5a3fde385a12f767ee373c65e49cb2d500cd6892288eed64e5993a8a0011a3e9"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round173.md",
+          "sha256": "06d009c05775e7cb09fde7aa6aaa643931353a423946f736d23b77a9ec0cb763"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_sector_ranking_raw_slots_round173.csv",
+          "sha256": "93411345012b3cf116aab234442511e356711f405f75ad553f8745107ca024ad"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_kph_member_route_checks_round173.csv",
+          "sha256": "97d81c50052c9d1d47fa35bb542bf72daa8300f8e9db4349e3443639ac0dea45"
         }
       ],
       "reopen_when": [
-        "KPH 官方契约将精确板块排行列定义为成分股数，或能取得 KPH 同日板块成员全集并独立复算该列。",
-        "取得带 KPH 实际数据日及完整未包装数组行的原始响应，能唯一定位该输出列及其语义。"
+        "开盘红官方契约精确定义排行原始槽 [17] 并解释其与重复槽 [2] 的关系。",
+        "取得实际数据日可核验且服务端确认完整的同一 KPH 板块成员全集，能独立解释槽 [17]；不得仅凭适配器名称或第一页行数定案。"
       ]
     },
     {
@@ -6269,7 +6333,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6301,7 +6365,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6333,7 +6397,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6365,7 +6429,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6397,7 +6461,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6429,7 +6493,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6461,7 +6525,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6493,7 +6557,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6525,7 +6589,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6557,7 +6621,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6589,7 +6653,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",
@@ -6621,7 +6685,7 @@
         },
         {
           "path": "docs/field_source_reference.md",
-          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+          "sha256": "5aa5735164357750d12a16d1a135d2f58904ba2203c4775b490c113e2ae25e5d"
         },
         {
           "path": "scripts/capture_catalog.py",

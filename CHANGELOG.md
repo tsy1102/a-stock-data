@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.40] - 2026-12-12
+
+### 字段轮转第 169 轮：复核 KPH HisDaBanList 五字段并修复碰撞资格边界
+- KPH 五字段在 11 个合格收盘数据日、1,014 个唯一股票日上均无可区分的语义候选；保持 `unverified`，按证据条件暂缓重复碰撞，未知字段仍为 309。未进行盘中补采或跨提供方碰撞。
+- 修复退役路径别名对当前身份/覆盖的误抑制、KPH 不完整分页快照进入覆盖统计、目标与候选来源谱系诊断混淆三处问题。补充回归并将覆盖算法版本升级到 3。
+- 记录见[第 169 轮总结](docs/field_verification/research/20261212_unknown_field_rotation_round169.md)及[碰撞报告](docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md)。
+
 ## [17.9.39] - 2026-12-12
 
 ### 字段轮转第 168 轮：补采并复核最新 ZHB tipinfo 空列

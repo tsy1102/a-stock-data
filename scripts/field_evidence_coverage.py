@@ -23,7 +23,7 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DEFAULT_DATA_DIR = os.path.join(REPO_ROOT, "docs", "field_verification")
 LOCAL_STATE_DIR = os.path.join(REPO_ROOT, ".tmp", "field_evidence_coverage")
 TRADING_WINDOW_DAYS = 7
-COVERAGE_ALGORITHM_VERSION = 1
+COVERAGE_ALGORITHM_VERSION = 3
 ZHB_BRANCH_SOURCES = {
     "stat": "ZHB-tdxstat",
     "stat2": "ZHB-tdxstat2",
@@ -76,6 +76,10 @@ def _identity_index(
     owners: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
     records: dict[tuple[str, str], dict[str, Any]] = {}
     for record in source_fields:
+        if record.get("status_resolution") == "retired_legacy_path":
+            # A historical endpoint identity must not make a current runtime
+            # path ambiguous merely because both share the same short leaf.
+            continue
         identity = (record["source"], record["code"])
         records[identity] = record
         for alias in sla.runtime_aliases_for_source(record["source"], lineage):
@@ -240,12 +244,18 @@ def build_field_coverage(
     out_of_window_market_dates = 0
     scheme_mismatches = 0
     snapshots_seen = 0
+    kph_incomplete_pagination_snapshots = 0
     trading_window_set = set(trading_window_dates)
     for snapshot in snapshots:
         document = snapshot.document
         if not isinstance(document, dict):
             continue
         snapshots_seen += 1
+        if snapshot.source == "kph":
+            pagination = document.get("pagination")
+            if not isinstance(pagination, dict) or pagination.get("complete") is not True:
+                kph_incomplete_pagination_snapshots += 1
+                continue
         include_context = bool(snapshot.meta.get("include_context")) or snapshot.source == "ftshare"
         if snapshot.source in collide.CONTEXT_ONLY_SOURCES and not include_context:
             continue
@@ -468,12 +478,16 @@ def build_field_coverage(
         "status": "ok",
         "input_fingerprint": coverage_input_fingerprint(),
         "report_date": report_date.isoformat(),
-        "date_policy": "same as collision_dates; source_as_of or record event date required for qualified coverage",
+        "date_policy": (
+            "same as collision_dates; KPH requires pagination.complete=true; "
+            "source_as_of or record event date required for qualified coverage"
+        ),
         "trading_window_days": TRADING_WINDOW_DAYS,
         "trading_window_dates": [day.isoformat() for day in trading_window_dates],
         "event_window_start": event_start.isoformat() if event_start else None,
         "event_window_end": event_end.isoformat() if event_end else None,
         "snapshots_seen": snapshots_seen,
+        "kph_incomplete_pagination_snapshots_excluded": kph_incomplete_pagination_snapshots,
         "pending_source_fields": len(field_rows),
         "mapped_targets": target_counts.get("mapped", 0)
         + target_counts.get("mapped_by_explicit_branch", 0),
@@ -505,6 +519,11 @@ def build_field_coverage(
         "scheme_mismatches": scheme_mismatches,
     }
     diagnostics = list(selection_warnings or [])
+    if kph_incomplete_pagination_snapshots:
+        diagnostics.append(
+            f"{kph_incomplete_pagination_snapshots} 份 KPH 快照因缺少 pagination.complete=true，"
+            "已从字段覆盖和有效来源日统计中排除"
+        )
     if unverified_market_date_basis_records:
         diagnostics.append(
             f"{unverified_market_date_basis_records} 条 SZ ETF 记录有可解析日期值，但缺少已验证的数据日期依据"

@@ -2731,101 +2731,141 @@
     {
       "field_id": "开盘红::market_cap",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "The former definition relied on numerical comparison to distinct-provider KPL. Keep the KPH path unknown until KPH-specific definitions or discriminating source-local evidence appear.",
+      "reviewed_on": "2026-12-12",
+      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。两种客户端对同一端点和索引的映射只是二手实现，官方页面未给出精确索引定义；样本中的市值、成交额与换手率关系不足以确认流通市值口径。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
-          "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
+          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
         },
         {
-          "path": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-          "sha256": "c310b9e04f42ac8bcc9b6a1930d8aefdbcecaa03473332b5711286343614a927"
+          "path": "docs/field_verification/20261211/raw_kph.json",
+          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
+        },
+        {
+          "path": "docs/field_verification/20261211/meta.json",
+          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
+        },
+        {
+          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
+          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
         }
       ],
       "reopen_when": [
-        "KPH first-party material maps this exact path and defines its meaning and unit.",
-        "Qualified KPH samples distinguish the candidate without relying on KPL equality."
+        "KPH第一方资料精确映射该接口索引并定义市值范围和单位。",
+        "获得可绑定到同股同日KPH官方页面值的样本，能区分流通市值与其他市值口径。"
       ]
     },
     {
       "field_id": "开盘红::net_inflow",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "The former definition relied on numerical comparison to distinct-provider KPL. Keep the KPH path unknown until KPH-specific definitions or discriminating source-local evidence appear.",
+      "reviewed_on": "2026-12-12",
+      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。开盘红官方产品文章只提供产品层资金指标说明，客户端映射不是精确字段契约；净流入与成交额的尺度关系不足以证明计算算法。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
-          "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
+          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
         },
         {
-          "path": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-          "sha256": "c310b9e04f42ac8bcc9b6a1930d8aefdbcecaa03473332b5711286343614a927"
+          "path": "docs/field_verification/20261211/raw_kph.json",
+          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
+        },
+        {
+          "path": "docs/field_verification/20261211/meta.json",
+          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
+        },
+        {
+          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
+          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
         }
       ],
       "reopen_when": [
-        "KPH first-party material maps this exact path and defines its meaning and unit.",
-        "Qualified KPH samples distinguish the candidate without relying on KPL equality."
+        "KPH第一方资料精确解释该索引的计算对象、资金方向、统计窗口及单位。",
+        "官方KPH页面同股同日净流入数值可与raw逐条绑定，或出现能区分算法候选的新证据。"
       ]
     },
     {
       "field_id": "开盘红::seal_amount",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "The former definition relied on numerical comparison to distinct-provider KPL. Keep the KPH path unknown until KPH-specific definitions or discriminating source-local evidence appear.",
+      "reviewed_on": "2026-12-12",
+      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。客户端称该索引为封单量但未给出明确数量单位；同记录的封单金额/封单量比值缺少可确认的KPH价格锚，不能定单位或语义。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
-          "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
+          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
         },
         {
-          "path": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-          "sha256": "c310b9e04f42ac8bcc9b6a1930d8aefdbcecaa03473332b5711286343614a927"
+          "path": "docs/field_verification/20261211/raw_kph.json",
+          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
+        },
+        {
+          "path": "docs/field_verification/20261211/meta.json",
+          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
+        },
+        {
+          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
+          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
         }
       ],
       "reopen_when": [
-        "KPH first-party material maps this exact path and defines its meaning and unit.",
-        "Qualified KPH samples distinguish the candidate without relying on KPL equality."
+        "KPH第一方资料精确定义该索引并明确股数、手数、金额或其他原始单位。",
+        "同股同日KPH官方价格或封单数量能与raw值绑定，足以区分数量单位。"
       ]
     },
     {
       "field_id": "开盘红::seal_money",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "The former definition relied on numerical comparison to distinct-provider KPL. Keep the KPH path unknown until KPH-specific definitions or discriminating source-local evidence appear.",
+      "reviewed_on": "2026-12-12",
+      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。客户端文档标注金额元与官方产品层封单指标描述相容，但没有证据把该接口索引与官方指标精确绑定；字段本身也未与同源金额锚形成可定案配对。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
-          "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
+          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
         },
         {
-          "path": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-          "sha256": "c310b9e04f42ac8bcc9b6a1930d8aefdbcecaa03473332b5711286343614a927"
+          "path": "docs/field_verification/20261211/raw_kph.json",
+          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
+        },
+        {
+          "path": "docs/field_verification/20261211/meta.json",
+          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
+        },
+        {
+          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
+          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
         }
       ],
       "reopen_when": [
-        "KPH first-party material maps this exact path and defines its meaning and unit.",
-        "Qualified KPH samples distinguish the candidate without relying on KPL equality."
+        "KPH第一方资料精确映射该索引并定义金额范围和单位。",
+        "获得可绑定到同股同日KPH官方页面封单金额的样本，足以区分字段所指金额。"
       ]
     },
     {
       "field_id": "开盘红::turnover_rate",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "The former definition relied on numerical comparison to distinct-provider KPL. Keep the KPH path unknown until KPH-specific definitions or discriminating source-local evidence appear.",
+      "reviewed_on": "2026-12-12",
+      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。客户端称该索引为百分比换手率，但市值与成交额、换手率的观察关系仍有最多约14%残差，且缺少同日官方KPH值校准。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
-          "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
+          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
         },
         {
-          "path": "docs/field_verification/adjudications/20261105_axdata_field_reverse.md",
-          "sha256": "c310b9e04f42ac8bcc9b6a1930d8aefdbcecaa03473332b5711286343614a927"
+          "path": "docs/field_verification/20261211/raw_kph.json",
+          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
+        },
+        {
+          "path": "docs/field_verification/20261211/meta.json",
+          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
+        },
+        {
+          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
+          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
         }
       ],
       "reopen_when": [
-        "KPH first-party material maps this exact path and defines its meaning and unit.",
-        "Qualified KPH samples distinguish the candidate without relying on KPL equality."
+        "KPH第一方资料精确定义该索引的换手率口径、分母和百分比单位。",
+        "出现同股同日KPH官方换手率与raw值的可绑定样本，或其他能识别计算分母的新证据。"
       ]
     },
     {

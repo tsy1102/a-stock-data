@@ -114,7 +114,11 @@ def test_same_runtime_code_owned_by_two_identities_is_not_counted():
     lineage = _lineage(("source-a", "kph"), ("source-b", "kph"))
     snapshot = _snapshot(
         "kph",
-        {"scheme": "kph.history", "stocks": {"600000": {"seal_amount": 12.0}}},
+        {
+            "scheme": "kph.history",
+            "pagination": {"complete": True},
+            "stocks": {"600000": {"seal_amount": 12.0}},
+        },
     )
 
     result = coverage.build_field_coverage(
@@ -224,6 +228,92 @@ def test_source_as_of_date_and_closed_phase_count_as_qualified_coverage():
 
     assert result["fields"][0]["source_as_of_days"] == ["T:20261014"]
     assert result["fields"][0]["source_as_of_sample_counts"] == {"T:20261014": 1}
+
+
+def test_kph_coverage_requires_complete_pagination_like_collision():
+    registry = {
+        "source_fields": [
+            {
+                "source": "开盘红",
+                "code": "market_cap",
+                "canonical": "",
+                "meaning": "",
+                "status": "unverified",
+            }
+        ]
+    }
+    lineage = _lineage(("开盘红", "kph"))
+    complete = _snapshot(
+        "kph",
+        {
+            "scheme": "kph.history",
+            "pagination": {"complete": True},
+            "stocks": {"600000": {"market_cap": 100.0}},
+        },
+    )
+    incomplete = _snapshot(
+        "kph",
+        {
+            "scheme": "kph.history",
+            "pagination": {"complete": False},
+            "stocks": {"600000": {"market_cap": 90.0}},
+        },
+    )
+    incomplete.sample_date = dt.date(2026, 10, 15)
+    incomplete.capture_date = dt.date(2026, 10, 15)
+
+    result = coverage.build_field_coverage(
+        [complete, incomplete],
+        registry,
+        lineage,
+        dt.date(2026, 10, 15),
+        trading_window_dates=[dt.date(2026, 10, 14), dt.date(2026, 10, 15)],
+    )
+
+    row = result["fields"][0]
+    assert row["candidate_days"] == ["T:20261014"]
+    assert row["source_as_of_days"] == ["T:20261014"]
+    assert result["summary"]["kph_incomplete_pagination_snapshots_excluded"] == 1
+    assert any("pagination.complete=true" in item for item in result["diagnostics"])
+
+
+def test_retired_legacy_identity_does_not_make_current_kph_path_ambiguous():
+    registry = {
+        "source_fields": [
+            {
+                "source": "开盘红",
+                "code": "net_inflow",
+                "status": "unverified",
+            },
+            {
+                "source": "开盘红(Levistock适配)",
+                "code": "net_inflow",
+                "status": "disproved",
+                "status_resolution": "retired_legacy_path",
+            },
+        ]
+    }
+    lineage = _lineage(("开盘红", "kph"), ("开盘红(Levistock适配)", "kph"))
+    snapshot = _snapshot(
+        "kph",
+        {
+            "scheme": "kph.history",
+            "pagination": {"complete": True},
+            "stocks": {"600000": {"net_inflow": 1200.0}},
+        },
+    )
+
+    result = coverage.build_field_coverage(
+        [snapshot],
+        registry,
+        lineage,
+        dt.date(2026, 10, 14),
+        trading_window_dates=[dt.date(2026, 10, 14)],
+    )
+
+    assert result["summary"]["ambiguous_targets"] == 0
+    assert result["fields"][0]["identity_status"] == "mapped"
+    assert result["fields"][0]["source_as_of_days"] == ["T:20261014"]
 
 
 def test_verified_row_timestamp_qualifies_only_matching_record_dates():

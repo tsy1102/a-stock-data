@@ -402,6 +402,7 @@ def append_candidate_triage_report(
         "multiple_method_candidates_need_discrimination": "存在多个候选，需区分",
         "single_method_candidate_needs_external_check": "单候选，需外部证据",
         "source_lineage_gap": "来源血缘缺口",
+        "unconfirmed_candidate_lineage_skips": "未确认血缘的候选已跳过",
         "field_coverage_identity_unmapped": "覆盖字段未映射到运行路径",
         "insufficient_independent_securities": "独立证券样本不足",
         "joint_sample_coverage_gap": "共同样本不足",

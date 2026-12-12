@@ -346,7 +346,17 @@ def build_candidate_triage(
             status = "no_current_method_signal"
             priority = 7
         elif pair_counts.get("unknown_lineage_skips", 0):
-            status = "source_lineage_gap"
+            coverage_sources = target_coverage.get("sources", [])
+            target_lineage_confirmed = any(
+                source.get("independence_status") == "confirmed"
+                and source.get("independence_family")
+                for source in coverage_sources
+            )
+            status = (
+                "unconfirmed_candidate_lineage_skips"
+                if target_lineage_confirmed
+                else "source_lineage_gap"
+            )
             priority = 8
         else:
             status = "source_local_semantics_required"

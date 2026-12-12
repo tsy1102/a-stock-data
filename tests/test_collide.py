@@ -1651,6 +1651,74 @@ def test_disproved_zhb_full_view_stays_out_of_cracking_targets(monkeypatch, tmp_
     assert left_ids == []
 
 
+def test_retired_legacy_path_does_not_suppress_current_route_alias(monkeypatch, tmp_path):
+    registry_path = tmp_path / "registry.json"
+    registry_path.write_text(
+        json.dumps(
+            {
+                "source_fields": [
+                    {
+                        "source": "开盘红",
+                        "code": "net_inflow",
+                        "status": "unverified",
+                    },
+                    {
+                        "source": "开盘红(Levistock适配)",
+                        "code": "net_inflow",
+                        "status": "disproved",
+                        "status_resolution": "retired_legacy_path",
+                    },
+                ],
+                "mappings": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    lineage = {
+        "sources": {
+            "开盘红": {
+                "runtime_aliases": ["kph"],
+                "anchor_eligible": True,
+                "independence_status": "confirmed",
+                "independence_family": "kph",
+            },
+            "开盘红(Levistock适配)": {
+                "runtime_aliases": ["kph"],
+                "anchor_eligible": True,
+                "independence_status": "confirmed",
+                "independence_family": "kph",
+            },
+        },
+        "runtime_sources": {"kph": {"independence_status": "confirmed"}},
+        "source_aliases": {},
+    }
+    monkeypatch.setattr(collide, "REG_PATH", str(registry_path))
+    monkeypatch.setattr(collide.SLA, "load_source_lineage", lambda registry=None: lineage)
+
+    context = collide.load_registry_context()
+    assert ("kph", "net_inflow") in context["unverified_targets"]
+    assert ("kph", "net_inflow") not in context["disproved"]
+    assert context["retired_legacy_path_count"] == 1
+
+    left_ids, _ = collide.select_collision_fields(
+        {
+            "kph.net_inflow": {
+                "is_identifier": False,
+                "is_constant": False,
+                "is_low_information": False,
+                "type": "num",
+            }
+        },
+        context["verified"] | context["verified_target_exclusions"],
+        context["disproved"],
+        context["anchors"],
+        contract_anchors=context["contract_anchors"],
+        target_identities=context["unverified_targets"],
+    )
+
+    assert left_ids == ["kph.net_inflow"]
+
+
 def test_verified_zhb_full_view_adjudication_resolves_duplicate_leaf_owner(monkeypatch, tmp_path):
     registry_path = tmp_path / "registry.json"
     registry_path.write_text(
@@ -2389,6 +2457,62 @@ def test_candidate_triage_routes_unpaired_fields_to_source_local_semantics():
     )
 
     assert triage["targets"][0]["status"] == "source_local_semantics_required"
+
+
+def test_candidate_lineage_skips_do_not_mislabel_confirmed_target_source():
+    triage = collide.build_candidate_triage(
+        ["kph.market_cap"],
+        {},
+        {"kph.market_cap": {"unknown_lineage_skips": 5}},
+        {},
+        {
+            "records": {
+                "开盘红::market_cap": {
+                    "source": "开盘红",
+                    "code": "market_cap",
+                    "runtime_aliases": {"kph"},
+                    "source_as_of_days": {"T:20261211"},
+                    "candidate_days": {"T:20261211"},
+                    "independence_family": "kph",
+                    "independence_status": "confirmed",
+                }
+            },
+            "summary": {"coverage_detail_files": 1},
+        },
+        {},
+        {},
+    )
+
+    target = triage["targets"][0]
+    assert target["status"] == "unconfirmed_candidate_lineage_skips"
+    assert target["coverage"]["sources"][0]["independence_status"] == "confirmed"
+
+
+def test_unconfirmed_target_lineage_remains_a_source_lineage_gap():
+    triage = collide.build_candidate_triage(
+        ["unknown.market_cap"],
+        {},
+        {"unknown.market_cap": {"unknown_lineage_skips": 5}},
+        {},
+        {
+            "records": {
+                "unknown::market_cap": {
+                    "source": "unknown",
+                    "code": "market_cap",
+                    "runtime_aliases": {"unknown"},
+                    "source_as_of_days": {"T:20261211"},
+                    "candidate_days": {"T:20261211"},
+                    "independence_family": None,
+                    "independence_status": "unconfirmed",
+                }
+            },
+            "summary": {"coverage_detail_files": 1},
+        },
+        {},
+        {},
+    )
+
+    assert triage["targets"][0]["status"] == "source_lineage_gap"
 
 
 def test_candidate_triage_markdown_renders_evidence_and_control_summaries():

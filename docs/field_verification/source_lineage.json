@@ -655,13 +655,14 @@
         },
         {
           "url": "https://github.com/fleetinglife/levistock",
-          "relation": "pagination_implementation_reference",
+          "relation": "interface_mapping_reference",
           "status": "confirmed",
           "evidence_files": [
             "requirements.txt",
-            "docs/field_verification/adjudications/20261117_kph_pagination_audit.md"
+            "docs/field_verification/adjudications/20261117_kph_pagination_audit.md",
+            "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md"
           ],
-          "note": "Levistock 0.1.8 使用同一 KPH 历史端点并按 50 行继续翻页；作为分页行为参考，不代表独立数据源或 KPH 上游仓库。"
+          "note": "Levistock 0.1.8 的 KPH 历史涨停实现请求与项目相同端点，并按相同数组位置映射字段；同时作为分页行为参考。它是客户端实现，不是 KPH 官方契约或独立提供方。"
         }
       ],
       "dialog_confirmation": {

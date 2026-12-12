@@ -230,6 +230,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         "ambiguous_verified": 0,
         "unresolved_verified_metadata": 0,
         "unresolved_verified_metadata_by_issue": {},
+        "retired_legacy_path_count": 0,
         "source_fields": 0,
         "safe_to_run": False,
     }
@@ -424,6 +425,12 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         seen_source_identities.add(identity)
         aliases = _lineage_aliases(source, lineage)
         if field.get("status") == "disproved":
+            if field.get("status_resolution") == "retired_legacy_path":
+                # A retired identity belongs to an old endpoint/path. Its leaf
+                # token can be reused by a current route under the same runtime
+                # alias, so do not project its negative status onto that route.
+                context["retired_legacy_path_count"] += 1
+                continue
             for alias in aliases:
                 for runtime_code in _runtime_codes_for_source_identity(
                     source,
@@ -618,6 +625,11 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         context["diagnostics"].append(
             f"{len(context['resolved_ambiguous_full_views'])} 条 ZHB full-view 路径的所有注册 owner 均已 verified/disproved，"
             "但归属不唯一；不作锚，且不作为未知目标重复破解"
+        )
+    if context["retired_legacy_path_count"]:
+        context["diagnostics"].append(
+            f"{context['retired_legacy_path_count']} 条 retired_legacy_path 仅保留历史身份，"
+            "未将其 disproved 状态投射到当前运行时路径"
         )
     if context["unresolved_verified_metadata"]:
         issue_labels = {

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.30] - 2026-12-12
+
+### 字段轮转第 159 轮：复核新浪北交所扩展槽
+- 仅在周末非交易时段补采新浪，取得 2026-12-11 数据日 20/20 完整样本；将 32 个既有合格批次与新批次合并审计为 66 条北交所行。
+- 新浪 `[33]` 对照官网 TTM 市盈率后出现同日反例，保持未验证且不猜测其他含义；四个恒定扩展槽 `[34]`、`[35]`、`[37]`、`[38]` 暂缓重复破解。主字典仍为 311 个未知字段，active 目标由 144 降至 140。
+- 逐批 raw/meta 哈希见[轮转审计表](docs/field_verification/research/20261212_sina_extension_slots_round159.csv)，官网观察与样本日期见[公开网页核验记录](docs/field_verification/adjudications/public_web/20261212_public_web_research.md)，方法与目标处置见[第 159 轮研究记录](docs/field_verification/research/20261212_unknown_field_rotation_round159.md)。
+
 ## [17.9.29] - 2026-12-12
 
 ### 字段轮转第 158 轮：补齐 Fuyao 竞价基准来源日期

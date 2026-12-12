@@ -3308,6 +3308,86 @@
         "官方精确端点契约列出该字段，或项目 raw 记录该精确键并能追到接口响应路径。",
         "新增足以区分同名字段/路由的来源元数据和保留期有效样本。"
       ]
+    },
+    {
+      "field_id": "新浪(hq.sinajs)::[34]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "33 个来源日期、两只北交所证券共 66 条来源日期合格记录中，该槽位均为 0.0000，没有可区分语义的变化。保持 unverified，暂停依据恒定值重复猜测；不因此认定该字段无意义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
+          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
+          "sha256": "a8ce06d3e8e1eba98242ed00d4d8cd1e8dc7c93be273aa483985e2f33a1573c2"
+        }
+      ],
+      "reopen_when": [
+        "新浪官方资料精确说明 hq.sinajs 北交所该槽位的字段定义。",
+        "新增来源日期合格的北交所样本出现有效非恒定值，并可据此提出可证伪假设。"
+      ]
+    },
+    {
+      "field_id": "新浪(hq.sinajs)::[35]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "33 个来源日期、两只北交所证券共 66 条来源日期合格记录中，该槽位均为 0，没有可区分语义的变化。保持 unverified，暂停依据恒定值重复猜测；不因此认定该字段无意义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
+          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
+          "sha256": "a8ce06d3e8e1eba98242ed00d4d8cd1e8dc7c93be273aa483985e2f33a1573c2"
+        }
+      ],
+      "reopen_when": [
+        "新浪官方资料精确说明 hq.sinajs 北交所该槽位的字段定义。",
+        "新增来源日期合格的北交所样本出现有效非恒定值，并可据此提出可证伪假设。"
+      ]
+    },
+    {
+      "field_id": "新浪(hq.sinajs)::[37]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "33 个来源日期、两只北交所证券共 66 条来源日期合格记录中，该槽位均为 B，没有可区分语义的变化。保持 unverified，暂停依据恒定值重复猜测；不因此认定该字段无意义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
+          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
+          "sha256": "a8ce06d3e8e1eba98242ed00d4d8cd1e8dc7c93be273aa483985e2f33a1573c2"
+        }
+      ],
+      "reopen_when": [
+        "新浪官方资料精确说明 hq.sinajs 北交所该槽位的字段定义。",
+        "新增来源日期合格的北交所样本出现有效非恒定值，并可据此提出可证伪假设。"
+      ]
+    },
+    {
+      "field_id": "新浪(hq.sinajs)::[38]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "33 个来源日期、两只北交所证券共 66 条来源日期合格记录中，该槽位均为 T，没有可区分语义的变化。保持 unverified，暂停依据恒定值重复猜测；不因此认定该字段无意义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
+          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
+          "sha256": "a8ce06d3e8e1eba98242ed00d4d8cd1e8dc7c93be273aa483985e2f33a1573c2"
+        }
+      ],
+      "reopen_when": [
+        "新浪官方资料精确说明 hq.sinajs 北交所该槽位的字段定义。",
+        "新增来源日期合格的北交所样本出现有效非恒定值，并可据此提出可证伪假设。"
+      ]
     }
   ]
 }

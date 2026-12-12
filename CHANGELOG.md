@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.43] - 2026-12-13
+
+### 字段轮转第 172 轮：收敛当前活动目标
+- 逐项复核 17 条活动未知路径：新浪期权缺项目 raw 路由、CLS 板块热度和新浪 `[33]` 缺能区分候选的新证据，CLS `int/list` 缺来源专属路径证据。保留 309 条字段为 `unverified`，不更新主字典释义；证据不足项均有明确重开条件，活动目标由 17 条降至 0。
+- 对保留期 32 份 CLS raw/meta 递归核查 `int`、`list` 键和值；所有 CLS 来源状态为 `ok`、错误为 0，未发现命中。因采集只覆盖当前 CLS 路由，不将其标为 `disproved`。
+- 未运行采集或补采。完整离线验收通过：语法 336 文件、mypy 305 文件、Black 317 文件、各架构/同步/registry 闸门通过；离线 pytest 为 1,985 passed、1 skipped、52 deselected、12 subtests passed。详见[第 172 轮研究记录](docs/field_verification/research/20261213_unknown_field_rotation_round172.md)和[CLS 路径扫描表](docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv)。
+
 ## [17.9.42] - 2026-12-13
 
 ### 字段轮转第 171 轮：分解新浪 `[33]` 复合值

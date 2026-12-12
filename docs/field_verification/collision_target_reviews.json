@@ -6252,6 +6252,506 @@
         "后续新归档的日期化ZHB原始包中 tipinfo.dat[18] 出现非空值。",
         "取得明确覆盖 tipinfo.dat 原始列号的通达信官方字段契约或可追溯源码映射。"
       ]
+    },
+    {
+      "field_id": "新浪(扩展API)::delta",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::gamma",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::iv",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::limit_down",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::limit_up",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::open",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::open_interest",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::prev_close",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::strike",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::theory",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::theta",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "新浪(扩展API)::vega",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "新浪官网展示相关期权指标/报价标签，但本项目没有期权合约采集路由或对应 raw；项目采集代码明确因股票池无期权合约标识而暂停。现有页面标签和第三方客户端映射不能证明项目精确响应路径、单位及同合约值对应。保持 unverified，仅暂停重复名称猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round166.md",
+          "sha256": "e45887869163e30588518e8836b617a86f80a9d21959e73d3bb31e7c848f6310"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
+        },
+        {
+          "path": "docs/field_source_reference.md",
+          "sha256": "f239c799b2147d360b48a8f27894ca7182901d067db19f1306e5e26a62c3659a"
+        },
+        {
+          "path": "scripts/capture_catalog.py",
+          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+        },
+        {
+          "path": "scripts/capture_http_collectors.py",
+          "sha256": "f200e32315a5bd9da8901a3136cd0e2e88a737ec4da174394bf1c7d9f7bb34a6"
+        }
+      ],
+      "reopen_when": [
+        "项目新增并归档该字段对应的新浪官方期权原始响应，且可绑定同合约、同来源数据日和收盘阶段。",
+        "新浪公布精确覆盖该完整路径及单位/比例口径的官方接口契约。"
+      ]
+    },
+    {
+      "field_id": "财联社(cls)::get_sector_heat[].rank_change",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第 162 轮已复核稀疏同路径快照和官方资料；官方个股热榜说明不能定义板块热度接口，现有响应未公开比较窗口/榜单范围。本轮无新连续样本或接口契约。保持 unverified，避免重复用不同接口说明推断。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round162.md",
+          "sha256": "60e4806e7c17871d96ba72e478f606bf5e521b11f14a6e062e34d7a065156229"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_cls_heat_rank_change_sparse_comparison_round162.csv",
+          "sha256": "584c688fe265e264dcc140492a1f21a24b2ca5e6aeb8907823fcdd614a847481"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+          "sha256": "011616f368d70e9fc785a3fbb36b874d015bfa2718c4522d6f30cc2e6083415a"
+        }
+      ],
+      "reopen_when": [
+        "取得连续完整的 get_sector_heat 盘后响应，并能确认 rank_change 比较基准和 is_new 榜单窗口。",
+        "取得财联社官方资料精确说明该接口字段、范围和刷新口径。"
+      ]
+    },
+    {
+      "field_id": "财联社(cls)::get_sector_heat[].is_new",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第 162 轮已复核稀疏同路径快照和官方资料；官方个股热榜说明不能定义板块热度接口，现有响应未公开比较窗口/榜单范围。本轮无新连续样本或接口契约。保持 unverified，避免重复用不同接口说明推断。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round162.md",
+          "sha256": "60e4806e7c17871d96ba72e478f606bf5e521b11f14a6e062e34d7a065156229"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_cls_heat_rank_change_sparse_comparison_round162.csv",
+          "sha256": "584c688fe265e264dcc140492a1f21a24b2ca5e6aeb8907823fcdd614a847481"
+        },
+        {
+          "path": "docs/field_verification/research/20261211_cls_sector_routes_round154.md",
+          "sha256": "011616f368d70e9fc785a3fbb36b874d015bfa2718c4522d6f30cc2e6083415a"
+        }
+      ],
+      "reopen_when": [
+        "取得连续完整的 get_sector_heat 盘后响应，并能确认 rank_change 比较基准和 is_new 榜单窗口。",
+        "取得财联社官方资料精确说明该接口字段、范围和刷新口径。"
+      ]
+    },
+    {
+      "field_id": "新浪(hq.sinajs)::[33]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第 171 轮已审计保留期 33 份 raw；沪深 D/H 复合值存在稳定数值分解关系，但 D/H 标记及统计对象仍有多个解释，北交所结构也不同。未找到新浪官方精确槽位定义或能区分候选的新增样本。保持 unverified，不把结构约束当作完整语义。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round171.md",
+          "sha256": "0179a9fb0c31f57b40ee3ba9bdd7c1dd488c195887a5bd2fc43efaf75909086c"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_sina_hq33_components_round171.csv",
+          "sha256": "ba3e3ae25c10d8a82b2d9f0fabf955cda645becb63a01f2d9c547221910261c1"
+        }
+      ],
+      "reopen_when": [
+        "取得新浪官方资料精确映射 hq.sinajs 响应槽位 [33] 的业务定义。",
+        "取得能区分 D/H 标记、统计对象和市场适用范围的同源来源日样本。"
+      ]
+    },
+    {
+      "field_id": "财联社(cls)::int",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "精确来源注册记录没有 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 的扫描未观察到该精确键或同名字符串值，当前采集审计路径只从 CLS telegraph 记录抽取字段。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，但不在未建立来源路径前重复碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/field_registry.json",
+          "sha256": "f8e87e3e17842817d27060164268690b9b56d05979ef592897b25fc1327d752b"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
+          "sha256": "6af801ef6318d16efbbe9f741c01441798df0fe51aa25441e40b76740da160c7"
+        },
+        {
+          "path": "scripts/audit_field_completeness.py",
+          "sha256": "9ec14d9c26bd22d511a58c3ece8db0cb7cfc7fd3cf556d99b6e3795809989094"
+        }
+      ],
+      "reopen_when": [
+        "后续合格 CLS 原始响应中出现精确对象键路径 int。",
+        "财联社官方端点契约明确登记精确字段路径 int。"
+      ]
+    },
+    {
+      "field_id": "财联社(cls)::list",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "精确来源注册记录没有 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 的扫描未观察到该精确键或同名字符串值，当前采集审计路径只从 CLS telegraph 记录抽取字段。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，但不在未建立来源路径前重复碰撞。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/field_registry.json",
+          "sha256": "f8e87e3e17842817d27060164268690b9b56d05979ef592897b25fc1327d752b"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
+          "sha256": "6af801ef6318d16efbbe9f741c01441798df0fe51aa25441e40b76740da160c7"
+        },
+        {
+          "path": "scripts/audit_field_completeness.py",
+          "sha256": "9ec14d9c26bd22d511a58c3ece8db0cb7cfc7fd3cf556d99b6e3795809989094"
+        }
+      ],
+      "reopen_when": [
+        "后续合格 CLS 原始响应中出现精确对象键路径 list。",
+        "财联社官方端点契约明确登记精确字段路径 list。"
+      ]
     }
   ]
 }

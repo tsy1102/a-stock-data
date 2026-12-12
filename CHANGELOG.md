@@ -4,10 +4,17 @@
 
 ## [Unreleased]
 
+## [17.9.32] - 2026-12-12
+
+### 字段轮转第 161 轮：修正研究型字段的暂缓身份
+- 将六条 KPL W8 暂缓记录统一为主字典完整身份 `开盘啦(kpl_w8)::字段路径`。该研究路由没有生产运行时别名，旧的 `kpl_w8.*` 审阅键无法匹配全量字典盘点 helper 中的字典身份；不新增运行时来源别名、不改变 KPL 来源边界。详见[第 161 轮研究记录](docs/field_verification/research/20261212_unknown_field_rotation_round161.md)。
+- 纠正第 159、160 轮报告及摘要中由全量字典表解析产生的 active/deferred 数字；该表含研究型和无运行时路径身份，不能代表碰撞器运行时目标。未知字段总数仍为 311；不改变任何释义或状态。
+- 添加回归检查，确认六条 W8 暂缓记录均匹配对应的完整字典身份。未运行采集或补采。
+
 ## [17.9.31] - 2026-12-12
 
 ### 字段轮转第 160 轮：审计 ELTDX 裸字段路径
-- 按保留期边界扫描当前工作区 31 份 ELTDX raw：`Count`、`key`、`relatecolumn`、`token`、`value` 均无精确键路径；五项继续保持未验证并转入证据链接暂缓。未知总数仍为 311，active 目标 140 降至 135，deferred 目标 171 升至 176。
+- 按保留期边界扫描当前工作区 31 份 ELTDX raw：`Count`、`key`、`relatecolumn`、`token`、`value` 均无精确键路径；五项继续保持未验证并转入证据链接暂缓。未知总数仍为 311。
 - 通过 ELTDX F10 新闻单股休市样本观察到 `relatecolumn` 为空或承载逗号分隔数字 ID；缺少官方 ID 映射，未写入主字典。逐批 raw/meta 哈希与日期资格见[结构审计清单](docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv)及[第 160 轮研究记录](docs/field_verification/research/20261212_unknown_field_rotation_round160.md)。
 - 将 ELTDX 依赖由 3.3.2 升至 3.3.8，以获得服务器统计重复记录去重、冲突行隔离和诊断；本项目逐股采集，预期改善单股/单表容错，不宣称缩短总采集时间。未调整采集路由、限流、日期或缓存契约。
 - 没有运行每日采集或行情补采；后续缺失样本仅在盘前或盘后补采，盘中不启动。
@@ -17,7 +24,7 @@
 
 ### 字段轮转第 159 轮：复核新浪北交所扩展槽
 - 仅在周末非交易时段补采新浪，取得 2026-12-11 数据日 20/20 完整样本；将 32 个既有合格批次与新批次合并审计为 66 条北交所行。
-- 新浪 `[33]` 对照官网 TTM 市盈率后出现同日反例，保持未验证且不猜测其他含义；四个恒定扩展槽 `[34]`、`[35]`、`[37]`、`[38]` 暂缓重复破解。主字典仍为 311 个未知字段，active 目标由 144 降至 140。
+- 新浪 `[33]` 对照官网 TTM 市盈率后出现同日反例，保持未验证且不猜测其他含义；四个恒定扩展槽 `[34]`、`[35]`、`[37]`、`[38]` 暂缓重复破解。主字典仍为 311 个未知字段。
 - 逐批 raw/meta 哈希见[轮转审计表](docs/field_verification/research/20261212_sina_extension_slots_round159.csv)，官网观察与样本日期见[公开网页核验记录](docs/field_verification/adjudications/public_web/20261212_public_web_research.md)，方法与目标处置见[第 159 轮研究记录](docs/field_verification/research/20261212_unknown_field_rotation_round159.md)。
 
 ## [17.9.29] - 2026-12-12

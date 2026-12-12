@@ -165,3 +165,22 @@ def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields()
         "开盘啦(kpl_limit_up_detail)::max_seal",
         "开盘啦(kpl_limit_up_detail)::turnover_real",
     }
+
+
+def test_repository_w8_reviews_match_exact_registry_identities():
+    loaded, warnings, usable = target_reviews.load_reviews()
+    fields = [
+        "开盘啦(kpl_w8)::big_order_net_3m",
+        "开盘啦(kpl_w8)::inst_increase_q1",
+        "开盘啦(kpl_w8)::lead_count",
+        "开盘啦(kpl_w8)::popularity_rank_chg",
+        "开盘啦(kpl_w8)::popularity_value",
+        "开盘啦(kpl_w8)::speed",
+    ]
+
+    active, deferred = target_reviews.filter_targets(fields, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {row["field_id"] for row in deferred} == set(fields)

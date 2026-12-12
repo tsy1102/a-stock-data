@@ -4,8 +4,8 @@
 
 ## 结论
 
-- 复核 `TDX-eltdx(适配层)::Count`、`::key`、`::relatecolumn`、`::token`、`::value`。五项均保持 `unverified`，主字典释义和字段映射不变；本轮仅把这五项从 active 轮转为 evidence-linked deferred。
-- 待核总数仍为 **311**；active 目标 **140 → 135**，deferred 目标 **171 → 176**。暂缓不是删除字段或排除其后续定案。
+- 复核 `TDX-eltdx(适配层)::Count`、`::key`、`::relatecolumn`、`::token`、`::value`。五项均保持 `unverified`，主字典释义和字段映射不变；本轮为五项登记 evidence-linked deferred。
+- 主字典未知字段总数仍为 **311**。不报告 active/deferred 总数：`unknown_fields.md` 包含研究型及无运行时路径身份，不能直接等同于碰撞器运行时目标集合。
 - 唯一新增语义线索是 `relatecolumn`：一个盘后/休市时段的 ELTDX F10 新闻响应中，该字段是空字符串或数字 ID 字符串，部分值由逗号分隔。可暂作“关联栏目 ID 列表”候选，但上游没有给出这些 ID 的栏目映射，故不写入主字典。
 
 ## 历史 raw 路径审计

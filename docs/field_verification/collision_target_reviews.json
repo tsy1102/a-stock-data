@@ -138,7 +138,7 @@
       ]
     },
     {
-      "field_id": "kpl_w8.big_order_net_3m",
+      "field_id": "开盘啦(kpl_w8)::big_order_net_3m",
       "status": "deferred",
       "reviewed_on": "2026-12-10",
       "rationale": "两批 W8 原始样本位置 [50] 可定位且出现多只非零值；开盘啦官方大单透视说明阈值档位影响净额，但没有将 300 万档精确映射到 W8 [50]，也没有同股票、同数据日的官方带值记录。保留未验证状态；重复扫描同两批文件不会补出路径映射。",
@@ -146,6 +146,10 @@
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
           "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
+          "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
         }
       ],
       "reopen_when": [
@@ -154,7 +158,7 @@
       ]
     },
     {
-      "field_id": "kpl_w8.inst_increase_q1",
+      "field_id": "开盘啦(kpl_w8)::inst_increase_q1",
       "status": "deferred",
       "reviewed_on": "2026-12-10",
       "rationale": "W8 [42] 在 11-20 与 12-04 的 23 只重叠股票中 23/23 不变，和季度类更新方向一致；官方文章没有将其映射到 W8 [42]，汇川一季报的有限名次股东表也不能解释全体机构增仓总额。保持未验证并等待能区分候选口径的证据。",
@@ -162,6 +166,10 @@
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
           "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
+          "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
         }
       ],
       "reopen_when": [
@@ -170,7 +178,7 @@
       ]
     },
     {
-      "field_id": "kpl_w8.lead_count",
+      "field_id": "开盘啦(kpl_w8)::lead_count",
       "status": "deferred",
       "reviewed_on": "2026-12-10",
       "rationale": "现有 W8 样本有变化，但数值不能确定计数窗口、对象范围或‘领涨’口径。开盘啦官方产品说明没有把该术语映射到 W8 完整路径；第三方 Tushare kpl_list 与抓包接口清单是其他接口/参考资料，不足以证明 W8 字段。保留 unverified，暂停重复扫描同两份样本，等待能逐值绑定到该接口的官方标签或同日官方页面。",
@@ -186,6 +194,10 @@
         {
           "path": "docs/field_verification/research/20261205_kpl_w8_20261204_sample.json",
           "sha256": "b4e568cba404dd1ac515c84a586606e22b942af59f46bd6520f1d2a5c43250e5"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
+          "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
         }
       ],
       "reopen_when": [
@@ -195,7 +207,7 @@
       ]
     },
     {
-      "field_id": "kpl_w8.popularity_rank_chg",
+      "field_id": "开盘啦(kpl_w8)::popularity_rank_chg",
       "status": "deferred",
       "reviewed_on": "2026-12-10",
       "rationale": "W8 [59] 两批均有动态整数，但当前人气排名页面明确介绍开盘红产品，不是 KPL W8 的精确接口契约；全市场排名、板块排名及排名变化量仍是不同候选。",
@@ -203,6 +215,10 @@
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
           "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
+          "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
         }
       ],
       "reopen_when": [
@@ -211,7 +227,7 @@
       ]
     },
     {
-      "field_id": "kpl_w8.popularity_value",
+      "field_id": "开盘啦(kpl_w8)::popularity_value",
       "status": "deferred",
       "reviewed_on": "2026-12-10",
       "rationale": "W8 [58] 两批均有变化值，但已访问的官方短线热点页面描述的是开盘红产品，source_lineage 将 KPH 与 KPL 分为不同来源族；不能把开盘红人气值定义转移给 KPL W8。",
@@ -219,6 +235,10 @@
         {
           "path": "docs/field_verification/adjudications/public_web/20261210_public_web_research.md",
           "sha256": "a59757f0f40d404774bf9b0aa4f4fb4361407f809891dc62eb5ec571b8d0f8da"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
+          "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
         }
       ],
       "reopen_when": [
@@ -227,7 +247,7 @@
       ]
     },
     {
-      "field_id": "kpl_w8.speed",
+      "field_id": "开盘啦(kpl_w8)::speed",
       "status": "deferred",
       "reviewed_on": "2026-12-10",
       "rationale": "两批 KPL W8 历史 Type=0 响应共 50 行，槽位 [9] 均非空且随股票变化；但仅有两个历史截面，无法识别涨速的时间窗口、采样时点或单位。开盘啦官方市场情绪说明未映射 W8 [9]，第三方槽位表只作定位线索。保留 unverified，暂停重复扫描当前两份样本。",
@@ -239,6 +259,10 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_w8_speed_samples_round141.csv",
           "sha256": "9d124353a1cc45aa94c23fbb91959cc233e172f6669b2126b0f0d592a22c6eea"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round161.md",
+          "sha256": "324329503a8edfe749583832355d014de9f74c2605493b59bbb1ef3210bc1d6a"
         }
       ],
       "reopen_when": [
@@ -3317,7 +3341,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
-          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+          "sha256": "a28bce6cd2f29e0d97c25bf4b55cbd58e87a485e05e708733ba425768601b141"
         },
         {
           "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
@@ -3337,7 +3361,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
-          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+          "sha256": "a28bce6cd2f29e0d97c25bf4b55cbd58e87a485e05e708733ba425768601b141"
         },
         {
           "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
@@ -3357,7 +3381,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
-          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+          "sha256": "a28bce6cd2f29e0d97c25bf4b55cbd58e87a485e05e708733ba425768601b141"
         },
         {
           "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
@@ -3377,7 +3401,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round159.md",
-          "sha256": "91fddd5698a3a2119437b23a9dfbf8d78029c0bf17bb822d9728bfb75e878076"
+          "sha256": "a28bce6cd2f29e0d97c25bf4b55cbd58e87a485e05e708733ba425768601b141"
         },
         {
           "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
@@ -3405,7 +3429,7 @@
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
-          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+          "sha256": "a4483d308ecd9f93a4ed4856a19ab0e8d46e55d5aa6a7ef4d2865e0de60f3a70"
         },
         {
           "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
@@ -3433,7 +3457,7 @@
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
-          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+          "sha256": "a4483d308ecd9f93a4ed4856a19ab0e8d46e55d5aa6a7ef4d2865e0de60f3a70"
         },
         {
           "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
@@ -3461,7 +3485,7 @@
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
-          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+          "sha256": "a4483d308ecd9f93a4ed4856a19ab0e8d46e55d5aa6a7ef4d2865e0de60f3a70"
         },
         {
           "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
@@ -3489,7 +3513,7 @@
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
-          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+          "sha256": "a4483d308ecd9f93a4ed4856a19ab0e8d46e55d5aa6a7ef4d2865e0de60f3a70"
         },
         {
           "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
@@ -3517,7 +3541,7 @@
         },
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
-          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+          "sha256": "a4483d308ecd9f93a4ed4856a19ab0e8d46e55d5aa6a7ef4d2865e0de60f3a70"
         },
         {
           "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",

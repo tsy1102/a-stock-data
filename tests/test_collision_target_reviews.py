@@ -210,3 +210,33 @@ def test_round164_kpl_legacy_unhit_fields_are_deferred_exactly():
     assert warnings == []
     assert active == []
     assert {row["field_id"] for row in deferred} == set(field_ids)
+
+
+def test_round165_sina_slot36_stays_deferred_after_candidate_comparison():
+    comparison_path = (
+        target_reviews.VERIFY_DIR
+        / "research"
+        / "20261212_sina_slot36_share_count_hypothesis_round165.csv"
+    )
+    with comparison_path.open("r", encoding="utf-8", newline="") as handle:
+        comparisons = list(csv.DictReader(handle))
+
+    loaded, warnings, usable = target_reviews.load_reviews()
+    active, deferred = target_reviews.filter_targets(["新浪(hq.sinajs)::[36]"], loaded)
+
+    assert {row["code"] for row in comparisons} == {"920118", "920508"}
+    assert all(
+        row["slot_36"] != row["total_shares"] and row["slot_36"] != row["unrestricted_shares"]
+        for row in comparisons
+    )
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert [row["field_id"] for row in deferred] == ["新浪(hq.sinajs)::[36]"]
+    assert deferred[0]["reviewed_on"] == "2026-12-12"
+    assert "不能排除股本语义或定案" in deferred[0]["rationale"]
+    assert any(
+        reference["path"]
+        == "docs/field_verification/research/20261212_unknown_field_rotation_round165.md"
+        for reference in deferred[0]["evidence_refs"]
+    )

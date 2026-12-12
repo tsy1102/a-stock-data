@@ -2952,8 +2952,8 @@
     {
       "field_id": "新浪(hq.sinajs)::[36]",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "32 个来源日期上仅覆盖两只北交所证券，两只股票同日 [36] 值完全相同；3 组可比较的新浪官方契约锚均未命中，未找到北交所扩展槽位 [36] 的官方定义。保持 unverified；没有新增独立证券或槽位契约前，暂停重复猜测。",
+      "reviewed_on": "2026-12-12",
+      "rationale": "复核 33 个来源日期、两只北交所证券的归档样本；2026-12-11 两只证券 [36] 同为 8300000。两家公司 2026-09-30 三季报中的总股本与无限售股份数字均未与该 raw 值直接匹配；季报与行情数据日不同，且未逐项核对期间股份变动，因此该结果仅用于候选筛查，不能排除股本语义或定案。没有精确槽位契约或更多可区分证券样本，继续保持 unverified 并暂缓。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261211_collision_target_alias_cache_round157.md",
@@ -2966,6 +2966,18 @@
         {
           "path": "docs/field_verification/20261211/round157_cache_refresh_closed_loop/20261211_collision_report.json",
           "sha256": "7df78f5016880ac3cf5ad7f51ed468d1dbc79de17671a51d81fad12a3e63d347"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round165.md",
+          "sha256": "0e8bc7b45a3af9fb4c1e7e2f987582b51fb524d5535896b494722106e0314b29"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_sina_slot36_share_count_hypothesis_round165.csv",
+          "sha256": "d98316d54f51299152ad9de898e4a0d81fd5342985e2ed4a69cfed9722b22e4b"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_sina_extension_slots_round159.csv",
+          "sha256": "a8ce06d3e8e1eba98242ed00d4d8cd1e8dc7c93be273aa483985e2f33a1573c2"
         }
       ],
       "reopen_when": [

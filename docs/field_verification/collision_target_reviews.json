@@ -6053,7 +6053,7 @@
         },
         {
           "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
-          "sha256": "aab32c9626d6edf81b6b074b81dac72de4fc487c75ac556c2ccd0c37480b4472"
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
         }
       ],
       "reopen_when": [
@@ -6077,7 +6077,7 @@
         },
         {
           "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
-          "sha256": "aab32c9626d6edf81b6b074b81dac72de4fc487c75ac556c2ccd0c37480b4472"
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
         }
       ],
       "reopen_when": [
@@ -6101,7 +6101,7 @@
         },
         {
           "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
-          "sha256": "aab32c9626d6edf81b6b074b81dac72de4fc487c75ac556c2ccd0c37480b4472"
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
         }
       ],
       "reopen_when": [
@@ -6125,7 +6125,7 @@
         },
         {
           "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
-          "sha256": "aab32c9626d6edf81b6b074b81dac72de4fc487c75ac556c2ccd0c37480b4472"
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
         }
       ],
       "reopen_when": [
@@ -6149,12 +6149,52 @@
         },
         {
           "path": "docs/field_verification/adjudications/public_web/20261212_public_web_research.md",
-          "sha256": "aab32c9626d6edf81b6b074b81dac72de4fc487c75ac556c2ccd0c37480b4472"
+          "sha256": "e0ec2d26103f392c2e0ad579bfa306624c3beadf68515c25a0d82d6c171c6615"
         }
       ],
       "reopen_when": [
         "新浪官方字段契约明确覆盖该完整路径和原始单位。",
         "获得可合规访问并留存的 CON_OP 原始响应，且与同合约、同数据日的新浪官方页面逐项核对。"
+      ]
+    },
+    {
+      "field_id": "ZHB-tipinfo::[17]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "直接扫描保留边界内36份日期化ZHB原始包（2026-10-15至2026-12-07），共203625条22列记录；tipinfo.dat[17]逐条为空。公开检索未找到精确列定义。字段继续unverified，只暂停恒空样本上的重复猜测，不推断为永久保留列。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round167.md",
+          "sha256": "9624f679646a15d96f8036d18c3339162445bed9270a879a3d33c1493403573c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_zhb_tipinfo_17_18_low_information_round167.csv",
+          "sha256": "04f9b159e4373709740b50c7e67b8bb9f65e4516f2588fdf5b7a48bd33bd0e2f"
+        }
+      ],
+      "reopen_when": [
+        "后续新归档的日期化ZHB原始包中 tipinfo.dat[17] 出现非空值。",
+        "取得明确覆盖 tipinfo.dat 原始列号的通达信官方字段契约或可追溯源码映射。"
+      ]
+    },
+    {
+      "field_id": "ZHB-tipinfo::[18]",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "直接扫描保留边界内36份日期化ZHB原始包（2026-10-15至2026-12-07），共203625条22列记录；tipinfo.dat[18]逐条为空。公开检索未找到精确列定义。字段继续unverified，只暂停恒空样本上的重复猜测，不推断为永久保留列。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round167.md",
+          "sha256": "9624f679646a15d96f8036d18c3339162445bed9270a879a3d33c1493403573c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_zhb_tipinfo_17_18_low_information_round167.csv",
+          "sha256": "04f9b159e4373709740b50c7e67b8bb9f65e4516f2588fdf5b7a48bd33bd0e2f"
+        }
+      ],
+      "reopen_when": [
+        "后续新归档的日期化ZHB原始包中 tipinfo.dat[18] 出现非空值。",
+        "取得明确覆盖 tipinfo.dat 原始列号的通达信官方字段契约或可追溯源码映射。"
       ]
     }
   ]

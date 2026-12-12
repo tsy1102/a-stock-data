@@ -284,3 +284,43 @@ def test_round166_sina_option_quote_paths_stay_deferred_without_raw_mapping():
         )
         for row in deferred
     )
+
+
+def test_round167_zhb_tipinfo_empty_columns_stay_deferred_until_new_evidence():
+    audit_path = (
+        target_reviews.VERIFY_DIR
+        / "research"
+        / "20261212_zhb_tipinfo_17_18_low_information_round167.csv"
+    )
+    with audit_path.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    assert len(rows) == 36
+    assert rows[0]["archive_date"] == "20261015"
+    assert rows[-1]["archive_date"] == "20261207"
+    assert sum(int(row["rows"]) for row in rows) == 203625
+    assert all(row["column_count_distribution"] == "22:" + row["rows"] for row in rows)
+    assert all(row["unique_codes"] == row["rows"] for row in rows)
+    assert all(row["duplicate_codes"] == "0" for row in rows)
+    assert all(row["col_17_nonblank"] == "0" for row in rows)
+    assert all(row["col_18_nonblank"] == "0" for row in rows)
+    assert all(len(row["archive_sha256"]) == 64 for row in rows)
+
+    field_ids = ["ZHB-tipinfo::[17]", "ZHB-tipinfo::[18]"]
+    loaded, warnings, usable = target_reviews.load_reviews()
+    active, deferred = target_reviews.filter_targets(field_ids, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {row["field_id"] for row in deferred} == set(field_ids)
+    assert all(row["reviewed_on"] == "2026-12-12" for row in deferred)
+    assert all("恒空" in row["rationale"] for row in deferred)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/research/20261212_unknown_field_rotation_round167.md"
+            for reference in row["evidence_refs"]
+        )
+        for row in deferred
+    )

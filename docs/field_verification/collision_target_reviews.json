@@ -6161,7 +6161,7 @@
       "field_id": "ZHB-tipinfo::[17]",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "直接扫描保留边界内36份日期化ZHB原始包（2026-10-15至2026-12-07），共203625条22列记录；tipinfo.dat[17]逐条为空。公开检索未找到精确列定义。字段继续unverified，只暂停恒空样本上的重复猜测，不推断为永久保留列。",
+      "rationale": "直接扫描当前本机可用的37份日期化ZHB原始包（2026-10-15至2026-12-11；12-08至12-10无对应包），累计209285条22列记录；tipinfo.dat[17]逐条为空。2026-12-11补采的最新包仍空。公开检索未找到精确列定义。字段继续unverified，只暂停恒空样本上的重复猜测，不推断为永久保留列。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round167.md",
@@ -6170,6 +6170,14 @@
         {
           "path": "docs/field_verification/research/20261212_zhb_tipinfo_17_18_low_information_round167.csv",
           "sha256": "04f9b159e4373709740b50c7e67b8bb9f65e4516f2588fdf5b7a48bd33bd0e2f"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round168.md",
+          "sha256": "293df999095445adb6238732a92746178cc9a8957183b65d63480acfce15d18e"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_zhb_tipinfo_latest_sample_round168.csv",
+          "sha256": "4ee7532bf2a0fc6223a54c4efbb4932bde2b7f3015d8ebd8eb911aa43eeaae82"
         }
       ],
       "reopen_when": [
@@ -6181,7 +6189,7 @@
       "field_id": "ZHB-tipinfo::[18]",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "直接扫描保留边界内36份日期化ZHB原始包（2026-10-15至2026-12-07），共203625条22列记录；tipinfo.dat[18]逐条为空。公开检索未找到精确列定义。字段继续unverified，只暂停恒空样本上的重复猜测，不推断为永久保留列。",
+      "rationale": "直接扫描当前本机可用的37份日期化ZHB原始包（2026-10-15至2026-12-11；12-08至12-10无对应包），累计209285条22列记录；tipinfo.dat[18]逐条为空。2026-12-11补采的最新包仍空。公开检索未找到精确列定义。字段继续unverified，只暂停恒空样本上的重复猜测，不推断为永久保留列。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round167.md",
@@ -6190,6 +6198,14 @@
         {
           "path": "docs/field_verification/research/20261212_zhb_tipinfo_17_18_low_information_round167.csv",
           "sha256": "04f9b159e4373709740b50c7e67b8bb9f65e4516f2588fdf5b7a48bd33bd0e2f"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round168.md",
+          "sha256": "293df999095445adb6238732a92746178cc9a8957183b65d63480acfce15d18e"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_zhb_tipinfo_latest_sample_round168.csv",
+          "sha256": "4ee7532bf2a0fc6223a54c4efbb4932bde2b7f3015d8ebd8eb911aa43eeaae82"
         }
       ],
       "reopen_when": [

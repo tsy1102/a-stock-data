@@ -324,3 +324,47 @@ def test_round167_zhb_tipinfo_empty_columns_stay_deferred_until_new_evidence():
         )
         for row in deferred
     )
+
+
+def test_round168_latest_zhb_sample_keeps_tipinfo_columns_low_information():
+    audit_path = (
+        target_reviews.VERIFY_DIR / "research" / "20261212_zhb_tipinfo_latest_sample_round168.csv"
+    )
+    with audit_path.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["archive_date"] == "20261211"
+    assert row["rows"] == "5660"
+    assert row["column_count_distribution"] == "22:5660"
+    assert row["unique_codes"] == "5660"
+    assert row["duplicate_codes"] == "0"
+    assert row["col_17_nonblank"] == "0"
+    assert row["col_18_nonblank"] == "0"
+    assert row["capture_data_date"] == "20261211"
+    assert row["capture_market_phase"] == "non_trading_day"
+    assert row["source_as_of_date"] == row["raw_zhb_date"] == "20261211"
+    assert row["source_status"] == "ok"
+    assert row["freshness_status"] == "current"
+    assert row["n_expected"] == row["n_received"] == "20"
+    assert row["n_error"] == row["n_missing_stocks"] == "0"
+    assert len(row["archive_sha256"]) == len(row["raw_zhb_sha256"]) == 64
+
+    field_ids = ["ZHB-tipinfo::[17]", "ZHB-tipinfo::[18]"]
+    loaded, warnings, usable = target_reviews.load_reviews()
+    active, deferred = target_reviews.filter_targets(field_ids, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert active == []
+    assert {review["field_id"] for review in deferred} == set(field_ids)
+    assert all("2026-12-11" in review["rationale"] for review in deferred)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/research/20261212_unknown_field_rotation_round168.md"
+            for reference in review["evidence_refs"]
+        )
+        for review in deferred
+    )

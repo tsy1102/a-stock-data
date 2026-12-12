@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 101 个 code；疑似合并文本 837 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 837 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -514,7 +514,6 @@
 |:--|:--|:--|:--|:--|
 | FTShare REST · `amplitude` | amplitude | 价格振幅 | — | `verified` |
 | 同花顺-fuyao · `amplitude` | — | — | — | `unverified` |
-| 市场源(market_sources) · `amplitude` | — | — | — | `unverified` |
 | 开盘啦(kpl_limit_up_detail) · `amplitude` | amplitude | 当日振幅=(当日最高价-最低价)/前一交易日收盘价×100% | % | `verified` |
 | 开盘啦(kpl_w8) · `amplitude` | amplitude | 该请求数据日的日振幅=(当日最高价－最低价)÷前收盘价×100%。 | % | `verified` |
 
@@ -2547,15 +2546,6 @@
 |:--|:--|:--|:--|:--|
 | 同花顺-fuyao · `seal_money` | seal_money | 当前封单额，单位元。 | 元 | `verified` |
 | 开盘红 · `seal_money` | — | — | — | `unverified` |
-
-### `sector` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 东财-push2ex · `sector` | sector | 涨停池记录中的所属行业板块标签文本；项目直接映射自同源 Push2EX 字段 hybk。 | - | `verified` |
-| 市场源(market_sources) · `sector` | — | — | — | `unverified` |
 
 ### `speed` — ambiguous
 

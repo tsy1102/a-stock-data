@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.34] - 2026-12-12
+
+### 字段轮转第 163 轮：清理 market_sources 未限定根路径身份
+- 对保留期 32 份 `raw_market_sources.json` 做完整键路径扫描；29 份来源成功且错误数为零的完整归档中，`amplitude` 与 `sector` 均没有根键或任何响应键路径。另 3 份因缺少错误计数或采集不完整而不纳入完整样本结论。
+- 将仅限 `市场源(market_sources)::amplitude` 和 `::sector` 的历史未限定身份标为 `disproved / retired_legacy_path`，未知字段由 311 降至 309。没有将 FTShare、KPL、同花顺或东财的同名字段映射到这两条聚合路径。
+- 只审计本地 raw/meta 结构；没有采集、补采、数值碰撞或来源数据日推断。详见[第 163 轮记录](docs/field_verification/research/20261212_unknown_field_rotation_round163.md)与[裁决证据](docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.md)。
+
 ## [17.9.33] - 2026-12-12
 
 ### 字段轮转第 162 轮：修正 CLS 样本时点并保留定案门槛

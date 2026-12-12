@@ -1,0 +1,74 @@
+{
+  "audit_date": "2026-12-12",
+  "retention_floor": "20261015",
+  "source": "市场源(market_sources)",
+  "paths": [
+    "amplitude",
+    "sector"
+  ],
+  "audit_type": "raw JSON path identity only; no value comparison or data-date inference",
+  "raw_batches_scanned": 32,
+  "meta_data_date_matches_folder": 32,
+  "qualified_complete_batches": 29,
+  "source_status_counts": {
+    "ok": 30,
+    "partial": 2
+  },
+  "capture_phase_counts": {
+    "closed": 14,
+    "non_trading_day": 5,
+    "pre_open": 8,
+    "afternoon_session": 1,
+    "lunch_break": 2,
+    "morning_session": 2
+  },
+  "qualified_capture_phase_counts": {
+    "closed": 11,
+    "non_trading_day": 5,
+    "pre_open": 8,
+    "afternoon_session": 1,
+    "lunch_break": 2,
+    "morning_session": 2
+  },
+  "unique_raw_sha256_count": 32,
+  "unique_meta_sha256_count": 32,
+  "nonqualifying_batches": [
+    {
+      "folder": "20261019",
+      "status": "ok",
+      "n_error": "",
+      "meta_date_matches_folder": true
+    },
+    {
+      "folder": "20261026",
+      "status": "partial",
+      "n_error": "1",
+      "meta_date_matches_folder": true
+    },
+    {
+      "folder": "20261202",
+      "status": "partial",
+      "n_error": "1",
+      "meta_date_matches_folder": true
+    }
+  ],
+  "qualified_root_key_hits": {
+    "amplitude": 0,
+    "sector": 0
+  },
+  "qualified_response_path_hits": {
+    "amplitude": 0,
+    "sector": 0
+  },
+  "qualified_source_metadata_path_hits": {
+    "amplitude": 0,
+    "sector": 0
+  },
+  "all_raw_root_key_hits": {
+    "amplitude": 0,
+    "sector": 0
+  },
+  "manifest": "docs/field_verification/research/20261212_market_sources_legacy_root_paths_round163.csv",
+  "source_as_of_date_inferred": false,
+  "collection_or_supplementation_performed": false
+}

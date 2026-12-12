@@ -7373,7 +7373,6 @@
         "FTShare REST",
         "Levistock历史未归属",
         "同花顺-fuyao",
-        "市场源(market_sources)",
         "开盘啦(kpl_limit_up_detail)",
         "开盘啦(kpl_w8)"
       ],
@@ -7387,7 +7386,6 @@
         "FTShare REST": "verified",
         "Levistock历史未归属": "unverified",
         "同花顺-fuyao": "unverified",
-        "市场源(market_sources)": "unverified",
         "开盘啦(kpl_limit_up_detail)": "verified",
         "开盘啦(kpl_w8)": "verified"
       },
@@ -33015,8 +33013,7 @@
       "source": null,
       "sources": [
         "Levistock历史未归属",
-        "东财-push2ex",
-        "市场源(market_sources)"
+        "东财-push2ex"
       ],
       "section": "",
       "canonical": "",
@@ -33026,8 +33023,7 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "unverified",
-        "东财-push2ex": "verified",
-        "市场源(market_sources)": "unverified"
+        "东财-push2ex": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -286143,12 +286139,14 @@
       "identity": "市场源(market_sources)::amplitude",
       "path": "amplitude",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的未限定 market_sources 聚合根路径身份；保留期内完整 raw 树没有此字段路径。FTShare、KPL 等来源的同名字段各自独立，本裁决不向它们建立别名或迁移语义。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-12 market_sources 未限定根路径身份裁决",
+      "sections": [
+        "2026-12-12 market_sources 未限定根路径身份裁决"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -286160,8 +286158,9 @@
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
-        ]
+          "retired_legacy_path"
+        ],
+        "adjudication_evidence_id": "market-sources-root-path-round163:市场源(market_sources)::amplitude"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -286179,6 +286178,108 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "amplitude",
+        "identity": "市场源(market_sources)::amplitude",
+        "path": "amplitude",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "同花顺-fuyao",
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "amplitude",
+          "sources": [
+            "同花顺-fuyao",
+            "Levistock历史未归属",
+            "市场源(market_sources)",
+            "开盘啦(kpl)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-root-path-round163:市场源(market_sources)::amplitude",
+        "decision": "disproved",
+        "decision_date": "2026-12-12",
+        "decision_note": "docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.md",
+          "docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.json",
+          "docs/field_verification/research/20261212_market_sources_legacy_root_paths_round163.csv",
+          "docs/field_verification/research/20261212_market_sources_legacy_root_paths_audit_round163.json",
+          "docs/field_verification/research/20261212_unknown_field_rotation_round163.md",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/audit_field_completeness.py"
+        ],
+        "reason": "按保留边界 20261015 扫描 32 份 raw_market_sources.json；目录/meta 日期一致，29 份来源 status=ok 且 n_error=0 的完整归档中，精确根路径 amplitude 和所有响应/来源元数据键路径均为 0 命中。market_sources 在 source_lineage.json 中是多源聚合容器；此旧未限定身份没有唯一底层提供方路径。只退役本 (source, code) 身份，保留原状态快照，不迁移同名语义、不创建映射，也不推断来源数据日。",
+        "sample_floor": "20261015",
+        "capture_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261208"
+        ],
+        "eligible_batch_count": 29,
+        "raw_batch_count": 32,
+        "unique_raw_hash_count": 32,
+        "observed_full_paths": [],
+        "source_as_of_date_inferred": false,
+        "sample_count_per_path": 0
       }
     },
     {
@@ -302702,12 +302803,14 @@
       "identity": "市场源(market_sources)::sector",
       "path": "sector",
       "canonical": "",
-      "meaning": "",
+      "meaning": "已退役的未限定 market_sources 聚合根路径身份；保留期内完整 raw 树没有此字段路径。东财 Push2EX 等来源的同名字段各自独立，本裁决不向它们建立别名或迁移语义。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "2026-12-12 market_sources 未限定根路径身份裁决",
+      "sections": [
+        "2026-12-12 market_sources 未限定根路径身份裁决"
+      ],
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -302718,8 +302821,9 @@
           "市场源(market_sources)"
         ],
         "values": [
-          "unverified"
-        ]
+          "retired_legacy_path"
+        ],
+        "adjudication_evidence_id": "market-sources-root-path-round163:市场源(market_sources)::sector"
       },
       "reference_evidence": [],
       "attribute_conflicts": {},
@@ -302736,6 +302840,106 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "superseded_status_evidence": {
+        "source": "市场源(market_sources)",
+        "code": "sector",
+        "identity": "市场源(market_sources)::sector",
+        "path": "sector",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "东财-push2ex",
+            "市场源(market_sources)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {},
+        "registry_aggregate": {
+          "code": "sector",
+          "sources": [
+            "Levistock历史未归属",
+            "东财-push2ex",
+            "市场源(market_sources)"
+          ],
+          "status": "unverified",
+          "status_raw": "",
+          "canonical": "",
+          "meaning": "",
+          "unit": "",
+          "section": ""
+        }
+      },
+      "adjudication_evidence": {
+        "id": "market-sources-root-path-round163:市场源(market_sources)::sector",
+        "decision": "disproved",
+        "decision_date": "2026-12-12",
+        "decision_note": "docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.md",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.md",
+          "docs/field_verification/adjudications/20261212_market_sources_legacy_root_paths.json",
+          "docs/field_verification/research/20261212_market_sources_legacy_root_paths_round163.csv",
+          "docs/field_verification/research/20261212_market_sources_legacy_root_paths_audit_round163.json",
+          "docs/field_verification/research/20261212_unknown_field_rotation_round163.md",
+          "docs/field_verification/source_lineage.json",
+          "scripts/capture_catalog.py",
+          "scripts/audit_field_completeness.py"
+        ],
+        "reason": "按保留边界 20261015 扫描 32 份 raw_market_sources.json；目录/meta 日期一致，29 份来源 status=ok 且 n_error=0 的完整归档中，精确根路径 sector 和所有响应/来源元数据键路径均为 0 命中。market_sources 在 source_lineage.json 中是多源聚合容器；此旧未限定身份没有唯一底层提供方路径。只退役本 (source, code) 身份，保留原状态快照，不迁移同名语义、不创建映射，也不推断来源数据日。",
+        "sample_floor": "20261015",
+        "capture_directories": [
+          "20261015",
+          "20261016",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261023",
+          "20261026",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261109",
+          "20261110",
+          "20261112",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261208"
+        ],
+        "eligible_batch_count": 29,
+        "raw_batch_count": 32,
+        "unique_raw_hash_count": 32,
+        "observed_full_paths": [],
+        "source_as_of_date_inferred": false,
+        "sample_count_per_path": 0
       }
     },
     {

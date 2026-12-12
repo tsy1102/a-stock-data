@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 3000；日常来源路径 2856：unverified 311、candidate 0、conflict 0、disproved 439；历史来源路径 144。
+> 注册字段路径 3000；日常来源路径 2856：unverified 309、candidate 0、conflict 0、disproved 441；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,14 +15,14 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 282 |
+| 含义栏为空/占位 | 280 |
 | 含义栏有文本（仍未验证） | 29 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 93 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 91 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `historical_meaning_withdrawn_unresolved` | 4 | 按注册表原始状态判定代码保留 |
 | `matched` | 19 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（311）
+## 三、待破解字段（309）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -182,14 +182,12 @@ _无记录。_
 | 同花顺-fuyao | `open` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `zt_seal_amount_1d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 同花顺-fuyao | `zt_seal_amount_2d` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 市场源(market_sources) | `amplitude` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 市场源(market_sources) | `cls_market_emotion.limit_up_board.高度板.continuous_rate` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `cls_market_emotion.up_down_dis.status` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `col_11` | — | — | — | 含义栏为空/占位 | reference_status_missing | — |
 | 市场源(market_sources) | `kpl_broken_ratio.__raw_response__.ttag` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `kpl_sentiment.__raw_response__.ttag` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 市场源(market_sources) | `kpl_up_down.__raw_response__.ttag` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 市场源(market_sources) | `sector` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 开盘啦(kpl) | `Ad_x` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `BaceFaceList` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `BoomReason` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -355,7 +353,7 @@ _无记录。_
 | 财联社(cls) | `int` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 财联社(cls) | `list` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 
-## 四、已证伪（默认不重复破解）（439）
+## 四、已证伪（默认不重复破解）（441）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -706,6 +704,7 @@ _无记录。_
 | 市场源(market_sources) | `TRADE_MARKET` | dragon_tiger_today[].TRADE_MARKET | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 市场源(market_sources) | `TRADE_MARKET_CODE` | dragon_tiger_today[].TRADE_MARKET_CODE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TRADE_MARKET_CODE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 市场源(market_sources) | `TURNOVERRATE` | dragon_tiger_today[].TURNOVERRATE | 旧的未限定叶字段身份；当前实际响应路径为 `dragon_tiger_today[].TURNOVERRATE`。旧身份不承担字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
+| 市场源(market_sources) | `amplitude` | — | 已退役的未限定 market_sources 聚合根路径身份；保留期内完整 raw 树没有此字段路径。FTShare、KPL 等来源的同名字段各自独立，本裁决不向它们建立别名或迁移语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-12 market_sources 未限定根路径身份裁决 |
 | 市场源(market_sources) | `broken_ratio` | — | 历史未限定叶名，已拆分为两个不同端点的完整路径：kpl_broken_ratio.broken_ratio（RiseFallAnalysis，已定案为涨停破板率）和 kpl_up_down.broken_ratio（MoodNumCount.list.bl，仍待核）。该裸身份不代表任一条路径，已退出默认破解。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | — |
 | 市场源(market_sources) | `color` | — | 历史未限定叶名 color 在保留期 13 个合格盘后 raw 中没有根路径实例；实际完整路径分别为 kpl_up_down.__raw_response__.list.color、plate_rotation_matrix.plates[].cells[].color、plate_rotation_top[].color。该身份无法唯一指向任一完整字段，已退役；三个完整路径独立管理。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-08 市场源 color 裸路径歧义审计 |
 | 市场源(market_sources) | `continuous_rate` | — | 旧的未限定叶名身份，保留期路径审计发现它对应 CLS limit_up_board 下四条不同完整路径，无法唯一指向某一梯队字段，故退役该裸路径身份；不表示四条完整路径的数据被证伪。完整路径分别为：cls_market_emotion.limit_up_board.一板.continuous_rate；cls_market_emotion.limit_up_board.二板.continuous_rate；cls_market_emotion.limit_up_board.三板.continuous_rate；cls_market_emotion.limit_up_board.高度板.continuous_rate | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | CLS 连板率歧义裸路径退役审计（2026-12-05） |
@@ -732,6 +731,7 @@ _无记录。_
 | 市场源(market_sources) | `rise_num` | — | 未限定的 rise_num 旧身份；保留期 raw 没有根级路径。当前同名叶值分别位于 cls_market_emotion.up_down_dis.rise_num 和 kpl_up_down.rise_num，属于不同子接口；KPH 的开盘红定义保留在 开盘红(Levistock适配)::rise_num。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.3 开盘红市场情绪（market_emotion_kph，**含历史**）🆕；2026-12-03 复合市场源涨跌计数路径拆分 |
 | 市场源(market_sources) | `s_zrcs` | — | 该旧的未限定 市场源(market_sources) 生产路径身份已退役。当前采集未在 raw_market_sources 中产生 `s_zrcs` 路径；同名数据仅作为独立 KPH `market_emotion_kph` 研究候选保存在 `levistock_candidate_raw.json`，不属于该生产来源路径。本决定只否定此精确身份，不否定开盘红 KPH 的独立字段或既有定案；不转移释义，不创建别名或跨源映射。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-07 市场源 KPH 候选路径身份退役与 KPL 章节校正 |
 | 市场源(market_sources) | `seal_amount` | — | 已退役的 market_sources 根级 seal_amount 旧路径身份。保留期 32 份完整 raw_market_sources 对象树均未出现此键，生产采集不嵌入 KPL 涨停明细。同名字段登记在独立完整身份 开盘啦(kpl_limit_up_detail)::seal_amount；本裁决不建立别名、不迁移语义，也不创建跨源映射。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-09 市场源旧 KPL 相关路径身份退役 |
+| 市场源(market_sources) | `sector` | — | 已退役的未限定 market_sources 聚合根路径身份；保留期内完整 raw 树没有此字段路径。东财 Push2EX 等来源的同名字段各自独立，本裁决不向它们建立别名或迁移语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-12 market_sources 未限定根路径身份裁决 |
 | 市场源(market_sources) | `sector_code` | sector_code | 已退役的旧 market_sources 聚合采集身份。旧采集器中的 KPL DailyLimitPerformance 明细已由 开盘啦(kpl_limit_up_detail)::sector_code 承接；原始 row[19] 同时记录为 raw_columns.col_19。此旧路径状态不表示当前 KPL 字段被证伪。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-11 KPL 旧聚合路径退役 |
 | 市场源(market_sources) | `sign` | — | 该旧的未限定 market_sources 生产路径身份已退役。当前 raw_market_sources 中不存在 `sign` 键；同名数据仅出现在独立 KPH `market_emotion_kph` 候选 payload，不属于该生产来源路径。本决定只否定此精确身份，不否定开盘红 KPH 的独立字段或既有定案；不转移释义，不创建别名或跨源映射。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-07 市场源 KPH sign 候选路径身份退役 |
 | 市场源(market_sources) | `sjdt` | — | 该旧的未限定 市场源(market_sources) 生产路径身份已退役。当前采集未在 raw_market_sources 中产生 `sjdt` 路径；同名数据仅作为独立 KPH `market_emotion_kph` 研究候选保存在 `levistock_candidate_raw.json`，不属于该生产来源路径。本决定只否定此精确身份，不否定开盘红 KPH 的独立字段或既有定案；不转移释义，不创建别名或跨源映射。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-07 市场源 KPH 候选路径身份退役与 KPL 章节校正 |

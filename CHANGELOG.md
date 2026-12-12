@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.9.31] - 2026-12-12
+
+### 字段轮转第 160 轮：审计 ELTDX 裸字段路径
+- 按保留期边界扫描当前工作区 31 份 ELTDX raw：`Count`、`key`、`relatecolumn`、`token`、`value` 均无精确键路径；五项继续保持未验证并转入证据链接暂缓。未知总数仍为 311，active 目标 140 降至 135，deferred 目标 171 升至 176。
+- 通过 ELTDX F10 新闻单股休市样本观察到 `relatecolumn` 为空或承载逗号分隔数字 ID；缺少官方 ID 映射，未写入主字典。逐批 raw/meta 哈希与日期资格见[结构审计清单](docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv)及[第 160 轮研究记录](docs/field_verification/research/20261212_unknown_field_rotation_round160.md)。
+- 将 ELTDX 依赖由 3.3.2 升至 3.3.8，以获得服务器统计重复记录去重、冲突行隔离和诊断；本项目逐股采集，预期改善单股/单表容错，不宣称缩短总采集时间。未调整采集路由、限流、日期或缓存契约。
+- 没有运行每日采集或行情补采；后续缺失样本仅在盘前或盘后补采，盘中不启动。
+- 完整离线验收通过：语法、mypy、Black、各同步/契约闸门通过；离线测试 1972 passed、1 skipped、52 deselected、12 subtests passed。
+
 ## [17.9.30] - 2026-12-12
 
 ### 字段轮转第 159 轮：复核新浪北交所扩展槽

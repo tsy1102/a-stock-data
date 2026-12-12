@@ -3388,6 +3388,146 @@
         "新浪官方资料精确说明 hq.sinajs 北交所该槽位的字段定义。",
         "新增来源日期合格的北交所样本出现有效非恒定值，并可据此提出可证伪假设。"
       ]
+    },
+    {
+      "field_id": "TDX-eltdx(适配层)::Count",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "当前保留期 31 份 ELTDX raw 的完整 JSON 键路径审计没有出现精确 Count 键；上游固定版 F10 文档也没有为此身份给出响应路径或业务定义。保持 unverified，不再依据通用名称重复猜测。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_unknown_field_rotation_round107.md",
+          "sha256": "791c8073c716263387e209bd9e43596cf59c36b35acd172c2e9eb0bdbc356a70"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_unknown_field_rotation_round124.md",
+          "sha256": "65d014a0be88dcab5c2ee6a3c88028620036c50644ba3dc9e576957c2671022c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
+          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
+          "sha256": "1cf99b6ef04ed27ea27592421779d0c9bba7c3f3e1654c3f070d85a9edbb05ed"
+        }
+      ],
+      "reopen_when": [
+        "出现带来源、接口和完整模型路径的原始 ELTDX 响应键，并能确定它不是项目生成元数据。",
+        "上游官方模型或文档明确说明该响应字段及其范围。"
+      ]
+    },
+    {
+      "field_id": "TDX-eltdx(适配层)::key",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "31 份当前 ELTDX raw 中没有精确响应键。官方 F10 文档中的 request_body.key 是公告/新闻/路演缓存路由参数（例如 xw:1_000034），不能转用于未定位的响应字段。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_unknown_field_rotation_round107.md",
+          "sha256": "791c8073c716263387e209bd9e43596cf59c36b35acd172c2e9eb0bdbc356a70"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_unknown_field_rotation_round124.md",
+          "sha256": "65d014a0be88dcab5c2ee6a3c88028620036c50644ba3dc9e576957c2671022c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
+          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
+          "sha256": "1cf99b6ef04ed27ea27592421779d0c9bba7c3f3e1654c3f070d85a9edbb05ed"
+        }
+      ],
+      "reopen_when": [
+        "原始响应或上游响应模型出现精确 key 路径，并与请求体参数区分。",
+        "官方定义给出该响应键的业务含义或结构。"
+      ]
+    },
+    {
+      "field_id": "TDX-eltdx(适配层)::relatecolumn",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "官方 F10 文档确认新闻行有 relatecolumn；一次休市时段的 600519 新闻响应返回 100 行且均含该键，已观察到空串和逗号分隔的数字 ID。尚无官方 ID 字典或逐项栏目映射；“关联栏目 ID 列表”仅为候选，不能定案。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_unknown_field_rotation_round107.md",
+          "sha256": "791c8073c716263387e209bd9e43596cf59c36b35acd172c2e9eb0bdbc356a70"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_unknown_field_rotation_round124.md",
+          "sha256": "65d014a0be88dcab5c2ee6a3c88028620036c50644ba3dc9e576957c2671022c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
+          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
+          "sha256": "1cf99b6ef04ed27ea27592421779d0c9bba7c3f3e1654c3f070d85a9edbb05ed"
+        }
+      ],
+      "reopen_when": [
+        "获得上游官方 relatecolumn ID 对照表或模型注释。",
+        "取得多个 ID 与通达信官方新闻栏目/栏目详情的逐条对应证据，且不同股票样本可复核。"
+      ]
+    },
+    {
+      "field_id": "TDX-eltdx(适配层)::token",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "31 份当前 ELTDX raw 中没有精确 token 键；历史裸名只能在旧 Markdown 表头提取路径中复现，无法证明是响应字段或建立完整路径。未读取 token 值。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_unknown_field_rotation_round107.md",
+          "sha256": "791c8073c716263387e209bd9e43596cf59c36b35acd172c2e9eb0bdbc356a70"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_unknown_field_rotation_round124.md",
+          "sha256": "65d014a0be88dcab5c2ee6a3c88028620036c50644ba3dc9e576957c2671022c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
+          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
+          "sha256": "1cf99b6ef04ed27ea27592421779d0c9bba7c3f3e1654c3f070d85a9edbb05ed"
+        }
+      ],
+      "reopen_when": [
+        "出现来源明确、结构可追溯的上游响应路径 token。",
+        "官方响应模型解释该路径后，确认它是字段而非凭据、请求参数或提取器产物。"
+      ]
+    },
+    {
+      "field_id": "TDX-eltdx(适配层)::value",
+      "status": "deferred",
+      "reviewed_on": "2026-12-12",
+      "rationale": "31 份当前 ELTDX raw 中没有精确 value 键；该通用名称缺少模型路径、上下文和值域，不能按其他来源同名键赋义。保持 unverified。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261208_unknown_field_rotation_round107.md",
+          "sha256": "791c8073c716263387e209bd9e43596cf59c36b35acd172c2e9eb0bdbc356a70"
+        },
+        {
+          "path": "docs/field_verification/research/20261209_unknown_field_rotation_round124.md",
+          "sha256": "65d014a0be88dcab5c2ee6a3c88028620036c50644ba3dc9e576957c2671022c"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round160.md",
+          "sha256": "e753fb632f46f8a4ef9366b9f2b6712dff9a3db399ec1d9bc6ccacd16c56b081"
+        },
+        {
+          "path": "docs/field_verification/research/20261212_eltdx_bare_path_coverage_round160.csv",
+          "sha256": "1cf99b6ef04ed27ea27592421779d0c9bba7c3f3e1654c3f070d85a9edbb05ed"
+        }
+      ],
+      "reopen_when": [
+        "出现完整 ELTDX 响应路径及同记录上下文。",
+        "有官方字段定义或可证伪的同路径样本对应关系。"
+      ]
     }
   ]
 }

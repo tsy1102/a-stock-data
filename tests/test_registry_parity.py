@@ -2032,14 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-185 register five IPO paths; round 186 adjudicates two more.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 35
+    # Rounds 181-185 registered five IPO paths; rounds 186 and 189 registered three more.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 34
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Seven IPO paths were added to the registered set in rounds 181-186.
-    assert len(captured) - len(unregistered_paths) == 157
+    # Eight IPO paths were added to the registered set in rounds 181-189.
+    assert len(captured) - len(unregistered_paths) == 158
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2348,6 +2348,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "SECURITY_CODE",
             "SECURITY_NAME",
             "SECURITY_NAME_FULL",
+            "BOARD_CODE",
             "APPLY_DATE_NUM",
             "MARKET",
             "TRADE_MARKET",
@@ -2392,6 +2393,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         )
     }
     for code, canonical, adjudication_id, comparison_count in (
+        (
+            "ipo_calendar[].BOARD_CODE",
+            "eastmoney_board_code_suffix",
+            "20261214-eventdc-ipo-board-code-suffix",
+            20,
+        ),
         (
             "ipo_calendar[].APPLY_DATE_NUM",
             "eastmoney_ipo_apply_date_relative_day_code",

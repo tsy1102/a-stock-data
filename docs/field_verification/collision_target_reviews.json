@@ -6803,7 +6803,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "131f111631372a38d30484a97172012a7a5c86f3b019a802b8cf584b14f1ca74"
+          "sha256": "cc3b6c9dcdec3e87c614ca740b8654ea4a31470ca73a95a50772917585d4e4fa"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6827,7 +6827,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "131f111631372a38d30484a97172012a7a5c86f3b019a802b8cf584b14f1ca74"
+          "sha256": "cc3b6c9dcdec3e87c614ca740b8654ea4a31470ca73a95a50772917585d4e4fa"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

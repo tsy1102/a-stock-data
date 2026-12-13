@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_board_code_evidence.md",
+  "evidence_sha256": "1b805331571f9125fb2a12025be771d27d493e888cc303d3a512fb396161efd3",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-board-code-suffix",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].BOARD_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_board_code_suffix",
+      "meaning": "东方财富 IPO 记录关联的东财板块行情代码的数字后缀。原始字段值按十进制文本表示；左补零至四位并加 `BK` 前缀后，构成 `BKxxxx` 官方板块页代码。本轮确认代码格式与已观察映射，不据此确认代码目录完整性、板块归属的跨时点不变性，也不等同于其他市场/行业字段。",
+      "unit": "东财板块代码数字后缀",
+      "section": "东方财富 IPO 板块代码字段；第 189 轮来源内实证定案",
+      "rationale": "精确路径由 RPTA_APP_IPOAPPLY 的 2026-12-08 留存 event_dc 响应观察。20/20 行原始数字代码归一化后均对应一个实际访问的 quote.eastmoney.com 官方板块页；14 个不同值均有匹配 BKxxxx 页标题。另以同一 Eastmoney 提供方族的保留 reportapi 响应按证券代码复核：000007 的 482 精确对应 BK0482/一般零售，000011 的 451 精确对应 BK0451/房地产开发。后者是同提供方跨路由证据，不计独立来源；样本日期不同，仅核验代码格式与名称，不作日期继承或动态归属结论。",
+      "sample": {
+        "scope": "2026-12-08 目录中 event_dc 的 RPTA_APP_IPOAPPLY 留存响应 20 行；来源采集时间 2026-12-09 00:54:01、市场阶段标记 closed；20 行对应 14 个官方板块页代码。附加同提供方 reportapi 20 行保存响应按 SECURITY_CODE 对齐，2 条重叠记录均精确匹配代码和板块名。",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "excluded_count": 0,
+        "stock_count": 20,
+        "observation_count": 14,
+        "same_provider_route_overlap_count": 2
+      }
+    }
+  ]
+}

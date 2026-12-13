@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-13",
+  "decisions": [
+    {
+      "id": "20261213-source-contract-eastmoney-ipo-secucode",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].SECUCODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_market_qualified_security_code",
+      "meaning": "东方财富 IPO 记录中用于证券行情跳转的带市场后缀证券代码。第一方 xglist.js 在证券代码链接格式化器中从 SECUCODE 提取市场后缀，并与 SECURITY_CODE 拼接生成东方财富行情页地址。2026-12-08 留存样本 20/20 均与 SECURITY_CODE 数字段一致，实见格式为六位证券代码加 .SZ。该字段与 TRADE_MARKET_CODE 不等同；未观察市场后缀不在本次结论范围内。",
+      "unit": "代码文本，示例 000001.SZ",
+      "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富数据中心 RPTA_APP_IPOAPPLY，响应 data[*].SECUCODE 原键保留为 raw_event_dc.ipo_calendar[].SECUCODE。2026-12-13 直连核验东方财富新股页第一方脚本 xglist.js，SHA-256 为 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；证券代码链接格式化器读取 item.SECUCODE.split(\".\")[1] 取得市场后缀，并与当前行 SECURITY_CODE 拼成 quote.eastmoney.com 行情页地址。2026-12-08 留存的 20 条原始记录全部有 SECUCODE，且每条都满足 SECUCODE 前六位等于 SECURITY_CODE；逐行值、原文件哈希和生成 URL 见 docs/field_verification/research/20261213_eventdc_secucode_samples_round183.csv。官方生成地址 https://quote.eastmoney.com/sz000001.html 对应东方财富平安银行(000001)行情页。样本只观察到 SZ 后缀，不据此扩展其他市场后缀或宣称完整证券代码标准；该字段不与 TRADE_MARKET_CODE 建立映射。",
+      "source_contract": {
+        "authority": "东方财富网新股页面第一方前端及行情页面",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+        "path": "/newstatic/js/xg/xglist.js",
+        "locator": "columns.SECURITY_CODE formatter 读取 item.SECUCODE.split(\".\")[1] 并构造 quote.eastmoney.com 行情链接",
+        "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+      }
+    }
+  ]
+}

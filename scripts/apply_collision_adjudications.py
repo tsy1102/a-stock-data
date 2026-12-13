@@ -1278,6 +1278,42 @@ def _sync_empirical_field_matrix(
         new_sources.sort()
 
 
+def _sync_public_web_field_matrix(
+    registry: dict[str, Any], decision_document: dict[str, Any]
+) -> None:
+    """Project every applied public-page decision into the source-field matrix."""
+    decisions = decision_document.get("decisions")
+    if not isinstance(decisions, list):
+        raise TypeError("public-page decisions must be a list")
+    by_identity = {
+        (row.get("source"), row.get("code")): row for row in fra.source_field_records(registry)
+    }
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            raise TypeError("public-page decision must be an object")
+        target = decision.get("target")
+        if not isinstance(target, dict):
+            raise TypeError("public-page decision target must be an object")
+        identity = (target.get("source"), target.get("code"))
+        row = by_identity.get(identity)
+        if (
+            row is None
+            or row.get("status") != "verified"
+            or row.get("status_resolution") != pwa.RESOLUTION
+        ):
+            continue
+        previous = decision.get("previous")
+        old_canonical = previous.get("canonical", "") if isinstance(previous, dict) else ""
+        canonical = row.get("canonical")
+        if isinstance(canonical, str) and canonical:
+            _sync_empirical_field_matrix(
+                registry,
+                row["source"],
+                old_canonical if isinstance(old_canonical, str) else "",
+                canonical,
+            )
+
+
 def _remove_stale_field_matrix_projection(
     registry: dict[str, Any], canonical: str, source: str, *, must_exist: bool
 ) -> bool:
@@ -2117,6 +2153,7 @@ def main(argv: list[str] | None = None) -> int:
             updated, stats = pwa.apply_public_web_observation_adjudications(
                 registry, decision_document, decision_rel
             )
+            _sync_public_web_field_matrix(updated, decision_document)
             if stats["public_web_observation_verified"]:
                 affected_codes = {
                     item["target"]["code"]

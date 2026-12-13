@@ -2032,14 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-183 register four IPO classification/identity paths by source contract.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 38
+    # Rounds 181-185 register five additional IPO paths with source-contract or official-page evidence.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 37
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Rounds 181-183's four source-contract decisions add four paths to the registered set.
-    assert len(captured) - len(unregistered_paths) == 154
+    # Rounds 181-185's five decisions add five IPO paths to the registered set.
+    assert len(captured) - len(unregistered_paths) == 155
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2347,6 +2347,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         for code in (
             "SECURITY_CODE",
             "SECURITY_NAME",
+            "SECURITY_NAME_FULL",
             "TRADE_MARKET",
             "REVIEW_DATE",
             "ISSUE_WAY",

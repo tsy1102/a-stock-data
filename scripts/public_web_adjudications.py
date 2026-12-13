@@ -52,7 +52,11 @@ VERIFICATION_MODES = {
 }
 PLACEHOLDER_MEANINGS = {"", "待破解", "待确认", "待验证", "未验证", "未定义", "未知"}
 OFFICIAL_PROVIDER_HOSTS = {
-    "Eastmoney": {"data.eastmoney.com", "quote.eastmoney.com"},
+    "Eastmoney": {
+        "data.eastmoney.com",
+        "emweb.securities.eastmoney.com",
+        "quote.eastmoney.com",
+    },
     "沪深交易所": {
         "szse.cn",
         "www.szse.cn",
@@ -171,6 +175,7 @@ def _raw_value(
         "东财-push2(stock/get)": "raw_push2.json",
         "东财-ulist239(np/get)": "raw_ulist239.json",
         "东财-push2ex": "raw_push2ex.json",
+        "东财-event_dc(IPO发行记录)": "raw_event_dc.json",
         "沪深交易所": "raw_etf.json",
     }
     expected_file = expected_files.get(source)
@@ -199,6 +204,31 @@ def _raw_value(
         if branch_field not in matches[0]:
             raise ValueError(f"{stock_code} has no {branch_field} in {source_file}")
         return matches[0][branch_field]
+    if source == "东财-event_dc(IPO发行记录)":
+        if raw_collection is not None or capture_field_code is not None:
+            raise ValueError("event_dc IPO observations require the complete field path")
+        collection, separator, field = field_code.partition(".")
+        if (
+            not separator
+            or collection != "ipo_calendar[]"
+            or not re.fullmatch(r"[A-Z][A-Z0-9_]*", field)
+        ):
+            raise ValueError("event_dc IPO observations require an exact ipo_calendar[].FIELD path")
+        records = payload.get("ipo_calendar")
+        if not isinstance(records, list):
+            raise ValueError(f"ipo_calendar is not a list in {source_file}")
+        matches = [
+            item
+            for item in records
+            if isinstance(item, dict) and str(item.get("SECURITY_CODE", "")) == stock_code
+        ]
+        if len(matches) != 1:
+            raise ValueError(
+                f"{stock_code} must occur exactly once in ipo_calendar of {source_file}"
+            )
+        if field not in matches[0]:
+            raise ValueError(f"{stock_code} has no {field} in {source_file}")
+        return matches[0][field]
     if source == "东财-push2ex":
         allowed_collections: set[str] = set()
         aliases: dict[str, tuple[str, str]] = {}

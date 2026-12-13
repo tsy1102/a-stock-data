@@ -6,13 +6,13 @@
 
 ### 零·B 字段×源总表（自动生成，勿手改）
 
-> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2262 个字段 / 2526 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
+> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2276 个字段 / 2552 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
 
 > 来源展示顺序为易→难的风险参考，不代表运行时调用优先级；TDX-0x0010/F10 与 TDX-eltdx 属同一来源族，不能按独立来源计证据。（V17.0.7 层级定案；2026-09-07 thsdk 已退役，不再列为活体源）：ZHB（离线零网络）→ TDX TCP（0x0010/F10/eltdx）→ 腾讯（不封 IP）→ **同花顺-fuyao（官方 REST，盘后可查+独立风控域，V17.0.7 升为财务 TTM 族主源）** → 新浪 → 巨潮 → 东财（限流最严）→ 其他。
 
 > 字段名基于章节标题分类推断，精确接口见各节；正文修改后重跑本脚本即同步。
 
-**B.1 多来源字段（204 个；表示登记了多个来源标签，不等同于独立来源，也不是运行时 fallback 表）**
+**B.1 多来源字段（214 个；表示登记了多个来源标签，不等同于独立来源，也不是运行时 fallback 表）**
 
 | 字段 | 登记来源标签数 | 来源标签（按风险参考顺序） |
 |:---|:---:|:---|
@@ -39,11 +39,13 @@
 | fund_mid_sell | 3 | 东财-push2(stock/get)、东财-ulist239(np/get)、东财-资金流(em_fund_flow) |
 | fund_mid_today | 3 | 东财-push2(stock/get)、东财-ulist239(np/get)、东财-资金流(em_fund_flow) |
 | limit_count | 3 | TDX-0x0010/F10、开盘红、开盘红(Levistock适配) |
+| net_profit_annual(f109) | 3 | 同花顺-fuyao、东财、东财-push2(stock/get) |
 | ocf_ttm(f103) | 3 | 同花顺-fuyao、东财、东财-push2(stock/get) |
 | open_amount | 3 | TDX-eltdx、AxData、TDX(双命名源) |
 | rank | 3 | TDX-0x0010/F10、TDX-eltdx、东财 |
 | rise_speed | 3 | TDX-eltdx、AxData、TDX(双命名源) |
 | seal_amount | 3 | TDX-eltdx、AxData、东财-push2ex |
+| stock_name | 3 | 同花顺-fuyao、AxData、东财-push2ex |
 | time | 3 | TDX-0x0010/F10、TDX-eltdx、东财 |
 | turnover_rate | 3 | FTShare REST、开盘红、东财 |
 | 行情 | 3 | TDX-0x0010/F10、同花顺-fuyao、东财 |
@@ -66,6 +68,7 @@
 | change_rate | 2 | FTShare REST、东财 |
 | changqifuzhai | 2 | TDX-0x0010/F10、TDX(双命名源) |
 | circulating_shares | 2 | TDX-eltdx、TDX(双命名源) |
+| emRatingCode | 2 | 东财、reports |
 | emRatingValue | 2 | 东财、reports |
 | eps_raw | 2 | TDX-eltdx、TDX(双命名源) |
 | exchange | 2 | TDX-eltdx、AxData |
@@ -75,10 +78,18 @@
 | float_shares | 2 | TDX-eltdx、AxData |
 | free_float_market_value | 2 | TDX-eltdx、AxData |
 | free_float_shares | 2 | TDX-eltdx、AxData |
+| fund_large_buy | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | fund_large_sell | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | fund_large_today | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | fund_main_buy | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | fund_main_sell | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_main_today | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_small_buy | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_small_sell | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_small_today | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_super_buy | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_super_sell | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
+| fund_super_today | 2 | 东财-push2(stock/get)、东财-资金流(em_fund_flow) |
 | gudongrenshu | 2 | TDX-0x0010/F10、TDX(双命名源) |
 | industry_id | 2 | 开盘红、开盘红(Levistock适配) |
 | ipo_date | 2 | TDX-0x0010/F10、TDX-eltdx |
@@ -94,6 +105,7 @@
 | kpl_market_sentiment_guidance_text | 2 | 开盘啦(kpl)、市场源(market_sources) |
 | kpl_market_sentiment_response_date | 2 | 开盘啦(kpl)、市场源(market_sources) |
 | kpl_market_sentiment_score | 2 | 开盘啦(kpl)、市场源(market_sources) |
+| lastEmRatingName | 2 | 东财、reports |
 | last_price | 2 | TDX-eltdx、AxData |
 | limit_board_text | 2 | TDX-eltdx、AxData |
 | limit_down_price | 2 | TDX-eltdx、AxData |
@@ -120,7 +132,6 @@
 | market_cap | 2 | FTShare REST、开盘红 |
 | meigujingzichan | 2 | TDX-0x0010/F10、TDX(双命名源) |
 | min2_amount | 2 | TDX-eltdx、AxData |
-| net_profit_annual(f109) | 2 | 同花顺-fuyao、东财 |
 | net_profit_period(f105) | 2 | 同花顺-fuyao、东财 |
 | net_profit_yuan | 2 | TDX-eltdx、TDX(双命名源) |
 | netamount | 2 | 新浪、新浪(扩展API) |
@@ -173,7 +184,6 @@
 | stat.rd_input_fee | 2 | ZHB、ZHB-tdxstat |
 | stat2.high_52w | 2 | ZHB、ZHB-tdxstat2 |
 | stats_date | 2 | TDX-eltdx、AxData |
-| stock_name | 2 | 同花顺-fuyao、AxData |
 | symbol | 2 | FTShare REST、AxData |
 | themes | 2 | 开盘红、开盘红(Levistock适配) |
 | total_assets_yuan | 2 | TDX-eltdx、TDX(双命名源) |
@@ -221,7 +231,7 @@
 | 返回 | 2 | 腾讯、新浪 |
 | 连板天数 | 2 | 同花顺-fuyao、东财 |
 
-**B.2 单来源关系字段（2058 个；仅登记一个来源标签）**
+**B.2 单来源关系字段（2062 个；仅登记一个来源标签）**
 
 - **ZHB（77）**：A 实时、B 准实时、C 日频、D 静态、PE TTM、shareholder_change_date、shareholder_change_shares_wan、stat.board_count、stat.change_10d、stat.change_10k_bar、stat.change_20d、stat.change_30d、stat.change_30k_bar、stat.change_5d、stat.change_5k_bar、stat.change_60d、stat.change_ytd、stat.code、stat.date、stat.dividend_yield、stat.employee_count、stat.free_ltgb、stat.market、stat.pe_dynamic、stat.pe_ttm、stat.shape_value、stat.streak_days、stat.unknown_2、stat.unknown_26、stat.unseal_date、stat.zt_count、stat.zt_lianban、stat.zt_streak_cycle、stat.zt_type_code、stat2.amount、stat2.amount_1d、stat2.amount_2d、stat2.change_250k_bar、stat2.change_30k_bar、stat2.change_30k_bar_ref、stat2.change_mtd、stat2.code、stat2.date、stat2.industry_code、stat2.ipo_price、stat2.low_52w、stat2.main_net_buy_amount、stat2.main_net_buy_amount_1d、stat2.main_net_buy_hands、stat2.main_net_buy_hands_1d、stat2.market、stat2.zt_seal_amount、stat2.zt_seal_amount_1d、stat2.zt_seal_amount_2d、tipinfo.code、tipinfo.disclose_date、tipinfo.div_amount、tipinfo.div_date、tipinfo.eps、tipinfo.equity_incentive_date
   - … 其余 17 个见正文
@@ -243,26 +253,25 @@
 - **沪深交易所（12）**：sse_e_interaction_answer_time、sse_e_interaction_company_reply_text、sse_e_interaction_item_id、sse_e_interaction_question_text、sse_e_interaction_questioner_display_name、sse_etf_scale_statistics_date、sse_etf_subcategory、sse_etf_total_shares_10k、szse_etf_current_scale_measurement_date、szse_etf_current_scale_shares_10k、szse_etf_investment_category、szse_etf_listing_date
 - **AxData（64）**：activity、ask1_price、ask1_volume、attack_pct、average_change_pct、average_price、bid1_ask1_balance_pct、bid1_ask1_volume_diff、bid1_price、bid1_volume、capital_score、concept_capital_flow_tdx（题材资金走势）、cost70_concentration、cost70_range、cost90_concentration、cost90_range、current_volume、drawdown_pct、entrust_ratio、finance_updated_date、float_share、free_float_share_z、fundamental_score、high_change_pct、industry_name、industry_rank、industry_rank_total、inside_outside_ratio、inside_volume、instrument_id、limit_ratio_pct、limit_rule、low_change_pct、market_rank、market_rank_total、market_win_pct、name_flag、news_score、open_amount_ratio_pct、option_chain_tdx（期权T型）、outside_volume、pre_close_source、pre_close_trade_date、profit_ratio_pct、score、share_source、stock_allotment_cninfo（配股）、stock_financial_diagnosis_tdx（财务诊断）、stock_forecast_consensus_tdx（盈利预测）、stock_realtime_rank_tdx（实时榜单）、stock_share_change_cninfo（股本变动）、stock_theme_strength_rank_tdx（题材强度排行）、tdx_code、theme_score、total_share、trade_date、事件流、华证、开盘红复盘 ×3（天梯、新浪 ESG ×5（MSCI
   - … 其余 4 个见正文
-- **东财（472）**：ABLE_FREE_SHARES、ACCUM_AMOUNT、ASSIGN_PROGRESS、AVG_FREE_SHARES、BILLBOARD_BUY_AMT、BILLBOARD_NET_AMT、BONUS_RATIO、BUY、BUYER_NAME、BUY_RATIO、BUY_SEAT、CHANGE_RATE、CHANGE_TYPE、CLOSE_PRICE、CPFZ、D1~D30_CLOSE_ADJCHRATE、DATE、DCP、DEAL_AMOUNT_RATIO、DEAL_AMT、DEAL_NET_RATIO、DEAL_PRICE、DEAL_VOLUME、END_DATE、EXPLAIN、EXPLANATION、EX_DIVIDEND_DATE、FIN_BALANCE_GR、FREE_DATE、FREE_MARKET_CAP、FREE_RATIO、FREE_SHARES、FREE_SHARES_TYPE、HOLDER_TOTAL_NUM、JLY、JZC、LDFZ、LINK_URL、LYZE、MARKET、NET、NET_BS_AMT、NextTwoYear、NextYear、OPERATEDEPT_CODE、OPERATEDEPT_NAME、PRETAX_BONUS_RMB、RCHANGE3D、RPTA_WEB_RZRQ_GGMX（两融）、RPT_DAILYBILLBOARD_DETAILSNEW（龙虎榜）、RPT_HOLDERNUMLATEST（旧股东户数接口）、RPT_LIFT_STAGE（解禁）、RPT_SHAREBONUS_DET（分红）、RQCHL、RQMCL、RQYE、RQYL、RZCHE、RZCHE10D、RZJME
-  - … 其余 412 个见正文
+- **东财（470）**：ABLE_FREE_SHARES、ACCUM_AMOUNT、ASSIGN_PROGRESS、AVG_FREE_SHARES、BILLBOARD_BUY_AMT、BILLBOARD_NET_AMT、BONUS_RATIO、BUY、BUYER_NAME、BUY_RATIO、BUY_SEAT、CHANGE_RATE、CHANGE_TYPE、CLOSE_PRICE、CPFZ、D1~D30_CLOSE_ADJCHRATE、DATE、DCP、DEAL_AMOUNT_RATIO、DEAL_AMT、DEAL_NET_RATIO、DEAL_PRICE、DEAL_VOLUME、END_DATE、EXPLAIN、EXPLANATION、EX_DIVIDEND_DATE、FIN_BALANCE_GR、FREE_DATE、FREE_MARKET_CAP、FREE_RATIO、FREE_SHARES、FREE_SHARES_TYPE、HOLDER_TOTAL_NUM、JLY、JZC、LDFZ、LINK_URL、LYZE、MARKET、NET、NET_BS_AMT、NextTwoYear、NextYear、OPERATEDEPT_CODE、OPERATEDEPT_NAME、PRETAX_BONUS_RMB、RCHANGE3D、RPTA_WEB_RZRQ_GGMX（两融）、RPT_DAILYBILLBOARD_DETAILSNEW（龙虎榜）、RPT_HOLDERNUMLATEST（旧股东户数接口）、RPT_LIFT_STAGE（解禁）、RPT_SHAREBONUS_DET（分红）、RQCHL、RQMCL、RQYE、RQYL、RZCHE、RZCHE10D、RZJME
+  - … 其余 410 个见正文
 - **TDX(双命名源)（188）**：ActiveCapital、Amount、Average、BCancel、Before5MinNow、BetaValue、CJJEPre1、CJJEPre3、CashZJ、ConZAFDateNum、DTDate_Recent、DTPrice、DYRatio、DownHome、DynaPE、ErrorId、EverZTCount、FCAmo、FCb、FDEPre1、FDEPre2、FN202、FN281、FN4、FN8、FreeLtgb、FzAmo、Fzhsl、HisHigh、HisLow、HqDate、IPO_Price、InOutFlag、Inside、IsKzz、IsT0Fund、IsZCZGP、ItemNum、J_mggjj、J_mgjzc、J_mgwfp、J_zgb、Jjjz、KfEarnMoney、Kzz_HSCode、L2OrderNum、L2TicNum、LastClose、LastStartZT、LastZTHzNum、Ltgb、Ltsz、MA5Value、MainBusiness、Max、Min、MorePE、More_YJL、Name、NoticeDate_Recent
   - … 其余 128 个见正文
 - **ZHB-tdxstat（8）**：change_10d、change_20d、change_5d、change_60d、change_pct_1d、change_pct_2d、change_ytd、pe_lyr
 - **ZHB-tdxstat2（1）**：low_52w
 - **ZHB-tipinfo（5）**：[13]、equity_incentive_date、forecast_date_recent、forecast_type、suspend_major_event_date
-- **reports（11）**：column、indvIsNew、上一年度实际每股收益、研报 PDF 附件大小、研报 PDF 附件页数、研报目标价区间上限、研报目标价区间下限、研报详情页路由参数值、研报附件类型代码、首次公开发行价格、首次公开发行市盈率
+- **reports（14）**：column、indvIsNew、report_author_id_name_list、report_researcher_name_list、sRatingCode、上一年度实际每股收益、研报 PDF 附件大小、研报 PDF 附件页数、研报目标价区间上限、研报目标价区间下限、研报详情页路由参数值、研报附件类型代码、首次公开发行价格、首次公开发行市盈率
 - **东财-clist（9）**：clist.f257、clist.f258、clist_associated_security_market_id、clist_board_change_amount、clist_board_current_index_value、clist_leader_stock_market_id、clist_loser_stock_code、clist_loser_stock_market_id、clist_loser_stock_name
 - **东财-datacenter(英文键)（21）**：average_free_shares_per_account、block_trade_amount、block_trade_buyer_department、block_trade_close_price、block_trade_date、block_trade_price、block_trade_seller_department、block_trade_volume、holder_report_date、margin_financing_balance、margin_financing_buy_amount、margin_financing_repayment_amount、margin_short_balance、margin_short_repayment_volume、margin_short_sell_volume、margin_total_balance、margin_trade_date、margin_trading.chg_10d、margin_trading.rzmre_10d、margin_trading.rzmre_5d、shareholder_account_count
 - **东财-em_kline_f61（2）**：daily_kline_record_count、f59
-- **东财-event_dc(IPO发行记录)（111）**：eastmoney_ipo_has_published_ballot_numbers、eastmoney_ipo_industry_name、eastmoney_ipo_industry_pe_ratio、eastmoney_ipo_is_beijing_market、eastmoney_ipo_issue_methods、eastmoney_ipo_issue_result_announcement_date、eastmoney_ipo_listing_venue、eastmoney_ipo_market_qualified_security_code、eastmoney_ipo_offline_market_value_confirmation_date、eastmoney_ipo_offline_min_market_value、eastmoney_ipo_offline_placed_shares、eastmoney_ipo_offline_placement_date、eastmoney_ipo_offline_placement_ratio、eastmoney_ipo_offline_subscription_multiple、eastmoney_ipo_offline_valid_applicant_count、eastmoney_ipo_offline_valid_shares、eastmoney_ipo_offline_valid_shares_10k、eastmoney_ipo_online_application_price_after_inquiry、eastmoney_ipo_online_effective_subscription_multiple、eastmoney_ipo_online_max_subscription_funds、eastmoney_ipo_online_max_subscription_funds_10k、eastmoney_ipo_online_min_subscription_shares、eastmoney_ipo_online_payment_date、eastmoney_ipo_online_placement_ratio、eastmoney_ipo_online_placement_ratio_notice_date、eastmoney_ipo_online_refund_date、eastmoney_ipo_online_subscription_date、eastmoney_ipo_online_valid_applicant_count、eastmoney_ipo_online_valid_shares、eastmoney_ipo_online_valid_shares_board_unit、eastmoney_ipo_page_predicted_issue_pe_1、eastmoney_ipo_page_predicted_issue_pe_2、eastmoney_ipo_page_predicted_issue_pe_3、eastmoney_ipo_page_predicted_issue_price_1、eastmoney_ipo_page_predicted_issue_price_2、eastmoney_ipo_page_predicted_issue_price_3、eastmoney_ipo_predicted_issue_pe_candidate_1、eastmoney_ipo_predicted_issue_pe_candidate_2、eastmoney_ipo_predicted_issue_pe_candidate_3、eastmoney_ipo_predicted_issue_price_candidate_2、eastmoney_ipo_predicted_issue_price_candidate_3、eastmoney_ipo_predicted_online_application_upper_shares、eastmoney_ipo_pricing_method、eastmoney_ipo_profit_per_100_shares、eastmoney_ipo_review_date、eastmoney_ipo_security_code、eastmoney_ipo_security_name、eastmoney_ipo_security_short_name、eastmoney_ipo_security_type_code、eastmoney_ipo_selected_listing_date、eastmoney_ipo_subscription_code、eastmoney_ipo_total_initial_inquiry_shares、eastmoney_ipo_total_initial_inquiry_shares_10k、eastmoney_ipo_trade_market_code、eastmoney_ipo_trade_market_segment_code、eastmoney_ipo_winning_number_text、ipo_actual_fundraising_total_yi_cny、ipo_ballot_number_announcement_date、ipo_consecutive_one_word_board_count、ipo_first_day_amplitude_pct
-  - … 其余 51 个见正文
+- **东财-event_dc(IPO发行记录)（112）**：eastmoney_ipo_has_published_ballot_numbers、eastmoney_ipo_industry_name、eastmoney_ipo_industry_pe_ratio、eastmoney_ipo_is_beijing_market、eastmoney_ipo_issue_methods、eastmoney_ipo_issue_result_announcement_date、eastmoney_ipo_issuer_full_company_name、eastmoney_ipo_listing_venue、eastmoney_ipo_market_qualified_security_code、eastmoney_ipo_offline_market_value_confirmation_date、eastmoney_ipo_offline_min_market_value、eastmoney_ipo_offline_placed_shares、eastmoney_ipo_offline_placement_date、eastmoney_ipo_offline_placement_ratio、eastmoney_ipo_offline_subscription_multiple、eastmoney_ipo_offline_valid_applicant_count、eastmoney_ipo_offline_valid_shares、eastmoney_ipo_offline_valid_shares_10k、eastmoney_ipo_online_application_price_after_inquiry、eastmoney_ipo_online_effective_subscription_multiple、eastmoney_ipo_online_max_subscription_funds、eastmoney_ipo_online_max_subscription_funds_10k、eastmoney_ipo_online_min_subscription_shares、eastmoney_ipo_online_payment_date、eastmoney_ipo_online_placement_ratio、eastmoney_ipo_online_placement_ratio_notice_date、eastmoney_ipo_online_refund_date、eastmoney_ipo_online_subscription_date、eastmoney_ipo_online_valid_applicant_count、eastmoney_ipo_online_valid_shares、eastmoney_ipo_online_valid_shares_board_unit、eastmoney_ipo_page_predicted_issue_pe_1、eastmoney_ipo_page_predicted_issue_pe_2、eastmoney_ipo_page_predicted_issue_pe_3、eastmoney_ipo_page_predicted_issue_price_1、eastmoney_ipo_page_predicted_issue_price_2、eastmoney_ipo_page_predicted_issue_price_3、eastmoney_ipo_predicted_issue_pe_candidate_1、eastmoney_ipo_predicted_issue_pe_candidate_2、eastmoney_ipo_predicted_issue_pe_candidate_3、eastmoney_ipo_predicted_issue_price_candidate_2、eastmoney_ipo_predicted_issue_price_candidate_3、eastmoney_ipo_predicted_online_application_upper_shares、eastmoney_ipo_pricing_method、eastmoney_ipo_profit_per_100_shares、eastmoney_ipo_review_date、eastmoney_ipo_security_code、eastmoney_ipo_security_name、eastmoney_ipo_security_short_name、eastmoney_ipo_security_type_code、eastmoney_ipo_selected_listing_date、eastmoney_ipo_subscription_code、eastmoney_ipo_total_initial_inquiry_shares、eastmoney_ipo_total_initial_inquiry_shares_10k、eastmoney_ipo_trade_market_code、eastmoney_ipo_trade_market_segment_code、eastmoney_ipo_winning_number_text、ipo_actual_fundraising_total_yi_cny、ipo_ballot_number_announcement_date、ipo_consecutive_one_word_board_count
+  - … 其余 52 个见正文
 - **东财-event_dc(可转债列表)（67）**：bond_coupon_rate_current_interest_year_pct、convertible_bond_annual_coupon_payment_month_day、convertible_bond_approval_year、convertible_bond_conversion_end_date、convertible_bond_conversion_premium_ratio、convertible_bond_conversion_start_date、convertible_bond_conversion_status、convertible_bond_conversion_value、convertible_bond_coupon_rate_schedule_description、convertible_bond_credit_rating、convertible_bond_current_accrual_period_end_date、convertible_bond_current_accrual_period_start_date、convertible_bond_current_conversion_price、convertible_bond_current_market_price、convertible_bond_equity_registration_date、convertible_bond_execution_reason_code、convertible_bond_face_value_yuan_per_bond、convertible_bond_initial_conversion_price、convertible_bond_interest_cease_date、convertible_bond_issue_distribution_method_description、convertible_bond_issue_interest_start_date、convertible_bond_issue_investor_eligibility_description、convertible_bond_issue_price_yuan_per_bond、convertible_bond_issue_remark、convertible_bond_issue_scale、convertible_bond_issue_type_code_set、convertible_bond_latest_resale_notice_date、convertible_bond_listing_date、convertible_bond_lottery_number_publication_date、convertible_bond_maturity_date、convertible_bond_next_coupon_payment_date、convertible_bond_online_lottery_win_rate_pct、convertible_bond_online_subscription_limit_thousand_yuan、convertible_bond_payday_signed_day_code、convertible_bond_priority_placement_amount_yuan_per_share、convertible_bond_priority_placement_short_name、convertible_bond_priority_placement_subscription_code、convertible_bond_profit_per_lot_yuan、convertible_bond_put_application_end_date、convertible_bond_put_application_start_date、convertible_bond_put_execution_price_yuan_per_bond、convertible_bond_rating_agency_name、convertible_bond_redemption_clause_presence_flag、convertible_bond_redemption_clause_text、convertible_bond_redemption_execution_date、convertible_bond_redemption_execution_price_yuan_per_bond、convertible_bond_redemption_trigger_price、convertible_bond_resale_clause_presence_flag、convertible_bond_resale_clause_text、convertible_bond_resale_trigger_price、convertible_bond_security_code、convertible_bond_short_name、convertible_bond_subscription_code、convertible_bond_subscription_cutoff_datetime、convertible_bond_subscription_date、convertible_bond_subscription_short_name、convertible_bond_term_years、convertible_bond_underlying_stock_pb_ratio、convertible_bond_underlying_stock_price、eastmoney_cb_delisting_date
   - … 其余 7 个见正文
 - **东财-push2(stock/get)（27）**：dividend_yield、eastmoney_quote_concept_theme_labels、eastmoney_stock_get_dividend_yield、eastmoney_stock_get_inner_volume、eastmoney_stock_get_outer_volume、eps_ttm(f108)、f12、f131、f15、f163、f17、f176、f18、f19、f190、f37、f38、f39、f40、f55、f92、fund_main_flow_daily_history_5d、net_assets_per_share、price_to_sales_ttm、small_order_net_amount_5d、stock_trading_session_intervals、total_operating_revenue_ttm
-- **东财-push2ex（4）**：push2ex.total_market_value、push2ex.tradable_a_market_value、sector、speed
+- **东财-push2ex（13）**：limit_pool_broken_count、limit_pool_first_seal_time、limit_pool_last_seal_time、limit_pool_turnover_rate、limit_up_stat_count、limit_up_stat_days、push2ex.total_market_value、push2ex.tradable_a_market_value、sector、speed、stock_code、yesterday_consecutive_limit_up_count、yesterday_seal_time
 - **东财-slist（1）**：f141
-- **东财-ulist239(np/get)（26）**：3分钟涨速、5分钟涨跌幅、H 股当日涨跌幅、H 股最新价、H股关联A股价格缩放位数、change_3d、current_trade_hand_count、dividend_yield_lfy_observed、f153、f88_positive_days_10d、f88_positive_days_5d、f88_positive_streak_days、h_share_code、h_share_market_code、h_share_name、listing_board_type、order_imbalance_ratio、parent_equity_to_total_assets_ratio、registration_system_listing_bitmask、report_period_end_date、security_eligibility_bitmask、ulist239_change_6_intervals_pct、ulist239_parent_net_profit_yoy_growth_pct、ulist239_quote_data_date、ulist239_sales_gross_margin_report_period_pct、ulist239_total_equity_consolidated
-- **东财-资金流(em_fund_flow)（8）**：fund_large_buy、fund_main_today、fund_small_buy、fund_small_sell、fund_small_today、fund_super_buy、fund_super_sell、fund_super_today
+- **东财-ulist239(np/get)（27）**：3分钟涨速、5分钟涨跌幅、H 股当日涨跌幅、H 股最新价、H股关联A股价格缩放位数、change_3d、current_trade_hand_count、dividend_yield_lfy_observed、f153、f88_positive_days_10d、f88_positive_days_5d、f88_positive_streak_days、h_share_code、h_share_market_code、h_share_name、latest_report_parent_net_profit_ytd、listing_board_type、order_imbalance_ratio、parent_equity_to_total_assets_ratio、registration_system_listing_bitmask、report_period_end_date、security_eligibility_bitmask、ulist239_change_6_intervals_pct、ulist239_parent_net_profit_yoy_growth_pct、ulist239_quote_data_date、ulist239_sales_gross_margin_report_period_pct、ulist239_total_equity_consolidated
 - **央视网(新闻联播)（1）**：cctv_news_broadcast_edition_date
 - **巨潮(cninfo)（5）**：announcement_attachment_path、announcement_id、announcement_publish_date、announcement_title、announcement_type_name
 - **市场源(market_sources)（99）**：cls_market_emotion_down_limit_count、cls_market_emotion_fall_0_2_pct_count、cls_market_emotion_fall_2_4_pct_count、cls_market_emotion_fall_4_6_pct_count、cls_market_emotion_fall_6_8_pct_count、cls_market_emotion_fall_8_10_pct_including_limit_count、cls_market_emotion_fall_stock_count、cls_market_emotion_flat_stock_count、cls_market_emotion_heat_score、cls_market_emotion_rise_0_2_pct_count、cls_market_emotion_rise_2_4_pct_count、cls_market_emotion_rise_4_6_pct_count、cls_market_emotion_rise_6_8_pct_count、cls_market_emotion_rise_8_10_pct_including_limit_count、cls_market_emotion_rise_stock_count、cls_market_emotion_suspended_stock_count、cls_market_emotion_up_limit_count、cls_market_failed_seal_stock_count、cls_market_limit_up_ladder、cls_market_limit_up_ladder_height_board_group_stock_count、cls_market_limit_up_ladder_one_board_group_stock_count、cls_market_limit_up_ladder_one_board_promotion_rate、cls_market_limit_up_ladder_three_board_group_stock_count、cls_market_limit_up_ladder_three_plus_promotion_rate、cls_market_limit_up_ladder_two_board_group_stock_count、cls_market_limit_up_ladder_two_board_promotion_rate、cls_market_limit_up_stock_count、cls_market_seal_rate_pct、cls_prev_limit_up_next_day_avg_return、cls_prev_limit_up_next_day_high_open_ratio、cls_prev_limit_up_next_day_positive_close_ratio、cls_shsz_forecast_turnover_amount、cls_shsz_forecast_turnover_change_amount、cls_shsz_turnover_amount、cls_shsz_turnover_change_amount、duanxianxia_kaipan_plate_strength_display_color、duanxianxia_kaipan_plate_strength_score、eastmoney_lhb_analysis_text、eastmoney_lhb_buy_amount、eastmoney_lhb_change_rate_pct、eastmoney_lhb_close_price、eastmoney_lhb_deal_amount、eastmoney_lhb_deal_amount_to_market_turnover_pct、eastmoney_lhb_float_market_cap、eastmoney_lhb_internal_security_code、eastmoney_lhb_listing_date、eastmoney_lhb_listing_reason_category_code、eastmoney_lhb_listing_reason_text、eastmoney_lhb_market_abbreviation、eastmoney_lhb_market_segment_code、eastmoney_lhb_market_segment_name、eastmoney_lhb_market_suffixed_security_code、eastmoney_lhb_net_amount_to_market_turnover_pct、eastmoney_lhb_net_buy_amount、eastmoney_lhb_post_listing_day_10_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_1_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_20_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_2_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_30_adjusted_close_change_rate、eastmoney_lhb_post_listing_day_5_adjusted_close_change_rate

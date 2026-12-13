@@ -30,6 +30,34 @@ def test_empirical_matrix_reprojection_removes_legacy_cls_display_alias():
     assert registry["field_matrix"]["cls_metric"] == ["财联社(cls)"]
 
 
+def test_public_web_decision_repairs_field_matrix_projection():
+    source = "TDX-eltdx(适配层)"
+    registry = {
+        "source_fields": [
+            {
+                "source": source,
+                "code": "f1",
+                "canonical": "new_metric",
+                "status": "verified",
+                "status_resolution": "verified_by_public_web_observation",
+            }
+        ],
+        "field_matrix": {"old_metric": ["TDX-eltdx"]},
+    }
+    decision_document = {
+        "decisions": [
+            {"target": {"source": source, "code": "f1"}, "previous": {"canonical": "old_metric"}}
+        ]
+    }
+
+    adjudication_module._sync_public_web_field_matrix(registry, decision_document)
+
+    assert registry["field_matrix"] == {"new_metric": ["TDX-eltdx"]}
+    snapshot = copy.deepcopy(registry["field_matrix"])
+    adjudication_module._sync_public_web_field_matrix(registry, decision_document)
+    assert registry["field_matrix"] == snapshot
+
+
 def test_decision_and_report_paths_use_the_documented_bases():
     decision, decision_relative = _inside_verification_dir(
         "docs/field_verification/adjudications/review.json", "decision file"

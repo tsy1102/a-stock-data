@@ -26,15 +26,15 @@
       "registry_status_only_single_source": 238,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
-      "runtime_path_unregistered": 65,
+      "runtime_path_unregistered": 64,
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 470,
-      "verified": 2224,
+      "unverified": 469,
+      "verified": 2225,
       "verified_by_empirical_addendum": 480,
       "verified_by_manual_public_data_semantic_adjudication": 6,
-      "verified_by_public_web_observation": 28,
+      "verified_by_public_web_observation": 29,
       "verified_by_source_contract": 866
     },
     "updated_at": "2026-12-10"
@@ -26334,20 +26334,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
+      "section": "Public page observation adjudication 2026-12-13: 20261213-eventdc-ipo-security-name-full",
+      "canonical": "eastmoney_ipo_issuer_full_company_name",
+      "meaning": "IPO 发行记录中对应上市公司的中文全称，对应东方财富个股资料“公司概况 > 基本资料 > 公司名称”；不是证券简称。当前结论确认字段角色及样本当前展示值，不代表 IPO 发生时的历史名称或历史更名时间。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].SECURITY_TYPE_CODE",
@@ -44834,6 +44831,7 @@
       "TDX-eltdx"
     ],
     "emRatingCode": [
+      "reports",
       "东财"
     ],
     "emRatingName": [
@@ -45103,6 +45101,7 @@
       "东财"
     ],
     "fund_large_buy": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_large_sell": [
@@ -45125,6 +45124,7 @@
       "东财-资金流(em_fund_flow)"
     ],
     "fund_main_today": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_mid_buy": [
@@ -45152,21 +45152,27 @@
       "东财"
     ],
     "fund_small_buy": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_small_sell": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_small_today": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_super_buy": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_super_sell": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fund_super_today": [
+      "东财-push2(stock/get)",
       "东财-资金流(em_fund_flow)"
     ],
     "fundamental_score": [
@@ -45809,6 +45815,7 @@
       "新浪"
     ],
     "lastEmRatingName": [
+      "reports",
       "东财"
     ],
     "last_close": [
@@ -46207,6 +46214,7 @@
     ],
     "net_profit_annual(f109)": [
       "东财",
+      "东财-push2(stock/get)",
       "同花顺-fuyao"
     ],
     "net_profit_period": [
@@ -47603,6 +47611,7 @@
     ],
     "stock_name": [
       "AxData",
+      "东财-push2ex",
       "同花顺-fuyao"
     ],
     "stock_profile_cninfo（公司概况）": [
@@ -49788,6 +49797,48 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ipo_market_qualified_security_code": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "report_author_id_name_list": [
+      "reports"
+    ],
+    "report_researcher_name_list": [
+      "reports"
+    ],
+    "sRatingCode": [
+      "reports"
+    ],
+    "latest_report_parent_net_profit_ytd": [
+      "东财-ulist239(np/get)"
+    ],
+    "stock_code": [
+      "东财-push2ex"
+    ],
+    "limit_pool_turnover_rate": [
+      "东财-push2ex"
+    ],
+    "limit_pool_broken_count": [
+      "东财-push2ex"
+    ],
+    "limit_pool_first_seal_time": [
+      "东财-push2ex"
+    ],
+    "limit_pool_last_seal_time": [
+      "东财-push2ex"
+    ],
+    "limit_up_stat_count": [
+      "东财-push2ex"
+    ],
+    "limit_up_stat_days": [
+      "东财-push2ex"
+    ],
+    "yesterday_seal_time": [
+      "东财-push2ex"
+    ],
+    "yesterday_consecutive_limit_up_count": [
+      "东财-push2ex"
+    ],
+    "eastmoney_ipo_issuer_full_company_name": [
       "东财-event_dc(IPO发行记录)"
     ]
   },
@@ -366673,13 +366724,15 @@
       "code": "ipo_calendar[].SECURITY_NAME_FULL",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_NAME_FULL",
       "path": "ipo_calendar[].SECURITY_NAME_FULL",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_ipo_issuer_full_company_name",
+      "meaning": "IPO 发行记录中对应上市公司的中文全称，对应东方财富个股资料“公司概况 > 基本资料 > 公司名称”；不是证券简称。当前结论确认字段角色及样本当前展示值，不代表 IPO 发生时的历史名称或历史更名时间。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "section": "Public page observation adjudication 2026-12-13: 20261213-eventdc-ipo-security-name-full",
+      "sections": [
+        "Public page observation adjudication 2026-12-13: 20261213-eventdc-ipo-security-name-full"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_public_web_observation",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -366687,9 +366740,308 @@
         "registry_aggregate_sources": [],
         "values": [
           "runtime_path_unregistered"
+        ],
+        "public_web_adjudication_ids": [
+          "20261213-eventdc-ipo-security-name-full"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "Public page observation adjudication 2026-12-13: 20261213-eventdc-ipo-security-name-full",
+          "canonical": "eastmoney_ipo_issuer_full_company_name",
+          "meaning": "IPO 发行记录中对应上市公司的中文全称，对应东方财富个股资料“公司概况 > 基本资料 > 公司名称”；不是证券简称。当前结论确认字段角色及样本当前展示值，不代表 IPO 发生时的历史名称或历史更名时间。",
+          "unit": "",
+          "status": "verified",
+          "status_raw": "人工核对官方页面 2026-12-13: 20261213-eventdc-ipo-security-name-full",
+          "adjudication_id": "20261213-eventdc-ipo-security-name-full",
+          "evidence_basis": "official_page_value_observation",
+          "evidence_file": "adjudications/public_web/20261213_eventdc_ipo_security_name_full_evidence.md",
+          "external_evidence": [
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000001&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000002&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000006&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000007&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000008&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000009&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000010&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000011&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000012&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000014&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000017&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000019&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000020&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000021&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000025&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000026&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000027&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000028&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000029&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000030&color=b#/gsgk"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000001",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "平安银行股份有限公司",
+              "display_value": "平安银行股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000001&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "平安银行股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000002",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "万科企业股份有限公司",
+              "display_value": "万科企业股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000002&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "万科企业股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000006",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市振业(集团)股份有限公司",
+              "display_value": "深圳市振业(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000006&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市振业(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000007",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市全新好股份有限公司",
+              "display_value": "深圳市全新好股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000007&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市全新好股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000008",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "神州高铁技术股份有限公司",
+              "display_value": "神州高铁技术股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000008&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "神州高铁技术股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000009",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "中国宝安集团股份有限公司",
+              "display_value": "中国宝安集团股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000009&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "中国宝安集团股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000010",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳美丽生态股份有限公司",
+              "display_value": "深圳美丽生态股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000010&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳美丽生态股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000011",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市物业发展(集团)股份有限公司",
+              "display_value": "深圳市物业发展(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000011&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市物业发展(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000012",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "中国南玻集团股份有限公司",
+              "display_value": "中国南玻集团股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000012&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "中国南玻集团股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000014",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "沙河实业股份有限公司",
+              "display_value": "沙河实业股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000014&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "沙河实业股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000017",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳中华自行车(集团)股份有限公司",
+              "display_value": "深圳中华自行车(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000017&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳中华自行车(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000019",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市深粮控股股份有限公司",
+              "display_value": "深圳市深粮控股股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000019&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市深粮控股股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000020",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳中恒华发股份有限公司",
+              "display_value": "深圳中恒华发股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000020&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳中恒华发股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000021",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳长城开发科技股份有限公司",
+              "display_value": "深圳长城开发科技股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000021&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳长城开发科技股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000025",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市特力(集团)股份有限公司",
+              "display_value": "深圳市特力(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000025&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市特力(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000026",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "飞亚达精密科技股份有限公司",
+              "display_value": "飞亚达精密科技股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000026&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "飞亚达精密科技股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000027",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳能源集团股份有限公司",
+              "display_value": "深圳能源集团股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000027&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳能源集团股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000028",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "国药集团一致药业股份有限公司",
+              "display_value": "国药集团一致药业股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000028&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "国药集团一致药业股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000029",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳经济特区房地产(集团)股份有限公司",
+              "display_value": "深圳经济特区房地产(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000029&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳经济特区房地产(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000030",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "富奥汽车零部件股份有限公司",
+              "display_value": "富奥汽车零部件股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000030&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "富奥汽车零部件股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            }
+          ]
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -366699,7 +367051,328 @@
           "path": "ipo_calendar[].SECURITY_NAME_FULL"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261213-eventdc-ipo-security-name-full",
+          "action": "verify_public_web_observation",
+          "status": "verified",
+          "evidence_basis": "official_page_value_observation",
+          "reviewer": "Codex public-page source review",
+          "reviewed_on": "2026-12-13",
+          "decision_file": "adjudications/public_web/20261213_eventdc_ipo_security_name_full.json",
+          "evidence_file": "adjudications/public_web/20261213_eventdc_ipo_security_name_full_evidence.md",
+          "target": {
+            "source": "东财-event_dc(IPO发行记录)",
+            "code": "ipo_calendar[].SECURITY_NAME_FULL"
+          },
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_issuer_full_company_name",
+              "meaning": "IPO 发行记录中对应上市公司的中文全称，对应东方财富个股资料“公司概况 > 基本资料 > 公司名称”；不是证券简称。当前结论确认字段角色及样本当前展示值，不代表 IPO 发生时的历史名称或历史更名时间。",
+              "unit": ""
+            }
+          },
+          "previous_attribute_conflicts": {},
+          "rationale": "项目从 ipo_calendar[] 原样保留 RPTA_APP_IPOAPPLY 行字段；在同一批 20 条 raw 中，SECURITY_NAME_FULL 与同记录 SECURITY_NAME、SECURITY_NAME_ABBR 明确分列。20/20 个不同证券的官方个股资料页“公司名称”与 raw 值逐字相同。非盘中留存归档的重复行未发现值变更，但 event_dc 不提供 as_of_date；重复采集不计为独立日期证据。该页面观测确认来源内字段语义，不建立映射或日期规则。",
+          "external_evidence": [
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000001&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000002&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000006&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000007&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000008&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000009&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000010&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000011&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000012&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000014&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000017&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000019&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000020&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000021&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000025&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000026&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000027&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000028&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000029&color=b#/gsgk",
+            "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000030&color=b#/gsgk"
+          ],
+          "page_observations": [
+            {
+              "stock_code": "000001",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "平安银行股份有限公司",
+              "display_value": "平安银行股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000001&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "平安银行股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000002",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "万科企业股份有限公司",
+              "display_value": "万科企业股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000002&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "万科企业股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000006",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市振业(集团)股份有限公司",
+              "display_value": "深圳市振业(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000006&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市振业(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000007",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市全新好股份有限公司",
+              "display_value": "深圳市全新好股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000007&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市全新好股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000008",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "神州高铁技术股份有限公司",
+              "display_value": "神州高铁技术股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000008&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "神州高铁技术股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000009",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "中国宝安集团股份有限公司",
+              "display_value": "中国宝安集团股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000009&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "中国宝安集团股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000010",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳美丽生态股份有限公司",
+              "display_value": "深圳美丽生态股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000010&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳美丽生态股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000011",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市物业发展(集团)股份有限公司",
+              "display_value": "深圳市物业发展(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000011&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市物业发展(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000012",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "中国南玻集团股份有限公司",
+              "display_value": "中国南玻集团股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000012&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "中国南玻集团股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000014",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "沙河实业股份有限公司",
+              "display_value": "沙河实业股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000014&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "沙河实业股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000017",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳中华自行车(集团)股份有限公司",
+              "display_value": "深圳中华自行车(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000017&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳中华自行车(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000019",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市深粮控股股份有限公司",
+              "display_value": "深圳市深粮控股股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000019&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市深粮控股股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000020",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳中恒华发股份有限公司",
+              "display_value": "深圳中恒华发股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000020&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳中恒华发股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000021",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳长城开发科技股份有限公司",
+              "display_value": "深圳长城开发科技股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000021&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳长城开发科技股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000025",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳市特力(集团)股份有限公司",
+              "display_value": "深圳市特力(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000025&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳市特力(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000026",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "飞亚达精密科技股份有限公司",
+              "display_value": "飞亚达精密科技股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000026&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "飞亚达精密科技股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000027",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳能源集团股份有限公司",
+              "display_value": "深圳能源集团股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000027&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳能源集团股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000028",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "国药集团一致药业股份有限公司",
+              "display_value": "国药集团一致药业股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000028&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "国药集团一致药业股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000029",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "深圳经济特区房地产(集团)股份有限公司",
+              "display_value": "深圳经济特区房地产(集团)股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000029&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "深圳经济特区房地产(集团)股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            },
+            {
+              "stock_code": "000030",
+              "data_date": "20261208",
+              "source_file": "20261208/raw_event_dc.json",
+              "raw_value": "富奥汽车零部件股份有限公司",
+              "display_value": "富奥汽车零部件股份有限公司",
+              "display_unit": "",
+              "page_url": "https://emweb.securities.eastmoney.com/pc_hsf10/pages/index.html?type=web&code=SZ000030&color=b#/gsgk",
+              "page_metric": "公司概况 > 基本资料 > 公司名称",
+              "display_text": "富奥汽车零部件股份有限公司",
+              "missing_as_zero": false,
+              "value_transform": "exact_text"
+            }
+          ],
+          "verification_mode": "resolve_placeholders"
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",

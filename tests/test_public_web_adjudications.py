@@ -6,6 +6,7 @@ from scripts import public_web_adjudications as adjudications
 
 SOURCE = "东财-push2(stock/get)"
 PUSH2EX_SOURCE = "东财-push2ex"
+EVENT_DC_IPO_SOURCE = "东财-event_dc(IPO发行记录)"
 URLS = [
     "https://data.eastmoney.com/zjlx/000001.html",
     "https://data.eastmoney.com/zjlx/000002.html",
@@ -48,6 +49,55 @@ def test_public_page_observation_uses_exact_source_to_raw_file_route(tmp_path):
             "20261109/raw_push2.json",
             "600519",
             "f45",
+        )
+
+
+def test_eventdc_ipo_public_observation_uses_exact_full_path_and_security_key(tmp_path):
+    sample_path = tmp_path / "docs" / "field_verification" / "20261208" / "raw_event_dc.json"
+    _write_json(
+        sample_path,
+        {
+            "ipo_calendar": [
+                {
+                    "SECURITY_CODE": "000001",
+                    "SECURITY_NAME_FULL": "平安银行股份有限公司",
+                },
+                {
+                    "SECURITY_CODE": "000002",
+                    "SECURITY_NAME_FULL": "万科企业股份有限公司",
+                },
+            ],
+            "convertible_bonds": [
+                {"SECURITY_CODE": "000001", "SECURITY_NAME_FULL": "wrong collection"}
+            ],
+        },
+    )
+
+    assert (
+        adjudications._raw_value(
+            tmp_path,
+            EVENT_DC_IPO_SOURCE,
+            "20261208/raw_event_dc.json",
+            "000001",
+            "ipo_calendar[].SECURITY_NAME_FULL",
+        )
+        == "平安银行股份有限公司"
+    )
+    with pytest.raises(ValueError, match=r"exact ipo_calendar\[\]\.FIELD path"):
+        adjudications._raw_value(
+            tmp_path,
+            EVENT_DC_IPO_SOURCE,
+            "20261208/raw_event_dc.json",
+            "000001",
+            "convertible_bonds[].SECURITY_NAME_FULL",
+        )
+    with pytest.raises(ValueError, match="must occur exactly once"):
+        adjudications._raw_value(
+            tmp_path,
+            EVENT_DC_IPO_SOURCE,
+            "20261208/raw_event_dc.json",
+            "000003",
+            "ipo_calendar[].SECURITY_NAME_FULL",
         )
 
 

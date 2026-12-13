@@ -145,13 +145,14 @@ def main(argv=None):
     adjudication_pairs, adjudication_matrix, adjudication_problems = (
         _validated_adjudication_addenda(reg, source_records, base_pairs, declared_pairs)
     )
+    public_web_problems = pwa.validate_registry_adjudications(reg, Path(REPO_ROOT))
+    public_web_pairs, public_web_matrix = _validated_public_web_addenda(source_records, base_pairs)
     capture_path_pairs, capture_path_problems = _validated_capture_path_addenda(
         reg,
         source_records,
-        base_pairs | declared_pairs | adjudication_pairs,
+        base_pairs | declared_pairs | adjudication_pairs | public_web_pairs,
     )
-    public_web_problems = pwa.validate_registry_adjudications(reg, Path(REPO_ROOT))
-    addenda_pairs = declared_pairs | adjudication_pairs | capture_path_pairs
+    addenda_pairs = declared_pairs | adjudication_pairs | capture_path_pairs | public_web_pairs
     matrix_addenda = {key: set(value) for key, value in e3_matrix.items()}
     for additional_matrix in (
         contract_matrix,
@@ -159,6 +160,7 @@ def main(argv=None):
         empirical_matrix,
         source_contract_matrix,
         adjudication_matrix,
+        public_web_matrix,
     ):
         for key, value in additional_matrix.items():
             matrix_addenda.setdefault(key, set()).update(value)
@@ -268,7 +270,11 @@ def main(argv=None):
         f"parity[adjudication-addenda]: "
         f"{'PASS' if not adjudication_problems else 'FAIL'} {len(adjudication_pairs)} 条"
     )
-    print(f"parity[public-web-adjudications]: " f"{'PASS' if not public_web_problems else 'FAIL'}")
+    print(
+        f"parity[public-web-adjudications]: "
+        f"{'PASS' if not public_web_problems else 'FAIL'} "
+        f"{len(public_web_pairs)} non-baseline paths"
+    )
     for problem in public_web_problems:
         print("  public-web FAIL:", problem)
     print(
@@ -330,6 +336,43 @@ def main(argv=None):
         return 1
     print("PASS: registry 双重 parity 全部通过（原生 token + §零·B 投影）")
     return 0
+
+
+def _validated_public_web_addenda(
+    source_records: list[dict], base_pairs: set[tuple[str, str]]
+) -> tuple[set[tuple[str, str]], dict[str, set[str]]]:
+    """Admit non-baseline fields backed by a replayable public-page decision."""
+    declared: set[tuple[str, str]] = set()
+    matrix_addenda: dict[str, set[str]] = {}
+    for row in source_records:
+        if row.get("status") != "verified" or row.get("status_resolution") != pwa.RESOLUTION:
+            continue
+        pair = (row["source"], row["code"])
+        history = row.get("adjudications")
+        status_evidence = row.get("status_evidence")
+        active_ids = (
+            status_evidence.get("public_web_adjudication_ids", [])
+            if isinstance(status_evidence, dict)
+            else []
+        )
+        if not isinstance(history, list) or not isinstance(active_ids, list):
+            continue
+        has_active_public_web_decision = any(
+            isinstance(item, dict)
+            and item.get("id") in active_ids
+            and item.get("action") == pwa.VALID_ACTION
+            and item.get("status") == "verified"
+            and item.get("evidence_basis") == "official_page_value_observation"
+            for item in history
+        )
+        if not has_active_public_web_decision:
+            continue
+        if pair not in base_pairs:
+            declared.add(pair)
+        canonical = row.get("canonical")
+        if isinstance(canonical, str) and canonical:
+            matrix_addenda.setdefault(canonical, set()).add(_normalize_matrix_source(pair[0]))
+    return declared, matrix_addenda
 
 
 def _pairs_to_field_sources(pairs: set[tuple[str, str]]) -> dict[str, set[str]]:

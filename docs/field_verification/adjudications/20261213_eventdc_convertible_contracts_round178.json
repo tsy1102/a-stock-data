@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-13",
+  "evidence_file": "docs/field_verification/adjudications/20261213_eventdc_convertible_contracts_round178.md",
+  "evidence_sha256": "cd82619c37a866997b706f50822568927a8d1040519dd75c8ba4d64a9dfe5bdd",
+  "decisions": [
+    {
+      "id": "20261213-eventdc-cb-security-code",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].SECURITY_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "convertible_bond_security_code",
+      "meaning": "该可转债记录自身的证券代码（官网列名“债券代码”），不是正股代码。",
+      "unit": "",
+      "rationale": "项目 stock_common/sc_datasource/_convertible.py::convertible_bonds() 通过 RPT_BOND_CB_LIST 获取可转债记录，原响应键透传到 raw_event_dc.convertible_bonds[].SECURITY_CODE。东方财富可转债页面表头以 data-field=SECURITY_CODE 精确绑定“债券代码”；2026-12-08 留存响应该路径 500/500 非空。只确认该精确东财路径，不与正股代码或其他接口字段建立映射。",
+      "source_contract": {
+        "authority": "东方财富新股申购/可转债官方页面及其第一方 xglist.js",
+        "revision": "页面于 2026-12-13 02:28 UTC 通过 Chrome 核验；xglist.js 同日既有快照 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；未提供版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST', columns='ALL') response.data[*].SECURITY_CODE -> raw_event_dc.convertible_bonds[].SECURITY_CODE",
+        "locator": "可转债表头 th[data-field='SECURITY_CODE'] 标题为“债券代码”；2026-12-08 保留响应 500/500 非空。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-bond-short-name",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].SECURITY_NAME_ABBR"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "convertible_bond_short_name",
+      "meaning": "该可转债记录自身的简称（官网列名“债券简称”），不是正股简称。",
+      "unit": "",
+      "rationale": "项目 stock_common/sc_datasource/_convertible.py::convertible_bonds() 通过 RPT_BOND_CB_LIST 获取可转债记录，原响应键透传到 raw_event_dc.convertible_bonds[].SECURITY_NAME_ABBR。东方财富可转债页面表头以 data-field=SECURITY_NAME_ABBR 精确绑定“债券简称”；2026-12-08 留存响应该路径 500/500 非空。正股简称在同一页面使用另一个字段，不在本决定中合并。",
+      "source_contract": {
+        "authority": "东方财富新股申购/可转债官方页面及其第一方 xglist.js",
+        "revision": "页面于 2026-12-13 02:28 UTC 通过 Chrome 核验；xglist.js 同日既有快照 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；未提供版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST', columns='ALL') response.data[*].SECURITY_NAME_ABBR -> raw_event_dc.convertible_bonds[].SECURITY_NAME_ABBR",
+        "locator": "可转债表头 th[data-field='SECURITY_NAME_ABBR'] 标题为“债券简称”；2026-12-08 保留响应 500/500 非空。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-subscription-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].PUBLIC_START_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "convertible_bond_subscription_date",
+      "meaning": "该可转债发行申购日期；官网以 data-field=PUBLIC_START_DATE 绑定列名“申购日期”。它不是项目采集日期、目录目标数据日或行情来源实际数据日。",
+      "unit": "日期",
+      "rationale": "项目 stock_common/sc_datasource/_convertible.py::convertible_bonds() 通过 RPT_BOND_CB_LIST 获取可转债记录，原响应键透传到 raw_event_dc.convertible_bonds[].PUBLIC_START_DATE。东方财富可转债页面表头以 data-field=PUBLIC_START_DATE 精确绑定“申购日期”；2026-12-08 留存响应该路径 500/500 非空，441 个不同日期。项目事件日期与采集/来源数据日期分开登记。",
+      "source_contract": {
+        "authority": "东方财富新股申购/可转债官方页面及其第一方 xglist.js",
+        "revision": "页面于 2026-12-13 02:28 UTC 通过 Chrome 核验；xglist.js 同日既有快照 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；未提供版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST', columns='ALL') response.data[*].PUBLIC_START_DATE -> raw_event_dc.convertible_bonds[].PUBLIC_START_DATE",
+        "locator": "可转债表头 th[data-field='PUBLIC_START_DATE'] 标题为“申购日期”；2026-12-08 保留响应 500/500 非空。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-subscription-code",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].CORRECODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "convertible_bond_subscription_code",
+      "meaning": "该可转债发行申购使用的代码，官网以 data-field=CORRECODE 绑定列名“申购代码”；不是债券交易代码或正股代码。",
+      "unit": "",
+      "rationale": "项目 stock_common/sc_datasource/_convertible.py::convertible_bonds() 通过 RPT_BOND_CB_LIST 获取可转债记录，原响应键透传到 raw_event_dc.convertible_bonds[].CORRECODE。东方财富可转债页面表头以 data-field=CORRECODE 精确绑定“申购代码”；2026-12-08 留存响应该路径 500/500 非空，443 个不同值。相同页面另有债券代码及正股代码列，字段角色可以直接区分。",
+      "source_contract": {
+        "authority": "东方财富新股申购/可转债官方页面及其第一方 xglist.js",
+        "revision": "页面于 2026-12-13 02:28 UTC 通过 Chrome 核验；xglist.js 同日既有快照 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；未提供版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST', columns='ALL') response.data[*].CORRECODE -> raw_event_dc.convertible_bonds[].CORRECODE",
+        "locator": "可转债表头 th[data-field='CORRECODE'] 标题为“申购代码”；2026-12-08 保留响应 500/500 非空。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-listing-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].LISTING_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "convertible_bond_listing_date",
+      "meaning": "该可转债的上市日期字段，官网以 data-field=LISTING_DATE 绑定列名“上市时间”；不代表项目采集日期或接口行情来源实际数据日。",
+      "unit": "日期",
+      "rationale": "项目 stock_common/sc_datasource/_convertible.py::convertible_bonds() 通过 RPT_BOND_CB_LIST 获取可转债记录，原响应键透传到 raw_event_dc.convertible_bonds[].LISTING_DATE。东方财富可转债页面表头以 data-field=LISTING_DATE 精确绑定“上市时间”；2026-12-08 留存响应该路径 499/500 非空，429 个不同日期。唯一空值保留，不用申购日期或中签号发布日补填，也不据此判断其余日期的来源数据日。",
+      "source_contract": {
+        "authority": "东方财富新股申购/可转债官方页面及其第一方 xglist.js",
+        "revision": "页面于 2026-12-13 02:28 UTC 通过 Chrome 核验；xglist.js 同日既有快照 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；未提供版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST', columns='ALL') response.data[*].LISTING_DATE -> raw_event_dc.convertible_bonds[].LISTING_DATE",
+        "locator": "可转债表头 th[data-field='LISTING_DATE'] 标题为“上市时间”；2026-12-08 保留响应 499/500 非空。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    }
+  ]
+}

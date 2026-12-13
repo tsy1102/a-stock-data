@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.9.49] - 2026-12-13
+
+### 字段轮转第 178 轮：定案东方财富可转债列表五条字段
+- 通过东方财富可转债官方表格的精确 `data-field` 标签与项目 `RPT_BOND_CB_LIST` 原始路径对应，定案债券代码、债券简称、申购日期、申购代码和上市时间；不与正股字段、其他接口或来源建立映射。
+- 审计 2026-12-08 留存的 500 条响应：前四项各 500 条非空，上市日期 499 条非空；保留一条空上市日期，不用其他日期填补。业务申购/上市日期不作为采集或行情数据日。
+- 未知字段总数从 423 降至 418，其中 event_dc IPO 路径 79 条、可转债路径 30 条；其他未决字段继续留在队列。
+- 注册表扩展改变了 CLS `int/list` 暂缓审阅引用的整文件哈希；逐项确认字段记录与其他证据未变后刷新哈希，保留原暂缓裁决和证据失效重开规则。
+- 本轮证据、完整样本摘录和裁决见[第 178 轮报告](docs/field_verification/research/20261213_unknown_field_rotation_round178.md)、[来源契约记录](docs/field_verification/adjudications/20261213_eventdc_convertible_contracts_round178.md)及[500 条样本摘录](docs/field_verification/research/20261213_eventdc_convertible_contract_samples_round178.csv)。
+
 ## [17.9.48] - 2026-12-13
 
 ### 字段轮转第 177 轮：修复 event_dc IPO 采样范围并补齐字段登记

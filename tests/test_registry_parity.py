@@ -1288,7 +1288,7 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-11-27 SSE e-interaction source-contract review adds the asker,
     # question, and company-answer text paths.
     # The 2026-12-13 Eastmoney event_dc review adds 21 IPO/convertible-bond
-    # source-contract paths.
+    # source-contract paths; round 178 confirms five more convertible-bond fields.
     # The 2026-11-27 ELTDX metadata review adds category and sort_by; rank is
     # already included in the historical baseline.
     # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
@@ -1300,7 +1300,7 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-06 F10 request/news review adds five exact paths.
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
     # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
-    assert len(pairs) == 325
+    assert len(pairs) == 330
     assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
@@ -1999,11 +1999,11 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         and row["status_resolution"] == "runtime_path_unregistered"
     }
     assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 79
-    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 35
+    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 30
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 81
+    assert len(captured) - len(unregistered_paths) == 86
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2256,6 +2256,11 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "市场源(market_sources)",
             "cls_market_emotion.limit_up_board.高度板.count",
         ),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].CORRECODE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].LISTING_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].PUBLIC_START_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].SECURITY_CODE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].SECURITY_NAME_ABBR"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
         ("开盘啦(kpl_limit_up_detail)", "main_buy"),

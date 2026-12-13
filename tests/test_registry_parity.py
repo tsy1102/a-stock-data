@@ -1287,9 +1287,9 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # Includes the 2026-11-26 SZSE ETF investment-category contract.
     # The 2026-11-27 SSE e-interaction source-contract review adds the asker,
     # question, and company-answer text paths.
-    # The 2026-12-13 Eastmoney event_dc review adds 21 IPO/convertible-bond
-    # source-contract paths; rounds 178 and 179 confirm 5 and 27 more
-    # convertible-bond fields, respectively.
+    # The 2026-12-13 Eastmoney event_dc reviews add 21 IPO/convertible-bond
+    # paths, then 5 and 27 convertible-bond details, plus 37 IPO fields in
+    # round 180.
     # The 2026-11-27 ELTDX metadata review adds category and sort_by; rank is
     # already included in the historical baseline.
     # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
@@ -1301,7 +1301,7 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-06 F10 request/news review adds five exact paths.
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
     # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
-    assert len(pairs) == 357
+    assert len(pairs) == 394
     assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
@@ -2031,12 +2031,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 79
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 42
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 113
+    assert len(captured) - len(unregistered_paths) == 150
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2339,6 +2339,47 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "开盘红(Levistock适配)",
             "GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]",
         ),
+    } | {
+        ("东财-event_dc(IPO发行记录)", f"ipo_calendar[].{code}")
+        for code in (
+            "SECURITY_CODE",
+            "SECURITY_NAME",
+            "TRADE_MARKET",
+            "REVIEW_DATE",
+            "ISSUE_WAY",
+            "PRICE_WAY",
+            "INDUSTRY_NAME",
+            "INDUSTRY_PE_RATIO",
+            "FREECAP_AVG_DATE",
+            "FREECAP_AVG_LOWER",
+            "TOTAL_APPLY_NUM",
+            "ENQUIRY_SHARE_NUM",
+            "BALLOT_NUM",
+            "OFFLINE_PLACING_NUM",
+            "OFFLINE_PLACING__DATE",
+            "OFFLINE_VAP_OBJECT",
+            "OFFLINE_VAP_RATIO",
+            "OFFLINE_VAS_MULTIPLE",
+            "OFFLINE_VATS",
+            "OFFLINE_VATS_NONUNIT",
+            "ONLINE_VA_NUM",
+            "ONLINE_VA_SHARES",
+            "ONLINE_VASHARES_NONUNIT",
+            "ONLINE_ISSUE_DATE",
+            "ONLINE_PAY_DATE",
+            "ONLINE_REFUND_DATE",
+            "RESULT_NOTICE_DATE",
+            "ONLINE_ISSUE_RATIO",
+            "ONLINE_ES_MULTIPLE",
+            "APPLY_AMT_UPPER",
+            "ONLINE_FUND_UPPER",
+            "IS_BEIJING",
+            "IS_BALLOT_NUM",
+            "PER_SHARES_INCOME",
+            "ONLINE_APPLY_LOWER",
+            "ASSIGN_DATE",
+            "SECURITY_NAME_ABBR",
+        )
     }
     market_count_decisions = {
         "cls_market_emotion.up_down_dis.rise_num": "cls_market_emotion_rise_stock_count",

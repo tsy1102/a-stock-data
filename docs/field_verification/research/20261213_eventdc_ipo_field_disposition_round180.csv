@@ -1,0 +1,80 @@
+﻿source,code_path,status_before,resolution_before,sample_rows,key_present_rows,nonempty_rows,disposition,reason_or_meaning
+东财-event_dc(IPO发行记录),ipo_calendar[].APPLY_AMT_UPPER,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网上申购资金上限，原始单位万元；由申购上限股数乘发行价后换算。
+东财-event_dc(IPO发行记录),ipo_calendar[].APPLY_DATE_NUM,unverified,runtime_path_unregistered,40,40,40,remain_unverified,可复现为申购日相对上游更新日的动态排序编码，但无官方定义且基准随更新时间变化，不能解释成业务日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].ASSIGN_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网上中签率/配售比例公告日期，是发行流程事件日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].BALLOT_NUM,unverified,runtime_path_unregistered,40,40,18,verified_by_source_contract,网上发行中签号码文本，按末位数位数分组列出；不是中签数量或投资者个人中签结果。
+东财-event_dc(IPO发行记录),ipo_calendar[].BOARD_CODE,unverified,runtime_path_unregistered,40,40,20,remain_unverified,板块编码没有完整官方码表。
+东财-event_dc(IPO发行记录),ipo_calendar[].BVPS,unverified,runtime_path_unregistered,40,40,20,remain_unverified,官方报告口径/时点未确认，缺少足以排除替代释义的对照。
+东财-event_dc(IPO发行记录),ipo_calendar[].CONTINUOUS_1WORD_PX,unverified,runtime_path_unregistered,40,40,0,remain_unverified,连续一字板相关字段但价格口径/单位未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].CONTINUOUS_N1WORD_NUM,unverified,runtime_path_unregistered,40,40,15,remain_unverified,字段代码与相近路径有差异，官方定义未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].CONTINUOUS_ONEWORD_NUM,unverified,runtime_path_unregistered,40,40,0,remain_unverified,与相近一字板计数字段不能仅按名称合并。
+东财-event_dc(IPO发行记录),ipo_calendar[].CURRENT_ONEWORD_NUM,unverified,runtime_path_unregistered,40,40,0,remain_unverified,当前一字板状态/数量的定义和更新时点未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].ENQUIRY_SHARE_NUM,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,与 TOTAL_APPLY_NUM 同一初步询价累计报价股数，以股为单位保存。
+东财-event_dc(IPO发行记录),ipo_calendar[].FREECAP_AVG_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网下申购所用市值的确认日期，是发行事件日期，不是采集日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].FREECAP_AVG_LOWER,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网下申购需配市值门槛金额；目标原始单位为元，页面以万元展示。
+东财-event_dc(IPO发行记录),ipo_calendar[].FREEZE_FUND,unverified,runtime_path_unregistered,40,40,0,remain_unverified,样本空值或低信息，尚无可区分的有效观察。
+东财-event_dc(IPO发行记录),ipo_calendar[].INDUSTRY_CODE,unverified,runtime_path_unregistered,40,40,19,remain_unverified,行业分类代码表和版本未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].INDUSTRY_NAME,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,东方财富在 IPO 记录中列出的所属行业名称。
+东财-event_dc(IPO发行记录),ipo_calendar[].INDUSTRY_PE_RATIO,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,东方财富 IPO 页面列出的行业市盈率参考值；不推断计算窗口、基准日或公式。
+东财-event_dc(IPO发行记录),ipo_calendar[].ISSUE_STATE,unverified,runtime_path_unregistered,40,40,20,remain_unverified,取值恒定且没有状态枚举或变化样本。
+东财-event_dc(IPO发行记录),ipo_calendar[].ISSUE_WAY,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,IPO 发行方式组合文本，可包含战略配售、网下询价配售、网上定价发行等多项。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_1YEAR,unverified,runtime_path_unregistered,40,40,40,remain_unverified,标志规则无官方定义，样本缺少可区分的正反例。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_1YEAR_APPLY,unverified,runtime_path_unregistered,40,40,40,remain_unverified,标志规则无官方定义，样本缺少可区分的正反例。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_BALLOT_NUM,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,是否已有网上中签号码记录；1 表示官方中签号码数据存在，不代表投资者个人中签。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_BEIJING,unverified,runtime_path_unregistered,40,40,40,verified_by_source_contract,是否为北交所 IPO：1 表示北交所，0 表示其他市场。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_CALENDAR_DATA,unverified,runtime_path_unregistered,40,40,20,remain_unverified,有信息量的正例不足，缺少官方释义。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_PROFIT,unverified,runtime_path_unregistered,40,40,20,remain_unverified,与盈利正负不等价，存在样本反例。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_REGISTRATION_NEW,unverified,runtime_path_unregistered,40,40,40,remain_unverified,注册制标志适用边界未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_UNOPEN,unverified,runtime_path_unregistered,40,40,20,remain_unverified,缺少能区分未上市、未开板和其他状态的样本。
+东财-event_dc(IPO发行记录),ipo_calendar[].IS_VALID,unverified,runtime_path_unregistered,40,40,20,remain_unverified,字段有效性规则未公开。
+东财-event_dc(IPO发行记录),ipo_calendar[].KB_TRADE_DATE,unverified,runtime_path_unregistered,40,40,17,remain_unverified,上市日偏移受节假日影响不稳定，未找到官方标签或完整交易日规则。
+东财-event_dc(IPO发行记录),ipo_calendar[].MARKET,unverified,runtime_path_unregistered,40,40,20,remain_unverified,与其他市场字段的关系未由官方说明，不能按名称合并。
+东财-event_dc(IPO发行记录),ipo_calendar[].MARKET_TYPE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,市场分类枚举以及与其他版本字段的关系未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].MARKET_TYPE_NEW,unverified,runtime_path_unregistered,40,40,40,remain_unverified,新旧市场分类版本边界和代码表未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].NETFLOWIN,unverified,runtime_path_unregistered,40,40,18,remain_unverified,字段语义、正负方向及金额单位缺少官方标签。
+东财-event_dc(IPO发行记录),ipo_calendar[].NEWEST_PRICE,unverified,runtime_path_unregistered,40,40,0,remain_unverified,动态行情值的时点和复权/报价口径未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE,unverified,runtime_path_unregistered,40,40,1,remain_unverified,当前目标样本仅 1 条非空；虽然单条可对应北交所接口倍数，但不足以确认路径的稳定口径。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ,unverified,runtime_path_unregistered,40,40,1,remain_unverified,当前目标样本仅 1 条非空；虽然单条与另一北交所倍数吻合，但不足以确认长期含义。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_PLACING_NUM,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网下最终配售数量。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_PLACING_UPPER,unverified,runtime_path_unregistered,40,40,20,remain_unverified,上限字段的业务阶段及与其他申购上限字段的区别未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_PLACING__DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网下配售日期；保留来源路径中的双下划线。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_VAP_OBJECT,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,网下有效申购户数。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_VAP_RATIO,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,网下配售比例/中签率；原始值使用百分数百分点，不是 0 到 1 比例。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_VAS_MULTIPLE,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,网下有效申购相对于网下配售数量的认购倍数。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_VATS,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,网下有效申购股数，目标原始响应单位为万股。
+东财-event_dc(IPO发行记录),ipo_calendar[].OFFLINE_VATS_NONUNIT,unverified,runtime_path_unregistered,40,40,18,verified_by_source_contract,网下有效申购股数，以股为单位保存。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_APPLY_LOWER,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,北交所网上申购最低股数/一个申购单位的股数。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_ES_MULTIPLE,unverified,runtime_path_unregistered,40,40,39,verified_by_source_contract,网上有效申购倍数。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_FUND_UPPER,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,网上申购资金上限，原始单位元；等于申购上限股数乘发行价。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_ISSUE_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网上申购日期，是 IPO 发行流程事件日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_ISSUE_RATIO,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网上配售比例/中签率的百分数百分点值。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_PAY_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网上申购缴款日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_REFUND_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,网上申购退款日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_VASHARES_NONUNIT,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,网上有效申购股数，以股为单位保存。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_VA_NUM,unverified,runtime_path_unregistered,40,40,39,verified_by_source_contract,网上有效申购户数。
+东财-event_dc(IPO发行记录),ipo_calendar[].ONLINE_VA_SHARES,unverified,runtime_path_unregistered,40,40,39,verified_by_source_contract,网上有效申购股数；此接口按板块保存不同单位：北交所为股，沪深为万股。
+东财-event_dc(IPO发行记录),ipo_calendar[].OPEN_CHANGERATE,unverified,runtime_path_unregistered,40,40,1,remain_unverified,当前样本低信息，未找到该值对应的业务定义。
+东财-event_dc(IPO发行记录),ipo_calendar[].ORG_CODE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,组织代码命名空间及复用规则未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].ORIG_TRANSFER_NUM,unverified,runtime_path_unregistered,40,40,0,remain_unverified,字段路径无法对应到公开 IPO 官方指标。
+东财-event_dc(IPO发行记录),ipo_calendar[].PER_SHARES_INCOME,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,北交所 IPO 每100股对应的获利金额。
+东财-event_dc(IPO发行记录),ipo_calendar[].PE_TTM,unverified,runtime_path_unregistered,40,40,0,remain_unverified,当前 IPO 事件路径的字段来源、样本期和口径未闭环。
+东财-event_dc(IPO发行记录),ipo_calendar[].PREDICT_ONFUND_UPPER,unverified,runtime_path_unregistered,40,40,20,remain_unverified,页面显示为预测市值回退字段，但原始值和展示单位关系仍不清楚。
+东财-event_dc(IPO发行记录),ipo_calendar[].PRICE_WAY,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,该 IPO 的定价方式类别/文本，例如直接定价；不是发行价格。
+东财-event_dc(IPO发行记录),ipo_calendar[].REGISTERED_TYPE,unverified,runtime_path_unregistered,40,40,15,remain_unverified,注册类别字段口径与完整枚举未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].RESULT_NOTICE_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,本次新股发行结果公告日期。
+东财-event_dc(IPO发行记录),ipo_calendar[].REVIEW_DATE,unverified,runtime_path_unregistered,40,40,20,verified_by_source_contract,该发行人 IPO 上市委审议日期，是发行审核事件日期，不是采集日或行情数据日。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECUCODE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,带市场后缀标识的命名空间和官方中文释义未在当前目标接口契约中证明。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECURITY_CODE,unverified,runtime_path_unregistered,40,40,40,verified_by_source_contract,该 IPO 记录所对应的证券代码，不是申购代码。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECURITY_INNER_CODE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,上游内部标识，缺少公开定义或官方映射。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECURITY_NAME,unverified,runtime_path_unregistered,40,40,40,verified_by_source_contract,IPO 证券简称；本路径对应官方新股表的简称字段。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECURITY_NAME_ABBR,unverified,runtime_path_unregistered,40,40,40,verified_by_source_contract,IPO 证券简称；不等同发行人法定全称。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECURITY_NAME_FULL,unverified,runtime_path_unregistered,40,40,20,remain_unverified,发行人法定全称与证券简称的精确字段角色未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].SECURITY_TYPE_CODE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,证券类型代码表及适用范围未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].START_DATE,unverified,runtime_path_unregistered,40,40,20,remain_unverified,日程响应中同一日期可对应多个 DATE_TYPE，事件含义不唯一。
+东财-event_dc(IPO发行记录),ipo_calendar[].STAR_SIGN,unverified,runtime_path_unregistered,40,40,20,remain_unverified,标志所表示的板块/风险类别未由官方定义。
+东财-event_dc(IPO发行记录),ipo_calendar[].SUSPENSION_STATE,unverified,runtime_path_unregistered,40,40,0,remain_unverified,停牌状态代码表和事件适用范围未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].TOTAL_APPLY_NUM,unverified,runtime_path_unregistered,40,40,19,verified_by_source_contract,初步询价累计报价股数，目标响应单位为万股。
+东财-event_dc(IPO发行记录),ipo_calendar[].TRADE_MARKET,unverified,runtime_path_unregistered,40,40,40,verified_by_source_contract,该 IPO 证券对应的上市地点或交易所名称。
+东财-event_dc(IPO发行记录),ipo_calendar[].TRADE_MARKET_CODE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,仅特定值能从页面分支识别；完整代码映射未确认。
+东财-event_dc(IPO发行记录),ipo_calendar[].TRADE_MARKET_CST,unverified,runtime_path_unregistered,40,40,40,remain_unverified,CST 后缀和该代码命名空间没有官方解释。
+东财-event_dc(IPO发行记录),ipo_calendar[].TYPE,unverified,runtime_path_unregistered,40,40,40,remain_unverified,类型代码缺少官方枚举定义。

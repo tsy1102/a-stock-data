@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 879 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 897 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3068,8 +3068,11 @@
 | 东财-em_kline_f61 | `dktotal` | daily_kline_record_count | Eastmoney 日 K 查询结果中，服务端报告的可用历史日 K 记录总数。结论限于项目当前请求：klt=101（日线）、fqt=0（不复权）、未传 beg、end=20500101、lmt=150；不等于本次返回 klines 数量，也不外推为上市以来全部交易日数或其他请求参数下的总记录数。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AFTER_ISSUE_PE` | ipo_record_after_issue_pe | 该 IPO 记录的发行市盈率。官方新股页在原始值存在时直接使用该值显示；原始值为空时页面可回退到预测值。此定义只适用于原始字段，不包括页面回退计算值。具体估值时点未由该字段模板说明。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AMPLITUDE` | ipo_first_day_amplitude_pct | 该 IPO 证券上市首日振幅；以 `(首日最高价 - 首日最低价) / 前收 × 100` 对照首日 K 线，6/6 在 0.005 个百分点内吻合。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_AMT_UPPER` | eastmoney_ipo_online_max_subscription_funds_10k | 网上申购资金上限，原始单位万元；由申购上限股数乘发行价后换算。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_DATE` | ipo_record_subscription_date | 该 IPO 记录所列的申购日期，是发行事件日期；不是采集日、来源数据日或上市日期。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ASSIGN_DATE` | eastmoney_ipo_online_placement_ratio_notice_date | 网上中签率/配售比例公告日期，是发行流程事件日期。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AVERAGE_PRICE` | ipo_yield_price_reference_yuan | IPO_YIELD 使用的价格基准。6 只跨 2023–2026 年、沪深不同板块样本中，均匹配上市后第 5 个交易日成交量加权均价，绝对误差不超过 0.0018 元；它不同于首日 LD_AVERAGE_PRICE、开板日 OPEN_AVERAGE_PRICE，也不是 TOTAL_CHANGE 的基价。当前只把第五交易日口径限定到已核样本，不外推所有历史发行制度。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].BALLOT_NUM` | eastmoney_ipo_winning_number_text | 网上发行中签号码文本，按末位数位数分组列出；不是中签数量或投资者个人中签结果。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BALLOT_PAY_DATE` | ipo_subscription_payment_date | 该 IPO 记录对应发行安排中需缴纳申购/中签认购款的日期；日期随发行制度变化，不能统一假设等于申购日或 T+2。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CHANGE` | ipo_latest_quote_change_yuan | IPO 列表所列的最新报价涨跌额；5 条同股同日可比样本与官方最新报价变化值一致。 对未核明的来源实际报价日不外推为采集目标数据日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CHANGE_RATE` | ipo_latest_quote_change_rate_pct | IPO 列表所列的最新报价涨跌幅；5 条同股同日可比样本与官方最新报价涨幅值一致。 对未核明的来源实际报价日不外推为采集目标数据日。 | `verified` |
@@ -3077,12 +3080,16 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CONTINUOUS_1WORD_NUM` | ipo_consecutive_one_word_board_count | 该 IPO 记录对应股票连续一字板数；东方财富页面不对注册制 IPO 统计此指标，空值不得解释为零。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].DEC_SUMFINA` | ipo_gross_funds_raised_native_unit | IPO 募集资金总额。两份发行人正式文件与接口值经单位换算后吻合；另有 420/500 条记录与 ISSUE_PRICE × ISSUE_NUM（万股）按市场原生单位折算相符。其余 80 条差异未逐项归因，不视为公式反例。沪深以亿元计，北交所以元计。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].EACHBALLOT_SHARES` | ipo_lottery_lot_shares | 中一签对应的获配股数；与 MZYQ_PAY_FUND / ISSUE_PRICE 的反算在 343 条可比记录中一致。按发行板块/时期保留实际股数，不假设所有历史签号都固定为 500 股。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].FREECAP_AVG_LOWER` | eastmoney_ipo_offline_min_market_value | 网下申购需配市值门槛金额；目标原始单位为元，页面以万元展示。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_PE` | ipo_legacy_industry_pe | IPO 记录中的参考行业市盈率；在 20 条历史记录中与已核的 INDUSTRY_PE_NEW 数值 20/20 一致，但本结论限于该历史接口样本，不外推到当前发行制度或其他市场。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_PE_RATIO` | eastmoney_ipo_industry_pe_ratio | 东方财富 IPO 页面列出的行业市盈率参考值；不推断计算窗口、基准日或公式。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].INFO_CODE` | ipo_prospectus_document_code | 东方财富用于构造该 IPO 记录招股说明书/意向书 PDF 链接的文档代码。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IPO_YIELD` | ipo_yield_pct | IPO 价格基准收益率，按 `(AVERAGE_PRICE / ISSUE_PRICE - 1) × 100`；样本中 AVERAGE_PRICE 是该字段自己的收益价格基准，不与 TOTAL_CHANGE 混用。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_NUM` | ipo_total_issue_shares_wan | 该 IPO 发行记录的发行总股数，官方页面以万股显示；不是网上发行数量或发行后总股本。历史记录可能存在取整、截断或旧数据差异，万科样本与正式股数折算结果相差约 0.31%。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_PRICE` | ipo_issue_price_per_share | 该 IPO 发行记录的每股发行价格，不是上市首日价格或当前价格。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_WAY` | eastmoney_ipo_issue_methods | IPO 发行方式组合文本，可包含战略配售、网下询价配售、网上定价发行等多项。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_WAY_EXPLAIN` | ipo_issue_way_explanation | 该 IPO 发行记录中对发行方式的文字说明；它与 ISSUE_WAY（发行方式类型）是不同字段。当前保留样本观察到“历史遗留”“本地发行”“认购证”等说明值。本结论确认字段角色，不表示完整发行流程分类，也不穷尽所有可能取值。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_BALLOT_NUM` | eastmoney_ipo_has_published_ballot_numbers | 是否已有网上中签号码记录；1 表示官方中签号码数据存在，不代表投资者个人中签。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_REGISTRATION` | ipo_registration_system_flag | 东方财富用于区分注册制与审批制页面展示分支的标记；1 表示注册制，0 表示非注册制分支。未确认其它可能编码。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_RISKWARNING` | ipo_risk_warning_flag | 东方财富 IPO 记录中的风险警示标记（0/1）。保留样本中值 1 均对应 *ST 记录；深交所规则将 *ST 定义为退市风险警示标识、将 ST 定义为其他风险警示标识。样本未含纯 ST 记录，不外推该枚举情形。该字段没有单独来源日期，不以 UP_DATE 或采集目录日作为状态生效日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LATELY_PRICE` | ipo_record_latest_price | 东方财富新股申购页所列的该证券最新价；响应没有给出此价格自身的来源实际日期，不得自动解释为目录目标数据日的收盘价。 | `verified` |
@@ -3095,8 +3102,14 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MZYQ_PAY_FUND` | ipo_lottery_payment_amount_yuan | IPO 中签后每签应缴金额；等于发行价乘以每签获配股数，343/343 复算吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETSUMFINA` | ipo_net_funds_raised_native_unit | IPO 募集资金净额。两份发行人正式招股说明书金额与接口值经单位换算后吻合；单位随市场：沪深亿元、北交所元。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OD_HIGH_CHANGE` | ipo_first_day_high_change_pct | 同一 IPO 发行记录中的首日最高涨幅历史字段；20 条历史记录中与官方页面已标注的 LD_HIGH_CHANG 20/20 一致。该同路径关系限于现有历史记录，未见现代记录，不外推字段版本。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING__DATE` | eastmoney_ipo_offline_placement_date | 网下配售日期；保留来源路径中的双下划线。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VAP_RATIO` | eastmoney_ipo_offline_placement_ratio | 网下配售比例/中签率；原始值使用百分数百分点，不是 0 到 1 比例。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_APPLY_LOWER` | eastmoney_ipo_online_min_subscription_shares | 北交所网上申购最低股数/一个申购单位的股数。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_APPLY_PRICE` | eastmoney_ipo_online_application_price_after_inquiry | 发行人与联席主承销商根据初步询价结果提供给网上投资者申报的价格；东方财富明确说明这不是最终发行价，发行价确定后会更新。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_FUND_UPPER` | eastmoney_ipo_online_max_subscription_funds | 网上申购资金上限，原始单位元；等于申购上限股数乘发行价。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ISSUE_NUM` | ipo_online_issue_shares | 该 IPO 记录对应网上发行的股票数量；原始接口单位为股，东方财富列表按万股显示。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ISSUE_RATIO` | eastmoney_ipo_online_placement_ratio | 网上配售比例/中签率的百分数百分点值。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_VA_SHARES` | eastmoney_ipo_online_valid_shares_board_unit | 网上有效申购股数；此接口按板块保存不同单位：北交所为股，沪深为万股。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OPEN_DATE` | ipo_open_board_date | 该 IPO 记录对应股票的开板日期，不等同于上市日期；早期样本相同仅源于上市首日开板。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ORG_TYPE` | ipo_record_bank_stock_classification | IPO 发行记录返回的银行股/非银行股分类文本。当前保留样本的值分别为“银行股”和“非银行股”。只确认该路径提供这类分类文字；东方财富未公开分类规则，不据此断言公司的法律组织形式、行业分类体系或未观察到的其他枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PE1` | eastmoney_ipo_page_predicted_issue_pe_1 | 东方财富新股页返回的预测发行市盈率1；第一方页面将它作为PE情景1的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
@@ -3114,14 +3127,19 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_PE` | eastmoney_ipo_predicted_issue_pe_candidate_1 | 东方财富新股页预测发行市盈率情景1输入字段；第一方 getPriceAndPe() 将它作为市盈率1。估值细节未公开。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_PE_THREE` | eastmoney_ipo_predicted_issue_pe_candidate_3 | 东方财富新股页预测发行市盈率情景3输入字段；第一方 getPriceAndPe() 将它作为市盈率3。当前近期样本20/20非空值为22.99，页面将其用于22.99倍情景。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_RAISE_FUNDS` | ipo_planned_fundraising_target_yi_cny | 东方财富 IPO 发行记录中的募资计划预测目标，单位为亿元。七个不同 IPO 事件的值与发行人招股文件所列拟投入募集资金或募资需求总额按万元换算为亿元后精确相等。它不等同于发行价乘发行股数得出的发行募集总额，不等同于扣除发行费用后的实际净额，也不保证代表发行完成后最新调整的募投预算。计划可在发行过程中调整；不以采集自然日或目录目标数据日推断方案版本时间。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PRICE_WAY` | eastmoney_ipo_pricing_method | 该 IPO 的定价方式类别/文本，例如直接定价；不是发行价格。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PROFIT` | ipo_record_per_sign_profit_yuan | 每中一签的获利金额。注册制个股按上市首日成交均价相对发行价计算；审批制个股按上市日期以外第一个非一字板交易日的成交均价计算。每签股数不跨板块、年代固定化。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].RECOMMEND_ORG` | ipo_sponsor_recommendation_org | IPO 保荐/推荐机构名称；两份发行人招股书锚点一致，并保留证券机构后续更名的法人连续性说明。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].REVIEW_DATE` | eastmoney_ipo_review_date | 该发行人 IPO 上市委审议日期，是发行审核事件日期，不是采集日或行情数据日。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME` | eastmoney_ipo_security_name | IPO 证券简称；本路径对应官方新股表的简称字段。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME_ABBR` | eastmoney_ipo_security_short_name | IPO 证券简称；不等同发行人法定全称。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SELECT_LISTING_DATE` | eastmoney_ipo_selected_listing_date | 东方财富新股页用于北交所 IPO 展示的选定上市日期；第一方前端在北交所记录中以该字段替代 LISTING_DATE 显示。其选择规则未公开。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TCHANGE_RATE` | ipo_issue_price_to_latest_price_change_pct | 接口最新价 TNEW_PRICE 相对发行价 ISSUE_PRICE 的涨幅，按 `(TNEW_PRICE / ISSUE_PRICE - 1) × 100`。接口没有在此字段内明确最新价自身的来源实际日期；未核日期时不得将其作为目标日行情。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TNEW_PRICE` | ipo_latest_price_yuan | 东方财富 IPO 列表所列的该证券最新价；6 股逐股核验均与截至 2026-11-20 的最新日 K 收盘价一致。响应的更新日期不等于价格来源日期；仍按最新报价字段保留日期资格限制。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TOTAL_CHANGE` | ipo_record_total_gain_pct | 东方财富新股页定义的 IPO 涨幅：注册制个股按上市首日成交均价相对发行价计算；审批制个股按上市日期以外第一个非一字板交易日的成交均价相对发行价计算。参照交易日依发行制度而异，不等同于统一的首日收盘涨幅。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TOTAL_RAISE_FUNDS` | ipo_actual_fundraising_total_yi_cny | 东方财富 IPO 发行记录中标注的实际募集资金总额，单位为亿元；这是平台报告值，历史个例可能与发行人原始公告存在精度差异。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TOTAL_SHARES` | ipo_total_share_capital_after_issue_shares | IPO 后总股本/总股本数量，单位为股；不是本次发行数量。三份发行人招股书锚点均与接口一致，含超额配售前口径。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET` | eastmoney_ipo_listing_venue | 该 IPO 证券对应的上市地点或交易所名称。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].UNDERWRITER_ORG` | ipo_underwriter_org_list | IPO 承销机构名称列表；可包含主承销商与联席主承销商，不保证等于单一保荐人。两份发行人招股书锚点一致，保留多机构列表和机构更名沿革。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ACTUAL_ISSUE_SCALE` | convertible_bond_issue_scale | 可转债初始发行规模/债券发行总额（发行面值合计）；不是当前剩余规模，也不表示扣除发行费用后的净募集资金。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_EXPIRE` | convertible_bond_term_years | 东方财富详情页标注的可转债存续期限（年）。提前终止或赎回后，该值可短于募集说明书原始约定期限；蓝思转债样本为2.1671年，正式募集说明书原始约定为6年。该字段不是剩余期限或到期日期。保留样本显示其与起息日至有效终止期间接近，但统一年化和终止日取值规则未公开。 | `verified` |

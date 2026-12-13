@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 3135；日常来源路径 2991：unverified 391、candidate 0、conflict 0、disproved 441；历史来源路径 144。
+> 注册字段路径 3135；日常来源路径 2991：unverified 354、candidate 0、conflict 0、disproved 441；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 362 |
+| 含义栏为空/占位 | 325 |
 | 含义栏有文本（仍未验证） | 29 |
 
 ### 历史状态证据的解析结果
@@ -27,7 +27,7 @@
 | `matched` | 19 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 157 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
-| `runtime_path_unregistered` | 106 | 按注册表原始状态判定代码保留 |
+| `runtime_path_unregistered` | 69 | 按注册表原始状态判定代码保留 |
 | `source_scoped_reference_status` | 4 | 精确来源路径状态优先于多来源汇总状态；字段语义仍未验证 |
 | `status_missing` | 6 | 缺少可用的历史状态记录 |
 
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（391）
+## 三、待破解字段（354）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -52,29 +52,18 @@ _无记录。_
 | ZHB-tipinfo | `[18]` | [18] | 业务语义未知（保留期样本恒空，低信息暂缓） | — | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 3. `tipinfo.dat` (财报日历与业绩快照，22 列，5,612 行) |
 | reports | `emIndustryCode` | emIndustryCode | 东财行业码 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.8.4.1 东财 reportapi 全量 51 字段表（V17.1.x 全量登记） |
 | reports | `orgType` | orgType | 机构类型标记 | — | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.8.4.1 东财 reportapi 全量 51 字段表（V17.1.x 全量登记） |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_AMT_UPPER` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_DATE_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ASSIGN_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].BALLOT_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BOARD_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BVPS` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CONTINUOUS_1WORD_PX` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CONTINUOUS_N1WORD_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CONTINUOUS_ONEWORD_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CURRENT_ONEWORD_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ENQUIRY_SHARE_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].FREECAP_AVG_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].FREECAP_AVG_LOWER` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].FREEZE_FUND` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_NAME` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_PE_RATIO` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_STATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_WAY` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_1YEAR` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_1YEAR_APPLY` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_BALLOT_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_BEIJING` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_CALENDAR_DATA` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_PROFIT` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_REGISTRATION_NEW` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
@@ -88,46 +77,20 @@ _无记录。_
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NEWEST_PRICE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING_UPPER` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING__DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VAP_OBJECT` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VAP_RATIO` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VAS_MULTIPLE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VATS` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VATS_NONUNIT` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_APPLY_LOWER` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ES_MULTIPLE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_FUND_UPPER` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ISSUE_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ISSUE_RATIO` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_PAY_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_REFUND_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_VASHARES_NONUNIT` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_VA_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_VA_SHARES` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OPEN_CHANGERATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ORG_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ORIG_TRANSFER_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PER_SHARES_INCOME` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PE_TTM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ONFUND_UPPER` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PRICE_WAY` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].REGISTERED_TYPE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].RESULT_NOTICE_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].REVIEW_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECUCODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_INNER_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME_ABBR` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME_FULL` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_TYPE_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].START_DATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].STAR_SIGN` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SUSPENSION_STATE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].TOTAL_APPLY_NUM` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
-| 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET_CODE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET_CST` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TYPE` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | — |

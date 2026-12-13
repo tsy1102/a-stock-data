@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-13",
+  "evidence_file": "docs/field_verification/adjudications/20261213_eventdc_ipo_semantics_round180.md",
+  "evidence_sha256": "5b5316fc6f99ff066342562344e4ec054f3ca827986993d805ab996a27394270",
+  "decisions": [
+    {
+      "id": "20261213-eventdc-ipo-security-code",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].SECURITY_CODE",
+        "path": "ipo_calendar[].SECURITY_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_security_code",
+      "meaning": "该 IPO 记录所对应的证券代码，不是申购代码。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 SECURITY_CODE 映射到“股票代码”；40/40 current rows nonempty; the field is also the official detail lookup key. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_CODE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].SECURITY_CODE -> raw_event_dc.ipo_calendar[].SECURITY_CODE",
+        "locator": "RPTA_APP_IPOAPPLY.SECURITY_CODE is the official IPO page stock-code key.",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-security-name",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].SECURITY_NAME",
+        "path": "ipo_calendar[].SECURITY_NAME"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_security_name",
+      "meaning": "IPO 证券简称；本路径对应官方新股表的简称字段。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 SECURITY_NAME 映射到“股票简称”；40/40 current rows nonempty. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_NAME 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].SECURITY_NAME -> raw_event_dc.ipo_calendar[].SECURITY_NAME",
+        "locator": "First-party xglist.js includes SECURITY_NAME and renders it as the IPO stock-name column.",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-trade-market",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].TRADE_MARKET",
+        "path": "ipo_calendar[].TRADE_MARKET"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_listing_venue",
+      "meaning": "该 IPO 证券对应的上市地点或交易所名称。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 TRADE_MARKET 映射到“上市地点”；40/40 nonempty; 20/20 BSE endpoint rows exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].TRADE_MARKET 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].TRADE_MARKET -> raw_event_dc.ipo_calendar[].TRADE_MARKET",
+        "locator": "IPO detail and same-provider issue-basic-info response; BSE same-key values checked.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-review-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].REVIEW_DATE",
+        "path": "ipo_calendar[].REVIEW_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_review_date",
+      "meaning": "该发行人 IPO 上市委审议日期，是发行审核事件日期，不是采集日或行情数据日。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 REVIEW_DATE 映射到“上会日期”；20/20 target rows; 18 exact same-provider rows and 2 exact SZSE result disclosures. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].REVIEW_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus Eastmoney official review list response.data[*].REVIEW_DATE -> raw_event_dc.ipo_calendar[].REVIEW_DATE",
+        "locator": "Eastmoney review page template binds item.REVIEW_DATE to 上会日期; target records compared by same security.",
+        "url": "https://datapc.eastmoney.com/da/review/"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-issue-way",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ISSUE_WAY",
+        "path": "ipo_calendar[].ISSUE_WAY"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_issue_methods",
+      "meaning": "IPO 发行方式组合文本，可包含战略配售、网下询价配售、网上定价发行等多项。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ISSUE_WAY 映射到“发行方式”；20/20 comparable detail rows exact; preserves multi-method text. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ISSUE_WAY 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].ISSUE_WAY -> raw_event_dc.ipo_calendar[].ISSUE_WAY",
+        "locator": "RPTA_APP_IPOAPPLY.ISSUE_WAY and same-key RPT_IPO_OTHERDETAILS; exact values.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-price-way",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PRICE_WAY",
+        "path": "ipo_calendar[].PRICE_WAY"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_pricing_method",
+      "meaning": "该 IPO 的定价方式类别/文本，例如直接定价；不是发行价格。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 PRICE_WAY 映射到“定价方式”；20/20 BSE endpoint rows exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].PRICE_WAY 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].PRICE_WAY -> raw_event_dc.ipo_calendar[].PRICE_WAY",
+        "locator": "Official BSE detail field PRICE_WAY and page label 定价方式.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-industry-name",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].INDUSTRY_NAME",
+        "path": "ipo_calendar[].INDUSTRY_NAME"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_industry_name",
+      "meaning": "东方财富在 IPO 记录中列出的所属行业名称。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 INDUSTRY_NAME 映射到“所属行业”；19/19 nonempty values exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].INDUSTRY_NAME 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].INDUSTRY_NAME -> raw_event_dc.ipo_calendar[].INDUSTRY_NAME",
+        "locator": "Official IPO detail industry field and same-provider other-details route.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-industry-pe-ratio",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].INDUSTRY_PE_RATIO",
+        "path": "ipo_calendar[].INDUSTRY_PE_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_industry_pe_ratio",
+      "meaning": "东方财富 IPO 页面列出的行业市盈率参考值；不推断计算窗口、基准日或公式。",
+      "unit": "倍",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 INDUSTRY_PE_RATIO 映射到“行业市盈率”；19/19 nonempty values exact; no calculation window inferred. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].INDUSTRY_PE_RATIO 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].INDUSTRY_PE_RATIO -> raw_event_dc.ipo_calendar[].INDUSTRY_PE_RATIO",
+        "locator": "Official IPO list/detail industry PE display and exact same-key route values.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-freecap-avg-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].FREECAP_AVG_DATE",
+        "path": "ipo_calendar[].FREECAP_AVG_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_market_value_confirmation_date",
+      "meaning": "网下申购所用市值的确认日期，是发行事件日期，不是采集日期。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 FREECAP_AVG_DATE 映射到“网下申购市值确认日”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].FREECAP_AVG_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].FREECAP_AVG_DATE -> raw_event_dc.ipo_calendar[].FREECAP_AVG_DATE",
+        "locator": "Official IPO detail label and same-key RPT_IPO_OTHERDETAILS values.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-freecap-avg-lower",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].FREECAP_AVG_LOWER",
+        "path": "ipo_calendar[].FREECAP_AVG_LOWER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_min_market_value",
+      "meaning": "网下申购需配市值门槛金额；目标原始单位为元，页面以万元展示。",
+      "unit": "元",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 FREECAP_AVG_LOWER 映射到“网下申购需配市值（万元）”；20/20 exact after yuan-to-10,000-yuan conversion. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].FREECAP_AVG_LOWER 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].FREECAP_AVG_LOWER -> raw_event_dc.ipo_calendar[].FREECAP_AVG_LOWER",
+        "locator": "Official detail display and same-provider detail values after dividing target raw value by 10000.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-total-apply-num",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].TOTAL_APPLY_NUM",
+        "path": "ipo_calendar[].TOTAL_APPLY_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_total_initial_inquiry_shares_10k",
+      "meaning": "初步询价累计报价股数，目标响应单位为万股。",
+      "unit": "万股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 TOTAL_APPLY_NUM 映射到“初步询价累计报价股数（万股）”；19/19 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].TOTAL_APPLY_NUM 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].TOTAL_APPLY_NUM -> raw_event_dc.ipo_calendar[].TOTAL_APPLY_NUM",
+        "locator": "Official detail page label and same-key official detail response.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-enquiry-share-num",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ENQUIRY_SHARE_NUM",
+        "path": "ipo_calendar[].ENQUIRY_SHARE_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_total_initial_inquiry_shares",
+      "meaning": "与 TOTAL_APPLY_NUM 同一初步询价累计报价股数，以股为单位保存。",
+      "unit": "股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ENQUIRY_SHARE_NUM 映射到“初步询价累计报价股数（万股）”；19/19 exact after 10000 multiplier. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ENQUIRY_SHARE_NUM 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].ENQUIRY_SHARE_NUM -> raw_event_dc.ipo_calendar[].ENQUIRY_SHARE_NUM",
+        "locator": "All comparable rows equal TOTAL_APPLY_NUM times 10000; value is a unit conversion, not a second count.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-ballot-num",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].BALLOT_NUM",
+        "path": "ipo_calendar[].BALLOT_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_winning_number_text",
+      "meaning": "网上发行中签号码文本，按末位数位数分组列出；不是中签数量或投资者个人中签结果。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 BALLOT_NUM 映射到“中签号”；18/18 nonempty values exact after grouping by LASTNUM_TYPE_CODE. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].BALLOT_NUM 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus RPTA_APP_BALLOTNUM response.data[*].BALLOT_NUM -> raw_event_dc.ipo_calendar[].BALLOT_NUM",
+        "locator": "Official IPO detail label; text reconstructs from RPTA_APP_BALLOTNUM LASTNUM_TYPE and BALLOT_NUM.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-placing-num",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_PLACING_NUM",
+        "path": "ipo_calendar[].OFFLINE_PLACING_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_placed_shares",
+      "meaning": "网下最终配售数量。",
+      "unit": "股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_PLACING_NUM 映射到“网下配售数量（股）”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_PLACING_NUM 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_PLACING_NUM -> raw_event_dc.ipo_calendar[].OFFLINE_PLACING_NUM",
+        "locator": "Official IPO detail response and same-provider other-details quantity.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-placing--date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_PLACING__DATE",
+        "path": "ipo_calendar[].OFFLINE_PLACING__DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_placement_date",
+      "meaning": "网下配售日期；保留来源路径中的双下划线。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_PLACING__DATE 映射到“网下配售日期”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_PLACING__DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_PLACING__DATE -> raw_event_dc.ipo_calendar[].OFFLINE_PLACING__DATE",
+        "locator": "Official detail page label and same-provider OFFLINE_PLACING_DATE values.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-vap-object",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_VAP_OBJECT",
+        "path": "ipo_calendar[].OFFLINE_VAP_OBJECT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_valid_applicant_count",
+      "meaning": "网下有效申购户数。",
+      "unit": "户",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_VAP_OBJECT 映射到“网下有效申购户数”；18/18 nonempty rows exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_VAP_OBJECT 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_VAP_OBJECT -> raw_event_dc.ipo_calendar[].OFFLINE_VAP_OBJECT",
+        "locator": "Official IPO detail label and same-key response.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-vap-ratio",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_VAP_RATIO",
+        "path": "ipo_calendar[].OFFLINE_VAP_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_placement_ratio",
+      "meaning": "网下配售比例/中签率；原始值使用百分数百分点，不是 0 到 1 比例。",
+      "unit": "%（百分数百分点）",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_VAP_RATIO 映射到“网下配售中签率（%）”；18/18 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_VAP_RATIO 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_VAP_RATIO -> raw_event_dc.ipo_calendar[].OFFLINE_VAP_RATIO",
+        "locator": "Official detail label and same-key response; raw percentage-point convention preserved.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-vas-multiple",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_VAS_MULTIPLE",
+        "path": "ipo_calendar[].OFFLINE_VAS_MULTIPLE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_subscription_multiple",
+      "meaning": "网下有效申购相对于网下配售数量的认购倍数。",
+      "unit": "倍",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_VAS_MULTIPLE 映射到“网下配售认购倍数”；18/18 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_VAS_MULTIPLE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_VAS_MULTIPLE -> raw_event_dc.ipo_calendar[].OFFLINE_VAS_MULTIPLE",
+        "locator": "Official IPO detail label and same-key response.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-vats",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_VATS",
+        "path": "ipo_calendar[].OFFLINE_VATS"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_valid_shares_10k",
+      "meaning": "网下有效申购股数，目标原始响应单位为万股。",
+      "unit": "万股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_VATS 映射到“网下有效申购股数（万股）”；18/18 exact after 10000 multiplier. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_VATS 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_VATS -> raw_event_dc.ipo_calendar[].OFFLINE_VATS",
+        "locator": "Same-provider detail route reports the same quantity in shares; target times 10000 matches.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-offline-vats-nonunit",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_VATS_NONUNIT",
+        "path": "ipo_calendar[].OFFLINE_VATS_NONUNIT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_valid_shares",
+      "meaning": "网下有效申购股数，以股为单位保存。",
+      "unit": "股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 OFFLINE_VATS_NONUNIT 映射到“网下有效申购股数（股）”；18/18 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_VATS_NONUNIT 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].OFFLINE_VATS_NONUNIT -> raw_event_dc.ipo_calendar[].OFFLINE_VATS_NONUNIT",
+        "locator": "Same-provider detail route and target values match in shares.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-va-num",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_VA_NUM",
+        "path": "ipo_calendar[].ONLINE_VA_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_valid_applicant_count",
+      "meaning": "网上有效申购户数。",
+      "unit": "户",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_VA_NUM 映射到“网上有效申购户数”；39/39 nonempty rows exact across same-provider comparisons. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_VA_NUM 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].ONLINE_VA_NUM -> raw_event_dc.ipo_calendar[].ONLINE_VA_NUM",
+        "locator": "Official IPO detail and BSE result endpoint use the same key and role.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-va-shares",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_VA_SHARES",
+        "path": "ipo_calendar[].ONLINE_VA_SHARES"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_valid_shares_board_unit",
+      "meaning": "网上有效申购股数；此接口按板块保存不同单位：北交所为股，沪深为万股。",
+      "unit": "股（北交所）；万股（沪深）",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_VA_SHARES 映射到“网上有效申购股数”；39/39 nonempty rows exact after board-specific unit normalization. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_VA_SHARES 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].ONLINE_VA_SHARES -> raw_event_dc.ipo_calendar[].ONLINE_VA_SHARES",
+        "locator": "Official BSE endpoint and detail route, exact values with board-specific unit normalization.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-vashares-nonunit",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_VASHARES_NONUNIT",
+        "path": "ipo_calendar[].ONLINE_VASHARES_NONUNIT"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_valid_shares",
+      "meaning": "网上有效申购股数，以股为单位保存。",
+      "unit": "股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_VASHARES_NONUNIT 映射到“网上有效申购股数（股）”；19/19 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_VASHARES_NONUNIT 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].ONLINE_VASHARES_NONUNIT -> raw_event_dc.ipo_calendar[].ONLINE_VASHARES_NONUNIT",
+        "locator": "Same-provider detail route; exact share values without scaling.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-issue-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_ISSUE_DATE",
+        "path": "ipo_calendar[].ONLINE_ISSUE_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_subscription_date",
+      "meaning": "网上申购日期，是 IPO 发行流程事件日期。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_ISSUE_DATE 映射到“网上申购日”；20/20 schedule-event matches. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_ISSUE_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus Eastmoney IPO schedule endpoint response.data[*].ONLINE_ISSUE_DATE -> raw_event_dc.ipo_calendar[].ONLINE_ISSUE_DATE",
+        "locator": "Official schedule DATE_TYPE=网上申购日; target date equals that event.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-pay-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_PAY_DATE",
+        "path": "ipo_calendar[].ONLINE_PAY_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_payment_date",
+      "meaning": "网上申购缴款日期。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_PAY_DATE 映射到“网上申购缴款日期”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_PAY_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].ONLINE_PAY_DATE -> raw_event_dc.ipo_calendar[].ONLINE_PAY_DATE",
+        "locator": "Official BSE issue-basic-info response and detail label.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-refund-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_REFUND_DATE",
+        "path": "ipo_calendar[].ONLINE_REFUND_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_refund_date",
+      "meaning": "网上申购退款日期。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_REFUND_DATE 映射到“网上申购资金退款日”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_REFUND_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].ONLINE_REFUND_DATE -> raw_event_dc.ipo_calendar[].ONLINE_REFUND_DATE",
+        "locator": "Official BSE issue-basic-info response and detail label.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-result-notice-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].RESULT_NOTICE_DATE",
+        "path": "ipo_calendar[].RESULT_NOTICE_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_issue_result_announcement_date",
+      "meaning": "本次新股发行结果公告日期。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 RESULT_NOTICE_DATE 映射到“发行结果公告日期”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].RESULT_NOTICE_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].RESULT_NOTICE_DATE -> raw_event_dc.ipo_calendar[].RESULT_NOTICE_DATE",
+        "locator": "Official IPO issue-info response and detail label.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-issue-ratio",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_ISSUE_RATIO",
+        "path": "ipo_calendar[].ONLINE_ISSUE_RATIO"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_placement_ratio",
+      "meaning": "网上配售比例/中签率的百分数百分点值。",
+      "unit": "%（百分数百分点）",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_ISSUE_RATIO 映射到“网上配售比例（%）”；20/20 exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_ISSUE_RATIO 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].ONLINE_ISSUE_RATIO -> raw_event_dc.ipo_calendar[].ONLINE_ISSUE_RATIO",
+        "locator": "Official BSE result endpoint ONLINE_ISSUE_LWR and exact target values.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-es-multiple",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_ES_MULTIPLE",
+        "path": "ipo_calendar[].ONLINE_ES_MULTIPLE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_effective_subscription_multiple",
+      "meaning": "网上有效申购倍数。",
+      "unit": "倍",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_ES_MULTIPLE 映射到“网上申购倍数”；39/39 nonempty rows; BSE exact, others match ratio relation within published precision. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_ES_MULTIPLE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].ONLINE_ES_MULTIPLE -> raw_event_dc.ipo_calendar[].ONLINE_ES_MULTIPLE",
+        "locator": "Official BSE endpoint has the same-key value; other-board values fit inverse-ratio relation within source precision.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-apply-amt-upper",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].APPLY_AMT_UPPER",
+        "path": "ipo_calendar[].APPLY_AMT_UPPER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_max_subscription_funds_10k",
+      "meaning": "网上申购资金上限，原始单位万元；由申购上限股数乘发行价后换算。",
+      "unit": "万元",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 APPLY_AMT_UPPER 映射到“网上申购上限资金（万元）”；20/20 formula checks within 0.0001万元. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].APPLY_AMT_UPPER 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].APPLY_AMT_UPPER -> raw_event_dc.ipo_calendar[].APPLY_AMT_UPPER",
+        "locator": "Official BSE detail and same-record upper shares times issue price divided by 10000.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-fund-upper",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_FUND_UPPER",
+        "path": "ipo_calendar[].ONLINE_FUND_UPPER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_max_subscription_funds",
+      "meaning": "网上申购资金上限，原始单位元；等于申购上限股数乘发行价。",
+      "unit": "元",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_FUND_UPPER 映射到“网上申购上限资金（元）”；19/19 formula checks within 0.01元. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_FUND_UPPER 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].ONLINE_FUND_UPPER -> raw_event_dc.ipo_calendar[].ONLINE_FUND_UPPER",
+        "locator": "Official IPO detail and same-record issue price/share limit identity.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-is-beijing",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].IS_BEIJING",
+        "path": "ipo_calendar[].IS_BEIJING"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_is_beijing_market",
+      "meaning": "是否为北交所 IPO：1 表示北交所，0 表示其他市场。",
+      "unit": "布尔值（0/1）",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 IS_BEIJING 映射到“是否北交所”；40/40 exact against first-party market-code branch. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].IS_BEIJING 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].IS_BEIJING -> raw_event_dc.ipo_calendar[].IS_BEIJING",
+        "locator": "First-party IPO script selects BSE detail when TRADE_MARKET_CODE equals 069001017; stored flag matches.",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-is-ballot-num",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].IS_BALLOT_NUM",
+        "path": "ipo_calendar[].IS_BALLOT_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_has_published_ballot_numbers",
+      "meaning": "是否已有网上中签号码记录；1 表示官方中签号码数据存在，不代表投资者个人中签。",
+      "unit": "布尔值（0/1）",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 IS_BALLOT_NUM 映射到“是否已公布中签号”；20/20 exact against ballot record presence. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].IS_BALLOT_NUM 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus RPTA_APP_BALLOTNUM response.data[*].IS_BALLOT_NUM -> raw_event_dc.ipo_calendar[].IS_BALLOT_NUM",
+        "locator": "Matches presence or absence of same-code official RPTA_APP_BALLOTNUM records.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-per-shares-income",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PER_SHARES_INCOME",
+        "path": "ipo_calendar[].PER_SHARES_INCOME"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_profit_per_100_shares",
+      "meaning": "北交所 IPO 每100股对应的获利金额。",
+      "unit": "元/100股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 PER_SHARES_INCOME 映射到“每100股获利（元）”；19/19 nonempty rows; official label and values agree. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].PER_SHARES_INCOME 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].PER_SHARES_INCOME -> raw_event_dc.ipo_calendar[].PER_SHARES_INCOME",
+        "locator": "Official BSE IPO detail label explicitly gives the per-100-share unit.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-apply-lower",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_APPLY_LOWER",
+        "path": "ipo_calendar[].ONLINE_APPLY_LOWER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_min_subscription_shares",
+      "meaning": "北交所网上申购最低股数/一个申购单位的股数。",
+      "unit": "股",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ONLINE_APPLY_LOWER 映射到“网上申购下限/申购单位”；20/20 values are 100 shares and match the official rule. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ONLINE_APPLY_LOWER 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY response.data[*].ONLINE_APPLY_LOWER -> raw_event_dc.ipo_calendar[].ONLINE_APPLY_LOWER",
+        "locator": "BSE rule states each subscription unit is 100 shares; all observed values are 100.",
+        "url": "https://www.bse.cn/fxrz_list/200018119.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-assign-date",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ASSIGN_DATE",
+        "path": "ipo_calendar[].ASSIGN_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_placement_ratio_notice_date",
+      "meaning": "网上中签率/配售比例公告日期，是发行流程事件日期。",
+      "unit": "日期字符串",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 ASSIGN_DATE 映射到“网上中签率公告日”；20/20 schedule-event matches. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].ASSIGN_DATE 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus Eastmoney IPO schedule endpoint response.data[*].ASSIGN_DATE -> raw_event_dc.ipo_calendar[].ASSIGN_DATE",
+        "locator": "Official schedule DATE_TYPE=网上中签率公告日; target date equals that event.",
+        "url": "https://data.eastmoney.com/xg/xg/detail/301639.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-security-name-abbr",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].SECURITY_NAME_ABBR",
+        "path": "ipo_calendar[].SECURITY_NAME_ABBR"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_security_short_name",
+      "meaning": "IPO 证券简称；不等同发行人法定全称。",
+      "unit": "",
+      "section": "Eastmoney event_dc IPO source-contract review, round 180",
+      "rationale": "第一方页面/接口把 SECURITY_NAME_ABBR 映射到“股票简称”；40/40 same-record name matches; 20/20 BSE endpoint rows exact. 仅确认精确的 东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_NAME_ABBR 来源内语义，不建立跨来源映射，不把同值解释为接口替代。",
+      "source_contract": {
+        "authority": "东方财富官方 IPO 页面、第一方前端和同提供方公开数据接口",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY plus same-provider BSE detail/result endpoints response.data[*].SECURITY_NAME_ABBR -> raw_event_dc.ipo_calendar[].SECURITY_NAME_ABBR",
+        "locator": "Official BSE issue-basic-info uses SECURITY_NAME_ABBR; target values match; IPO page displays the short-name column.",
+        "url": "https://data.eastmoney.com/xg/jxc/920097.html"
+      }
+    }
+  ]
+}

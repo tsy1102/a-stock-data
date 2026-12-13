@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_kb_trade_date_evidence.md",
+  "evidence_sha256": "f8dbb5b99de0fc6023726b9db7c025025ccc5e2fee9c42ca624e629283270bcf",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-kb-trade-date-limit-start",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].KB_TRADE_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_first_price_limit_trade_date",
+      "meaning": "对于上市后前五个交易日不实行价格涨跌幅限制的新股记录，东方财富 IPO 接口的 `KB_TRADE_DATE` 表示上市日之后第 5 个 A 股交易日（上市后第 6 个交易日），即按相应交易所规则开始适用价格涨跌幅限制的首个交易日。本结论适用于本轮验证的 2026 年沪深主板、创业板和科创板记录；不外推到更早发行制度的历史记录，也不等同于 `OPEN_DATE`“开板日期”。",
+      "unit": "A 股交易日期（YYYY-MM-DD）",
+      "section": "东方财富 IPO 首次适用价格涨跌幅限制交易日；第 190 轮来源内实证定案",
+      "rationale": "目标路径是项目适配器从东方财富数据中心 RPTA_APP_IPOAPPLY 原样保留的接口字段。2026-12-14 官方实时响应共 100 行，其中 KB_TRADE_DATE 非空 44 行；逐行用项目本地 A 股交易日历从 LISTING_DATE 之后计 5 个交易日，44/44 与 KB_TRADE_DATE 精确一致，覆盖沪深主板、创业板及科创板。该批上市日为 2026-04-24 至 2026-12-02；沪深两所样本期间适用的 2023 规则及 2026-07-06 起施行的 2026 修订规则均规定 IPO 上市后前五个交易日不实行价格涨跌幅限制。9 月 30 日上市的 001246 经官方休市日历校验，10 月 8、9、12、13、14 日为上市后的五个交易日，排除了自然日偏移。第一方新股页将另一个精确字段 OPEN_DATE 显示为“开板日期”；本轮 44 行 KB_TRADE_DATE 非空记录的 OPEN_DATE 均为空，因此不将二者视为同义。保留的 20 条 1991-1995 年历史 IPO 样本中，LISTING_DATE、OPEN_DATE、KB_TRADE_DATE 三者相等；其旧制度含义未被本轮解释，故将结论限定在本轮验证的现行五日无涨跌幅限制制度样本。公开资料未找到将 KB_TRADE_DATE 字符串直接映射到官方中文字段名的版本化 schema；这是以官方 endpoint、交易规则和完整样本关系为依据的精确来源内实证释义，不建跨源映射。",
+      "sample": {
+        "scope": "2026-12-14 00:34:04（北京时间）东方财富官方 RPTA_APP_IPOAPPLY 实时响应 100 行；只比较 KB_TRADE_DATE 非空且 LISTING_DATE 非空的 44 条 2026 年 IPO 样本，覆盖沪深主板、创业板和科创板；其余 56 行 KB_TRADE_DATE 为空，排除出日期关系比较。按同一上市记录对照 A 股交易日历，不将响应观测日当作字段业务日期。",
+        "comparison_count": 44,
+        "matched_count": 44,
+        "counterexample_count": 0,
+        "excluded_count": 56,
+        "stock_count": 44,
+        "observation_count": 44
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 906 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 907 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3094,6 +3094,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_BALLOT_NUM` | eastmoney_ipo_has_published_ballot_numbers | 是否已有网上中签号码记录；1 表示官方中签号码数据存在，不代表投资者个人中签。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_REGISTRATION` | ipo_registration_system_flag | 东方财富用于区分注册制与审批制页面展示分支的标记；1 表示注册制，0 表示非注册制分支。未确认其它可能编码。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_RISKWARNING` | ipo_risk_warning_flag | 东方财富 IPO 记录中的风险警示标记（0/1）。保留样本中值 1 均对应 *ST 记录；深交所规则将 *ST 定义为退市风险警示标识、将 ST 定义为其他风险警示标识。样本未含纯 ST 记录，不外推该枚举情形。该字段没有单独来源日期，不以 UP_DATE 或采集目录日作为状态生效日。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].KB_TRADE_DATE` | eastmoney_ipo_first_price_limit_trade_date | 对于上市后前五个交易日不实行价格涨跌幅限制的新股记录，东方财富 IPO 接口的 `KB_TRADE_DATE` 表示上市日之后第 5 个 A 股交易日（上市后第 6 个交易日），即按相应交易所规则开始适用价格涨跌幅限制的首个交易日。本结论适用于本轮验证的 2026 年沪深主板、创业板和科创板记录；不外推到更早发行制度的历史记录，也不等同于 `OPEN_DATE`“开板日期”。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LATELY_PRICE` | ipo_record_latest_price | 东方财富新股申购页所列的该证券最新价；响应没有给出此价格自身的来源实际日期，不得自动解释为目录目标数据日的收盘价。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LD_CLOSE_CHANGE` | ipo_first_day_close_change_pct | 该 IPO 记录对应股票上市首日收盘价相对于发行价的涨幅；留存样本符合 (CLOSE_PRICE / ISSUE_PRICE - 1) × 100，不等同于基于成交均价的 TOTAL_CHANGE。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LD_HIGH_CHANG` | ipo_first_day_high_change_pct | 该 IPO 记录对应股票上市首日最高涨幅；本次不推断其详细基准价公式。 | `verified` |

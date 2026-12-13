@@ -2032,14 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-185 registered five IPO paths; rounds 186 and 189 registered three more.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 34
+    # Rounds 181-185 registered five IPO paths; rounds 186, 189, and 190 registered four more.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 33
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Eight IPO paths were added to the registered set in rounds 181-189.
-    assert len(captured) - len(unregistered_paths) == 158
+    # Nine IPO paths were added to the registered set in rounds 181-190.
+    assert len(captured) - len(unregistered_paths) == 159
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2390,6 +2390,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "TRADE_MARKET_CODE",
             "TRADE_MARKET_CST",
             "SECUCODE",
+            "KB_TRADE_DATE",
         )
     }
     for code, canonical, adjudication_id, comparison_count in (
@@ -2410,6 +2411,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "eastmoney_ipo_exchange_board_label",
             "20261214-eventdc-ipo-market-board-label",
             47,
+        ),
+        (
+            "ipo_calendar[].KB_TRADE_DATE",
+            "eastmoney_ipo_first_price_limit_trade_date",
+            "20261214-eventdc-ipo-kb-trade-date-limit-start",
+            44,
         ),
     ):
         row = next(

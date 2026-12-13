@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 904 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 905 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3243,6 +3243,7 @@
 | 东财-push2ex | `first_limit_time` | limit_pool_first_seal_time | 东财涨停股池个股当日首次封板时间；项目原值为 HHMMSS 数字字符串，左补零后格式化为页面显示的 HH:MM:SS。 | `verified` |
 | 东财-push2ex | `last_limit_time` | limit_pool_last_seal_time | 东财涨停股池个股当日最后封板时间；项目原值为 HHMMSS 数字字符串，左补零后格式化为页面显示的 HH:MM:SS。 | `verified` |
 | 东财-push2ex | `limit_count` | limit_up_streak_count | 当前连续涨停板数（当前连板数）；与同数据日 KPL col_15 的三个有效日期 271 组对照逐值相等。11 月 5 日次日回查存在集合和值差异，已单独记录且不计入正证据。 | `verified` |
+| 东财-push2ex | `limit_fund` | seal_amount | 东财 Push2EX 涨停股池记录中的封单金额，单位元；2026-11-26 收盘样本与同日公开表逐值吻合，盘中刷新口径未确认。 | `verified` |
 | 东财-push2ex | `price` | price | 现价；接口原始数值以 0.001 元为单位，除以 1,000 后与同数据日 KPL col_21 的三个有效日期 271 组对照逐值相等。 | `verified` |
 | 东财-push2ex | `sector` | sector | 涨停池记录中的所属行业板块标签文本；项目直接映射自同源 Push2EX 字段 hybk。 | `verified` |
 | 东财-push2ex | `speed` | speed | 涨速；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zs。 | `verified` |

@@ -157,12 +157,13 @@ def build_capture_unit_evidence(
     else:
         status = "empty"
     if unit_id in {
+        "push2ex.limit_up_pool",
         "push2ex.limit_down_pool",
         "push2ex.limit_broken_pool",
     }:
         status_basis = (
-            "adapter-validated HTTP/envelope/data.tc snapshot; this evidence layer does not "
-            "distinguish a cache hit from a wire request"
+            "adapter-validated response envelope/data.tc snapshot; this evidence layer does "
+            "not distinguish a cache hit from a wire request"
         )
     else:
         status_basis = "collector payload shape only; adapters may normalize transport failures as empty values"

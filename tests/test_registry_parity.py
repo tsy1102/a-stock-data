@@ -3161,8 +3161,6 @@ def test_cls_shsz_turnover_semantics_are_registered_with_hashed_samples():
             assert row["raw_sha256"] == raw_hash
             current_meta_values = {
                 "metadata_data_date": current_meta.get("data_date") or "",
-                "run_capture_date": current_meta.get("capture_date") or "",
-                "run_datetime": current_meta.get("run_datetime") or "",
                 "market_phase": market_source.get("data_market_phase")
                 or current_meta.get("market_phase")
                 or "",
@@ -3173,6 +3171,21 @@ def test_cls_shsz_turnover_semantics_are_registered_with_hashed_samples():
                 "market_source_as_of_date": market_source.get("as_of_date") or "",
             }
             assert all(row[key] == value for key, value in current_meta_values.items())
+            # A later selected-unit supplement can advance capture-wide timestamps
+            # without refreshing market_sources. Its source-specific timestamps are
+            # the authority for this source-local audit.
+            capture_context_changed = (current_meta.get("capture_date") or "") != row[
+                "run_capture_date"
+            ] or (current_meta.get("run_datetime") or "") != row["run_datetime"]
+            if capture_context_changed:
+                assert any(
+                    isinstance(source_entry, dict)
+                    and source_entry.get("capture_scope") == "selected_units"
+                    for source_entry in (current_meta.get("sources") or {}).values()
+                )
+            else:
+                assert row["run_capture_date"] == (current_meta.get("capture_date") or "")
+                assert row["run_datetime"] == (current_meta.get("run_datetime") or "")
 
 
 def test_market_sources_sector_code_legacy_path_retires_to_current_kpl_route():

@@ -177,6 +177,14 @@ def test_push2ex_capture_tracks_all_pool_units_and_keeps_source_date_unconfirmed
         assert record["source_as_of_date"] is None
         assert record["network_request_count_status"] == "not_instrumented"
     assert units["push2ex.limit_down_pool"]["status"] == "empty"
+    for unit_id in (
+        "push2ex.limit_up_pool",
+        "push2ex.limit_down_pool",
+        "push2ex.limit_broken_pool",
+    ):
+        assert units[unit_id]["status_basis"].startswith(
+            "adapter-validated response envelope/data.tc snapshot"
+        )
 
 
 def test_push2ex_empty_pool_records_explicit_response_evidence(monkeypatch):

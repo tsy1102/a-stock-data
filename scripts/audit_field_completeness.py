@@ -505,6 +505,27 @@ def raw_field_sets():
     # Preserve endpoint-qualified paths so same-named fields from different
     # datacenter endpoints remain separate registry identities.
     raw["东财-datacenter(英文键)"] = _all_stock_dotted_leaves(d)
+    # event_dc is a full-market collection with two independent reportName
+    # routes. Preserve each array's exact path scope and exclude adapter trace
+    # metadata; flattening these into one Eastmoney bucket would hide identity
+    # and registry coverage gaps.
+    d = loadjson("raw_event_dc.json")
+    for source, collection in (
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds"),
+    ):
+        rows = d.get(collection) if isinstance(d, dict) else None
+        fields = set()
+        if isinstance(rows, list):
+            for row in rows:
+                if isinstance(row, dict):
+                    fields.update(
+                        key
+                        for key in row
+                        if key not in {"source", "source_url", "fetched_at"}
+                        and not key.startswith("__")
+                    )
+        raw[source] = {f"{collection}[].{field}" for field in fields}
     d = loadjson("raw_axdata.json")
     axdata_fields = set()
     for record in _stock_records(d):

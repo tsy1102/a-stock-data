@@ -56,7 +56,7 @@ def collect_event_dc(pool: list) -> dict:
         institution_survey,
         holder_trades,
         equity_pledge,
-        ipo_calendar,
+        ipo_calendar_recent,
         convertible_bonds,
     )
 
@@ -77,9 +77,11 @@ def collect_event_dc(pool: list) -> dict:
             except Exception as e:
                 rec[name] = {"__error__": str(e)[:150]}
         out["stocks"][c] = rec
-    # 全市场级: 申购日历 + 可转债列表(标的相关性由报告层判断)
+    # 全市场级: 近期申购日历 + 可转债列表(标的相关性由报告层判断)。
+    # ipo_calendar() 的默认第一页按代码排序，常返回早期历史记录；使用显式日期排序
+    # 的 recent helper，避免小页数采集长期漏掉近期 IPO 及其动态字段值。
     try:
-        out["ipo_calendar"] = ipo_calendar()
+        out["ipo_calendar"] = ipo_calendar_recent(limit=40)
     except Exception as e:
         out["ipo_calendar"] = {"__error__": str(e)[:150]}
     try:

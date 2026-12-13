@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [17.9.48] - 2026-12-13
+
+### 字段轮转第 177 轮：修复 event_dc IPO 采样范围并补齐字段登记
+- `collect_event_dc()` 改用已存在的 `ipo_calendar_recent(40)`，并让该函数匹配东方财富官方页面的 `APPLY_DATE > 2010-01-01` 过滤和日期倒序。原例行采集按证券代码返回 20 条 1988–1993 年记录，近期 IPO 动态字段长期缺少有效值；本次不增加请求数，原始集合名和字段路径不变。
+- 完整性审计新增独立的 IPO 与可转债数组路径抽取。2026-12-08 留存响应中 IPO 151 条路径、可转债 72 条路径；此前登记分别为 57 和 31。按精确 raw 路径补齐 135 条登记，其中 21 条依据东方财富官方页面/第一方脚本定案，另外 114 条保留 `unverified` 并附 raw 证据。未知队列从 309 增至 423，这是补齐真实响应路径后的准确覆盖数变化，不表示本轮破解倒退。
+- 近期 IPO 样本和 `xglist.js` 核对确认预测价格/市盈率三档、网上申购上限预测、网上申报价格、北交所选定上市日期等第一方字段映射；可转债对应正股代码/简称、摘牌日、赎回公告日、登记日和赎回类型按页面/脚本映射定案。不建立跨来源映射。
+- `PREDICT_ONFUND_UPPER` 暂不定案：页面将其用作顶格申购市值的预测补位，但原值与已公布市值存在量纲或刷新差异，尚不足以确认单位和计算规则。
+- 复核 CLS `int/list` 两条暂缓目标的字段行、原始扫描及审计范围未受 event_dc 改动影响，刷新对应证据哈希；为新发现的 IPO `PE_TTM` 路径增加碰撞目标回归覆盖。
+- 本轮研究见[第 177 轮记录](docs/field_verification/research/20261213_unknown_field_rotation_round177.md)、[来源契约裁决](docs/field_verification/adjudications/20261213_eventdc_ipo_recent_field_contracts.md)及[40 条近期 IPO 样本](docs/field_verification/research/20261213_eventdc_ipo_recent_sample_round177.csv)。
+- 完整离线验收通过：语法 337 文件、mypy 306 文件、Black 318 文件；AxData、数据访问、字典同步、canonical contract、registry parity 闸门通过；pytest 为 1,987 passed、1 skipped、52 deselected、12 subtests passed（728.94 秒）。真实联网测试未运行。
+
 ## [17.9.47] - 2026-12-13
 
 ### 字段轮转第 176 轮：复核当前有效破解目标与重开证据

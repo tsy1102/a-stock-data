@@ -105,6 +105,42 @@ def test_fuyao_and_datacenter_audits_keep_endpoint_qualified_paths(monkeypatch, 
     assert "date" not in raw["东财-datacenter(英文键)"]
 
 
+def test_event_dc_audit_keeps_ipo_and_convertible_paths_separate(monkeypatch, tmp_path):
+    event_dc = {
+        "ipo_calendar": [
+            {
+                "APPLY_DATE": "2026-12-10 00:00:00",
+                "PREDICT_ISSUE_PRICE": 0,
+                "source": "ipo_calendar_recent",
+                "source_url": "https://example.invalid/api",
+                "fetched_at": 1796748937.6,
+            }
+        ],
+        "convertible_bonds": [
+            {
+                "SECURITY_CODE": "113660",
+                "BOND_EXPIRE": "6年",
+                "source": "convertible_bonds",
+                "source_url": "https://example.invalid/api",
+                "fetched_at": 1796748937.6,
+            }
+        ],
+    }
+    (tmp_path / "raw_event_dc.json").write_text(json.dumps(event_dc), encoding="utf-8")
+    monkeypatch.setattr(audit, "CAP", str(tmp_path))
+
+    raw = audit.raw_field_sets()
+
+    assert raw["东财-event_dc(IPO发行记录)"] == {
+        "ipo_calendar[].APPLY_DATE",
+        "ipo_calendar[].PREDICT_ISSUE_PRICE",
+    }
+    assert raw["东财-event_dc(可转债列表)"] == {
+        "convertible_bonds[].SECURITY_CODE",
+        "convertible_bonds[].BOND_EXPIRE",
+    }
+
+
 def test_ftshare_audit_includes_market_endpoint_fields(monkeypatch, tmp_path):
     payload = {
         "stocks": {"000001": {"comment_score": [{"score": 1.0}]}},

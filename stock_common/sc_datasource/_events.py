@@ -108,15 +108,17 @@ def ipo_calendar_recent(limit: int = 40) -> List[Dict[str, Any]]:
     """近期新股申购(按申购日倒序取近期, 含即将申购) —— 抽水压力指标用。
 
     ``ipo_calendar()`` 未指定排序。保留样本的默认第一页按证券代码排列并含 1988—1991 年记录，
-    因此小 page_size 不保证覆盖近期 IPO；不要依赖默认顺序。此处显式按 APPLY_DATE 倒序，
-    供报告渲染“即将申购”。
+    因此小 page_size 不保证覆盖近期 IPO；不要依赖默认顺序。此处对齐官方页面的
+    ``APPLY_DATE > 2010-01-01`` 过滤并显式按 APPLY_DATE 倒序，供报告和采集覆盖近期记录。
     数据来源: 东财 datacenter(reportName=RPTA_APP_IPOAPPLY, 已对撞校正)。
     """
     try:
         rows = eastmoney_datacenter(
             "",
             _EM_REPORTS["ipo_calendar"],
-            filter_str="",
+            # Match the official IPO page's lower date boundary; the explicit
+            # descending sort and bounded page size then select the current list.
+            filter_str="(APPLY_DATE>'2010-01-01')",
             page_size=limit,
             sort_columns="APPLY_DATE",
             sort_types="-1",

@@ -1068,7 +1068,13 @@ def test_cracking_targets_require_exact_unverified_registry_identity():
         target_identities=context["unverified_targets"],
     )
 
-    assert set(left_ids) == {"ulist239.f63", "ulist239.f145"}
+    # The exact IPO response path was newly discovered in retained event_dc
+    # raw during round 177 and must remain a cracking target until adjudicated.
+    assert set(left_ids) == {
+        "ulist239.f63",
+        "ulist239.f145",
+        "event_dc.ipo_calendar[].PE_TTM",
+    }
 
 
 def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():

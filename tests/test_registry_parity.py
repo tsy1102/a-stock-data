@@ -1287,6 +1287,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # Includes the 2026-11-26 SZSE ETF investment-category contract.
     # The 2026-11-27 SSE e-interaction source-contract review adds the asker,
     # question, and company-answer text paths.
+    # The 2026-12-13 Eastmoney event_dc review adds 21 IPO/convertible-bond
+    # source-contract paths.
     # The 2026-11-27 ELTDX metadata review adds category and sort_by; rank is
     # already included in the historical baseline.
     # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
@@ -1298,7 +1300,7 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-06 F10 request/news review adds five exact paths.
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
     # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
-    assert len(pairs) == 304
+    assert len(pairs) == 325
     assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
@@ -1895,7 +1897,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     registry = registry_parity.fra.load_registry()
     captured = [row for row in registry["source_fields"] if "capture_evidence" in row]
 
-    assert len(captured) == 100
+    assert len(captured) == 214
     expected_unregistered_paths = {
         (
             "财联社(cls)",
@@ -1990,7 +1992,17 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         for row in captured
         if row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert unregistered_paths == set(expected_unregistered_paths)
+    event_dc_unregistered = {
+        (row["source"], row["code"])
+        for row in captured
+        if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
+        and row["status_resolution"] == "runtime_path_unregistered"
+    }
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 79
+    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 35
+    raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
+    expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
+    assert unregistered_paths == expected_all_unregistered_paths
     assert len(captured) - len(unregistered_paths) == 81
     kph_hlr_limit_time = next(
         row
@@ -2013,7 +2025,16 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             continue
         assert row["status"] == "unverified"
         assert row["canonical"] == row["meaning"] == row["unit"] == ""
-        assert row["capture_evidence"] == expected_unregistered_paths[(row["source"], row["code"])]
+        if row["source"] == "东财-event_dc(IPO发行记录)":
+            assert row["code"].startswith("ipo_calendar[].")
+            assert row["capture_evidence"] == [{"file": raw_event_dc_path, "path": row["code"]}]
+        elif row["source"] == "东财-event_dc(可转债列表)":
+            assert row["code"].startswith("convertible_bonds[].")
+            assert row["capture_evidence"] == [{"file": raw_event_dc_path, "path": row["code"]}]
+        else:
+            assert (
+                row["capture_evidence"] == expected_unregistered_paths[(row["source"], row["code"])]
+            )
     expected_cls_ladder_count_paths = {
         f"cls_market_emotion.limit_up_board.{tier}.count"
         for tier in ("一板", "二板", "三板", "高度板")
@@ -2746,7 +2767,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ]
 
     unverified = [row for row in captured if row["status"] == "unverified"]
-    assert {(row["source"], row["code"]) for row in unverified} == {
+    expected_unverified = {
         ("财联社(cls)", "get_sector_heat[].is_new"),
         ("财联社(cls)", "get_sector_heat[].rank_change"),
         ("市场源(market_sources)", "col_11"),
@@ -2769,6 +2790,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             for slot in (2, 3, 4, 5, 7, 8, 12, 13, 14, 15, 18, 19)
         },
     }
+    assert {(row["source"], row["code"]) for row in unverified} == (
+        expected_unverified | event_dc_unregistered
+    )
     for row in unverified:
         assert row["status"] == "unverified"
         assert not row["canonical"]

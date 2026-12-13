@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 837 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 853 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3095,14 +3095,28 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MZYQ_PAY_FUND` | ipo_lottery_payment_amount_yuan | IPO 中签后每签应缴金额；等于发行价乘以每签获配股数，343/343 复算吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETSUMFINA` | ipo_net_funds_raised_native_unit | IPO 募集资金净额。两份发行人正式招股说明书金额与接口值经单位换算后吻合；单位随市场：沪深亿元、北交所元。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OD_HIGH_CHANGE` | ipo_first_day_high_change_pct | 同一 IPO 发行记录中的首日最高涨幅历史字段；20 条历史记录中与官方页面已标注的 LD_HIGH_CHANG 20/20 一致。该同路径关系限于现有历史记录，未见现代记录，不外推字段版本。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_APPLY_PRICE` | eastmoney_ipo_online_application_price_after_inquiry | 发行人与联席主承销商根据初步询价结果提供给网上投资者申报的价格；东方财富明确说明这不是最终发行价，发行价确定后会更新。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ISSUE_NUM` | ipo_online_issue_shares | 该 IPO 记录对应网上发行的股票数量；原始接口单位为股，东方财富列表按万股显示。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OPEN_DATE` | ipo_open_board_date | 该 IPO 记录对应股票的开板日期，不等同于上市日期；早期样本相同仅源于上市首日开板。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ORG_TYPE` | ipo_record_bank_stock_classification | IPO 发行记录返回的银行股/非银行股分类文本。当前保留样本的值分别为“银行股”和“非银行股”。只确认该路径提供这类分类文字；东方财富未公开分类规则，不据此断言公司的法律组织形式、行业分类体系或未观察到的其他枚举。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PE1` | eastmoney_ipo_page_predicted_issue_pe_1 | 东方财富新股页返回的预测发行市盈率1；第一方页面将它作为PE情景1的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PE2` | eastmoney_ipo_page_predicted_issue_pe_2 | 东方财富新股页返回的预测发行市盈率2；第一方页面将它作为PE情景2的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PE3` | eastmoney_ipo_page_predicted_issue_pe_3 | 东方财富新股页返回的预测发行市盈率3；第一方页面将它作为PE情景3的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PRICE1` | eastmoney_ipo_page_predicted_issue_price_1 | 东方财富新股页返回的预测发行价格1；第一方页面将它作为价格情景1的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PRICE2` | eastmoney_ipo_page_predicted_issue_price_2 | 东方财富新股页返回的预测发行价格2；第一方页面将它作为价格情景2的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PRICE3` | eastmoney_ipo_page_predicted_issue_price_3 | 东方财富新股页返回的预测发行价格3；第一方页面将它作为价格情景3的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAR_VALUE` | ipo_record_par_value | 该 IPO/发行历史记录对应普通股的每股面值；这是发行记录属性，不保证等于当前每股面值。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ISSUE_PE` | eastmoney_ipo_predicted_issue_pe_candidate_2 | 东方财富新股页预测发行市盈率情景2输入字段；第一方 getPriceAndPe() 将它作为市盈率2。估值细节未公开。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ISSUE_PRICE` | eastmoney_ipo_predicted_issue_price_candidate_2 | 东方财富新股页预测发行价情景2输入字段；第一方 getPriceAndPe() 将它作为价格2。它是预估候选，不是最终发行价；精确计算条件未公开。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ISSUE_PRICE1` | ipo_issue_price_prediction_candidate_1_yuan | 东方财富 IPO 发行价预测的候选价格 1；第一方详情页脚本将 PREDICT_ISSUE_PRICE1 读作价格1并纳入预测价格候选逻辑，不是实际发行价 ISSUE_PRICE。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ISSUE_PRICE2` | eastmoney_ipo_predicted_issue_price_candidate_3 | 东方财富新股页预测发行价情景3输入字段；第一方 getPriceAndPe() 将它作为价格3，页面提示该情景按22.99倍发行市盈率估算。它不是最终发行价。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ONAPPLY_UPPER` | eastmoney_ipo_predicted_online_application_upper_shares | 未上市 IPO 的网上申购上限预测股数；官方页面仅在 ONLINE_APPLY_UPPER 缺值或为0时用它回退显示。它是预测值，可能不同于后来公布的申购上限。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_PE` | eastmoney_ipo_predicted_issue_pe_candidate_1 | 东方财富新股页预测发行市盈率情景1输入字段；第一方 getPriceAndPe() 将它作为市盈率1。估值细节未公开。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_PE_THREE` | eastmoney_ipo_predicted_issue_pe_candidate_3 | 东方财富新股页预测发行市盈率情景3输入字段；第一方 getPriceAndPe() 将它作为市盈率3。当前近期样本20/20非空值为22.99，页面将其用于22.99倍情景。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_RAISE_FUNDS` | ipo_planned_fundraising_target_yi_cny | 东方财富 IPO 发行记录中的募资计划预测目标，单位为亿元。七个不同 IPO 事件的值与发行人招股文件所列拟投入募集资金或募资需求总额按万元换算为亿元后精确相等。它不等同于发行价乘发行股数得出的发行募集总额，不等同于扣除发行费用后的实际净额，也不保证代表发行完成后最新调整的募投预算。计划可在发行过程中调整；不以采集自然日或目录目标数据日推断方案版本时间。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PROFIT` | ipo_record_per_sign_profit_yuan | 每中一签的获利金额。注册制个股按上市首日成交均价相对发行价计算；审批制个股按上市日期以外第一个非一字板交易日的成交均价计算。每签股数不跨板块、年代固定化。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].RECOMMEND_ORG` | ipo_sponsor_recommendation_org | IPO 保荐/推荐机构名称；两份发行人招股书锚点一致，并保留证券机构后续更名的法人连续性说明。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SELECT_LISTING_DATE` | eastmoney_ipo_selected_listing_date | 东方财富新股页用于北交所 IPO 展示的选定上市日期；第一方前端在北交所记录中以该字段替代 LISTING_DATE 显示。其选择规则未公开。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TCHANGE_RATE` | ipo_issue_price_to_latest_price_change_pct | 接口最新价 TNEW_PRICE 相对发行价 ISSUE_PRICE 的涨幅，按 `(TNEW_PRICE / ISSUE_PRICE - 1) × 100`。接口没有在此字段内明确最新价自身的来源实际日期；未核日期时不得将其作为目标日行情。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TNEW_PRICE` | ipo_latest_price_yuan | 东方财富 IPO 列表所列的该证券最新价；6 股逐股核验均与截至 2026-11-20 的最新日 K 收盘价一致。响应的更新日期不等于价格来源日期；仍按最新报价字段保留日期资格限制。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TOTAL_CHANGE` | ipo_record_total_gain_pct | 东方财富新股页定义的 IPO 涨幅：注册制个股按上市首日成交均价相对发行价计算；审批制个股按上市日期以外第一个非一字板交易日的成交均价相对发行价计算。参照交易日依发行制度而异，不等同于统一的首日收盘涨幅。 | `verified` |
@@ -3115,6 +3129,7 @@
 | 东财-event_dc(可转债列表) | `convertible_bonds[].COUPON_IR` | bond_coupon_rate_current_interest_year_pct | 按采样时点所处计息年度从原票面利率表选出的票面利率，数值单位为百分比（例如2表示2.0%）。计息年度以起息日VALUE_DATE的周年日切换。提前赎回或退市记录仍可能按原利率表继续滚动该值，因此它不证明债券仍存续、当前仍有应付利息，也不是实际收益率或利息金额。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].CURRENT_BOND_PRICE` | convertible_bond_current_market_price | 可转债当前市场价格；当前页面回退字段，仅在 CURRENT_BOND_PRICENEW 为空时显示。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].CURRENT_BOND_PRICENEW` | convertible_bond_current_market_price | 可转债当前市场价格；东方财富详情页在该值非空时优先显示，空时回退至 CURRENT_BOND_PRICE。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].DELIST_DATE` | eastmoney_cb_delisting_date | 该可转债的摘牌/退市日期；第一方页面用它判断记录是否已经退市。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].EXECUTE_PRICE_HS` | convertible_bond_put_execution_price_yuan_per_bond | 东方财富可转债记录中最近一次回售的执行价格，单位为元/张。该字段对应回售事件，不是赎回价格或转股价格。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].EXECUTE_PRICE_SH` | convertible_bond_redemption_execution_price_yuan_per_bond | 东方财富可转债记录中最近一次赎回的执行/兑付价格，单位为元/张。该字段对应赎回事件，不是回售价格或转股价格。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].EXECUTE_REASON_HS` | convertible_bond_execution_reason_code | 东方财富可转债详情页显示的回售/赎回执行原因码：1 满足回售条款；2 满足赎回条件；3 满足附加回售条款；4 强制赎回；5 到期赎回。接口样本另见代码 6，但当前第一方 switch 未定义 6，故 6 仍未定案。 | `verified` |
@@ -3130,6 +3145,7 @@
 | 东财-event_dc(可转债列表) | `convertible_bonds[].PAYDAYNEW` | convertible_bond_payday_signed_day_code | 每年付息日的负日号编码：`PAYDAYNEW = -日(PAY_INTEREST_DAY)`。例如 `04-18` 对应 `-18`；它不是 YYYYMMDD 日期，也不是采集日期。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].PBV_RATIO` | convertible_bond_underlying_stock_pb_ratio | 对应正股的市净率；页面标签为“正股市净率”，未标百分比或其他显示单位。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].RATING` | convertible_bond_credit_rating | 东方财富可转债申购列表在“信用评级”列显示的评级值；页面未为其指定数值单位。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].REDEEM_TYPE` | eastmoney_cb_redemption_type | 可转债赎回类型代码：1为部分赎回，2为全部赎回；未由官方脚本枚举的其他代码不外推。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].SECURITY_START_DATE` | convertible_bond_equity_registration_date | 东方财富可转债申购列表中以 `SECURITY_START_DATE` 绑定到“股权登记日”的日期字段；不能替代申购日期、上市时间或来源采集日期。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_PREMIUM_RATIO` | convertible_bond_conversion_premium_ratio | 东方财富可转债详情页显示的转股溢价率，按百分比展示。按当前债券现价及转股价值复算，153/154条可比记录吻合到2位小数；113655相差0.01个百分点，原因未确认。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_VALUE` | convertible_bond_conversion_value | 东方财富可转债详情页显示的转股价值。当前样本中与100×正股价/当前转股价按4位小数计算相符；该公式是样本观察，未认定为官网发布的统一算法。 | `verified` |

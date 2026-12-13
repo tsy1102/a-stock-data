@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-13",
+  "evidence_file": "docs/field_verification/adjudications/20261213_eventdc_ipo_recent_field_contracts.md",
+  "evidence_sha256": "2bf9875a670ff508a5c704e572cb99c6e13d0747301d36f3f30b4c3a0c1cdb22",
+  "decisions": [
+    {
+      "id": "20261213-eventdc-ipo-apply-code",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].APPLY_CODE",
+        "path": "ipo_calendar[].APPLY_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_subscription_code",
+      "meaning": "该 IPO 记录对应的新股申购代码，与证券代码区分。",
+      "unit": "",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：官方新股页表格列标为“申购代码”；第一方 xglist.js 将 APPLY_CODE 作为该列的展示值。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].APPLY_CODE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].APPLY_CODE -> raw_event_dc.ipo_calendar[].APPLY_CODE",
+        "locator": "官方新股页表格列标为“申购代码”；第一方 xglist.js 将 APPLY_CODE 作为该列的展示值。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-predict-issue-price",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_ISSUE_PRICE",
+        "path": "ipo_calendar[].PREDICT_ISSUE_PRICE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_issue_price_candidate_2",
+      "meaning": "东方财富新股页预测发行价情景2输入字段；第一方 getPriceAndPe() 将它作为价格2。它是预估候选，不是最终发行价；精确计算条件未公开。",
+      "unit": "元/股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): p2 = data.PREDICT_ISSUE_PRICE; 情景提示将价格2作为行业市盈率调整候选。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PREDICT_ISSUE_PRICE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PREDICT_ISSUE_PRICE -> raw_event_dc.ipo_calendar[].PREDICT_ISSUE_PRICE",
+        "locator": "xglist.js getPriceAndPe(): p2 = data.PREDICT_ISSUE_PRICE; 情景提示将价格2作为行业市盈率调整候选。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-predict-issue-price2",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_ISSUE_PRICE2",
+        "path": "ipo_calendar[].PREDICT_ISSUE_PRICE2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_issue_price_candidate_3",
+      "meaning": "东方财富新股页预测发行价情景3输入字段；第一方 getPriceAndPe() 将它作为价格3，页面提示该情景按22.99倍发行市盈率估算。它不是最终发行价。",
+      "unit": "元/股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): p3 = data.PREDICT_ISSUE_PRICE2；价格3提示明确引用22.99倍发行市盈率。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PREDICT_ISSUE_PRICE2。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PREDICT_ISSUE_PRICE2 -> raw_event_dc.ipo_calendar[].PREDICT_ISSUE_PRICE2",
+        "locator": "xglist.js getPriceAndPe(): p3 = data.PREDICT_ISSUE_PRICE2；价格3提示明确引用22.99倍发行市盈率。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-predict-pe",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_PE",
+        "path": "ipo_calendar[].PREDICT_PE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_issue_pe_candidate_1",
+      "meaning": "东方财富新股页预测发行市盈率情景1输入字段；第一方 getPriceAndPe() 将它作为市盈率1。估值细节未公开。",
+      "unit": "倍",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): pe1 = data.PREDICT_PE，并作为PE情景1显示。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PREDICT_PE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PREDICT_PE -> raw_event_dc.ipo_calendar[].PREDICT_PE",
+        "locator": "xglist.js getPriceAndPe(): pe1 = data.PREDICT_PE，并作为PE情景1显示。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-predict-issue-pe",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_ISSUE_PE",
+        "path": "ipo_calendar[].PREDICT_ISSUE_PE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_issue_pe_candidate_2",
+      "meaning": "东方财富新股页预测发行市盈率情景2输入字段；第一方 getPriceAndPe() 将它作为市盈率2。估值细节未公开。",
+      "unit": "倍",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): pe2 = data.PREDICT_ISSUE_PE，并作为PE情景2显示。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PREDICT_ISSUE_PE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PREDICT_ISSUE_PE -> raw_event_dc.ipo_calendar[].PREDICT_ISSUE_PE",
+        "locator": "xglist.js getPriceAndPe(): pe2 = data.PREDICT_ISSUE_PE，并作为PE情景2显示。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-predict-pe-three",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_PE_THREE",
+        "path": "ipo_calendar[].PREDICT_PE_THREE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_issue_pe_candidate_3",
+      "meaning": "东方财富新股页预测发行市盈率情景3输入字段；第一方 getPriceAndPe() 将它作为市盈率3。当前近期样本20/20非空值为22.99，页面将其用于22.99倍情景。",
+      "unit": "倍",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): pe3 = data.PREDICT_PE_THREE；第三价格提示明确引用22.99倍发行市盈率。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PREDICT_PE_THREE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PREDICT_PE_THREE -> raw_event_dc.ipo_calendar[].PREDICT_PE_THREE",
+        "locator": "xglist.js getPriceAndPe(): pe3 = data.PREDICT_PE_THREE；第三价格提示明确引用22.99倍发行市盈率。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-page-predict-price1",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PAGE_PREDICT_PRICE1",
+        "path": "ipo_calendar[].PAGE_PREDICT_PRICE1"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_page_predicted_issue_price_1",
+      "meaning": "东方财富新股页返回的预测发行价格1；第一方页面将它作为价格情景1的优先输入，字段为空时才回退到 PREDICT_* 候选。",
+      "unit": "元/股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): PAGE_PREDICT_PRICE1 -> p1，且用于判定展示1、1/2或1/2/3情景。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PAGE_PREDICT_PRICE1。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PAGE_PREDICT_PRICE1 -> raw_event_dc.ipo_calendar[].PAGE_PREDICT_PRICE1",
+        "locator": "xglist.js getPriceAndPe(): PAGE_PREDICT_PRICE1 -> p1，且用于判定展示1、1/2或1/2/3情景。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-page-predict-price2",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PAGE_PREDICT_PRICE2",
+        "path": "ipo_calendar[].PAGE_PREDICT_PRICE2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_page_predicted_issue_price_2",
+      "meaning": "东方财富新股页返回的预测发行价格2；第一方页面将它作为价格情景2的优先输入，字段为空时才回退到 PREDICT_* 候选。",
+      "unit": "元/股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): PAGE_PREDICT_PRICE2 -> p2，且用于判定展示1、1/2或1/2/3情景。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PAGE_PREDICT_PRICE2。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PAGE_PREDICT_PRICE2 -> raw_event_dc.ipo_calendar[].PAGE_PREDICT_PRICE2",
+        "locator": "xglist.js getPriceAndPe(): PAGE_PREDICT_PRICE2 -> p2，且用于判定展示1、1/2或1/2/3情景。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-page-predict-price3",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PAGE_PREDICT_PRICE3",
+        "path": "ipo_calendar[].PAGE_PREDICT_PRICE3"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_page_predicted_issue_price_3",
+      "meaning": "东方财富新股页返回的预测发行价格3；第一方页面将它作为价格情景3的优先输入，字段为空时才回退到 PREDICT_* 候选。",
+      "unit": "元/股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): PAGE_PREDICT_PRICE3 -> p3，且用于判定展示1、1/2或1/2/3情景。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PAGE_PREDICT_PRICE3。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PAGE_PREDICT_PRICE3 -> raw_event_dc.ipo_calendar[].PAGE_PREDICT_PRICE3",
+        "locator": "xglist.js getPriceAndPe(): PAGE_PREDICT_PRICE3 -> p3，且用于判定展示1、1/2或1/2/3情景。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-page-predict-pe1",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PAGE_PREDICT_PE1",
+        "path": "ipo_calendar[].PAGE_PREDICT_PE1"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_page_predicted_issue_pe_1",
+      "meaning": "东方财富新股页返回的预测发行市盈率1；第一方页面将它作为PE情景1的优先输入，字段为空时才回退到 PREDICT_* 候选。",
+      "unit": "倍",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): PAGE_PREDICT_PE1 -> pe1。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PAGE_PREDICT_PE1。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PAGE_PREDICT_PE1 -> raw_event_dc.ipo_calendar[].PAGE_PREDICT_PE1",
+        "locator": "xglist.js getPriceAndPe(): PAGE_PREDICT_PE1 -> pe1。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-page-predict-pe2",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PAGE_PREDICT_PE2",
+        "path": "ipo_calendar[].PAGE_PREDICT_PE2"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_page_predicted_issue_pe_2",
+      "meaning": "东方财富新股页返回的预测发行市盈率2；第一方页面将它作为PE情景2的优先输入，字段为空时才回退到 PREDICT_* 候选。",
+      "unit": "倍",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): PAGE_PREDICT_PE2 -> pe2。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PAGE_PREDICT_PE2。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PAGE_PREDICT_PE2 -> raw_event_dc.ipo_calendar[].PAGE_PREDICT_PE2",
+        "locator": "xglist.js getPriceAndPe(): PAGE_PREDICT_PE2 -> pe2。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-page-predict-pe3",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PAGE_PREDICT_PE3",
+        "path": "ipo_calendar[].PAGE_PREDICT_PE3"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_page_predicted_issue_pe_3",
+      "meaning": "东方财富新股页返回的预测发行市盈率3；第一方页面将它作为PE情景3的优先输入，字段为空时才回退到 PREDICT_* 候选。",
+      "unit": "倍",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js getPriceAndPe(): PAGE_PREDICT_PE3 -> pe3。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PAGE_PREDICT_PE3。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PAGE_PREDICT_PE3 -> raw_event_dc.ipo_calendar[].PAGE_PREDICT_PE3",
+        "locator": "xglist.js getPriceAndPe(): PAGE_PREDICT_PE3 -> pe3。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-online-apply-price",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ONLINE_APPLY_PRICE",
+        "path": "ipo_calendar[].ONLINE_APPLY_PRICE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_application_price_after_inquiry",
+      "meaning": "发行人与联席主承销商根据初步询价结果提供给网上投资者申报的价格；东方财富明确说明这不是最终发行价，发行价确定后会更新。",
+      "unit": "元/股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js ONLINE_APPLY_PRICE 分支 tooltip 对价格来源和“并非最终发行价”作直接说明。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].ONLINE_APPLY_PRICE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].ONLINE_APPLY_PRICE -> raw_event_dc.ipo_calendar[].ONLINE_APPLY_PRICE",
+        "locator": "xglist.js ONLINE_APPLY_PRICE 分支 tooltip 对价格来源和“并非最终发行价”作直接说明。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-predict-onapply-upper",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_ONAPPLY_UPPER",
+        "path": "ipo_calendar[].PREDICT_ONAPPLY_UPPER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_online_application_upper_shares",
+      "meaning": "未上市 IPO 的网上申购上限预测股数；官方页面仅在 ONLINE_APPLY_UPPER 缺值或为0时用它回退显示。它是预测值，可能不同于后来公布的申购上限。",
+      "unit": "股",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js ONLINE_APPLY_UPPER formatter 回退到 PREDICT_ONAPPLY_UPPER，并按万股显示；近期样本中预测与已公布值存在一致和不一致实例。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].PREDICT_ONAPPLY_UPPER。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].PREDICT_ONAPPLY_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONAPPLY_UPPER",
+        "locator": "xglist.js ONLINE_APPLY_UPPER formatter 回退到 PREDICT_ONAPPLY_UPPER，并按万股显示；近期样本中预测与已公布值存在一致和不一致实例。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-ipo-select-listing-date",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].SELECT_LISTING_DATE",
+        "path": "ipo_calendar[].SELECT_LISTING_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_selected_listing_date",
+      "meaning": "东方财富新股页用于北交所 IPO 展示的选定上市日期；第一方前端在北交所记录中以该字段替代 LISTING_DATE 显示。其选择规则未公开。",
+      "unit": "日期",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js LISTING_DATE formatter 对北交所读取 SELECT_LISTING_DATE；近期样本含19条该日期值。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.ipo_calendar[].SELECT_LISTING_DATE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> eastmoney_datacenter(reportName='RPTA_APP_IPOAPPLY') response.data[*].SELECT_LISTING_DATE -> raw_event_dc.ipo_calendar[].SELECT_LISTING_DATE",
+        "locator": "xglist.js LISTING_DATE formatter 对北交所读取 SELECT_LISTING_DATE；近期样本含19条该日期值。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-convert-stock-code",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].CONVERT_STOCK_CODE",
+        "path": "convertible_bonds[].CONVERT_STOCK_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_cb_underlying_stock_code",
+      "meaning": "可转债对应正股的证券代码。",
+      "unit": "",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：东方财富可转债表列名为“正股代码”；第一方脚本将其作为正股行情和详情链接的目标。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.convertible_bonds[].CONVERT_STOCK_CODE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST') response.data[*].CONVERT_STOCK_CODE -> raw_event_dc.convertible_bonds[].CONVERT_STOCK_CODE",
+        "locator": "东方财富可转债表列名为“正股代码”；第一方脚本将其作为正股行情和详情链接的目标。",
+        "url": "https://data.eastmoney.com/xg/xg/?mkt=kzz"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-security-short-name",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].SECURITY_SHORT_NAME",
+        "path": "convertible_bonds[].SECURITY_SHORT_NAME"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_cb_underlying_stock_short_name",
+      "meaning": "可转债对应正股的证券简称。",
+      "unit": "",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：东方财富可转债表列名为“正股简称”；第一方脚本将其链接到对应正股资料。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.convertible_bonds[].SECURITY_SHORT_NAME。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST') response.data[*].SECURITY_SHORT_NAME -> raw_event_dc.convertible_bonds[].SECURITY_SHORT_NAME",
+        "locator": "东方财富可转债表列名为“正股简称”；第一方脚本将其链接到对应正股资料。",
+        "url": "https://data.eastmoney.com/xg/xg/?mkt=kzz"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-delist-date",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].DELIST_DATE",
+        "path": "convertible_bonds[].DELIST_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_cb_delisting_date",
+      "meaning": "该可转债的摘牌/退市日期；第一方页面用它判断记录是否已经退市。",
+      "unit": "日期",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js 在可转债链接和显示判断中比较 DELIST_DATE 与当前日期。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.convertible_bonds[].DELIST_DATE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST') response.data[*].DELIST_DATE -> raw_event_dc.convertible_bonds[].DELIST_DATE",
+        "locator": "xglist.js 在可转债链接和显示判断中比较 DELIST_DATE 与当前日期。",
+        "url": "https://data.eastmoney.com/xg/xg/?mkt=kzz"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-notice-date-sh",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].NOTICE_DATE_SH",
+        "path": "convertible_bonds[].NOTICE_DATE_SH"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_cb_latest_redemption_notice_date",
+      "meaning": "该可转债最近一次赎回公告日期。",
+      "unit": "日期",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js gettip() 将 NOTICE_DATE_SH 直标为“最新赎回公告日”。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.convertible_bonds[].NOTICE_DATE_SH。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST') response.data[*].NOTICE_DATE_SH -> raw_event_dc.convertible_bonds[].NOTICE_DATE_SH",
+        "locator": "xglist.js gettip() 将 NOTICE_DATE_SH 直标为“最新赎回公告日”。",
+        "url": "https://data.eastmoney.com/xg/xg/?mkt=kzz"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-record-date-sh",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].RECORD_DATE_SH",
+        "path": "convertible_bonds[].RECORD_DATE_SH"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_cb_redemption_record_date",
+      "meaning": "该可转债本次赎回对应的登记日期。",
+      "unit": "日期",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js gettip() 将 RECORD_DATE_SH 直标为“赎回登记日”。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.convertible_bonds[].RECORD_DATE_SH。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST') response.data[*].RECORD_DATE_SH -> raw_event_dc.convertible_bonds[].RECORD_DATE_SH",
+        "locator": "xglist.js gettip() 将 RECORD_DATE_SH 直标为“赎回登记日”。",
+        "url": "https://data.eastmoney.com/xg/xg/?mkt=kzz"
+      }
+    },
+    {
+      "id": "20261213-eventdc-cb-redeem-type",
+      "action": "register_source_contract_field",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].REDEEM_TYPE",
+        "path": "convertible_bonds[].REDEEM_TYPE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_cb_redemption_type",
+      "meaning": "可转债赎回类型代码：1为部分赎回，2为全部赎回；未由官方脚本枚举的其他代码不外推。",
+      "unit": "代码",
+      "section": "2026-12-13 Eastmoney event_dc first-party page/script field contract review",
+      "rationale": "第一方页面/脚本明确映射该响应键：xglist.js gettip() switch 明确映射 1“部分赎回”、2“全部赎回”。 项目适配器通过对应 reportName 原名透传到 raw_event_dc.convertible_bonds[].REDEEM_TYPE。本裁决只确认该来源路径的字段角色，不建立跨来源映射；预测值不等于最终定价，计算/更新时间未由官方公开时不外推。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购/可转债页面及其第一方前端脚本 xglist.js",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；无版本化字段 schema",
+        "path": "stock_common/sc_datasource/_convertible.py::convertible_bonds() -> eastmoney_datacenter(reportName='RPT_BOND_CB_LIST') response.data[*].REDEEM_TYPE -> raw_event_dc.convertible_bonds[].REDEEM_TYPE",
+        "locator": "xglist.js gettip() switch 明确映射 1“部分赎回”、2“全部赎回”。",
+        "url": "https://data.eastmoney.com/xg/xg/?mkt=kzz"
+      }
+    }
+  ]
+}

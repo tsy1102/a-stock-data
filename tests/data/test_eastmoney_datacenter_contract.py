@@ -172,14 +172,27 @@ def test_convertible_bonds_requests_first_party_quote_columns(monkeypatch):
 
 
 def test_recent_ipo_calendar_records_datacenter_source_url(monkeypatch):
+    calls = []
+
+    def fake_datacenter(*args, **kwargs):
+        calls.append((args, kwargs))
+        return [{"SECURITY_CODE": "301661"}]
+
     monkeypatch.setattr(
         _events,
         "eastmoney_datacenter",
-        lambda *args, **kwargs: [{"SECURITY_CODE": "301661"}],
+        fake_datacenter,
     )
 
     rows = _events.ipo_calendar_recent(limit=1)
 
+    assert len(calls) == 1
+    args, kwargs = calls[0]
+    assert args == ("", "RPTA_APP_IPOAPPLY")
+    assert kwargs["filter_str"] == "(APPLY_DATE>'2010-01-01')"
+    assert kwargs["page_size"] == 1
+    assert kwargs["sort_columns"] == "APPLY_DATE"
+    assert kwargs["sort_types"] == "-1"
     assert rows[0]["source"] == "ipo_calendar_recent"
     assert rows[0]["source_url"] == _events.DATACENTER_URL
 

@@ -6799,11 +6799,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
-      "rationale": "精确来源注册记录没有 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 的扫描未观察到该精确键或同名字符串值，当前采集审计路径只从 CLS telegraph 记录抽取字段。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，但不在未建立来源路径前重复碰撞。",
+      "rationale": "第177轮扩展东财 event_dc 原始路径后复核：field_registry 中 CLS int/list 记录未变，完整性审计改动仅增加 event_dc 两个端点的路径抽取，CLS 扫描范围及引用的第172轮 token scan 未变。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "f454099fa167a5ab9fe79fb4f57d5e8ece3dab6a092394e171a5231718dda984"
+          "sha256": "e168e6b43d155c5a971aa2fd1796cf5aa6b7dd4f69172546171b1999d657fd9d"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6811,7 +6811,7 @@
         },
         {
           "path": "scripts/audit_field_completeness.py",
-          "sha256": "9ec14d9c26bd22d511a58c3ece8db0cb7cfc7fd3cf556d99b6e3795809989094"
+          "sha256": "b2bb1f63b0b55d0f2d28bf85ef9b926ca193ef1b2fdd6b3b7e01b9e7d4fefcad"
         }
       ],
       "reopen_when": [
@@ -6823,11 +6823,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
-      "rationale": "精确来源注册记录没有 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 的扫描未观察到该精确键或同名字符串值，当前采集审计路径只从 CLS telegraph 记录抽取字段。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，但不在未建立来源路径前重复碰撞。",
+      "rationale": "第177轮扩展东财 event_dc 原始路径后复核：field_registry 中 CLS int/list 记录未变，完整性审计改动仅增加 event_dc 两个端点的路径抽取，CLS 扫描范围及引用的第172轮 token scan 未变。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "f454099fa167a5ab9fe79fb4f57d5e8ece3dab6a092394e171a5231718dda984"
+          "sha256": "e168e6b43d155c5a971aa2fd1796cf5aa6b7dd4f69172546171b1999d657fd9d"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6835,7 +6835,7 @@
         },
         {
           "path": "scripts/audit_field_completeness.py",
-          "sha256": "9ec14d9c26bd22d511a58c3ece8db0cb7cfc7fd3cf556d99b6e3795809989094"
+          "sha256": "b2bb1f63b0b55d0f2d28bf85ef9b926ca193ef1b2fdd6b3b7e01b9e7d4fefcad"
         }
       ],
       "reopen_when": [

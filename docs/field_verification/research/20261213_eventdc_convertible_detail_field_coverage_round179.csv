@@ -1,0 +1,42 @@
+"capture_batch","source","path","field","raw_records","nonempty_records","unique_nonempty_values","example_security_code","example_value_excerpt","verbose_value"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].BOND_COMBINE_CODE","BOND_COMBINE_CODE","500","500","500","110002","08040500001SZZ","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].CASHFLOW_DATE","CASHFLOW_DATE","500","257","172","110079","2027-03-29 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].CEASE_DATE","CEASE_DATE","500","500","456","110002","2009-09-17 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].CONVERT_STOCK_PRICEHQ","CONVERT_STOCK_PRICEHQ","500","0","0","","","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].CORRECODEO","CORRECODEO","500","499","442","110002","704219","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].CORRECODE_NAME_ABBR","CORRECODE_NAME_ABBR","500","500","477","110002","南山发债","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].CORRECODE_NAME_ABBRO","CORRECODE_NAME_ABBRO","500","499","476","110002","南山配债","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].EXPIRE_DATE","EXPIRE_DATE","500","500","456","110002","2009-09-18 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].IB_END_DATE","IB_END_DATE","500","257","172","110079","2027-03-28 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].IB_START_DATE","IB_START_DATE","500","257","172","110079","2026-03-29 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].INTEREST_RATE_EXPLAIN","INTEREST_RATE_EXPLAIN","500","500","338","110002","第一年1.0%、第二年1.5%、第三年1.9%、第四年2.3%、第五年2.7%。","True"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].ISSUE_OBJECT","ISSUE_OBJECT","500","500","490","110002","(1)向发行人原股东优先配售:于股权登记日2008年4月17日(T-1日)收市后在登记公司登记在册的“南山铝业”所有原股东。
+(2)向社会公众投资者发行:在上海证券交易所开户的符合中华人民共和国法律法规规定、可购买可转换公司债券的自然人、法人及证券投资基金等机构(法律法规禁止购买者除外)。","True"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].ISSUE_PRICE","ISSUE_PRICE","500","500","1","110002","100","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].IS_REDEEM","IS_REDEEM","500","499","1","110002","是","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].IS_SELLBACK","IS_SELLBACK","500","499","1","110002","是","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].MARKET","MARKET","500","0","0","","","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].NOTICE_DATE_HS","NOTICE_DATE_HS","500","134","125","110003","2013-08-02 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].PARAM_NAME","PARAM_NAME","500","500","5","110002","交易所系统网上向社会公众投资者发行,交易所系统网上向原A股无限售股东优先配售,交易所系统网下向原A股有限售股东优先配售","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].PARTY_NAME","PARTY_NAME","500","499","12","110002","上海新世纪资信评估投资服务有限公司","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].PAR_VALUE","PAR_VALUE","500","500","1","110002","100","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].PAY_INTEREST_DAY","PAY_INTEREST_DAY","500","500","245","110002","04-18","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].PUBLIC_START_DATE_HOURS","PUBLIC_START_DATE_HOURS","500","500","441","110002","2008-04-18 15:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].REDEEM_CLAUSE","REDEEM_CLAUSE","500","499","472","110002","(1) 到期赎回条款
+在本期可转换债券期满后5 个交易日内,本公司将以本转债的票面面值的105%(含最后一期利息)向投资者赎回全部未转股的可转债。
+(2) 有条件赎回条款
+在本期可转债转股期内,如果本公司A 股股票连续20 个交易日的收盘价格不低于当期转股价格的130%(含130%),本公司有权按照债券面值103%(含当期计息年度利息)的赎回价格赎回全部或部…","True"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].REMARK","REMARK","500","436","400","110023","经上海证券交易所上证发字[2013]1 号文同意,公司本次发行的200 亿元A
+股可转换公司债券将在上交所上市,其中17,173,833,000 元的A 股可转换公司
+债券将于2013 年3 月29 日起上市交易,2,826,167,000 元的A 股可转换公司
+债券将于2013 年5 月2 日起上市交易。证券简称为“民生转债”,证券代码为
+“110…","True"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].RESALE_CLAUSE","RESALE_CLAUSE","500","499","418","110002","(1) 有条件回售条款
+在公司可转债到期日前一年内,如果公司股票收盘价连续30 个交易日低于当期转股价格的70%时,可转债持有人有权将其持有的可转债全部或部分按面值的103%(含当期利息)回售给本公司。
+若在上述交易日内发生过转股价格调整的情形,则在调整前的交易日按调整前的转股价格和收盘价格计算,在调整后的交易日按调整后的转股价格和收盘价格计算。
+在前述回售…","True"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].SECUCODE","SECUCODE","500","500","500","110002","110002.SH","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].TRADE_MARKET","TRADE_MARKET","500","500","2","110002","CNSESH","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].TRANSFER_END_DATE","TRANSFER_END_DATE","500","499","456","110002","2009-09-17 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].TRANSFER_START_DATE","TRANSFER_START_DATE","500","499","404","110002","2008-10-20 00:00:00","False"
+"20261208","东财-event_dc(可转债列表)","convertible_bonds[].VALUE_DATE","VALUE_DATE","500","500","441","110002","2008-04-18 00:00:00","False"

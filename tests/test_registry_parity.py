@@ -1288,7 +1288,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-11-27 SSE e-interaction source-contract review adds the asker,
     # question, and company-answer text paths.
     # The 2026-12-13 Eastmoney event_dc review adds 21 IPO/convertible-bond
-    # source-contract paths; round 178 confirms five more convertible-bond fields.
+    # source-contract paths; rounds 178 and 179 confirm 5 and 27 more
+    # convertible-bond fields, respectively.
     # The 2026-11-27 ELTDX metadata review adds category and sort_by; rank is
     # already included in the historical baseline.
     # The ELTDX CategoryQuoteRecord raw-metadata review adds five paths.
@@ -1300,7 +1301,7 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-06 F10 request/news review adds five exact paths.
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
     # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
-    assert len(pairs) == 330
+    assert len(pairs) == 357
     assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
@@ -1446,6 +1447,38 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
         "convertible_bonds[].ONLINE_GENERAL_LWR": "20261120-eventdc-convertible-online-lottery-win-rate",
         "convertible_bonds[].FIRST_PROFIT": "20261120-eventdc-convertible-profit-per-lot",
         "convertible_bonds[].FIRST_PER_PREPLACING": "20261120-eventdc-convertible-priority-placement-per-share",
+        "convertible_bonds[].SECURITY_CODE": "20261213-eventdc-cb-security-code",
+        "convertible_bonds[].SECURITY_NAME_ABBR": "20261213-eventdc-cb-bond-short-name",
+        "convertible_bonds[].PUBLIC_START_DATE": "20261213-eventdc-cb-subscription-date",
+        "convertible_bonds[].CORRECODE": "20261213-eventdc-cb-subscription-code",
+        "convertible_bonds[].LISTING_DATE": "20261213-eventdc-cb-listing-date",
+        "convertible_bonds[].CORRECODEO": "20261213-eventdc-cb-original-holder-placement-code",
+        "convertible_bonds[].CORRECODE_NAME_ABBR": "20261213-eventdc-cb-subscription-short-name",
+        "convertible_bonds[].CORRECODE_NAME_ABBRO": "20261213-eventdc-cb-original-holder-placement-short-name",
+        "convertible_bonds[].CEASE_DATE": "20261213-eventdc-cb-interest-cease-date",
+        "convertible_bonds[].EXPIRE_DATE": "20261213-eventdc-cb-maturity-date",
+        "convertible_bonds[].TRANSFER_START_DATE": "20261213-eventdc-cb-conversion-start-date",
+        "convertible_bonds[].TRANSFER_END_DATE": "20261213-eventdc-cb-conversion-end-date",
+        "convertible_bonds[].VALUE_DATE": "20261213-eventdc-cb-issue-interest-start-date",
+        "convertible_bonds[].INTEREST_RATE_EXPLAIN": "20261213-eventdc-cb-coupon-rate-schedule",
+        "convertible_bonds[].ISSUE_OBJECT": "20261213-eventdc-cb-issue-investor-eligibility",
+        "convertible_bonds[].ISSUE_PRICE": "20261213-eventdc-cb-issue-price",
+        "convertible_bonds[].IS_REDEEM": "20261213-eventdc-cb-redemption-clause-presence-flag",
+        "convertible_bonds[].IS_SELLBACK": "20261213-eventdc-cb-resale-clause-presence-flag",
+        "convertible_bonds[].NOTICE_DATE_HS": "20261213-eventdc-cb-latest-resale-notice-date",
+        "convertible_bonds[].PARAM_NAME": "20261213-eventdc-cb-issue-distribution-method",
+        "convertible_bonds[].PARTY_NAME": "20261213-eventdc-cb-rating-agency-name",
+        "convertible_bonds[].PAR_VALUE": "20261213-eventdc-cb-face-value",
+        "convertible_bonds[].PAY_INTEREST_DAY": "20261213-eventdc-cb-annual-coupon-payment-month-day",
+        "convertible_bonds[].PUBLIC_START_DATE_HOURS": "20261213-eventdc-cb-subscription-cutoff-datetime",
+        "convertible_bonds[].REDEEM_CLAUSE": "20261213-eventdc-cb-redemption-clause-text",
+        "convertible_bonds[].REMARK": "20261213-eventdc-cb-issue-remark",
+        "convertible_bonds[].RESALE_CLAUSE": "20261213-eventdc-cb-resale-clause-text",
+        "convertible_bonds[].SECUCODE": "20261213-eventdc-cb-security-code-with-exchange-suffix",
+        "convertible_bonds[].TRADE_MARKET": "20261213-eventdc-cb-trade-market-code",
+        "convertible_bonds[].CASHFLOW_DATE": "20261213-eventdc-cb-next-coupon-payment-date",
+        "convertible_bonds[].IB_START_DATE": "20261213-eventdc-cb-current-accrual-period-start-date",
+        "convertible_bonds[].IB_END_DATE": "20261213-eventdc-cb-current-accrual-period-end-date",
     }
     for code, decision_id in convertible_decisions.items():
         row = records_by_pair[(convertible_source, code)]
@@ -1999,11 +2032,11 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         and row["status_resolution"] == "runtime_path_unregistered"
     }
     assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 79
-    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 30
+    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 86
+    assert len(captured) - len(unregistered_paths) == 113
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2261,6 +2294,33 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("东财-event_dc(可转债列表)", "convertible_bonds[].PUBLIC_START_DATE"),
         ("东财-event_dc(可转债列表)", "convertible_bonds[].SECURITY_CODE"),
         ("东财-event_dc(可转债列表)", "convertible_bonds[].SECURITY_NAME_ABBR"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].CORRECODEO"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].CORRECODE_NAME_ABBR"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].CORRECODE_NAME_ABBRO"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].CEASE_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].EXPIRE_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].TRANSFER_START_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].TRANSFER_END_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].VALUE_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].INTEREST_RATE_EXPLAIN"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].ISSUE_OBJECT"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].ISSUE_PRICE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].IS_REDEEM"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].IS_SELLBACK"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].NOTICE_DATE_HS"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].PARAM_NAME"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].PARTY_NAME"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].PAR_VALUE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].PAY_INTEREST_DAY"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].PUBLIC_START_DATE_HOURS"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].REDEEM_CLAUSE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].REMARK"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].RESALE_CLAUSE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].SECUCODE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].TRADE_MARKET"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].CASHFLOW_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].IB_START_DATE"),
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].IB_END_DATE"),
         ("TDX(双命名源)", "ask1_vol"),
         ("开盘啦(kpl_limit_up_detail)", "amplitude"),
         ("开盘啦(kpl_limit_up_detail)", "main_buy"),

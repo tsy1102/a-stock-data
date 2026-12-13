@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 856 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 879 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3126,7 +3126,10 @@
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ACTUAL_ISSUE_SCALE` | convertible_bond_issue_scale | 可转债初始发行规模/债券发行总额（发行面值合计）；不是当前剩余规模，也不表示扣除发行费用后的净募集资金。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_EXPIRE` | convertible_bond_term_years | 东方财富详情页标注的可转债存续期限（年）。提前终止或赎回后，该值可短于募集说明书原始约定期限；蓝思转债样本为2.1671年，正式募集说明书原始约定为6年。该字段不是剩余期限或到期日期。保留样本显示其与起息日至有效终止期间接近，但统一年化和终止日取值规则未公开。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_START_DATE` | convertible_bond_lottery_number_publication_date | 东方财富可转债申购列表中以 `BOND_START_DATE` 绑定到“中签号发布日”的日期字段。该页面定义它为中签号码发布日；它不同于申购日期、股权登记日和上市时间。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].CASHFLOW_DATE` | convertible_bond_next_coupon_payment_date | 下一计划付息日期，不是实际付款到账日；实际支付可在付息日之后。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].CEASE_DATE` | convertible_bond_interest_cease_date | 可转债停止计息的日期；不与到期日合并。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].CORRECODE` | convertible_bond_subscription_code | 该可转债发行申购使用的代码，官网以 data-field=CORRECODE 绑定列名“申购代码”；不是债券交易代码或正股代码。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].CORRECODEO` | convertible_bond_priority_placement_subscription_code | 原股东优先配售使用的认购代码；不同于网上申购代码。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].COUPON_IR` | bond_coupon_rate_current_interest_year_pct | 按采样时点所处计息年度从原票面利率表选出的票面利率，数值单位为百分比（例如2表示2.0%）。计息年度以起息日VALUE_DATE的周年日切换。提前赎回或退市记录仍可能按原利率表继续滚动该值，因此它不证明债券仍存续、当前仍有应付利息，也不是实际收益率或利息金额。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].CURRENT_BOND_PRICE` | convertible_bond_current_market_price | 可转债当前市场价格；当前页面回退字段，仅在 CURRENT_BOND_PRICENEW 为空时显示。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].CURRENT_BOND_PRICENEW` | convertible_bond_current_market_price | 可转债当前市场价格；东方财富详情页在该值非空时优先显示，空时回退至 CURRENT_BOND_PRICE。 | `verified` |
@@ -3136,22 +3139,42 @@
 | 东财-event_dc(可转债列表) | `convertible_bonds[].EXECUTE_REASON_HS` | convertible_bond_execution_reason_code | 东方财富可转债详情页显示的回售/赎回执行原因码：1 满足回售条款；2 满足赎回条件；3 满足附加回售条款；4 强制赎回；5 到期赎回。接口样本另见代码 6，但当前第一方 switch 未定义 6，故 6 仍未定案。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].EXECUTE_REASON_SH` | convertible_bond_execution_reason_code | 东方财富可转债详情页显示的回售/赎回执行原因码：1 满足回售条款；2 满足赎回条件；3 满足附加回售条款；4 强制赎回；5 到期赎回。接口样本另见代码 6，但当前第一方 switch 未定义 6，故 6 仍未定案。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].EXECUTE_START_DATESH` | convertible_bond_redemption_execution_date | 东方财富可转债记录中最近一次赎回执行日/兑付日；不同于赎回公告日、赎回登记日或债券退市日。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].EXPIRE_DATE` | convertible_bond_maturity_date | 可转债合同到期日期；不与止息日合并。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].FIRST_PER_PREPLACING` | convertible_bond_priority_placement_amount_yuan_per_share | 东方财富可转债申购列表中原股东优先配售的每股配售额。页面明确说明适用对象为股权登记日持股的原股东，单位为元/股。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].IB_END_DATE` | convertible_bond_current_accrual_period_end_date | 该记录当前票息计息区间的结束日期；样本中为下一计划付息日前一日。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].IB_START_DATE` | convertible_bond_current_accrual_period_start_date | 该记录当前票息计息区间的开始日期；不是整个债券唯一的起息日。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].INITIAL_TRANSFER_PRICE` | convertible_bond_initial_conversion_price | 发行时确定的初始转股价格；它与可因后续权益分派或修正而变化的当前转股价是不同字段。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].ISSUE_OBJECT` | convertible_bond_issue_investor_eligibility_description | 可转债发行对象及配售、申购范围的说明文本。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].ISSUE_PRICE` | convertible_bond_issue_price_yuan_per_bond | 可转债每张发行价格，单位元/张；与面值字段分开登记。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ISSUE_TYPE` | convertible_bond_issue_type_code_set | 发行类型代码组合。基于同记录 ISSUE_TYPE 与 PARAM_NAME 的全部出现组合，唯一反推出：1 网上向社会公众投资者发行；2 网下向机构投资者协议发行；4 网上向原 A 股无限售股东优先配售；5 网下向原 A 股有限售股东优先配售。组合顺序不相同，按位置配对是错误的；未观测代码不外推。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ISSUE_YEAR` | convertible_bond_approval_year | 东方财富可转债详情页将 `ISSUE_YEAR` 绑定到“债券年度”。完整的 500 条保留样本中，5 条字段年度与实际公开发行/申购日期年份不同的记录，均与发行人正式公告中的中国证监会核准批复文号年份一致。因此该字段表示可转债核准年度，不是实际发行、申购或上市年份。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].IS_CONVERT_STOCK` | convertible_bond_conversion_status | 东方财富可转债记录中的当前转股状态标记，原始值为“是/否”。在保留样本中，该状态与同一响应记录的转股开始日、转股结束日及采集观察时点相符；它表示当前是否处于可转股期间，不是债券是否具有转股条款的静态属性。具体盘中切换时刻和接口刷新规则未公开。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].IS_REDEEM` | convertible_bond_redemption_clause_presence_flag | “是”表示该记录对应有赎回条款文本；不表示条款已触发或已执行。未观察到“否”，空值语义不外推。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].IS_SELLBACK` | convertible_bond_resale_clause_presence_flag | “是”表示该记录对应有回售条款文本；不表示条款已触发或已执行。未观察到“否”，空值语义不外推。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].LISTING_DATE` | convertible_bond_listing_date | 该可转债的上市日期字段，官网以 data-field=LISTING_DATE 绑定列名“上市时间”；不代表项目采集日期或接口行情来源实际数据日。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].NOTICE_DATE_HS` | convertible_bond_latest_resale_notice_date | 东方财富可转债详情页显示的最近一次回售公告日期；HS 后缀不表示上海市场。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ONLINE_GENERAL_AAU` | convertible_bond_online_subscription_limit_thousand_yuan | 东方财富可转债申购列表中的网上申购上限金额。接口原始单位为千元；页面显示时除以 10 换算为万元。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ONLINE_GENERAL_LWR` | convertible_bond_online_lottery_win_rate_pct | 东方财富可转债申购列表中“中签率”字段，页面以百分比显示至四位小数；接口未提供可确认的来源实际日期。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].PARAM_NAME` | convertible_bond_issue_distribution_method_description | 发行类型/发行方式的描述文本，可能包含多种发行和配售方式。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].PAR_VALUE` | convertible_bond_face_value_yuan_per_bond | 每张可转债的票面面值，单位元/张；与发行价格字段分开登记。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].PAYDAYNEW` | convertible_bond_payday_signed_day_code | 每年付息日的负日号编码：`PAYDAYNEW = -日(PAY_INTEREST_DAY)`。例如 `04-18` 对应 `-18`；它不是 YYYYMMDD 日期，也不是采集日期。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].PAY_INTEREST_DAY` | convertible_bond_annual_coupon_payment_month_day | 计划付息日的月-日部分；不代表采集日期或已到账日。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].PBV_RATIO` | convertible_bond_underlying_stock_pb_ratio | 对应正股的市净率；页面标签为“正股市净率”，未标百分比或其他显示单位。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].PUBLIC_START_DATE` | convertible_bond_subscription_date | 该可转债发行申购日期；官网以 data-field=PUBLIC_START_DATE 绑定列名“申购日期”。它不是项目采集日期、目录目标数据日或行情来源实际数据日。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].PUBLIC_START_DATE_HOURS` | convertible_bond_subscription_cutoff_datetime | 网上申购日期及截止时刻；样本时刻为 15:00，不是采集时间。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].RATING` | convertible_bond_credit_rating | 东方财富可转债申购列表在“信用评级”列显示的评级值；页面未为其指定数值单位。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].REDEEM_CLAUSE` | convertible_bond_redemption_clause_text | 可转债赎回条件、触发规则及执行约定的文本。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].REDEEM_TYPE` | eastmoney_cb_redemption_type | 可转债赎回类型代码：1为部分赎回，2为全部赎回；未由官方脚本枚举的其他代码不外推。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].REMARK` | convertible_bond_issue_remark | 可转债发行事项的备注文本；空值按原样保留。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].RESALE_CLAUSE` | convertible_bond_resale_clause_text | 可转债持有人回售条件、触发规则及执行约定的文本。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].SECUCODE` | eastmoney_convertible_bond_security_code_with_exchange_suffix | 六位债券代码加交易所后缀的东方财富证券标识，如 110003.SH；500 条记录均与 SECURITY_CODE 和市场后缀一致。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].SECURITY_START_DATE` | convertible_bond_equity_registration_date | 东方财富可转债申购列表中以 `SECURITY_START_DATE` 绑定到“股权登记日”的日期字段；不能替代申购日期、上市时间或来源采集日期。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].TRADE_MARKET` | eastmoney_convertible_bond_trade_market_code | 该接口的交易市场代码；样本 CNSESH/CNSESZ 与同记录 .SH/.SZ 后缀逐条匹配，不解释独立 MARKET 字段。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_END_DATE` | convertible_bond_conversion_end_date | 可转债转股期结束日期；即使与止息日相同仍为独立字段。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_PREMIUM_RATIO` | convertible_bond_conversion_premium_ratio | 东方财富可转债详情页显示的转股溢价率，按百分比展示。按当前债券现价及转股价值复算，153/154条可比记录吻合到2位小数；113655相差0.01个百分点，原因未确认。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_START_DATE` | convertible_bond_conversion_start_date | 可转债进入转股期的开始日期；不是发行日或起息日。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_VALUE` | convertible_bond_conversion_value | 东方财富可转债详情页显示的转股价值。当前样本中与100×正股价/当前转股价按4位小数计算相符；该公式是样本观察，未认定为官网发布的统一算法。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].VALUE_DATE` | convertible_bond_issue_interest_start_date | 债券计息起始日；与本批样本中同值的申购日期语义不同。 | `verified` |
 | 东财-push2(stock/get) | `f103` | ocf_ttm(f103) | 经营活动现金流量净额 TTM：上年全年 + 本年最新报告期年初至今 − 上年同期年初至今；合并现金流口径。 | `verified` |
 | 东财-push2(stock/get) | `f107` | f107 | 市场标记（布尔 0/1，北交=0） | `verified` |
 | 东财-push2(stock/get) | `f108` | eps_ttm(f108) | 归母净利润 TTM 按当前总股本折算的每股收益；TTM 归母净利润 = 上年度全年归母净利润 + 本年度最新报告期年初至今归母净利润 - 上年度同期年初至今归母净利润，分母为 Push2 f84 当前总股本。不是扣非 EPS，也不推断法定基本/稀释 EPS 的加权平均股数口径。 | `verified` |

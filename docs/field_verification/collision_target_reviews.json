@@ -6799,11 +6799,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
-      "rationale": "第178轮在 field_registry 新增五个东财 event_dc 可转债路径后复核：将当前注册表与轮次基线逐项比较，CLS int/list 两条记录未变；CLS 扫描范围、引用的第172轮 token scan 和完整性审计脚本也未变。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第178轮在 field_registry 新增五个东财 event_dc 可转债路径后复核；第179轮又新增 27 条可转债详情路径，本次再次逐项比较注册表，CLS int/list 两条记录仍与轮次基线完全一致。CLS 扫描范围、引用的第172轮 token scan 和完整性审计脚本也未变。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "8398e95850f204ba5c0eabbec12071311fabdb90ac54a9c8a64b3ac819b8a10a"
+        "sha256": "91915815536aaa6e7f808bbbd7d1856cdf63b7a25fd5c369ee02f7699d6759bc"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6823,11 +6823,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
-      "rationale": "第178轮在 field_registry 新增五个东财 event_dc 可转债路径后复核：将当前注册表与轮次基线逐项比较，CLS int/list 两条记录未变；CLS 扫描范围、引用的第172轮 token scan 和完整性审计脚本也未变。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第178轮在 field_registry 新增五个东财 event_dc 可转债路径后复核；第179轮又新增 27 条可转债详情路径，本次再次逐项比较注册表，CLS int/list 两条记录仍与轮次基线完全一致。CLS 扫描范围、引用的第172轮 token scan 和完整性审计脚本也未变。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "8398e95850f204ba5c0eabbec12071311fabdb90ac54a9c8a64b3ac819b8a10a"
+        "sha256": "91915815536aaa6e7f808bbbd7d1856cdf63b7a25fd5c369ee02f7699d6759bc"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

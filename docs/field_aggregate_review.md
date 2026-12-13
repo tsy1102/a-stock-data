@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 902 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 904 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3070,6 +3070,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AMPLITUDE` | ipo_first_day_amplitude_pct | 该 IPO 证券上市首日振幅；以 `(首日最高价 - 首日最低价) / 前收 × 100` 对照首日 K 线，6/6 在 0.005 个百分点内吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_AMT_UPPER` | eastmoney_ipo_online_max_subscription_funds_10k | 网上申购资金上限，原始单位万元；由申购上限股数乘发行价后换算。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_DATE` | ipo_record_subscription_date | 该 IPO 记录所列的申购日期，是发行事件日期；不是采集日、来源数据日或上市日期。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].APPLY_DATE_NUM` | eastmoney_ipo_apply_date_relative_day_code | 东方财富 IPO 接口按响应参照日计算的申购日期相对天数编码：申购日在参照日之后时为相差自然日数；申购日为当天或已过去时为 10000 加已过自然日数。该动态值不是日期、业务数据日、来源实际数据日或抓取新鲜度标记。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ASSIGN_DATE` | eastmoney_ipo_online_placement_ratio_notice_date | 网上中签率/配售比例公告日期，是发行流程事件日期。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].AVERAGE_PRICE` | ipo_yield_price_reference_yuan | IPO_YIELD 使用的价格基准。6 只跨 2023–2026 年、沪深不同板块样本中，均匹配上市后第 5 个交易日成交量加权均价，绝对误差不超过 0.0018 元；它不同于首日 LD_AVERAGE_PRICE、开板日 OPEN_AVERAGE_PRICE，也不是 TOTAL_CHANGE 的基价。当前只把第五交易日口径限定到已核样本，不外推所有历史发行制度。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BALLOT_NUM` | eastmoney_ipo_winning_number_text | 网上发行中签号码文本，按末位数位数分组列出；不是中签数量或投资者个人中签结果。 | `verified` |
@@ -3099,6 +3100,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LIMIT_UP_PRICE` | ipo_reference_limit_price_yuan | RPTA_APP_IPOAPPLY 提供的发行价 1.44 倍参考价；在 343 条沪深记录中等于 `ISSUE_PRICE × 1.44`。这不是注册制新股上市前五个交易日的法定涨跌幅上限，不能用于当日涨停价判断。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LISTING_DATE` | ipo_record_listing_date | 该 IPO 记录所列的上市日期，是证券开始上市交易的业务日期；不是申购日期或采集日期。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MAIN_BUSINESS` | ipo_record_main_business_description | IPO 发行记录附带的发行人主营业务文字描述。与 BUSINESS_SCOPE（经营范围）为不同字段。RPTA_APP_IPOAPPLY 未单独提供该文本的更新时间或有效日期；不能据目录目标数据日或采集自然日推断其为 IPO 时点或当前时点的经营状态，也不推断其历史版本或更新机制。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].MARKET` | eastmoney_ipo_exchange_board_label | 东方财富该 IPO 记录给出的交易所及板块名称字符串，例如上交所主板、上交所科创板、深交所主板和深交所创业板。空值保持空；本结论不确认完整板块枚举、空值原因或代码映射，且不等同于 TRADE_MARKET、TRADE_MARKET_CODE、TRADE_MARKET_CST、MARKET_TYPE、MARKET_TYPE_NEW 或 BOARD_CODE。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MZYQ_PAY_FUND` | ipo_lottery_payment_amount_yuan | IPO 中签后每签应缴金额；等于发行价乘以每签获配股数，343/343 复算吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETSUMFINA` | ipo_net_funds_raised_native_unit | IPO 募集资金净额。两份发行人正式招股说明书金额与接口值经单位换算后吻合；单位随市场：沪深亿元、北交所元。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OD_HIGH_CHANGE` | ipo_first_day_high_change_pct | 同一 IPO 发行记录中的首日最高涨幅历史字段；20 条历史记录中与官方页面已标注的 LD_HIGH_CHANG 20/20 一致。该同路径关系限于现有历史记录，未见现代记录，不外推字段版本。 | `verified` |

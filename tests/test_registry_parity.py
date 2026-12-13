@@ -2032,14 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-185 register five additional IPO paths with source-contract or official-page evidence.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 37
+    # Rounds 181-185 register five IPO paths; round 186 adjudicates two more.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 35
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Rounds 181-185's five decisions add five IPO paths to the registered set.
-    assert len(captured) - len(unregistered_paths) == 155
+    # Seven IPO paths were added to the registered set in rounds 181-186.
+    assert len(captured) - len(unregistered_paths) == 157
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2348,6 +2348,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "SECURITY_CODE",
             "SECURITY_NAME",
             "SECURITY_NAME_FULL",
+            "APPLY_DATE_NUM",
+            "MARKET",
             "TRADE_MARKET",
             "REVIEW_DATE",
             "ISSUE_WAY",
@@ -2389,6 +2391,31 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "SECUCODE",
         )
     }
+    for code, canonical, adjudication_id, comparison_count in (
+        (
+            "ipo_calendar[].APPLY_DATE_NUM",
+            "eastmoney_ipo_apply_date_relative_day_code",
+            "20261214-eventdc-ipo-apply-date-num-relative-code",
+            600,
+        ),
+        (
+            "ipo_calendar[].MARKET",
+            "eastmoney_ipo_exchange_board_label",
+            "20261214-eventdc-ipo-market-board-label",
+            47,
+        ),
+    ):
+        row = next(
+            item
+            for item in verified
+            if item["source"] == "东财-event_dc(IPO发行记录)" and item["code"] == code
+        )
+        assert row["canonical"] == canonical
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["status_evidence"]["adjudication_ids"] == [adjudication_id]
+        assert row["status_evidence"]["evidence_basis"] == "empirical_source_field_semantics"
+        assert row["status_evidence"]["sample"]["comparison_count"] == comparison_count
+        assert row["capture_evidence"] == [{"file": raw_event_dc_path, "path": code}]
     market_count_decisions = {
         "cls_market_emotion.up_down_dis.rise_num": "cls_market_emotion_rise_stock_count",
         "cls_market_emotion.up_down_dis.fall_num": "cls_market_emotion_fall_stock_count",

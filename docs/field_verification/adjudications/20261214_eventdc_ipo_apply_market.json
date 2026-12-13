@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_apply_market_evidence.md",
+  "evidence_sha256": "4291d6836e9d12fd4c0e7684816572a722194c14fa1143c746d2cc118b9028b5",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-apply-date-num-relative-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].APPLY_DATE_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_apply_date_relative_day_code",
+      "meaning": "东方财富 IPO 接口按响应参照日计算的申购日期相对天数编码：申购日在参照日之后时为相差自然日数；申购日为当天或已过去时为 10000 加已过自然日数。该动态值不是日期、业务数据日、来源实际数据日或抓取新鲜度标记。",
+      "unit": "自然日偏移编码；非未来日期分支加 10000",
+      "section": "东方财富 IPO 申购日期字段；第 186 轮来源内实证定案",
+      "rationale": "精确路径与 RPTA_APP_IPOAPPLY 原始响应对应。对留存样本按同记录适配器 fetched_at 的北京时间自然日计算，合格的 500/500 行吻合；实时官方响应按请求观测日计算，100/100 行吻合。未来日期分支、过去日期分支均有样本。该字段随响应参照日变化，不能当作 YYYYMMDD、来源数据日期或日期继承见证。只确认本接口路径，不增加映射。",
+      "sample": {
+        "scope": "东财 event_dc IPO 路径；25 个合格盘前/盘后/非交易日归档响应共 500 行 + 2026-12-14 官方 RPTA_APP_IPOAPPLY 实时响应 100 行；按同响应中国自然日复算未来与非未来两个公式分支；归档另排除 5 个盘中目录的 100 行；121 个不同证券代码",
+        "comparison_count": 600,
+        "matched_count": 600,
+        "counterexample_count": 0,
+        "excluded_count": 100,
+        "stock_count": 121
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-market-board-label",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].MARKET"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_exchange_board_label",
+      "meaning": "东方财富该 IPO 记录给出的交易所及板块名称字符串，例如上交所主板、上交所科创板、深交所主板和深交所创业板。空值保持空；本结论不确认完整板块枚举、空值原因或代码映射，且不等同于 TRADE_MARKET、TRADE_MARKET_CODE、TRADE_MARKET_CST、MARKET_TYPE、MARKET_TYPE_NEW 或 BOARD_CODE。",
+      "unit": "",
+      "section": "东方财富 IPO 交易所与板块标签；第 186 轮来源内实证定案",
+      "rationale": "同一官方 RPTA_APP_IPOAPPLY 实时响应的 100 行中，MARKET 非空 47 行，全部为四种交易所/板块文字标签；东方财富官方新股页面展示沪市主板、科创板、深市主板、创业板和北交所的板块筛选分类。53 个空值排除出标签语义比较并保留为空；样本不证明完整枚举或字段间等价。只确认本接口路径，不增加映射。",
+      "sample": {
+        "scope": "2026-12-14 东财官方 RPTA_APP_IPOAPPLY 实时响应的 100 条 IPO 行；只比较 MARKET 非空值与东方财富官方新股页面板块分类；空值单独排除",
+        "comparison_count": 47,
+        "matched_count": 47,
+        "counterexample_count": 0,
+        "excluded_count": 53,
+        "stock_count": 47
+      }
+    }
+  ]
+}

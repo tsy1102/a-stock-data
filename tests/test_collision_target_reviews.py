@@ -395,3 +395,98 @@ def test_round168_latest_zhb_sample_keeps_tipinfo_columns_low_information():
         )
         for review in deferred
     )
+
+
+def test_round184_eventdc_constant_ipo_fields_stay_deferred_until_values_change():
+    audit_path = (
+        target_reviews.VERIFY_DIR / "research" / "20261213_eventdc_ipo_low_information_round184.csv"
+    )
+    manifest_path = (
+        target_reviews.VERIFY_DIR / "research" / "20261213_eventdc_ipo_raw_manifest_round184.csv"
+    )
+    with audit_path.open("r", encoding="utf-8", newline="") as handle:
+        audit_rows = list(csv.DictReader(handle))
+    with manifest_path.open("r", encoding="utf-8", newline="") as handle:
+        manifest_rows = list(csv.DictReader(handle))
+
+    assert len(audit_rows) == 38
+    assert len(manifest_rows) == 31
+    assert min(row["capture_directory_date"] for row in manifest_rows) == "2026-10-15"
+    assert max(row["capture_directory_date"] for row in manifest_rows) == "2026-12-08"
+    assert sum(int(row["ipo_row_count"]) for row in manifest_rows) == 600
+    assert all(len(row["source_file_sha256"]) == 64 for row in manifest_rows)
+    empty_capture = [row for row in manifest_rows if row["ipo_row_count"] == "0"]
+    assert len(empty_capture) == 1
+    assert empty_capture[0]["capture_directory"] == "20261015"
+    assert empty_capture[0]["event_dc_status"] == "ok"
+    assert empty_capture[0]["event_dc_received"] == "20"
+    assert empty_capture[0]["event_dc_as_of_date"] == ""
+    eligible_phases = {"closed", "pre_open", "non_trading_day"}
+    assert sum(row["capture_market_phase"] in eligible_phases for row in manifest_rows) == 26
+    assert sum(row["capture_market_phase"] not in eligible_phases for row in manifest_rows) == 5
+    assert all(
+        row["eligible_capture_count"] == "26"
+        and row["excluded_intraday_capture_count"] == "5"
+        and row["response_row_count"] == "500"
+        and row["path_present_count"] == "500"
+        and row["path_missing_count"] == "0"
+        for row in audit_rows
+    )
+
+    low_information_classes = {
+        "constant_empty",
+        "constant_zero",
+        "zero_empty_only",
+        "constant_nonzero_or_category",
+    }
+    low_information = [
+        row for row in audit_rows if row["classification"] in low_information_classes
+    ]
+    variable = [row for row in audit_rows if row["classification"] == "variable_or_mixed"]
+    assert len(low_information) == 29
+    assert len(variable) == 9
+    current_oneword_num = next(
+        row for row in audit_rows if row["code"] == "ipo_calendar[].CURRENT_ONEWORD_NUM"
+    )
+    assert current_oneword_num["classification"] == "variable_or_mixed"
+    assert json.loads(current_oneword_num["observed_value_counts_json"]) == [
+        {"value": 0, "count": 497},
+        {"value": 8210, "count": 3},
+    ]
+    open_change_rate = next(
+        row for row in audit_rows if row["code"] == "ipo_calendar[].OPEN_CHANGERATE"
+    )
+    assert open_change_rate["classification"] == "zero_empty_only"
+    assert json.loads(open_change_rate["observed_value_counts_json"]) == [
+        {"value": 0, "count": 497},
+        {"value": None, "count": 3},
+    ]
+
+    field_ids = [row["field_id"] for row in audit_rows]
+    expected_deferred = {row["field_id"] for row in low_information}
+    loaded, warnings, usable = target_reviews.load_reviews()
+    active, deferred = target_reviews.filter_targets(field_ids, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert set(active) == {row["field_id"] for row in variable}
+    assert {row["field_id"] for row in deferred} == expected_deferred
+    assert all(review["reviewed_on"] == "2026-12-13" for review in deferred)
+    assert all("只说明本轮缺少区分力" in review["rationale"] for review in deferred)
+    assert all(len(review["reopen_when"]) == 2 for review in deferred)
+    assert all(
+        "重跑完整字段分布审计并更新证据文件哈希" in review["reopen_when"][1] for review in deferred
+    )
+    assert all(
+        any(
+            reference["path"]
+            == audit_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
+            for reference in review["evidence_refs"]
+        )
+        and any(
+            reference["path"]
+            == manifest_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
+            for reference in review["evidence_refs"]
+        )
+        for review in deferred
+    )

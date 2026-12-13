@@ -6842,6 +6842,586 @@
         "后续合格 CLS 原始响应中出现精确对象键路径 list。",
         "财联社官方端点契约明确登记精确字段路径 list。"
       ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].BVPS",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].CONTINUOUS_1WORD_PX",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":1,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].CONTINUOUS_N1WORD_NUM",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"1\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].CONTINUOUS_ONEWORD_NUM",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].FREEZE_FUND",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].INDUSTRY_CODE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].ISSUE_STATE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"1\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为零，具体类型见 [{\"value\":0,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR_APPLY",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为零，具体类型见 [{\"value\":0,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为零，具体类型见 [{\"value\":\"0\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_PROFIT",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为零，具体类型见 [{\"value\":\"0\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_REGISTRATION_NEW",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为零，具体类型见 [{\"value\":\"0\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_UNOPEN",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为零，具体类型见 [{\"value\":0,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_VALID",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"1\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"非科创板\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"深交所其他\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].NETFLOWIN",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].NEWEST_PRICE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_PLACING_UPPER",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OPEN_CHANGERATE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。497/500 条记录为数值 0，另 3 条为 null，没有非零值。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].ORIG_TRANSFER_NUM",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].PREDICT_ONFUND_UPPER",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].REGISTERED_TYPE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].START_DATE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].STAR_SIGN",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"3\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].SUSPENSION_STATE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录为 null，唯一样本值为 [{\"value\":null,\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].TYPE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-13",
+      "rationale": "第184轮审计 MIN_CAPTURE_DATE 之后的31个保留 raw_event_dc 目录，依 DAILY_RUNBOOK 排除5个盘中阶段后，26个合格采集目录含500条 ipo_calendar 记录；该精确路径500/500均存在。500/500 条记录只有一个常量类别值 [{\"value\":\"001\",\"count\":500}]。当前样本没有足够变化用于字段碰撞，保持 unverified；恒值只说明本轮缺少区分力，不表示字段无意义。目录名仅定位采集归档，不作为来源业务日期；meta 未为该子数组提供单独 as_of_date。出现新变化后先核验原始路径、采集阶段和来源日期资格，再重新激活目标。本轮没有路径缺口，不触发补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
+          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
+          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+        }
+      ],
+      "reopen_when": [
+        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
+        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+      ]
     }
   ]
 }

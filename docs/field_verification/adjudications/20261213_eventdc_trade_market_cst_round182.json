@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-13",
+  "decisions": [
+    {
+      "id": "20261213-source-contract-eastmoney-ipo-trade-market-cst",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].TRADE_MARKET_CST"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_trade_market_segment_code",
+      "meaning": "东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。",
+      "unit": "分类代码文本",
+      "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富数据中心 RPTA_APP_IPOAPPLY，并将响应 data[*].TRADE_MARKET_CST 原键保留为 raw_event_dc.ipo_calendar[].TRADE_MARKET_CST。东方财富新股页第一方脚本 xglist.js 在 loadHsTable 的 mkt 筛选映射中，将 hzb/kcb/szb/cyb 分别拼为 TRADE_MARKET_CST=0101/0102/0201/0202；官方页面 https://data.eastmoney.com/xg/xg/?mkt=zh 的对应标签为沪市主板、科创板、深市主板、创业板。20 条留存样本的 TRADE_MARKET_CST 均为 0201；其中 19 条 TRADE_MARKET_CODE 为 069001002001 且 MARKET 为深交所主板，1 条为 069001002005 且 MARKET 为深交所风险警示板。这表明 0201 是页面使用的板块分类筛选码，不是该批样本的细分风险板代码。逐行值与证据哈希见 docs/field_verification/research/20261213_eventdc_trade_market_cst_samples_round182.csv。完整未观察枚举及其与其他市场字段的等价关系不在本次结论内。",
+      "source_contract": {
+        "authority": "东方财富网数据中心新股页面第一方前端",
+        "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+        "path": "/newstatic/js/xg/xglist.js",
+        "locator": "loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件",
+        "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+      }
+    }
+  ]
+}

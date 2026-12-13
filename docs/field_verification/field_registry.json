@@ -26,16 +26,16 @@
       "registry_status_only_single_source": 238,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
-      "runtime_path_unregistered": 67,
+      "runtime_path_unregistered": 66,
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 472,
-      "verified": 2222,
+      "unverified": 471,
+      "verified": 2223,
       "verified_by_empirical_addendum": 480,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 864
+      "verified_by_source_contract": 865
     },
     "updated_at": "2026-12-10"
   },
@@ -26637,20 +26637,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+      "canonical": "eastmoney_ipo_trade_market_segment_code",
+      "meaning": "东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。",
+      "unit": "分类代码文本",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].TURNOVERRATE",
@@ -49788,6 +49785,9 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ipo_trade_market_code": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "eastmoney_ipo_trade_market_segment_code": [
       "东财-event_dc(IPO发行记录)"
     ]
   },
@@ -367156,13 +367156,15 @@
       "code": "ipo_calendar[].TRADE_MARKET_CST",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].TRADE_MARKET_CST",
       "path": "ipo_calendar[].TRADE_MARKET_CST",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "eastmoney_ipo_trade_market_segment_code",
+      "meaning": "东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。",
+      "unit": "分类代码文本",
+      "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+      "sections": [
+        "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -367170,9 +367172,45 @@
         "registry_aggregate_sources": [],
         "values": [
           "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261213-source-contract-eastmoney-ipo-trade-market-cst"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261213-source-contract-eastmoney-ipo-trade-market-cst"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+          "canonical": "eastmoney_ipo_trade_market_segment_code",
+          "meaning": "东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。",
+          "unit": "分类代码文本",
+          "status_raw": "人工核验上游契约 2026-12-13：20261213-source-contract-eastmoney-ipo-trade-market-cst",
+          "status": "verified",
+          "adjudication_id": "20261213-source-contract-eastmoney-ipo-trade-market-cst",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网数据中心新股页面第一方前端",
+            "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+            "path": "/newstatic/js/xg/xglist.js",
+            "locator": "loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件",
+            "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_trade_market_segment_code",
+              "meaning": "东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。",
+              "unit": "分类代码文本"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -367182,7 +367220,42 @@
           "path": "ipo_calendar[].TRADE_MARKET_CST"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261213-source-contract-eastmoney-ipo-trade-market-cst",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-13",
+          "decision_file": "adjudications/20261213_eventdc_trade_market_cst_round182.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_trade_market_segment_code",
+              "meaning": "东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。",
+              "unit": "分类代码文本"
+            }
+          },
+          "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富数据中心 RPTA_APP_IPOAPPLY，并将响应 data[*].TRADE_MARKET_CST 原键保留为 raw_event_dc.ipo_calendar[].TRADE_MARKET_CST。东方财富新股页第一方脚本 xglist.js 在 loadHsTable 的 mkt 筛选映射中，将 hzb/kcb/szb/cyb 分别拼为 TRADE_MARKET_CST=0101/0102/0201/0202；官方页面 https://data.eastmoney.com/xg/xg/?mkt=zh 的对应标签为沪市主板、科创板、深市主板、创业板。20 条留存样本的 TRADE_MARKET_CST 均为 0201；其中 19 条 TRADE_MARKET_CODE 为 069001002001 且 MARKET 为深交所主板，1 条为 069001002005 且 MARKET 为深交所风险警示板。这表明 0201 是页面使用的板块分类筛选码，不是该批样本的细分风险板代码。逐行值与证据哈希见 docs/field_verification/research/20261213_eventdc_trade_market_cst_samples_round182.csv。完整未观察枚举及其与其他市场字段的等价关系不在本次结论内。",
+          "source_contract": {
+            "authority": "东方财富网数据中心新股页面第一方前端",
+            "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+            "path": "/newstatic/js/xg/xglist.js",
+            "locator": "loadHsTable 的 hzb/kcb/szb/cyb mkt 筛选映射及 TRADE_MARKET_CST 条件",
+            "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+          }
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",

@@ -6799,11 +6799,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
-      "rationale": "第178至180轮新增 Eastmoney event_dc 路径后复核。第180轮新增37条 IPO 来源契约改变整份注册表哈希；逐字段比较提交前后的精确 CLS int/list 记录，状态、元数据、来源范围和聚合投影完全未变。第172轮 token scan 与完整性审计脚本引用哈希也仍有效，因此仅刷新整份注册表的哈希，不改变字段状态。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第178至181轮新增 Eastmoney event_dc 路径后复核。第180轮新增37条 IPO 来源契约、第181轮新增2条 IPO 分类代码来源契约，均改变整份注册表哈希；逐字段比较提交前后的精确 CLS int/list 记录，状态、元数据、来源范围和聚合投影完全未变。第172轮 token scan 与完整性审计脚本引用哈希也仍有效，因此仅刷新整份注册表的哈希，不改变字段状态。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "4ba8e6048cdd45a9712df4d0b02909bbeab196b20534e417a660614e900f4a75"
+          "sha256": "422aae37d0907928a11e9b05270312a292319c05ae2dce415edd2f6a6060d7ba"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6823,11 +6823,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
-      "rationale": "第178至180轮新增 Eastmoney event_dc 路径后复核。第180轮新增37条 IPO 来源契约改变整份注册表哈希；逐字段比较提交前后的精确 CLS int/list 记录，状态、元数据、来源范围和聚合投影完全未变。第172轮 token scan 与完整性审计脚本引用哈希也仍有效，因此仅刷新整份注册表的哈希，不改变字段状态。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第178至181轮新增 Eastmoney event_dc 路径后复核。第180轮新增37条 IPO 来源契约、第181轮新增2条 IPO 分类代码来源契约，均改变整份注册表哈希；逐字段比较提交前后的精确 CLS int/list 记录，状态、元数据、来源范围和聚合投影完全未变。第172轮 token scan 与完整性审计脚本引用哈希也仍有效，因此仅刷新整份注册表的哈希，不改变字段状态。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "4ba8e6048cdd45a9712df4d0b02909bbeab196b20534e417a660614e900f4a75"
+          "sha256": "422aae37d0907928a11e9b05270312a292319c05ae2dce415edd2f6a6060d7ba"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

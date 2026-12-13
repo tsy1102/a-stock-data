@@ -26,16 +26,16 @@
       "registry_status_only_single_source": 238,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
-      "runtime_path_unregistered": 69,
+      "runtime_path_unregistered": 67,
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 474,
-      "verified": 2220,
+      "unverified": 472,
+      "verified": 2222,
       "verified_by_empirical_addendum": 480,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 28,
-      "verified_by_source_contract": 862
+      "verified_by_source_contract": 864
     },
     "updated_at": "2026-12-10"
   },
@@ -26358,20 +26358,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 RPTA_APP_IPOAPPLY columns 与 mkt 的证券类别筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+      "canonical": "eastmoney_ipo_security_type_code",
+      "meaning": "东财 IPO 记录中的证券类型/类别代码。东方财富新股页第一方 xglist.js 用该字段筛选证券类别；本批留存样本 20/20 为 058001001。此定义确认字段角色和已观察取值，不扩展未观察代码的完整枚举。",
+      "unit": "分类代码文本",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].SELECT_LISTING_DATE",
@@ -26622,20 +26619,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#datatoquotecode(item) 对 SECURITY_CODE / TRADE_MARKET_CODE 的组合处理；loadHsTable 查询列与 mkt 市场/板块筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+      "canonical": "eastmoney_ipo_trade_market_code",
+      "meaning": "东财 IPO 记录中的交易市场/板块分类代码。东方财富新股页第一方 xglist.js 用该字段筛选市场/板块，并与 SECURITY_CODE 组合生成带市场前缀的行情代码。本批留存样本 20/20 的 TRADE_MARKET 为深圳证券交易所，代码 069001002001 出现 19 次、069001002005 出现 1 次；后者样本的 MARKET 标为深交所风险警示板。该定义确认字段角色及所见取值，不代表完整代码表。",
+      "unit": "分类代码文本",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].TRADE_MARKET_CST",
@@ -49788,6 +49782,12 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ipo_security_short_name": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "eastmoney_ipo_security_type_code": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "eastmoney_ipo_trade_market_code": [
       "东财-event_dc(IPO发行记录)"
     ]
   },
@@ -366633,13 +366633,15 @@
       "code": "ipo_calendar[].SECURITY_TYPE_CODE",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_TYPE_CODE",
       "path": "ipo_calendar[].SECURITY_TYPE_CODE",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "eastmoney_ipo_security_type_code",
+      "meaning": "东财 IPO 记录中的证券类型/类别代码。东方财富新股页第一方 xglist.js 用该字段筛选证券类别；本批留存样本 20/20 为 058001001。此定义确认字段角色和已观察取值，不扩展未观察代码的完整枚举。",
+      "unit": "分类代码文本",
+      "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 RPTA_APP_IPOAPPLY columns 与 mkt 的证券类别筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+      "sections": [
+        "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 RPTA_APP_IPOAPPLY columns 与 mkt 的证券类别筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -366647,9 +366649,45 @@
         "registry_aggregate_sources": [],
         "values": [
           "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261213-source-contract-eastmoney-ipo-security-type-code"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261213-source-contract-eastmoney-ipo-security-type-code"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#loadHsTable 的 RPTA_APP_IPOAPPLY columns 与 mkt 的证券类别筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+          "canonical": "eastmoney_ipo_security_type_code",
+          "meaning": "东财 IPO 记录中的证券类型/类别代码。东方财富新股页第一方 xglist.js 用该字段筛选证券类别；本批留存样本 20/20 为 058001001。此定义确认字段角色和已观察取值，不扩展未观察代码的完整枚举。",
+          "unit": "分类代码文本",
+          "status_raw": "人工核验上游契约 2026-12-13：20261213-source-contract-eastmoney-ipo-security-type-code",
+          "status": "verified",
+          "adjudication_id": "20261213-source-contract-eastmoney-ipo-security-type-code",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网数据中心新股页面第一方前端",
+            "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+            "path": "/newstatic/js/xg/xglist.js",
+            "locator": "loadHsTable 的 RPTA_APP_IPOAPPLY columns 与 mkt 的证券类别筛选分支",
+            "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_security_type_code",
+              "meaning": "东财 IPO 记录中的证券类型/类别代码。东方财富新股页第一方 xglist.js 用该字段筛选证券类别；本批留存样本 20/20 为 058001001。此定义确认字段角色和已观察取值，不扩展未观察代码的完整枚举。",
+              "unit": "分类代码文本"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -366659,7 +366697,42 @@
           "path": "ipo_calendar[].SECURITY_TYPE_CODE"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261213-source-contract-eastmoney-ipo-security-type-code",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-13",
+          "decision_file": "adjudications/20261213_eventdc_ipo_market_codes_round181.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_security_type_code",
+              "meaning": "东财 IPO 记录中的证券类型/类别代码。东方财富新股页第一方 xglist.js 用该字段筛选证券类别；本批留存样本 20/20 为 058001001。此定义确认字段角色和已观察取值，不扩展未观察代码的完整枚举。",
+              "unit": "分类代码文本"
+            }
+          },
+          "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富 RPTA_APP_IPOAPPLY，并将响应 data[*].SECURITY_TYPE_CODE 保留为 raw_event_dc.ipo_calendar[].SECURITY_TYPE_CODE。东方财富新股页第一方脚本在 loadHsTable 的 RPTA_APP_IPOAPPLY 查询中包含该键，并在 mkt 分类筛选中使用该键区分证券类别。2026-12-08 留存的 20 条同接口原始记录均含该路径且均为 058001001。可确认该字段为证券类别代码；未观察类型的枚举不作推断。逐行样本和来源哈希见 docs/field_verification/research/20261213_unknown_field_rotation_round181.md。",
+          "source_contract": {
+            "authority": "东方财富网数据中心新股页面第一方前端",
+            "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+            "path": "/newstatic/js/xg/xglist.js",
+            "locator": "loadHsTable 的 RPTA_APP_IPOAPPLY columns 与 mkt 的证券类别筛选分支",
+            "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+          }
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",
@@ -366977,13 +367050,15 @@
       "code": "ipo_calendar[].TRADE_MARKET_CODE",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].TRADE_MARKET_CODE",
       "path": "ipo_calendar[].TRADE_MARKET_CODE",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "eastmoney_ipo_trade_market_code",
+      "meaning": "东财 IPO 记录中的交易市场/板块分类代码。东方财富新股页第一方 xglist.js 用该字段筛选市场/板块，并与 SECURITY_CODE 组合生成带市场前缀的行情代码。本批留存样本 20/20 的 TRADE_MARKET 为深圳证券交易所，代码 069001002001 出现 19 次、069001002005 出现 1 次；后者样本的 MARKET 标为深交所风险警示板。该定义确认字段角色及所见取值，不代表完整代码表。",
+      "unit": "分类代码文本",
+      "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#datatoquotecode(item) 对 SECURITY_CODE / TRADE_MARKET_CODE 的组合处理；loadHsTable 查询列与 mkt 市场/板块筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+      "sections": [
+        "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#datatoquotecode(item) 对 SECURITY_CODE / TRADE_MARKET_CODE 的组合处理；loadHsTable 查询列与 mkt 市场/板块筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -366991,9 +367066,45 @@
         "registry_aggregate_sources": [],
         "values": [
           "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261213-source-contract-eastmoney-ipo-trade-market-code"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261213-source-contract-eastmoney-ipo-trade-market-code"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网数据中心新股页面第一方前端 · /newstatic/js/xg/xglist.js#datatoquotecode(item) 对 SECURITY_CODE / TRADE_MARKET_CODE 的组合处理；loadHsTable 查询列与 mkt 市场/板块筛选分支 @ 2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+          "canonical": "eastmoney_ipo_trade_market_code",
+          "meaning": "东财 IPO 记录中的交易市场/板块分类代码。东方财富新股页第一方 xglist.js 用该字段筛选市场/板块，并与 SECURITY_CODE 组合生成带市场前缀的行情代码。本批留存样本 20/20 的 TRADE_MARKET 为深圳证券交易所，代码 069001002001 出现 19 次、069001002005 出现 1 次；后者样本的 MARKET 标为深交所风险警示板。该定义确认字段角色及所见取值，不代表完整代码表。",
+          "unit": "分类代码文本",
+          "status_raw": "人工核验上游契约 2026-12-13：20261213-source-contract-eastmoney-ipo-trade-market-code",
+          "status": "verified",
+          "adjudication_id": "20261213-source-contract-eastmoney-ipo-trade-market-code",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网数据中心新股页面第一方前端",
+            "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+            "path": "/newstatic/js/xg/xglist.js",
+            "locator": "datatoquotecode(item) 对 SECURITY_CODE / TRADE_MARKET_CODE 的组合处理；loadHsTable 查询列与 mkt 市场/板块筛选分支",
+            "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_trade_market_code",
+              "meaning": "东财 IPO 记录中的交易市场/板块分类代码。东方财富新股页第一方 xglist.js 用该字段筛选市场/板块，并与 SECURITY_CODE 组合生成带市场前缀的行情代码。本批留存样本 20/20 的 TRADE_MARKET 为深圳证券交易所，代码 069001002001 出现 19 次、069001002005 出现 1 次；后者样本的 MARKET 标为深交所风险警示板。该定义确认字段角色及所见取值，不代表完整代码表。",
+              "unit": "分类代码文本"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -367003,7 +367114,42 @@
           "path": "ipo_calendar[].TRADE_MARKET_CODE"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261213-source-contract-eastmoney-ipo-trade-market-code",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-13",
+          "decision_file": "adjudications/20261213_eventdc_ipo_market_codes_round181.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_trade_market_code",
+              "meaning": "东财 IPO 记录中的交易市场/板块分类代码。东方财富新股页第一方 xglist.js 用该字段筛选市场/板块，并与 SECURITY_CODE 组合生成带市场前缀的行情代码。本批留存样本 20/20 的 TRADE_MARKET 为深圳证券交易所，代码 069001002001 出现 19 次、069001002005 出现 1 次；后者样本的 MARKET 标为深交所风险警示板。该定义确认字段角色及所见取值，不代表完整代码表。",
+              "unit": "分类代码文本"
+            }
+          },
+          "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富 RPTA_APP_IPOAPPLY，并将响应 data[*].TRADE_MARKET_CODE 保留为 raw_event_dc.ipo_calendar[].TRADE_MARKET_CODE。东方财富新股页第一方脚本在 RPTA_APP_IPOAPPLY 查询中包含该键；datatoquotecode() 将其与 SECURITY_CODE 组合为带市场前缀的行情代码，mkt 筛选分支用它区分沪深京市场和板块。2026-12-08 留存的 20 条同接口原始记录均含该路径，TRADE_MARKET 均为深圳证券交易所；19 条代码 069001002001，另 1 条代码 069001002005，后者 MARKET 为深交所风险警示板。逐行样本和来源哈希见 docs/field_verification/research/20261213_unknown_field_rotation_round181.md。完整未观察枚举与 MARKET_TYPE / MARKET_TYPE_NEW 的关系不在本次结论内。",
+          "source_contract": {
+            "authority": "东方财富网数据中心新股页面第一方前端",
+            "revision": "2026-12-13 核验；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；脚本无显式版本号",
+            "path": "/newstatic/js/xg/xglist.js",
+            "locator": "datatoquotecode(item) 对 SECURITY_CODE / TRADE_MARKET_CODE 的组合处理；loadHsTable 查询列与 mkt 市场/板块筛选分支",
+            "url": "https://data.eastmoney.com/newstatic/js/xg/xglist.js"
+          }
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",

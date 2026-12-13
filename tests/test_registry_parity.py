@@ -1301,7 +1301,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-06 F10 request/news review adds five exact paths.
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
     # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
-    assert len(pairs) == 394
+    # The 2026-12-13 round 181 review adds two IPO market/security category paths.
+    assert len(pairs) == 396
     assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
@@ -2031,12 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 42
+    # Round 181 registers two IPO classification-code paths by source contract.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 40
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 150
+    # Round 181's two source-contract decisions add two captured paths to the registered set.
+    assert len(captured) - len(unregistered_paths) == 152
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2379,6 +2382,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "ONLINE_APPLY_LOWER",
             "ASSIGN_DATE",
             "SECURITY_NAME_ABBR",
+            "SECURITY_TYPE_CODE",
+            "TRADE_MARKET_CODE",
         )
     }
     market_count_decisions = {

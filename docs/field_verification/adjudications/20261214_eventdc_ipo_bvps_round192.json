@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_bvps_evidence_round192.md",
+  "evidence_sha256": "8cc426c8077f8d20f304d338090855b0b5775c4e22b6449787513cc8ff6739c6",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-bvps-preissue-net-assets-per-share",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].BVPS"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_preissue_net_assets_per_share",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的发行人发行前每股净资产。已核对样本均按发行人归属于母公司所有者权益除以本次发行前总股本计算，报告截止期采用招股披露中的财务报告期；不应将 REVIEW_DATE 或 APPLY_DATE 当作该指标报告期。此结论仅覆盖已核对的发行记录，不推断全部历史记录的报告期选择或追溯调整规则。",
+      "unit": "元/股",
+      "section": "东财 IPO BVPS 来源内实证定案；第 192 轮",
+      "rationale": "项目适配器将东方财富 RPTA_APP_IPOAPPLY 的 result.data[*].BVPS 原键透传至目标路径。保存的 100 行响应中 BVPS 有 46 个非空值。钶锐锶(688827)东财值15.99，与上交所招股说明书所列发行前每股净资产15.99完全一致；该说明书明确按2026-06-30经审计归母权益除以发行前总股本计算。傲拓科技(688845)东财值6.0155；上交所招股说明书列示2026-09-30归母权益68140.76万元和发行前总股本11327.50万股，复算为6.01551622元/股，按四位小数为6.0155。两个发行人、不同财务报告期均命中，未发现反例。REVIEW_DATE 和 APPLY_DATE 均不是财务报告期锚。此前500条保留历史响应均为空；本次有值响应满足重开条件。定义仅限精确东财路径，不创建跨来源字段映射。",
+      "sample": {
+        "scope": "保存的东方财富 RPTA_APP_IPOAPPLY 100行只读响应中证券688827与688845的 BVPS，与两家发行人上交所正式招股说明书对发行前每股净资产、报告期及计算公式的逐样本核验",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 0,
+        "stock_count": 2
+      }
+    }
+  ]
+}

@@ -397,17 +397,24 @@ def test_round168_latest_zhb_sample_keeps_tipinfo_columns_low_information():
     )
 
 
-def test_round184_eventdc_constant_ipo_fields_stay_deferred_until_values_change():
+def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     audit_path = (
         target_reviews.VERIFY_DIR / "research" / "20261213_eventdc_ipo_low_information_round184.csv"
     )
     manifest_path = (
         target_reviews.VERIFY_DIR / "research" / "20261213_eventdc_ipo_raw_manifest_round184.csv"
     )
+    reopen_audit_path = (
+        target_reviews.VERIFY_DIR
+        / "research"
+        / "20261214_eventdc_ipo_deferred_reopen_audit_round192.csv"
+    )
     with audit_path.open("r", encoding="utf-8", newline="") as handle:
         audit_rows = list(csv.DictReader(handle))
     with manifest_path.open("r", encoding="utf-8", newline="") as handle:
         manifest_rows = list(csv.DictReader(handle))
+    with reopen_audit_path.open("r", encoding="utf-8", newline="") as handle:
+        reopen_audit_rows = list(csv.DictReader(handle))
 
     assert len(audit_rows) == 38
     assert len(manifest_rows) == 31
@@ -468,6 +475,14 @@ def test_round184_eventdc_constant_ipo_fields_stay_deferred_until_values_change(
         "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
     }
+    round192_reopened = {
+        row["field_id"] for row in reopen_audit_rows if row["decision"] == "reopen"
+    }
+    assert len(reopen_audit_rows) == 27
+    assert len(round192_reopened) == 17
+    assert "东财-event_dc(IPO发行记录)::ipo_calendar[].TYPE" in round192_reopened
+    assert all(row["decision"] in {"reopen", "stay_deferred"} for row in reopen_audit_rows)
+    reopened |= round192_reopened
     expected_deferred -= reopened
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
@@ -497,11 +512,23 @@ def test_round184_eventdc_constant_ipo_fields_stay_deferred_until_values_change(
     )
     assert all(loaded[field_id]["status"] == "active" for field_id in reopened)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in reopened)
+    round191_reopened = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
+    }
     assert all(
         any(
             reference["path"]
             == "docs/field_verification/research/20261214_eventdc_ipo_market_types_round191.csv"
             for reference in loaded[field_id]["evidence_refs"]
         )
-        for field_id in reopened
+        for field_id in round191_reopened
+    )
+    assert all(
+        any(
+            reference["path"]
+            == reopen_audit_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
+            for reference in loaded[field_id]["evidence_refs"]
+        )
+        for field_id in round192_reopened
     )

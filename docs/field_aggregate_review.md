@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 909 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 910 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3076,6 +3076,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BALLOT_NUM` | eastmoney_ipo_winning_number_text | 网上发行中签号码文本，按末位数位数分组列出；不是中签数量或投资者个人中签结果。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BALLOT_PAY_DATE` | ipo_subscription_payment_date | 该 IPO 记录对应发行安排中需缴纳申购/中签认购款的日期；日期随发行制度变化，不能统一假设等于申购日或 T+2。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].BOARD_CODE` | eastmoney_board_code_suffix | 东方财富 IPO 记录关联的东财板块行情代码的数字后缀。原始字段值按十进制文本表示；左补零至四位并加 `BK` 前缀后，构成 `BKxxxx` 官方板块页代码。本轮确认代码格式与已观察映射，不据此确认代码目录完整性、板块归属的跨时点不变性，也不等同于其他市场/行业字段。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].BVPS` | eastmoney_ipo_preissue_net_assets_per_share | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的发行人发行前每股净资产。已核对样本均按发行人归属于母公司所有者权益除以本次发行前总股本计算，报告截止期采用招股披露中的财务报告期；不应将 REVIEW_DATE 或 APPLY_DATE 当作该指标报告期。此结论仅覆盖已核对的发行记录，不推断全部历史记录的报告期选择或追溯调整规则。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CHANGE` | ipo_latest_quote_change_yuan | IPO 列表所列的最新报价涨跌额；5 条同股同日可比样本与官方最新报价变化值一致。 对未核明的来源实际报价日不外推为采集目标数据日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CHANGE_RATE` | ipo_latest_quote_change_rate_pct | IPO 列表所列的最新报价涨跌幅；5 条同股同日可比样本与官方最新报价涨幅值一致。 对未核明的来源实际报价日不外推为采集目标数据日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CLOSE_PRICE` | ipo_record_first_day_close_price | 该证券上市首日收盘价；不是当前最新价或发行价。 | `verified` |

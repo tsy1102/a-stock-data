@@ -41,6 +41,10 @@ def test_daily_and_unclassified_fields_require_source_confirmed_date():
         daily, {"phase": "closed", "as_of_date_origin": "meta_data_date"}
     )
     assert TP.l1_date_eligible(daily, {"phase": "closed", "as_of_date_origin": "source_as_of"})
+    assert TP.l1_date_eligible(
+        daily,
+        {"phase": "closed", "as_of_date_origin": "record.limit_time_unix_seconds"},
+    )
 
 
 def test_audited_batch_value_witness_confirms_only_its_proven_date():

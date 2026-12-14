@@ -113,6 +113,7 @@ from scripts.collision_candidate_methods import (
     to_num,
 )
 from scripts import collision_auxiliary_evidence as CAE
+from scripts.capture_catalog import CAPTURE_UNIT_CATALOG
 from scripts import collision_candidate_reviews as CCR
 from scripts import collision_research_state as CRS
 from scripts import collision_target_reviews as CTR
@@ -123,6 +124,7 @@ from scripts import temporal_policy as TP
 
 
 from scripts import source_lineage_api as SLA
+from scripts import source_relation_candidates as SRC
 from scripts.collision_snapshots import (
     _collision_value,
     _event_identity,
@@ -927,6 +929,56 @@ def repositories_for_runtime_source(source_alias):
     return repositories
 
 
+_KPH_LADDER_SOURCE_RELATION = CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"][
+    "source_relation"
+]
+
+
+def _source_relation_family(source_alias):
+    lineage_alias = source_alias
+    if source_alias == _KPH_LADDER_SOURCE_RELATION["runtime_alias"]:
+        lineage_alias = _KPH_LADDER_SOURCE_RELATION["lineage_alias"]
+    return SLA.runtime_family(lineage_alias, _SOURCE_LINEAGE)
+
+
+def _source_relation_repositories(source_alias):
+    if source_alias == _KPH_LADDER_SOURCE_RELATION["runtime_alias"]:
+        source_alias = _KPH_LADDER_SOURCE_RELATION["lineage_alias"]
+    return repositories_for_runtime_source(source_alias)
+
+
+def _merge_source_relation_reviews(base, supplemental):
+    """Merge an exact composite-route view without expanding its main field identities."""
+    if not supplemental or not supplemental.get("rows"):
+        return base
+    metrics = (
+        "ambiguous_path_count",
+        "eligible_same_provider_pair_count",
+        "excluded_different_provider_pair_count",
+        "excluded_unconfirmed_provider_pair_count",
+        "cross_path_budget_limited_source_pair_count",
+    )
+    for metric in metrics:
+        base[metric] = base.get(metric, 0) + supplemental.get(metric, 0)
+    rows = [*base.get("rows", []), *supplemental["rows"]]
+    rows.sort(
+        key=lambda row: (
+            row["observed_relation"] == "possible_duplicate_route_on_observed_scope",
+            row["strong_matching_field_path_count"],
+            -row["mismatched_field_path_count"],
+            row["shared_field_path_count"],
+            row["left_source"],
+            row["right_source"],
+        ),
+        reverse=True,
+    )
+    base["source_pair_count"] = len(rows)
+    base["source_pair_details_retained"] = min(len(rows), SRC.MAX_SOURCE_PAIRS)
+    base["source_pair_details_truncated"] = max(0, len(rows) - SRC.MAX_SOURCE_PAIRS)
+    base["rows"] = rows[: SRC.MAX_SOURCE_PAIRS]
+    return base
+
+
 def evidence_source_family(fid):
     return CRCX.evidence_source_family(fid, _SOURCE_LINEAGE)
 
@@ -1132,6 +1184,9 @@ def run(args):
         )
     # 2) Load only quality-selected source snapshots; sample keys include date domain.
     store = defaultdict(lambda: {"vals": {}, "scheme": None, "src": None, "sample_meta": {}})
+    source_relation_store = defaultdict(
+        lambda: {"vals": {}, "scheme": None, "src": None, "sample_meta": {}}
+    )
     total = load_snapshots(
         snapshots,
         store,
@@ -1141,8 +1196,10 @@ def run(args):
         include_context=getattr(args, "include_context", False),
         excluded_sources=routine_suppression["sources"],
         allowed_trading_dates=folder_window.trading_dates,
+        source_relation_store=source_relation_store,
     )
     classify(store)
+    classify(source_relation_store)
     print(
         f"[collide] 加载 {len(folder_window.folders)} 个采集目录、"
         f"{len(folder_window.trading_dates)} 个有效交易日、{len(store)} 个字段、"
@@ -1166,11 +1223,29 @@ def run(args):
         store,
         alias_src,
         code_of,
-        lambda source: SLA.runtime_family(source, _SOURCE_LINEAGE),
+        _source_relation_family,
         _eligible_for_source_relation,
         is_close,
-        repositories_for_runtime_source,
+        _source_relation_repositories,
     )
+    if source_relation_store:
+        kph_lineage_alias = _KPH_LADDER_SOURCE_RELATION["lineage_alias"]
+        kph_route_review_store = {
+            fid: info for fid, info in store.items() if alias_src(fid) == kph_lineage_alias
+        }
+        kph_route_review_store.update(source_relation_store)
+        kph_route_review = build_source_relation_review(
+            kph_route_review_store,
+            alias_src,
+            code_of,
+            _source_relation_family,
+            _eligible_for_source_relation,
+            is_close,
+            _source_relation_repositories,
+        )
+        source_relation_review = _merge_source_relation_reviews(
+            source_relation_review, kph_route_review
+        )
     diagnostics.append(
         "来源关系审阅队列: "
         f"{source_relation_review['source_pair_count']} 组同提供方来源对有同名路径或异名值候选；"

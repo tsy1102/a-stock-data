@@ -19,10 +19,14 @@ from scripts.collision_dates import (
     record_source_date_basis_unverified,
     sample_date_key,
 )
+from scripts.capture_catalog import CAPTURE_UNIT_CATALOG
 from scripts.context_policy import CONTEXT_ONLY_SOURCES, CONTEXT_RECORD_PATHS
 from scripts.date_utils import normalize_unix_seconds_date
 
 _EVENT_DC_TRACE_FIELDS = frozenset({"source", "source_url", "fetched_at"})
+_KPH_LADDER_SOURCE_RELATION = CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"][
+    "source_relation"
+]
 
 
 def _collision_value(value, *, include_structured=False):
@@ -510,10 +514,12 @@ def load_snapshots(
     include_context=False,
     excluded_sources=None,
     allowed_trading_dates=None,
+    source_relation_store=None,
 ):
     """Flatten selected source snapshots using domain-qualified sample dates."""
     total = 0
     sample_ranks = {}
+    source_relation_sample_ranks = {}
     duplicate_count = 0
     duplicate_examples = []
     undated_event_counts = defaultdict(int)
@@ -871,19 +877,7 @@ def load_snapshots(
                                 field_batch_witness = batch_witness
                                 break
                     key = (code, day_key)
-                    rank_key = (fid, key)
-                    previous_rank = sample_ranks.get(rank_key)
-                    if previous_rank is not None and snapshot.rank < previous_rank:
-                        duplicate_count += 1
-                        if len(duplicate_examples) < 10:
-                            duplicate_examples.append(f"{fid}/{code}/{day_key}")
-                        continue
-                    if previous_rank is not None:
-                        duplicate_count += 1
-                        if len(duplicate_examples) < 10:
-                            duplicate_examples.append(f"{fid}/{code}/{day_key}")
-                    store[fid]["vals"][key] = value
-                    store[fid].setdefault("sample_meta", {})[key] = {
+                    sample_meta = {
                         "phase": sample_phase,
                         "source": snapshot.source,
                         "capture_folder": snapshot.folder,
@@ -903,6 +897,48 @@ def load_snapshots(
                         "status": snapshot.status,
                         "domain": snapshot.domain,
                     }
+                    if (
+                        source_relation_store is not None
+                        and snapshot.source == "market_sources"
+                        and path_prefix == "kph_limit_ladder"
+                    ):
+                        source_relation_alias = _KPH_LADDER_SOURCE_RELATION["runtime_alias"]
+                        source_prefix = f"{snapshot.source}."
+                        if fid.startswith(source_prefix):
+                            route_fid = f"{source_relation_alias}.{fid[len(source_prefix):]}"
+                            route_rank_key = (route_fid, key)
+                            previous_route_rank = source_relation_sample_ranks.get(route_rank_key)
+                            if previous_route_rank is None or snapshot.rank >= previous_route_rank:
+                                route_sample_meta = {
+                                    **sample_meta,
+                                    "source": source_relation_alias,
+                                    "collector_source": snapshot.source,
+                                }
+                                source_relation_store[route_fid]["vals"][key] = value
+                                source_relation_store[route_fid].setdefault("sample_meta", {})[
+                                    key
+                                ] = route_sample_meta
+                                source_relation_store[route_fid]["scheme"] = scheme
+                                source_relation_store[route_fid]["src"] = source_relation_alias
+                                source_relation_sample_ranks[route_rank_key] = snapshot.rank
+                        else:
+                            diagnostics.append(
+                                f"{snapshot.folder}/{snapshot.source}/kph_limit_ladder: "
+                                f"字段身份 {fid} 不符合复合来源前缀，未投影到路线关系视图"
+                            )
+                    rank_key = (fid, key)
+                    previous_rank = sample_ranks.get(rank_key)
+                    if previous_rank is not None and snapshot.rank < previous_rank:
+                        duplicate_count += 1
+                        if len(duplicate_examples) < 10:
+                            duplicate_examples.append(f"{fid}/{code}/{day_key}")
+                        continue
+                    if previous_rank is not None:
+                        duplicate_count += 1
+                        if len(duplicate_examples) < 10:
+                            duplicate_examples.append(f"{fid}/{code}/{day_key}")
+                    store[fid]["vals"][key] = value
+                    store[fid].setdefault("sample_meta", {})[key] = sample_meta
                     store[fid]["scheme"] = scheme
                     store[fid]["src"] = snapshot.source
                     sample_ranks[rank_key] = snapshot.rank

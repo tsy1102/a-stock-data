@@ -32,12 +32,15 @@ def test_fuyao_dragon_tiger_catalog_uses_response_date_contract():
 
 
 def test_kph_ladder_catalog_does_not_treat_request_date_as_source_date():
-    contract = capture_catalog.CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"][
-        "source_date_contract"
-    ]
+    spec = capture_catalog.CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"]
+    contract = spec["source_date_contract"]
 
     assert "verified Unix-second limit_time" in contract
     assert "request date is not response-date evidence" in contract
+    assert spec["source_relation"] == {
+        "runtime_alias": "kph_get_zttt",
+        "lineage_alias": "kph",
+    }
 
 
 def test_market_source_stock_changes_catalog_confirms_eastmoney_route_only():

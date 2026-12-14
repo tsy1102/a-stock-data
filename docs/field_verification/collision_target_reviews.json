@@ -2821,8 +2821,8 @@
     {
       "field_id": "开盘红::market_cap",
       "status": "deferred",
-      "reviewed_on": "2026-12-12",
-      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。两种客户端对同一端点和索引的映射只是二手实现，官方页面未给出精确索引定义；样本中的市值、成交额与换手率关系不足以确认流通市值口径。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
+      "reviewed_on": "2026-12-15",
+      "rationale": "第203轮将已确认同属KPH族的get_zttt路线单独纳入审阅：全历史对齐11个来源日、781只股票；market_cap与amount仅211/1003精确，792组失配。2026-12-14单日44/44全等不足以解释多日反例。KPH第一方仍无精确索引定义，亦无可绑定的官方页面市值值；原重开条件未满足，保持unverified并暂缓。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
@@ -2839,6 +2839,10 @@
         {
           "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
           "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
+        },
+        {
+          "path": "docs/field_verification/research/20261215_unknown_field_rotation_round203.md",
+          "sha256": "e7cc4c267858c579bba0b9b07c69a003b30bdac7ea4beafdf9b3ea85badf89b7"
         }
       ],
       "reopen_when": [
@@ -6363,7 +6367,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6395,7 +6399,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6427,7 +6431,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6459,7 +6463,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6491,7 +6495,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6523,7 +6527,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6555,7 +6559,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6587,7 +6591,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6619,7 +6623,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6651,7 +6655,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6683,7 +6687,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",
@@ -6715,7 +6719,7 @@
         },
         {
           "path": "scripts/capture_catalog.py",
-          "sha256": "745e715470d6ed35aef90af57689dbcd14e2f21128dd4204a7c01133f26778e0"
+          "sha256": "2ca16bb65b8be616d6079fb2d6d0ee5c54c634c4ff1371a089711a99fb6b461d"
         },
         {
           "path": "scripts/capture_http_collectors.py",

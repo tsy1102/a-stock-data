@@ -73,6 +73,9 @@ SOURCE_SCHEME = {
 # Composite collectors expose stable sub-interface units for selective recapture
 # and longitudinal evidence. `provider_hint` is a routing clue, not a verified
 # provider-identity claim. `output_paths` preserve the existing raw JSON shape.
+# `source_relation` creates a route-only evidence alias; its lineage alias must
+# already be independently confirmed and never changes the composite collector's
+# source identity or registry field paths.
 CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
     "market_sources.cls_market_emotion": {
         "collector": "market_sources",
@@ -87,6 +90,10 @@ CAPTURE_UNIT_CATALOG: dict[str, dict[str, Any]] = {
         "interface_id": "levistock.get_zttt",
         "provider_hint": "KPH",
         "identity_status": "unconfirmed",
+        "source_relation": {
+            "runtime_alias": "kph_get_zttt",
+            "lineage_alias": "kph",
+        },
         "data_domain": "trading",
         "source_date_contract": (
             "rows do not expose trade_date; derive each row date from the verified Unix-second "

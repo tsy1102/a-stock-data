@@ -562,12 +562,14 @@ def test_market_sources_kph_ladder_uses_limit_timestamp_trade_date():
         date_origin="folder_inferred",
     )
     store = defaultdict(lambda: {"vals": {}, "sample_meta": {}, "src": None})
+    source_relation_store = defaultdict(lambda: {"vals": {}, "sample_meta": {}, "src": None})
 
     total = collide.load_snapshots(
         [snapshot],
         store,
         [],
         allowed_trading_dates={"20261116", "20261117"},
+        source_relation_store=source_relation_store,
     )
 
     key = ("002148", "T:20261116")
@@ -576,6 +578,15 @@ def test_market_sources_kph_ladder_uses_limit_timestamp_trade_date():
     assert (
         store["market_sources.limit_time"]["sample_meta"][key]["as_of_date_origin"]
         == "record.limit_time_unix_seconds"
+    )
+    assert source_relation_store["kph_get_zttt.limit_time"]["vals"][key] == 1794792300
+    assert (
+        source_relation_store["kph_get_zttt.limit_time"]["sample_meta"][key]["as_of_date"]
+        == "20261116"
+    )
+    assert (
+        source_relation_store["kph_get_zttt.limit_time"]["sample_meta"][key]["source"]
+        == "kph_get_zttt"
     )
     assert store["market_sources.other_metric"]["vals"] == {("000001", "T:20261117"): 7}
 
@@ -589,6 +600,62 @@ def test_market_sources_kph_ladder_uses_limit_timestamp_trade_date():
     )
     assert "market_sources.limit_time" not in target_only_store
     assert any("市场记录不在所选交易日窗口内" in item for item in target_only_diagnostics)
+
+
+def test_kph_route_relation_view_uses_confirmed_kph_lineage_only():
+    from scripts.source_relation_candidates import build_source_relation_review
+
+    def field(source):
+        values = {}
+        sample_meta = {}
+        for date_index, day in enumerate(("20261210", "20261211", "20261214"), start=1):
+            for security_index, security in enumerate(("000721", "002148", "600000"), start=1):
+                key = (security, f"T:{day}")
+                values[key] = date_index * 100 + security_index
+                sample_meta[key] = {
+                    "phase": "closed",
+                    "source": source,
+                    "as_of_date": day,
+                    "as_of_date_origin": (
+                        "record.limit_time_unix_seconds"
+                        if source == "kph_get_zttt"
+                        else "source_as_of"
+                    ),
+                    "capture_folder": day,
+                    "capture_date": day,
+                    "captured_at": f"{day[:4]}-{day[4:6]}-{day[6:]}T16:00:00+08:00",
+                    "status": "ok",
+                    "domain": "trading",
+                }
+        return {
+            "vals": values,
+            "sample_meta": sample_meta,
+            "is_low_information": False,
+            "is_date_value_candidate": False,
+        }
+
+    store = {
+        "kph.market_cap": field("kph"),
+        "kph_get_zttt.amount": field("kph_get_zttt"),
+        "fuyao.amount": field("fuyao"),
+    }
+    review = build_source_relation_review(
+        store,
+        collide.alias_src,
+        collide.code_of,
+        collide._source_relation_family,
+        collide._eligible_for_source_relation,
+        collide.is_close,
+        collide._source_relation_repositories,
+    )
+
+    assert review["source_pair_count"] == 1
+    assert review["eligible_same_provider_pair_count"] == 1
+    assert review["excluded_different_provider_pair_count"] == 2
+    row = review["rows"][0]
+    assert {row["left_source"], row["right_source"]} == {"kph", "kph_get_zttt"}
+    assert row["cross_path_value_candidate_count"] == 1
+    assert row["cross_path_value_candidates"][0]["strong_path_evidence"] is True
 
 
 def test_market_sources_kph_ladder_rejects_request_date_only_rows():

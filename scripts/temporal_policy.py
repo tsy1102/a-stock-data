@@ -41,6 +41,9 @@ SOURCE_CONFIRMED_DATE_ORIGINS = {
     "record.trade_date",
     "record.timestamp",
     "response.trade_date",
+    # KPH get_zttt rows lack trade_date; the date is derived from the
+    # empirically verified Unix-second limit_time field (adjudication 20261119).
+    "record.limit_time_unix_seconds",
 }
 SAME_PROVIDER_ROUTE_INFERRED_DATE_ORIGIN = "same_provider_route_value_witness"
 SAME_SOURCE_INFERRED_DATE_ORIGIN = "same_source_row_date_witness"

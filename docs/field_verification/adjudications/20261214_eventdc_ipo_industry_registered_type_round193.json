@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_industry_registered_type_evidence_round193.md",
+  "evidence_sha256": "f5ac034775060f18f7ddf642135001a1d491fce87354ca9f247f7e2474915e82",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-industry-classification-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].INDUSTRY_CODE"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "eastmoney_ipo_industry_classification_code",
+        "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的所属行业大类代码数字部分；当前观察到的代码与该记录的 INDUSTRY_NAME 及 GB/T 4754—2017 大类相符。结论仅覆盖本批已观察代码，不扩展到其他分类版本或其他来源。",
+        "unit": "二位分类代码文本"
+      },
+      "canonical": "eastmoney_ipo_industry_classification_code",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的所属行业大类代码数字部分；当前观察到的代码与该记录的 INDUSTRY_NAME 及 GB/T 4754—2017 大类相符。结论仅覆盖本批已观察代码，不扩展到其他分类版本或其他来源。",
+      "unit": "二位分类代码文本",
+      "section": "东财 IPO INDUSTRY_CODE 与 REGISTERED_TYPE 来源内实证定案；第 193 轮",
+      "rationale": "保存的100条 RPTA_APP_IPOAPPLY 响应中，INDUSTRY_CODE 有46个非空样本、15种代码/行业名称组合，逐组与国家统计局 GB/T 4754—2017 行业大类对照均相符、无反例。代码只含两位数字部分；三个发行人披露分别给出 C39、I65、C27，去掉行业门类字母后与东财原值39、65、27一致。空值不解释为0；本结论限于本批观察代码和东财此完整路径，不创建跨来源映射。",
+      "sample": {
+        "scope": "保存的东方财富 RPTA_APP_IPOAPPLY 100行响应；46条非空 INDUSTRY_CODE 逐行核对，15组代码/行业名逐组对照 GB/T 4754—2017，并以三份发行人正式披露核验代码数字部分",
+        "comparison_count": 46,
+        "matched_count": 46,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 0,
+        "stock_count": 46
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-registered-board-type-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].REGISTERED_TYPE"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "eastmoney_ipo_registered_board_type_code",
+        "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的注册板块分类代码；本批已观察代码1对应科创板、2对应创业板。该结论仅覆盖33条非空记录和两个已见代码，不推断完整枚举。",
+        "unit": "分类代码文本"
+      },
+      "canonical": "eastmoney_ipo_registered_board_type_code",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的注册板块分类代码；本批已观察代码1对应科创板、2对应创业板。该结论仅覆盖33条非空记录和两个已见代码，不推断完整枚举。",
+      "unit": "分类代码文本",
+      "section": "东财 IPO INDUSTRY_CODE 与 REGISTERED_TYPE 来源内实证定案；第 193 轮",
+      "rationale": "保存的100条 RPTA_APP_IPOAPPLY 响应中，REGISTERED_TYPE 有33条非空；14条代码1均对应同记录 MARKET=上交所科创板，19条代码2均对应 MARKET=深交所创业板。逐行审计无例外，且傲拓科技、臻宝科技、猎奇智能、粤芯半导体的交易所正式发行/上市文件核验其所属板块。MARKET_TYPE_NEW 有一条‘深交所其他’，所以没有将其当成精确等价字段；不推断其他代码、缺失值含义或完整枚举，也不创建跨来源映射。",
+      "sample": {
+        "scope": "保存的东方财富 RPTA_APP_IPOAPPLY 100行响应；33条非空 REGISTERED_TYPE 与同记录 MARKET、交易所正式发行/上市文件逐样本核对",
+        "comparison_count": 33,
+        "matched_count": 33,
+        "counterexample_count": 0,
+        "official_report_count": 4,
+        "excluded_count": 0,
+        "stock_count": 33
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_industry_registered_type_evidence_round193.md",
+  "evidence_sha256": "f5ac034775060f18f7ddf642135001a1d491fce87354ca9f247f7e2474915e82",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-industry-code-runtime-path",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].INDUSTRY_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_industry_classification_code",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的所属行业大类代码数字部分；当前观察到的代码与该记录的 INDUSTRY_NAME 及 GB/T 4754—2017 大类相符。结论仅覆盖本批已观察代码，不扩展到其他分类版本或其他来源。",
+      "unit": "二位分类代码文本",
+      "section": "东财 IPO INDUSTRY_CODE 与 REGISTERED_TYPE 来源内实证定案；第 193 轮",
+      "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富 RPTA_APP_IPOAPPLY，并把响应 data[*].INDUSTRY_CODE 原键透传至 raw_event_dc.ipo_calendar[].INDUSTRY_CODE。所保存的官方接口响应中，该精确键出现在100/100行；其分类含义、观察到的代码范围和行业名称匹配另由本轮实证裁决及逐行证据限定。",
+      "source_contract": {
+        "authority": "东方财富数据中心 RPTA_APP_IPOAPPLY 官方 IPO 发行记录接口及项目适配器的原键透传路径",
+        "revision": "东方财富第一方 xglist.js 与官方接口路径于 2026-12-13 核查；第一方脚本 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+        "path": "data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].INDUSTRY_CODE -> raw_event_dc.ipo_calendar[].INDUSTRY_CODE",
+        "locator": "同一官方接口响应 data[*].INDUSTRY_CODE 原键透传；保存响应逐行见本轮证据文档和行业代码 CSV。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-registered-type-runtime-path",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].REGISTERED_TYPE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_registered_board_type_code",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的注册板块分类代码；本批已观察代码1对应科创板、2对应创业板。该结论仅覆盖33条非空记录和两个已见代码，不推断完整枚举。",
+      "unit": "分类代码文本",
+      "section": "东财 IPO INDUSTRY_CODE 与 REGISTERED_TYPE 来源内实证定案；第 193 轮",
+      "rationale": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() 请求东方财富 RPTA_APP_IPOAPPLY，并把响应 data[*].REGISTERED_TYPE 原键透传至 raw_event_dc.ipo_calendar[].REGISTERED_TYPE。所保存的官方接口响应中，该精确键出现在100/100行；代码到已上市板块的对应范围由本轮来源内实证裁决及逐行证据限定，不把 MARKET_TYPE_NEW 的非精确标签当作一对一映射。",
+      "source_contract": {
+        "authority": "东方财富数据中心 RPTA_APP_IPOAPPLY 官方 IPO 发行记录接口及项目适配器的原键透传路径",
+        "revision": "东方财富第一方 xglist.js 与官方接口路径于 2026-12-13 核查；第一方脚本 SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+        "path": "data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].REGISTERED_TYPE -> raw_event_dc.ipo_calendar[].REGISTERED_TYPE",
+        "locator": "同一官方接口响应 data[*].REGISTERED_TYPE 原键透传；保存响应逐行见本轮证据文档和注册板块类别 CSV。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    }
+  ]
+}

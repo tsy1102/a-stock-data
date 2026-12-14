@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 910 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 912 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3084,6 +3084,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].DEC_SUMFINA` | ipo_gross_funds_raised_native_unit | IPO 募集资金总额。两份发行人正式文件与接口值经单位换算后吻合；另有 420/500 条记录与 ISSUE_PRICE × ISSUE_NUM（万股）按市场原生单位折算相符。其余 80 条差异未逐项归因，不视为公式反例。沪深以亿元计，北交所以元计。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].EACHBALLOT_SHARES` | ipo_lottery_lot_shares | 中一签对应的获配股数；与 MZYQ_PAY_FUND / ISSUE_PRICE 的反算在 343 条可比记录中一致。按发行板块/时期保留实际股数，不假设所有历史签号都固定为 500 股。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].FREECAP_AVG_LOWER` | eastmoney_ipo_offline_min_market_value | 网下申购需配市值门槛金额；目标原始单位为元，页面以万元展示。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_CODE` | eastmoney_ipo_industry_classification_code | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的所属行业大类代码数字部分；当前观察到的代码与该记录的 INDUSTRY_NAME 及 GB/T 4754—2017 大类相符。结论仅覆盖本批已观察代码，不扩展到其他分类版本或其他来源。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_PE` | ipo_legacy_industry_pe | IPO 记录中的参考行业市盈率；在 20 条历史记录中与已核的 INDUSTRY_PE_NEW 数值 20/20 一致，但本结论限于该历史接口样本，不外推到当前发行制度或其他市场。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].INDUSTRY_PE_RATIO` | eastmoney_ipo_industry_pe_ratio | 东方财富 IPO 页面列出的行业市盈率参考值；不推断计算窗口、基准日或公式。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].INFO_CODE` | ipo_prospectus_document_code | 东方财富用于构造该 IPO 记录招股说明书/意向书 PDF 链接的文档代码。 | `verified` |
@@ -3137,6 +3138,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PRICE_WAY` | eastmoney_ipo_pricing_method | 该 IPO 的定价方式类别/文本，例如直接定价；不是发行价格。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PROFIT` | ipo_record_per_sign_profit_yuan | 每中一签的获利金额。注册制个股按上市首日成交均价相对发行价计算；审批制个股按上市日期以外第一个非一字板交易日的成交均价计算。每签股数不跨板块、年代固定化。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].RECOMMEND_ORG` | ipo_sponsor_recommendation_org | IPO 保荐/推荐机构名称；两份发行人招股书锚点一致，并保留证券机构后续更名的法人连续性说明。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].REGISTERED_TYPE` | eastmoney_ipo_registered_board_type_code | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的注册板块分类代码；本批已观察代码1对应科创板、2对应创业板。该结论仅覆盖33条非空记录和两个已见代码，不推断完整枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].REVIEW_DATE` | eastmoney_ipo_review_date | 该发行人 IPO 上市委审议日期，是发行审核事件日期，不是采集日或行情数据日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECUCODE` | eastmoney_ipo_market_qualified_security_code | 东方财富 IPO 记录中用于证券行情跳转的带市场后缀证券代码。第一方 xglist.js 在证券代码链接格式化器中从 SECUCODE 提取市场后缀，并与 SECURITY_CODE 拼接生成东方财富行情页地址。2026-12-08 留存样本 20/20 均与 SECURITY_CODE 数字段一致，实见格式为六位证券代码加 .SZ。该字段与 TRADE_MARKET_CODE 不等同；未观察市场后缀不在本次结论范围内。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME` | eastmoney_ipo_security_name | IPO 证券简称；本路径对应官方新股表的简称字段。 | `verified` |

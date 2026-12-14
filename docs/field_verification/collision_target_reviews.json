@@ -6799,11 +6799,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第190轮仅定案东财 IPO KB_TRADE_DATE 并重生成注册表。逐项比较 HEAD 与当前注册表后，财联社 int/list 的精确 source_fields 记录和 fields 聚合条目完全一致；第172轮 token scan 与完整性审计脚本哈希也仍有效。因此只刷新整份注册表快照哈希，不改变 CLS 字段状态或暂缓理由。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第193轮仅定案东财 IPO INDUSTRY_CODE 与 REGISTERED_TYPE 并重生成注册表。逐项比较 HEAD 与当前注册表的差异后，确认财联社 int/list 的精确 source_fields 记录和 fields 聚合条目均未改动；第172轮 token scan 与完整性审计脚本也未改动。因此只刷新整份注册表快照哈希，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "0d74e02df0b9bd6322c64f77b9a65a05a43b9d5710c4c2913bfa08a29bc6c19c"
+          "sha256": "0be1137e9b478ebbaa8cdc490fa1f1466a2f8358f7f16f30a50046f35774746a"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6823,11 +6823,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第190轮仅定案东财 IPO KB_TRADE_DATE 并重生成注册表。逐项比较 HEAD 与当前注册表后，财联社 int/list 的精确 source_fields 记录和 fields 聚合条目完全一致；第172轮 token scan 与完整性审计脚本哈希也仍有效。因此只刷新整份注册表快照哈希，不改变 CLS 字段状态或暂缓理由。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第193轮仅定案东财 IPO INDUSTRY_CODE 与 REGISTERED_TYPE 并重生成注册表。逐项比较 HEAD 与当前注册表的差异后，确认财联社 int/list 的精确 source_fields 记录和 fields 聚合条目均未改动；第172轮 token scan 与完整性审计脚本也未改动。因此只刷新整份注册表快照哈希，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "0d74e02df0b9bd6322c64f77b9a65a05a43b9d5710c4c2913bfa08a29bc6c19c"
+          "sha256": "0be1137e9b478ebbaa8cdc490fa1f1466a2f8358f7f16f30a50046f35774746a"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -7101,9 +7101,9 @@
     },
     {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_PROFIT",
-      "status": "active",
+      "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（47 个非空、2 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
+      "rationale": "第192轮重开后核验100条东财 RPTA_APP_IPOAPPLY 响应及官方发行披露。三家发行人（燧原科技688801、泰诺麦博688806、粤芯半导体301660）原值均为 IS_PROFIT=1，但官方文件分别显示报告期持续/预计亏损或尚未盈利，因此排除将该值直译为‘当前盈利’。现有证据不能区分该字段是否表示某种发行审核口径、历史期间盈利、指标可用状态或其他属性；不反向猜测，也不把字段名或单个近似口径当定义。字段维持 unverified 并暂缓，等待与精确路径绑定的东财第一方定义/前端规则，或能以官方样本区分候选解释的证据。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
@@ -7120,11 +7120,19 @@
         {
           "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
           "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_industry_registered_type_evidence_round193.md",
+          "sha256": "f5ac034775060f18f7ddf642135001a1d491fce87354ca9f247f7e2474915e82"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_is_profit_counterexamples_round193.csv",
+          "sha256": "d23f1b78db6181f4dddc8f7e6e80cfb8f467ce37d6aecb09bbd8ff841ca88201"
         }
       ],
       "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+        "取得与东财 event_dc 原始路径 ipo_calendar[].IS_PROFIT 精确绑定的第一方字段定义、页面绑定或前端计算/分支规则。",
+        "或提出可证伪的候选解释，并获得覆盖相关取值（至少含原始值1及用于区分候选的另一取值）的官方逐样本材料；核对原始响应、官方披露口径和全部留存值后，将目标显式设为 active，重跑完整字段分布审计并更新证据文件哈希，再继续破解。"
       ]
     },
     {

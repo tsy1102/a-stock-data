@@ -478,12 +478,15 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     round192_reopened = {
         row["field_id"] for row in reopen_audit_rows if row["decision"] == "reopen"
     }
+    round193_deferred = {"东财-event_dc(IPO发行记录)::ipo_calendar[].IS_PROFIT"}
     assert len(reopen_audit_rows) == 27
     assert len(round192_reopened) == 17
     assert "东财-event_dc(IPO发行记录)::ipo_calendar[].TYPE" in round192_reopened
     assert all(row["decision"] in {"reopen", "stay_deferred"} for row in reopen_audit_rows)
     reopened |= round192_reopened
     expected_deferred -= reopened
+    reopened -= round193_deferred
+    expected_deferred |= round193_deferred
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
@@ -491,8 +494,11 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert warnings == []
     assert set(active) == {row["field_id"] for row in variable} | reopened
     assert {row["field_id"] for row in deferred} == expected_deferred
-    assert all(review["reviewed_on"] == "2026-12-13" for review in deferred)
-    assert all("只说明本轮缺少区分力" in review["rationale"] for review in deferred)
+    historical_deferred = expected_deferred - round193_deferred
+    assert all(loaded[field_id]["reviewed_on"] == "2026-12-13" for field_id in historical_deferred)
+    assert all(
+        "只说明本轮缺少区分力" in loaded[field_id]["rationale"] for field_id in historical_deferred
+    )
     assert all(len(review["reopen_when"]) == 2 for review in deferred)
     assert all(
         "重跑完整字段分布审计并更新证据文件哈希" in review["reopen_when"][1] for review in deferred
@@ -512,6 +518,15 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     )
     assert all(loaded[field_id]["status"] == "active" for field_id in reopened)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in reopened)
+    is_profit = loaded[next(iter(round193_deferred))]
+    assert is_profit["status"] == "deferred"
+    assert is_profit["reviewed_on"] == "2026-12-14"
+    assert "尚未盈利" in is_profit["rationale"]
+    assert any(
+        reference["path"]
+        == "docs/field_verification/adjudications/20261214_eventdc_ipo_industry_registered_type_evidence_round193.md"
+        for reference in is_profit["evidence_refs"]
+    )
     round191_reopened = {
         "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",

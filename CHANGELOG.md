@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.9.64] - 2026-12-14
+
+### 字段轮转第 193 轮：定案东财 IPO 行业码与注册板块码
+- 以已保存的 100 行 `RPTA_APP_IPOAPPLY` 响应及国家统计局行业分类、发行人正式披露，来源内定案 `INDUSTRY_CODE`（46/46）和 `REGISTERED_TYPE`（33/33）；限定已观察代码，不建立跨来源映射。
+- 三份发行披露反证 `IS_PROFIT=1` 不等于“当前盈利”；字段仍未知但暂缓重复破解，写入明确重开证据条件。
+- 日常未知字段 342→340，完整注册表未知字段 462→460；东财 IPO 未登记路径 30→28、已登记路径 162→164。无采集或补采。
+- 逐行审计、反例、裁决和剩余边界见[第193轮研究记录](docs/field_verification/research/20261214_unknown_field_rotation_round193.md)。
+- 完整离线验收通过：语法337文件、mypy306文件、Black318文件（0项需格式化）；AxData摘要、数据访问、字典同步、canonical contract、registry原生与投影双重parity全通过；pytest 1990 passed、1 skipped、52 deselected、12 subtests passed（803.11秒）。
+
 ## [17.9.63] - 2026-12-14
 
 ### 字段轮转第 192 轮：定案东财 IPO `BVPS` 并重开低信息目标

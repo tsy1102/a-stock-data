@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.9.62] - 2026-12-14
+
+### 字段轮转第 191 轮：定案东财 IPO 市场分类标签
+- 用同一 `RPTA_APP_IPOAPPLY` 官方响应对 `MARKET_TYPE`、`MARKET_TYPE_NEW` 做 100 条逐行交叉审计；依据同记录 `MARKET`、`TRADE_MARKET` 观察分类关系，限定登记为东财来源内分类标签。
+- `MARKET_TYPE_NEW=深交所其他` 同时出现在深圳主板与创业板记录中，明确保留“不是精确板块名”的边界；不建立字段映射、不跨源聚合，也不修改采集代码。
+- 新响应出现多类别，满足第 184 轮恒值暂缓项的重开条件；日常未知字段 345→343，完整注册表未知字段 465→463，东财 IPO 未登记路径 33→31。
+- 未运行项目采集或补采；查询仅作为静态分类语义研究，不作为日频碰撞样本。逐行数据、重开依据与证据范围见[第 191 轮研究记录](docs/field_verification/research/20261214_unknown_field_rotation_round191.md)。
+- 完整离线验收通过：语法 337 文件、mypy 306 文件、Black 318 文件（0 项需格式化）；数据访问、同步、canonical contract 和 registry 双重 parity 均通过；pytest 1,990 passed、1 skipped、52 deselected、12 subtests passed（809.93 秒）。
+
 ## [17.9.61] - 2026-12-14
 
 ### 字段轮转第 190 轮：定案东财 IPO `KB_TRADE_DATE`

@@ -2032,14 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-185 registered five IPO paths; rounds 186, 189, and 190 registered four more.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 33
+    # Rounds 181-185 registered five IPO paths; rounds 186, 189-191 registered six more.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 31
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Nine IPO paths were added to the registered set in rounds 181-190.
-    assert len(captured) - len(unregistered_paths) == 159
+    # Eleven IPO paths were added to the registered set in rounds 181-191.
+    assert len(captured) - len(unregistered_paths) == 161
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2391,6 +2391,8 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "TRADE_MARKET_CST",
             "SECUCODE",
             "KB_TRADE_DATE",
+            "MARKET_TYPE",
+            "MARKET_TYPE_NEW",
         )
     }
     for code, canonical, adjudication_id, comparison_count in (
@@ -2417,6 +2419,18 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "eastmoney_ipo_first_price_limit_trade_date",
             "20261214-eventdc-ipo-kb-trade-date-limit-start",
             44,
+        ),
+        (
+            "ipo_calendar[].MARKET_TYPE",
+            "eastmoney_ipo_market_type_coarse_label",
+            "20261214-eventdc-ipo-market-type-coarse-label",
+            100,
+        ),
+        (
+            "ipo_calendar[].MARKET_TYPE_NEW",
+            "eastmoney_ipo_market_type_new_label",
+            "20261214-eventdc-ipo-market-type-new-label",
+            100,
         ),
     ):
         row = next(

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 907 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 909 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3103,6 +3103,8 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LISTING_DATE` | ipo_record_listing_date | 该 IPO 记录所列的上市日期，是证券开始上市交易的业务日期；不是申购日期或采集日期。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MAIN_BUSINESS` | ipo_record_main_business_description | IPO 发行记录附带的发行人主营业务文字描述。与 BUSINESS_SCOPE（经营范围）为不同字段。RPTA_APP_IPOAPPLY 未单独提供该文本的更新时间或有效日期；不能据目录目标数据日或采集自然日推断其为 IPO 时点或当前时点的经营状态，也不推断其历史版本或更新机制。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MARKET` | eastmoney_ipo_exchange_board_label | 东方财富该 IPO 记录给出的交易所及板块名称字符串，例如上交所主板、上交所科创板、深交所主板和深交所创业板。空值保持空；本结论不确认完整板块枚举、空值原因或代码映射，且不等同于 TRADE_MARKET、TRADE_MARKET_CODE、TRADE_MARKET_CST、MARKET_TYPE、MARKET_TYPE_NEW 或 BOARD_CODE。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].MARKET_TYPE` | eastmoney_ipo_market_type_coarse_label | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的粗粒度市场分类标签。本批 100 条记录分别以“北交所”“科创板”“非科创板”标记，按类别保留北交所、科创板并将其余沪深主板/创业板记录归入非科创板。它不是精确交易所或板块名称，也不等同于 MARKET、TRADE_MARKET、TRADE_MARKET_CODE 或其他来源的同名字段。样本未证明完整枚举。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].MARKET_TYPE_NEW` | eastmoney_ipo_market_type_new_label | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的来源内市场类别标签。本批 100 条记录观察到“北交所”“创业板注册制”“科创板”“上交所其他”“深交所其他”五种原始值。它们是东财接口的分类字符串，不是精确板块名称或外部官方板块编码；其中“深交所其他”同时对应深交所创业板和深交所主板，不能解释为单一板块。完整枚举及分类生成规则尚未确认。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MZYQ_PAY_FUND` | ipo_lottery_payment_amount_yuan | IPO 中签后每签应缴金额；等于发行价乘以每签获配股数，343/343 复算吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETSUMFINA` | ipo_net_funds_raised_native_unit | IPO 募集资金净额。两份发行人正式招股说明书金额与接口值经单位换算后吻合；单位随市场：沪深亿元、北交所元。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OD_HIGH_CHANGE` | ipo_first_day_high_change_pct | 同一 IPO 发行记录中的首日最高涨幅历史字段；20 条历史记录中与官方页面已标注的 LD_HIGH_CHANG 20/20 一致。该同路径关系限于现有历史记录，未见现代记录，不外推字段版本。 | `verified` |

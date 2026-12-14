@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_market_types_evidence.md",
+  "evidence_sha256": "58d817f2d838ebca2466c16f1126549c4c9750310b64f71cf177954fb2055485",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-market-type-coarse-label",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].MARKET_TYPE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_market_type_coarse_label",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的粗粒度市场分类标签。本批 100 条记录分别以“北交所”“科创板”“非科创板”标记，按类别保留北交所、科创板并将其余沪深主板/创业板记录归入非科创板。它不是精确交易所或板块名称，也不等同于 MARKET、TRADE_MARKET、TRADE_MARKET_CODE 或其他来源的同名字段。样本未证明完整枚举。",
+      "unit": "原始字符串分类标签；不适用数值单位",
+      "section": "东财 IPO 市场类别标签；第 191 轮来源内实证定案",
+      "rationale": "精确响应路径来自项目适配器调用的东方财富 RPTA_APP_IPOAPPLY。保存的只读官方响应有 100 行、100 个唯一证券代码，目标路径 100/100 非空；MARKET_TYPE 值分布为北交所 53、科创板 14、非科创板 33。将同一响应的 MARKET、TRADE_MARKET 和 TRADE_MARKET_CODE 逐行交叉后，53 条北交所记录均为北京证券交易所，14 条科创板记录均为上交所科创板，33 条非科创板记录由上海主板 6、深圳主板 8、创业板 19 条组成。东方财富新股页面公开沪市主板、科创板、深市主板、创业板、北交所筛选类别；未找到该接口键的独立字段规范，故定义限定为东财来源内的粗粒度分类标签，不推断精确板块或完整枚举。此前恒值暂缓因新响应出现类别变化而重开。",
+      "sample": {
+        "scope": "2026-12-14 东方财富 RPTA_APP_IPOAPPLY 只读响应；APPLY_DATE > 2010-01-01，按 APPLY_DATE 倒序的 100 条唯一证券记录；逐行检查 MARKET_TYPE 并与同记录 MARKET、TRADE_MARKET、TRADE_MARKET_CODE 交叉",
+        "comparison_count": 100,
+        "matched_count": 100,
+        "counterexample_count": 0,
+        "excluded_count": 0,
+        "stock_count": 100
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-market-type-new-label",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].MARKET_TYPE_NEW"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_market_type_new_label",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的来源内市场类别标签。本批 100 条记录观察到“北交所”“创业板注册制”“科创板”“上交所其他”“深交所其他”五种原始值。它们是东财接口的分类字符串，不是精确板块名称或外部官方板块编码；其中“深交所其他”同时对应深交所创业板和深交所主板，不能解释为单一板块。完整枚举及分类生成规则尚未确认。",
+      "unit": "原始字符串分类标签；不适用数值单位",
+      "section": "东财 IPO 市场类别标签；第 191 轮来源内实证定案",
+      "rationale": "精确响应路径来自项目适配器调用的东方财富 RPTA_APP_IPOAPPLY。保存的只读官方响应有 100 行、100 个唯一证券代码，目标路径 100/100 非空；MARKET_TYPE_NEW 分布为北交所 53、创业板注册制 18、科创板 14、上交所其他 6、深交所其他 9。逐行与同记录 MARKET、TRADE_MARKET 交叉显示：北交所 53、创业板注册制 18、科创板 14、上交所其他 6 各自落在相应可观察类别；深交所其他 9 条则包含深交所创业板 1 条和深交所主板 8 条。这是将其限定为来源内分类标签、而非精确板块字段的直接反例边界。东方财富新股页面公开沪深主板、科创板、创业板、北交所等筛选分类，但未找到该接口键的独立字段规范；不猜测“其他”的生成条件或完整枚举。此前恒值暂缓因新响应出现类别变化而重开。",
+      "sample": {
+        "scope": "2026-12-14 东方财富 RPTA_APP_IPOAPPLY 只读响应；APPLY_DATE > 2010-01-01，按 APPLY_DATE 倒序的 100 条唯一证券记录；逐行检查 MARKET_TYPE_NEW 并与同记录 MARKET、TRADE_MARKET、TRADE_MARKET_CODE 交叉",
+        "comparison_count": 100,
+        "matched_count": 100,
+        "counterexample_count": 0,
+        "excluded_count": 0,
+        "stock_count": 100
+      }
+    }
+  ]
+}

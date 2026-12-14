@@ -464,12 +464,17 @@ def test_round184_eventdc_constant_ipo_fields_stay_deferred_until_values_change(
 
     field_ids = [row["field_id"] for row in audit_rows]
     expected_deferred = {row["field_id"] for row in low_information}
+    reopened = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
+    }
+    expected_deferred -= reopened
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
     assert usable is True
     assert warnings == []
-    assert set(active) == {row["field_id"] for row in variable}
+    assert set(active) == {row["field_id"] for row in variable} | reopened
     assert {row["field_id"] for row in deferred} == expected_deferred
     assert all(review["reviewed_on"] == "2026-12-13" for review in deferred)
     assert all("只说明本轮缺少区分力" in review["rationale"] for review in deferred)
@@ -489,4 +494,14 @@ def test_round184_eventdc_constant_ipo_fields_stay_deferred_until_values_change(
             for reference in review["evidence_refs"]
         )
         for review in deferred
+    )
+    assert all(loaded[field_id]["status"] == "active" for field_id in reopened)
+    assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in reopened)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/research/20261214_eventdc_ipo_market_types_round191.csv"
+            for reference in loaded[field_id]["evidence_refs"]
+        )
+        for field_id in reopened
     )

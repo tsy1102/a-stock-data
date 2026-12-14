@@ -190,6 +190,34 @@ def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields()
     }
 
 
+def test_repository_reviews_defer_retired_and_unattributed_legacy_fields():
+    loaded, warnings, usable = target_reviews.load_reviews()
+    registry_path = target_reviews.VERIFY_DIR / "field_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    legacy_sources = {"FTShare", "Levistock历史未归属"}
+    targets = [
+        f"{row['source']}::{row['code']}"
+        for row in registry["source_fields"]
+        if row["status"] == "unverified" and row["source"] in legacy_sources
+    ]
+
+    active, deferred = target_reviews.filter_targets(targets, loaded)
+
+    assert usable is True
+    assert warnings == []
+    assert len(targets) == 120
+    assert active == []
+    assert {row["field_id"] for row in deferred} == set(targets)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/research/20261214_unknown_field_rotation_round202.md"
+            for reference in loaded[field_id]["evidence_refs"]
+        )
+        for field_id in targets
+    )
+
+
 def test_repository_zhb_tipinfo_deferrals_match_runtime_branch_paths():
     loaded, warnings, usable = target_reviews.load_reviews()
     targets = ["zhb.tipinfo.[17]", "zhb.tipinfo.[18]"]

@@ -2032,14 +2032,14 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-185 registered five IPO paths; rounds 186 and 189-194 registered ten more.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 27
+    # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more, and round 195 three more.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 24
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Fifteen IPO paths were added to the registered set in rounds 181-194.
-    assert len(captured) - len(unregistered_paths) == 165
+    # Eighteen IPO paths were added to the registered set in rounds 181-195.
+    assert len(captured) - len(unregistered_paths) == 168
     predicted_top_market_value = next(
         row
         for row in captured
@@ -2433,6 +2433,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "SECUCODE",
             "KB_TRADE_DATE",
             "BVPS",
+            "TYPE",
+            "NETFLOWIN",
+            "OFFLINE_PLACING_UPPER",
             "MARKET_TYPE",
             "MARKET_TYPE_NEW",
             "INDUSTRY_CODE",
@@ -2494,6 +2497,24 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
             "20261214-eventdc-ipo-registered-board-type-code",
             33,
         ),
+        (
+            "ipo_calendar[].TYPE",
+            "eastmoney_ipo_market_group_code",
+            "20261214-eventdc-ipo-type-market-group-code",
+            100,
+        ),
+        (
+            "ipo_calendar[].NETFLOWIN",
+            "eastmoney_ipo_listing_day_main_net_inflow_yuan",
+            "20261214-eventdc-ipo-listing-day-main-net-inflow",
+            2,
+        ),
+        (
+            "ipo_calendar[].OFFLINE_PLACING_UPPER",
+            "eastmoney_ipo_pre_adjustment_offline_initial_shares",
+            "20261214-eventdc-ipo-offline-pre-adjustment-initial-shares",
+            2,
+        ),
     ):
         row = next(
             item
@@ -2511,11 +2532,26 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
                 "20261214-eventdc-ipo-registered-type-runtime-path",
                 "20261214-eventdc-ipo-registered-board-type-code",
             ],
+            "ipo_calendar[].TYPE": [
+                "20261214-eventdc-ipo-type-runtime-path",
+                "20261214-eventdc-ipo-type-market-group-code",
+            ],
+            "ipo_calendar[].NETFLOWIN": [
+                "20261214-eventdc-ipo-netflowin-runtime-path",
+                "20261214-eventdc-ipo-listing-day-main-net-inflow",
+            ],
+            "ipo_calendar[].OFFLINE_PLACING_UPPER": [
+                "20261214-eventdc-ipo-offline-upper-runtime-path",
+                "20261214-eventdc-ipo-offline-pre-adjustment-initial-shares",
+            ],
         }.get(code, [adjudication_id])
         assert row["status_evidence"]["adjudication_ids"] == expected_adjudication_ids
         if code in {
             "ipo_calendar[].INDUSTRY_CODE",
             "ipo_calendar[].REGISTERED_TYPE",
+            "ipo_calendar[].TYPE",
+            "ipo_calendar[].NETFLOWIN",
+            "ipo_calendar[].OFFLINE_PLACING_UPPER",
         }:
             assert row["status_evidence"]["source_contract_adjudication_ids"] == [
                 expected_adjudication_ids[0]

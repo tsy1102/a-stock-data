@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 913 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 916 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3108,8 +3108,10 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MARKET_TYPE` | eastmoney_ipo_market_type_coarse_label | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的粗粒度市场分类标签。本批 100 条记录分别以“北交所”“科创板”“非科创板”标记，按类别保留北交所、科创板并将其余沪深主板/创业板记录归入非科创板。它不是精确交易所或板块名称，也不等同于 MARKET、TRADE_MARKET、TRADE_MARKET_CODE 或其他来源的同名字段。样本未证明完整枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MARKET_TYPE_NEW` | eastmoney_ipo_market_type_new_label | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的来源内市场类别标签。本批 100 条记录观察到“北交所”“创业板注册制”“科创板”“上交所其他”“深交所其他”五种原始值。它们是东财接口的分类字符串，不是精确板块名称或外部官方板块编码；其中“深交所其他”同时对应深交所创业板和深交所主板，不能解释为单一板块。完整枚举及分类生成规则尚未确认。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MZYQ_PAY_FUND` | ipo_lottery_payment_amount_yuan | IPO 中签后每签应缴金额；等于发行价乘以每签获配股数，343/343 复算吻合。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETFLOWIN` | eastmoney_ipo_listing_day_main_net_inflow_yuan | 东方财富 IPO 记录对应证券在上市日的主力资金净流入金额，原始单位人民币元。事件日期应与同记录 LISTING_DATE 对齐；不是采集运行日或当前行情值。已核样本显示，东方财富历史资金流页面以 0.01 亿元精度展示该值。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETSUMFINA` | ipo_net_funds_raised_native_unit | IPO 募集资金净额。两份发行人正式招股说明书金额与接口值经单位换算后吻合；单位随市场：沪深亿元、北交所元。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OD_HIGH_CHANGE` | ipo_first_day_high_change_pct | 同一 IPO 发行记录中的首日最高涨幅历史字段；20 条历史记录中与官方页面已标注的 LD_HIGH_CHANG 20/20 一致。该同路径关系限于现有历史记录，未见现代记录，不外推字段版本。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING_UPPER` | eastmoney_ipo_pre_adjustment_offline_initial_shares | 东方财富 IPO 记录中的网下初始发行股数，单位股。现有官方发行公告对照表明，该值保留依据初始战略配售方案形成的网下初始量；若最终战略配售低于初始计划，回拨至网下的差额不会反映在此字段中。因此它不等于战略配售调整后的网下初始发行量，也不等于网上网下回拨后的最终网下配售量。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING__DATE` | eastmoney_ipo_offline_placement_date | 网下配售日期；保留来源路径中的双下划线。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_VAP_RATIO` | eastmoney_ipo_offline_placement_ratio | 网下配售比例/中签率；原始值使用百分数百分点，不是 0 到 1 比例。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_APPLY_LOWER` | eastmoney_ipo_online_min_subscription_shares | 北交所网上申购最低股数/一个申购单位的股数。 | `verified` |
@@ -3155,6 +3157,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET` | eastmoney_ipo_listing_venue | 该 IPO 证券对应的上市地点或交易所名称。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET_CODE` | eastmoney_ipo_trade_market_code | 东财 IPO 记录中的交易市场/板块分类代码。东方财富新股页第一方 xglist.js 用该字段筛选市场/板块，并与 SECURITY_CODE 组合生成带市场前缀的行情代码。本批留存样本 20/20 的 TRADE_MARKET 为深圳证券交易所，代码 069001002001 出现 19 次、069001002005 出现 1 次；后者样本的 MARKET 标为深交所风险警示板。该定义确认字段角色及所见取值，不代表完整代码表。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TRADE_MARKET_CST` | eastmoney_ipo_trade_market_segment_code | 东方财富 IPO 记录中用于新股页市场板块筛选的分类代码。第一方 xglist.js 将 0101、0102、0201、0202 分别用于沪市主板、科创板、深市主板、创业板筛选；其中 `mkt=szb` 对应 `TRADE_MARKET_CST=0201`。2026-12-08 留存样本 20/20 为 0201，19 条 MARKET 为深交所主板，1 条为深交所风险警示板。该字段表示页面筛选的主板块分类，不等同于 TRADE_MARKET_CODE 或 MARKET，也不扩展未观察代码的完整枚举。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].TYPE` | eastmoney_ipo_market_group_code | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的市场组代码。在第 191 轮 100 条唯一证券记录中，001 对应上海或深圳证券交易所，002 对应北京证券交易所；该字段不区分沪深、板块或具体上市地点。仅确认已观察的两个编码，不推断完整枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].UNDERWRITER_ORG` | ipo_underwriter_org_list | IPO 承销机构名称列表；可包含主承销商与联席主承销商，不保证等于单一保荐人。两份发行人招股书锚点一致，保留多机构列表和机构更名沿革。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ACTUAL_ISSUE_SCALE` | convertible_bond_issue_scale | 可转债初始发行规模/债券发行总额（发行面值合计）；不是当前剩余规模，也不表示扣除发行费用后的净募集资金。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_EXPIRE` | convertible_bond_term_years | 东方财富详情页标注的可转债存续期限（年）。提前终止或赎回后，该值可短于募集说明书原始约定期限；蓝思转债样本为2.1671年，正式募集说明书原始约定为6年。该字段不是剩余期限或到期日期。保留样本显示其与起息日至有效终止期间接近，但统一年化和终止日取值规则未公开。 | `verified` |

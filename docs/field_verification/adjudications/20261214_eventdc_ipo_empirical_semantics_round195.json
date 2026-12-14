@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_round195_evidence.md",
+  "evidence_sha256": "9ea87b877f7e2364da8889719b40aab835af0f799a1f2853566a43eff9fca7b8",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-offline-pre-adjustment-initial-shares",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_PLACING_UPPER"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "eastmoney_ipo_offline_placing_upper_raw",
+        "meaning": "东方财富 RPTA_APP_IPOAPPLY 接口返回的 OFFLINE_PLACING_UPPER 原始字段；发行阶段和单位由来源内实证裁决确定。",
+        "unit": "原始数量值；单位和发行阶段待实证核对"
+      },
+      "canonical": "eastmoney_ipo_pre_adjustment_offline_initial_shares",
+      "meaning": "东方财富 IPO 记录中的网下初始发行股数，单位股。现有官方发行公告对照表明，该值保留依据初始战略配售方案形成的网下初始量；若最终战略配售低于初始计划，回拨至网下的差额不会反映在此字段中。因此它不等于战略配售调整后的网下初始发行量，也不等于网上网下回拨后的最终网下配售量。",
+      "unit": "股",
+      "section": "东财 IPO OFFLINE_PLACING_UPPER 来源内实证定案；第 195 轮",
+      "rationale": "保存响应 47 条非空原值中，优邦科技（301639）与猎奇智能（301661）两条官方发行公告样本构成区分初始计划和后续回拨阶段的对照。301639 初始/最终战略配售分别为 3,999,999/2,666,666 股，公告称差额 1,333,333 股转回网下；响应原值 15,866,668 加回该差额正好为公告战略配售调整后的网下初始量 17,200,001。301661 初始与最终战略配售均为 4,125,000 股，没有战略差额回拨；响应原值 6,737,500 与公告战略配售后、网上网下回拨前的网下初始发行量精确相同。两例均与阶段性解释吻合，且 301639 的原值与最终阶段数值不同，排除了把它误作最终网下配售量。全量字段值和两条公告对照见审计 CSV；未声称其余 45 条已逐项核对发行公告。",
+      "sample": {
+        "scope": "第 191 轮东方财富 RPTA_APP_IPOAPPLY 保存响应中的 47 条 OFFLINE_PLACING_UPPER 非空记录；以优邦科技、猎奇智能两份官方发行公告核对初始与最终战略配售及网下初始/实际数量阶段。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 45,
+        "stock_count": 2
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-listing-day-main-net-inflow",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].NETFLOWIN"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "eastmoney_ipo_netflowin_raw",
+        "meaning": "东方财富 RPTA_APP_IPOAPPLY 接口返回的 NETFLOWIN 原始字段；资金流类别和金额单位由来源内实证裁决确定。",
+        "unit": "原始数值；业务单位待实证核对"
+      },
+      "canonical": "eastmoney_ipo_listing_day_main_net_inflow_yuan",
+      "meaning": "东方财富 IPO 记录对应证券在上市日的主力资金净流入金额，原始单位人民币元。事件日期应与同记录 LISTING_DATE 对齐；不是采集运行日或当前行情值。已核样本显示，东方财富历史资金流页面以 0.01 亿元精度展示该值。",
+      "unit": "元",
+      "section": "东财 IPO NETFLOWIN 来源内实证定案；第 195 轮",
+      "rationale": "保存响应中 NETFLOWIN 有 45 条非空值，且均有 LISTING_DATE。猎奇智能（301661）上市日 2026-12-08 的原值 994,377,482 元，与东方财富历史资金流页面同日“主力净流入”9.94 亿元相差 377,482 元；粤芯半导体（301660）上市日 2026-10-13 的原值 2,188,799,136 元，与同日显示 21.89 亿元相差 200,864 元。页面以 0.01 亿元为最小显示单位，舍入容差半宽为 500,000 元，两例均落在正确舍入区间。日期由上市日与页面历史日期精确对齐。NETFLOWIN 不等于募集资金净额：猎奇智能官方发行公告预计净募集资金 1,218,428,000 元，与该值不同。仅两条非空样本完成官方页面外查，其余 43 条没有被计为已核验样本。",
+      "sample": {
+        "scope": "第 191 轮保存的东方财富 RPTA_APP_IPOAPPLY 响应中 45 条 NETFLOWIN 非空记录；两条上市日分别为 2026-12-08 与 2026-10-13 的历史资金流页面样本，以 0.01 亿元显示精度核对原始人民币元值。",
+        "comparison_count": 2,
+        "matched_count": 2,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 43,
+        "stock_count": 2
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-type-market-group-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].TYPE"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "eastmoney_ipo_type_code",
+        "meaning": "东方财富 RPTA_APP_IPOAPPLY 接口返回的 TYPE 原始字符串代码；已观察代码的分类含义由来源内实证裁决限定。",
+        "unit": "原始字符串代码；无数值单位"
+      },
+      "canonical": "eastmoney_ipo_market_group_code",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中的市场组代码。在第 191 轮 100 条唯一证券记录中，001 对应上海或深圳证券交易所，002 对应北京证券交易所；该字段不区分沪深、板块或具体上市地点。仅确认已观察的两个编码，不推断完整枚举。",
+      "unit": "原始三位字符串代码；非数值量纲",
+      "section": "东财 IPO TYPE 市场组代码来源内实证定案；第 195 轮",
+      "rationale": "100/100 条保存响应的 TYPE 均非空，001 共 47 条、002 共 53 条。与同记录已核实的 TRADE_MARKET 逐行比较，001 中上海证券交易所 20 条、深圳证券交易所 27 条，002 中北京证券交易所 53 条，100/100 无反例。东方财富傲拓科技、优邦科技和泓毅股份新股详情页分别显示上海科创板、深圳证券交易所和北京证券交易所，核对三种具体市场标签。释义限定为接口观察到的市场组；不把 TYPE 视作具体交易所或板块字段，不创建跨来源映射。",
+      "sample": {
+        "scope": "第 191 轮保存的东方财富 RPTA_APP_IPOAPPLY 全部 100 条唯一证券记录；逐行比较 TYPE 与同记录已核实 TRADE_MARKET，并用东方财富新股详情页检查上海、深圳、北京三类市场样本。",
+        "comparison_count": 100,
+        "matched_count": 100,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 100
+      }
+    }
+  ]
+}

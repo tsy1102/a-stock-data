@@ -487,6 +487,12 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     expected_deferred -= reopened
     reopened -= round193_deferred
     expected_deferred |= round193_deferred
+    round195_deferred = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].START_DATE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].CONTINUOUS_N1WORD_NUM",
+    }
+    reopened -= round195_deferred
+    expected_deferred |= round195_deferred
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
@@ -494,30 +500,41 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert warnings == []
     assert set(active) == {row["field_id"] for row in variable} | reopened
     assert {row["field_id"] for row in deferred} == expected_deferred
-    historical_deferred = expected_deferred - round193_deferred
+    historical_deferred = expected_deferred - round193_deferred - round195_deferred
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-13" for field_id in historical_deferred)
     assert all(
         "只说明本轮缺少区分力" in loaded[field_id]["rationale"] for field_id in historical_deferred
     )
-    assert all(len(review["reopen_when"]) == 2 for review in deferred)
+    assert all(len(loaded[field_id]["reopen_when"]) == 2 for field_id in expected_deferred)
     assert all(
-        "重跑完整字段分布审计并更新证据文件哈希" in review["reopen_when"][1] for review in deferred
+        "重跑完整字段分布审计并更新证据文件哈希" in loaded[field_id]["reopen_when"][1]
+        for field_id in historical_deferred
     )
     assert all(
         any(
             reference["path"]
             == audit_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
-            for reference in review["evidence_refs"]
+            for reference in loaded[field_id]["evidence_refs"]
         )
         and any(
             reference["path"]
             == manifest_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
-            for reference in review["evidence_refs"]
+            for reference in loaded[field_id]["evidence_refs"]
         )
-        for review in deferred
+        for field_id in historical_deferred
     )
     assert all(loaded[field_id]["status"] == "active" for field_id in reopened)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in reopened)
+    assert all(loaded[field_id]["status"] == "deferred" for field_id in round195_deferred)
+    assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round195_deferred)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/adjudications/20261214_eventdc_ipo_round195_evidence.md"
+            for reference in loaded[field_id]["evidence_refs"]
+        )
+        for field_id in round195_deferred
+    )
     is_profit = loaded[next(iter(round193_deferred))]
     assert is_profit["status"] == "deferred"
     assert is_profit["reviewed_on"] == "2026-12-14"

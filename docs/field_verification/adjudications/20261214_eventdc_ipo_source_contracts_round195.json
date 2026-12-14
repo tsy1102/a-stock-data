@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_round195_evidence.md",
+  "evidence_sha256": "9ea87b877f7e2364da8889719b40aab835af0f799a1f2853566a43eff9fca7b8",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-offline-upper-runtime-path",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFLINE_PLACING_UPPER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_placing_upper_raw",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY 接口返回的 OFFLINE_PLACING_UPPER 原始字段；发行阶段和单位由来源内实证裁决确定。",
+      "unit": "原始数量值；单位和发行阶段待实证核对",
+      "section": "东财 IPO 来源路径登记；第 195 轮",
+      "rationale": "东方财富数据中心 RPTA_APP_IPOAPPLY 官方响应中存在该精确原始键。项目 _events.py::ipo_calendar_recent() 通过 RPTA_APP_IPOAPPLY 获取记录，raw_event_dc.ipo_calendar[] 保留原始键。此步骤仅确认来源路径；字段所表示的发行阶段和股数单位另由所附两份发行公告及逐样本实证裁决确认。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方 IPO 申购接口",
+        "revision": "2026-12-14 核查；接口未提供版本化字段 schema；保存响应 SHA-256 6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32",
+        "path": "RPTA_APP_IPOAPPLY response.data[*].OFFLINE_PLACING_UPPER -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> raw_event_dc.ipo_calendar[].OFFLINE_PLACING_UPPER",
+        "locator": "第 191 轮保存的官方接口响应包含该原始键；在 100 条记录中 47 条非空。",
+        "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_APP_IPOAPPLY&columns=ALL&pageNumber=1&pageSize=50&sortColumns=APPLY_DATE&sortTypes=-1&source=WEB&client=WEB"
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-netflowin-runtime-path",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].NETFLOWIN"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_netflowin_raw",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY 接口返回的 NETFLOWIN 原始字段；资金流类别和金额单位由来源内实证裁决确定。",
+      "unit": "原始数值；业务单位待实证核对",
+      "section": "东财 IPO 来源路径登记；第 195 轮",
+      "rationale": "东方财富数据中心 RPTA_APP_IPOAPPLY 官方响应中存在该精确原始键。项目 _events.py::ipo_calendar_recent() 通过 RPTA_APP_IPOAPPLY 获取记录，raw_event_dc.ipo_calendar[] 保留原始键。此步骤仅确认来源路径；净流入的业务定义、上市日事件关联和人民币单位另由东方财富历史资金流页面逐项实证确认。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方 IPO 申购接口",
+        "revision": "2026-12-14 核查；接口未提供版本化字段 schema；保存响应 SHA-256 6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32",
+        "path": "RPTA_APP_IPOAPPLY response.data[*].NETFLOWIN -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> raw_event_dc.ipo_calendar[].NETFLOWIN",
+        "locator": "第 191 轮保存的官方接口响应包含该原始键；在 100 条记录中 45 条非空。",
+        "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_APP_IPOAPPLY&columns=ALL&pageNumber=1&pageSize=50&sortColumns=APPLY_DATE&sortTypes=-1&source=WEB&client=WEB"
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-type-runtime-path",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].TYPE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_type_code",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY 接口返回的 TYPE 原始字符串代码；已观察代码的分类含义由来源内实证裁决限定。",
+      "unit": "原始字符串代码；无数值单位",
+      "section": "东财 IPO 来源路径登记；第 195 轮",
+      "rationale": "东方财富数据中心 RPTA_APP_IPOAPPLY 官方响应中存在该精确原始键。项目 _events.py::ipo_calendar_recent() 通过 RPTA_APP_IPOAPPLY 获取记录，raw_event_dc.ipo_calendar[] 保留原始键。此步骤仅确认来源路径；001、002 的市场组对应关系和未观察枚举边界另由来源内全样本实证裁决限定。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方 IPO 申购接口",
+        "revision": "2026-12-14 核查；接口未提供版本化字段 schema；保存响应 SHA-256 6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32",
+        "path": "RPTA_APP_IPOAPPLY response.data[*].TYPE -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> raw_event_dc.ipo_calendar[].TYPE",
+        "locator": "第 191 轮保存的官方接口响应包含该原始键；100 条记录均非空。",
+        "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_APP_IPOAPPLY&columns=ALL&pageNumber=1&pageSize=50&sortColumns=APPLY_DATE&sortTypes=-1&source=WEB&client=WEB"
+      }
+    }
+  ]
+}

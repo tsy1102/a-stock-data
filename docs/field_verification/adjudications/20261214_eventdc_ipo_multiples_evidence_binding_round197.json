@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_multiples_evidence_binding_round197.md",
+  "evidence_sha256": "fc09d4ec5db27f2befad3d26a84b0853a2f6a80cc31ebd26f1008cb45dd2a08c",
+  "decisions": [
+    {
+      "id": "20261214-eastmoney-ipo-offline-pre-multiple-evidence-binding",
+      "action": "append_empirical_source_evidence",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "eastmoney_ipo_offline_pre_subscription_effective_multiple",
+        "meaning": "北交所 IPO 记录在正式申购及回拨结果公布前，按初步询价后有效报价对象对应申购数量披露的网下有效申购倍数。其他市场是否使用该路径尚未核实。",
+        "unit": "倍"
+      },
+      "canonical": "eastmoney_ipo_offline_pre_subscription_effective_multiple",
+      "meaning": "北交所 IPO 记录在正式申购及回拨结果公布前，按初步询价后有效报价对象对应申购数量披露的网下有效申购倍数。其他市场是否使用该路径尚未核实。",
+      "unit": "倍",
+      "section": "第197轮 E3 证据哈希绑定更正",
+      "rationale": "本次只更正第197轮证据 Markdown 删除末尾空白行后的 SHA-256 绑定；正文和一手发行公告核对内容未变，不引入新样本，也不改变 canonical、释义、单位、适用范围或结论。沿用三只北交所 IPO、同一申购事件的原有 3/3 核对样本。",
+      "sample": {
+        "scope": "沿用第197轮保存的东方财富 RPTA_APP_IPOAPPLY 三只北交所 IPO 事件及其正式发行安排公告；本次没有新增样本。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 97,
+        "stock_count": 3
+      }
+    },
+    {
+      "id": "20261214-eastmoney-ipo-offline-post-multiple-evidence-binding",
+      "action": "append_empirical_source_evidence",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "eastmoney_ipo_offline_subscription_multiple",
+        "meaning": "网下有效申购相对于网下配售数量的认购倍数。",
+        "unit": "倍"
+      },
+      "canonical": "eastmoney_ipo_offline_subscription_multiple",
+      "meaning": "网下有效申购相对于网下配售数量的认购倍数。",
+      "unit": "倍",
+      "section": "第197轮 E3 证据哈希绑定更正",
+      "rationale": "本次只更正第197轮证据 Markdown 删除末尾空白行后的 SHA-256 绑定；正文和一手发行公告核对内容未变，不引入新样本，也不改变 canonical、释义、单位、适用范围或结论。沿用三只北交所 IPO、同一申购事件的原有 3/3 核对样本。",
+      "sample": {
+        "scope": "沿用第197轮保存的东方财富 RPTA_APP_IPOAPPLY 三只北交所 IPO 事件及其正式发行结果公告；本次没有新增样本。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 97,
+        "stock_count": 3
+      }
+    }
+  ]
+}

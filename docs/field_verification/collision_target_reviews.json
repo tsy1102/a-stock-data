@@ -6799,11 +6799,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第195轮新增并定案的三条路径均属于东财 IPO。逐项比较本轮前 HEAD 与当前注册表后，确认财联社 int 的精确 source_fields 记录及 fields 聚合条目均逐项未变；第172轮 token scan 与完整性审计脚本也未变。因此只将注册表整文件证据哈希更新为本轮版本，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第197轮为两条东财 IPO 路径补充来源内语义定案及证据绑定更正。逐项比较本轮前 HEAD 与当前注册表后，确认财联社 int 的精确 source_fields 记录及 fields 聚合条目均未变化；第172轮 token scan 与完整性审计脚本也未变化。因此只刷新注册表整文件证据哈希，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "a7727821e909421c9c3f97a706f0ec10f8a448f206b68406e9ab9f1719e61957"
+          "sha256": "e405c895dc65efafab7952b89ebce889a26854c740916b295333772e6a5cc1f3"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6823,11 +6823,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第195轮新增并定案的三条路径均属于东财 IPO。逐项比较本轮前 HEAD 与当前注册表后，确认财联社 list 的精确 source_fields 记录及 fields 聚合条目均逐项未变；第172轮 token scan 与完整性审计脚本也未变。因此只将注册表整文件证据哈希更新为本轮版本，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "rationale": "第197轮为两条东财 IPO 路径补充来源内语义定案及证据绑定更正。逐项比较本轮前 HEAD 与当前注册表后，确认财联社 list 的精确 source_fields 记录及 fields 聚合条目均未变化；第172轮 token scan 与完整性审计脚本也未变化。因此只刷新注册表整文件证据哈希，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "a7727821e909421c9c3f97a706f0ec10f8a448f206b68406e9ab9f1719e61957"
+          "sha256": "e405c895dc65efafab7952b89ebce889a26854c740916b295333772e6a5cc1f3"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

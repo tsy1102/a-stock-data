@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_offline_multiples_round197.md",
+  "evidence_sha256": "82d8b7bc9541826e2010054d6d18ed89d3b5e59d35172cd6f955f2cdf368de63",
+  "decisions": [
+    {
+      "id": "20261214-eastmoney-ipo-offline-pre-subscription-multiple",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_pre_subscription_effective_multiple",
+      "meaning": "北交所 IPO 记录在正式申购及回拨结果公布前，按初步询价后有效报价对象对应申购数量披露的网下有效申购倍数。其他市场是否使用该路径尚未核实。",
+      "unit": "倍",
+      "section": "来源内实证：初步询价有效申购倍数",
+      "rationale": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 100行响应中，本路径3条非空记录分别属于不同北交所证券和申购事件；其值715.97、211.69、884.27逐一精确匹配同一证券/申购日的发行安排及询价公告中、正式T日申购前公布的有效申购倍数。每条记录的事件日期和公告阶段均对齐。另一路径 OFFFLINE_INITIAL_MULTIPLE_BJ 匹配的是申购结束后的回拨后倍数，不与本路径混同。100行中其余97行为null，作为缺失样本排除，不当作0或反例。该证据确认本路径在已观察北交所记录中的来源内语义，不推断公告未明确的分母细节，也不外推其他市场。",
+      "sample": {
+        "scope": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 响应：100个不同证券记录；按精确路径筛选非空值，并以SECURITY_CODE及APPLY_DATE匹配北交所正式发行安排及询价公告。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 97,
+        "stock_count": 3
+      }
+    },
+    {
+      "id": "20261214-eastmoney-ipo-offline-post-reallocation-multiple-bj",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_offline_subscription_multiple",
+      "meaning": "网下有效申购相对于网下配售数量的认购倍数。",
+      "unit": "倍",
+      "section": "来源内实证：北交所网下申购倍数（回拨后）",
+      "rationale": "第191轮保存响应中，本路径3条非空记录分别对应920072、920186、920319三个不同北交所IPO事件；原始值857.51245、253.14591、1025.70025均与同一证券发行结果公告明示的‘网下发行申购倍数（回拨后）’精确一致，并且逐条等于同响应、同记录已验证路径 OFFLINE_VAS_MULTIPLE 的值。与之配对的 OFFFLINE_INITIAL_MULTIPLE 则匹配正式申购前公告值，证明两路径是不同阶段口径。100行中其余97行为null，作为缺失样本排除。仅确认观察到的东财北交所路径及已核三例，不建立跨来源映射。",
+      "sample": {
+        "scope": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 响应：100个不同证券记录；按精确路径筛选非空值，以SECURITY_CODE及APPLY_DATE匹配北交所发行结果公告，并与同记录 OFFLINE_VAS_MULTIPLE 对照。",
+        "comparison_count": 3,
+        "matched_count": 3,
+        "counterexample_count": 0,
+        "official_report_count": 3,
+        "excluded_count": 97,
+        "stock_count": 3
+      }
+    }
+  ]
+}

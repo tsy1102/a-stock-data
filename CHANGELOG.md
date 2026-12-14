@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.9.68] - 2026-12-14
+
+### 字段轮转第 197 轮：定案东财 IPO 网下申购倍数阶段字段
+- 基于已保存的 100 行东方财富 `RPTA_APP_IPOAPPLY` 响应和三只北交所 IPO 的发行公告，来源内定案 `OFFFLINE_INITIAL_MULTIPLE` 为正式申购前的网下有效申购倍数，`OFFFLINE_INITIAL_MULTIPLE_BJ` 为网下发行申购倍数（回拨后）；各自 3/3 精确匹配，无反例。
+- 两条路径均限定为东财精确字段身份，未建立跨来源映射、未修改采集代码，也未运行项目采集或补采。空值保持缺失，不计为零。
+- 日常未知字段 336→334，完整注册表未知字段 456→454；东财 IPO 未登记路径 24→22、已登记路径 168→170。逐事件证据见[第197轮研究记录](docs/field_verification/research/20261214_unknown_field_rotation_round197.md)。
+- 首次全量回归发现两条 CLS 暂缓记录的注册表快照哈希过期，以及 parity 测试仍使用旧 IPO 计数；核对源记录未变后刷新证据哈希并同步测试基线。提交钩子又发现证据 Markdown 尾部格式清理导致 SHA 不一致，遂通过正式管线追加两条只更新哈希绑定的 E3 审计记录，并扩展 parity 测试期望，字段语义和样本不变。
+- 最终完整离线验收通过：语法337文件、mypy306文件、Black318文件（0项需格式化），AxData摘要、数据访问、字典同步、canonical contract、registry双重parity全通过；测试1990 passed、1 skipped、52 deselected、12 subtests passed（840.63秒）。
+
 ## [17.9.67] - 2026-12-14
 
 ### 字段轮转第 196 轮：排除东财 IPO 两路径的直接同值猜测

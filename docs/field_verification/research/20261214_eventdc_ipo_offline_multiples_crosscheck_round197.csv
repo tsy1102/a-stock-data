@@ -1,0 +1,7 @@
+field_path,security_code,security_name,apply_date,raw_value,raw_offline_vas_multiple,official_value,official_stage,official_document_url,match
+ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE,920072,科莱瑞迪,2026-06-15,715.97,857.51245,715.97,有效报价对应的申购前有效申购倍数,https://www.bse.cn/disclosure/2026/2026-06-11/1781167093_196040.pdf#page=14,exact
+ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ,920072,科莱瑞迪,2026-06-15,857.51245,857.51245,857.51245,网下发行申购倍数（回拨后）,https://www.bse.cn/disclosure/2026/2026-06-17/1781688610_339088.pdf#page=2,exact
+ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE,920186,中科仪,2026-04-20,211.69,253.14591,211.69,有效报价对应的申购前有效申购倍数,https://www.bse.cn/disclosure/2026/2026-04-16/1776337571_470263.pdf#page=13,exact
+ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ,920186,中科仪,2026-04-20,253.14591,253.14591,253.14591,网下发行申购倍数（回拨后）,https://www.bse.cn/disclosure/2026/2026-04-22/1776861132_218356.pdf#page=2,exact
+ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE,920319,天广实,2026-11-25,884.27,1025.70025,884.27,有效报价对应的申购前有效申购倍数,https://static.cninfo.com.cn/finalpage/2026-11-23/1225685057.PDF#page=14,exact
+ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ,920319,天广实,2026-11-25,1025.70025,1025.70025,1025.70025,网下发行申购倍数（回拨后）,https://static.cninfo.com.cn/finalpage/2026-11-27/1225692547.PDF#page=2,exact

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.71] - 2026-12-14
+
+### 字段轮转第 200 轮：重审东财 IPO 连续一字板候选
+- 按重开条件补入2022年非注册制 IPO 样本，结合三组共300个唯一代码的 `RPTA_APP_IPOAPPLY` 响应、东财第一方列表/详情脚本、公开详情页与历史日 K 线，复核 `CONTINUOUS_N1WORD_NUM`。
+- 官网脚本只将 `CONTINUOUS_1WORD_NUM` 映射到展示页；N1与C1在9条共同非空样本相同，但注册制样本的N1多为5且C1为空。5日无涨跌幅规则是线索，江顺科技N1=1构成反例，故仍未知并暂缓，不改主字典或采集。
+- 日常来源未知字段331、完整注册表未验证字段451，均未变化。没有运行项目日常采集或补采；历史 K 线仅用于研究，不进入采集目录。
+- 公开页面、原始响应、逐行值表及 K 线核对见[网页研究](docs/field_verification/adjudications/public_web/20261214_public_web_research.md)和[第200轮记录](docs/field_verification/research/20261214_unknown_field_rotation_round200.md)。完整离线验收通过：语法337文件、mypy306文件、Black318文件且无需格式化；AxData摘要、数据访问、字典同步、canonical contract、registry双重parity均通过；测试1991 passed、1 skipped、52 deselected、12 subtests（864.30秒）。仓库没有独立 Python 包构建目标。
+
 ## [17.9.70] - 2026-12-14
 
 ### 字段轮转第 199 轮：定案东财 IPO 日期窗口与注册制标志

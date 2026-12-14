@@ -6867,7 +6867,7 @@
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].CONTINUOUS_N1WORD_NUM",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第195轮重新核对第191轮保存的同一东财 RPTA_APP_IPOAPPLY 100行响应。该路径33条非空、3种原值（5为31条、待上市和未开板各1条），33/33的 IS_REGISTRATION=1。与 CONTINUOUS_1WORD_NUM 不能等同：31条数值5对应另一字段为空，另有未开板一条为空；现有注册制样本无法区分字段描述的是计数、状态还是其他新股首日指标。未发现第一方对该完整路径的直接定义，暂停重复猜测。",
+      "rationale": "第200轮按第195轮重开条件加入2022非注册样本，并审计三组东方财富 RPTA_APP_IPOAPPLY 响应共300个唯一证券代码。N1非空132条：5为117、1为8、4为3、3和7各1，另有待上市/未开板各1。2022样本 N1 与 C1 同时非空的9/9相同，但注册制样本大量N1非空而C1为空。第一方 xglist.js/xgdetail.js 仅将 CONTINUOUS_1WORD_NUM 映射到列表/详情页，详情脚本对注册制不显示该字段，且未引用完整路径 CONTINUOUS_N1WORD_NUM。N1=5与注册制新股前五个无涨跌幅交易日相关，但江顺科技（001400）为注册制深交所主板，同规则阶段下N1=1；欧克科技（001223）也有N1=1且C1为空。当前只能形成候选线索，无法判定N1是计数、状态、占位值或其他发行指标。接口路径存在且有值，不是采集缺口；保持unverified/deferred，不改主字典或来源采集。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_round195_evidence.md",
@@ -6880,11 +6880,43 @@
         {
           "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
           "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round200.md",
+          "sha256": "976cf7855e82cd3d57573ab4189acbad53ad476850d5ab7309a5cd4ad07a840a"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_n1word_value_audit_round200.csv",
+          "sha256": "3f284d2c087eaa2f85151bd2f10a330cf02e3e79bf40f03b6f862f9cebfb411e"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_n1word_kline_audit_round200.csv",
+          "sha256": "77268a6cd647745da1e971668d0f67da7786cc58008c5f867480cc661a8aedf7"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_continuous_n1word_kline_response_round200.json",
+          "sha256": "74c0585ef37ab76bd9d3fd310dba6399b663e608c840b34c54d7d24de081876e"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261214_public_web_research.md",
+          "sha256": "2b74a10e36913147911c4879621823295e81a6076e49415d2fb6e73d4b064c4c"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
+          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_flags_2022_response.json",
+          "sha256": "6b5bf5de1e6b0c53a5a0c25e04819d92fd8247bf8423c83892bef254dc20fdbe"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_flags_2025_response.json",
+          "sha256": "9a95ac6067e745a54885ff95ebf155585e3a8e30189a97b026d34a7d5b444219"
         }
       ],
       "reopen_when": [
-        "出现同一东财接口的非注册制 IPO 样本或其他能区分候选含义的有效取值，并可按对应上市日核对官方历史行情。",
-        "东方财富第一方页面脚本或接口文档直接将完整路径 ipo_calendar[].CONTINUOUS_N1WORD_NUM 绑定到明确含义。"
+        "东方财富第一方字段字典或页面/接口脚本将完整路径 ipo_calendar[].CONTINUOUS_N1WORD_NUM 直接绑定到明确含义、单位和适用规则，并解释其与 CONTINUOUS_1WORD_NUM 的关系及已观察到的江顺科技、欧克科技等差异。",
+        "新增覆盖不同交易规则阶段的合格上市样本，结合官方页面和逐日历史行情能够稳定区分 N1 的候选含义并解释现有异常；核实后显式重开目标，重跑完整字段分布审计并更新证据文件哈希。"
       ]
     },
     {

@@ -2033,14 +2033,30 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         and row["status_resolution"] == "runtime_path_unregistered"
     }
     # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more,
-    # rounds 195 added three, and round 197 verified two captured IPO paths.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 22
+    # rounds 195 added three, round 197 added two, and round 199 verified three.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 19
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Twenty IPO paths are now registered through round 197.
-    assert len(captured) - len(unregistered_paths) == 170
+    # Twenty-three IPO paths are now registered through round 199.
+    assert len(captured) - len(unregistered_paths) == 173
+    round199_verified_ipo_flags = {
+        "ipo_calendar[].IS_1YEAR": "IPO上市日期近一年标志",
+        "ipo_calendar[].IS_1YEAR_APPLY": "IPO申购日期近一年标志",
+        "ipo_calendar[].IS_REGISTRATION_NEW": "IPO发行注册制标志",
+    }
+    for code, canonical in round199_verified_ipo_flags.items():
+        row = next(
+            row
+            for row in captured
+            if row["source"] == "东财-event_dc(IPO发行记录)" and row["code"] == code
+        )
+        assert row["status"] == "verified"
+        assert row["status_resolution"] == "verified_by_empirical_addendum"
+        assert row["canonical"] == canonical
+        assert row["unit"] == "0/1枚举标志；空值表示接口未提供值"
+        assert row["capture_evidence"] == [{"file": raw_event_dc_path, "path": code}]
     predicted_top_market_value = next(
         row
         for row in captured
@@ -2250,6 +2266,9 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert top_color["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR"),
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR_APPLY"),
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_REGISTRATION_NEW"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].PREDICT_ONFUND_UPPER"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ"),

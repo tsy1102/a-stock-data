@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [17.9.70] - 2026-12-14
+
+### 字段轮转第 199 轮：定案东财 IPO 日期窗口与注册制标志
+- 基于东财 `RPTA_APP_IPOAPPLY` 的2022、2025、2026三组共300条同源样本，将 `IS_1YEAR`、`IS_1YEAR_APPLY` 和 `IS_REGISTRATION_NEW` 的来源内语义写入主字典；近一年窗口的精确边界保留未决，两个窗口标志不建立别名。
+- `IS_CALENDAR_DATA` 因跨期样本仍无法区分日历归属与发行阶段状态而暂缓；`STAR_SIGN` 因代码3跨板块且代码2仅见于科创板子集而暂缓，并新增具体重开条件。
+- 队列审计另清除11条仍标为 `active`、但注册表已为 `verified` 的历史 IPO 路径；增加回归，防止已定案字段留在活动目标中。
+- 日常未知字段334→331，完整注册表未验证字段454→451；没有采集行情或补采，不新增跨源映射。样本日期资格、逐行审计和裁决边界见[第199轮研究记录](docs/field_verification/research/20261214_unknown_field_rotation_round199.md)。
+- 完整离线验收通过：语法337文件、mypy306文件、Black318文件且无需格式化；AxData摘要、数据访问、字典同步、canonical contract、registry双重parity均通过；测试1991 passed、1 skipped、52 deselected、12 subtests（845.20秒）。仓库没有独立 Python 包构建目标。
+
 ## [17.9.69] - 2026-12-14
 
 ### 字段轮转第 198 轮：暂缓东财 IPO `IS_CALENDAR_DATA`

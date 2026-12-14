@@ -91,6 +91,28 @@ def test_repository_review_ledger_defers_its_evidenced_target():
     assert [review["field_id"] for review in deferred] == ["ulist239.f63"]
 
 
+def test_repository_review_ledger_does_not_keep_verified_fields_active():
+    loaded, warnings, usable = target_reviews.load_reviews()
+    registry_path = target_reviews.VERIFY_DIR / "field_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    verified = {
+        (row["source"], row["code"])
+        for row in registry["source_fields"]
+        if row["status"] == "verified"
+    }
+    active_verified = []
+    for field_id, review in loaded.items():
+        if review["status"] != "active" or "::" not in field_id:
+            continue
+        source, code = field_id.split("::", 1)
+        if (source, code) in verified:
+            active_verified.append(field_id)
+
+    assert usable is True
+    assert warnings == []
+    assert active_verified == []
+
+
 def test_registry_source_review_matches_runtime_alias_without_crossing_providers():
     review = {
         "field_id": "开盘红::market_cap",
@@ -504,16 +526,45 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     }
     reopened -= round198_deferred
     expected_deferred |= round198_deferred
+    round199_verified = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR_APPLY",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_REGISTRATION_NEW",
+    }
+    previously_verified_ipo_reviews = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].BVPS",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].INDUSTRY_CODE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].NETFLOWIN",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_PLACING_UPPER",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].PREDICT_ONFUND_UPPER",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].REGISTERED_TYPE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].TYPE",
+    }
+    resolved_ipo_reviews = round199_verified | previously_verified_ipo_reviews
+    round199_deferred = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].STAR_SIGN",
+    }
+    reopened -= resolved_ipo_reviews
+    reopened -= round199_deferred
+    expected_deferred -= resolved_ipo_reviews
+    expected_deferred |= round199_deferred
+    field_ids = [field_id for field_id in field_ids if field_id not in resolved_ipo_reviews]
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
     assert usable is True
     assert warnings == []
+    assert not (resolved_ipo_reviews & set(loaded))
     expected_active = {row["field_id"] for row in variable} | reopened
     expected_active -= {
         "东财-event_dc(IPO发行记录)::ipo_calendar[].CURRENT_ONEWORD_NUM",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].PE_TTM",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
+        *resolved_ipo_reviews,
     }
     assert set(active) == expected_active
     assert {row["field_id"] for row in deferred} == expected_deferred
@@ -523,6 +574,7 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         - round195_deferred
         - round196_deferred
         - round198_deferred
+        - round199_deferred
     )
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-13" for field_id in historical_deferred)
     assert all(
@@ -558,8 +610,23 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert "920097" in calendar_data_review["rationale"]
     assert any(
         reference["path"]
-        == "docs/field_verification/research/20261214_unknown_field_rotation_round198.md"
+        == "docs/field_verification/adjudications/20261214_eventdc_ipo_flags_evidence_round199.md"
         for reference in calendar_data_review["evidence_refs"]
+    )
+    assert "IS_CALENDAR_DATA" in calendar_data_review["rationale"]
+    star_sign_review = loaded[next(iter(round199_deferred))]
+    assert star_sign_review["status"] == "deferred"
+    assert star_sign_review["reviewed_on"] == "2026-12-14"
+    assert "9条值2" in star_sign_review["rationale"]
+    assert "科创板标记" in star_sign_review["rationale"]
+    assert any(
+        "仅增加值2/3的同分布样本不重开" in condition
+        for condition in star_sign_review["reopen_when"]
+    )
+    assert any(
+        reference["path"]
+        == "docs/field_verification/adjudications/20261214_eventdc_ipo_flags_evidence_round199.md"
+        for reference in star_sign_review["evidence_refs"]
     )
     assert all(
         any(
@@ -582,19 +649,16 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
     }
-    assert all(
-        any(
-            reference["path"]
-            == "docs/field_verification/research/20261214_eventdc_ipo_market_types_round191.csv"
-            for reference in loaded[field_id]["evidence_refs"]
-        )
-        for field_id in round191_reopened
-    )
+    assert round191_reopened <= previously_verified_ipo_reviews
+    assert not (round191_reopened & set(loaded))
     assert all(
         any(
             reference["path"]
             == reopen_audit_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
             for reference in loaded[field_id]["evidence_refs"]
         )
-        for field_id in round192_reopened - round198_deferred
+        for field_id in round192_reopened
+        - round198_deferred
+        - resolved_ipo_reviews
+        - round199_deferred
     )

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex evidence review",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_flags_evidence_round199.md",
+  "evidence_sha256": "22e431928085fe036235c97b3d3064c76d80237aa617501d739ea4359b9fcabe",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-is-1year-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].IS_1YEAR"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "IPO上市日期近一年标志",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY 单条 IPO 记录的上市日期近一年窗口标志。观测值 1 表示记录进入该接口的近一年上市日期窗口，0 表示未进入。以 2026-12-14 盘后取得的 2025 年样本按 LISTING_DATE >= 2025-12-14 比较为 100/100 一致，2022 年控制样本为 100/100 窗口外；引用的 2026 年样本中97条有上市日期且均为1。精确边界、服务端参考时点及上市日期为空时的处理规则未证实；不得把它解释为精确滚动365日公式或上市日期本身。",
+      "unit": "0/1枚举标志；空值表示接口未提供值",
+      "section": "东财 IPO 近一年与注册制标志字段实证（第199轮）",
+      "rationale": "注册表精确路径 ipo_calendar[].IS_1YEAR 对应保留的 RPTA_APP_IPOAPPLY 原始响应键。三批共300条记录、300个证券代码；2022和2025为本轮按APPLY_DATE筛选的年度最新100条，2026为第191轮留存的100条响应。以本轮2025响应的盘后取得日期2026-12-14为比较日，100条LISTING_DATE均与近一年窗口判断吻合；2022的100条均远早于窗口，2026中97条有LISTING_DATE且均处于窗口内。2026三条无上市日期记录虽为1，但不据此推断空日期规则。证据支持该标志的上市日期近一年窗口角色，但不能决定包含边界、精确窗口算法或服务端参考时点；不建立跨来源映射。",
+      "sample": {
+        "scope": "精确来源路径东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR；比较2022、2025各100条及第191轮2026样本中97条具有LISTING_DATE的记录，按样本日期和2026-12-14盘后比较日检查近一年窗口。另3条上市日期为空，仅列为排除项，不用于日期吻合计数。",
+        "comparison_count": 297,
+        "matched_count": 297,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 3,
+        "stock_count": 300
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-is-1year-apply-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].IS_1YEAR_APPLY"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "IPO申购日期近一年标志",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY 单条 IPO 记录的申购日期近一年窗口标志。观测值 1 表示 APPLY_DATE 落入接口采用的近一年记录窗口，0 表示窗口外。2022年旧记录为0、2026年近期记录为1；2025年样本从2025-11-28的0转为2025-12-05的1。按2026-12-14严格滚动365日边界比较，2025年有7条边界附近记录不一致；按2025-12-01月初边界比较，该批100条均一致，但样本未覆盖12月1日至4日。因此确认按申购日期划分近一年窗口的字段角色，不确认精确起算日、滚动/日历月算法或服务端参考时点。",
+      "unit": "0/1枚举标志；空值表示接口未提供值",
+      "section": "东财 IPO 近一年与注册制标志字段实证（第199轮）",
+      "rationale": "注册表精确路径 ipo_calendar[].IS_1YEAR_APPLY 对应保留的 RPTA_APP_IPOAPPLY 原始响应键。三批共300条记录均有 APPLY_DATE；2022旧批次均为0，2026近期批次均为1，2025批次存在明确的日期转折，支持该标志按申购日区分近一年记录窗口。必须同时披露边界审计：以2026-12-14减365日作为严格界线时，2025年仅93/100一致；7条不一致值均处于近一年边缘，而按2025-12-01月初候选界线可匹配100/100，样本缺少12月1日至4日记录，不能把月初候选提升为接口算法。它与IS_1YEAR在当前300条中逐行相等，但没有异值样本或官方别名说明，故不主张字段可互换。该裁决只确认来源内字段角色和观测代码，不建立映射。",
+      "sample": {
+        "scope": "精确来源路径东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR_APPLY；比较2022、2025、2026各100条带APPLY_DATE的最新样本，识别申购日期近一年窗口的来源内角色。附加严格365日和月初候选边界的逐行审计；不得将候选算法当作定案定义。",
+        "comparison_count": 300,
+        "matched_count": 300,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 300
+      }
+    },
+    {
+      "id": "20261214-eventdc-ipo-registration-new-e3",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].IS_REGISTRATION_NEW"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "IPO发行注册制标志",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY 单条 IPO 记录的发行制度标志。观测值1表示注册制发行，观测值0表示核准制发行。2022年观察到注册制试点板块取1、全面实行注册制前沪深主板取0；2025和2026样本覆盖的全市场 IPO 记录取1。只定义已观察编码，不外推未观察值，也不据此断言2023年过渡批次的精确切换边界。",
+      "unit": "0/1枚举标志；空值表示接口未提供值",
+      "section": "东财 IPO 近一年与注册制标志字段实证（第199轮）",
+      "rationale": "注册表精确路径 ipo_calendar[].IS_REGISTRATION_NEW 对应 RPTA_APP_IPOAPPLY 原始键。三批300条记录逐条与同记录 MARKET、TRADE_MARKET及IPO监管制度阶段核对，未发现反例：2022年88条为1（北交所42、科创板20、创业板注册制26），12条为0（上交所主板4、深交所主板8）；2025、2026各100条均为1。证监会官方文件记录注册制先在科创板、创业板和北交所试点，全面实行注册制规则于2023-02-17发布实施；与样本板块和时间分布吻合。官方文件证明制度事实而非东财字段契约；字段映射仍由逐行原始值、市场分类和制度时序共同实证。未观察编码、过渡期精确边界及其他提供方映射均不作推断。",
+      "sample": {
+        "scope": "精确来源路径东财-event_dc(IPO发行记录)::ipo_calendar[].IS_REGISTRATION_NEW；对2022、2025、2026各100条样本逐行核对字段值与同记录市场分类，并以证监会公开注册制实施时序交叉验证。",
+        "comparison_count": 300,
+        "matched_count": 300,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 300
+      }
+    }
+  ]
+}

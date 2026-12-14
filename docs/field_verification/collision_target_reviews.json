@@ -6803,7 +6803,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "e405c895dc65efafab7952b89ebce889a26854c740916b295333772e6a5cc1f3"
+          "sha256": "5432c29cf7baf556c8a0e911bb80c645c8b8e47c6e14db9420c9084f190e0970"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6827,7 +6827,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "e405c895dc65efafab7952b89ebce889a26854c740916b295333772e6a5cc1f3"
+          "sha256": "5432c29cf7baf556c8a0e911bb80c645c8b8e47c6e14db9420c9084f190e0970"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6841,42 +6841,6 @@
       "reopen_when": [
         "后续合格 CLS 原始响应中出现精确对象键路径 list。",
         "财联社官方端点契约明确登记精确字段路径 list。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].BVPS",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮因500/500条样本为空而暂缓。新保存的同一东财 RPTA_APP_IPOAPPLY 响应中100行有46个BVPS值、46个不同值；满足精确路径新非空值的重开条件。第192轮再以两只发行人上交所正式招股说明书核验，688827精确等于发行前每股净资产15.99元；688845以2026-09-30归母权益除以发行前股本计算后按四位小数等于6.0155。字段已来源内定案，财务报告期不由REVIEW_DATE/APPLY_DATE推断。逐字段旧/新分布见第192轮重开审计表。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        },
-        {
-          "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_bvps_evidence_round192.md",
-          "sha256": "8cc426c8077f8d20f304d338090855b0b5775c4e22b6449787513cc8ff6739c6"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_bvps_official_crosscheck_round192.csv",
-          "sha256": "2f423bb94dcce2946b1444d12fc9ef2efc28df9a3eb86b470c331429f0fbe0df"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
       ]
     },
     {
@@ -6964,34 +6928,6 @@
       ]
     },
     {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].INDUSTRY_CODE",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（46 个非空、15 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].ISSUE_STATE",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
@@ -7012,74 +6948,18 @@
       ]
     },
     {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（100 个非空、1 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_1YEAR_APPLY",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（100 个非空、1 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第198轮逐行复核保存的100条 RPTA_APP_IPOAPPLY 响应：47条非空值中45条为0、2条为1；两个1值记录都没有 LISTING_DATE，而45条0值记录均有 LISTING_DATE。但53条 TYPE=002 北交所记录全为空，其中920097也没有 LISTING_DATE；正值只出现在 TYPE=001，不能据此定义为通用上市状态或日历标记。东财第一方新股申购页脚本虽请求同一reportName，却未请求/引用 IS_CALENDAR_DATA，也没有精确中文字段映射。保持 unverified 并暂缓，等待第一方精确字段/适用范围说明，或能与第一方规则对照且区分替代解释的新增来源内证据。",
+      "rationale": "第199轮补查2022、2025两批各100条同一 RPTA_APP_IPOAPPLY IPO记录后，IS_CALENDAR_DATA 在2022为0/58、空42；2025为0/76、空24；引用2026样本为1/2、0/45、空53。2026两个1值均为TYPE=001且LISTING_DATE为空，45个0均有上市日；TYPE=002的无上市日期记录920097也仍为空。跨期样本仍不能区分日历归属、发行阶段状态或特定TYPE标记，东方财富页面/脚本也未提供该精确键定义。保持unverified并暂缓，不用值1与空上市日的关联充当语义定案。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round198.md",
-          "sha256": "2912119fa244c22c3afa67519bbc60989f4deb433c178dd36b4b941b157d758a"
+          "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_flags_evidence_round199.md",
+          "sha256": "22e431928085fe036235c97b3d3064c76d80237aa617501d739ea4359b9fcabe"
         },
         {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_is_calendar_data_audit_round198.csv",
-          "sha256": "08d268f24b73adf5b0857f4c656589eba2fefbb74b9e794feeca9f4e4d0749ee"
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_flag_sample_audit_round199.csv",
+          "sha256": "24972376f5b10cdf60b5c32a6a91c277561a9399d821fe021904afae45d57c3c"
         },
         {
           "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
@@ -7087,8 +6967,8 @@
         }
       ],
       "reopen_when": [
-        "东方财富第一方接口说明、页面脚本或数据字典精确定义 IS_CALENDAR_DATA，并说明适用的 TYPE/市场范围及0、1、空值的含义。",
-        "新增同源 IPO 响应覆盖申购、缴款、上市等不同阶段和沪深/北交所记录，并能与第一方规则对照，区分日历归属、上市状态等仍可行解释；满足后显式重开并重跑完整路径审计。"
+        "东方财富第一方接口说明、页面脚本或数据字典精确定义 IS_CALENDAR_DATA，并说明适用 TYPE/市场范围及0、1、空值含义。",
+        "取得同一 RPTA_APP_IPOAPPLY 路径覆盖申购、缴款、上市等阶段及沪深、北交所记录的样本，并能与第一方规则对照，区分日历归属、发行阶段状态和 TYPE 专用标记；单纯增加同分布样本不触发重开。"
       ]
     },
     {
@@ -7125,34 +7005,6 @@
       "reopen_when": [
         "取得与东财 event_dc 原始路径 ipo_calendar[].IS_PROFIT 精确绑定的第一方字段定义、页面绑定或前端计算/分支规则。",
         "或提出可证伪的候选解释，并获得覆盖相关取值（至少含原始值1及用于区分候选的另一取值）的官方逐样本材料；核对原始响应、官方披露口径和全部留存值后，将目标显式设为 active，重跑完整字段分布审计并更新证据文件哈希，再继续破解。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_REGISTRATION_NEW",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（100 个非空、1 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
       ]
     },
     {
@@ -7196,96 +7048,6 @@
       ]
     },
     {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮因保留期内26个合格采集目录的500/500行都只有“非科创板”而暂缓。2026-12-14 保存的东财 RPTA_APP_IPOAPPLY 只读响应出现“北交所”(53)、“科创板”(14)、“非科创板”(33)，且同记录市场字段逐行形成一致的粗分类交叉；原重开条件已满足，第191轮重新激活并完成来源内定案。样本不用于日频行情碰撞。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_market_types_evidence.md",
-          "sha256": "58d817f2d838ebca2466c16f1126549c4c9750310b64f71cf177954fb2055485"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_round191.csv",
-          "sha256": "6271e2bca813e8d7264197dcbdd15d7c3d2b3b1871fba6c147e3a33e8be18673"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        }
-      ],
-      "reopen_when": [
-        "以后若出现不在已记录类别中的值，重新核对精确响应路径、取值上下文及官方页面；不要把分类标签当作精确板块或跨来源映射。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].MARKET_TYPE_NEW",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮因保留期内26个合格采集目录的500/500行都只有“深交所其他”而暂缓。2026-12-14 保存的东财 RPTA_APP_IPOAPPLY 只读响应出现五种类别；其中“深交所其他”在同记录 MARKET 下同时对应创业板1行和主板8行，足以重开并确认其来源内分类标签性质，但不支持把它解释成精确板块或完整分类算法。第191轮完成来源内定案。样本不用于日频行情碰撞。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_market_types_evidence.md",
-          "sha256": "58d817f2d838ebca2466c16f1126549c4c9750310b64f71cf177954fb2055485"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_round191.csv",
-          "sha256": "6271e2bca813e8d7264197dcbdd15d7c3d2b3b1871fba6c147e3a33e8be18673"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        }
-      ],
-      "reopen_when": [
-        "以后若出现不在已记录类别中的值，或官方页面更新了该接口分类定义，重新核对精确响应路径和生成规则；保留“深交所其他”不等同于单一板块的边界。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].NETFLOWIN",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（45 个非空、45 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].NEWEST_PRICE",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
@@ -7298,90 +7060,6 @@
         {
           "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
           "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（3 个非空、3 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFFLINE_INITIAL_MULTIPLE_BJ",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（3 个非空、3 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].OFFLINE_PLACING_UPPER",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（47 个非空、47 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
         }
       ],
       "reopen_when": [
@@ -7430,62 +7108,6 @@
       ]
     },
     {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].PREDICT_ONFUND_UPPER",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（47 个非空、36 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].REGISTERED_TYPE",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（33 个非空、2 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].START_DATE",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
@@ -7510,34 +7132,6 @@
       ]
     },
     {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].STAR_SIGN",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（47 个非空、2 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].SUSPENSION_STATE",
       "status": "deferred",
       "reviewed_on": "2026-12-13",
@@ -7554,34 +7148,6 @@
       ],
       "reopen_when": [
         "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非空值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].TYPE",
-      "status": "active",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（100 个非空、2 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
-        },
-        {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
-          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
-        }
-      ],
-      "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
         "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
       ]
     },
@@ -7631,6 +7197,30 @@
       "reopen_when": [
         "取得东方财富第一方文档或页面脚本对RPTA_APP_IPOAPPLY.PE_TTM的中文列名映射。",
         "或取得至少两个历史IPO事件日期、估值价格口径及最近四季度净利润，可按官方公式复算并区分发行价/首日价等候选。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].STAR_SIGN",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "第199轮跨2022、2025、2026共300条同源IPO样本，STAR_SIGN分布分别为2022：3/58、空42；2025：3/70、2/6、空24；2026：3/44、2/3、空53。观察到的9条值2均为科创板，但值3同时出现在科创板、创业板和沪深主板，且2022年全部20条科创板记录均为3。因此不能释为科创板标记，值2只限定为科创板子集线索。未发现东方财富第一方对精确键及代码2/3的解释，保持unverified并暂缓；不按名称推断星号、板块或上市状态。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/adjudications/20261214_eventdc_ipo_flags_evidence_round199.md",
+          "sha256": "22e431928085fe036235c97b3d3064c76d80237aa617501d739ea4359b9fcabe"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_flag_sample_audit_round199.csv",
+          "sha256": "24972376f5b10cdf60b5c32a6a91c277561a9399d821fe021904afae45d57c3c"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
+          "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
+        }
+      ],
+      "reopen_when": [
+        "东方财富第一方数据字典、接口说明或页面脚本精确定义 STAR_SIGN，并说明代码2、3及适用范围。",
+        "获得能增加语义区分力的同源新值/类别，并有第一方标签或业务规则能排除市场分类候选；仅增加值2/3的同分布样本不重开。"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 916 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 919 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3093,8 +3093,11 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_PRICE` | ipo_issue_price_per_share | 该 IPO 发行记录的每股发行价格，不是上市首日价格或当前价格。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_WAY` | eastmoney_ipo_issue_methods | IPO 发行方式组合文本，可包含战略配售、网下询价配售、网上定价发行等多项。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ISSUE_WAY_EXPLAIN` | ipo_issue_way_explanation | 该 IPO 发行记录中对发行方式的文字说明；它与 ISSUE_WAY（发行方式类型）是不同字段。当前保留样本观察到“历史遗留”“本地发行”“认购证”等说明值。本结论确认字段角色，不表示完整发行流程分类，也不穷尽所有可能取值。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_1YEAR` | IPO上市日期近一年标志 | 东方财富 RPTA_APP_IPOAPPLY 单条 IPO 记录的上市日期近一年窗口标志。观测值 1 表示记录进入该接口的近一年上市日期窗口，0 表示未进入。以 2026-12-14 盘后取得的 2025 年样本按 LISTING_DATE >= 2025-12-14 比较为 100/100 一致，2022 年控制样本为 100/100 窗口外；引用的 2026 年样本中97条有上市日期且均为1。精确边界、服务端参考时点及上市日期为空时的处理规则未证实；不得把它解释为精确滚动365日公式或上市日期本身。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_1YEAR_APPLY` | IPO申购日期近一年标志 | 东方财富 RPTA_APP_IPOAPPLY 单条 IPO 记录的申购日期近一年窗口标志。观测值 1 表示 APPLY_DATE 落入接口采用的近一年记录窗口，0 表示窗口外。2022年旧记录为0、2026年近期记录为1；2025年样本从2025-11-28的0转为2025-12-05的1。按2026-12-14严格滚动365日边界比较，2025年有7条边界附近记录不一致；按2025-12-01月初边界比较，该批100条均一致，但样本未覆盖12月1日至4日。因此确认按申购日期划分近一年窗口的字段角色，不确认精确起算日、滚动/日历月算法或服务端参考时点。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_BALLOT_NUM` | eastmoney_ipo_has_published_ballot_numbers | 是否已有网上中签号码记录；1 表示官方中签号码数据存在，不代表投资者个人中签。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_REGISTRATION` | ipo_registration_system_flag | 东方财富用于区分注册制与审批制页面展示分支的标记；1 表示注册制，0 表示非注册制分支。未确认其它可能编码。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_REGISTRATION_NEW` | IPO发行注册制标志 | 东方财富 RPTA_APP_IPOAPPLY 单条 IPO 记录的发行制度标志。观测值1表示注册制发行，观测值0表示核准制发行。2022年观察到注册制试点板块取1、全面实行注册制前沪深主板取0；2025和2026样本覆盖的全市场 IPO 记录取1。只定义已观察编码，不外推未观察值，也不据此断言2023年过渡批次的精确切换边界。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].IS_RISKWARNING` | ipo_risk_warning_flag | 东方财富 IPO 记录中的风险警示标记（0/1）。保留样本中值 1 均对应 *ST 记录；深交所规则将 *ST 定义为退市风险警示标识、将 ST 定义为其他风险警示标识。样本未含纯 ST 记录，不外推该枚举情形。该字段没有单独来源日期，不以 UP_DATE 或采集目录日作为状态生效日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].KB_TRADE_DATE` | eastmoney_ipo_first_price_limit_trade_date | 对于上市后前五个交易日不实行价格涨跌幅限制的新股记录，东方财富 IPO 接口的 `KB_TRADE_DATE` 表示上市日之后第 5 个 A 股交易日（上市后第 6 个交易日），即按相应交易所规则开始适用价格涨跌幅限制的首个交易日。本结论适用于本轮验证的 2026 年沪深主板、创业板和科创板记录；不外推到更早发行制度的历史记录，也不等同于 `OPEN_DATE`“开板日期”。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].LATELY_PRICE` | ipo_record_latest_price | 东方财富新股申购页所列的该证券最新价；响应没有给出此价格自身的来源实际日期，不得自动解释为目录目标数据日的收盘价。 | `verified` |

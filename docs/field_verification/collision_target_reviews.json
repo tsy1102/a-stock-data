@@ -2963,34 +2963,6 @@
       ]
     },
     {
-      "field_id": "开盘红::industry_id",
-      "status": "deferred",
-      "reviewed_on": "2026-12-15",
-      "rationale": "第203轮有11个合格来源日、1,003组KPH同股同日样本，industry_id与plate_code为994组同值、9组不一致；第204轮KPH客户端zs_type=4目录返回104个881…编码，第203轮反例涉及的7个801…/803…编码均未出现。目录响应未回显来源日期，且没有官方键级映射；不能据此确认industry_id对应的分类名称或层级，保持unverified。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
-          "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
-        },
-        {
-          "path": "docs/field_verification/research/20261215_unknown_field_rotation_round203.md",
-          "sha256": "b89c572f75a78d910af5a80bd981074e1372863bc53b0d7eb577c3bb178336d6"
-        },
-        {
-          "path": "docs/field_verification/research/20261215_unknown_field_rotation_round204.md",
-          "sha256": "4e923bb97a983818740e8230b6deddff026496ea36677199ad26f2f6a4427378"
-        },
-        {
-          "path": "docs/field_verification/research/20261215_kph_sector_directory_zs_type4_round204.csv",
-          "sha256": "e301ac2e2c71d932e0be41482c0388470247e1ed20aa838ae1376c4499b68de9"
-        }
-      ],
-      "reopen_when": [
-        "开盘红官方资料或官网页面把 HisDaBanList.industry_id 的实际值直接映射到可见分类名称或用途。",
-        "取得同KPH、来源日期合格的样本或目录，能区分industry_id与plate_code的分类，并可在同股记录中复核该对应关系。"
-      ]
-    },
-    {
       "field_id": "开盘啦(kpl_limit_up_detail)::max_seal",
       "status": "deferred",
       "reviewed_on": "2026-12-11",
@@ -6814,12 +6786,12 @@
     {
       "field_id": "财联社(cls)::int",
       "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第197轮为两条东财 IPO 路径补充来源内语义定案及证据绑定更正。逐项比较本轮前 HEAD 与当前注册表后，确认财联社 int 的精确 source_fields 记录及 fields 聚合条目均未变化；第172轮 token scan 与完整性审计脚本也未变化。因此只刷新注册表整文件证据哈希，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "reviewed_on": "2026-12-15",
+      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::int 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "5432c29cf7baf556c8a0e911bb80c645c8b8e47c6e14db9420c9084f190e0970"
+          "sha256": "2bcffe0ee109da401d58165ad6fa1c69cda0015f47120e9a36e65050e4aeade1"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6838,12 +6810,12 @@
     {
       "field_id": "财联社(cls)::list",
       "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第197轮为两条东财 IPO 路径补充来源内语义定案及证据绑定更正。逐项比较本轮前 HEAD 与当前注册表后，确认财联社 list 的精确 source_fields 记录及 fields 聚合条目均未变化；第172轮 token scan 与完整性审计脚本也未变化。因此只刷新注册表整文件证据哈希，不改变 CLS 字段状态或暂缓结论。精确来源注册记录仍无 CLS 专属 reference_evidence 或章节，聚合来源还含其他来源族；保留期 CLS raw 未观察到该精确键或同名字符串值。这不足以断言 CLS 所有未采接口均不存在该键，因此保留 unverified，并在未建立来源路径前暂缓重复碰撞。",
+      "reviewed_on": "2026-12-15",
+      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::list 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "5432c29cf7baf556c8a0e911bb80c645c8b8e47c6e14db9420c9084f190e0970"
+          "sha256": "2bcffe0ee109da401d58165ad6fa1c69cda0015f47120e9a36e65050e4aeade1"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

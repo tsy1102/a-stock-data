@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 919 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 99 个 code；疑似合并文本 920 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2231,15 +2231,6 @@
 | TDX-eltdx(适配层) · `high` | high | 日K最高价 | 元 | `verified` |
 | 同花顺-fuyao · `high` | — | — | — | `unverified` |
 
-### `industry_id` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| 开盘红 · `industry_id` | — | — | — | `unverified` |
-| 开盘红(Levistock适配) · `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | — | `verified` |
-
 ### `ipo_date` — ambiguous
 
 聚合问题：unit_differs；聚合状态：`conflict`。
@@ -3560,6 +3551,7 @@
 | 开盘啦(kpl_w8) | `total_mv` | total_mv | 该请求数据日的总市值，按当日收盘价 × 已发行总股本计算；接口返回整数元，尾数处理规则未确认。 | `verified` |
 | 开盘啦(kpl_w8) | `turnover_pct` | turnover_pct | 该请求数据日以普通流通股数为分母的换手率，单位百分比；该结论不外推到盘中更新与精确舍入规则。 | `verified` |
 | 开盘啦(kpl_w8) | `vol_ratio` | vol_ratio | 该请求数据日的盘后量比，无量纲；合格样本符合当日成交量÷前五个交易日平均日成交量，未证明盘中折算。 | `verified` |
+| 开盘红 | `industry_id` | industry_id | 开盘红 KPH HisDaBanList 涨停记录关联的内部分类/板块 ID。观测到的值对应行业类及题材/概念类板块；完整分类体系、层级和目录未公开。本释义不表示它属于任何外部标准行业体系，也不表示与 get_zttt.plate_code 逐条等价。 | `verified` |
 | 开盘红 | `industry_limit_up_count` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
 | 开盘红 | `limit_count` | limit_count | 开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。 | `verified` |
 | 开盘红 | `limit_tag` | limit_tag | 开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。 | `verified` |
@@ -3575,7 +3567,7 @@
 | 开盘红(Levistock适配) | `dt` | kph_market_limit_down_stock_count | 开盘红 KPH market_emotion_kph 返回的跌停股票总数。保留样本满足 dt = sjdt + stdt；具体证券全集和跌停判定口径未公开。 | `verified` |
 | 开盘红(Levistock适配) | `fall_dist` | kph_market_fall_interval_stock_count_distribution | 开盘红 KPH market_emotion_kph 适配器输出的下跌区间计数映射；每个上游负向区间键对应的值为该区间股票数。三批保留响应的分箱计数之和均等于同响应已验证的下跌总数减去跌停数。精确区间边界、键是否表示跌幅百分点、证券全集、特殊证券处理及统计时点未由 KPH 官方资料确认；不将整数键解释为具体百分比区间。 | `verified` |
 | 开盘红(Levistock适配) | `flat` | kph_market_flat_stock_count | 开盘红 KPH market_emotion_kph 返回的平盘股票计数；仅确认此精确适配路径的字段角色，不定义 KPH 官方字段契约、统计证券范围或判平阈值。 | `verified` |
-| 开盘红(Levistock适配) | `industry_id` | industry_id | 开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。 | `verified` |
+| 开盘红(Levistock适配) | `industry_id` | industry_id | 开盘红 KPH HisDaBanList 涨停记录关联的内部分类/板块 ID。观测到的值对应行业类及题材/概念类板块；完整分类体系、层级和目录未公开。本释义不表示它属于任何外部标准行业体系，也不表示与 get_zttt.plate_code 逐条等价。 | `verified` |
 | 开盘红(Levistock适配) | `industry_zt` | kph_industry_limit_up_count | 按开盘红接口自身 industry_id 分类关联的当日涨停股票家数。统计集合及行业分类体系未公开；部分值不等于本接口当前完整分页响应内该分类的记录数，不外推为全市场完整行业总数。 | `verified` |
 | 开盘红(Levistock适配) | `limit_count` | limit_count | 开盘红 KPH HisLimitResumption 中与涨停板描述配套的板数值：“首板”=1、“N连板”=N、“N天M板”=M。N天M板 中的 M 是该标签所表示的板数，不据此称为当前连续连板高度；窗口算法未确认。 | `verified` |
 | 开盘红(Levistock适配) | `limit_tag` | limit_tag | 开盘红 KPH HisLimitResumption 响应中的涨停板描述文本；样本形式为“首板”“N连板”“N天M板”。只确认已观察到的标签形式，不推断 N天M板 的统计窗口算法。 | `verified` |

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-15",
+  "evidence_file": "docs/field_verification/research/20261215_unknown_field_rotation_round205.md",
+  "evidence_sha256": "7f936b4a19df57b66b7d23b395c44d00103a846294746405a6ef2e201c463f82",
+  "decisions": [
+    {
+      "id": "20261215-kph-industry-id-source-semantics",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘红",
+        "code": "industry_id"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "industry_id",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的内部分类/板块 ID。观测到的值对应行业类及题材/概念类板块；完整分类体系、层级和目录未公开。本释义不表示它属于任何外部标准行业体系，也不表示与 get_zttt.plate_code 逐条等价。",
+      "unit": "",
+      "section": "未知字段轮转第205轮：开盘红内部分类ID核验",
+      "rationale": "项目 KPH 解析器将 HisDaBanList 响应 row[26] 原样映射到 industry_id。按项目正式碰撞加载器和来源日期资格重建后，与同一 KPH 提供方的 get_zttt.plate_code 有 1003 组同股同日样本、994 组同值、9 组差异。KPH sector_ranking 的精选板块目录返回 plate_id/plate_name；本轮观察到的 100 个 industry_id 唯一码中 77 个直接出现在该目录，9 组路线差异涉及的 9 个唯一码全部有名称，覆盖行业和题材/概念类板块。23 个未命中的代码因精选板块目录并非完整分类表而排除，不视为反例。开盘红官方复盘功能说明板块维度涨停天梯，为产品语境提供旁证；其未发布该键的官方 schema，因此不推定分类标准、层级或全量代码名称。目录响应未回显来源实际日期，只用于分类名称线索，不作为行情日期证据。此结论仅确认 KPH 自身分类 ID 角色，不创建跨来源映射或路线替代关系。",
+      "sample": {
+        "scope": "KPH HisDaBanList 与 KPH get_zttt 的正式日期合格路线比较：11 个来源交易日、781 只证券、1003 组同股同日样本；另将 100 个 industry_id 唯一码与 2026-12-14 查询的 KPH zs_type=7 精选板块目录按 ID 对照，77 个有目录名称、23 个未出现并排除；9 组路线差异涉及的 9 个唯一码均命中目录。目录响应未回显独立来源实际日，本结论只确认内部分类/板块ID角色，不确认历史名称有效期。",
+        "comparison_count": 77,
+        "matched_count": 77,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 23,
+        "stock_count": 781,
+        "observation_count": 1003,
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-08",
+          "2026-12-14"
+        ],
+        "route_value_comparison": {
+          "comparison_count": 1003,
+          "exact_match_count": 994,
+          "different_code_count": 9,
+          "cross_path_equivalence_claimed": false
+        },
+        "catalog": {
+          "request_date": "2026-12-14",
+          "zs_type": "7",
+          "row_count": 243,
+          "unique_id_count": 243,
+          "source_as_of_date_confirmed": false
+        }
+      },
+      "previous_attribute_conflicts": {}
+    },
+    {
+      "id": "20261215-kph-levistock-industry-id-meaning-revision",
+      "action": "revise_empirical_source_semantics",
+      "target": {
+        "source": "开盘红(Levistock适配)",
+        "code": "industry_id"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_empirical_addendum",
+      "previous": {
+        "canonical": "industry_id",
+        "meaning": "开盘红接口返回的行业分类 ID，作为 KPH 自身记录的分类键。具体分类体系和层级未公开；本定义不意味着该 ID 与 KPL sector_code 等价，也不推断它对应任何特定行业标准。",
+        "unit": ""
+      },
+      "canonical": "industry_id",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录关联的内部分类/板块 ID。观测到的值对应行业类及题材/概念类板块；完整分类体系、层级和目录未公开。本释义不表示它属于任何外部标准行业体系，也不表示与 get_zttt.plate_code 逐条等价。",
+      "unit": "",
+      "section": "未知字段轮转第205轮：开盘红内部分类ID核验",
+      "rationale": "同一 KPH 上游响应位置的现有来源内 E3 证据确认该路径为 KPH 分类键，但将其简称为‘行业分类’过窄。本轮 KPH 自身精选板块目录将多数观测代码关联到名称，且同股同日路线差异中可见储能、电力、华为概念、算力、芯片、AI应用、数字经济、国产软件和操作系统等类别，因此修正为内部分类/板块ID；仍不推断完整标准或与 get_zttt.plate_code 普遍等价。",
+      "sample": {
+        "scope": "见同一研究证据文件：KPH HisDaBanList row[26] 与精选板块目录的来源内对照；此前 KPH Levistock row[26] 与项目适配器映射证据继续保留。",
+        "comparison_count": 77,
+        "matched_count": 77,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 23,
+        "stock_count": 781,
+        "observation_count": 1003,
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-08",
+          "2026-12-14"
+        ],
+        "route_value_comparison": {
+          "comparison_count": 1003,
+          "exact_match_count": 994,
+          "different_code_count": 9,
+          "cross_path_equivalence_claimed": false
+        }
+      },
+      "previous_attribute_conflicts": {}
+    }
+  ]
+}

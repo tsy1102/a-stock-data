@@ -493,14 +493,27 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     }
     reopened -= round195_deferred
     expected_deferred |= round195_deferred
+    round196_deferred = {
+        "event_dc.ipo_calendar[].CURRENT_ONEWORD_NUM",
+        "event_dc.ipo_calendar[].PE_TTM",
+    }
+    field_ids.extend(round196_deferred)
+    expected_deferred |= round196_deferred
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
     assert usable is True
     assert warnings == []
-    assert set(active) == {row["field_id"] for row in variable} | reopened
+    expected_active = {row["field_id"] for row in variable} | reopened
+    expected_active -= {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].CURRENT_ONEWORD_NUM",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].PE_TTM",
+    }
+    assert set(active) == expected_active
     assert {row["field_id"] for row in deferred} == expected_deferred
-    historical_deferred = expected_deferred - round193_deferred - round195_deferred
+    historical_deferred = (
+        expected_deferred - round193_deferred - round195_deferred - round196_deferred
+    )
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-13" for field_id in historical_deferred)
     assert all(
         "只说明本轮缺少区分力" in loaded[field_id]["rationale"] for field_id in historical_deferred
@@ -527,6 +540,8 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in reopened)
     assert all(loaded[field_id]["status"] == "deferred" for field_id in round195_deferred)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round195_deferred)
+    assert all(loaded[field_id]["status"] == "deferred" for field_id in round196_deferred)
+    assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round196_deferred)
     assert all(
         any(
             reference["path"]

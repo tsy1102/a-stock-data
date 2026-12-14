@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [17.9.67] - 2026-12-14
+
+### 字段轮转第 196 轮：排除东财 IPO 两路径的直接同值猜测
+- 基于保留期内30个采集快照、600条同记录审计，拒绝 `CURRENT_ONEWORD_NUM = ISSUE_NUM`、`PE_TTM = INDUSTRY_PE_NEW/INDUSTRY_PE/AFTER_ISSUE_PE` 四个直接同值候选；四组配对命中均为0。
+- `CURRENT_ONEWORD_NUM`、`PE_TTM` 仍未知并按新证据重开条件暂缓；未改注册表语义、未建立映射，日常未知字段数仍为336，完整注册表未知字段数仍为456。
+- 补存 R196 样本审计、碰撞候选人工审阅和暂缓台账；无项目采集或补采。一次盘中公开接口结构核对未写入采集目录，也未用其行情值参与碰撞。完整记录见[第196轮研究记录](docs/field_verification/research/20261214_unknown_field_rotation_round196.md)。
+
 ## [17.9.66] - 2026-12-14
 
 ### 字段轮转第 195 轮：定案东财 IPO 市场组、上市日资金流与网下初始发行量

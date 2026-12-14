@@ -16389,6 +16389,117 @@
         "schema_version": 1
       }
     },
+    "cc1_302414f0101e869dddff559c75270befeeda30ea1bf25fc0c2b7ae9b4c7a94a2": {
+      "current": {
+        "candidate_id": "cc1_302414f0101e869dddff559c75270befeeda30ea1bf25fc0c2b7ae9b4c7a94a2",
+        "disposition": "rejected",
+        "duplicate_of": null,
+        "event_id": "f4a3e9852989b28e89a3b49bada413cbd59961346c4f9f3c1eaa3a2168ec2353",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+            "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+          },
+          {
+            "path": "research/20261214_unknown_field_rotation_round196.md",
+            "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+          },
+          {
+            "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+            "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+          }
+        ],
+        "rationale": "拒绝精确同值候选：同一IPO记录57/57非空配对均不相等；不据此排除其他可能关系。",
+        "reviewed_at": "2026-12-14T14:41:17+08:00",
+        "reviewer": "Codex evidence review"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_302414f0101e869dddff559c75270befeeda30ea1bf25fc0c2b7ae9b4c7a94a2",
+          "disposition": "rejected",
+          "duplicate_of": null,
+          "event_id": "f4a3e9852989b28e89a3b49bada413cbd59961346c4f9f3c1eaa3a2168ec2353",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+              "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+            },
+            {
+              "path": "research/20261214_unknown_field_rotation_round196.md",
+              "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+            },
+            {
+              "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+              "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+            }
+          ],
+          "rationale": "拒绝精确同值候选：同一IPO记录57/57非空配对均不相等；不据此排除其他可能关系。",
+          "reviewed_at": "2026-12-14T14:41:17+08:00",
+          "reviewer": "Codex evidence review"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "distinct_security_count": 2,
+          "evidence_sources": [
+            "event_dc"
+          ],
+          "left": "event_dc.ipo_calendar[].PE_TTM",
+          "methods": [
+            {
+              "method": "semantic_label",
+              "shared_tokens": [
+                "calendar",
+                "ipo",
+                "pe"
+              ],
+              "token_jaccard": 0.5
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].AFTER_ISSUE_PE",
+          "sample_codes": [
+            "000017",
+            "000030"
+          ],
+          "sample_count": 57,
+          "sample_dates": [
+            "T:20261016",
+            "T:20261020",
+            "T:20261021",
+            "T:20261023",
+            "T:20261026",
+            "T:20261028",
+            "T:20261029",
+            "T:20261030",
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261112",
+            "T:20261116",
+            "T:20261117",
+            "T:20261118",
+            "T:20261119",
+            "T:20261124",
+            "T:20261125",
+            "T:20261126",
+            "T:20261127",
+            "T:20261130",
+            "T:20261201",
+            "T:20261202",
+            "T:20261203",
+            "T:20261204",
+            "T:20261208"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_305a08ff5a8e23d3403944e37bb3368fefef03dbbd46dce1fb6f4e1652237c0a": {
       "current": {
         "candidate_id": "cc1_305a08ff5a8e23d3403944e37bb3368fefef03dbbd46dce1fb6f4e1652237c0a",
@@ -53034,6 +53145,123 @@
         "schema_version": 1
       }
     },
+    "cc1_a86e5db580541c56316e7694d7cde92455d3e87c8df7a80a1fa6a6d4d80ab19e": {
+      "current": {
+        "candidate_id": "cc1_a86e5db580541c56316e7694d7cde92455d3e87c8df7a80a1fa6a6d4d80ab19e",
+        "disposition": "rejected",
+        "duplicate_of": null,
+        "event_id": "801cc6f7da892bbe05f0bd0f0692462626c5dd258e22383ec84665775b8e044d",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+            "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+          },
+          {
+            "path": "research/20261214_unknown_field_rotation_round196.md",
+            "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+          },
+          {
+            "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+            "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+          }
+        ],
+        "rationale": "拒绝精确同值候选：同一IPO记录237/237非空配对均不相等；不据此排除其他可能关系。",
+        "reviewed_at": "2026-12-14T14:41:17+08:00",
+        "reviewer": "Codex evidence review"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_a86e5db580541c56316e7694d7cde92455d3e87c8df7a80a1fa6a6d4d80ab19e",
+          "disposition": "rejected",
+          "duplicate_of": null,
+          "event_id": "801cc6f7da892bbe05f0bd0f0692462626c5dd258e22383ec84665775b8e044d",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+              "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+            },
+            {
+              "path": "research/20261214_unknown_field_rotation_round196.md",
+              "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+            },
+            {
+              "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+              "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+            }
+          ],
+          "rationale": "拒绝精确同值候选：同一IPO记录237/237非空配对均不相等；不据此排除其他可能关系。",
+          "reviewed_at": "2026-12-14T14:41:17+08:00",
+          "reviewer": "Codex evidence review"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "distinct_security_count": 8,
+          "evidence_sources": [
+            "event_dc"
+          ],
+          "left": "event_dc.ipo_calendar[].PE_TTM",
+          "methods": [
+            {
+              "method": "semantic_label",
+              "shared_tokens": [
+                "calendar",
+                "ipo",
+                "pe"
+              ],
+              "token_jaccard": 0.6
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].INDUSTRY_PE",
+          "sample_codes": [
+            "000001",
+            "000010",
+            "000012",
+            "000014",
+            "000017",
+            "000019",
+            "000020",
+            "000030"
+          ],
+          "sample_count": 237,
+          "sample_dates": [
+            "T:20261016",
+            "T:20261020",
+            "T:20261021",
+            "T:20261023",
+            "T:20261026",
+            "T:20261028",
+            "T:20261029",
+            "T:20261030",
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261112",
+            "T:20261116",
+            "T:20261117",
+            "T:20261118",
+            "T:20261119",
+            "T:20261124",
+            "T:20261125",
+            "T:20261126",
+            "T:20261127",
+            "T:20261130",
+            "T:20261201",
+            "T:20261202",
+            "T:20261203",
+            "T:20261204",
+            "T:20261208"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_a87d58a2a1ac78f3b37faf31a32f1801d25f575771bfe38bb33068c193bf21c5": {
       "current": {
         "candidate_id": "cc1_a87d58a2a1ac78f3b37faf31a32f1801d25f575771bfe38bb33068c193bf21c5",
@@ -78644,6 +78872,135 @@
         "schema_version": 1
       }
     },
+    "cc1_f3dc0e87e607c7c22ea30a4eb77d5249b3a469172fb81b6e7c069c4beba449e2": {
+      "current": {
+        "candidate_id": "cc1_f3dc0e87e607c7c22ea30a4eb77d5249b3a469172fb81b6e7c069c4beba449e2",
+        "disposition": "rejected",
+        "duplicate_of": null,
+        "event_id": "afca8d2502c8edeefde56d8d377bdaa0e1e81d317cdd0967d84d49968710f1c9",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+            "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+          },
+          {
+            "path": "research/20261214_unknown_field_rotation_round196.md",
+            "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+          },
+          {
+            "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+            "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+          }
+        ],
+        "rationale": "拒绝精确同值候选：同一响应记录600/600配对均不相等。三个8210观测来自同一证券000016的重复快照，ISSUE_NUM均为3015；不能把重复快照视为独立证券证据，也不据此解释目标字段本身。",
+        "reviewed_at": "2026-12-14T14:41:17+08:00",
+        "reviewer": "Codex evidence review"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_f3dc0e87e607c7c22ea30a4eb77d5249b3a469172fb81b6e7c069c4beba449e2",
+          "disposition": "rejected",
+          "duplicate_of": null,
+          "event_id": "afca8d2502c8edeefde56d8d377bdaa0e1e81d317cdd0967d84d49968710f1c9",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+              "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+            },
+            {
+              "path": "research/20261214_unknown_field_rotation_round196.md",
+              "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+            },
+            {
+              "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+              "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+            }
+          ],
+          "rationale": "拒绝精确同值候选：同一响应记录600/600配对均不相等。三个8210观测来自同一证券000016的重复快照，ISSUE_NUM均为3015；不能把重复快照视为独立证券证据，也不据此解释目标字段本身。",
+          "reviewed_at": "2026-12-14T14:41:17+08:00",
+          "reviewer": "Codex evidence review"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "distinct_security_count": 21,
+          "evidence_sources": [
+            "event_dc"
+          ],
+          "left": "event_dc.ipo_calendar[].CURRENT_ONEWORD_NUM",
+          "methods": [
+            {
+              "method": "semantic_label",
+              "shared_tokens": [
+                "calendar",
+                "ipo",
+                "num"
+              ],
+              "token_jaccard": 0.5
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].ISSUE_NUM",
+          "sample_codes": [
+            "000001",
+            "000002",
+            "000006",
+            "000007",
+            "000008",
+            "000009",
+            "000010",
+            "000011",
+            "000012",
+            "000014",
+            "000016",
+            "000017",
+            "000019",
+            "000020",
+            "000021",
+            "000025",
+            "000026",
+            "000027",
+            "000028",
+            "000029"
+          ],
+          "sample_count": 600,
+          "sample_dates": [
+            "T:20261016",
+            "T:20261020",
+            "T:20261021",
+            "T:20261023",
+            "T:20261026",
+            "T:20261028",
+            "T:20261029",
+            "T:20261030",
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261112",
+            "T:20261116",
+            "T:20261117",
+            "T:20261118",
+            "T:20261119",
+            "T:20261124",
+            "T:20261125",
+            "T:20261126",
+            "T:20261127",
+            "T:20261130",
+            "T:20261201",
+            "T:20261202",
+            "T:20261203",
+            "T:20261204",
+            "T:20261208"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
+        "schema_version": 1
+      }
+    },
     "cc1_f3e4987e480c6de1f1c68e260a8f73ef7966d9838b38c8834de8b860fdddd9d8": {
       "current": {
         "candidate_id": "cc1_f3e4987e480c6de1f1c68e260a8f73ef7966d9838b38c8834de8b860fdddd9d8",
@@ -80446,6 +80803,123 @@
         },
         "kind": "l4_candidate",
         "method_version": "collision-candidate-v2",
+        "schema_version": 1
+      }
+    },
+    "cc1_f7ef852539a80db1148a9eb3eb41123f5e28959f12c80a47cad330e3ffd4a809": {
+      "current": {
+        "candidate_id": "cc1_f7ef852539a80db1148a9eb3eb41123f5e28959f12c80a47cad330e3ffd4a809",
+        "disposition": "rejected",
+        "duplicate_of": null,
+        "event_id": "375198d7ff23e19e2be3192330911dfcf519e69cf977cead2b820a8c4d672dc4",
+        "evidence_refs": [
+          {
+            "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+            "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+          },
+          {
+            "path": "research/20261214_unknown_field_rotation_round196.md",
+            "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+          },
+          {
+            "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+            "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+          }
+        ],
+        "rationale": "拒绝精确同值候选：同一IPO记录237/237非空配对均不相等；不据此排除其他可能关系。",
+        "reviewed_at": "2026-12-14T14:41:17+08:00",
+        "reviewer": "Codex evidence review"
+      },
+      "history": [
+        {
+          "candidate_id": "cc1_f7ef852539a80db1148a9eb3eb41123f5e28959f12c80a47cad330e3ffd4a809",
+          "disposition": "rejected",
+          "duplicate_of": null,
+          "event_id": "375198d7ff23e19e2be3192330911dfcf519e69cf977cead2b820a8c4d672dc4",
+          "evidence_refs": [
+            {
+              "path": "collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+              "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+            },
+            {
+              "path": "research/20261214_unknown_field_rotation_round196.md",
+              "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+            },
+            {
+              "path": "research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+              "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+            }
+          ],
+          "rationale": "拒绝精确同值候选：同一IPO记录237/237非空配对均不相等；不据此排除其他可能关系。",
+          "reviewed_at": "2026-12-14T14:41:17+08:00",
+          "reviewer": "Codex evidence review"
+        }
+      ],
+      "identity": {
+        "evidence": {
+          "distinct_security_count": 8,
+          "evidence_sources": [
+            "event_dc"
+          ],
+          "left": "event_dc.ipo_calendar[].PE_TTM",
+          "methods": [
+            {
+              "method": "semantic_label",
+              "shared_tokens": [
+                "calendar",
+                "ipo",
+                "pe"
+              ],
+              "token_jaccard": 0.5
+            }
+          ],
+          "right": "event_dc.ipo_calendar[].INDUSTRY_PE_NEW",
+          "sample_codes": [
+            "000001",
+            "000010",
+            "000012",
+            "000014",
+            "000017",
+            "000019",
+            "000020",
+            "000030"
+          ],
+          "sample_count": 237,
+          "sample_dates": [
+            "T:20261016",
+            "T:20261020",
+            "T:20261021",
+            "T:20261023",
+            "T:20261026",
+            "T:20261028",
+            "T:20261029",
+            "T:20261030",
+            "T:20261102",
+            "T:20261103",
+            "T:20261104",
+            "T:20261105",
+            "T:20261106",
+            "T:20261109",
+            "T:20261110",
+            "T:20261112",
+            "T:20261116",
+            "T:20261117",
+            "T:20261118",
+            "T:20261119",
+            "T:20261124",
+            "T:20261125",
+            "T:20261126",
+            "T:20261127",
+            "T:20261130",
+            "T:20261201",
+            "T:20261202",
+            "T:20261203",
+            "T:20261204",
+            "T:20261208"
+          ]
+        },
+        "kind": "method_pair",
+        "method_version": "collision-candidate-v10",
         "schema_version": 1
       }
     },
@@ -82473,5 +82947,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-03T21:18:55+08:00"
+  "updated_at": "2026-12-14T14:41:17+08:00"
 }

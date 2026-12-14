@@ -7588,6 +7588,54 @@
         "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现不同于本轮唯一观察值的新类别或数值。",
         "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
       ]
+    },
+    {
+      "field_id": "event_dc.ipo_calendar[].CURRENT_ONEWORD_NUM",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "R196对该路径的600条保留期观测中597条为0，其余3条是同一证券000016跨快照重复的8210，且均不等于同记录ISSUE_NUM=3015。暂无第一方字段定义；当前不把异常值扩展为语义结论。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+          "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round196.md",
+          "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+          "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+        }
+      ],
+      "reopen_when": [
+        "同一精确路径出现至少两个不同证券的可用非零值，或获得东方财富第一方精确字段定义/页面列名映射。",
+        "重开后先确认原始字段路径、事件身份和采集阶段；重复快照不得代替独立证券样本。"
+      ]
+    },
+    {
+      "field_id": "event_dc.ipo_calendar[].PE_TTM",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "R196已排除PE_TTM与INDUSTRY_PE_NEW、INDUSTRY_PE、AFTER_ISSUE_PE的直接同值候选，但东方财富通用PE(TTM)公式没有精确映射该IPO接口键，也未说明其价格时点。当前证据不足以把名称写入主字典。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/collision_research_20261214/exploratory/20261214/r196/20261214_collision_report.json",
+          "sha256": "cc60a8c190804ff53101efd4233fdaaf65d144405bd707e511e1ba81dd05b947"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round196.md",
+          "sha256": "a8e433f5a358638533c3524c9ad58aca0a68183d418407828b701e2e814f8dc0"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_candidate_audit_round196.csv",
+          "sha256": "5b156765a249b3c42d73a2468702bb481cbc1bd98653fef02c5069716e718893"
+        }
+      ],
+      "reopen_when": [
+        "取得东方财富第一方文档或页面脚本对RPTA_APP_IPOAPPLY.PE_TTM的中文列名映射。",
+        "或取得至少两个历史IPO事件日期、估值价格口径及最近四季度净利润，可按官方公式复算并区分发行价/首日价等候选。"
+      ]
     }
   ]
 }

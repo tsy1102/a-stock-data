@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract review",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_predict_onfund_evidence_round194.md",
+  "evidence_sha256": "6c6178696660e4b9adaed8fe07d4ffada764d8ce967a88e15895faf0672b8afd",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-predict-onfund-upper-contract",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_ONFUND_UPPER"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+      "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+      "unit": "预测金额（原始单位待实证核对）",
+      "section": "东财 IPO PREDICT_ONFUND_UPPER 来源内核验；第 194 轮",
+      "rationale": "东方财富新股申购页第一方 xglist.js 请求 RPTA_APP_IPOAPPLY 的列包含 PREDICT_ONFUND_UPPER；TOP_APPLY_MARKETCAP 的前端格式化逻辑在尚未上市且实际值为空/0时回退使用该键，并标记为预测值。这确认该精确原始路径是顶格申购需配市值的预测字段，但前端没有按页眉‘万元’对回退值缩放，故本步骤不据显示格式定原始单位；金额单位由所附逐行实证裁决限定。",
+      "source_contract": {
+        "authority": "东方财富数据中心官方新股申购页及其第一方 xglist.js",
+        "revision": "2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+        "path": "data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER",
+        "locator": "xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。",
+        "url": "https://data.eastmoney.com/xg/xg/default.html"
+      }
+    }
+  ]
+}

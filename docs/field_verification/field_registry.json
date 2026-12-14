@@ -26,13 +26,13 @@
       "registry_status_only_single_source": 238,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
-      "runtime_path_unregistered": 55,
+      "runtime_path_unregistered": 54,
       "source_scoped_reference_status": 4,
       "status_missing": 6,
       "unresolved": 6,
-      "unverified": 460,
-      "verified": 2234,
-      "verified_by_empirical_addendum": 490,
+      "unverified": 459,
+      "verified": 2235,
+      "verified_by_empirical_addendum": 491,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
       "verified_by_source_contract": 866
@@ -26031,20 +26031,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 东方财富数据中心官方新股申购页及其第一方 xglist.js · data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER#xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。 @ 2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+      "canonical": "ipo_predicted_top_subscription_market_value_yuan",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。",
+      "unit": "元",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].PREDICT_PE",
@@ -49839,6 +49836,9 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ipo_registered_board_type_code": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "ipo_predicted_top_subscription_market_value_yuan": [
       "东财-event_dc(IPO发行记录)"
     ]
   },
@@ -366815,23 +366815,110 @@
       "code": "ipo_calendar[].PREDICT_ONFUND_UPPER",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].PREDICT_ONFUND_UPPER",
       "path": "ipo_calendar[].PREDICT_ONFUND_UPPER",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "ipo_predicted_top_subscription_market_value_yuan",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。",
+      "unit": "元",
+      "section": "source contract: 东方财富数据中心官方新股申购页及其第一方 xglist.js · data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER#xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。 @ 2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+      "sections": [
+        "source contract: 东方财富数据中心官方新股申购页及其第一方 xglist.js · data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER#xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。 @ 2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+        "东财 IPO PREDICT_ONFUND_UPPER 来源内实证定案；第 194 轮"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "runtime_path_unregistered"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261214-eventdc-ipo-predict-onfund-upper-contract",
+          "20261214-eventdc-ipo-predict-onfund-upper-yuan"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261214-eventdc-ipo-predict-onfund-upper-contract"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "adjudications/20261214_eventdc_ipo_predict_onfund_evidence_round194.md",
+        "evidence_sha256": "6c6178696660e4b9adaed8fe07d4ffada764d8ce967a88e15895faf0672b8afd",
+        "sample": {
+          "scope": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 100行响应；47条非空记录逐行校验 PREDICT_ONFUND_UPPER 与 PREDICT_ONAPPLY_UPPER 的金额关系，覆盖沪深主板、科创板和创业板；沪深交易所规则用于核对每股所需市值",
+          "comparison_count": 47,
+          "matched_count": 47,
+          "counterexample_count": 0,
+          "official_report_count": 2,
+          "excluded_count": 53,
+          "stock_count": 47
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富数据中心官方新股申购页及其第一方 xglist.js · data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER#xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。 @ 2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+          "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+          "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+          "unit": "预测金额（原始单位待实证核对）",
+          "status_raw": "人工核验上游契约 2026-12-14：20261214-eventdc-ipo-predict-onfund-upper-contract",
+          "status": "verified",
+          "adjudication_id": "20261214-eventdc-ipo-predict-onfund-upper-contract",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富数据中心官方新股申购页及其第一方 xglist.js",
+            "revision": "2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+            "path": "data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER",
+            "locator": "xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。",
+            "url": "https://data.eastmoney.com/xg/xg/default.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+              "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+              "unit": "预测金额（原始单位待实证核对）"
+            }
+          }
+        },
+        {
+          "section": "东财 IPO PREDICT_ONFUND_UPPER 来源内实证定案；第 194 轮",
+          "canonical": "ipo_predicted_top_subscription_market_value_yuan",
+          "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-14",
+          "status": "verified",
+          "adjudication_id": "20261214-eventdc-ipo-predict-onfund-upper-yuan",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "adjudications/20261214_eventdc_ipo_predict_onfund_evidence_round194.md",
+          "evidence_sha256": "6c6178696660e4b9adaed8fe07d4ffada764d8ce967a88e15895faf0672b8afd",
+          "metadata_change": {
+            "before": {
+              "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+              "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+              "unit": "预测金额（原始单位待实证核对）"
+            },
+            "after": {
+              "canonical": "ipo_predicted_top_subscription_market_value_yuan",
+              "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 100行响应；47条非空记录逐行校验 PREDICT_ONFUND_UPPER 与 PREDICT_ONAPPLY_UPPER 的金额关系，覆盖沪深主板、科创板和创业板；沪深交易所规则用于核对每股所需市值",
+            "comparison_count": 47,
+            "matched_count": 47,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 53,
+            "stock_count": 47
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -366841,7 +366928,84 @@
           "path": "ipo_calendar[].PREDICT_ONFUND_UPPER"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261214-eventdc-ipo-predict-onfund-upper-contract",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-14",
+          "decision_file": "adjudications/20261214_eventdc_ipo_predict_onfund_registration_round194.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+              "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+              "unit": "预测金额（原始单位待实证核对）"
+            }
+          },
+          "rationale": "东方财富新股申购页第一方 xglist.js 请求 RPTA_APP_IPOAPPLY 的列包含 PREDICT_ONFUND_UPPER；TOP_APPLY_MARKETCAP 的前端格式化逻辑在尚未上市且实际值为空/0时回退使用该键，并标记为预测值。这确认该精确原始路径是顶格申购需配市值的预测字段，但前端没有按页眉‘万元’对回退值缩放，故本步骤不据显示格式定原始单位；金额单位由所附逐行实证裁决限定。",
+          "source_contract": {
+            "authority": "东方财富数据中心官方新股申购页及其第一方 xglist.js",
+            "revision": "2026-12-14 核查；xglist.js SHA-256 001cbfe510009984c8b28151d34c2034f0880335ae154a814c12d70a41a69d78；接口未提供版本化字段 schema",
+            "path": "data.eastmoney.com 新股申购页 -> xglist.js RPTA_APP_IPOAPPLY/columns=ALL -> stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> response.data[*].PREDICT_ONFUND_UPPER -> raw_event_dc.ipo_calendar[].PREDICT_ONFUND_UPPER",
+            "locator": "xglist.js 将 PREDICT_ONFUND_UPPER 列入 RPTA_APP_IPOAPPLY 请求，并在 TOP_APPLY_MARKETCAP 为空/0且尚未上市时将其作为标记为预测的回退值；页眉为‘顶格申购需配市值（万元）’。",
+            "url": "https://data.eastmoney.com/xg/xg/default.html"
+          }
+        },
+        {
+          "id": "20261214-eventdc-ipo-predict-onfund-upper-yuan",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex",
+          "reviewed_on": "2026-12-14",
+          "decision_file": "adjudications/20261214_eventdc_ipo_predict_onfund_round194.json",
+          "evidence_file": "adjudications/20261214_eventdc_ipo_predict_onfund_evidence_round194.md",
+          "evidence_sha256": "6c6178696660e4b9adaed8fe07d4ffada764d8ce967a88e15895faf0672b8afd",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_source_contract",
+          "previous_metadata": {
+            "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+            "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+            "unit": "预测金额（原始单位待实证核对）"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+              "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+              "unit": "预测金额（原始单位待实证核对）"
+            },
+            "after": {
+              "canonical": "ipo_predicted_top_subscription_market_value_yuan",
+              "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "保存的100行官方 RPTA_APP_IPOAPPLY 响应中该字段有47条正数、53条为空；47条非空记录逐行严格满足 PREDICT_ONFUND_UPPER = PREDICT_ONAPPLY_UPPER × 10。样本覆盖上交所科创板/主板与深交所创业板/主板。上交所现行2025年实施细则和深交所主板规则均规定每5000元市值对应500股申购单位，与每股10元所需市值一致。688815 的75,000元可折为7.5万元，与响应实际上限7,500股及实际市值7.5万元一致；301639 的预测为115,000元/11.5万元，而响应实际为6,500股/6.5万元，证明该路径是预测值而非实际值。官方页面的回退渲染没有将原值从元换算成万元，因此不以页面显示数字作为单位证据。本裁决只确认东财此完整路径，不创建跨来源映射。",
+          "sample": {
+            "scope": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 100行响应；47条非空记录逐行校验 PREDICT_ONFUND_UPPER 与 PREDICT_ONAPPLY_UPPER 的金额关系，覆盖沪深主板、科创板和创业板；沪深交易所规则用于核对每股所需市值",
+            "comparison_count": 47,
+            "matched_count": 47,
+            "counterexample_count": 0,
+            "official_report_count": 2,
+            "excluded_count": 53,
+            "stock_count": 47
+          }
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",

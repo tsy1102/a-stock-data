@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-14",
+  "evidence_file": "docs/field_verification/adjudications/20261214_eventdc_ipo_predict_onfund_evidence_round194.md",
+  "evidence_sha256": "6c6178696660e4b9adaed8fe07d4ffada764d8ce967a88e15895faf0672b8afd",
+  "decisions": [
+    {
+      "id": "20261214-eventdc-ipo-predict-onfund-upper-yuan",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].PREDICT_ONFUND_UPPER"
+      },
+      "previous_status": "verified",
+      "previous_status_resolution": "verified_by_source_contract",
+      "previous": {
+        "canonical": "eastmoney_ipo_predicted_top_subscription_market_value",
+        "meaning": "东方财富新股申购页“顶格申购需配市值”的预测回退值；仅在记录尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时作为前端预测显示。预测值可能不同于后续实际公布值。原始单位由逐样本实证另行确认。",
+        "unit": "预测金额（原始单位待实证核对）"
+      },
+      "canonical": "ipo_predicted_top_subscription_market_value_yuan",
+      "meaning": "东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。",
+      "unit": "元",
+      "section": "东财 IPO PREDICT_ONFUND_UPPER 来源内实证定案；第 194 轮",
+      "rationale": "保存的100行官方 RPTA_APP_IPOAPPLY 响应中该字段有47条正数、53条为空；47条非空记录逐行严格满足 PREDICT_ONFUND_UPPER = PREDICT_ONAPPLY_UPPER × 10。样本覆盖上交所科创板/主板与深交所创业板/主板。上交所现行2025年实施细则和深交所主板规则均规定每5000元市值对应500股申购单位，与每股10元所需市值一致。688815 的75,000元可折为7.5万元，与响应实际上限7,500股及实际市值7.5万元一致；301639 的预测为115,000元/11.5万元，而响应实际为6,500股/6.5万元，证明该路径是预测值而非实际值。官方页面的回退渲染没有将原值从元换算成万元，因此不以页面显示数字作为单位证据。本裁决只确认东财此完整路径，不创建跨来源映射。",
+      "sample": {
+        "scope": "第191轮保存的东方财富 RPTA_APP_IPOAPPLY 100行响应；47条非空记录逐行校验 PREDICT_ONFUND_UPPER 与 PREDICT_ONAPPLY_UPPER 的金额关系，覆盖沪深主板、科创板和创业板；沪深交易所规则用于核对每股所需市值",
+        "comparison_count": 47,
+        "matched_count": 47,
+        "counterexample_count": 0,
+        "official_report_count": 2,
+        "excluded_count": 53,
+        "stock_count": 47
+      }
+    }
+  ]
+}

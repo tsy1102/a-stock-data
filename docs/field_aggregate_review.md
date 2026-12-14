@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 912 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 100 个 code；疑似合并文本 913 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3132,6 +3132,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ISSUE_PRICE1` | ipo_issue_price_prediction_candidate_1_yuan | 东方财富 IPO 发行价预测的候选价格 1；第一方详情页脚本将 PREDICT_ISSUE_PRICE1 读作价格1并纳入预测价格候选逻辑，不是实际发行价 ISSUE_PRICE。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ISSUE_PRICE2` | eastmoney_ipo_predicted_issue_price_candidate_3 | 东方财富新股页预测发行价情景3输入字段；第一方 getPriceAndPe() 将它作为价格3，页面提示该情景按22.99倍发行市盈率估算。它不是最终发行价。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ONAPPLY_UPPER` | eastmoney_ipo_predicted_online_application_upper_shares | 未上市 IPO 的网上申购上限预测股数；官方页面仅在 ONLINE_APPLY_UPPER 缺值或为0时用它回退显示。它是预测值，可能不同于后来公布的申购上限。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_ONFUND_UPPER` | ipo_predicted_top_subscription_market_value_yuan | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中网上顶格申购所需配售市值的预测金额，原始单位为人民币元。第一方页面只在尚未上市且实际 TOP_APPLY_MARKETCAP 为空或为0时将其作为预测回退，预测可能不同于后续实际公布的申购上限和市值；折算成万元时除以10000。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_PE` | eastmoney_ipo_predicted_issue_pe_candidate_1 | 东方财富新股页预测发行市盈率情景1输入字段；第一方 getPriceAndPe() 将它作为市盈率1。估值细节未公开。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_PE_THREE` | eastmoney_ipo_predicted_issue_pe_candidate_3 | 东方财富新股页预测发行市盈率情景3输入字段；第一方 getPriceAndPe() 将它作为市盈率3。当前近期样本20/20非空值为22.99，页面将其用于22.99倍情景。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PREDICT_RAISE_FUNDS` | ipo_planned_fundraising_target_yi_cny | 东方财富 IPO 发行记录中的募资计划预测目标，单位为亿元。七个不同 IPO 事件的值与发行人招股文件所列拟投入募集资金或募资需求总额按万元换算为亿元后精确相等。它不等同于发行价乘发行股数得出的发行募集总额，不等同于扣除发行费用后的实际净额，也不保证代表发行完成后最新调整的募投预算。计划可在发行过程中调整；不以采集自然日或目录目标数据日推断方案版本时间。 | `verified` |

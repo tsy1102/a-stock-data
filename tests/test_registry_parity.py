@@ -2032,14 +2032,54 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         if row["source"] in {"东财-event_dc(IPO发行记录)", "东财-event_dc(可转债列表)"}
         and row["status_resolution"] == "runtime_path_unregistered"
     }
-    # Rounds 181-185 registered five IPO paths; rounds 186 and 189-193 registered nine more.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 28
+    # Rounds 181-185 registered five IPO paths; rounds 186 and 189-194 registered ten more.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 27
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Fourteen IPO paths were added to the registered set in rounds 181-193.
-    assert len(captured) - len(unregistered_paths) == 164
+    # Fifteen IPO paths were added to the registered set in rounds 181-194.
+    assert len(captured) - len(unregistered_paths) == 165
+    predicted_top_market_value = next(
+        row
+        for row in captured
+        if row["source"] == "东财-event_dc(IPO发行记录)"
+        and row["code"] == "ipo_calendar[].PREDICT_ONFUND_UPPER"
+    )
+    assert predicted_top_market_value["status"] == "verified"
+    assert predicted_top_market_value["status_resolution"] == "verified_by_empirical_addendum"
+    assert (
+        predicted_top_market_value["canonical"]
+        == "ipo_predicted_top_subscription_market_value_yuan"
+    )
+    assert predicted_top_market_value["unit"] == "元"
+    assert predicted_top_market_value["status_evidence"]["adjudication_ids"] == [
+        "20261214-eventdc-ipo-predict-onfund-upper-contract",
+        "20261214-eventdc-ipo-predict-onfund-upper-yuan",
+    ]
+    assert predicted_top_market_value["capture_evidence"] == [
+        {
+            "file": "docs/field_verification/20261208/raw_event_dc.json",
+            "path": "ipo_calendar[].PREDICT_ONFUND_UPPER",
+        }
+    ]
+    audit_path = (
+        Path(registry_parity.REPO_ROOT)
+        / "docs"
+        / "field_verification"
+        / "research"
+        / "20261214_eventdc_ipo_predict_onfund_upper_audit_round194.csv"
+    )
+    with audit_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        predict_onfund_rows = list(csv.DictReader(handle))
+    assert len(predict_onfund_rows) == 47
+    assert len({row["security_code"] for row in predict_onfund_rows}) == 47
+    assert all(
+        int(row["predicted_top_market_value_raw_yuan"])
+        == int(row["predicted_online_apply_upper_shares"]) * 10
+        for row in predict_onfund_rows
+    )
+    assert sum(row["forecast_matches_current_actual"] == "True" for row in predict_onfund_rows) == 1
     kph_hlr_limit_time = next(
         row
         for row in captured
@@ -2209,6 +2249,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert top_color["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].PREDICT_ONFUND_UPPER"),
         ("市场源(market_sources)", "Day"),
         ("市场源(market_sources)", "DTJS"),
         ("市场源(market_sources)", "SZJS"),

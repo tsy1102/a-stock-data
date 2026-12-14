@@ -2842,7 +2842,7 @@
         },
         {
           "path": "docs/field_verification/research/20261215_unknown_field_rotation_round203.md",
-          "sha256": "e7cc4c267858c579bba0b9b07c69a003b30bdac7ea4beafdf9b3ea85badf89b7"
+          "sha256": "b89c572f75a78d910af5a80bd981074e1372863bc53b0d7eb577c3bb178336d6"
         }
       ],
       "reopen_when": [
@@ -2965,17 +2965,29 @@
     {
       "field_id": "开盘红::industry_id",
       "status": "deferred",
-      "reviewed_on": "2026-12-11",
-      "rationale": "旧释义只有 KPH 与 KPL 分类代码的 417/420 数值吻合；差异足以拒绝等价关系，但不能确认 KPH 字段自身语义。",
+      "reviewed_on": "2026-12-15",
+      "rationale": "第203轮有11个合格来源日、1,003组KPH同股同日样本，industry_id与plate_code为994组同值、9组不一致；第204轮KPH客户端zs_type=4目录返回104个881…编码，第203轮反例涉及的7个801…/803…编码均未出现。目录响应未回显来源日期，且没有官方键级映射；不能据此确认industry_id对应的分类名称或层级，保持unverified。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/adjudications/20261211_kph_route_evidence_correction.md",
           "sha256": "17b0fbe7eb91b1ddf0af733cd2a7924767fb63972f62700a1d98dbc42f819186"
+        },
+        {
+          "path": "docs/field_verification/research/20261215_unknown_field_rotation_round203.md",
+          "sha256": "b89c572f75a78d910af5a80bd981074e1372863bc53b0d7eb577c3bb178336d6"
+        },
+        {
+          "path": "docs/field_verification/research/20261215_unknown_field_rotation_round204.md",
+          "sha256": "4e923bb97a983818740e8230b6deddff026496ea36677199ad26f2f6a4427378"
+        },
+        {
+          "path": "docs/field_verification/research/20261215_kph_sector_directory_zs_type4_round204.csv",
+          "sha256": "e301ac2e2c71d932e0be41482c0388470247e1ed20aa838ae1376c4499b68de9"
         }
       ],
       "reopen_when": [
-        "KPH 官方资料精确解释 HisDaBanList 的 industry_id 路径、分类体系和层级。",
-        "取得可区分分类体系候选的 KPH 来源内、日期合格样本及官方标签对照。"
+        "开盘红官方资料或官网页面把 HisDaBanList.industry_id 的实际值直接映射到可见分类名称或用途。",
+        "取得同KPH、来源日期合格的样本或目录，能区分industry_id与plate_code的分类，并可在同股记录中复核该对应关系。"
       ]
     },
     {

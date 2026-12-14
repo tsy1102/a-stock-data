@@ -499,6 +499,11 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     }
     field_ids.extend(round196_deferred)
     expected_deferred |= round196_deferred
+    round198_deferred = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
+    }
+    reopened -= round198_deferred
+    expected_deferred |= round198_deferred
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
@@ -508,11 +513,16 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     expected_active -= {
         "东财-event_dc(IPO发行记录)::ipo_calendar[].CURRENT_ONEWORD_NUM",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].PE_TTM",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
     }
     assert set(active) == expected_active
     assert {row["field_id"] for row in deferred} == expected_deferred
     historical_deferred = (
-        expected_deferred - round193_deferred - round195_deferred - round196_deferred
+        expected_deferred
+        - round193_deferred
+        - round195_deferred
+        - round196_deferred
+        - round198_deferred
     )
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-13" for field_id in historical_deferred)
     assert all(
@@ -542,6 +552,15 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round195_deferred)
     assert all(loaded[field_id]["status"] == "deferred" for field_id in round196_deferred)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round196_deferred)
+    assert all(loaded[field_id]["status"] == "deferred" for field_id in round198_deferred)
+    assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round198_deferred)
+    calendar_data_review = loaded[next(iter(round198_deferred))]
+    assert "920097" in calendar_data_review["rationale"]
+    assert any(
+        reference["path"]
+        == "docs/field_verification/research/20261214_unknown_field_rotation_round198.md"
+        for reference in calendar_data_review["evidence_refs"]
+    )
     assert all(
         any(
             reference["path"]
@@ -577,5 +596,5 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
             == reopen_audit_path.relative_to(target_reviews.VERIFY_DIR.parents[1]).as_posix()
             for reference in loaded[field_id]["evidence_refs"]
         )
-        for field_id in round192_reopened
+        for field_id in round192_reopened - round198_deferred
     )

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [17.9.69] - 2026-12-14
+
+### 字段轮转第 198 轮：暂缓东财 IPO `IS_CALENDAR_DATA`
+- 对保存的100行 `RPTA_APP_IPOAPPLY` 响应逐行审计：47条非空值中45条为0、2条为1；53条为空。两个1值对应的记录没有上市日期，但北交所样本也有无上市日期且目标字段为空，不能把该字段直接释为上市状态。
+- 核查东财第一方新股页面及其脚本：页面脚本使用同一reportName，但未请求或引用 `IS_CALENDAR_DATA`，故没有将样本关联升级为字段定义。目标仍未知并暂缓，明确后续重开证据条件。
+- 日常未知字段数保持334，完整注册表未知字段数保持454；不改注册表/主字典，不运行项目采集或补采。详见[第198轮研究记录](docs/field_verification/research/20261214_unknown_field_rotation_round198.md)。
+- 验收通过：语法337文件、mypy306文件、Black318文件（0项需格式化），AxData 摘要、数据访问、字典同步、canonical contract、registry 双重 parity 全通过；离线测试1990 passed、1 skipped、52 deselected、12 subtests（853.37秒）。仓库没有独立 Python 包构建目标。
+
 ## [17.9.68] - 2026-12-14
 
 ### 字段轮转第 197 轮：定案东财 IPO 网下申购倍数阶段字段

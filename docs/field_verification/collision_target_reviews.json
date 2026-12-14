@@ -7069,30 +7069,26 @@
     },
     {
       "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
-      "status": "active",
+      "status": "deferred",
       "reviewed_on": "2026-12-14",
-      "rationale": "第184轮暂缓路径在保存的同一东财 RPTA_APP_IPOAPPLY 响应中出现此前未见的新值/类别（47 个非空、2 个不同值；完整原值和与旧样本差异见第192轮重开审计表）。满足该字段原设重开条件，现重新进入活动破解队列；数值变化本身不作为语义定案或跨字段/跨来源映射证据。",
+      "rationale": "第198轮逐行复核保存的100条 RPTA_APP_IPOAPPLY 响应：47条非空值中45条为0、2条为1；两个1值记录都没有 LISTING_DATE，而45条0值记录均有 LISTING_DATE。但53条 TYPE=002 北交所记录全为空，其中920097也没有 LISTING_DATE；正值只出现在 TYPE=001，不能据此定义为通用上市状态或日历标记。东财第一方新股申购页脚本虽请求同一reportName，却未请求/引用 IS_CALENDAR_DATA，也没有精确中文字段映射。保持 unverified 并暂缓，等待第一方精确字段/适用范围说明，或能与第一方规则对照且区分替代解释的新增来源内证据。",
       "evidence_refs": [
         {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_low_information_round184.csv",
-          "sha256": "0a9c2d5c2b61677abcc416b6cbb4041166c323798a29e37ef2ff901deb9d911e"
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round198.md",
+          "sha256": "2912119fa244c22c3afa67519bbc60989f4deb433c178dd36b4b941b157d758a"
         },
         {
-          "path": "docs/field_verification/research/20261213_eventdc_ipo_raw_manifest_round184.csv",
-          "sha256": "5bee095debe44d09d7e971e4fd328a5a8a5355a626d7af54784a87d908ecd5ae"
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_is_calendar_data_audit_round198.csv",
+          "sha256": "08d268f24b73adf5b0857f4c656589eba2fefbb74b9e794feeca9f4e4d0749ee"
         },
         {
           "path": "docs/field_verification/research/20261214_eventdc_ipo_market_types_response_round191.json",
           "sha256": "6b2cc1f946a6bb8c7e108c17581b46069333ccaa8f7460cdb8adc6a2d9248e32"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_deferred_reopen_audit_round192.csv",
-          "sha256": "a5ab3957878fad9315a3625f3db5b952b9b368fc413347c7ccd060045fc52d68"
         }
       ],
       "reopen_when": [
-        "后续保留期内同一东财 event_dc 的 IPO 原始响应，在该精确路径出现非零值。",
-        "新值须在原始响应中确认，且核验采集阶段及来源实际日期资格；满足后将本目标显式设为 active，以新增合格样本重跑完整字段分布审计并更新证据文件哈希，使旧暂缓记录自动失效后继续破解；不从本轮恒值推断字段语义。"
+        "东方财富第一方接口说明、页面脚本或数据字典精确定义 IS_CALENDAR_DATA，并说明适用的 TYPE/市场范围及0、1、空值的含义。",
+        "新增同源 IPO 响应覆盖申购、缴款、上市等不同阶段和沪深/北交所记录，并能与第一方规则对照，区分日历归属、上市状态等仍可行解释；满足后显式重开并重跑完整路径审计。"
       ]
     },
     {

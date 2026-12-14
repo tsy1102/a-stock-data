@@ -552,6 +552,12 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     reopened -= round199_deferred
     expected_deferred -= resolved_ipo_reviews
     expected_deferred |= round199_deferred
+    round201_deferred = {
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].ORG_CODE",
+        "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_INNER_CODE",
+    }
+    reopened -= round201_deferred
+    expected_deferred |= round201_deferred
     field_ids = [field_id for field_id in field_ids if field_id not in resolved_ipo_reviews]
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
@@ -565,6 +571,7 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         "东财-event_dc(IPO发行记录)::ipo_calendar[].PE_TTM",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].IS_CALENDAR_DATA",
         *resolved_ipo_reviews,
+        *round201_deferred,
     }
     assert set(active) == expected_active
     assert {row["field_id"] for row in deferred} == expected_deferred
@@ -575,6 +582,7 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         - round196_deferred
         - round198_deferred
         - round199_deferred
+        - round201_deferred
     )
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-13" for field_id in historical_deferred)
     assert all(
@@ -606,6 +614,16 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round196_deferred)
     assert all(loaded[field_id]["status"] == "deferred" for field_id in round198_deferred)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round198_deferred)
+    assert all(loaded[field_id]["status"] == "deferred" for field_id in round201_deferred)
+    assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round201_deferred)
+    assert all(
+        any(
+            reference["path"]
+            == "docs/field_verification/research/20261214_unknown_field_rotation_round201.md"
+            for reference in loaded[field_id]["evidence_refs"]
+        )
+        for field_id in round201_deferred
+    )
     calendar_data_review = loaded[next(iter(round198_deferred))]
     assert "920097" in calendar_data_review["rationale"]
     assert any(

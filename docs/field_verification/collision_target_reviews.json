@@ -7254,6 +7254,202 @@
         "东方财富第一方数据字典、接口说明或页面脚本精确定义 STAR_SIGN，并说明代码2、3及适用范围。",
         "获得能增加语义区分力的同源新值/类别，并有第一方标签或业务规则能排除市场分类候选；仅增加值2/3的同分布样本不重开。"
       ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].ORG_CODE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "第201轮审计2026-12-08目标数据日目录中的20条 IPO 原始记录，ORG_CODE 20/20 非空且20个值唯一。run_date/capture_date 为2026-12-09，event_dc于00:54闭市阶段完成；响应未提供该标识字段的独立as_of_date。东方财富 IPO 详情页和第一方 xglist.js 未将此精确路径绑定到显示字段或说明其命名空间。唯一值及与股票记录并列只证明它是一个代码候选，尚不能确认其标识对象及与SECURITY_INNER_CODE的区别。保持unverified/deferred；无采集缺口，不补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round201.md",
+          "sha256": "6be6eef318a1f4f05a17d1c16f58cf8a11eed9096bb674653990b132fdae55c7"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261214_eventdc_identity_fields_round201.md",
+          "sha256": "b270cc2c8a9ce93a826fe8a24c6bc3234e2fbf1888d5409bb58002ec0451e429"
+        },
+        {
+          "path": "docs/field_verification/20261208/raw_event_dc.json",
+          "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614"
+        },
+        {
+          "path": "docs/field_verification/20261208/meta.json",
+          "sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_identity_audit_round201.csv",
+          "sha256": "5dedf5f52a04d19c5853f511162be58ae10178c99503c617ab0eea3740a3a36e"
+        }
+      ],
+      "reopen_when": [
+        "东方财富第一方 schema、接口代码或字段字典直接定义 RPTA_APP_IPOAPPLY.ORG_CODE 的对象与用途，并精确绑定到 ipo_calendar[].ORG_CODE。",
+        "有官方查询能把样本 ORG_CODE 与同一发行证券及发行人资料稳定对应，并由第一方资料确认代码命名空间；不能只凭第三方注释或数值唯一性重开。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_INNER_CODE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "第201轮审计2026-12-08目标数据日目录中的20条 IPO 原始记录，SECURITY_INNER_CODE 20/20 非空且20个值唯一。run_date/capture_date 为2026-12-09，event_dc于00:54闭市阶段完成；响应未提供该标识字段的独立as_of_date。东方财富 IPO 详情页和第一方 xglist.js 未将此精确路径绑定到显示字段或解释其代码命名空间。唯一值不能区分证券内部标识、机构标识或其他内部键，也不能说明其与ORG_CODE的关系。保持unverified/deferred；无采集缺口，不补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round201.md",
+          "sha256": "6be6eef318a1f4f05a17d1c16f58cf8a11eed9096bb674653990b132fdae55c7"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261214_eventdc_identity_fields_round201.md",
+          "sha256": "b270cc2c8a9ce93a826fe8a24c6bc3234e2fbf1888d5409bb58002ec0451e429"
+        },
+        {
+          "path": "docs/field_verification/20261208/raw_event_dc.json",
+          "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614"
+        },
+        {
+          "path": "docs/field_verification/20261208/meta.json",
+          "sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
+        },
+        {
+          "path": "docs/field_verification/research/20261214_eventdc_ipo_identity_audit_round201.csv",
+          "sha256": "5dedf5f52a04d19c5853f511162be58ae10178c99503c617ab0eea3740a3a36e"
+        }
+      ],
+      "reopen_when": [
+        "东方财富第一方 schema、接口代码或字段字典直接定义 RPTA_APP_IPOAPPLY.SECURITY_INNER_CODE 并精确绑定到该运行路径。",
+        "第一方资料明确其代码命名空间，且官方样本能区分该字段与证券代码及ORG_CODE；不能只凭同名字段或代码形态重开。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(可转债列表)::convertible_bonds[].BOND_COMBINE_CODE",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "第179轮已对2026-12-08同一RPT_BOND_CB_LIST保留响应的500条可转债记录逐字段审计：BOND_COMBINE_CODE 500/500非空、500个值唯一。东方财富第一方可转债列表/详情页和xglist.js未给该路径的显示标签、业务用途或编码规则。高唯一性和字符串结构不构成字段释义；第三方字段注释未作为官方契约。保持unverified/deferred，不推断代码组成、不补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round201.md",
+          "sha256": "6be6eef318a1f4f05a17d1c16f58cf8a11eed9096bb674653990b132fdae55c7"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261214_eventdc_identity_fields_round201.md",
+          "sha256": "b270cc2c8a9ce93a826fe8a24c6bc3234e2fbf1888d5409bb58002ec0451e429"
+        },
+        {
+          "path": "docs/field_verification/20261208/raw_event_dc.json",
+          "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614"
+        },
+        {
+          "path": "docs/field_verification/20261208/meta.json",
+          "sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round179.md",
+          "sha256": "7a3111be9f12d41eea0ec07dfe108d9b96451ebbd17cf11693f87915152585dc"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_convertible_detail_field_coverage_round179.csv",
+          "sha256": "287499efe745e8cecc8a6f97b310df1b46f3fff30f100e86663735a25ae640bf"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_convertible_detail_sample_rows_round179.csv",
+          "sha256": "40dd3d02b75657458c6c82aa2335c519c633a272ce0be6dee721c2b3d026b590"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261213_eventdc_convertible_detail_contracts_round179.md",
+          "sha256": "72da53712eb2e7a9a95544ea0fa798dc087eb3f495cc50a5fcc57600ab589e77"
+        }
+      ],
+      "reopen_when": [
+        "东方财富第一方 schema、接口代码或页面脚本明确说明 RPT_BOND_CB_LIST.BOND_COMBINE_CODE 的用途/组成规则，并精确对应 convertible_bonds[].BOND_COMBINE_CODE。",
+        "官方样本或官方查询能复核该代码与债券/发行人实体的关系，并区分其与证券代码、申购代码及配售代码。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(可转债列表)::convertible_bonds[].MARKET",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "第179轮逐行审计同一RPT_BOND_CB_LIST保留响应500条记录：MARKET键500/500存在但值全部为空；同记录TRADE_MARKET有值。空值是原始响应内容，不是路径缺失或采集失败；两个不同字段不能互相继承语义。东方财富第一方页面/脚本未定义MARKET路径。保持unverified/deferred，不从TRADE_MARKET推断，也不补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round201.md",
+          "sha256": "6be6eef318a1f4f05a17d1c16f58cf8a11eed9096bb674653990b132fdae55c7"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261214_eventdc_identity_fields_round201.md",
+          "sha256": "b270cc2c8a9ce93a826fe8a24c6bc3234e2fbf1888d5409bb58002ec0451e429"
+        },
+        {
+          "path": "docs/field_verification/20261208/raw_event_dc.json",
+          "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614"
+        },
+        {
+          "path": "docs/field_verification/20261208/meta.json",
+          "sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round179.md",
+          "sha256": "7a3111be9f12d41eea0ec07dfe108d9b96451ebbd17cf11693f87915152585dc"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_convertible_detail_field_coverage_round179.csv",
+          "sha256": "287499efe745e8cecc8a6f97b310df1b46f3fff30f100e86663735a25ae640bf"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_convertible_detail_sample_rows_round179.csv",
+          "sha256": "40dd3d02b75657458c6c82aa2335c519c633a272ce0be6dee721c2b3d026b590"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261213_eventdc_convertible_detail_contracts_round179.md",
+          "sha256": "72da53712eb2e7a9a95544ea0fa798dc087eb3f495cc50a5fcc57600ab589e77"
+        }
+      ],
+      "reopen_when": [
+        "合格的同接口响应在 convertible_bonds[].MARKET 出现非空值，且东方财富第一方资料定义其市场编码的对象、取值范围及适用条件。",
+        "第一方 schema/页面脚本直接映射 RPT_BOND_CB_LIST.MARKET；不得仅以同记录TRADE_MARKET有值或第三方字段表为重开依据。"
+      ]
+    },
+    {
+      "field_id": "东财-event_dc(可转债列表)::convertible_bonds[].CONVERT_STOCK_PRICEHQ",
+      "status": "deferred",
+      "reviewed_on": "2026-12-14",
+      "rationale": "第179轮逐行审计同一RPT_BOND_CB_LIST保留响应500条记录：CONVERT_STOCK_PRICEHQ键500/500存在但值全部为空。东方财富可转债详情页显示“正股价(元)”，但项目适配器和官网行情列使用的是不同键CONVERT_STOCK_PRICE；现有证据不能把显示标签迁移到PRICEHQ。空值不是采集路径缺失，保持unverified/deferred，不按名称猜测价格口径、不补采。",
+      "evidence_refs": [
+        {
+          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round201.md",
+          "sha256": "6be6eef318a1f4f05a17d1c16f58cf8a11eed9096bb674653990b132fdae55c7"
+        },
+        {
+          "path": "docs/field_verification/adjudications/public_web/20261214_eventdc_identity_fields_round201.md",
+          "sha256": "b270cc2c8a9ce93a826fe8a24c6bc3234e2fbf1888d5409bb58002ec0451e429"
+        },
+        {
+          "path": "docs/field_verification/20261208/raw_event_dc.json",
+          "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614"
+        },
+        {
+          "path": "docs/field_verification/20261208/meta.json",
+          "sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_unknown_field_rotation_round179.md",
+          "sha256": "7a3111be9f12d41eea0ec07dfe108d9b96451ebbd17cf11693f87915152585dc"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_convertible_detail_field_coverage_round179.csv",
+          "sha256": "287499efe745e8cecc8a6f97b310df1b46f3fff30f100e86663735a25ae640bf"
+        },
+        {
+          "path": "docs/field_verification/research/20261213_eventdc_convertible_detail_sample_rows_round179.csv",
+          "sha256": "40dd3d02b75657458c6c82aa2335c519c633a272ce0be6dee721c2b3d026b590"
+        },
+        {
+          "path": "docs/field_verification/adjudications/20261213_eventdc_convertible_detail_contracts_round179.md",
+          "sha256": "72da53712eb2e7a9a95544ea0fa798dc087eb3f495cc50a5fcc57600ab589e77"
+        }
+      ],
+      "reopen_when": [
+        "合格的同接口响应在 convertible_bonds[].CONVERT_STOCK_PRICEHQ 出现非空值，且第一方资料将精确键绑定到具体价格定义、单位和行情日期。",
+        "东方财富第一方 schema/页面脚本直接区分 CONVERT_STOCK_PRICEHQ 与 CONVERT_STOCK_PRICE 的用途；不能以相似名称或正股价页面标签重开。"
+      ]
     }
   ]
 }

@@ -6683,11 +6683,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-15",
-      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::int 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第207轮已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第208轮逐项核对本字段来源及聚合记录未变化，仅刷新整文件哈希。",
+      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::int 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第207轮已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第208轮逐项核对本字段来源及聚合记录未变化，仅刷新整文件哈希。 第209轮逐项核对本字段来源及聚合记录未变化，仅刷新整文件哈希。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "460da4b0b04b36d4e68ca4fd400efafd303acfc1bc18f50e94d37c78f4f19fac"
+          "sha256": "f8a7a9a36f64ef800376a33c0de842ea2fc0166acbaf7b4d4a5751930a0da582"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6707,11 +6707,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-15",
-      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::list 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第207轮已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第208轮逐项核对本字段来源及聚合记录未变化，仅刷新整文件哈希。",
+      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::list 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第207轮已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第208轮逐项核对本字段来源及聚合记录未变化，仅刷新整文件哈希。 第209轮逐项核对本字段来源及聚合记录未变化，仅刷新整文件哈希。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "460da4b0b04b36d4e68ca4fd400efafd303acfc1bc18f50e94d37c78f4f19fac"
+          "sha256": "f8a7a9a36f64ef800376a33c0de842ea2fc0166acbaf7b4d4a5751930a0da582"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -7169,38 +7169,6 @@
       "reopen_when": [
         "东方财富第一方 schema、接口代码或字段字典直接定义 RPTA_APP_IPOAPPLY.ORG_CODE 的对象与用途，并精确绑定到 ipo_calendar[].ORG_CODE。",
         "有官方查询能把样本 ORG_CODE 与同一发行证券及发行人资料稳定对应，并由第一方资料确认代码命名空间；不能只凭第三方注释或数值唯一性重开。"
-      ]
-    },
-    {
-      "field_id": "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_INNER_CODE",
-      "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "第201轮审计2026-12-08目标数据日目录中的20条 IPO 原始记录，SECURITY_INNER_CODE 20/20 非空且20个值唯一。run_date/capture_date 为2026-12-09，event_dc于00:54闭市阶段完成；响应未提供该标识字段的独立as_of_date。东方财富 IPO 详情页和第一方 xglist.js 未将此精确路径绑定到显示字段或解释其代码命名空间。唯一值不能区分证券内部标识、机构标识或其他内部键，也不能说明其与ORG_CODE的关系。保持unverified/deferred；无采集缺口，不补采。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round201.md",
-          "sha256": "6be6eef318a1f4f05a17d1c16f58cf8a11eed9096bb674653990b132fdae55c7"
-        },
-        {
-          "path": "docs/field_verification/adjudications/public_web/20261214_eventdc_identity_fields_round201.md",
-          "sha256": "b270cc2c8a9ce93a826fe8a24c6bc3234e2fbf1888d5409bb58002ec0451e429"
-        },
-        {
-          "path": "docs/field_verification/20261208/raw_event_dc.json",
-          "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614"
-        },
-        {
-          "path": "docs/field_verification/20261208/meta.json",
-          "sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
-        },
-        {
-          "path": "docs/field_verification/research/20261214_eventdc_ipo_identity_audit_round201.csv",
-          "sha256": "5dedf5f52a04d19c5853f511162be58ae10178c99503c617ab0eea3740a3a36e"
-        }
-      ],
-      "reopen_when": [
-        "东方财富第一方 schema、接口代码或字段字典直接定义 RPTA_APP_IPOAPPLY.SECURITY_INNER_CODE 并精确绑定到该运行路径。",
-        "第一方资料明确其代码命名空间，且官方样本能区分该字段与证券代码及ORG_CODE；不能只凭同名字段或代码形态重开。"
       ]
     },
     {

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-15",
+  "evidence_file": "docs/field_verification/research/20261215_unknown_field_rotation_round209.md",
+  "evidence_sha256": "bc10f2c34e5cfa07f5549f6a6aec6730c214257ffab80aac118daee40c528f7f",
+  "decisions": [
+    {
+      "id": "20261215-eastmoney-ipo-security-inner-code-round209",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].SECURITY_INNER_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_internal_security_code",
+      "meaning": "东财 IPO 发行记录携带的证券内部标识文本。与东财龙虎榜在可对照的 7 个证券上内部码及市场代码一致；未确认完整编码规则或长期稳定性。",
+      "unit": "内部代码文本",
+      "section": "东财 IPO 证券内部标识来源内核验",
+      "rationale": "同提供方数据中心的 IPO 与已核验龙虎榜路径在全部7个重叠证券上内部码及SECUCODE一致；另54个证券无龙虎榜样本，不推断全量编码规则。",
+      "sample": {
+        "scope": "IPO 61个不同证券、龙虎榜46个；交集7个内部码及市场代码一致，54个IPO证券无龙虎榜记录。按证券标识对照，不按不同事件日期认定行情样本。",
+        "comparison_count": 7,
+        "matched_count": 7,
+        "counterexample_count": 0,
+        "stock_count": 7,
+        "official_report_count": 0,
+        "excluded_count": 54
+      }
+    }
+  ]
+}

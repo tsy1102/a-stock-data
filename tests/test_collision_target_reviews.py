@@ -566,7 +566,13 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         "东财-event_dc(IPO发行记录)::ipo_calendar[].REGISTERED_TYPE",
         "东财-event_dc(IPO发行记录)::ipo_calendar[].TYPE",
     }
-    resolved_ipo_reviews = round199_verified | previously_verified_ipo_reviews
+    resolved_ipo_reviews = (
+        round199_verified
+        | previously_verified_ipo_reviews
+        | {
+            "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_INNER_CODE",
+        }
+    )
     round199_deferred = {
         "东财-event_dc(IPO发行记录)::ipo_calendar[].STAR_SIGN",
     }
@@ -576,7 +582,6 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     expected_deferred |= round199_deferred
     round201_deferred = {
         "东财-event_dc(IPO发行记录)::ipo_calendar[].ORG_CODE",
-        "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_INNER_CODE",
     }
     reopened -= round201_deferred
     expected_deferred |= round201_deferred

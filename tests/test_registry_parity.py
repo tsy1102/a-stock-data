@@ -2108,14 +2108,22 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         and row["status_resolution"] == "runtime_path_unregistered"
     }
     # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more,
-    # rounds 195 added three, round 197 added two, and round 199 verified three.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 19
+    # Rounds 195/197/199 registered more paths; round 209 verified SECURITY_INNER_CODE.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 18
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    # Twenty-three IPO paths are now registered through round 199.
-    assert len(captured) - len(unregistered_paths) == 173
+    assert len(captured) - len(unregistered_paths) == 174
+    ipo_inner_code = next(
+        row
+        for row in captured
+        if row["source"] == "东财-event_dc(IPO发行记录)"
+        and row["code"] == "ipo_calendar[].SECURITY_INNER_CODE"
+    )
+    assert ipo_inner_code["status"] == "verified"
+    assert ipo_inner_code["canonical"] == "eastmoney_ipo_internal_security_code"
+    assert ipo_inner_code["status_resolution"] == "verified_by_empirical_addendum"
     round199_verified_ipo_flags = {
         "ipo_calendar[].IS_1YEAR": "IPO上市日期近一年标志",
         "ipo_calendar[].IS_1YEAR_APPLY": "IPO申购日期近一年标志",
@@ -2341,6 +2349,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert top_color["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].SECURITY_INNER_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR_APPLY"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_REGISTRATION_NEW"),

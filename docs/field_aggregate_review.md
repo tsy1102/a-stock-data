@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 924 条逐源记录。
+> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 925 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3138,6 +3138,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].REGISTERED_TYPE` | eastmoney_ipo_registered_board_type_code | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的注册板块分类代码；本批已观察代码1对应科创板、2对应创业板。该结论仅覆盖33条非空记录和两个已见代码，不推断完整枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].REVIEW_DATE` | eastmoney_ipo_review_date | 该发行人 IPO 上市委审议日期，是发行审核事件日期，不是采集日或行情数据日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECUCODE` | eastmoney_ipo_market_qualified_security_code | 东方财富 IPO 记录中用于证券行情跳转的带市场后缀证券代码。第一方 xglist.js 在证券代码链接格式化器中从 SECUCODE 提取市场后缀，并与 SECURITY_CODE 拼接生成东方财富行情页地址。2026-12-08 留存样本 20/20 均与 SECURITY_CODE 数字段一致，实见格式为六位证券代码加 .SZ。该字段与 TRADE_MARKET_CODE 不等同；未观察市场后缀不在本次结论范围内。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_INNER_CODE` | eastmoney_ipo_internal_security_code | 东财 IPO 发行记录携带的证券内部标识文本。与东财龙虎榜在可对照的 7 个证券上内部码及市场代码一致；未确认完整编码规则或长期稳定性。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME` | eastmoney_ipo_security_name | IPO 证券简称；本路径对应官方新股表的简称字段。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME_ABBR` | eastmoney_ipo_security_short_name | IPO 证券简称；不等同发行人法定全称。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_NAME_FULL` | eastmoney_ipo_issuer_full_company_name | IPO 发行记录中对应上市公司的中文全称，对应东方财富个股资料“公司概况 > 基本资料 > 公司名称”；不是证券简称。当前结论确认字段角色及样本当前展示值，不代表 IPO 发生时的历史名称或历史更名时间。 | `verified` |

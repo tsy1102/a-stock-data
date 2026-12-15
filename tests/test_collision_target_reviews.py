@@ -169,8 +169,6 @@ def test_newer_active_alias_review_reopens_deferred_identity():
 def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields():
     loaded, warnings, usable = target_reviews.load_reviews()
     targets = [
-        "kph.market_cap",
-        "kph.turnover_rate",
         "kpl.max_seal",
         "kpl.raw_columns.col_07",
         "kpl.turnover_real",
@@ -183,8 +181,6 @@ def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields()
     assert warnings == []
     assert active == []
     assert {row["field_id"] for row in deferred} == {
-        "开盘红::market_cap",
-        "开盘红::turnover_rate",
         "开盘啦(kpl_limit_up_detail)::max_seal",
         "开盘啦(kpl_limit_up_detail)::turnover_real",
     }

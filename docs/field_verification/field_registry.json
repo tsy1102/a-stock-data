@@ -28,11 +28,11 @@
       "retired_legacy_path": 241,
       "runtime_path_unregistered": 46,
       "source_scoped_reference_status": 4,
-      "status_missing": 4,
+      "status_missing": 2,
       "unresolved": 6,
-      "unverified": 449,
-      "verified": 2245,
-      "verified_by_empirical_addendum": 501,
+      "unverified": 447,
+      "verified": 2247,
+      "verified_by_empirical_addendum": 503,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
       "verified_by_source_contract": 866
@@ -30032,15 +30032,17 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "FTShare REST": "verified",
         "Levistock历史未归属": "unverified",
-        "开盘红": "unverified"
+        "开盘红": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
+        "canonical_differs",
         "canonical_incomplete",
+        "meaning_differs",
         "meaning_incomplete",
         "source_statuses_differ",
         "unit_incomplete"
@@ -40534,7 +40536,7 @@
         "Levistock历史未归属": "unverified",
         "东财-push2ex": "verified",
         "东财-热榜(em_hot)": "verified",
-        "开盘红": "unverified"
+        "开盘红": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
@@ -49830,6 +49832,12 @@
     ],
     "IPO发行注册制标志": [
       "东财-event_dc(IPO发行记录)"
+    ],
+    "kph_limit_up_float_market_value": [
+      "开盘红"
+    ],
+    "kph_limit_up_turnover_rate_pct": [
+      "开盘红"
     ]
   },
   "mappings": [
@@ -323918,25 +323926,107 @@
       "code": "market_cap",
       "identity": "开盘红::market_cap",
       "path": "market_cap",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kph_limit_up_float_market_value",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录的流通市值金额，单位元。与同日收盘价推得的股数跨日稳定，接近自由流通股本；具体股本筛选口径未确认，不等同于通达信自由流通市值。",
+      "unit": "元",
       "section": "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
       "sections": [
-        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）"
+        "AxData KPH 涨停历史字段逆向与 KPL 对照（2026-11-05，8 个交易日）",
+        "KPH 流通市值来源内核验"
       ],
-      "status": "unverified",
-      "status_resolution": "status_missing",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "unverified"
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261215-kph-market-cap-round207"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+        "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+        "sample": {
+          "scope": "8个有公开收盘页面的来源日、182只证券；KPH收盘完整分页且逐行事件日与证券身份合格，按股票和数据日去重。",
+          "comparison_count": 239,
+          "matched_count": 239,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 182,
+          "sample_trade_dates": [
+            "2026-11-16",
+            "2026-11-18",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27",
+            "2026-12-03"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-03"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "KPH 流通市值来源内核验",
+          "canonical": "kph_limit_up_float_market_value",
+          "meaning": "开盘红 KPH HisDaBanList 涨停记录的流通市值金额，单位元。与同日收盘价推得的股数跨日稳定，接近自由流通股本；具体股本筛选口径未确认，不等同于通达信自由流通市值。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-15",
+          "status": "verified",
+          "adjudication_id": "20261215-kph-market-cap-round207",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+          "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_limit_up_float_market_value",
+              "meaning": "开盘红 KPH HisDaBanList 涨停记录的流通市值金额，单位元。与同日收盘价推得的股数跨日稳定，接近自由流通股本；具体股本筛选口径未确认，不等同于通达信自由流通市值。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "8个有公开收盘页面的来源日、182只证券；KPH收盘完整分页且逐行事件日与证券身份合格，按股票和数据日去重。",
+            "comparison_count": 239,
+            "matched_count": 239,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 182,
+            "sample_trade_dates": [
+              "2026-11-16",
+              "2026-11-18",
+              "2026-11-23",
+              "2026-11-24",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-12-03"
+            ]
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "superseded_status_evidence": {
         "source": "开盘红",
@@ -323987,6 +324077,58 @@
           "restored_status": "unverified",
           "restored_status_resolution": "status_missing",
           "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        },
+        {
+          "id": "20261215-kph-market-cap-round207",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-15",
+          "decision_file": "adjudications/20261215_kph_cap_rate_turnover_empirical_semantics.json",
+          "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+          "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_limit_up_float_market_value",
+              "meaning": "开盘红 KPH HisDaBanList 涨停记录的流通市值金额，单位元。与同日收盘价推得的股数跨日稳定，接近自由流通股本；具体股本筛选口径未确认，不等同于通达信自由流通市值。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "239组同股同日样本的市值除以公开收盘价得隐含股数；44只重复证券跨日隐含股数稳定。与通达信自由流通股本乘收盘价的误差中位数约0.00503%，但20组偏差超过5%。结合客户端路径标签与公开市值资料确认流通市值金额，保留股本口径差异。",
+          "sample": {
+            "scope": "8个有公开收盘页面的来源日、182只证券；KPH收盘完整分页且逐行事件日与证券身份合格，按股票和数据日去重。",
+            "comparison_count": 239,
+            "matched_count": 239,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 182,
+            "sample_trade_dates": [
+              "2026-11-16",
+              "2026-11-18",
+              "2026-11-23",
+              "2026-11-24",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-12-03"
+            ]
+          }
         }
       ]
     },
@@ -324505,12 +324647,13 @@
       "identity": "开盘红::turnover",
       "path": "turnover",
       "canonical": "amount",
-      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。",
       "unit": "元",
       "section": "KPH 本地字段释义复核（2026-12-11）",
       "sections": [
         "2026-12-07 KPH/KPL 成交额的通达信官方锚点复核",
         "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+        "KPH 成交额来源内核验",
         "KPH 本地字段释义复核（2026-12-11）",
         "KPH 来源内释义修订（2026-12-11）"
       ],
@@ -324518,57 +324661,26 @@
       "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "evidence_level": "E3",
-        "evidence_file": "research/20261211_kph_source_local_semantics_revision.md",
+        "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
         "values": [
           "verified"
         ],
         "adjudication_ids": [
           "20261207-kph-turnover-tdx-anchor",
-          "20261211-kph-turnover-source-local-revision"
+          "20261211-kph-turnover-source-local-revision",
+          "20261215-kph-turnover-round207"
         ],
         "evidence_basis": "empirical_source_field_semantics",
-        "evidence_sha256": "2f8a41e59de19920c0ca47721a237e654816eac7275b92346122a8d16e9283ed",
+        "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
         "sample": {
-          "scope": "保留期 KPH::turnover 与来源日期相同的 ZHB-tdxstat2::stat2.amount 官方定义锚，按证券和来源日去重；TDX 万元值乘 10000 换算为元。只纳入 KPH 记录，不纳入同一审计中的 KPL 对照。",
-          "comparison_count": 7,
-          "matched_count": 7,
+          "scope": "11个来源日、802只证券的1051组KPH合格收盘记录，与同日期ZHB包内tdxstat2成交额逐股对照；万元换算为元，保留逐行差额。",
+          "comparison_count": 1051,
+          "matched_count": 1051,
           "counterexample_count": 0,
           "official_report_count": 0,
           "excluded_count": 0,
-          "stock_count": 4,
-          "sample_trade_dates": [
-            "2026-10-27",
-            "2026-10-30",
-            "2026-11-02",
-            "2026-11-11",
-            "2026-11-17",
-            "2026-11-23"
-          ],
-          "overlap_counts": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            2
-          ]
-        },
-        "sample_trade_dates": [
-          "2026-10-27",
-          "2026-10-30",
-          "2026-11-02",
-          "2026-11-11",
-          "2026-11-17",
-          "2026-11-23"
-        ],
-        "overlap_counts": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          2
-        ]
+          "stock_count": 802
+        }
       },
       "reference_evidence": [
         {
@@ -324619,6 +324731,40 @@
               1,
               2
             ]
+          }
+        },
+        {
+          "section": "KPH 成交额来源内核验",
+          "canonical": "amount",
+          "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。",
+          "unit": "元",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-15",
+          "status": "verified",
+          "adjudication_id": "20261215-kph-turnover-round207",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+          "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。",
+              "unit": "元"
+            }
+          },
+          "sample": {
+            "scope": "11个来源日、802只证券的1051组KPH合格收盘记录，与同日期ZHB包内tdxstat2成交额逐股对照；万元换算为元，保留逐行差额。",
+            "comparison_count": 1051,
+            "matched_count": 1051,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 802
           }
         }
       ],
@@ -324737,6 +324883,48 @@
               2
             ]
           }
+        },
+        {
+          "id": "20261215-kph-turnover-round207",
+          "action": "revise_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-15",
+          "decision_file": "adjudications/20261215_kph_cap_rate_turnover_empirical_semantics.json",
+          "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+          "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "verified",
+          "previous_status_resolution": "verified_by_empirical_addendum",
+          "previous_metadata": {
+            "canonical": "amount",
+            "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+            "unit": "元"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "amount",
+              "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+              "unit": "元"
+            },
+            "after": {
+              "canonical": "amount",
+              "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。",
+              "unit": "元"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "用1051组同股同日非零收盘样本对照官方定义的通达信成交额，最大绝对差451元。旧释义把差异归因于锚点精度，缺少依据；本轮保留成交额角色及单位，撤销该归因。",
+          "sample": {
+            "scope": "11个来源日、802只证券的1051组KPH合格收盘记录，与同日期ZHB包内tdxstat2成交额逐股对照；万元换算为元，保留逐行差额。",
+            "comparison_count": 1051,
+            "matched_count": 1051,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 802
+          }
         }
       ]
     },
@@ -324745,25 +324933,107 @@
       "code": "turnover_rate",
       "identity": "开盘红::turnover_rate",
       "path": "turnover_rate",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "canonical": "kph_limit_up_turnover_rate_pct",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录的换手率，数值单位为百分比。结合该记录市值与收盘价推算成交量与公开数据接近；具体分母和统计细节未确认。",
+      "unit": "%",
       "section": "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
       "sections": [
-        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）"
+        "KPH 与 KPL 涨停明细核验（2026-09-29/30 双交易日）",
+        "KPH 换手率来源内核验"
       ],
-      "status": "unverified",
-      "status_resolution": "status_missing",
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "unverified"
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261215-kph-turnover-rate-round207"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+        "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+        "sample": {
+          "scope": "8个有公开收盘页面的来源日、182只证券；KPH收盘完整分页且逐行事件日与证券身份合格，按股票和数据日去重。",
+          "comparison_count": 239,
+          "matched_count": 239,
+          "counterexample_count": 0,
+          "official_report_count": 0,
+          "excluded_count": 0,
+          "stock_count": 182,
+          "sample_trade_dates": [
+            "2026-11-16",
+            "2026-11-18",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27",
+            "2026-12-03"
+          ]
+        },
+        "sample_trade_dates": [
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-03"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "KPH 换手率来源内核验",
+          "canonical": "kph_limit_up_turnover_rate_pct",
+          "meaning": "开盘红 KPH HisDaBanList 涨停记录的换手率，数值单位为百分比。结合该记录市值与收盘价推算成交量与公开数据接近；具体分母和统计细节未确认。",
+          "unit": "%",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-15",
+          "status": "verified",
+          "adjudication_id": "20261215-kph-turnover-rate-round207",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+          "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_limit_up_turnover_rate_pct",
+              "meaning": "开盘红 KPH HisDaBanList 涨停记录的换手率，数值单位为百分比。结合该记录市值与收盘价推算成交量与公开数据接近；具体分母和统计细节未确认。",
+              "unit": "%"
+            }
+          },
+          "sample": {
+            "scope": "8个有公开收盘页面的来源日、182只证券；KPH收盘完整分页且逐行事件日与证券身份合格，按股票和数据日去重。",
+            "comparison_count": 239,
+            "matched_count": 239,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 182,
+            "sample_trade_dates": [
+              "2026-11-16",
+              "2026-11-18",
+              "2026-11-23",
+              "2026-11-24",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-12-03"
+            ]
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "superseded_status_evidence": {
         "source": "开盘红",
@@ -324814,6 +325084,58 @@
           "restored_status": "unverified",
           "restored_status_resolution": "status_missing",
           "rationale": "The former semantic basis was numerical comparison to the distinct KPL provider."
+        },
+        {
+          "id": "20261215-kph-turnover-rate-round207",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-15",
+          "decision_file": "adjudications/20261215_kph_cap_rate_turnover_empirical_semantics.json",
+          "evidence_file": "research/20261215_unknown_field_rotation_round207.md",
+          "evidence_sha256": "cc17a1b4fb7c9edec771efbbd3388915a8c3beb7b157b1de44eb2011d6ab8cc4",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "status_missing",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "kph_limit_up_turnover_rate_pct",
+              "meaning": "开盘红 KPH HisDaBanList 涨停记录的换手率，数值单位为百分比。结合该记录市值与收盘价推算成交量与公开数据接近；具体分母和统计细节未确认。",
+              "unit": "%"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "KPH 同股同日换手率乘其市值除以收盘价和100后，得到的隐含股数与公开成交量量级一致；239组与公开换手率和流通市值组合推算量的相对差均小于1%，另以三只证券的公开成交量核实。仅确认换手率角色与百分比单位，不推断精确分母。",
+          "sample": {
+            "scope": "8个有公开收盘页面的来源日、182只证券；KPH收盘完整分页且逐行事件日与证券身份合格，按股票和数据日去重。",
+            "comparison_count": 239,
+            "matched_count": 239,
+            "counterexample_count": 0,
+            "official_report_count": 0,
+            "excluded_count": 0,
+            "stock_count": 182,
+            "sample_trade_dates": [
+              "2026-11-16",
+              "2026-11-18",
+              "2026-11-23",
+              "2026-11-24",
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-12-03"
+            ]
+          }
         }
       ]
     },
@@ -376291,10 +376613,10 @@
       "source": "开盘红",
       "code": "turnover",
       "canonical": "amount",
-      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。",
+      "meaning": "开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。",
       "unit": "元",
       "evidence_level": "E3",
-      "evidence_file": "docs/field_verification/research/20261211_kph_source_local_semantics_revision.md",
+      "evidence_file": "docs/field_verification/research/20261215_unknown_field_rotation_round207.md",
       "matrix_field": "amount",
       "matrix_source": "开盘红"
     },

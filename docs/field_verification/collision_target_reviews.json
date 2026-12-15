@@ -2819,38 +2819,6 @@
       ]
     },
     {
-      "field_id": "开盘红::market_cap",
-      "status": "deferred",
-      "reviewed_on": "2026-12-15",
-      "rationale": "第203轮将已确认同属KPH族的get_zttt路线单独纳入审阅：全历史对齐11个来源日、781只股票；market_cap与amount仅211/1003精确，792组失配。2026-12-14单日44/44全等不足以解释多日反例。KPH第一方仍无精确索引定义，亦无可绑定的官方页面市值值；原重开条件未满足，保持unverified并暂缓。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
-          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
-        },
-        {
-          "path": "docs/field_verification/20261211/raw_kph.json",
-          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
-        },
-        {
-          "path": "docs/field_verification/20261211/meta.json",
-          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
-        },
-        {
-          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
-          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
-        },
-        {
-          "path": "docs/field_verification/research/20261215_unknown_field_rotation_round203.md",
-          "sha256": "b89c572f75a78d910af5a80bd981074e1372863bc53b0d7eb577c3bb178336d6"
-        }
-      ],
-      "reopen_when": [
-        "KPH第一方资料精确映射该接口索引并定义市值范围和单位。",
-        "获得可绑定到同股同日KPH官方页面值的样本，能区分流通市值与其他市值口径。"
-      ]
-    },
-    {
       "field_id": "开盘红::net_inflow",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
@@ -2904,34 +2872,6 @@
       "reopen_when": [
         "KPH第一方资料精确映射该索引并定义金额范围和单位。",
         "获得可绑定到同股同日KPH官方页面封单金额的样本，足以区分字段所指金额。"
-      ]
-    },
-    {
-      "field_id": "开盘红::turnover_rate",
-      "status": "deferred",
-      "reviewed_on": "2026-12-12",
-      "rationale": "第169轮全历史同源碰撞覆盖11个合格KPH收盘数据日、1,014个唯一股票日；本字段未产生L1、L1-C、L4或方法候选。客户端称该索引为百分比换手率，但市值与成交额、换手率的观察关系仍有最多约14%残差，且缺少同日官方KPH值校准。保留unverified并暂缓重复碰撞，不引用KPL跨源数值。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261212_kph_his_daban_field_crosswalk_round169.md",
-          "sha256": "ccc8c25753d019a1bf853119158f8b143c2d832cc79cfbf5a529e70e268a8266"
-        },
-        {
-          "path": "docs/field_verification/20261211/raw_kph.json",
-          "sha256": "d72a549a651635b518b19846e4387f519c65ecc12cac2168ecbbec954e55eb61"
-        },
-        {
-          "path": "docs/field_verification/20261211/meta.json",
-          "sha256": "e8908c0dd5fbadbc441121c991318178eb783ed2107d5257fec7870db6d272b8"
-        },
-        {
-          "path": "docs/field_verification/collision_research_20261212/exploratory/20261212/round169_reopened_final/20261212_collision_report.md",
-          "sha256": "913eb2a1ac30147e880ceac514c07cf2b1687d8892ea9c78f79c6688e5038f19"
-        }
-      ],
-      "reopen_when": [
-        "KPH第一方资料精确定义该索引的换手率口径、分母和百分比单位。",
-        "出现同股同日KPH官方换手率与raw值的可绑定样本，或其他能识别计算分母的新证据。"
       ]
     },
     {
@@ -6759,11 +6699,11 @@
       "field_id": "财联社(cls)::int",
       "status": "deferred",
       "reviewed_on": "2026-12-15",
-      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::int 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。",
+      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::int 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第207轮已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "fae0a2c7eaf18e5f18c02d56f5ac9732591fe1ce70ac98cc8785c3f40331e194"
+          "sha256": "0d332d619cb44ea66ecefda55e50e9673e26e2d618880923781656064e575e15"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6783,11 +6723,11 @@
       "field_id": "财联社(cls)::list",
       "status": "deferred",
       "reviewed_on": "2026-12-15",
-      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::list 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。",
+      "rationale": "第205轮更新开盘红 industry_id 注册信息，导致注册表整文件哈希变化。逐项比较本轮前 HEAD 与当前注册表，确认财联社(cls)::list 的 source_fields 记录及对应 fields 聚合条目均未变化；本轮仅刷新证据文件哈希，保留 unverified 与暂缓结论。CLS 当前登记仍无专属 reference_evidence 或接口章节；保留期 CLS raw 未观察到该精确键或同名字符串值，不足以证明所有未采接口都不存在该键。待出现精确 CLS 响应键或官方契约时重开。 第206轮仅更改KPH seal_amount；已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。 第207轮已逐项比较本字段来源记录与聚合记录，均未变化，仅更新整文件哈希。",
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "fae0a2c7eaf18e5f18c02d56f5ac9732591fe1ce70ac98cc8785c3f40331e194"
+          "sha256": "0d332d619cb44ea66ecefda55e50e9673e26e2d618880923781656064e575e15"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

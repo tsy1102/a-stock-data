@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 99 个 code；疑似合并文本 921 条逐源记录。
+> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 923 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2377,14 +2377,14 @@
 | 东财-热榜(em_hot) · `market` | market | 市场 | — | `verified` |
 | 市场源(market_sources) · `market` | market | 市场 | — | `verified` |
 
-### `market_cap` — incomplete
+### `market_cap` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `market_cap` | market_cap | 总市值 | 元 | `verified` |
-| 开盘红 · `market_cap` | — | — | — | `unverified` |
+| 开盘红 · `market_cap` | kph_limit_up_float_market_value | 开盘红 KPH HisDaBanList 涨停记录的流通市值金额，单位元。与同日收盘价推得的股数跨日稳定，接近自由流通股本；具体股本筛选口径未确认，不等同于通达信自由流通市值。 | 元 | `verified` |
 
 ### `name` — ambiguous
 
@@ -2631,19 +2631,19 @@
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `turnover` | turnover | 成交额 | 元 | `verified` |
-| 开盘红 · `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。 | 元 | `verified` |
+| 开盘红 · `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。 | 元 | `verified` |
 | 新浪(扩展API) · `turnover` | turnover | 换手率原始值（万分比；换算为百分数时原值除以100） | 万分比 | `verified` |
 
 ### `turnover_rate` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `turnover_rate` | turnover_rate | 换手率 | — | `verified` |
 | 东财-push2ex · `turnover_rate` | limit_pool_turnover_rate | 东财涨停股池个股当日换手率；官方页面值以百分比显示。本裁决只确认该来源路径对应官方涨停池“换手率”列，不推断自由流通或其他计算口径。 | % | `verified` |
 | 东财-热榜(em_hot) · `turnover_rate` | turnover_rate | 换手率% | — | `verified` |
-| 开盘红 · `turnover_rate` | — | — | — | `unverified` |
+| 开盘红 · `turnover_rate` | kph_limit_up_turnover_rate_pct | 开盘红 KPH HisDaBanList 涨停记录的换手率，数值单位为百分比。结合该记录市值与收盘价推算成交量与公开数据接近；具体分母和统计细节未确认。 | % | `verified` |
 
 ### `type` — ambiguous
 
@@ -3556,11 +3556,13 @@
 | 开盘红 | `limit_count` | limit_count | 开盘红 KPH HisDaBanList 连板标签中的板数分量：首板=1、N连板=N、N天M板=M；N天M板窗口算法未确认。 | `verified` |
 | 开盘红 | `limit_tag` | limit_tag | 开盘红 KPH HisDaBanList 涨停记录的板型描述文本；已观察到首板、N连板和N天M板，不推断 N天M板的统计窗口算法。 | `verified` |
 | 开盘红 | `limit_time` | limit_time | 开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。 | `verified` |
+| 开盘红 | `market_cap` | kph_limit_up_float_market_value | 开盘红 KPH HisDaBanList 涨停记录的流通市值金额，单位元。与同日收盘价推得的股数跨日稳定，接近自由流通股本；具体股本筛选口径未确认，不等同于通达信自由流通市值。 | `verified` |
 | 开盘红 | `open_time` | — | 开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验 | `unverified` |
 | 开盘红 | `reason` | limit_up_reason | 开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。 | `verified` |
 | 开盘红 | `seal_amount` | seal_amount | 开盘红 KPH HisDaBanList 涨停记录的封单金额，单位元。与同股同日通达信封单额高度接近；具体计算时点和残差原因未确认。 | `verified` |
 | 开盘红 | `themes` | themes | 开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。 | `verified` |
-| 开盘红 | `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。 | `verified` |
+| 开盘红 | `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元。与同日通达信成交额高度接近；残差原因未确认，不表示来源可替代。 | `verified` |
+| 开盘红 | `turnover_rate` | kph_limit_up_turnover_rate_pct | 开盘红 KPH HisDaBanList 涨停记录的换手率，数值单位为百分比。结合该记录市值与收盘价推算成交量与公开数据接近；具体分母和统计细节未确认。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]` | reason_short | 开盘红 KPH HisLimitResumption 历史涨停记录中的简短原因标签文本；只确认文本角色，不推断分类全集、排序或事实准确性。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]` | reason_detail | 开盘红 KPH HisLimitResumption 历史涨停记录中的详细原因说明文本；只确认文本角色，不表示说明中的事实已逐条核实。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6]` | limit_time | 涨停时间；原始值是 Unix 秒时间戳。仅确认时间指标与时间戳表示，不区分首次封板、末次封板或其他平台展示口径。 | `verified` |

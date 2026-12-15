@@ -216,14 +216,15 @@ def test_verified_kph_kpl_anchors_exclude_withdrawn_cross_provider_meanings():
     context = collide.load_registry_context()
     assert context["safe_to_run"] is True
     assert {
-        ("kph", code) for code in ("limit_time", "turnover", "limit_tag", "limit_count", "themes")
+        ("kph", code)
+        for code in ("limit_time", "turnover", "limit_tag", "limit_count", "themes", "seal_amount")
     } <= context["anchors"]
     assert ("kph", "reason") in context["anchors"]
-    assert {
-        ("kph", code) for code in ("seal_amount", "seal_money", "net_inflow", "turnover_rate")
-    } <= context["unverified_targets"]
+    assert {("kph", code) for code in ("seal_money", "net_inflow", "turnover_rate")} <= context[
+        "unverified_targets"
+    ]
     assert (
-        not {("kph", code) for code in ("seal_amount", "seal_money", "net_inflow", "turnover_rate")}
+        not {("kph", code) for code in ("seal_money", "net_inflow", "turnover_rate")}
         & context["anchors"]
     )
 

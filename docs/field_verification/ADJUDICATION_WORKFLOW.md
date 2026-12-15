@@ -130,6 +130,8 @@ $decision = 'docs\field_verification\adjudications\YYYYMMDD_candidate_review.jso
 
 `verify_empirical_source_semantics` 只更新精确 `(source, 完整 code path)` 的来源内含义、单位和证据，不生成跨源 `mappings`。该实证流程可将 `reference_status_conflict`、`reference_semantic_attribute_conflict` 或 `status_conflict` 收敛为来源内定案，但决策必须记录原状态、元数据及完整的 `previous_attribute_conflicts` 快照；应用器会保留这些旧冲突作为审计证据。若同一裁决还要清理已核实的旧矩阵错投影，可提供 `matrix_projection_removals` 列表；应用器只会移除不存在对应活动来源字段记录的精确 `(canonical, source)` 投影，并将移除清单写入裁决历史。`append_empirical_source_evidence` 只允许为已有来源内定案追加证据并保留原元数据。来源身份仍不明确、来源路径无法映射或已证伪的字段不得借此覆盖。`source_field_addenda` 仍仅用于注册表 parity 所需的基线外字段投影，不是字段定案命令。
 
+撤回后取得新证据并重新验证同一来源路径时，注册表保留原撤回记录。矩阵检查仅在后续活动定案与其证据一致、且重新支持同一投影时恢复该投影；旧撤回不能覆盖后续定案。
+
 全样本发行人报告实证也可纠正先前由来源契约确认的错误释义或单位。此时使用 `verify_empirical_source_semantics`，提交原 `verified_by_source_contract` 状态、完整原元数据和可复核的逐样本证据；应用后由实证证据作为当前定义，旧来源契约裁决继续留在历史记录中。
 
 注册表 parity 对这类历史来源契约记录仍核对决策文件、精确来源身份和持久化历史内容；当活动 E3 裁决已接管当前状态时，不再将旧契约决定重放到可能已变化的前置冲突/聚合状态。当前 E3 状态和证据仍须单独通过实证裁决重放验证。

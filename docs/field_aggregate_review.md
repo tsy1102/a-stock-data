@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 181 个 code；聚合定义不完整 99 个 code；疑似合并文本 920 条逐源记录。
+> 聚合歧义 181 个 code；聚合定义不完整 99 个 code；疑似合并文本 921 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2521,13 +2521,13 @@
 
 ### `seal_amount` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | TDX-eltdx(适配层) · `seal_amount` | seal_amount | 当前买一档挂单金额；不代表涨停总封单金额 | 元 | `verified` |
 | 开盘啦(kpl_limit_up_detail) · `seal_amount` | kpl_limit_up_seal_amount | KPL DailyLimitPerformance 个股涨停明细中的封单金额；单位为人民币元。该历史接口的具体采样时点和封单统计口径未公开。 | 元 | `verified` |
-| 开盘红 · `seal_amount` | — | — | — | `unverified` |
+| 开盘红 · `seal_amount` | seal_amount | 开盘红 KPH HisDaBanList 涨停记录的封单金额，单位元。与同股同日通达信封单额高度接近；具体计算时点和残差原因未确认。 | 元 | `verified` |
 
 ### `seal_money` — incomplete
 
@@ -3558,6 +3558,7 @@
 | 开盘红 | `limit_time` | limit_time | 开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。 | `verified` |
 | 开盘红 | `open_time` | — | 开板时间；AxData 0.1.4 将原始 row[7] 映射为时间戳；370 组样本均为 0，暂无非零值核验 | `unverified` |
 | 开盘红 | `reason` | limit_up_reason | 开盘红 KPH HisDaBanList 涨停记录关联的原因文本；只确认来源内展示角色，不推断原因生成算法或与其他来源文本等价。 | `verified` |
+| 开盘红 | `seal_amount` | seal_amount | 开盘红 KPH HisDaBanList 涨停记录的封单金额，单位元。与同股同日通达信封单额高度接近；具体计算时点和残差原因未确认。 | `verified` |
 | 开盘红 | `themes` | themes | 开盘红 KPH HisDaBanList 涨停记录关联的题材/概念标签文本；不推断标签覆盖、排序或更新规则。 | `verified` |
 | 开盘红 | `turnover` | amount | 开盘红 KPH HisDaBanList 单只证券当日成交额，单位人民币元；末位差异按通达信官方 Amount 锚点精度解释，不表示来源可替代。 | `verified` |
 | 开盘红(Levistock适配) | `GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]` | reason_short | 开盘红 KPH HisLimitResumption 历史涨停记录中的简短原因标签文本；只确认文本角色，不推断分类全集、排序或事实准确性。 | `verified` |

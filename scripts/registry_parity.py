@@ -2409,6 +2409,7 @@ def _validated_empirical_semantics_withdrawals(
 
     matrix_removals: dict[str, set[str]] = {}
     for key, (decision_path, document) in documents.items():
+        restored_projections: set[tuple[str, str]] = set()
         decision_rel = decision_path.relative_to(verification_root).as_posix()
         report = document.get("report")
         report_rel = normalize_path(report.get("path")) if isinstance(report, dict) else None
@@ -2497,6 +2498,7 @@ def _validated_empirical_semantics_withdrawals(
                     in {
                         "verify_empirical_source_semantics",
                         "append_empirical_source_evidence",
+                        "revise_empirical_source_semantics",
                         "empirical_semantic_adjudication",
                     }
                     and item.get("status") == "verified"
@@ -2526,6 +2528,13 @@ def _validated_empirical_semantics_withdrawals(
                 or withdrawal_record.get("evidence_sha256") != report_digest
             ):
                 problems.append(f"语义撤回状态快照与 registry 不一致: {pair[0]}::{pair[1]}")
+            elif later_verified_evidence and current_row is not None:
+                # A later, independently validated decision may restore the same
+                # projection. Keep the withdrawal history, but do not apply its
+                # old removal to the newly supported canonical.
+                canonical = current_row.get("canonical")
+                if isinstance(canonical, str) and canonical:
+                    restored_projections.add((pair[0], canonical))
 
         declared_removals = document.get("matrix_projection_removals", [])
         if not isinstance(declared_removals, list):
@@ -2554,7 +2563,8 @@ def _validated_empirical_semantics_withdrawals(
                 problems.append(f"语义撤回矩阵删除项无对应的旧字段释义或重复: {removal!r}")
                 continue
             seen_removals.add(matrix_pair)
-            matrix_removals.setdefault(canonical, set()).add(source)
+            if matrix_pair not in restored_projections:
+                matrix_removals.setdefault(canonical, set()).add(source)
 
     return matrix_removals, problems
 

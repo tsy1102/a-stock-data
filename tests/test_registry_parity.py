@@ -355,6 +355,79 @@ def test_empirical_semantics_withdrawal_removals_are_replayed(monkeypatch, tmp_p
     assert removals == {"metric": {"source-a"}}
 
 
+def test_later_verified_evidence_restores_only_its_own_matrix_projection(monkeypatch, tmp_path):
+    verification_root = tmp_path / "docs" / "field_verification"
+    adjudication_dir = verification_root / "adjudications"
+    adjudication_dir.mkdir(parents=True)
+    evidence = adjudication_dir / "withdrawal.md"
+    evidence.write_text("Reviewed withdrawal", encoding="utf-8")
+    digest = next(iter(text_file_sha256_candidates(evidence)))
+    decision = adjudication_dir / "withdrawal.json"
+    decision.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "report": {"path": "adjudications/withdrawal.md", "sha256": digest},
+                "field_status_corrections": [
+                    {
+                        "identity": "source-a::field",
+                        "previous": {
+                            "source": "source-a",
+                            "code": "field",
+                            "canonical": "metric",
+                            "status": "verified",
+                            "status_resolution": "verified_by_empirical_addendum",
+                        },
+                        "restored_status": "unverified",
+                        "restored_status_resolution": "status_missing",
+                    }
+                ],
+                "matrix_projection_removals": [{"canonical": "metric", "source": "source-a"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    row = {
+        "source": "source-a",
+        "code": "field",
+        "canonical": "metric",
+        "status": "verified",
+        "status_resolution": "verified_by_empirical_addendum",
+        "status_evidence": {
+            "adjudication_ids": ["new"],
+            "evidence_file": "new.md",
+            "evidence_sha256": "new-digest",
+        },
+        "adjudications": [
+            {
+                "id": "old",
+                "action": "withdraw_empirical_source_semantics",
+                "status": "withdrawn",
+                "decision_file": "adjudications/withdrawal.json",
+                "evidence_file": "adjudications/withdrawal.md",
+                "evidence_sha256": digest,
+                "restored_status": "unverified",
+                "restored_status_resolution": "status_missing",
+            },
+            {
+                "id": "new",
+                "action": "verify_empirical_source_semantics",
+                "status": "verified",
+                "evidence_file": "new.md",
+                "evidence_sha256": "new-digest",
+            },
+        ],
+    }
+    monkeypatch.setattr(registry_parity, "REPO_ROOT", str(tmp_path))
+    removals, problems = registry_parity._validated_empirical_semantics_withdrawals({}, [row])
+    assert problems == []
+    assert removals == {}
+    row["status_evidence"]["adjudication_ids"] = []
+    removals, problems = registry_parity._validated_empirical_semantics_withdrawals({}, [row])
+    assert problems
+    assert removals == {"metric": {"source-a"}}
+
+
 def test_empirical_semantics_withdrawals_have_reviewed_matrix_removals():
     registry = registry_parity.fra.load_registry()
 
@@ -371,7 +444,6 @@ def test_empirical_semantics_withdrawals_have_reviewed_matrix_removals():
             "开盘啦(kpl_limit_up_detail)",
         },
         "seal_amount": {
-            "开盘红",
             "开盘红(Levistock适配)",
             "开盘啦(kpl_limit_up_detail)",
         },

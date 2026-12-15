@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-15",
+  "evidence_file": "docs/field_verification/research/20261215_unknown_field_rotation_round206.md",
+  "evidence_sha256": "97ace9220c6f4d0bdb38a2c580d56c7a87e1121567470d105e1cbc8579500d14",
+  "decisions": [
+    {
+      "id": "20261215-kph-seal-amount-tdx-anchor",
+      "action": "verify_empirical_source_semantics",
+      "target": {"source": "开盘红", "code": "seal_amount"},
+      "previous_status": "unverified",
+      "previous_status_resolution": "status_missing",
+      "previous": {"canonical": "", "meaning": "", "unit": ""},
+      "previous_attribute_conflicts": {},
+      "canonical": "seal_amount",
+      "meaning": "开盘红 KPH HisDaBanList 涨停记录的封单金额，单位元。与同股同日通达信封单额高度接近；具体计算时点和残差原因未确认。",
+      "unit": "元",
+      "section": "第206轮 KPH 封单金额来源内语义核验",
+      "rationale": "项目解析器将 HisDaBanList row[8] 映射为 seal_amount。按正式加载器、逐行事件日期和 ZHB 文件与记录日期筛选后，11个交易日、802只证券、1051组非零样本与官方定义的通达信封单额换算为元后高度接近：1042组相对误差不超过0.1%，最大1.06446%。完整差值见审计表；未解释残差不视为舍入。row[23] 对同一锚的中位相对误差约399.64%，支持区分两条路径。仅确认封单金额角色和元单位，不证明提供方等价、精确计算时点或另一字段含义。",
+      "sample": {
+        "scope": "正式加载器选出的 KPH 收盘完整分页样本，逐行事件日、证券身份与日期化 ZHB 包的 tdxstat2 数据日一致；仅比较非零涨停封单。审计表保留逐行差值；2个KPH来源日无同日ZHB包，14份不完整分页快照未纳入。",
+        "comparison_count": 1051,
+        "matched_count": 1051,
+        "counterexample_count": 0,
+        "official_report_count": 0,
+        "excluded_count": 0,
+        "stock_count": 802,
+        "observation_count": 1051,
+        "sample_trade_dates": ["2026-11-16", "2026-11-18", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-11"]
+      }
+    }
+  ]
+}

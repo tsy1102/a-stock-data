@@ -244,10 +244,9 @@ def test_verified_kph_kpl_anchors_exclude_withdrawn_cross_provider_meanings():
             "seal_amount",
         )
     } <= context["anchors"]
-    assert {("kpl", code) for code in ("max_seal", "turnover_real")} <= context[
-        "unverified_targets"
-    ]
-    assert not {("kpl", code) for code in ("max_seal", "turnover_real")} & context["anchors"]
+    assert ("kpl", "max_seal") in context["unverified_targets"]
+    assert ("kpl", "max_seal") not in context["anchors"]
+    assert ("kpl", "turnover_real") in context["anchors"]
 
 
 def test_flatten_skips_only_ineligible_source_subtree_and_hides_metadata():

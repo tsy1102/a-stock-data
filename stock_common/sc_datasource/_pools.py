@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Union
 from datetime import date as Date, datetime, timedelta
 import json
+import math
 import re
 from stock_common.sc_network import (
     _HTTP_SESSION,
@@ -27,7 +28,7 @@ from stock_common.sc_kpl import _f, get_kpl_broken_ratio, get_kpl_market_sentime
 from stock_common.stock_calendar import get_last_trading_day, latest_market_data_date
 
 
-def _parse_limit_pool(data: list) -> List[Dict[str, Any]]:
+def _parse_limit_pool(data: list, *, include_route_evidence: bool = False) -> List[Dict[str, Any]]:
     """解析东财 push2ex 涨停池/炸板池/跌停池数据"""
     result = []
     for item in data:
@@ -52,6 +53,42 @@ def _parse_limit_pool(data: list) -> List[Dict[str, Any]]:
                 "zt_continuous": _safe_float(zttj.get("ct")) if isinstance(zttj, dict) else 0,
             }
         )
+        if include_route_evidence:
+            # Preserve presence before _safe_float converts missing values to zero.
+            required = (
+                "c",
+                "n",
+                "p",
+                "zdp",
+                "amount",
+                "ltsz",
+                "hs",
+                "fbt",
+                "lbt",
+                "lbc",
+                "zbc",
+                "fund",
+                "hybk",
+            )
+            missing = [key for key in required if item.get(key) is None]
+            for key in ("p", "zdp", "amount", "ltsz", "hs", "lbc", "zbc", "fund"):
+                try:
+                    valid = math.isfinite(float(item.get(key)))
+                except (TypeError, ValueError, OverflowError):
+                    valid = False
+                if not valid and key not in missing:
+                    missing.append(key)
+            for key in ("fbt", "lbt"):
+                if not re.fullmatch(r"\d{1,6}", str(item.get(key) or "")) and key not in missing:
+                    missing.append(key)
+            result[-1]["__source_meta__"] = {
+                "limit_price_raw": item.get("ztp") or item.get("dtp"),
+                "limit_price_scale": 1000,
+                "market_code_raw": item.get("m"),
+                "zt_days_raw": zttj.get("days") if isinstance(zttj, dict) else None,
+                "zt_count_raw": zttj.get("ct") if isinstance(zttj, dict) else None,
+                "missing_route_fields": missing,
+            }
     return result
 
 
@@ -173,7 +210,7 @@ def _fetch_limit_up_pool_snapshot(date_str: str) -> Dict[str, Any]:
 
             if len(raw_items) == declared_total:
                 return {
-                    "rows": _parse_limit_pool(raw_items),
+                    "rows": _parse_limit_pool(raw_items, include_route_evidence=True),
                     "declared_total": declared_total,
                     "returned_total": len(raw_items),
                     "pages_fetched": page_index + 1,
@@ -210,7 +247,7 @@ def _fetch_limit_up_pool_snapshot(date_str: str) -> Dict[str, Any]:
 
 
 @cached(
-    category="limit_up_pool_v3",
+    category="limit_up_pool_v4",
     ttl_seconds=TTL["limit_pool"],
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
@@ -246,7 +283,11 @@ def get_limit_up_pool(
         )
         return []
     rows = snapshot.get("rows")
-    return rows if isinstance(rows, list) else []
+    if not isinstance(rows, list):
+        return []
+    if evidence_out is not None:
+        return rows
+    return [{key: value for key, value in row.items() if key != "__source_meta__"} for row in rows]
 
 
 def _fetch_simple_limit_pool_snapshot(url: str, date_str: str) -> Dict[str, Any]:

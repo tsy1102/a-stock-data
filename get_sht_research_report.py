@@ -125,7 +125,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
             ),
         ]
     )
-    return ResearchDocument(f"{text(limit.name, 40)} 短线复盘".strip(), summary, lines)
+    return ResearchDocument("短线复盘", summary, lines)
 
 
 if __name__ == "__main__":

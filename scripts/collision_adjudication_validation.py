@@ -63,6 +63,7 @@ def _candidate_identity_for_source(
     source_field: tuple[str, str],
     lineage: dict[str, Any],
     label: str,
+    source_record: dict[str, Any] | None = None,
 ) -> tuple[str, str]:
     """Resolve a registered identity to either endpoint of a symmetric pair."""
     source, expected_code = source_field
@@ -75,7 +76,23 @@ def _candidate_identity_for_source(
         ):
             continue
         alias, code = _runtime_identity(field_id, source, lineage)
-        if code == expected_code:
+        expected_codes = (expected_code,)
+        if source_record is not None and source in {
+            "同花顺-fuyao",
+            "市场源(market_sources)",
+            "FTShare",
+        }:
+            from scripts.collision_registry_context import _runtime_codes_for_source_identity
+
+            expected_codes = _runtime_codes_for_source_identity(
+                source,
+                alias,
+                expected_code,
+                capture_evidence=source_record.get("capture_evidence"),
+                field_path=source_record.get("path"),
+                field_record=source_record,
+            )
+        if code in expected_codes:
             matches.append((field_id, alias))
     if len(matches) != 1:
         raise ValueError(

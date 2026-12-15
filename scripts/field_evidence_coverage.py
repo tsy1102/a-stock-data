@@ -23,7 +23,7 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DEFAULT_DATA_DIR = os.path.join(REPO_ROOT, "docs", "field_verification")
 LOCAL_STATE_DIR = os.path.join(REPO_ROOT, ".tmp", "field_evidence_coverage")
 TRADING_WINDOW_DAYS = 7
-COVERAGE_ALGORITHM_VERSION = 3
+COVERAGE_ALGORITHM_VERSION = 5
 ZHB_BRANCH_SOURCES = {
     "stat": "ZHB-tdxstat",
     "stat2": "ZHB-tdxstat2",
@@ -40,6 +40,8 @@ def coverage_input_fingerprint() -> str:
         "docs/field_verification/temporal_policy.json",
         "scripts/capture_retention.py",
         "scripts/collision_dates.py",
+        "scripts/collision_registry_context.py",
+        "scripts/collision_snapshots.py",
     )
     digest = hashlib.sha256()
     digest.update(f"coverage-algorithm:{COVERAGE_ALGORITHM_VERSION}\0".encode("ascii"))
@@ -59,6 +61,7 @@ import collide
 import field_registry_api as fra
 import source_lineage_api as sla
 from scripts import temporal_policy as TP
+from scripts.collision_registry_context import _runtime_codes_for_source_identity
 
 
 def _runtime_field_parts(fid: str) -> tuple[str, str]:
@@ -83,8 +86,15 @@ def _identity_index(
         identity = (record["source"], record["code"])
         records[identity] = record
         for alias in sla.runtime_aliases_for_source(record["source"], lineage):
-            normalized = sla.normalize_runtime_field_code(alias, record["code"])
-            owners[(alias, normalized)].add(identity)
+            for normalized in _runtime_codes_for_source_identity(
+                record["source"],
+                alias,
+                record["code"],
+                capture_evidence=record.get("capture_evidence"),
+                field_path=record.get("path"),
+                field_record=record,
+            ):
+                owners[(alias, normalized)].add(identity)
             if alias == "zhb":
                 full_view_code = sla.zhb_full_view_field_code(record["source"], record["code"])
                 if full_view_code:
@@ -96,6 +106,7 @@ def _target_route(
     identity: tuple[str, str],
     owners: dict[tuple[str, str], set[tuple[str, str]]],
     lineage: dict[str, Any],
+    record: dict[str, Any] | None = None,
 ) -> tuple[str, list[str]]:
     source, code = identity
     if source in ZHB_BRANCH_SOURCES.values():
@@ -106,12 +117,20 @@ def _target_route(
     exact = []
     ambiguous = []
     for alias in aliases:
-        normalized = sla.normalize_runtime_field_code(alias, code)
-        matched = owners.get((alias, normalized), set())
-        if matched == {identity}:
-            exact.append(alias)
-        elif identity in matched and len(matched) > 1:
-            ambiguous.append(alias)
+        record = record or {}
+        for normalized in _runtime_codes_for_source_identity(
+            source,
+            alias,
+            code,
+            capture_evidence=record.get("capture_evidence"),
+            field_path=record.get("path"),
+            field_record=record,
+        ):
+            matched = owners.get((alias, normalized), set())
+            if matched == {identity}:
+                exact.append(alias)
+            elif identity in matched and len(matched) > 1:
+                ambiguous.append(alias)
     if exact:
         return "mapped", sorted(set(exact))
     if ambiguous:
@@ -217,7 +236,7 @@ def build_field_coverage(
         if kind is None:
             continue
         identity = (record["source"], record["code"])
-        route_status, aliases = _target_route(identity, owners, lineage)
+        route_status, aliases = _target_route(identity, owners, lineage, record)
         source_lineage = lineage.get("sources", {}).get(record["source"], {})
         targets[identity] = {
             "source": record["source"],
@@ -262,6 +281,16 @@ def build_field_coverage(
         if not include_context:
             document, _ = collide._without_context_records(document, snapshot.source)
         scheme = document.get("scheme")
+        reuse_meta = document.get("__source_meta__")
+        reuse = reuse_meta.get("route_reuse") if isinstance(reuse_meta, dict) else None
+        reused_codes = (
+            set(reuse["codes"])
+            if snapshot.source == "em_fund_flow"
+            and isinstance(reuse, dict)
+            and reuse.get("source") == "push2"
+            and isinstance(reuse.get("codes"), list)
+            else set()
+        )
         meta_sources = snapshot.meta.get("sources")
         source_meta = (
             meta_sources.get(snapshot.source, {}) if isinstance(meta_sources, dict) else {}
@@ -281,6 +310,10 @@ def build_field_coverage(
             document, snapshot.source, include_context=include_context
         ):
             for container_code, record in container.items():
+                if container_code in reused_codes or (
+                    snapshot.source == "market_sources" and path_prefix == "stock_changes_8201[]"
+                ):
+                    continue
                 if not isinstance(record, dict):
                     continue
                 event_source = snapshot.domain == cdates.CALENDAR
@@ -366,11 +399,7 @@ def build_field_coverage(
                     day_key,
                     pairs,
                     include_structured_values=True,
-                    path_prefix=(
-                        None
-                        if snapshot.source == "market_sources" and path_prefix == "kph_limit_ladder"
-                        else path_prefix
-                    ),
+                    path_prefix=path_prefix,
                 )
                 row_timestamp_checked = False
                 if not event_source:

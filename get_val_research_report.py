@@ -217,7 +217,7 @@ def _value_screen(snapshot: MarketSnapshot, history: StrategyHistory) -> ValueSc
             f"前一交易日同口径可比 {len(comparable)} 只，估值条件新增 {len(entered)} 只、退出 {len(exited)} 只。"
             + display_note
         )
-    return ValueScreen(Screen("质量估值", len(current), hits), displayed, exited, note)
+    return ValueScreen(Screen("相对估值", len(current), hits), displayed, exited, note)
 
 
 def _named(signals: list[Signal]) -> list[Signal]:
@@ -259,7 +259,7 @@ def _signal_rows(
         for s in signals[:MAX_LIST_ROWS]
     ]
     if roes is not None:
-        headers += ("PE（TTM）", "来源股息率", "腾讯扣非加权 ROE（TTM）", "质量复核")
+        headers += ("PE（TTM）", "来源股息率", "腾讯扣非加权 ROE（TTM）", "ROE 状态")
         with_quality: list[tuple[str, ...]] = []
         for row, signal in zip(entries, signals):
             roe = roes.get(signal.row.code)
@@ -324,7 +324,7 @@ def _fundamentals_lines(
                 (
                     "代码",
                     "报告期",
-                    "利润表 / 现金流表披露及来源",
+                    "利润表 / 现金流表标注日及来源",
                     "营业收入本期 / 同期（亿元）",
                     "归母利润本期 / 同期（亿元）",
                     "经营现金流（亿元）",
@@ -435,7 +435,7 @@ def render_strategy_report(
         (
             value.screen,
             daily_value,
-            "正 PE 不高于所在行业或板块的正 PE 中位数。股息率单列，正扣非加权 ROE 提供质量佐证。"
+            "正 PE 不高于所在行业或交易板块的正 PE 中位数。股息率和扣非加权 ROE 单列，低估值不足以确认企业质量。"
             + value.basis_note,
             " 倍",
             roe,

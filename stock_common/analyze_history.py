@@ -406,7 +406,7 @@ def _save_analysis_report(content: str) -> str:
 
 
 # ────────────────────────────────────────────────────────────────
-# 4. 快照管理：按交易日清理和跨日期分析
+# 4. 快照管理
 # ────────────────────────────────────────────────────────────────
 def generate_daily_snapshot(script_type: str, stocks: Dict[str, Any]) -> None:
     """生成每日快照（JSON格式）。
@@ -456,9 +456,6 @@ def generate_daily_snapshot(script_type: str, stocks: Dict[str, Any]) -> None:
             json.dump(snapshot_data, f, ensure_ascii=False, indent=2)
 
         print(f"  📄 JSON快照已保存: {json_path}")
-
-        # 清理旧文件
-        cleanup_old_snapshots(script_type, keep_days=4)
 
     except Exception as e:
         print(f"  ⚠️ 快照保存失败: {e}")

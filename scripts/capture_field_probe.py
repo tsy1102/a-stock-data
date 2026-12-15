@@ -2118,6 +2118,10 @@ def main() -> None:
             # V17.2.28: eltdx 瘦身开关——仅 eltdx 支持 lite(跳过冗余/能力登记载荷)
             if name == "eltdx":
                 data = fn(pool, lite=args.eltdx_lite)
+            elif name == "em_fund_flow" and "push2" in collected_data:
+                from scripts.source_route_reuse import reuse_em_fund_flow_from_push2
+
+                data = reuse_em_fund_flow_from_push2(pool, collected_data["push2"], fn)
             elif name == "market_sources":
                 source_units = (
                     {
@@ -2765,6 +2769,10 @@ def main() -> None:
                 data_date=args.date,
                 market_phase=meta.get("market_phase", "unknown"),
                 pool=pool,
+                project_capture={
+                    "push2ex": collected_data.get("push2ex"),
+                    "capture_units": meta.get("capture_units", {}),
+                },
             )
             reference_status = meta["reference_repository_capture"].get("status")
             print(

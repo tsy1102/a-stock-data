@@ -379,6 +379,38 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
                     },
                 )
             )
+        # These branches belong to different KPL endpoints. Keep their names
+        # in the field identity even when they share a stock, date, or leaf.
+        for branch in ("kpl_plate_strength", "stock_changes_8201"):
+            records = doc.get(branch) if isinstance(doc, dict) else None
+            if isinstance(records, list):
+                containers.append(
+                    (
+                        f"{branch}[]",
+                        {
+                            f"__{branch}_{index}": record
+                            for index, record in enumerate(records)
+                            if isinstance(record, dict)
+                        },
+                    )
+                )
+        # KPL statistics are object responses. Preserve their endpoint paths
+        # just like list responses so same-named metrics cannot collapse.
+        for branch in ("kpl_sentiment", "kpl_up_down", "kpl_broken_ratio"):
+            record = doc.get(branch) if isinstance(doc, dict) else None
+            if isinstance(record, dict):
+                containers.append((branch, {f"__{branch}": record}))
+            elif isinstance(record, list):
+                containers.append(
+                    (
+                        f"{branch}[]",
+                        {
+                            f"__{branch}_{index}": item
+                            for index, item in enumerate(record)
+                            if isinstance(item, dict)
+                        },
+                    )
+                )
         dragon_tiger = doc.get("dragon_tiger_today") if isinstance(doc, dict) else None
         if include_context and isinstance(dragon_tiger, list):
             containers.append(
@@ -391,8 +423,17 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
                     },
                 )
             )
+        qualified_branches = {
+            "cls_market_emotion",
+            "kpl_sentiment",
+            "kpl_up_down",
+            "kpl_broken_ratio",
+            "kpl_plate_strength",
+            "stock_changes_8201",
+        }
+        residual = {key: value for key, value in doc.items() if key not in qualified_branches}
         containers.extend(
-            (None, container) for container in _record_containers(doc, source, include_context)
+            (None, container) for container in _record_containers(residual, source, include_context)
         )
         return containers
     if source == "fuyao":
@@ -461,6 +502,22 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
                         f"__hot_list_hour_{index}": record
                         for index, record in enumerate(hot_list)
                         if isinstance(record, dict)
+                    },
+                )
+            )
+        return containers
+    if source == "ftshare":
+        containers = [(None, container) for container in _record_containers(doc, source, False)]
+        market = doc.get("market") if isinstance(doc, dict) else None
+        rows = market.get("limit_up_pool_yesterday") if isinstance(market, dict) else None
+        if include_context and isinstance(rows, list):
+            containers.append(
+                (
+                    "market.limit_up_pool_yesterday[]",
+                    {
+                        f"__market_limit_up_pool_yesterday_{index}": row
+                        for index, row in enumerate(rows)
+                        if isinstance(row, dict)
                     },
                 )
             )
@@ -570,6 +627,21 @@ def load_snapshots(
                 )
                 continue
         scheme = doc.get("scheme")
+        source_meta = doc.get("__source_meta__")
+        reuse = source_meta.get("route_reuse") if isinstance(source_meta, dict) else None
+        reused_codes = (
+            set(reuse.get("codes", []))
+            if snapshot.source == "em_fund_flow"
+            and isinstance(reuse, dict)
+            and reuse.get("source") == "push2"
+            and isinstance(reuse.get("codes"), list)
+            else set()
+        )
+        if reused_codes:
+            diagnostics.append(
+                f"{snapshot.folder}/em_fund_flow: {len(reused_codes)} 条复用 push2 的记录"
+                "不作为独立碰撞证据"
+            )
         auction_meta = doc.get("auction_snapshot_meta")
         if isinstance(auction_meta, dict) and auction_meta.get("collision_eligible") is False:
             batch_witness = snapshot.batch_date_witness
@@ -614,10 +686,21 @@ def load_snapshots(
             )
             doc = dict(doc)
             doc.pop("kpl_plate_strength", None)
+        if snapshot.source == "market_sources" and doc.get("stock_changes_8201"):
+            # The adapter's date is locally generated. It cannot qualify these
+            # rows for trading-day collisions without an independent witness.
+            diagnostics.append(
+                f"{snapshot.folder}/market_sources/stock_changes_8201: "
+                "响应无独立业务日期，已排除正式碰撞"
+            )
+            doc = dict(doc)
+            doc.pop("stock_changes_8201", None)
         for path_prefix, container in _record_containers_with_paths(
             doc, snapshot.source, include_context=include_context
         ):
             for container_code, rec in container.items():
+                if container_code in reused_codes:
+                    continue
                 if not isinstance(rec, dict):
                     continue
                 sample_day = snapshot.sample_date
@@ -854,11 +937,7 @@ def load_snapshots(
                     include_structured_values=_is_ftshare_limit_up_record(
                         snapshot.source, container_code
                     ),
-                    path_prefix=(
-                        None
-                        if snapshot.source == "market_sources" and path_prefix == "kph_limit_ladder"
-                        else path_prefix
-                    ),
+                    path_prefix=path_prefix,
                     eligible_ineligible_subpaths=(
                         snapshot.batch_date_witness.get("eligible_subpaths", [])
                         if isinstance(snapshot.batch_date_witness, dict)
@@ -903,7 +982,7 @@ def load_snapshots(
                         and path_prefix == "kph_limit_ladder"
                     ):
                         source_relation_alias = _KPH_LADDER_SOURCE_RELATION["runtime_alias"]
-                        source_prefix = f"{snapshot.source}."
+                        source_prefix = f"{snapshot.source}.kph_limit_ladder."
                         if fid.startswith(source_prefix):
                             route_fid = f"{source_relation_alias}.{fid[len(source_prefix):]}"
                             route_rank_key = (route_fid, key)

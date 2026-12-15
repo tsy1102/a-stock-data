@@ -55,7 +55,7 @@
 - 来源说明：AxData 是多提供方框架；本项目当前短线采集只调用 stock_shortline_indicators_tdx（通达信路径），不据此推定 AxData 其他接口的提供方或独立性。
 - 对话确认：confirmed（2026-10-08）。按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。
 - [https://github.com/electkismet/AxData](https://github.com/electkismet/AxData) — runtime_package_repository；confirmed。确认这是 AxData 多提供方框架的运行时包仓库；本项目当前仅使用 stock_shortline_indicators_tdx，仓库关系不能推广到 AxData 的其他接口。
-  - 项目内证据：requirements.txt, get_sht_report.py
+  - 项目内证据：requirements.txt, stock_common/sc_datasource/_quotes.py
 
 ### TDX(双命名源)
 
@@ -215,27 +215,27 @@
 - 来源说明：这是历史字段标签，运行时仅映射到多源聚合容器 market_sources，不能作为开盘啦专用 API 或 KPL 独立来源身份；专用个股涨停明细身份是开盘啦(kpl_limit_up_detail) → kpl。
 - 对话确认：confirmed（2026-10-08）。按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。
 - [https://github.com/LowellLee/kpl](https://github.com/LowellLee/kpl) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
-  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+  - 项目内证据：stock_common/sc_kpl.py, core/strategy_research_data.py
 - [https://github.com/Rainynitesky/kaipanla-data-parser](https://github.com/Rainynitesky/kaipanla-data-parser) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
-  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+  - 项目内证据：stock_common/sc_kpl.py, core/strategy_research_data.py
 
 ### 开盘啦(kpl_w8)
 
 - 来源说明：开盘啦 ZhiShuStockList_W8 个股接口（apphis.longhuvip.com）；独立于 market_sources 聚合标签和 DailyLimitPerformance 明细路径；不是日常采集运行源，无官方键级 schema。。
 - 对话确认：confirmed（2026-10-08）。按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。
 - [https://github.com/LowellLee/kpl](https://github.com/LowellLee/kpl) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
-  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+  - 项目内证据：stock_common/sc_kpl.py, core/strategy_research_data.py
 - [https://github.com/Rainynitesky/kaipanla-data-parser](https://github.com/Rainynitesky/kaipanla-data-parser) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
-  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+  - 项目内证据：stock_common/sc_kpl.py, core/strategy_research_data.py
 
 ### 开盘啦(kpl_limit_up_detail)
 
 - 来源说明：开盘啦 KPL 涨停明细，独立 raw 文件；产品官网 https://www.kaipanla.com/，项目历史接口主机 apphis.longhuvip.com。与开盘红 KPH（官网 https://www.kaipanhong.com/，接口主机 apphis.kaipanhong.com）是不同产品、不同域名与不同项目来源族；官网页脚虽显示同一运营公司，但不据此合并数据源。部分字段逐值一致只证明具体字段关系，不表示同源。
 - 对话确认：confirmed（2026-10-08）。按用户确认登记仓库关系；具体仓库的关系范围及限制见 repositories.note。
 - [https://github.com/LowellLee/kpl](https://github.com/LowellLee/kpl) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
-  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+  - 项目内证据：stock_common/sc_kpl.py, core/strategy_research_data.py
 - [https://github.com/Rainynitesky/kaipanla-data-parser](https://github.com/Rainynitesky/kaipanla-data-parser) — parallel_api_reference；confirmed。按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。
-  - 项目内证据：stock_common/sc_kpl.py, get_mak_report.py
+  - 项目内证据：stock_common/sc_kpl.py, core/strategy_research_data.py
 
 ### 开盘红
 

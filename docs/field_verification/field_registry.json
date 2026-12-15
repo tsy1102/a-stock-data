@@ -188947,8 +188947,7 @@
           "docs/field_verification/adjudications/20261116_eastmoney_northbound_semantics.md",
           "docs/field_verification/research/20261116_eastmoney_northbound_capture_sample.csv",
           "stock_common/sc_datasource/_eastmoney.py",
-          "get_med_report.py",
-          "get_sht_report.py",
+          "docs/field_verification/adjudications/20261216_legacy_report_northbound_consumers.md",
           "tests/data/test_eastmoney_datacenter_contract.py"
         ],
         "sample_floor": "20261015",

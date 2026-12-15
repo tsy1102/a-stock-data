@@ -29,6 +29,124 @@ _ZHB_RUNTIME_FIELD_ALIASES = {
     ("ZHB-tipinfo", "[14]"): "tipinfo.unlock_shares_wan",
 }
 
+MARKET_SCOPED_PREFIXES = (
+    "cls_market_emotion.",
+    "kph_limit_ladder.",
+    "kpl_plate_strength[].",
+    "kpl_sentiment.",
+    "kpl_up_down.",
+    "kpl_broken_ratio.",
+    "stock_changes_8201[].",
+    "plate_rotation_matrix.",
+    "dragon_tiger_today[].",
+)
+
+# These historical registry identities have explicit endpoint-scoped decisions.
+# Other unqualified market_sources fields have no unique endpoint owner.
+_MARKET_LEGACY_SCOPED_CODES = {
+    "limit_time": ("kph_limit_ladder.limit_time", "20261119-market-sources-limit-time"),
+    "one_word": ("kph_limit_ladder.one_word", "20261126-market-sources-one-word"),
+    "popular": ("kph_limit_ladder.popular", "20261126-market-sources-popular"),
+    "Day": ("kpl_sentiment.day", "20261127-market-sources-kpl-day-mirror"),
+    "day": ("kpl_sentiment.day", "20261203-market-sources-kpl-day-normalized"),
+    "df_num": ("kpl_sentiment.df_num", "20261127-market-sources-kpl-df_num-mirror"),
+    "lbgd": ("kpl_sentiment.lbgd", "20261127-market-sources-kpl-lbgd-mirror"),
+    "strong": ("kpl_sentiment.strong", "20261127-market-sources-kpl-strong-mirror"),
+    "tip": ("kpl_sentiment.tip", "20261127-market-sources-kpl-tip-mirror"),
+    "ztjs": ("kpl_sentiment.ztjs", "20261127-market-sources-kpl-ztjs-mirror"),
+    "change_type": (
+        "stock_changes_8201[].change_type",
+        "20261117-market-sources-change-type",
+    ),
+    "DTJS": ("kpl_up_down.dt_num", "20261128-market-sources-kpl-moodnumcount-dtjs"),
+    "SZJS": ("kpl_up_down.rise_num", "20261128-market-sources-kpl-moodnumcount-szjs"),
+    "XDJS": ("kpl_up_down.fall_num", "20261128-market-sources-kpl-moodnumcount-xdjs"),
+    "ZTJS": ("kpl_up_down.zt_num", "20261127-market-sources-kpl-moodnum-ztjs-mirror"),
+    "bl": ("kpl_up_down.broken_ratio", "20261128-kpl-moodnumcount-raw-bl"),
+    "q_zrcs": ("kpl_up_down.prev_amount_wan", "20261128-market-sources-kpl-moodnumcount-q-zrcs"),
+    "qscln": ("kpl_up_down.total_amount_wan", "20261128-market-sources-kpl-moodnumcount-qscln"),
+    "dt_num": ("kpl_up_down.dt_num", "20261208-market-sources-kpl-dt-num-normalized-output"),
+    "zt_num": ("kpl_up_down.zt_num", "20261208-market-sources-kpl-zt-num-normalized-output"),
+    "prev_amount_wan": (
+        "kpl_up_down.prev_amount_wan",
+        "20261127-kpl-previous-session-market-turnover-amount",
+    ),
+    "total_amount_wan": (
+        "kpl_up_down.total_amount_wan",
+        "20261127-kpl-total-market-turnover-amount",
+    ),
+    "broken_num": (
+        "kpl_broken_ratio.broken_num",
+        "20261127-market-sources-kpl-rise-fall-broken-count",
+    ),
+    "dt": ("kpl_broken_ratio.dt", "20261127-market-sources-kpl-rise-fall-limit-down-count"),
+    "dt_ever": (
+        "kpl_broken_ratio.dt_ever",
+        "20261127-market-sources-kpl-rise-fall-ever-limit-down-count",
+    ),
+    "zt": ("kpl_broken_ratio.zt", "20261127-market-sources-kpl-rise-fall-limit-up-count"),
+    "zt_natural": (
+        "kpl_broken_ratio.zt_natural",
+        "20261127-market-sources-kpl-rise-fall-natural-limit-up-count",
+    ),
+    "limit_up_board": ("cls_market_emotion.limit_up_board", "20261127-cls-market-limit-up-board"),
+    "market_degree": (
+        "cls_market_emotion.market_degree",
+        "20261206-market-sources-cls-market-degree",
+    ),
+    "performance": (
+        "cls_market_emotion.performance",
+        "20261128-cls-previous-limit-up-next-day-performance",
+    ),
+    "preview_balance": (
+        "cls_market_emotion.preview_balance",
+        "20261206-cls-preview-turnover-amount",
+    ),
+    "preview_balance_change_px": (
+        "cls_market_emotion.preview_balance_change_px",
+        "20261206-cls-preview-turnover-change",
+    ),
+    "profit_ratio": (
+        "cls_market_emotion.profit_ratio",
+        "20261128-cls-previous-limit-up-next-day-profit-ratio",
+    ),
+    "shsz_balance": ("cls_market_emotion.shsz_balance", "20261128-cls-shsz-turnover-amount"),
+    "shsz_balance_change_px": (
+        "cls_market_emotion.shsz_balance_change_px",
+        "20261128-cls-shsz-turnover-change",
+    ),
+    "up_open_num": ("cls_market_emotion.up_open_num", "20261127-cls-market-up-open-num"),
+    "up_open_ratio": (
+        "cls_market_emotion.up_open_ratio",
+        "20261128-cls-previous-limit-up-next-day-high-open-ratio",
+    ),
+    "up_ratio": ("cls_market_emotion.up_ratio", "20261127-cls-market-up-ratio"),
+    "up_ratio_num": ("cls_market_emotion.up_ratio_num", "20261127-cls-market-up-ratio-num"),
+}
+
+_KPL_SOURCE_SCOPED_CODES = {
+    "Day": (
+        "kpl_sentiment.day",
+        "20261124-kpl-Day-sentiment-response-date-label",
+    ),
+    "ZTJS": ("kpl_up_down.zt_num", "20261124-kpl-ZTJS-limit-up-count"),
+    "date": (
+        "kpl_broken_ratio.date",
+        "20261124-kpl-date-rise-fall-response-date-label",
+    ),
+    "df_num": (
+        "kpl_sentiment.df_num",
+        "20261124-kpl-df-num-large-drawdown-count",
+    ),
+    "lbgd": (
+        "kpl_sentiment.lbgd",
+        "20261124-kpl-lbgd-current-streak-height",
+    ),
+    "strong": ("kpl_sentiment.strong", "20261124-kpl-strong-sentiment-score"),
+    "tip": ("kpl_sentiment.tip", "20261124-kpl-tip-sentiment-guidance-text"),
+    "ztjs": ("kpl_sentiment.ztjs", "20261124-kpl-ztjs-limit-up-count"),
+}
+
 
 def _lineage_aliases(source, lineage):
     """Resolve an exact registry source to its runtime source identity or identities."""
@@ -56,20 +174,58 @@ def _runtime_codes_for_source_identity(
     full_view_owners=None,
     adjudicated_full_view_owners=None,
     capture_evidence=None,
+    field_path=None,
+    field_record=None,
 ):
     """Map a registry identity to its merged and endpoint-specific runtime paths."""
 
     normalized_code = SLA.normalize_runtime_field_code(alias, code)
+    # Fuyao reuses leaf names across endpoints. The dragon-tiger contract
+    # describes a specific response branch, never the unqualified leaf.
+    if (
+        source == "同花顺-fuyao"
+        and alias == "fuyao"
+        and isinstance(field_path, str)
+        and field_path.startswith("dragon_tiger.")
+    ):
+        return (SLA.normalize_runtime_field_code(alias, f"market.{field_path}"),)
+    if (
+        source == "FTShare"
+        and alias == "ftshare"
+        and isinstance(field_path, str)
+        and field_path.startswith("market.limit_up_pool_yesterday[].")
+    ):
+        return (SLA.normalize_runtime_field_code(alias, field_path),)
+    if source == "开盘啦(kpl)" and alias == "market_sources":
+        if isinstance(field_record, dict):
+            legacy = _KPL_SOURCE_SCOPED_CODES.get(code)
+            evidence = field_record.get("status_evidence")
+            active_ids = evidence.get("adjudication_ids", []) if isinstance(evidence, dict) else []
+            if legacy and isinstance(active_ids, list) and legacy[1] in active_ids:
+                return (legacy[0],)
+        # Legacy KPL dictionary rows without an endpoint-specific decision do
+        # not uniquely identify a field in the composite runtime collector.
+        return ()
     codes = [normalized_code]
-    # ``market_sources`` is a collector aggregate whose record containers are
-    # flattened without their endpoint prefix. Registry rows with capture
+    # ``market_sources`` is a collector aggregate. Registry rows with capture
     # evidence from the KPL plate-strength list use the original column token
     # (for example ``col_17``), while the collision store sees the preserved
-    # raw object path (``raw_columns.col_17``). Project only this exact source,
+    # raw object path. Project only this exact source,
     # endpoint, and evidence path so unrelated market_sources endpoints cannot
     # be conflated by a generic ``col_N`` rewrite.
     if source == "市场源(market_sources)" and alias == "market_sources":
         capture_evidence = capture_evidence if isinstance(capture_evidence, list) else []
+        codes = []
+        if normalized_code.startswith(MARKET_SCOPED_PREFIXES):
+            codes.append(normalized_code)
+        legacy = _MARKET_LEGACY_SCOPED_CODES.get(normalized_code)
+        if legacy and isinstance(field_record, dict):
+            # No implicit promotion of a bare code. The caller must provide
+            # the exact registry decision that binds it to this endpoint.
+            evidence = field_record.get("status_evidence")
+            active_ids = evidence.get("adjudication_ids", []) if isinstance(evidence, dict) else []
+            if isinstance(active_ids, list) and legacy[1] in active_ids:
+                codes.append(legacy[0])
         prefix = "kpl_plate_strength.[*]."
         for item in capture_evidence:
             if not isinstance(item, dict):
@@ -80,9 +236,14 @@ def _runtime_codes_for_source_identity(
             runtime_path = path[len(prefix) :]
             if runtime_path.rsplit(".", 1)[-1] != code:
                 continue
-            runtime_path = SLA.normalize_runtime_field_code(alias, runtime_path)
+            runtime_path = SLA.normalize_runtime_field_code(
+                alias, f"kpl_plate_strength[].{runtime_path}"
+            )
             if runtime_path not in codes:
                 codes.append(runtime_path)
+        # A bare code in this aggregate has no unique endpoint owner. Keep it
+        # in the registry for historical review without projecting an anchor.
+        return tuple(codes)
     prefix = _ZHB_RUNTIME_PATH_PREFIXES.get(source) if alias == "zhb" else None
     if prefix and normalized_code != prefix and not normalized_code.startswith(f"{prefix}."):
         qualified_code = SLA.normalize_runtime_field_code(alias, f"{prefix}.{normalized_code}")
@@ -354,6 +515,8 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 full_view_owners,
                 adjudicated_full_view_owners,
                 candidate.get("capture_evidence"),
+                candidate.get("path"),
+                candidate,
             ):
                 alias_identity_owners[(alias, runtime_code)].add((candidate_source, candidate_code))
 
@@ -370,6 +533,23 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         and isinstance(field.get("source"), str)
         and isinstance(field.get("code"), str)
     }
+    registry_fields_by_identity = defaultdict(list)
+    for field in source_fields:
+        if not isinstance(field, dict):
+            continue
+        source, code = field.get("source"), field.get("code")
+        if not isinstance(source, str) or not isinstance(code, str):
+            continue
+        registry_fields_by_identity[(source, code)].append(field)
+
+    def mapping_field_record(source, alias, code):
+        matches = [
+            field
+            for field in registry_fields_by_identity.get((source, code), [])
+            if alias in _lineage_aliases(source, lineage)
+        ]
+        return matches[0] if len(matches) == 1 else None
+
     for (alias, full_view_code), owners in full_view_owners.items():
         if alias != "zhb" or not owners:
             continue
@@ -440,6 +620,8 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     full_view_owners,
                     adjudicated_full_view_owners,
                     field.get("capture_evidence"),
+                    field.get("path"),
+                    field,
                 ):
                     runtime_identity = (alias, runtime_code)
                     if alias != "zhb" or len(alias_identity_owners[runtime_identity]) == 1:
@@ -459,6 +641,8 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     full_view_owners,
                     adjudicated_full_view_owners,
                     field.get("capture_evidence"),
+                    field.get("path"),
+                    field,
                 ):
                     runtime_identity = (alias, runtime_code)
                     owner_statuses = {
@@ -481,6 +665,8 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 full_view_owners,
                 adjudicated_full_view_owners,
                 field.get("capture_evidence"),
+                field.get("path"),
+                field,
             ):
                 runtime_identity = (alias, runtime_code)
                 context["verified_target_exclusions"].add(runtime_identity)
@@ -541,6 +727,11 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
     for mapping in registry.get("mappings", []):
         if not isinstance(mapping, dict):
             continue
+        # The legacy extractor assigned this relation to rows without an
+        # explicit equivalence marker. It is not positive evidence, even when
+        # both endpoints are verified.
+        if mapping.get("relation") != "same_number_same_meaning":
+            continue
         left = mapping.get("from", {})
         right = mapping.get("to", {})
         if not isinstance(left, dict) or not isinstance(right, dict):
@@ -552,6 +743,7 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
         if not isinstance(left_code, str) or not isinstance(right_code, str):
             continue
         for left_alias in left_aliases:
+            left_record = mapping_field_record(left.get("source"), left_alias, left_code)
             left_codes = _runtime_codes_for_source_identity(
                 left.get("source"),
                 left_alias,
@@ -559,9 +751,16 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                 explicit_runtime_owners,
                 full_view_owners,
                 adjudicated_full_view_owners,
-                left.get("capture_evidence"),
+                (
+                    left_record.get("capture_evidence")
+                    if left_record
+                    else left.get("capture_evidence")
+                ),
+                left_record.get("path") if left_record else None,
+                left_record,
             )
             for right_alias in right_aliases:
+                right_record = mapping_field_record(right.get("source"), right_alias, right_code)
                 right_codes = _runtime_codes_for_source_identity(
                     right.get("source"),
                     right_alias,
@@ -569,10 +768,24 @@ def load_registry_context(registry_path, source_lineage_loader, set_source_linea
                     explicit_runtime_owners,
                     full_view_owners,
                     adjudicated_full_view_owners,
-                    right.get("capture_evidence"),
+                    (
+                        right_record.get("capture_evidence")
+                        if right_record
+                        else right.get("capture_evidence")
+                    ),
+                    right_record.get("path") if right_record else None,
+                    right_record,
                 )
                 for normalized_left_code in left_codes:
                     for normalized_right_code in right_codes:
+                        # Historical mappings remain in the registry for audit.
+                        # Only current, exact verified identities can serve as
+                        # positive controls in the runtime collision workflow.
+                        if (left_alias, normalized_left_code) not in context["verified"] or (
+                            right_alias,
+                            normalized_right_code,
+                        ) not in context["verified"]:
+                            continue
                         if (
                             left_alias == "zhb"
                             and len(alias_identity_owners[(left_alias, normalized_left_code)]) != 1

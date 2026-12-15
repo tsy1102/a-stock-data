@@ -2,7 +2,7 @@ from collections import defaultdict
 from datetime import date, datetime
 
 from scripts.collision_dates import Snapshot, TRADING
-from scripts.collision_snapshots import load_snapshots
+from scripts.collision_snapshots import _flatten, _record_containers_with_paths, load_snapshots
 from scripts.field_evidence_coverage import build_field_coverage
 
 
@@ -378,11 +378,29 @@ def test_market_sources_request_metadata_is_not_flattened_as_a_field():
         allowed_trading_dates={"20261118"},
     )
 
-    assert store["market_sources.limit_count"]["vals"] == {
+    assert store["market_sources.kph_limit_ladder.limit_count"]["vals"] == {
         ("002685", "T:20261118"): 4,
     }
+    assert "market_sources.limit_count" not in store
     assert "market_sources.requested_trade_date" not in store
     assert not any("requested_trade_date" in field for field in store)
+
+
+def test_market_sources_distinct_endpoint_leaves_keep_their_paths():
+    containers = _record_containers_with_paths(
+        {
+            "kpl_plate_strength": [{"code": "000001", "name": "板块", "change_pct": 1}],
+            "stock_changes_8201": [{"code": "000001", "name": "股票", "change_pct": 2}],
+        },
+        "market_sources",
+    )
+    flattened = []
+    for prefix, records in containers:
+        for record in records.values():
+            _flatten(record, "market_sources", "", "", "", flattened, path_prefix=prefix)
+    assert ("market_sources.kpl_plate_strength[].change_pct", 1) in flattened
+    assert ("market_sources.stock_changes_8201[].change_pct", 2) in flattened
+    assert not any(field == "market_sources.change_pct" for field, _ in flattened)
 
 
 def test_market_sources_cls_emotion_preserves_deep_field_paths():

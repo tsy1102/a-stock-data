@@ -193,10 +193,10 @@ def test_strategy_excludes_name_risk_and_reports_optional_field_coverage():
     )
     report = val.render_strategy_report(snapshot).markdown("", NOW)
     assert "600100" not in report and "600101" not in report
-    assert "| 质量估值 | 12 | 6 | 4 | 1 | 1 |" in report
+    assert "| 相对估值 | 12 | 6 | 4 | 1 | 1 |" in report
     assert "| 相对趋势 | 0 | 0 | 0 | 0 | 0 |" in report
     assert "600102" not in report.split("## 风险待核")[0]
-    assert "| 质量估值 | 600102 |" in report.split("## 风险待核")[1]
+    assert "| 相对估值 | 600102 |" in report.split("## 风险待核")[1]
 
 
 def test_strategy_history_uses_only_prior_complete_trade_dates(monkeypatch):

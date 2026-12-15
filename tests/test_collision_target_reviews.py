@@ -229,13 +229,16 @@ def test_repository_zhb_tipinfo_deferrals_match_runtime_branch_paths():
 
 def test_repository_market_sources_kpl_col11_deferral_matches_raw_runtime_path():
     loaded, warnings, usable = target_reviews.load_reviews()
-    targets = ["market_sources.raw_columns.col_11", "market_sources.raw_columns.col_12"]
+    targets = [
+        "market_sources.kpl_plate_strength[].raw_columns.col_11",
+        "market_sources.kpl_plate_strength[].raw_columns.col_12",
+    ]
 
     active, deferred = target_reviews.filter_targets(targets, loaded)
 
     assert usable is True
     assert warnings == []
-    assert active == ["market_sources.raw_columns.col_12"]
+    assert active == ["market_sources.kpl_plate_strength[].raw_columns.col_12"]
     assert [row["field_id"] for row in deferred] == ["市场源(market_sources)::col_11"]
 
 

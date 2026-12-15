@@ -2117,8 +2117,8 @@ def get_hot_concepts(code: str) -> List[Dict[str, Any]]:
     """V17.3.4 (2026-09-21): 热门概念访问器——零状态、lazy、try/except。
 
     沿用 get_zt_streak_info 的规范模式：不在 get_canonical_stock_data 热路径内调用
-    （避免新增网络延迟），由各报告脚本在自身概念/热门段按需调用（与 get_sht_report.py:2203
-    同款）。返回东财 em_hot_concept 概念列表 [{'concept','code','reason',...}]，异常时返回 []。
+    （避免新增网络延迟），由需要概念信息的调用方按需调用。
+    返回东财 em_hot_concept 概念列表 [{'concept','code','reason',...}]，异常时返回 []。
     """
     try:
         from stock_common import em_hot_concept

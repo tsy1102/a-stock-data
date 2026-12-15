@@ -40,6 +40,13 @@ def get_zhb_stock_names() -> Dict[str, str]:
     return dict(archive.stock_name_map) if archive is not None else {}
 
 
+def get_zhb_stock_name(code: str) -> str:
+    """Read a stock name from retained local packages without a network request."""
+    from core.zhb_client import get_stock_name_from_zhb_offline_only
+
+    return get_stock_name_from_zhb_offline_only(code) or ""
+
+
 def get_zhb_local_stat_tables(
     day: _date, *, with_valuation: bool = False
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
@@ -326,6 +333,7 @@ __all__ = [
     'get_zhb_industry_map',
     'get_zhb_local_stat_tables',
     'get_zhb_stock_names',
+    'get_zhb_stock_name',
     'get_zhb_main_net_buy',
     'get_zhb_market_snapshot',
     'get_zhb_market_stat2_snapshot',

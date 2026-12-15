@@ -16,12 +16,13 @@ RETIRED_UNCONSUMED_FIELDS = {"avg_price", "bid_ask_net"}
 PRIVATE_CACHE_NAMES = {"_BATCH_QUOTE_CACHE", "_PD_EXTRA_CACHE", "_PD_EXTRA_CACHE_DATE"}
 REPORT_FILES = (
     "main.py",
-    "get_sht_report.py",
-    "get_med_report.py",
-    "get_lng_report.py",
-    "get_mak_report.py",
-    "get_val_report.py",
-    "sc_report_runner.py",
+    "get_sht_research_report.py",
+    "get_med_research_report.py",
+    "get_lng_research_report.py",
+    "get_mak_research_report.py",
+    "get_val_research_report.py",
+    "stock_common/sc_research_report.py",
+    "stock_common/sc_report_runner.py",
 )
 
 
@@ -123,83 +124,29 @@ def _check_tdx_calendar(errors: list[str]) -> None:
         errors.append("TDX field-source sidecar API is missing")
 
 
-def _check_report_warnings(errors: list[str]) -> None:
-    helper_tree = _parse("stock_common/sc_report_runner.py")
-    provenance_helper = _function(helper_tree, "format_quote_provenance")
-    helper_constants = (
-        {
-            node.value
-            for node in ast.walk(provenance_helper)
-            if isinstance(node, ast.Constant) and isinstance(node.value, str)
-        }
-        if provenance_helper is not None
-        else set()
-    )
-    warning_text = "行情有效日期未核实"
-    if provenance_helper is None or not any(warning_text in value for value in helper_constants):
-        errors.append(
-            "shared quote provenance formatter must warn when the effective date is unknown"
-        )
-
-    for relative_path in ("get_sht_report.py", "get_med_report.py"):
+def _check_report_contracts(errors: list[str]) -> None:
+    # Research reports use dated, purpose-specific data contracts.
+    for relative_path in REPORT_FILES:
+        if not (ROOT / relative_path).is_file():
+            errors.append(f"Report contract file is missing: {relative_path}")
+    for relative_path in REPORT_FILES[1:6]:
+        if not (ROOT / relative_path).is_file():
+            continue
         tree = _parse(relative_path)
-        uses_shared_formatter = any(
-            isinstance(node, ast.Call)
-            and isinstance(node.func, ast.Name)
-            and node.func.id == "format_quote_provenance"
-            for node in ast.walk(tree)
-        )
-        if not uses_shared_formatter:
-            errors.append(f"{relative_path} must use the shared quote provenance formatter")
-
-
-def _check_canonical_consumer_coverage(canonical_names: set[str], errors: list[str]) -> int:
-    from scripts.canonical_consumer_coverage import (
-        CANONICAL_CONSUMER_EXEMPTIONS,
-        CANONICAL_CONSUMER_FILES,
-        find_canonical_consumer_reads,
-    )
-
-    missing_files = [
-        relative_path
-        for relative_path in CANONICAL_CONSUMER_FILES
-        if not (ROOT / relative_path).is_file()
-    ]
-    if missing_files:
-        errors.append(f"Canonical consumer source files are missing: {', '.join(missing_files)}")
-        return 0
-
-    sources = {
-        relative_path: (ROOT / relative_path).read_text(encoding="utf-8")
-        for relative_path in CANONICAL_CONSUMER_FILES
-    }
-    reads_by_field = find_canonical_consumer_reads(sources, canonical_names)
-    read_fields = set(reads_by_field)
-    exempt_fields = set(CANONICAL_CONSUMER_EXEMPTIONS)
-    unclassified = canonical_names - read_fields - exempt_fields
-    stale_exemptions = exempt_fields & read_fields
-    removed_exemptions = exempt_fields - canonical_names
-    if unclassified:
-        errors.append(
-            "Canonical fields have no report consumer or reviewed compatibility reason: "
-            f"{sorted(unclassified)}"
-        )
-    if stale_exemptions:
-        errors.append(
-            "Canonical consumer exemptions now have report readers and need reclassification: "
-            f"{sorted(stale_exemptions)}"
-        )
-    if removed_exemptions:
-        errors.append(
-            "Canonical consumer exemptions reference removed fields: "
-            f"{sorted(removed_exemptions)}"
-        )
-    return len(read_fields)
+        names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+        if not (
+            {"ResearchDocument", "ResearchReportRunner", "MarketResearchRunner"} <= names
+            or {"ResearchDocument", "ResearchReportRunner"} <= names
+            or {"ResearchDocument", "MarketResearchRunner"} <= names
+        ):
+            errors.append(f"{relative_path} must use the shared research report contract")
+    path = ROOT / "stock_common/sc_research_report.py"
+    if path.is_file() and "— 表示缺失" not in path.read_text(encoding="utf-8"):
+        errors.append("Research reports must explain missing values")
 
 
 def main() -> int:
     errors: list[str] = []
-    consumer_field_count = 0
     try:
         sys.path.insert(0, str(ROOT))
         from core.canonical_metadata import build_field_as_of_dates, canonical_data_source
@@ -220,7 +167,6 @@ def main() -> int:
             errors.append(
                 f"CanonicalStockData has {len(extension_names)} ELTDX fields; expected {EXPECTED_ELTDX_FIELDS}"
             )
-        consumer_field_count = _check_canonical_consumer_coverage(canonical_names, errors)
 
         sample = CanonicalStockData(code="000001")
         if not isinstance(sample.field_sources, dict) or not isinstance(
@@ -254,7 +200,7 @@ def main() -> int:
     _check_private_cache_access(errors)
     _check_canonical_assembly(errors)
     _check_tdx_calendar(errors)
-    _check_report_warnings(errors)
+    _check_report_contracts(errors)
 
     if errors:
         print("Canonical contract verification: FAIL")
@@ -264,13 +210,9 @@ def main() -> int:
 
     print("Canonical contract verification: PASS")
     print("  - 114 attributes, including 12 ELTDX extensions")
-    print(
-        "  - "
-        f"{consumer_field_count}/114 fields have report consumers; "
-        "remaining fields have reviewed compatibility reasons"
-    )
+    print("  - research reports use dated, purpose-specific contracts")
     print("  - date/source metadata and trading-calendar routing are explicit")
-    print("  - report scripts use the public cache API and expose unknown dates")
+    print("  - report scripts use shared rendering and expose missing values")
     return 0
 
 

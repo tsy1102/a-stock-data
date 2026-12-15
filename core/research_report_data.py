@@ -8,10 +8,14 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Literal
 
-from core.tdx_client import tdx_get_security_bars
+from core.tdx_client import tdx_get_security_bars, tdx_get_tencent_closing_quotes
 from stock_common.enrich_helpers import cninfo_announcement_pdf_markdown
 from stock_common.sc_datasource import get_sina_financial_report_raw, get_strategic_announcements
-from stock_common.sc_datasource import get_zhb_data_date, get_zhb_single_stock_data
+from stock_common.sc_datasource import (
+    get_zhb_data_date,
+    get_zhb_single_stock_data,
+    get_zhb_stock_name,
+)
 from stock_common.sc_fuyao import (
     fuyao_to_thscode,
     get_fuyao_adjustment_factors,
@@ -58,6 +62,23 @@ def timestamp_ms(value: Any) -> datetime | None:
 def last_closed_day(now: datetime) -> date:
     local = now.astimezone(SHANGHAI)
     return previous_trading_day(local.date(), include_current=local.time() >= time(15))
+
+
+def report_stock_names(codes: list[str], cutoff: date) -> dict[str, str]:
+    """Prefer dated closing names and mark local fallback names as unverified."""
+    try:
+        quotes = tdx_get_tencent_closing_quotes(codes, cutoff)
+    except Exception:
+        quotes = {}
+    names = {}
+    for code in codes:
+        name = quotes.get(code, {}).get("name")
+        clean = "".join(name.split()) if isinstance(name, str) else ""
+        if not clean:
+            local = "".join(get_zhb_stock_name(code).split())
+            clean = f"{local}（简称待核）" if local else ""
+        names[code] = clean
+    return names
 
 
 @dataclass(frozen=True)

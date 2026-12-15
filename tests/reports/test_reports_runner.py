@@ -11,11 +11,10 @@
      - **并发上限 3**（asyncio.Semaphore(3)）
      - **单股失败隔离**（一只炸了不影响整批，状态标记"数据失败"）
      - prefetch_fn / prefetch_async_fn 钩子被调用且**异常不阻塞整批**
-     - snapshot_data → save_snapshot 落盘
   3. upload_multi_reports 上传编排（跳过失败项 / name_resolver / GD 失败标记）
 
 设计约束：**纯离线**——create_async_session 被替换为假 session，
-generator_fn 只写本地临时文件；save_snapshot / GD 上传均打桩。
+generator_fn 只写本地临时文件；GD 上传均打桩。
 """
 
 from __future__ import annotations
@@ -258,20 +257,6 @@ class TestExecuteBatchPipeline(unittest.TestCase):
         res2, _ = self._run(r, _ok_generator_factory(), prefetch_async_fn=_aboom)
         self.assertEqual([x["status"] for x in res2["results"]], ["成功", "成功"])
 
-    # ── 6. 快照落盘 ───────────────────────────────────────────────
-    def test_snapshot_data_triggers_save_snapshot(self):
-        payload = {"600519": {"score": 88}}
-        r = _make_runner(self.out, codes=["600519"])
-        with mock.patch("stock_common.analyze_history.save_snapshot") as m:
-            self._run(r, _ok_generator_factory(), snapshot_data=payload)
-        m.assert_called_once_with("tst", payload)
-
-    def test_snapshot_skipped_when_falsy(self):
-        r = _make_runner(self.out, codes=["600519"])
-        with mock.patch("stock_common.analyze_history.save_snapshot") as m:
-            self._run(r, _ok_generator_factory(), snapshot_data=None)
-        m.assert_not_called()
-
     # ── 7. session 必定关闭 ───────────────────────────────────────
     def test_session_is_closed_even_on_generator_failure(self):
         async def _gen(session, code, path, **_kw):
@@ -369,25 +354,9 @@ class TestUploadMultiReports(unittest.TestCase):
 
 
 class TestDefaultResolveName(unittest.TestCase):
-    """_default_resolve_name：sc_snapshot 优先，异常回退空串。"""
-
-    def test_resolves_from_sc_snapshot(self):
-        r = _make_runner("/tmp/out")
-        with mock.patch(
-            "stock_common.sc_snapshot.get", return_value={"name": "贵州茅台"}, create=True
-        ):
-            self.assertEqual(r._default_resolve_name("600519"), "贵州茅台")
-
-    def test_falls_back_to_empty_string_on_error(self):
-        r = _make_runner("/tmp/out")
-
-        def _boom(code):
-            raise RuntimeError("snapshot unavailable")
-
-        with mock.patch("stock_common.sc_snapshot.get", _boom, create=True):
-            # 二级 tdx_get_quote_full 在离线环境同样失败 → 必须回退为 ""
-            self.assertEqual(r._default_resolve_name("600519"), "")
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_uses_local_name_or_code(self):
+        runner = _make_runner(".", codes=["600519"])
+        with mock.patch("stock_common.sc_datasource.get_zhb_stock_name", return_value="贵州茅台"):
+            self.assertEqual(runner._default_resolve_name("600519"), "贵州茅台")
+        with mock.patch("stock_common.sc_datasource.get_zhb_stock_name", return_value=""):
+            self.assertEqual(runner._default_resolve_name("600519"), "600519")

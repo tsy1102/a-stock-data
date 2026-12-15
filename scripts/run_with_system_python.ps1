@@ -4,7 +4,7 @@
 # Purpose: Select a verified Python 3.12 runtime and forward the command arguments.
 #
 # Usage (PowerShell):
-#   .\scripts\run_with_system_python.ps1 get_sht_report.py 600519 --no-upload
+#   .\scripts\run_with_system_python.ps1 get_sht_research_report.py 600519 --no-upload
 #
 # If execution policy blocks the script, allow this invocation only:
 #   pwsh.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_with_system_python.ps1 ...

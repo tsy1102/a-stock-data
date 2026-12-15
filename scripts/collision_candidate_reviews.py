@@ -21,7 +21,7 @@ from typing import Any
 
 SCHEMA_VERSION = 1
 # Bump when candidate methods, normalization, precision, sample qualification, or field identity changes.
-METHOD_VERSION = "collision-candidate-v10"
+METHOD_VERSION = "collision-candidate-v12"
 SUPPORTED_REPORT_METHOD_VERSIONS = frozenset(
     {
         "collision-candidate-v1",
@@ -33,6 +33,8 @@ SUPPORTED_REPORT_METHOD_VERSIONS = frozenset(
         "collision-candidate-v7",
         "collision-candidate-v8",
         "collision-candidate-v9",
+        "collision-candidate-v10",
+        "collision-candidate-v11",
         METHOD_VERSION,
     }
 )

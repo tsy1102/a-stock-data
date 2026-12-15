@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from core.research_report_data import AnomalyEvidence, Announcement, SHANGHAI
+from core.research_report_data import last_closed_day, report_stock_names
 from stock_common.sc_report_runner import BaseReportRunner
 
 MISSING = "—"
@@ -61,8 +62,8 @@ class ResearchDocument:
     summary: list[str]
     sections: list[str]
 
-    def markdown(self, code: str, now: datetime) -> str:
-        heading = " ".join(part for part in (code, self.title) if part)
+    def markdown(self, code: str, now: datetime, name: str = "") -> str:
+        heading = " ".join(part for part in (code, text(name, 40), self.title) if part)
         return "\n".join(
             [
                 f"# {heading}",
@@ -102,6 +103,7 @@ class ResearchReportRunner(BaseReportRunner):
         super().__init__(f"get_{horizon}_research_report", f"{horizon}_research", description)
         self.build = build
         self.prepare = prepare
+        self.stock_names: dict[str, str] = {}
 
     def execute_pipeline(self) -> dict[str, Any]:
         now = datetime.now(SHANGHAI)
@@ -111,25 +113,33 @@ class ResearchReportRunner(BaseReportRunner):
 
         def prepare(codes: list[str]) -> dict[str, Any]:
             nonlocal run
-            assert prepare_run is not None
-            run = prepare_run(codes, now)
-            return {code: row for code, row in run.anomalies.items() if row.observed_at}
+            self.stock_names = report_stock_names(codes, last_closed_day(now))
+            if prepare_run is not None:
+                run = prepare_run(codes, now)
+                return {code: row for code, row in run.anomalies.items() if row.observed_at}
+            return {}
 
         async def generate(_session: Any, code: str, output: str) -> None:
             if run is None:
                 raise RuntimeError("研究数据准备失败，无法建立本轮基准")
             report = await asyncio.to_thread(self.build, code, run)
-            Path(output).write_text(report.markdown(code, run.now), encoding="utf-8", newline="\n")
+            Path(output).write_text(
+                report.markdown(code, run.now, self.stock_names.get(code, "")),
+                encoding="utf-8",
+                newline="\n",
+            )
 
         return self.execute_batch_pipeline(
             self.report_type,
             generate,
-            prefetch_fn=prepare if prepare_run else None,
-            prefetch_label="合格的同花顺盘后异动快照",
+            prefetch_fn=prepare,
+            prefetch_label="股票名称与报告证据",
         )
 
     def upload_reports(self, drive: Any, folder_id: str, results: Any) -> None:
-        self.upload_multi_reports(drive, folder_id, results)
+        self.upload_multi_reports(
+            drive, folder_id, results, name_resolver=lambda code: self.stock_names.get(code) or code
+        )
 
     def run(self) -> dict[str, Any]:
         result = super().run()

@@ -194,10 +194,10 @@ def apply_adjudications(
         )
         candidate_ids = (left_id, right_id)
         _target_field_id, _target_alias = _candidate_identity_for_source(
-            candidate_ids, target, lineage, "target"
+            candidate_ids, target, lineage, "target", by_identity.get(target)
         )
         _anchor_field_id, anchor_alias = _candidate_identity_for_source(
-            candidate_ids, anchor, lineage, "anchor"
+            candidate_ids, anchor, lineage, "anchor", by_identity.get(anchor)
         )
         if _target_field_id == _anchor_field_id:
             raise ValueError("target and anchor resolve to the same collision endpoint")

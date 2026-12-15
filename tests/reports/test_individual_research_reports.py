@@ -17,6 +17,26 @@ from stock_common import sc_kline_cache
 from stock_common.sc_research_report import ResearchReportRunner
 
 
+def test_report_names_prefer_dated_quotes_and_mark_local_fallback(monkeypatch):
+    cutoff = date(2026, 11, 30)
+    calls = []
+    monkeypatch.setattr(
+        data, "get_zhb_stock_name", lambda code: "本地名称" if code == "600001" else ""
+    )
+
+    def quotes(codes, day):
+        calls.append((codes, day))
+        return {"600002": {"name": "腾讯名称"}}
+
+    monkeypatch.setattr(data, "tdx_get_tencent_closing_quotes", quotes)
+    assert data.report_stock_names(["600001", "600002", "600003"], cutoff) == {
+        "600001": "本地名称（简称待核）",
+        "600002": "腾讯名称",
+        "600003": "",
+    }
+    assert calls == [(["600001", "600002", "600003"], cutoff)]
+
+
 @pytest.mark.parametrize(
     ("stamp", "expected"),
     [
@@ -121,6 +141,10 @@ def test_sina_uses_only_disclosed_periods_and_preserves_zero(monkeypatch):
 def test_actual_report_runner_writes_dated_markdown_with_empty_sources(
     monkeypatch, tmp_path, horizon, module, section
 ):
+    monkeypatch.setattr(
+        "stock_common.sc_research_report.report_stock_names",
+        lambda codes, day: {"600519": "贵州茅台"},
+    )
     monkeypatch.setattr("sys.argv", [module.__file__, "600519", "-o", str(tmp_path), "--no-upload"])
     monkeypatch.setattr(module, "announcements", lambda *a, **k: [])
     if module is short_report:
@@ -142,13 +166,24 @@ def test_actual_report_runner_writes_dated_markdown_with_empty_sources(
     markdown = path.read_text(encoding="utf-8")
     assert _STOCK_RE.fullmatch(path.name)
     assert f"_{horizon}_research_" in path.name
+    assert markdown.startswith("# 600519 贵州茅台 ")
     assert "## 先看结论" in markdown and f"## {section}" in markdown
     assert "0.00" not in markdown
 
 
-def test_main_research_selection_runs_only_three_new_reports(monkeypatch, tmp_path):
+@pytest.mark.parametrize("compat", [False, True])
+def test_main_research_selection_runs_only_three_new_reports(monkeypatch, tmp_path, compat):
     monkeypatch.setattr(
-        "sys.argv", ["main.py", "--research", "--all", "600519", "-o", str(tmp_path), "--no-upload"]
+        "sys.argv",
+        [
+            "main.py",
+            *(["--research"] if compat else []),
+            "--all",
+            "600519",
+            "-o",
+            str(tmp_path),
+            "--no-upload",
+        ],
     )
     called = []
 

@@ -20,7 +20,7 @@
           "status": "confirmed",
           "evidence_files": [
             "requirements.txt",
-            "get_sht_report.py"
+            "stock_common/sc_datasource/_quotes.py"
           ],
           "note": "确认这是 AxData 多提供方框架的运行时包仓库；本项目当前仅使用 stock_shortline_indicators_tdx，仓库关系不能推广到 AxData 的其他接口。"
         }
@@ -571,7 +571,7 @@
           "status": "confirmed",
           "evidence_files": [
             "stock_common/sc_kpl.py",
-            "get_mak_report.py"
+            "core/strategy_research_data.py"
           ],
           "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
         },
@@ -581,7 +581,7 @@
           "status": "confirmed",
           "evidence_files": [
             "stock_common/sc_kpl.py",
-            "get_mak_report.py"
+            "core/strategy_research_data.py"
           ],
           "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
         }
@@ -610,7 +610,7 @@
           "status": "confirmed",
           "evidence_files": [
             "stock_common/sc_kpl.py",
-            "get_mak_report.py"
+            "core/strategy_research_data.py"
           ],
           "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
         },
@@ -620,7 +620,7 @@
           "status": "confirmed",
           "evidence_files": [
             "stock_common/sc_kpl.py",
-            "get_mak_report.py"
+            "core/strategy_research_data.py"
           ],
           "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
         }
@@ -992,7 +992,7 @@
           "status": "confirmed",
           "evidence_files": [
             "stock_common/sc_kpl.py",
-            "get_mak_report.py"
+            "core/strategy_research_data.py"
           ],
           "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
         },
@@ -1002,7 +1002,7 @@
           "status": "confirmed",
           "evidence_files": [
             "stock_common/sc_kpl.py",
-            "get_mak_report.py"
+            "core/strategy_research_data.py"
           ],
           "note": "按用户确认作为开盘啦/KPL 接口参考之一；与另一个并列确认仓库同时记录，当前证据不指定唯一代码来源。"
         }

@@ -53,8 +53,8 @@ TENCENT_RAW_INDEXES = {
     # AxData currently labels raw index 39 as pe_dynamic. The project registry
     # identifies index 39 as PE(TTM); the current dynamic PE is looked up below.
     "pe_dynamic": 39,
-    "total_market_value": 44,
-    "float_market_value": 45,
+    "total_market_value": 45,
+    "float_market_value": 44,
     "pb": 46,
     "limit_up_price": 47,
     "limit_down_price": 48,

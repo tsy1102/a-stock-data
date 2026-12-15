@@ -4,6 +4,6 @@
 
 示例：
 
-    .\scripts\run_tests.ps1 -Mode module -Path tests\reports\test_reports_pipeline.py
+    .\scripts\run_tests.ps1 -Mode module -Path tests\reports\test_individual_research_reports.py
 
 测试文件以 test_ 开头；完整入口和网络测试边界见[测试说明](../README.md)。

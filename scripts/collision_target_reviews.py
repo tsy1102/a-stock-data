@@ -12,6 +12,10 @@ from typing import Any
 
 from scripts import field_registry_api as FRA
 from scripts import source_lineage_api as SLA
+from scripts.collision_registry_context import (
+    MARKET_SCOPED_PREFIXES,
+    _runtime_codes_for_source_identity,
+)
 
 SCHEMA_VERSION = 1
 VERIFY_DIR = Path(__file__).resolve().parents[1] / "docs" / "field_verification"
@@ -30,7 +34,7 @@ def _market_sources_capture_aliases() -> dict[tuple[str, str], tuple[str, ...]]:
 
     The registry uses ``市场源(market_sources)::col_N`` for these legacy raw
     slots, while collision snapshots retain them under
-    ``market_sources.raw_columns.col_N``. Keep this mapping evidence-bound to
+    ``market_sources.kpl_plate_strength[].raw_columns.col_N``. Keep this mapping evidence-bound to
     the specific KPL endpoint recorded by each registry identity.
     """
     try:
@@ -58,11 +62,45 @@ def _market_sources_capture_aliases() -> dict[tuple[str, str], tuple[str, ...]]:
             runtime_path = path[len(prefix) :]
             if runtime_path.rsplit(".", 1)[-1] != code:
                 continue
-            normalized = SLA.normalize_runtime_field_code("market_sources", runtime_path)
+            normalized = SLA.normalize_runtime_field_code(
+                "market_sources", f"kpl_plate_strength[].{runtime_path}"
+            )
             aliases.setdefault((source, code), [])
             if normalized not in aliases[(source, code)]:
                 aliases[(source, code)].append(normalized)
     return {identity: tuple(paths) for identity, paths in aliases.items()}
+
+
+@lru_cache(maxsize=1)
+def _scoped_registry_paths() -> dict[tuple[str, str], str]:
+    """Resolve registered paths whose runtime identity includes an endpoint."""
+    try:
+        records = FRA.source_field_records()
+    except (OSError, ValueError, TypeError):
+        return {}
+    return {
+        (record["source"], record["code"]): (
+            f"market.{record['path']}" if record["source"] == "同花顺-fuyao" else record["path"]
+        )
+        for record in records
+        if record.get("source") in {"同花顺-fuyao", "FTShare"}
+        and isinstance(record.get("code"), str)
+        and isinstance(record.get("path"), str)
+        and record["path"].startswith(("dragon_tiger.", "market.limit_up_pool_yesterday[]."))
+    }
+
+
+@lru_cache(maxsize=1)
+def _market_registry_records() -> dict[tuple[str, str], dict[str, Any]]:
+    try:
+        records = FRA.source_field_records()
+    except (OSError, ValueError, TypeError):
+        return {}
+    return {
+        (record["source"], record["code"]): record
+        for record in records
+        if isinstance(record.get("source"), str) and isinstance(record.get("code"), str)
+    }
 
 
 def _valid_review(review: Any) -> tuple[bool, str | None]:
@@ -220,6 +258,11 @@ def filter_targets(
             if alias not in runtime_sources:
                 continue
             normalized_code = SLA.normalize_runtime_field_code(alias, code)
+            if (alias, source) in {("fuyao", "同花顺-fuyao"), ("ftshare", "FTShare")}:
+                scoped_path = _scoped_registry_paths().get((source, code))
+                if scoped_path:
+                    identities.add((alias, scoped_path))
+                    continue
             zhb_branch = _ZHB_RUNTIME_PATH_PREFIXES.get(source) if alias == "zhb" else None
             if (
                 zhb_branch
@@ -227,12 +270,35 @@ def filter_targets(
                 and not normalized_code.startswith(f"{zhb_branch}.")
             ):
                 normalized_code = f"{zhb_branch}.{normalized_code}"
-            identities.add((alias, normalized_code))
-            if alias == "market_sources":
-                identities.update(
-                    (alias, runtime_code)
-                    for runtime_code in _market_sources_capture_aliases().get((source, code), ())
+            if alias == "market_sources" and source in {
+                "市场源(market_sources)",
+                "开盘啦(kpl)",
+            }:
+                record = _market_registry_records().get((source, code))
+                scoped_codes = _runtime_codes_for_source_identity(
+                    source,
+                    alias,
+                    code,
+                    capture_evidence=record.get("capture_evidence") if record else None,
+                    field_path=record.get("path") if record else None,
+                    field_record=record,
                 )
+                if scoped_codes:
+                    identities.update((alias, runtime_code) for runtime_code in scoped_codes)
+                    continue
+                if source == "开盘啦(kpl)":
+                    identities.add((source, code))
+                    continue
+                scoped_codes = _market_sources_capture_aliases().get((source, code), ())
+                if scoped_codes:
+                    identities.update((alias, runtime_code) for runtime_code in scoped_codes)
+                    continue
+                if source == "市场源(market_sources)" and not normalized_code.startswith(
+                    MARKET_SCOPED_PREFIXES
+                ):
+                    identities.add((source, code))
+                    continue
+            identities.add((alias, normalized_code))
         return identities
 
     normalized_reviews = [(identity_keys(field_id), review) for field_id, review in reviews.items()]

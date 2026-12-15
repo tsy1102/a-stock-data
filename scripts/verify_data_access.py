@@ -59,11 +59,6 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 # ── 受检生产脚本(相对 repo 根) ───────────────────────────────────────────────
 PRODUCTION_ROOT_FILES = [
     "main.py",
-    "get_val_report.py",
-    "get_mak_report.py",
-    "get_med_report.py",
-    "get_lng_report.py",
-    "get_sht_report.py",
     "get_sht_research_report.py",
     "get_med_research_report.py",
     "get_lng_research_report.py",

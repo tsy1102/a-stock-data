@@ -29,6 +29,95 @@ SAMPLE_CODE_LIMIT = 20
 PAGE_LIMIT = 100
 DATE_LOOKBACK_DAYS = 90
 
+LIMIT_UP_PROJECT_FIELDS = {
+    "symbol": "code",
+    "name": "name",
+    "last_price": "price",
+    "change_pct": "change_pct",
+    "amount": "amount",
+    "float_market_value": "circulating_value",
+    "turnover_rate": "turnover_rate",
+    "first_limit_time": "first_limit_time",
+    "last_limit_time": "last_limit_time",
+    "continuous_count": "limit_count",
+    "open_times": "broken_count",
+    "main_inflow": "limit_fund",
+    "sector": "sector",
+}
+
+
+def _limit_up_project_coverage(
+    data_date: str, market_phase: str, project_capture: Mapping[str, Any] | None
+) -> dict[str, Any] | None:
+    """Qualify a complete same-run Push2EX response for AxData route reuse."""
+    if not isinstance(project_capture, Mapping):
+        return None
+    raw = project_capture.get("push2ex")
+    units = project_capture.get("capture_units")
+    unit = units.get("push2ex.limit_up_pool") if isinstance(units, Mapping) else None
+    if not isinstance(raw, Mapping) or not isinstance(unit, Mapping):
+        return None
+    params = unit.get("request_parameters")
+    rows = raw.get("limit_up_pool")
+    if (
+        unit.get("status") != "ok"
+        or unit.get("interface_id") != "https://push2ex.eastmoney.com/getTopicZTPool"
+        or re.sub(r"\D", "", str(unit.get("requested_data_date") or ""))
+        != re.sub(r"\D", "", data_date)
+        or unit.get("market_phase") != market_phase
+        or not isinstance(params, Mapping)
+        or params.get("complete") is not True
+        or re.sub(r"\D", "", str(params.get("date_str") or "")) != re.sub(r"\D", "", data_date)
+        or not isinstance(rows, list)
+        or not rows
+        or params.get("declared_total") != len(rows)
+        or params.get("returned_total") != len(rows)
+    ):
+        return None
+    codes = set()
+    for row in rows:
+        if not isinstance(row, Mapping) or not set(LIMIT_UP_PROJECT_FIELDS.values()) <= row.keys():
+            return None
+        evidence = row.get("__source_meta__")
+        if (
+            not isinstance(evidence, Mapping)
+            or not {"limit_price_raw", "market_code_raw", "zt_days_raw", "zt_count_raw"}
+            <= evidence.keys()
+            or evidence.get("limit_price_scale") != 1000
+            or evidence.get("missing_route_fields") != []
+        ):
+            return None
+        code = row.get("code")
+        if not isinstance(code, str) or not re.fullmatch(r"\d{6}", code) or code in codes:
+            return None
+        codes.add(code)
+    return {
+        "status": "covered_by_project_raw",
+        "scope": "market_scope",
+        "reason": "same endpoint and request date; common fields matched in retained multi-day samples",
+        "project_raw": "raw_push2ex.json",
+        "project_path": "limit_up_pool",
+        "project_field_mapping": LIMIT_UP_PROJECT_FIELDS,
+        "project_additional_field_mapping": {
+            "limit_price": "__source_meta__.limit_price_raw",
+            "market_code": "__source_meta__.market_code_raw",
+            "zt_days": "__source_meta__.zt_days_raw",
+            "zt_count": "__source_meta__.zt_count_raw",
+        },
+        "normalization": {
+            "last_price": "project price / 1000",
+            "limit_price": "project __source_meta__.limit_price_raw / 1000, rounded to 4 decimals",
+            "zt_days_and_count": "parse integer from the corresponding raw zttj values",
+            "exchange_and_instrument_id": "derived from market_code and symbol by AxData",
+            "limit_times": "HHMMSS zero padding",
+        },
+        "record_count": len(rows),
+        "requests_added": 0,
+        "independent_source_evidence": False,
+        "date_qualification": "request date only; response does not echo the business date",
+    }
+
+
 NON_STOCK_PREFIXES = (
     "bond_",
     "fund_",
@@ -476,6 +565,7 @@ class _DailyReferenceCapture:
         only_interface_ids: set[str] | None = None,
         only_efinance_routes: set[str] | None = None,
         previous_summary: Mapping[str, Any] | None = None,
+        project_capture: Mapping[str, Any] | None = None,
     ) -> None:
         self.out_dir = out_dir
         self.data_date = data_date
@@ -490,6 +580,7 @@ class _DailyReferenceCapture:
             else only_interface_ids
         )
         self.previous_summary = dict(previous_summary or {})
+        self.project_capture = project_capture
         self.gateway = _ProjectNetworkGateway()
         self.crosswalk_sha256 = crosswalk_sha256
         self.pool_codes: list[str] = []
@@ -1005,7 +1096,22 @@ class _DailyReferenceCapture:
                     )
                 )
             else:
-                interface_summaries.append(self._capture_interface(interface))
+                coverage = None
+                if (
+                    interface_id == "eastmoney_limit_up_pool"
+                    and self.only_interface_ids is None
+                    and self.only_sources is None
+                    and self.only_efinance_routes is None
+                ):
+                    coverage = _limit_up_project_coverage(
+                        self.data_date, self.market_phase, self.project_capture
+                    )
+                if coverage is not None:
+                    interface_summaries.append(
+                        {"interface_id": interface_id, "source_code": source_code, **coverage}
+                    )
+                else:
+                    interface_summaries.append(self._capture_interface(interface))
         if (
             self.only_efinance_routes is not None
             or self.only_sources is None
@@ -1038,6 +1144,7 @@ class _DailyReferenceCapture:
                 row.get("status")
                 in {
                     "collected",
+                    "covered_by_project_raw",
                     "not_applicable_to_stock_pool",
                     "unsupported_stream",
                 }
@@ -1120,6 +1227,7 @@ class _DailyReferenceCapture:
             summary.get("status")
             in {
                 "collected",
+                "covered_by_project_raw",
                 "not_applicable_to_stock_pool",
                 "unsupported_stream",
             }
@@ -1200,6 +1308,7 @@ def capture_daily_reference_interfaces(
     only_sources: set[str] | None = None,
     only_interface_ids: set[str] | None = None,
     only_efinance_routes: set[str] | None = None,
+    project_capture: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Capture each applicable AxData interface for the complete A-share pool.
 
@@ -1284,6 +1393,7 @@ def capture_daily_reference_interfaces(
         only_interface_ids=only_interface_ids,
         only_efinance_routes=only_efinance_routes,
         previous_summary=previous_summary,
+        project_capture=project_capture,
     )
     capture.pool_codes = codes
     result = capture.run()

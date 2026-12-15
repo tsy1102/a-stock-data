@@ -237,9 +237,7 @@ def parse_args():
         help="报告输出目录（默认: 脚本目录下的 reports/）",
     )
     parser.add_argument("--no-upload", action="store_true", help="跳过 Google Drive 上传")
-    parser.add_argument(
-        "--research", action="store_true", help="为个股、策略和市场报告选择新版研究报告"
-    )
+    parser.add_argument("--research", action="store_true", help="兼容旧命令，当前默认使用研究报告")
     parser.add_argument(
         "--concurrency",
         type=int,
@@ -400,16 +398,12 @@ def _effective_concurrency(requested: int, no_upload: bool) -> int:
 def _plan_task_batches(tasks_info: list, concurrency: int) -> list[list]:
     """Keep market scans and the first quote-cache warmup serial, then batch stock reports."""
     concurrency = min(max(int(concurrency), 1), _MAX_CONCURRENCY)
-    market_scripts = {
-        f"get_{kind}{suffix}"
-        for kind in ("val", "mak")
-        for suffix in ("_report.py", "_research_report.py")
-    }
+    market_scripts = {"get_val_research_report.py", "get_mak_research_report.py"}
     market_tasks = [task for task in tasks_info if task[0] in market_scripts]
     stock_tasks = [task for task in tasks_info if task[0] not in market_scripts]
     batches = [[task] for task in market_tasks]
 
-    has_val_warmup = any(task[0] == "get_val_report.py" for task in market_tasks)
+    has_val_warmup = any(task[0] == "get_val_research_report.py" for task in market_tasks)
     if stock_tasks and not has_val_warmup:
         batches.append([stock_tasks.pop(0)])
 
@@ -467,14 +461,13 @@ async def main_async(*, check_runtime_dependencies: bool = False):
     # V10.0: 调整顺序为 val → mak → sht → med → lng → ful，
     #        让全市场扫描产生的缓存被后续单股分析脚本复用
     tasks_info: list[tuple[str, list[str], str, bool, str]] = []
-    suffix = "_research_report.py" if args.research else "_report.py"
+    suffix = "_research_report.py"
 
     # 第一阶段：全市场扫描（产生大量缓存）
     if args.val:
         tasks_info.append((f"get_val{suffix}", [], output_dir, args.no_upload, "全市场选股"))
     if args.mak:
-        label = "市场观察" if args.research else "异动扫描"
-        tasks_info.append((f"get_mak{suffix}", [], output_dir, args.no_upload, label))
+        tasks_info.append((f"get_mak{suffix}", [], output_dir, args.no_upload, "市场观察"))
 
     # 第二阶段：单股分析（复用前面产生的缓存）
     for horizon, codes, label in [
@@ -529,22 +522,6 @@ async def main_async(*, check_runtime_dependencies: bool = False):
     print(f"{'=' * 60}", flush=True)
 
     all_ok = _all_tasks_succeeded(results_raw, len(tasks_info))
-
-    if args.research:
-        sys.exit(0 if all_ok else 1)
-
-    # V7.5 新增：自动运行历史快照分析
-    try:
-        from stock_common.analyze_history import analyze_history
-
-        print(f"{'=' * 60}", flush=True)
-        print("[分析] 正在运行历史快照对比分析...", flush=True)
-        report = analyze_history(skip_upload=args.no_upload)
-        print(report, flush=True)
-    except ImportError as e:
-        print(f"  ⚠️ 历史分析模块未找到: {e}", flush=True)
-    except Exception as e:
-        print(f"  ⚠️ 历史分析运行异常: {e}", flush=True)
 
     sys.exit(0 if all_ok else 1)
 

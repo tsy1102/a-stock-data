@@ -43,13 +43,13 @@ Google Drive 上传为可选功能。认证文件保存在本机 credentials 目
 
 详细选项以 main.py --help 为准。旧参数 --ful 仅为兼容提示，不再生成报告。
 
-### 新版研究报告
+### 研究报告
 
-通过 `--research` 选择新版个股、策略和市场报告，可与原版对照。
+五类报告默认使用研究报告入口。`--research` 仍可传入，作用相同。旧版五个脚本已退役。
 
 ```powershell
-.\scripts\run_with_system_python.ps1 main.py --all 600519 --research --no-upload
-.\scripts\run_with_system_python.ps1 main.py --val --mak --research --no-upload
+.\scripts\run_with_system_python.ps1 main.py --all 600519 --no-upload
+.\scripts\run_with_system_python.ps1 main.py --val --mak --no-upload
 ```
 
 新版正文先列结论和证据缺口，再列数据、日期和来源。指标公式和取数范围见[个股报告](docs/individual_research_reports.md)和[策略与市场报告](docs/market_research_reports.md)。
@@ -71,7 +71,7 @@ Google Drive 上传为可选功能。认证文件保存在本机 credentials 目
 
 | 路径 | 主要职责 |
 |:---|:---|
-| main.py、get_*_report.py | 命令分发及五类报告 |
+| main.py、get_*_research_report.py | 命令分发及五类报告 |
 | core/ | 统一数据层、缓存、TDX/ZHB 客户端和上传 |
 | stock_common/ | 网络层、数据源适配器和报告共用模块 |
 | scripts/ | 采集、碰撞、字段治理及维护工具 |

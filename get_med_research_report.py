@@ -41,7 +41,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
     if latest:
         previous = _prior_year(income, latest)
         summary.append(
-            f"最新可用利润表截至 {latest.period}，于 {latest.published} 披露。"
+            f"最新可用利润表截至 {latest.period}，来源标注日 {latest.published}。"
             f"累计营业收入同比 {_yoy(latest, previous, 'revenue')}，归母净利润同比 {_yoy(latest, previous, 'profit')}。"
         )
     else:
@@ -60,7 +60,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
     lines = [
         "## 业绩兑现",
         "",
-        "利润、收入和经营现金流均用年初至报告期末的累计值。同比只比较上一年同报告期。",
+        "利润、收入和经营现金流均用年初至报告期末的累计值。同比只比较上一年同报告期。来源标注日可能对应后续披露或重述。",
         "",
     ]
     if income:
@@ -68,7 +68,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
             table(
                 (
                     "报告期末",
-                    "披露日",
+                    "来源标注日",
                     "营业收入（亿元）",
                     "收入同比",
                     "归母净利润（亿元）",
@@ -96,7 +96,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
     if cash:
         lines.extend(
             table(
-                ("报告期末", "披露日", "经营现金流（亿元）", "同比", "来源"),
+                ("报告期末", "来源标注日", "经营现金流（亿元）", "同比", "来源"),
                 (
                     (
                         str(row.period),

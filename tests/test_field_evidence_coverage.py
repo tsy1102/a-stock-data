@@ -390,6 +390,7 @@ def test_ftshare_context_fields_are_covered_by_explicit_record_trade_date():
             {
                 "source": "FTShare",
                 "code": code,
+                "path": f"market.limit_up_pool_yesterday[].{code}",
                 "canonical": "",
                 "meaning": "",
                 "status": "unverified",
@@ -447,6 +448,7 @@ def test_kph_ladder_coverage_uses_limit_timestamp_date_not_request_folder():
             {
                 "source": "市场源(market_sources)",
                 "code": "limit_time",
+                "status_evidence": {"adjudication_ids": ["20261119-market-sources-limit-time"]},
                 "canonical": "limit_time",
                 "meaning": "涨停时间",
                 "status": "unverified",

@@ -535,11 +535,15 @@ def test_ftshare_limit_up_context_uses_record_trade_date_and_stock_symbol(tmp_pa
         allowed_trading_dates={"20260827"},
     )
 
-    field = context_store["ftshare.limit_up_break"]
+    field = context_store["ftshare.market.limit_up_pool_yesterday[].limit_up_break"]
     key = ("000017", "T:20260827")
     assert field["vals"][key] == '["09:32:45"]'
-    assert context_store["ftshare.limit_up_enter"]["vals"][key] == "[]"
-    assert context_store["ftshare.ready"]["vals"][key] == "true"
+    assert (
+        context_store["ftshare.market.limit_up_pool_yesterday[].limit_up_enter"]["vals"][key]
+        == "[]"
+    )
+    assert context_store["ftshare.market.limit_up_pool_yesterday[].ready"]["vals"][key] == "true"
+    assert "ftshare.limit_up_break" not in context_store
     assert field["sample_meta"][key]["as_of_date"] == "20260827"
     assert field["sample_meta"][key]["as_of_date_origin"] == "record.trade_date"
     assert not any(("000018", "T:20260826") in row["vals"] for row in context_store.values())
@@ -578,9 +582,9 @@ def test_market_sources_kph_ladder_uses_limit_timestamp_trade_date():
 
     key = ("002148", "T:20261116")
     assert total == 5
-    assert store["market_sources.limit_time"]["vals"][key] == 1794792300
+    assert store["market_sources.kph_limit_ladder.limit_time"]["vals"][key] == 1794792300
     assert (
-        store["market_sources.limit_time"]["sample_meta"][key]["as_of_date_origin"]
+        store["market_sources.kph_limit_ladder.limit_time"]["sample_meta"][key]["as_of_date_origin"]
         == "record.limit_time_unix_seconds"
     )
     assert source_relation_store["kph_get_zttt.limit_time"]["vals"][key] == 1794792300
@@ -602,7 +606,7 @@ def test_market_sources_kph_ladder_uses_limit_timestamp_trade_date():
         target_only_diagnostics,
         allowed_trading_dates={"20261117"},
     )
-    assert "market_sources.limit_time" not in target_only_store
+    assert "market_sources.kph_limit_ladder.limit_time" not in target_only_store
     assert any("市场记录不在所选交易日窗口内" in item for item in target_only_diagnostics)
 
 
@@ -1150,23 +1154,31 @@ def test_cracking_targets_require_exact_unverified_registry_identity():
 
 def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():
     context = collide.load_registry_context()
-    unknown_field_id = "market_sources.raw_columns.col_11"
-    verified_field_id = "market_sources.raw_columns.col_02"
+    unknown_field_id = "market_sources.kpl_plate_strength[].raw_columns.col_11"
+    verified_field_id = "market_sources.kpl_plate_strength[].raw_columns.col_02"
     adjudicated_aliases = {
-        ("market_sources", "raw_columns.col_04"),
-        ("market_sources", "raw_columns.col_10"),
-        ("market_sources", "raw_columns.col_12"),
-        ("market_sources", "raw_columns.col_13"),
-        ("market_sources", "raw_columns.col_15"),
-        ("market_sources", "raw_columns.col_16"),
-        ("market_sources", "raw_columns.col_17"),
-        ("market_sources", "raw_columns.col_18"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_04"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_10"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_12"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_13"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_15"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_16"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_17"),
+        ("market_sources", "kpl_plate_strength[].raw_columns.col_18"),
     }
 
-    assert ("market_sources", "raw_columns.col_11") in context["unverified_targets"]
-    assert ("market_sources", "raw_columns.col_10") in context["verified_target_exclusions"]
-    assert ("market_sources", "raw_columns.col_02") in context["verified_target_exclusions"]
-    assert ("market_sources", "raw_columns.col_02") not in context["unverified_targets"]
+    assert ("market_sources", "kpl_plate_strength[].raw_columns.col_11") in context[
+        "unverified_targets"
+    ]
+    assert ("market_sources", "kpl_plate_strength[].raw_columns.col_10") in context[
+        "verified_target_exclusions"
+    ]
+    assert ("market_sources", "kpl_plate_strength[].raw_columns.col_02") in context[
+        "verified_target_exclusions"
+    ]
+    assert ("market_sources", "kpl_plate_strength[].raw_columns.col_02") not in context[
+        "unverified_targets"
+    ]
     assert adjudicated_aliases <= context["verified_target_exclusions"]
     assert adjudicated_aliases.isdisjoint(context["unverified_targets"])
 
@@ -1180,14 +1192,14 @@ def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():
         for field_id in (
             unknown_field_id,
             verified_field_id,
-            "market_sources.raw_columns.col_04",
-            "market_sources.raw_columns.col_10",
-            "market_sources.raw_columns.col_12",
-            "market_sources.raw_columns.col_13",
-            "market_sources.raw_columns.col_15",
-            "market_sources.raw_columns.col_16",
-            "market_sources.raw_columns.col_17",
-            "market_sources.raw_columns.col_18",
+            "market_sources.kpl_plate_strength[].raw_columns.col_04",
+            "market_sources.kpl_plate_strength[].raw_columns.col_10",
+            "market_sources.kpl_plate_strength[].raw_columns.col_12",
+            "market_sources.kpl_plate_strength[].raw_columns.col_13",
+            "market_sources.kpl_plate_strength[].raw_columns.col_15",
+            "market_sources.kpl_plate_strength[].raw_columns.col_16",
+            "market_sources.kpl_plate_strength[].raw_columns.col_17",
+            "market_sources.kpl_plate_strength[].raw_columns.col_18",
         )
     }
     left_ids, _right_ids = collide.select_collision_fields(
@@ -1200,6 +1212,63 @@ def test_market_sources_kpl_raw_column_evidence_projects_exact_runtime_paths():
     )
 
     assert left_ids == [unknown_field_id]
+
+
+def test_market_sources_verified_metrics_keep_their_endpoint_paths():
+    context = collide.load_registry_context()
+    verified = context["verified"]
+
+    assert ("market_sources", "kph_limit_ladder.limit_time") in verified
+    assert ("market_sources", "kpl_sentiment.strong") in verified
+    assert ("market_sources", "kpl_sentiment.day") in verified
+    assert ("market_sources", "kpl_up_down.rise_num") in verified
+    assert ("market_sources", "kpl_up_down.broken_ratio") in verified
+    assert ("market_sources", "kpl_broken_ratio.broken_ratio") in verified
+    assert ("market_sources", "cls_market_emotion.market_degree") in verified
+    assert ("market_sources", "cls_market_emotion.shsz_balance") in verified
+    assert ("market_sources", "limit_time") not in verified
+    assert ("market_sources", "strong") not in verified
+
+
+def test_market_sources_kpl_object_responses_keep_endpoint_paths():
+    containers = collide._record_containers_with_paths(
+        {
+            "kpl_sentiment": {"strong": 70},
+            "kpl_up_down": {"rise_num": 3000},
+            "kpl_broken_ratio": {"broken_ratio": 25.0},
+        },
+        "market_sources",
+    )
+
+    flattened = {}
+    for path, records in containers:
+        assert path in {"kpl_sentiment", "kpl_up_down", "kpl_broken_ratio"}
+        pairs = []
+        for record in records.values():
+            collide._flatten(
+                record,
+                "market_sources",
+                "market.mixed",
+                "market",
+                "T:20261214",
+                pairs,
+                path_prefix=path,
+            )
+        flattened[path] = {field_id for field_id, _ in pairs}
+
+    assert flattened["kpl_sentiment"] == {"market_sources.kpl_sentiment.strong"}
+    assert flattened["kpl_up_down"] == {"market_sources.kpl_up_down.rise_num"}
+    assert flattened["kpl_broken_ratio"] == {"market_sources.kpl_broken_ratio.broken_ratio"}
+
+
+def test_fuyao_dragon_tiger_verified_paths_do_not_claim_unrelated_leaves():
+    context = collide.load_registry_context()
+    assert ("fuyao", "market.dragon_tiger.stock_items[].org_net_value") in context["verified"]
+    assert ("fuyao", "org_net_value") not in context["verified"]
+    assert ("fuyao", "market.dragon_tiger.count") in context["verified"]
+    assert ("fuyao", "count") not in context["verified"]
+    assert ("market_sources", "change_pct") not in context["verified"]
+    assert ("market_sources", "kpl_plate_strength[].raw_columns.col_02") in context["verified"]
 
 
 def test_zhb_merged_field_paths_do_not_bypass_duplicate_registry_owners():
@@ -1837,13 +1906,26 @@ def test_verified_zhb_full_view_adjudication_resolves_duplicate_leaf_owner(monke
                         "meaning": "涨跌幅",
                         "unit": "%",
                     },
+                    {
+                        "source": "腾讯(qt.gtimg)",
+                        "code": "[33]",
+                        "status": "verified",
+                        "canonical": "high",
+                        "meaning": "最高价",
+                        "unit": "元",
+                    },
                 ],
                 "mappings": [
                     {
                         "from": {"source": "ZHB-tdxstat", "code": "change_pct"},
                         "to": {"source": "腾讯(qt.gtimg)", "code": "[32]"},
                         "relation": "same_number_same_meaning",
-                    }
+                    },
+                    {
+                        "from": {"source": "ZHB-tdxstat", "code": "change_pct"},
+                        "to": {"source": "腾讯(qt.gtimg)", "code": "[33]"},
+                        "relation": "cross_number_diff_meaning",
+                    },
                 ],
             }
         ),
@@ -1887,6 +1969,8 @@ def test_verified_zhb_full_view_adjudication_resolves_duplicate_leaf_owner(monke
         "zhb",
         "full.change_pct",
     ) in context["known_mappings"]
+    assert ("zhb", "full.change_pct", "tencent", "[33]") not in context["known_mappings"]
+    assert ("tencent", "[33]", "zhb", "full.change_pct") not in context["known_mappings"]
 
     store = {
         field_id: {"is_identifier": False, "is_constant": False, "type": "num"}

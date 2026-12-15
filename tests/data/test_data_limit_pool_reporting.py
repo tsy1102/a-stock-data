@@ -13,6 +13,18 @@ import stock_common.sc_network as sc_network
 import time
 
 
+def test_limit_pool_route_evidence_preserves_missing_and_raw_values():
+    raw = {"c": "000001", "p": 12340, "m": 0, "ztp": 13580, "zttj": {"days": "3", "ct": 2}}
+    plain = pools._parse_limit_pool([raw])[0]
+    assert "__source_meta__" not in plain
+    row = pools._parse_limit_pool([raw], include_route_evidence=True)[0]
+    evidence = row["__source_meta__"]
+    assert evidence["limit_price_raw"] == 13580
+    assert evidence["market_code_raw"] == 0
+    assert evidence["zt_days_raw"] == "3" and evidence["zt_count_raw"] == 2
+    assert "fund" in evidence["missing_route_fields"]
+
+
 def test_limit_up_pool_uses_declared_total_and_large_page(monkeypatch):
     calls = []
 

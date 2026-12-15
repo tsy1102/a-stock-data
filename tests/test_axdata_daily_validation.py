@@ -66,6 +66,18 @@ def _axdata_record(quote_time: str = "20261009161459", code: str = "600519") -> 
     }
 
 
+def test_tencent_total_and_float_market_values_use_distinct_positions():
+    fields = _project_fields()
+    fields[44], fields[45] = "80", "100"
+    result = validation._compare_tencent_fields(
+        {"total_market_value": 100, "float_market_value": 80}, fields
+    )
+    assert result["total_market_value"]["status"] == "equal"
+    assert result["float_market_value"]["status"] == "equal"
+    assert result["total_market_value"]["project_raw_index"] == 45
+    assert result["float_market_value"]["project_raw_index"] == 44
+
+
 def _capture_dir(tmp_path, data_date="20261009", codes=None):
     output = tmp_path / data_date
     output.mkdir()

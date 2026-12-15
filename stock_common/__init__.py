@@ -118,8 +118,7 @@ __all__ = [
     "_load_strategy_config",
     "_settings_cache",
     "_strategy_config_cache",
-    # V17.0 S5 写尾样板公共函数 —— 经 get_val_report.py 的 `from stock_common import save_text_report` 消费,
-    # 显式入 __all__ 使其 re-export 语义明确, 避免 pyflakes 误判为死导入而被误删(同 _safe_float 教训)。
+    # 保留历史报告写入辅助函数的公开导出。
     "save_text_report",
     # sc_datasource
     "eastmoney_datacenter",

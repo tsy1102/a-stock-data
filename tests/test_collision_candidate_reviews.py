@@ -49,7 +49,7 @@ def test_candidate_id_binds_source_method_and_sample_evidence_but_ignores_review
     assert reviews.candidate_id(candidate, "l1_candidate") != identifier
 
 
-def test_candidate_method_v10_preserves_v9_and_legacy_identities():
+def test_candidate_method_v12_preserves_v11_v10_and_legacy_identities():
     candidate = _candidate()
     legacy_identity = reviews.candidate_identity_payload(
         candidate, "method_pair", method_version="collision-candidate-v1"
@@ -78,9 +78,14 @@ def test_candidate_method_v10_preserves_v9_and_legacy_identities():
     v9_identity = reviews.candidate_identity_payload(
         candidate, "method_pair", method_version="collision-candidate-v9"
     )
+    v11_identity = reviews.candidate_identity_payload(
+        candidate, "method_pair", method_version="collision-candidate-v11"
+    )
     current_identity = reviews.candidate_identity_payload(candidate, "method_pair")
 
-    assert current_identity["method_version"] == "collision-candidate-v10"
+    assert current_identity["method_version"] == "collision-candidate-v12"
+    assert "collision-candidate-v11" in reviews.SUPPORTED_REPORT_METHOD_VERSIONS
+    assert "collision-candidate-v10" in reviews.SUPPORTED_REPORT_METHOD_VERSIONS
     assert legacy_identity["method_version"] == "collision-candidate-v1"
     assert previous_identity["method_version"] == "collision-candidate-v2"
     assert v3_identity["method_version"] == "collision-candidate-v3"
@@ -90,6 +95,7 @@ def test_candidate_method_v10_preserves_v9_and_legacy_identities():
     assert v7_identity["method_version"] == "collision-candidate-v7"
     assert v8_identity["method_version"] == "collision-candidate-v8"
     assert v9_identity["method_version"] == "collision-candidate-v9"
+    assert v11_identity["method_version"] == "collision-candidate-v11"
     assert reviews.candidate_id_from_payload(legacy_identity) != reviews.candidate_id_from_payload(
         current_identity
     )
@@ -112,6 +118,9 @@ def test_candidate_method_v10_preserves_v9_and_legacy_identities():
         current_identity
     )
     assert reviews.candidate_id_from_payload(v9_identity) != reviews.candidate_id_from_payload(
+        current_identity
+    )
+    assert reviews.candidate_id_from_payload(v11_identity) != reviews.candidate_id_from_payload(
         current_identity
     )
     assert reviews.candidate_id_from_payload(v7_identity) != reviews.candidate_id_from_payload(

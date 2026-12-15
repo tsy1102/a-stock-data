@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 925 条逐源记录。
+> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 926 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3115,6 +3115,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_ISSUE_RATIO` | eastmoney_ipo_online_placement_ratio | 网上配售比例/中签率的百分数百分点值。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ONLINE_VA_SHARES` | eastmoney_ipo_online_valid_shares_board_unit | 网上有效申购股数；此接口按板块保存不同单位：北交所为股，沪深为万股。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OPEN_DATE` | ipo_open_board_date | 该 IPO 记录对应股票的开板日期，不等同于上市日期；早期样本相同仅源于上市首日开板。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].ORG_CODE` | eastmoney_ipo_organization_code | 东财 IPO 记录关联的机构标识文本。与同提供方估值响应的 20 个重叠证券一致，机构调研响应亦有代码与发行人全称的对应；不推断编码生成规则或法律组织机构代码。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].ORG_TYPE` | ipo_record_bank_stock_classification | IPO 发行记录返回的银行股/非银行股分类文本。当前保留样本的值分别为“银行股”和“非银行股”。只确认该路径提供这类分类文字；东方财富未公开分类规则，不据此断言公司的法律组织形式、行业分类体系或未观察到的其他枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PE1` | eastmoney_ipo_page_predicted_issue_pe_1 | 东方财富新股页返回的预测发行市盈率1；第一方页面将它作为PE情景1的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].PAGE_PREDICT_PE2` | eastmoney_ipo_page_predicted_issue_pe_2 | 东方财富新股页返回的预测发行市盈率2；第一方页面将它作为PE情景2的优先输入，字段为空时才回退到 PREDICT_* 候选。 | `verified` |

@@ -1,0 +1,168 @@
+{
+  "capture_files": [
+    {
+      "path": "docs/field_verification/20261015/raw_event_dc.json",
+      "sha256": "4a1b99df272af4f2dc4afaab67bd16fa0056920623246982c7cc7b436000172a",
+      "meta_sha256": "329844a06aafa37023a2f23ce3437aa8561b2e6e60e4345cbd4666162b4f1618"
+    },
+    {
+      "path": "docs/field_verification/20261016/raw_event_dc.json",
+      "sha256": "f60429030f24e2385887fb9abc5c456274fffc054cad26f250663ee8efa13971",
+      "meta_sha256": "7d4adb5550fa4a6bc9a51b3e88eadec0d072b87fe35bfeaf144e846b31132918"
+    },
+    {
+      "path": "docs/field_verification/20261020/raw_event_dc.json",
+      "sha256": "ec54f6d668b3a8d251fd77ab56ee7780cde511d511e12aa14fd68d2f7d08a2b8",
+      "meta_sha256": "e12d2b7395ba912fa621ad9afc356d36d2a8207df9057515edacfd489ef7962d"
+    },
+    {
+      "path": "docs/field_verification/20261021/raw_event_dc.json",
+      "sha256": "b1ad47c71aa1c267f716f55a8650eee7b69b0b92245576cbacbed49867216a18",
+      "meta_sha256": "a708b9fc57db23204914b1ca3334d28151676d4a5485f3ec1088c9d52090d56f"
+    },
+    {
+      "path": "docs/field_verification/20261023/raw_event_dc.json",
+      "sha256": "5aa490e76cc9231cfc4813f1abc6ccd1338e6456755c95cf09f35e46764a015d",
+      "meta_sha256": "f1bf7e57dc0600220b554a04e40df6a83c10cd44123a691229587b594bcc6f7c"
+    },
+    {
+      "path": "docs/field_verification/20261026/raw_event_dc.json",
+      "sha256": "a5bdbabd6bf2ed61c3ae24f99eeee00a20693a3a355eeb5997821c49eae06a59",
+      "meta_sha256": "2c4a6f7c62ff6d7ef9cd00ea2d3b64eba80ca007fdabbe562df7a104c027d355"
+    },
+    {
+      "path": "docs/field_verification/20261028/raw_event_dc.json",
+      "sha256": "fb69ba930115fab1882bd1abc2bc3c72f4edc6ec78a45d4af90ff57bbe7b1194",
+      "meta_sha256": "89d97e3e6cbf132df725719f2a20cb71c400fb98abc826a2fd112922dc7eb145"
+    },
+    {
+      "path": "docs/field_verification/20261029/raw_event_dc.json",
+      "sha256": "d70ed4c2d75786015f43105475badb6cf02f6d0495650e678bdadf2c6477a674",
+      "meta_sha256": "faa7863ec4e75e764c5c56850e181f815744f9ea44430e2f4768aa7f2d9e4002"
+    },
+    {
+      "path": "docs/field_verification/20261030/raw_event_dc.json",
+      "sha256": "24d47a03f90c2b6b58c7bae3da9c3e686105c22fc2e59ba3708091e14defedf7",
+      "meta_sha256": "d522ae4528286a616b15df0b3094dd40c08a71ff619466295e89f413c9e11f21"
+    },
+    {
+      "path": "docs/field_verification/20261102/raw_event_dc.json",
+      "sha256": "533fedb0a3c313d5cfc4d51d19b52f3afdfa41377730ba17830ebd0f876a301b",
+      "meta_sha256": "569955a6f0388bc0be8329d88d56f2d1d7aec366dbc3a12f79cd6619c6cd5b8b"
+    },
+    {
+      "path": "docs/field_verification/20261103/raw_event_dc.json",
+      "sha256": "3897b1c5261412fa7cab259b70a20af81ddd731c33b9cfd961026b0744c1474d",
+      "meta_sha256": "6dd7808d6d62454c1a78d0298dbd233920733d9ccf6ee04c3b5396a4f903452d"
+    },
+    {
+      "path": "docs/field_verification/20261104/raw_event_dc.json",
+      "sha256": "13147056ddc14520e8592f5c76d3602b0c5479b50915ccedbfe54436d6cba239",
+      "meta_sha256": "219e56df06512482208f262d30a6f79b7f5799bfaf8e5a3ab87c978668c50b45"
+    },
+    {
+      "path": "docs/field_verification/20261105/raw_event_dc.json",
+      "sha256": "1ab381045a17d835600b33964cabd8ec060009f444ff0f499519da3f4bacee15",
+      "meta_sha256": "3530efbb830252640474890a991c2b4d63b7fddd4593f75a03914bd155536616"
+    },
+    {
+      "path": "docs/field_verification/20261106/raw_event_dc.json",
+      "sha256": "f2876121066b57e3845cc4e0c58e618d16fa3d16a0ecab1ee2b343a17088b2aa",
+      "meta_sha256": "30e26e64e400f79338a694530d04031f2f7694e7ad57deb0c46b454c8b6e1c00"
+    },
+    {
+      "path": "docs/field_verification/20261109/raw_event_dc.json",
+      "sha256": "8719156ec3e2b4a583ca5f698b7232baaf6dad02f4e9cec3be2bc37102e08e1d",
+      "meta_sha256": "53a85f72981f520355ed4713e7e6965bb177fe777163d14cdadc3625d3458945"
+    },
+    {
+      "path": "docs/field_verification/20261110/raw_event_dc.json",
+      "sha256": "4fc8e0208f5a632f1502223e5604f5b75a859805cc09eb171248f84667c2aa96",
+      "meta_sha256": "904a33f00bb0a672d0f1f316835af8d4597cff23857e0d25e40d8959ea5cfa58"
+    },
+    {
+      "path": "docs/field_verification/20261112/raw_event_dc.json",
+      "sha256": "62601f6539553944ac1cdadd7c6de7741615560c2c9197691259ac2dcfec1565",
+      "meta_sha256": "661247674e17f5f69917b8d4424304d01f328b24e830ab0c3a86d336574c90f1"
+    },
+    {
+      "path": "docs/field_verification/20261116/raw_event_dc.json",
+      "sha256": "a5cd24596c82044172bca57ef4d2fb6b145e7afd7dda862df9b591f4dbbbdc37",
+      "meta_sha256": "720411ce4f47dcdb0a317ba1b9f8ae8ab0c3e919131962625fd7ab6ede2fe788"
+    },
+    {
+      "path": "docs/field_verification/20261117/raw_event_dc.json",
+      "sha256": "a90631853d5a3f93f08c2af59f70fb9965c1e33ce237fd34782812287a035de2",
+      "meta_sha256": "0660a582d15965fe342d562bdd09fe5f8010c023546caafb075d57969ae4e037"
+    },
+    {
+      "path": "docs/field_verification/20261118/raw_event_dc.json",
+      "sha256": "121aa5ef015340a4465679ecd593ca4be70149fbf571173bbd27d17cb3c58ab5",
+      "meta_sha256": "445a8339654ea7b01d83a28e159663c2656622a24a3305176be657e3c167f9b0"
+    },
+    {
+      "path": "docs/field_verification/20261119/raw_event_dc.json",
+      "sha256": "41fe019b29d038e1cf4726f69700af303aae0206a6fdb8d7399912290065b091",
+      "meta_sha256": "c33dd40b7f340d0009987b4889f421c6bef8cf543f91b5caff0ce3501f07fe7f"
+    },
+    {
+      "path": "docs/field_verification/20261124/raw_event_dc.json",
+      "sha256": "cf38059c483ff9d25b6c0a0058a66995fbf6fcb77569f6a57c4cb92a7a3ed6d9",
+      "meta_sha256": "01b70b731c686be722703dd6e198502c34178069436307e5ce26b637af02eaf4"
+    },
+    {
+      "path": "docs/field_verification/20261125/raw_event_dc.json",
+      "sha256": "1dea3a84c070b94fc514f93e5ecd67c86a73dcabe381c04ab898e5feca4735bf",
+      "meta_sha256": "bf663406c0b458a59e3674fd22a390dac02a7127c184037e30562b5c2bdb323a"
+    },
+    {
+      "path": "docs/field_verification/20261126/raw_event_dc.json",
+      "sha256": "3d7a828310a6cce58668f65ec795a1f1ccc8c76a786fc53c09145a08afe05c8c",
+      "meta_sha256": "0786d0bb5a34ce7d0f1420e3e7ca033b2d450198cef6aca32c6583a4ca4f0827"
+    },
+    {
+      "path": "docs/field_verification/20261127/raw_event_dc.json",
+      "sha256": "ffcd149913236ebdac95d92984e358d58f322207fdb709350f2f911aa8c0ed79",
+      "meta_sha256": "007a0565d03babca480133902a5fe076dacf35e2f68a69b30ce89d5fe80ff216"
+    },
+    {
+      "path": "docs/field_verification/20261130/raw_event_dc.json",
+      "sha256": "dc08a78e341acf1f305687d55ccea7307f4a1351269b54bcbd6c4f20c660da80",
+      "meta_sha256": "067f62740983772001e58802eba161e4da664819456bcacd973b6284e30b96dc"
+    },
+    {
+      "path": "docs/field_verification/20261201/raw_event_dc.json",
+      "sha256": "cdc993d140c36b43c3c416098e323a2e82719b200a9ad1d47a6c81dd9aae6dbc",
+      "meta_sha256": "6e6f4b524b66d8fac4ac0711f90d340289e190d3870373c87cc9993d0c4401b3"
+    },
+    {
+      "path": "docs/field_verification/20261202/raw_event_dc.json",
+      "sha256": "e5d46887facd394e9a9f4800ad0e14667452c6c11f1163a025ed14e15a7557bc",
+      "meta_sha256": "7d942f0d773b5f4ef6d90689778f75f2bad4278571502c10110a27dbcea855ca"
+    },
+    {
+      "path": "docs/field_verification/20261203/raw_event_dc.json",
+      "sha256": "6e35125b0128478e05bd38b32236e2d55d082550d0424b6f819641f0917236a1",
+      "meta_sha256": "3ddfa2b67ec7d99c0a6e5fc1bc5324a44e62cf9b969d2a9c4546379e9677c7f6"
+    },
+    {
+      "path": "docs/field_verification/20261204/raw_event_dc.json",
+      "sha256": "e656c92983e3224e779dbe1fec071b2729cc58f486e3ff4779e4c0316098d6a9",
+      "meta_sha256": "73611918e49971e749a11f6b5bd5909da824a40590cce77b3e01a02059842c8c"
+    },
+    {
+      "path": "docs/field_verification/20261208/raw_event_dc.json",
+      "sha256": "87f30513c4a9133dbb7ae518b0a142188304723c757a7a259f642981102de614",
+      "meta_sha256": "286a5ce6f3bbf78d78f1919087fb2be223cf02ec86a6f5714b47b87c3c4cdf6b"
+    },
+    {
+      "path": "docs/field_verification/20261214/raw_event_dc.json",
+      "sha256": "474b25be31626b5bb5d97b10dec803a5d215fe152d5662ad543aa0953112f301",
+      "meta_sha256": "a6adc41022f2b2ac48aef3231bce57a67152d58a3ede9ca087526be075782f31"
+    }
+  ],
+  "valuation_file": {
+    "path": "docs/field_verification/research/20261124_eventdc_ipo_valuation_20261120.json",
+    "sha256": "42abc108356291a52a683c67b02cdc7520f6fd32f6d52ce4c8df4aa2eb74d9dc"
+  }
+}

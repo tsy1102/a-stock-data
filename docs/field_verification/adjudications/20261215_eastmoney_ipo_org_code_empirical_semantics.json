@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-15",
+  "evidence_file": "docs/field_verification/research/20261215_unknown_field_rotation_round210.md",
+  "evidence_sha256": "9d20dc19a3b9909ba8fe137ea936c1354ff593add6e63ce6a39e7790f00e0266",
+  "decisions": [
+    {
+      "id": "20261215-eastmoney-ipo-org-code-round210",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ORG_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_organization_code",
+      "meaning": "东财 IPO 记录关联的机构标识文本。与同提供方估值响应的 20 个重叠证券一致，机构调研响应亦有代码与发行人全称的对应；不推断编码生成规则或法律组织机构代码。",
+      "unit": "内部代码文本",
+      "section": "东财 IPO 机构标识来源内核验",
+      "rationale": "20个重叠证券与东财估值响应的ORG_CODE相同；000011机构调研响应同时返回同码及发行人全称，第一方相邻IPO页面也以ORG_CODE关联公司详情。仅确认机构标识角色。",
+      "sample": {
+        "scope": "61个IPO证券，20个与估值响应重叠且同码；其中000011另有机构调研的公司全称。其余41个无估值交集。",
+        "comparison_count": 20,
+        "matched_count": 20,
+        "counterexample_count": 0,
+        "stock_count": 20,
+        "official_report_count": 0,
+        "excluded_count": 41
+      }
+    }
+  ]
+}

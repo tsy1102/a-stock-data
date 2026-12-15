@@ -571,6 +571,7 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         | previously_verified_ipo_reviews
         | {
             "东财-event_dc(IPO发行记录)::ipo_calendar[].SECURITY_INNER_CODE",
+            "东财-event_dc(IPO发行记录)::ipo_calendar[].ORG_CODE",
         }
     )
     round199_deferred = {
@@ -580,9 +581,7 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     reopened -= round199_deferred
     expected_deferred -= resolved_ipo_reviews
     expected_deferred |= round199_deferred
-    round201_deferred = {
-        "东财-event_dc(IPO发行记录)::ipo_calendar[].ORG_CODE",
-    }
+    round201_deferred = set()
     reopened -= round201_deferred
     expected_deferred |= round201_deferred
     field_ids = [field_id for field_id in field_ids if field_id not in resolved_ipo_reviews]
@@ -641,8 +640,6 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round196_deferred)
     assert all(loaded[field_id]["status"] == "deferred" for field_id in round198_deferred)
     assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round198_deferred)
-    assert all(loaded[field_id]["status"] == "deferred" for field_id in round201_deferred)
-    assert all(loaded[field_id]["reviewed_on"] == "2026-12-14" for field_id in round201_deferred)
     assert all(
         any(
             reference["path"]

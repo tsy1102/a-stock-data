@@ -2108,13 +2108,13 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         and row["status_resolution"] == "runtime_path_unregistered"
     }
     # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more,
-    # Rounds 195/197/199 registered more paths; round 209 verified SECURITY_INNER_CODE.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 18
+    # Rounds 209 and 210 verified SECURITY_INNER_CODE and ORG_CODE.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 17
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 174
+    assert len(captured) - len(unregistered_paths) == 175
     ipo_inner_code = next(
         row
         for row in captured
@@ -2124,6 +2124,15 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert ipo_inner_code["status"] == "verified"
     assert ipo_inner_code["canonical"] == "eastmoney_ipo_internal_security_code"
     assert ipo_inner_code["status_resolution"] == "verified_by_empirical_addendum"
+    ipo_org_code = next(
+        row
+        for row in captured
+        if row["source"] == "东财-event_dc(IPO发行记录)"
+        and row["code"] == "ipo_calendar[].ORG_CODE"
+    )
+    assert ipo_org_code["status"] == "verified"
+    assert ipo_org_code["canonical"] == "eastmoney_ipo_organization_code"
+    assert ipo_org_code["status_resolution"] == "verified_by_empirical_addendum"
     round199_verified_ipo_flags = {
         "ipo_calendar[].IS_1YEAR": "IPO上市日期近一年标志",
         "ipo_calendar[].IS_1YEAR_APPLY": "IPO申购日期近一年标志",
@@ -2350,6 +2359,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].SECURITY_INNER_CODE"),
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ORG_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR_APPLY"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_REGISTRATION_NEW"),

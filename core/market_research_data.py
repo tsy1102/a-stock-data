@@ -8,8 +8,9 @@ from datetime import date, datetime
 from statistics import median
 from typing import Any
 
-from core.research_report_data import last_closed_day, number, parse_day
+from core.research_report_data import closing_limit_state, last_closed_day, number, parse_day
 from core.tdx_client import tdx_get_tencent_closing_quotes
+from core.zhb_client import is_industry_code
 from stock_common.sc_datasource import (
     get_zhb_data_date,
     get_zhb_industry_map,
@@ -48,7 +49,6 @@ class MarketRow:
     streak: int | None = None
     industry: str = ""
     seal_amount: float | None = None
-    roe_deduct_ttm: float | None = None
 
 
 @dataclass(frozen=True)
@@ -79,11 +79,6 @@ def _board(code: str, market: Any) -> str:
     )
 
 
-def _positive(value: Any) -> float | None:
-    result = number(value)
-    return result if result is not None and result > 0 else None
-
-
 def _nonnegative(value: Any) -> float | None:
     result = number(value)
     return result if result is not None and result >= 0 else None
@@ -101,25 +96,11 @@ def _streak(value: Any) -> int | None:
 
 def _industry(row: dict[str, Any]) -> str:
     value = str(row.get("industry_code") or "")
-    return (
-        value
-        if len(value) == 6 and value.startswith("881") and value.isascii() and value.isdigit()
-        else ""
-    )
+    return value if value.isascii() and is_industry_code(value) else ""
 
 
 def _closing_limit(row: dict[str, Any]) -> int | None:
-    price = _positive(row.get("price"))
-    upper, lower = _positive(row.get("limit_up")), _positive(row.get("limit_down"))
-    if (
-        price is None
-        or upper is None
-        or lower is None
-        or not lower <= price <= upper
-        or lower == upper
-    ):
-        return None
-    return 1 if price == upper else -1 if price == lower else 0
+    return closing_limit_state(row)
 
 
 def _same_stat(row: dict[str, Any], code: str, market: Any, target: date) -> bool:
@@ -188,7 +169,6 @@ def _tencent_rows(universe: dict[str, str], target: date) -> tuple[MarketRow, ..
                 pe_ttm=number(quote.get("pe_ttm")),
                 dividend_yield=number(quote.get("dividend_yield")),
                 limit_state=_closing_limit(quote),
-                roe_deduct_ttm=number(quote.get("roe_deduct_ttm")),
             )
         )
     return tuple(rows)

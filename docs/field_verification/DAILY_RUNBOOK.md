@@ -10,7 +10,7 @@
 
        .\scripts\run_with_system_python.ps1 scripts\capture_field_probe.py
 
-   需要刷新动态股票池时加 `--refresh-pool`；需要龙虎榜/人气榜等市场上下文时加 `--include-context`，也可用 `--only exchange` 或 `--only em_hot` 单独选择。此命令只采集字段样本，不运行五大报告，也不启动碰撞。采集的日期参数、同日重跑行为和来源清单见 `scripts/README.md`。
+   新数据日若 `pool.json` 的动态层日期与目标数据日不一致，须加 `--refresh-pool` 按目标日期刷新；刷新失败会停止采集，不以其他日期的动态名单冒充。首次采集将股票池、日期与摘要哈希冻结到该日 `meta.json`，同日补采自动复用，避免样本池漂移。需要龙虎榜/人气榜等市场上下文时加 `--include-context`，也可用 `--only exchange` 或 `--only em_hot` 单独选择。此命令只采集字段样本，不运行五大报告，也不启动碰撞。采集的日期参数、同日重跑行为和来源清单见 `scripts/README.md`。
 
    复合来源 `market_sources`、`fuyao` 与 `push2ex` 可用 `--only-unit '<unit-id,unit-id>'` 精确补采子接口；成功且质量未退化时只更新所选 raw 路径并保留同源其他路径，失败/空结果或质量退化时保留旧 raw 并记录本次证据，不支持与 `--overwrite` 同用。Fuyao 财务报表按 income/balance/cashflow API 分开，涨停/跌停/炸板池也分别记录；财务指标与 H1 摘要因共用同一接口而合并为一个单元。Push2EX 涨停、跌停、炸板和昨日涨停池按端点分别记录。例：`--date 20261113 --only-unit 'fuyao.income_statements,fuyao.limit_up_pool'` 或 `--date 20261116 --only push2ex --only-unit push2ex.yesterday_limit_pool`。2026-11-27 官方页面逐值核验确认当日归档的 `y_first_seal`/`y_limit_count` 显示的是 2026-11-26 的“昨日封板时间”/“昨日连板数”；仅适用于该接口单元的这两个字段和已审计批次，不把混合响应中的行情字段整体改记为 11-26，也不生成通用 `source_as_of_date`。其他批次仍须按各自证据核日期。
 
@@ -84,3 +84,17 @@
 8. **完成候选审阅与正式裁决。** 候选审阅台账和注册表写回是分开的步骤。符合条件的候选按 [`ADJUDICATION_WORKFLOW.md`](ADJUDICATION_WORKFLOW.md) 预览、显式应用并检查 registry parity、字典同步和相关回归；未达到门槛的候选保留证据缺口，不直接改主字典。
 
 9. **汇报结果。** 说明实际采集日和来源有效日、成功/失败/跳过、碰撞窗口、候选和证据状态、是否更新注册表/主字典、验证结果及未解决的证据缺口。
+
+## 碰撞发布中断恢复
+
+若发现 `docs/field_verification/.collision-publication.json`，先停止其他碰撞进程，检查清单并预览：
+
+```powershell
+.\scripts\run_with_system_python.ps1 -m scripts.collision_state docs/field_verification
+```
+
+确认清单对应本次中断后，使用同一命令加 `--restore` 恢复上一版。恢复保留备份目录供核查；清单或备份损坏时先人工核实，不要直接删除标记。恢复完成后重新运行碰撞。
+
+采集目录出现 `.capture-publication.json` 时，先停止采集进程，使用 `-m scripts.capture_archive <采集目录>` 预览；确认后加 `--restore` 恢复。恢复同样保留备份。
+
+参考仓库归档目录若出现 `.collision-publication.json`，先停止相关进程。使用上面的 `scripts.collision_state` 命令，将目录参数改为该归档所在的日期目录，预览后按需加 `--restore`。恢复后重跑参考采样。

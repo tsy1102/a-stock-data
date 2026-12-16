@@ -61,6 +61,54 @@ def test_anomaly_snapshot_distinguishes_empty_and_invalid_identity(monkeypatch):
     assert invalid.observed_at is None and invalid.gap
 
 
+def test_intraday_anomaly_is_labeled_as_partial(monkeypatch):
+    now = datetime(2026, 11, 30, 17, tzinfo=data.SHANGHAI)
+    observed = now.replace(hour=14, minute=56)
+    monkeypatch.setattr(data, "is_fuyao_enabled", lambda: True)
+    monkeypatch.setattr(
+        data,
+        "get_fuyao_anomaly_snapshot",
+        lambda codes: {"timestamp": int(observed.timestamp() * 1000), "item": []},
+    )
+    assert data.closed_anomalies(["600519"], now.date(), now)["600519"].observed_at == observed
+
+
+@pytest.mark.parametrize(
+    ("quote", "expected"),
+    [
+        ({"price": 11, "limit_up": 11, "limit_down": 9}, 1),
+        ({"price": 9, "limit_up": 11, "limit_down": 9}, -1),
+        ({"price": 10, "limit_up": 11, "limit_down": 9}, 0),
+        ({"price": 10, "limit_up": 0, "limit_down": 0}, None),
+        ({"price": 12, "limit_up": 11, "limit_down": 9}, None),
+        ({"price": float("nan"), "limit_up": 11, "limit_down": 9}, None),
+    ],
+)
+def test_closing_limit_requires_valid_price_bounds(quote, expected):
+    assert data.closing_limit_state(quote) == expected
+
+
+def test_short_report_separates_close_limit_from_stale_zhb(monkeypatch):
+    now = datetime(2026, 11, 30, 17, tzinfo=data.SHANGHAI)
+    monkeypatch.setattr(
+        short_report,
+        "tdx_get_tencent_closing_quotes",
+        lambda *a: {"600519": {"price": 11, "limit_up": 11, "limit_down": 9}},
+    )
+    monkeypatch.setattr(short_report, "closed_anomalies", lambda *a: {})
+    monkeypatch.setattr(short_report, "daily_bars", lambda *a: [])
+    monkeypatch.setattr(
+        short_report,
+        "zhb_limit_state",
+        lambda *a: data.LimitState(date(2026, 11, 27), "", None, None),
+    )
+    monkeypatch.setattr(short_report, "announcements", lambda *a, **k: [])
+    run = short_report.prepare(["600519"], now)
+    report = short_report.build_report("600519", run).markdown("600519", now)
+    assert "收于涨停价" in report and "连板数和封单额仍需 ZHB 证据" in report
+    assert "目标日的连板与封单状态待核" in report
+
+
 def test_closed_bar_requests_never_hit_intraday_cache(monkeypatch):
     cutoff = date(2026, 11, 27)
     legacy = (["time", "close"], [["2026-11-27", "999"]])
@@ -130,6 +178,69 @@ def test_sina_uses_only_disclosed_periods_and_preserves_zero(monkeypatch):
     assert medium_report._yoy(current, prior, "profit") == "—"
 
 
+def test_partial_fuyao_periods_fall_back_as_one_sina_series(monkeypatch):
+    period = date(2026, 9, 30)
+    published = date(2026, 10, 30)
+    partial = data.Statement(period, published, "同花顺 Fuyao", {"eps": 1.2})
+    complete = data.Statement(
+        period,
+        published,
+        "新浪合并财报",
+        {"revenue": 100.0, "profit": 12.0, "eps": 1.2},
+    )
+    monkeypatch.setattr(data, "is_fuyao_enabled", lambda: True)
+    monkeypatch.setattr(data, "_fuyao_statements", lambda *a, **k: {period: partial})
+    monkeypatch.setattr(data, "_sina_statements", lambda *a, **k: {period: complete})
+
+    rows = data.financial_series("income", "600519", date(2026, 12, 2), annual=False, limit=8)
+
+    assert rows == {period: complete}
+
+
+def test_announcement_cache_policy_refreshes_rolling_lists_hourly():
+    from core import stock_cache
+
+    assert stock_cache.TTL["announcements"] <= 3600
+    assert "announcements" not in stock_cache._SOFT_EXPIRY_WINDOW
+
+
+def test_announcement_section_discloses_truncated_provider_coverage():
+    from core.research_report_data import AnnouncementCollection
+    from stock_common.sc_research_report import announcement_section
+
+    rows = AnnouncementCollection(
+        [],
+        {
+            "source": "cninfo_orgid",
+            "status": "truncated_or_unknown",
+            "returned_count": 90,
+            "pages_fetched": 3,
+            "page_limit": 3,
+        },
+    )
+
+    section = "\n".join(announcement_section(rows, 45))
+
+    assert "可能达到分页上限" in section
+    assert "接口未能证明覆盖完整" in section
+    assert "公告覆盖未知" in section
+
+    complete_empty = AnnouncementCollection(
+        [],
+        {
+            "source": "cninfo_orgid",
+            "status": "complete",
+            "reported_total": 0,
+            "returned_count": 0,
+            "matched_count": 0,
+            "page_limit": 3,
+        },
+    )
+    complete_section = "\n".join(announcement_section(complete_empty, 45))
+    assert "没有符合关键词" in complete_section
+    assert "公告覆盖未知" not in complete_section
+
+
 @pytest.mark.parametrize(
     ("horizon", "module", "section"),
     [
@@ -148,6 +259,7 @@ def test_actual_report_runner_writes_dated_markdown_with_empty_sources(
     monkeypatch.setattr("sys.argv", [module.__file__, "600519", "-o", str(tmp_path), "--no-upload"])
     monkeypatch.setattr(module, "announcements", lambda *a, **k: [])
     if module is short_report:
+        monkeypatch.setattr(module, "tdx_get_tencent_closing_quotes", lambda *a: {})
         monkeypatch.setattr(module, "daily_bars", lambda *a: [])
         monkeypatch.setattr(
             module, "zhb_limit_state", lambda *a: data.LimitState(None, "", None, None)

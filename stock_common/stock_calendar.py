@@ -811,6 +811,15 @@ workdays = {
 _HOLIDAY_MIN_YEAR = min(holidays).year
 _HOLIDAY_MAX_YEAR = max(holidays).year
 
+
+def calendar_coverage_warning(day: datetime.date, warn_days: int = 30) -> str | None:
+    """Warn before the locally verified exchange calendar expires."""
+    end = datetime.date(_HOLIDAY_MAX_YEAR, 12, 31)
+    if (end - day).days <= warn_days:
+        return f"交易日历仅核实至 {end.isoformat()}，请按交易所公告更新后续年份"
+    return None
+
+
 # ==================== 核心函数 ====================
 
 

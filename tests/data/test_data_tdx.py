@@ -18,6 +18,42 @@ from core.tdx_client import (
 )
 
 
+@pytest.mark.parametrize(
+    ("function", "key", "period", "expected"),
+    [
+        (tdx_client.tdx_get_security_bars, "D:600519:5", "D", (["close"], [["10"]])),
+        (tdx_client.tdx_get_weekly_bars, "W:600519:5", "W", (["close"], [["10"]])),
+    ],
+)
+def test_tdx_breaker_keeps_memory_cache_readable(monkeypatch, function, key, period, expected):
+    monkeypatch.setattr(tdx_client, "_TDX_SKIP_BARS", True)
+    cache = {key: expected}
+    cache_attr = "_TDX_KLINE_CACHE" if period == "D" else "_TDX_WKLINE_CACHE"
+    monkeypatch.setattr(tdx_client, cache_attr, cache)
+
+    assert function("600519", count=5) == expected
+
+
+@pytest.mark.parametrize(
+    ("function", "period"),
+    [
+        (tdx_client.tdx_get_security_bars, "D"),
+        (tdx_client.tdx_get_weekly_bars, "W"),
+    ],
+)
+def test_tdx_breaker_keeps_disk_cache_readable(monkeypatch, function, period):
+    expected = (["close"], [["10"]])
+    monkeypatch.setattr(tdx_client, "_TDX_SKIP_BARS", True)
+    monkeypatch.setattr(tdx_client, "_TDX_KLINE_CACHE", {})
+    monkeypatch.setattr(tdx_client, "_TDX_WKLINE_CACHE", {})
+    monkeypatch.setattr(
+        "stock_common.sc_kline_cache.get_cached_kline",
+        lambda cached_period, *_: expected if cached_period == period else None,
+    )
+
+    assert function("600519", count=5) == expected
+
+
 @pytest.mark.real_network
 def test_tdx_security_bars():
     keys, rows = tdx_get_security_bars("600519", count=5)

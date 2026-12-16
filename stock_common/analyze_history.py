@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """analyze_history.py — 评分快照历史分析与背离检测
 
+历史评分模型工具：仅比较同一旧版报告类型的历史评分；不能将其分数与当前研究报告指标混用。
+
 功能：
   - save_snapshot(): 保存单只股票评分快照（智能合并模式）
   - analyze_history(): 扫描 snapshots/ 目录，做跨日期趋势背离检测，返回文本报告

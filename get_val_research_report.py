@@ -19,6 +19,7 @@ from core.market_research_data import (
 from core.strategy_research_data import (
     EarningsEvidence,
     LimitEvidence,
+    RoeEvidence,
     earnings_evidence,
     limit_evidence,
     lookup_roes,
@@ -235,7 +236,7 @@ def _limit_candidates(amount: Screen, trend: Screen) -> list[MarketRow]:
 
 
 def _signal_rows(
-    signals: list[Signal], unit: str, roes: dict[str, float] | None = None
+    signals: list[Signal], unit: str, roes: dict[str, RoeEvidence] | None = None
 ) -> list[str]:
     headers: tuple[str, ...] = (
         "代码",
@@ -259,7 +260,7 @@ def _signal_rows(
         for s in signals[:MAX_LIST_ROWS]
     ]
     if roes is not None:
-        headers += ("PE（TTM）", "来源股息率", "腾讯扣非加权 ROE（TTM）", "ROE 状态")
+        headers += ("PE（TTM）", "来源股息率", "Fuyao 扣非加权 ROE（报告期）", "ROE 状态")
         with_quality: list[tuple[str, ...]] = []
         for row, signal in zip(entries, signals):
             roe = roes.get(signal.row.code)
@@ -268,8 +269,8 @@ def _signal_rows(
                 + (
                     fmt(signal.row.pe_ttm),
                     fmt(signal.row.dividend_yield, suffix="%"),
-                    fmt(roe, suffix="%"),
-                    "ROE 待核" if roe is None else "正 ROE" if roe > 0 else "ROE 非正",
+                    f"{fmt(roe.value, suffix='%')}（{roe.period}）" if roe else MISSING,
+                    "ROE 待核" if roe is None else "正 ROE" if roe.value > 0 else "ROE 非正",
                 )
             )
         entries = with_quality
@@ -399,7 +400,7 @@ def render_strategy_report(
             (
                 (
                     screen.name,
-                    str(screen.evaluated),
+                    str(screen.evaluated) if screen.evaluated else "未评价",
                     str(len(screen.hits)),
                     str(len(_named(screen.hits))),
                     str(sum(_risk(s.row) == "简称缺失" for s in screen.hits)),
@@ -411,12 +412,10 @@ def render_strategy_report(
         "",
     ]
     daily_value = _named(value.displayed)[:MAX_LIST_ROWS]
-    roe = {
-        s.row.code: s.row.roe_deduct_ttm for s in daily_value if s.row.roe_deduct_ttm is not None
-    }
-    if follow_up and snapshot.source == ZHB and daily_value:
-        print(f"  复核 {len(daily_value)} 只估值候选的同日扣非加权 ROE", flush=True)
-        roe.update(lookup_roes([s.row.code for s in daily_value], snapshot.target))
+    roe: dict[str, RoeEvidence] = {}
+    if follow_up and daily_value:
+        print(f"  复核 {len(daily_value)} 只估值候选的已披露扣非加权 ROE", flush=True)
+        roe = lookup_roes([s.row.code for s in daily_value], snapshot.target)
     for screen, signals, method, unit, roes in (
         (
             amount,
@@ -445,7 +444,7 @@ def render_strategy_report(
         if signals:
             lines.extend(_signal_rows(signals, unit, roes))
         elif not screen.evaluated:
-            lines.append("本轮比较字段或可比基准不足。")
+            lines.append("本轮未评价：没有足够的可评价样本或可比基准。")
         else:
             lines.append("本轮无可展示的命中项。")
         lines.append("")

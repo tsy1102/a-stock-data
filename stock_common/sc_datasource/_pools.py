@@ -793,7 +793,7 @@ def get_limit_pool_summary(date_str: str = "", allow_push2ex: bool = True) -> Di
     return _get_limit_pool_summary_for_date(target, allow_push2ex=allow_push2ex)
 
 
-@cached(category="limit_pool_v3", ttl_seconds=TTL["limit_pool"], trading_day=True)
+@cached(category="limit_pool_v4", ttl_seconds=TTL["limit_pool"], trading_day=True)
 def _ths_limit_up_pool_for_date(date_str: str) -> List[Dict[str, Any]]:
     """同花顺涨停揭秘（涨停原因 + 封板质量增强源）。
 
@@ -842,12 +842,9 @@ def _ths_limit_up_pool_for_date(date_str: str) -> List[Dict[str, Any]]:
             _hd = str(it.get("high_days", "") or "")
             _lc = 1
             if _hd.endswith("板"):
-                _n = _hd[:-1]
+                _n = _hd[:-1].rsplit("天", 1)[-1]
                 if _n.isdigit():
-                    try:
-                        _lc = int(_n)
-                    except (ValueError, TypeError):
-                        _lc = 1
+                    _lc = int(_n)
 
             # V17.0.1h: 附加字段(同一次请求已返回, 零额外压力)——打板质量/弹性/风险分层
             # M2(审查 2026-08-16): 时间戳可能为 "0"/None/非数字 → 0 或异常会输出 1970-01-01

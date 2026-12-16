@@ -26,7 +26,7 @@ enables it automatically. A successful collection is evidence, not a field
 definition or registry decision.
 """
 
-import sys, os, json, time, argparse, glob, math, re
+import sys, os, json, time, argparse, glob, math, re, hashlib
 from collections import Counter
 from datetime import date, datetime, time as dt_time, timedelta, timezone
 from typing import Any, Callable, Dict, List, Optional, cast
@@ -46,7 +46,12 @@ _SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 from scripts.capture_retention import MIN_CAPTURE_DATE
-from scripts.capture_phase import classify_capture_market_phase
+from scripts.capture_phase import (
+    capture_request_window,
+    classify_capture_market_phase,
+    daily_capture_eligibility,
+    is_market_capture_blocked,
+)
 
 _CHINA_TIMEZONE = timezone(timedelta(hours=8))
 from scripts.date_utils import normalize_date_key as _normalize_fuyao_source_date
@@ -187,6 +192,62 @@ def load_pool() -> List[Dict[str, Any]]:
     if not all(isinstance(item, dict) for item in entries):
         raise ValueError("pool entries must be JSON objects")
     return cast(List[Dict[str, Any]], entries)
+
+
+def _load_frozen_capture_pool(meta_path: str) -> Optional[List[Dict[str, Any]]]:
+    """Reuse the first-run stock list for same-data-date supplements."""
+    if not os.path.isfile(meta_path):
+        return None
+    try:
+        with open(meta_path, encoding="utf-8") as stream:
+            meta = json.load(stream)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError("已有采集元数据无法读取，停止补采以保护原证据") from exc
+    if not isinstance(meta, dict):
+        raise ValueError("已有采集元数据结构无效，停止补采以保护原证据")
+    entries = meta.get("capture_pool") if isinstance(meta, dict) else None
+    if entries is None:
+        return None
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("已冻结股票池结构无效，无法安全补采")
+    codes = [str(item.get("code") or "") for item in entries if isinstance(item, dict)]
+    if len(codes) != len(entries) or any(not re.fullmatch(r"\d{6}", code) for code in codes):
+        raise ValueError("已冻结股票池股票代码无效，无法安全补采")
+    if len(codes) != len(set(codes)):
+        raise ValueError("已冻结股票池存在重复代码，无法安全补采")
+    expected = meta.get("capture_pool_sha256")
+    if (
+        expected
+        and _capture_pool_metadata(entries, str(meta.get("data_date", "")))["capture_pool_sha256"]
+        != expected
+    ):
+        raise ValueError("已冻结股票池摘要不匹配，无法安全补采")
+    return cast(List[Dict[str, Any]], entries)
+
+
+def _capture_pool_metadata(pool: List[Dict[str, Any]], target_date: str) -> dict[str, Any]:
+    encoded = json.dumps(pool, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    dynamic_dates = sorted(
+        {
+            str(entry.get("date"))
+            for entry in pool
+            if isinstance(entry.get("tags"), list)
+            and any(str(tag).startswith("动态-") for tag in entry["tags"])
+            and entry.get("date")
+        }
+    )
+    if not dynamic_dates:
+        freshness = "not_recorded"
+    elif dynamic_dates == [target_date]:
+        freshness = "current_target_date"
+    else:
+        freshness = "stale_or_mixed"
+    return {
+        "capture_pool": pool,
+        "capture_pool_sha256": hashlib.sha256(encoded.encode("utf-8")).hexdigest(),
+        "capture_pool_dynamic_dates": dynamic_dates,
+        "capture_pool_freshness": freshness,
+    }
 
 
 def _beijing_now() -> datetime:
@@ -334,9 +395,7 @@ def _parse_consecutive_boards(high_days: str) -> int:
     if "首板" in s:
         return 1
     nums = re.findall(r"(\d+)板", s)  # 取 'M板' 的数字
-    if not nums:
-        nums = re.findall(r"\d+", s)  # 兜底: 任意数字取末位
-    return int(nums[-1]) if nums else 1
+    return int(nums[-1]) if nums else 0
 
 
 def refresh_dynamic_layer(trade_date: str = "", write: bool = True) -> list:
@@ -377,14 +436,8 @@ def refresh_dynamic_layer(trade_date: str = "", write: bool = True) -> list:
     pool = _fetch(trade_date)
     if pool is None:
         return []
-    # 指定日无数据 → 回退最近交易日
-    if not pool and trade_date != (last := _last_trading_day_str()):
-        pool = _fetch(last)
-        if pool is None:
-            return []
-        used_date = last
     if not pool:
-        print("  ⚠ 涨停池为空(可能非交易日/接口空), 保留旧动态层", flush=True)
+        print(f"  ⚠ 目标数据日 {trade_date} 涨停池为空; 保留旧动态层但不用于本次采集", flush=True)
         return []
 
     # 固定层代码, 剔除与固定层重叠
@@ -401,9 +454,13 @@ def refresh_dynamic_layer(trade_date: str = "", write: bool = True) -> list:
         if not code or code in seen or code in fixed_codes:
             continue
         seen.add(code)
-        lc = _parse_consecutive_boards(it.get("high_days")) or int(
-            it.get("limit_count") or it.get("zt_days") or 1
-        )
+        lc = _parse_consecutive_boards(it.get("high_days"))
+        if not lc:
+            try:
+                # zt_days is a window length, not a consecutive board count.
+                lc = max(1, int(float(it.get("limit_count") or 1)))
+            except (TypeError, ValueError, OverflowError):
+                lc = 1
         is_new = bool(it.get("is_new"))
         name = it.get("name") or ""
         is_st = name.startswith("*ST") or name.startswith("ST")
@@ -429,7 +486,7 @@ def refresh_dynamic_layer(trade_date: str = "", write: bool = True) -> list:
     zt = sorted([x for x in parsed if x["lc"] < 2], key=lambda x: x["pct"], reverse=True)
 
     ordered, _seen = [], set()
-    for bucket in (cont, newp, zt):
+    for bucket in (newp[:1], cont, newp, zt):
         for x in bucket:
             if x["code"] in _seen:
                 continue
@@ -1091,7 +1148,7 @@ def _parse_capture_date(value: Any) -> date:
 
 def _kph_history_trade_date(capture_date: Any, today: Optional[date] = None) -> date:
     """Choose a valid trade date strictly before AxData's natural-day cutoff."""
-    from stock_common.stock_calendar import is_workday_with_zhb_supplement
+    from stock_common.stock_calendar import is_trading_day
 
     requested = _parse_capture_date(capture_date)
     natural_today = today or date.today()
@@ -1099,7 +1156,7 @@ def _kph_history_trade_date(capture_date: Any, today: Optional[date] = None) -> 
         raise ValueError(f"KPH capture date {requested} is in the future")
     candidate = min(requested, natural_today - timedelta(days=1))
     for _ in range(370):
-        if is_workday_with_zhb_supplement(candidate):
+        if is_trading_day(candidate):
             return candidate
         candidate -= timedelta(days=1)
     raise RuntimeError("ZHB calendar has no previous valid trading day for KPH history")
@@ -1674,7 +1731,16 @@ def _capture_payload_coverage(value: Any) -> Counter[tuple[str, ...]]:
                     walk(child, path + (name,))
         elif isinstance(item, list):
             for child in item:
-                walk(child, path + ("[]",))
+                identity = None
+                if isinstance(child, dict):
+                    for key in ("code", "stockCode", "stock_code", "symbol", "ticker", "证券代码"):
+                        candidate = child.get(key)
+                        if isinstance(candidate, (str, int)) and re.fullmatch(
+                            r"\d{6}", str(candidate)
+                        ):
+                            identity = str(candidate)
+                            break
+                walk(child, path + ((f"[{identity}]" if identity else "[]"),))
         elif item is not None and item != "":
             coverage[path] += 1
 
@@ -1691,6 +1757,36 @@ def _capture_candidate_date(value: Any) -> Optional[str]:
     except ValueError:
         return None
     return (stamp.astimezone(_CHINA_TIMEZONE) if stamp.tzinfo else stamp).date().isoformat()
+
+
+def _historical_kline_contains_target(data: Any, target: str) -> bool:
+    """A bounded K-line response must actually include the requested session."""
+    stocks = data.get("stocks") if isinstance(data, dict) else None
+    if not isinstance(stocks, dict):
+        return False
+    target_day = _capture_candidate_date(target)
+    if target_day is None:
+        return False
+    found = False
+    for record in stocks.values():
+        if not isinstance(record, dict):
+            return False
+        if "__error__" in record or "__skipped__" in record:
+            continue
+        rows = record.get("klines_all") or record.get("klines_tail30") or []
+        if not isinstance(rows, list):
+            return False
+        record_found = False
+        for row in rows:
+            if isinstance(row, str):
+                day = _capture_candidate_date(row.split(",", 1)[0])
+                if day and target_day and day > target_day:
+                    return False
+                record_found |= day == target_day
+        if not record_found:
+            return False
+        found = True
+    return found
 
 
 def _capture_result_quality(ok: bool, info: Dict[str, Any]) -> tuple[int, ...]:
@@ -1818,6 +1914,13 @@ def main() -> None:
     if data_date_domain == "calendar" and (args.refresh_pool or args.refresh_pool_only):
         ap.error("新闻/公告自然日采集不能同时刷新股票池")
 
+    out_dir = os.path.join(OUT_BASE, args.date)
+    meta_path = os.path.join(out_dir, "meta.json")
+    try:
+        frozen_pool = _load_frozen_capture_pool(meta_path)
+    except ValueError as exc:
+        ap.error(str(exc))
+
     if args.refresh_pool_only:
         picks = refresh_dynamic_layer(trade_date=args.date)
         if picks:
@@ -1825,16 +1928,39 @@ def main() -> None:
                 "动态层候选:\n" + "\n".join(f"  {p['code']} {p['name']} {p['tags']}" for p in picks)
             )
         else:
-            print("动态层刷新未产生候选(保留旧层)。")
+            print("动态层未能按指定数据日刷新；未使用其他交易日名单。", flush=True)
+            raise SystemExit(1)
         return
 
     if not args.dry_run and zhb_policy == "reject":
         ap.error("ZHB 采集仅在北京时间 08:00 后进行；请在 08:00 后使用 --only zhb 补采。")
 
+    if args.refresh_pool and frozen_pool:
+        ap.error("该数据日已冻结采集股票池；补采须复用原名单，不能同日刷新")
     if args.refresh_pool:
-        refresh_dynamic_layer(trade_date=args.date)
+        picks = refresh_dynamic_layer(trade_date=args.date)
+        if not picks:
+            ap.error("动态股票池未能按目标数据日刷新；为避免混入其他日期名单，已停止采集")
 
-    pool = load_pool()
+    pool = frozen_pool if frozen_pool is not None else load_pool()
+    pool_metadata = _capture_pool_metadata(pool, args.date)
+    legacy_capture_exists = os.path.isdir(out_dir) and (
+        os.path.isfile(meta_path) or bool(glob.glob(os.path.join(out_dir, "raw_*.json")))
+    )
+    if (
+        data_date_domain == "trading"
+        and frozen_pool is None
+        and not legacy_capture_exists
+        and pool_metadata["capture_pool_freshness"] == "stale_or_mixed"
+    ):
+        message = (
+            "pool.json 动态层日期与目标数据日不一致；新数据日须先用 --refresh-pool "
+            "按目标日期生成名单，防止把旧动态样本标成当前覆盖"
+        )
+        if args.dry_run:
+            print(f"⚠ {message}", flush=True)
+        else:
+            ap.error(message)
     if args.dry_run:
         dry_run(pool)
         return
@@ -1853,9 +1979,7 @@ def main() -> None:
         flush=True,
     )
 
-    out_dir = os.path.join(OUT_BASE, args.date)
     os.makedirs(out_dir, exist_ok=True)
-    meta_path = os.path.join(out_dir, "meta.json")
     CAPA.require_no_pending_capture_publication(out_dir)
     pending_raw: dict[str, Any] = {}
 
@@ -1878,6 +2002,7 @@ def main() -> None:
         "sources": {},
         "source_as_of_dates": {},
         "capture_units": {},
+        **pool_metadata,
     }
     # Same-data-date reruns merge prior source entries. The later collection pass
     # refreshes only missing/incomplete sources unless --overwrite is explicit.
@@ -1929,6 +2054,15 @@ def main() -> None:
                 meta["source_as_of_dates"] = dict(_prev["source_as_of_dates"])
             if isinstance(_prev.get("capture_units"), dict):
                 meta["capture_units"] = dict(_prev["capture_units"])
+            if isinstance(_prev.get("capture_pool"), list):
+                for _key in (
+                    "capture_pool",
+                    "capture_pool_sha256",
+                    "capture_pool_dynamic_dates",
+                    "capture_pool_freshness",
+                ):
+                    if _key in _prev:
+                        meta[_key] = _prev[_key]
             if isinstance(_prev.get("axdata_validation"), dict):
                 meta["axdata_validation"] = _prev["axdata_validation"]
             for _k in (
@@ -1974,10 +2108,21 @@ def main() -> None:
     else:
         meta["data_date_domain"] = "trading"
 
+    from stock_common.stock_calendar import calendar_coverage_warning
+
+    calendar_warning = calendar_coverage_warning(_beijing_now().date())
+    if calendar_warning:
+        meta["calendar_coverage_warning"] = calendar_warning
+        print(f"  ⚠ {calendar_warning}", flush=True)
+
     # Overwrite forces selection, not deletion. Old raw and provenance remain
     # intact until higher-quality results can be published.
-    guarded_refresh = bool(args.overwrite)
     _existing_raws = sorted(glob.glob(os.path.join(out_dir, "raw_*.json")))
+    # Every write into a non-empty data-date directory is a replacement attempt.
+    # Keep the same date and coverage gate for normal supplements, selected-source
+    # runs, and --overwrite so a smaller or wrong-date response cannot replace a
+    # previously usable snapshot.
+    guarded_refresh = bool(args.overwrite or _existing_raws)
     if (
         not args.overwrite
         and not partial_scope
@@ -2113,6 +2258,43 @@ def main() -> None:
         if not isinstance(previous_source_entry, dict):
             previous_source_entry = {}
         previous_as_of_date = meta.get("source_as_of_dates", {}).get(name)
+        # These collectors explicitly request a bounded historical date. All
+        # other market collectors are treated as live until their contract is audited.
+        defer_reason = daily_capture_eligibility(
+            source_capture_started_at,
+            args.date,
+            lambda now: _last_completed_trading_day(now),
+            dated_history=name in {"em_kline_f61", "kph"},
+            event=name in EVENT_ONLY_CAPTURE_SOURCES,
+        )
+        if not defer_reason and name == "kph":
+            # KPH's history adapter selects strictly before the natural day.
+            # Do not invoke its ZHB-backed calendar during the local gate.
+            if _parse_capture_date(args.date) >= source_capture_started_at.date():
+                defer_reason = "historical_route_selects_different_date"
+        if defer_reason:
+            meta["sources"][name] = {
+                **previous_source_entry,
+                "last_attempt": {
+                    **source_capture_meta,
+                    "ok": False,
+                    "status": defer_reason,
+                    "reason": "来源能力或交易时段不支持目标日采集",
+                    "previous_snapshot_preserved": os.path.isfile(
+                        os.path.join(out_dir, f"raw_{name}.json")
+                    ),
+                },
+            }
+            print(f"  ⏸ {name}: {defer_reason}，未发请求", flush=True)
+            continue
+        window_token = capture_request_window.set(
+            (
+                args.date,
+                name in {"em_kline_f61", "kph"},
+                name in EVENT_ONLY_CAPTURE_SOURCES,
+                _beijing_now,
+            )
+        )
         try:
             t1 = time.time()
             # V17.2.28: eltdx 瘦身开关——仅 eltdx 支持 lite(跳过冗余/能力登记载荷)
@@ -2282,7 +2464,10 @@ def main() -> None:
                 if selected_unit_ids and name in {
                     CAPTURE_UNIT_CATALOG[u]["collector"] for u in selected_unit_ids
                 }:
-                    from scripts.capture_unit_evidence import merge_selected_unit_outputs
+                    from scripts.capture_unit_evidence import (
+                        extract_capture_unit_payload,
+                        merge_selected_unit_outputs,
+                    )
 
                     source_selected_units = {
                         unit_id
@@ -2307,15 +2492,50 @@ def main() -> None:
                             quality_regressed = _capture_unit_result_quality(
                                 current_record
                             ) < _capture_unit_result_quality(previous_record)
-                            if quality_regressed or (
-                                previous_unknown
-                                and isinstance(current_record, dict)
-                                and current_record.get("status") != "ok"
+                            old_unit = extract_capture_unit_payload(previous_raw, unit_id)
+                            new_unit = extract_capture_unit_payload(data, unit_id)
+                            lost_paths = _capture_payload_coverage(
+                                old_unit
+                            ) - _capture_payload_coverage(new_unit)
+                            current_day = _capture_candidate_date(
+                                current_record.get("source_as_of_date")
+                                if isinstance(current_record, dict)
+                                else None
+                            )
+                            target_day = _capture_candidate_date(args.date)
+                            wrong_day = (
+                                current_day is not None
+                                and target_day is not None
+                                and current_day > target_day
+                            )
+                            previous_day = _capture_candidate_date(
+                                previous_record.get("source_as_of_date")
+                                if isinstance(previous_record, dict)
+                                else None
+                            )
+                            if previous_day == target_day and previous_day is not None:
+                                wrong_day |= current_day != target_day
+                            if (
+                                quality_regressed
+                                or lost_paths
+                                or wrong_day
+                                or (
+                                    previous_unknown
+                                    and isinstance(current_record, dict)
+                                    and current_record.get("status") != "ok"
+                                )
                             ):
                                 units_to_merge.discard(unit_id)
                                 raw_update_statuses[unit_id] = (
                                     "preserved_previous_raw_after_quality_regression"
                                 )
+                                if isinstance(previous_record, dict):
+                                    meta["capture_units"][unit_id] = {
+                                        **previous_record,
+                                        "last_attempt": current_record,
+                                    }
+                                else:
+                                    meta["capture_units"].pop(unit_id, None)
                             else:
                                 raw_update_statuses[unit_id] = "updated_selected_paths"
                     else:
@@ -2407,34 +2627,61 @@ def main() -> None:
                 if _zhb_refresh_note is not None:
                     _info["refresh_attempt"] = _zhb_refresh_note
             candidate_as_of_date = _source_as_of_date(name, data)
+            if name == "em_kline_f61" and _historical_kline_contains_target(data, args.date):
+                # The endpoint returns a dated window; the target must be present
+                # in the response before it can identify the snapshot date.
+                candidate_as_of_date = _normalize_fuyao_source_date(args.date)
+                data["as_of_date"] = candidate_as_of_date
+                data["as_of_date_basis"] = "response.kline_trade_date"
             if not _write_raw and isinstance(_zhb_refresh_note, dict):
                 attempted = _zhb_refresh_note.get("attempted_freshness")
                 if isinstance(attempted, dict):
                     candidate_as_of_date = attempted.get("actual_as_of_date")
             candidate_day = _capture_candidate_date(candidate_as_of_date)
-            previous_day = _capture_candidate_date(
-                previous_source_entry.get("as_of_date") or previous_as_of_date
-            )
             target_day = _normalize_fuyao_source_date(args.date)
-            if guarded_refresh:
-                actual_phase = classify_capture_market_phase(source_capture_started_at)
+            completion_defer_reason = daily_capture_eligibility(
+                _beijing_now(),
+                args.date,
+                lambda now: _last_completed_trading_day(now),
+                dated_history=name in {"em_kline_f61", "kph"},
+                event=name in EVENT_ONLY_CAPTURE_SOURCES,
+            )
+            if (
+                guarded_refresh
+                or completion_defer_reason
+                or name == "em_kline_f61"
+                or (
+                    name not in EVENT_ONLY_CAPTURE_SOURCES
+                    and candidate_as_of_date is not None
+                    and candidate_day != target_day
+                )
+            ):
+                actual_phase = _capture_market_phase(source_capture_started_at)
                 coverage = _capture_payload_coverage(data)
                 payload_issue = None
-                if not coverage:
+                if completion_defer_reason:
+                    payload_issue = completion_defer_reason
+                elif name == "em_kline_f61" and not _historical_kline_contains_target(
+                    data, args.date
+                ):
+                    payload_issue = "historical_target_not_in_response"
+                elif not coverage:
                     payload_issue = "empty_replacement_payload"
                 elif name not in EVENT_ONLY_CAPTURE_SOURCES and (
                     (candidate_as_of_date and candidate_day != target_day)
-                    or (previous_day == target_day and candidate_day is None)
+                    or (
+                        os.path.isfile(path)
+                        and candidate_day is None
+                        and not any(
+                            CAPTURE_UNIT_CATALOG[u]["collector"] == name for u in selected_unit_ids
+                        )
+                    )
                     or (
                         previous_source_entry.get("data_market_phase") == "closed"
-                        and actual_phase
-                        in {
-                            "call_auction",
-                            "morning_session",
-                            "lunch_break",
-                            "afternoon_session",
-                            "unknown",
-                        }
+                        and (
+                            is_market_capture_blocked(source_capture_started_at)
+                            or actual_phase == "unknown"
+                        )
                     )
                 ):
                     payload_issue = "replacement_date_or_phase_not_qualified"
@@ -2458,31 +2705,70 @@ def main() -> None:
                         elif previous_coverage - coverage:
                             payload_issue = "replacement_payload_lost_coverage"
                 if payload_issue:
-                    _ok = False
-                    _info["status"] = "partial"
+                    if _ok:
+                        _ok = False
+                        _info["status"] = "partial"
                     _info["replacement_rejection"] = payload_issue
-                if (not _ok or not _write_raw) and os.path.isfile(path):
-                    meta["sources"][name] = {
-                        **previous_source_entry,
-                        "file": path,
-                        "last_attempt": {
-                            **source_capture_meta,
+                if payload_issue or not _ok or not _write_raw:
+                    if os.path.isfile(path):
+                        previous_snapshot_ok = previous_source_entry.get("ok") is True
+                        meta["sources"][name] = {
+                            **previous_source_entry,
+                            # The source entry describes the preserved snapshot;
+                            # retain it as healthy only when that snapshot was healthy.
+                            "ok": previous_snapshot_ok,
+                            "status": (
+                                previous_source_entry.get("status", "failed")
+                                if previous_snapshot_ok
+                                else _info.get("status", "failed")
+                            ),
+                            "file": path,
+                            "previous_probe_snapshot_preserved": True,
+                            "preserved_snapshot": {
+                                "status": previous_source_entry.get("status"),
+                                "ok": previous_source_entry.get("ok"),
+                                "source_capture_date": previous_source_entry.get(
+                                    "source_capture_date"
+                                ),
+                                "source_capture_started_at": previous_source_entry.get(
+                                    "source_capture_started_at"
+                                ),
+                                "data_market_phase": previous_source_entry.get("data_market_phase"),
+                                "as_of_date": previous_source_entry.get("as_of_date")
+                                or previous_as_of_date,
+                            },
+                            "last_attempt": {
+                                **source_capture_meta,
+                                "ok": False,
+                                **_info,
+                                "status": _info.get("status", "failed"),
+                                "as_of_date": candidate_as_of_date,
+                                "previous_snapshot_preserved": True,
+                            },
+                        }
+                    else:
+                        meta["sources"][name] = {
+                            "scheme": SOURCE_SCHEME.get(name, "unknown"),
                             "ok": False,
+                            "status": _info.get("status", "partial"),
+                            "file": None,
+                            **source_capture_meta,
                             **_info,
-                            "status": _info.get("status") if not _ok else "partial",
                             "as_of_date": candidate_as_of_date,
-                            "previous_snapshot_preserved": True,
-                        },
-                    }
+                            "raw_write_rejected": True,
+                        }
                     for unit_id in unit_records:
                         if unit_id in prior_capture_unit_records:
                             meta["capture_units"][unit_id] = prior_capture_unit_records[unit_id]
                         else:
                             meta["capture_units"].pop(unit_id, None)
                     collected_data.pop(name, None)
-                    print(
-                        f"  ⚠ {name}: replacement rejected; previous snapshot preserved", flush=True
+                    outcome = (
+                        "previous snapshot preserved"
+                        if os.path.isfile(path)
+                        else "unqualified response not written"
                     )
+                    print(f"  ⚠ {name}: replacement rejected; {outcome}", flush=True)
                     continue
             preserve_previous_snapshot = False
             if (
@@ -2668,6 +2954,8 @@ def main() -> None:
                 }
             meta["sources"][name] = _failed_entry
             print(f"  ✖ {name}: {e}", flush=True)
+        finally:
+            capture_request_window.reset(window_token)
 
     # Publish the raw generation and its source metadata before downstream
     # validators re-open the archive. Auxiliary metadata is replaced separately.

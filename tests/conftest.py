@@ -79,7 +79,8 @@ def _isolated_test_cache_db():
     with stock_cache._db_lock:
         original_db_path = stock_cache._CACHE_DB
         original_db = stock_cache._db
-        original_pending_commits = stock_cache._pending_commit_count
+        original_pending_access_updates = stock_cache._pending_access_updates.copy()
+        original_pending_access_count = stock_cache._pending_access_count
         original_write_count = stock_cache._write_count_since_cleanup
         with stock_cache._L1_CACHE_LOCK:
             original_l1_cache = stock_cache._L1_CACHE.copy()
@@ -91,7 +92,8 @@ def _isolated_test_cache_db():
         stock_cache._SOFT_STATS.update({"soft_hit_count": 0, "hard_miss_count": 0})
         stock_cache._CACHE_DB = str(cache_dir / "stock_cache.db")
         stock_cache._db = None
-        stock_cache._pending_commit_count = 0
+        stock_cache._pending_access_updates = {}
+        stock_cache._pending_access_count = 0
         stock_cache._write_count_since_cleanup = 0
 
     try:
@@ -105,7 +107,8 @@ def _isolated_test_cache_db():
             with stock_cache._db_lock:
                 stock_cache._CACHE_DB = original_db_path
                 stock_cache._db = original_db
-                stock_cache._pending_commit_count = original_pending_commits
+                stock_cache._pending_access_updates = original_pending_access_updates
+                stock_cache._pending_access_count = original_pending_access_count
                 stock_cache._write_count_since_cleanup = original_write_count
                 with stock_cache._L1_CACHE_LOCK:
                     stock_cache._L1_CACHE.clear()

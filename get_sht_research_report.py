@@ -1,15 +1,17 @@
 """Short horizon: completed trading session, liquidity, limit state and catalysts."""
 
-from datetime import datetime
+from datetime import datetime, time
 from statistics import median
 
 from core.research_report_data import (
     announcements,
     closed_anomalies,
+    closing_limit_state,
     daily_bars,
     last_closed_day,
     zhb_limit_state,
 )
+from core.tdx_client import tdx_get_tencent_closing_quotes
 from stock_common.sc_research_report import (
     MISSING,
     ResearchDocument,
@@ -25,7 +27,17 @@ from stock_common.stock_calendar import previous_trading_day, recent_trading_dat
 
 
 def prepare(codes: list[str], now: datetime) -> ResearchRun:
-    return ResearchRun(now, closed_anomalies(codes, last_closed_day(now), now))
+    cutoff = last_closed_day(now)
+    try:
+        quotes = tdx_get_tencent_closing_quotes(codes, cutoff)
+    except Exception:
+        quotes = {}
+    limits = {
+        code: state
+        for code, quote in quotes.items()
+        if code in codes and (state := closing_limit_state(quote)) is not None
+    }
+    return ResearchRun(now, closed_anomalies(codes, cutoff, now), limits)
 
 
 def build_report(code: str, run: ResearchRun) -> ResearchDocument:
@@ -67,6 +79,8 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
         summary.append(f"目标数据日 ZHB 连板数 {limit.streak}。")
     elif limit.day != cutoff:
         summary.append(f"ZHB 数据日 {limit.day or '未确认'}，目标日的连板与封单状态待核。")
+    else:
+        summary.append("目标日 ZHB 连板字段缺失，连板状态待核。")
 
     lines = [
         "## 收盘与成交",
@@ -102,9 +116,17 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
         f"- ZHB 包数据日 {limit.day or '未确认'}。连板 {limit.streak if limit.streak is not None else MISSING}，"
         f"涨跌停封单额 {fmt(limit.seal_wan, suffix=' 万元')}（涨停正、跌停负）。",
     ]
+    if code in run.closing_limits:
+        state = {1: "收于涨停价", -1: "收于跌停价", 0: "未收于涨跌停价"}[run.closing_limits[code]]
+        lines.append(f"- 腾讯目标日收盘价对照：{state}。连板数和封单额仍需 ZHB 证据。")
     evidence = run.anomalies.get(code)
     if evidence and evidence.observed_at:
-        lines.append(f"- Fuyao 异动快照 {evidence.observed_at:%Y-%m-%d %H:%M:%S}。解读由来源提供。")
+        phase = (
+            "盘中快照，未覆盖完整收盘时段" if evidence.observed_at.time() < time(15) else "盘后快照"
+        )
+        lines.append(
+            f"- Fuyao 异动{phase} {evidence.observed_at:%Y-%m-%d %H:%M:%S}。解读由来源提供。"
+        )
         if not evidence.labels:
             lines.append("- 此次合格快照未返回该股异动记录。")
         for label, analysis in evidence.labels[:5]:

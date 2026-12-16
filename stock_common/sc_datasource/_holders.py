@@ -31,6 +31,65 @@ from ._shared import (
 )
 
 
+def _fetch_cninfo_announcement_pages(
+    payload: Dict[str, Any], headers: Dict[str, str], page_size: int
+) -> tuple[List[Dict[str, Any]], Optional[int], int, bool, bool]:
+    """Fetch a bounded number of CNINFO pages and report whether the range is complete."""
+    rows: List[Dict[str, Any]] = []
+    total: Optional[int] = None
+    pages_fetched = 0
+    response_valid = False
+    page_limit = 3
+    page_count: Optional[int] = None
+    normalized_page_size = max(1, page_size)
+    for page_number in range(1, page_limit + 1):
+        request_payload = {**payload, "pageNum": str(page_number)}
+        response = _quick_request(
+            "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+            data=request_payload,
+            headers=headers,
+            method="POST",
+            timeout=15,
+        )
+        if response is None:
+            break
+        document = response.json()
+        if not isinstance(document, dict):
+            break
+        response_valid = True
+        page_rows = document.get("announcements", []) or []
+        if not isinstance(page_rows, list):
+            break
+        pages_fetched += 1
+        rows.extend(item for item in page_rows if isinstance(item, dict))
+        for key in ("totalAnnouncement", "total", "totalCount"):
+            value = document.get(key)
+            try:
+                if value is not None:
+                    total = max(0, int(value))
+                    break
+            except (TypeError, ValueError, OverflowError):
+                continue
+        if total is not None:
+            page_count = (total + normalized_page_size - 1) // normalized_page_size
+        elif page_count is None:
+            for key in ("totalpages", "totalPages"):
+                try:
+                    if document.get(key) is not None:
+                        page_count = max(0, int(document[key]))
+                        break
+                except (TypeError, ValueError, OverflowError):
+                    continue
+        if not page_rows or page_count is None or page_number >= page_count:
+            break
+    complete = (
+        page_count is not None
+        and pages_fetched >= page_count
+        and (total is None or len(rows) >= total)
+    )
+    return rows, total, pages_fetched, complete, response_valid
+
+
 def _holder_fetch_from_sqlite(code: str) -> Optional[Dict[str, Any]]:
     """从 SQLite 获取股东户数数据。"""
     try:
@@ -353,7 +412,8 @@ def get_strategic_announcements(
     days: Optional[int] = None,
     importance_filter: bool = False,
     keywords: Optional[List[str]] = None,
-) -> List[Dict[str, Any]]:
+    with_coverage: bool = False,
+) -> Any:
     """巨潮公告查询 → orgId → searchkey → TDX F10 三层兜底（SKILL.md V3.2.2 增强：动态orgId查询）。
 
     Args:
@@ -362,6 +422,7 @@ def get_strategic_announcements(
         days: 限定最近 N 天，None=不限（长线），30=中线，7=短线
         importance_filter: V7.5新增，是否仅返回重要公告（True=仅重要，False=全部）
         keywords: V17.0 S4 新增——自定义关键词过滤（覆盖默认列表；mak 异动公告用 ["异常波动"]）
+        with_coverage: 同时返回接口范围、分页和完整性元数据
     返回: [{title, date, type, is_important}, ...]
     """
     # 计算日期范围
@@ -372,8 +433,6 @@ def get_strategic_announcements(
         se_date = f"{sd_str}~{td_str}"
     else:
         se_date = ""
-
-    url = "https://www.cninfo.com.cn/new/hisAnnouncement/query"
 
     # SKILL.md V3.2.2 推荐：先尝试动态查询orgId，失败则用硬编码fallback
     ext_org_id = _cninfo_get_orgid(code)
@@ -425,12 +484,19 @@ def get_strategic_announcements(
         )
     _noise = _cfg.get("announcement_noise", ["摘要", "提示性", "英文版"])
     _importance_kw = _cfg.get("announcement_importance_keywords", [])
+    source = "cninfo_orgid"
+    reported_total: Optional[int] = None
+    pages_fetched = 0
+    pagination_complete = False
+    cninfo_response_valid = False
     try:
-        r = _quick_request(url, data=payload, headers=headers, method="POST", timeout=15)
-        anns: List[Dict[str, Any]] = []
-        if r is not None:
-            d = r.json()
-            anns = d.get("announcements", []) or []
+        (
+            anns,
+            reported_total,
+            pages_fetched,
+            pagination_complete,
+            cninfo_response_valid,
+        ) = _fetch_cninfo_announcement_pages(payload, headers, page_size)
         if not anns:
             # orgId 失败 → searchkey 兜底
             payload2 = {
@@ -449,18 +515,22 @@ def get_strategic_announcements(
                 "sortType": "",
                 "isHLtitle": "true",
             }
-            r2 = _quick_request(url, data=payload2, headers=headers, method="POST", timeout=15)
-            if r2 is not None:
-                d2 = r2.json()
-                anns2 = d2.get("announcements", []) or []
-                if anns2:
-                    anns = anns2
+            anns2, total2, pages2, complete2, response_valid2 = _fetch_cninfo_announcement_pages(
+                payload2, headers, page_size
+            )
+            cninfo_response_valid = cninfo_response_valid or response_valid2
+            if anns2 or total2 == 0:
+                anns = anns2
+                reported_total = total2
+                pages_fetched = pages2
+                pagination_complete = complete2
+                source = "cninfo_searchkey"
         if not anns:
             # 巨潮双路径均失败 → TDX F10 兜底
             try:
                 from core.tdx_client import tdx_get_latest_announcements
 
-                tdx_anns = tdx_get_latest_announcements(code, days=7)
+                tdx_anns = tdx_get_latest_announcements(code, days=days or 0)
                 if tdx_anns:
                     anns = [
                         {
@@ -473,6 +543,10 @@ def get_strategic_announcements(
                         }
                         for a in tdx_anns
                     ]
+                    source = "tdx_f10"
+                    reported_total = None
+                    pages_fetched = 0
+                    pagination_complete = False
             except Exception as _e:
                 _debug_log(f"datasource tdx announcements fallback error: {_e}")
         rows = []
@@ -504,9 +578,46 @@ def get_strategic_announcements(
                         "announcement_id": item.get("announcementId", "") or "",
                     }
                 )
-        return rows
+        if source.startswith("cninfo"):
+            if not cninfo_response_valid:
+                coverage_status = "request_failed_or_unavailable"
+            else:
+                coverage_status = "complete" if pagination_complete else "truncated_or_unknown"
+        else:
+            coverage_status = "unknown"
+        coverage = {
+            "source": source,
+            "requested_days": days,
+            "query_start": sd_str or None,
+            "query_end": td_str if days else None,
+            "page_size": page_size,
+            "page_limit": 3,
+            "pages_fetched": pages_fetched,
+            "reported_total": reported_total,
+            "returned_count": len(anns),
+            "matched_count": len(rows),
+            "complete": pagination_complete if source.startswith("cninfo") else None,
+            "status": coverage_status,
+        }
+        return {"rows": rows, "coverage": coverage} if with_coverage else rows
     except Exception as _e:
         _debug_log(f"datasource strategic_announcements ({code}): {_e}")
+        if with_coverage:
+            return {
+                "rows": [],
+                "coverage": {
+                    "source": source,
+                    "requested_days": days,
+                    "page_size": page_size,
+                    "page_limit": 3,
+                    "pages_fetched": pages_fetched,
+                    "reported_total": reported_total,
+                    "returned_count": 0,
+                    "matched_count": 0,
+                    "complete": False,
+                    "status": "request_failed_or_unavailable",
+                },
+            }
         return []
 
 
@@ -596,7 +707,9 @@ async def get_strategic_announcements_async(
                 import asyncio
                 from core.tdx_client import tdx_get_latest_announcements
 
-                tdx_anns = await asyncio.to_thread(tdx_get_latest_announcements, code, days=7)
+                tdx_anns = await asyncio.to_thread(
+                    tdx_get_latest_announcements, code, days=days or 0
+                )
                 if tdx_anns:
                     anns = [
                         {

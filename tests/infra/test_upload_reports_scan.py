@@ -50,3 +50,18 @@ def test_unrecognized_files_do_not_initialize_drive(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["upload", "--dir", str(tmp_path)])
 
     upload.main()
+
+
+def test_drive_initialization_failure_returns_retryable_failure(tmp_path, monkeypatch):
+    (tmp_path / "get_val_report_20261208_0930.md").touch()
+    monkeypatch.setitem(
+        sys.modules,
+        "core.gd_uploader",
+        SimpleNamespace(
+            init_gd=lambda _root: (None, False, None, True),
+            cleanup_gd_proxy=lambda _was_set: None,
+        ),
+    )
+    monkeypatch.setattr(sys, "argv", ["upload", "--dir", str(tmp_path)])
+
+    assert upload.main() == 1

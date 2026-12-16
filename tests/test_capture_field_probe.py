@@ -21,6 +21,19 @@ capture_probe = module_from_spec(_probe_spec)
 _probe_spec.loader.exec_module(capture_probe)
 
 
+def test_historical_kline_requires_target_for_each_stock():
+    complete = {"klines_all": ["2026-12-15,1", "2026-12-16,2"]}
+    stale = {"klines_all": ["2026-12-15,1"]}
+    future = {"klines_all": ["2026-12-16,2", "2026-12-17,3"]}
+    check = capture_probe._historical_kline_contains_target
+    assert check({"stocks": {"600000": complete}}, "20261216")
+    assert check({"stocks": {"600000": complete, "600001": {"__error__": "timeout"}}}, "20261216")
+    assert not check({"stocks": {"600001": {"__error__": "timeout"}}}, "20261216")
+    assert not check({"stocks": {"600000": complete, "600001": stale}}, "20261216")
+    assert not check({"stocks": {"600000": future}}, "20261216")
+    assert not check({"stocks": {}}, "20261216")
+
+
 @pytest.fixture(autouse=True)
 def _mock_full_reference_sampler(monkeypatch):
     """Keep main-entrypoint tests offline after full reference sampling was added."""
@@ -68,6 +81,99 @@ def test_startup_scope_label_shows_selected_sources_and_context_mode():
         == "源范围: --only ftshare,kph | 市场上下文: 启用"
     )
     assert capture_probe._startup_scope_label([], False) == "源范围: 默认源集合 | 市场上下文: 跳过"
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [("首板", 1), ("2天2板", 2), ("4天3板", 3), ("", 0), ("未知", 0), ("4天", 0)],
+)
+def test_parse_consecutive_boards_uses_board_count_not_window_days(value, expected):
+    assert capture_probe._parse_consecutive_boards(value) == expected
+
+
+def test_dynamic_pool_refresh_does_not_fall_forward_to_another_trading_day(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(
+        stock_common,
+        "ths_limit_up_pool",
+        lambda day: calls.append(day) or [],
+        raising=False,
+    )
+    monkeypatch.setattr(
+        stock_common,
+        "get_limit_up_pool",
+        lambda day: calls.append(f"fallback:{day}") or [],
+        raising=False,
+    )
+    monkeypatch.setattr(capture_probe, "POOL_PATH", str(tmp_path / "pool.json"))
+    monkeypatch.setattr(capture_probe, "_last_trading_day_str", lambda: "20261216")
+    prior = {"fixed": [], "dynamic": [{"code": "600000", "date": "20261215"}]}
+    (tmp_path / "pool.json").write_text(json.dumps(prior), encoding="utf-8")
+
+    assert capture_probe.refresh_dynamic_layer("20261215") == []
+    assert calls == ["20261215", "fallback:20261215"]
+    assert json.loads((tmp_path / "pool.json").read_text(encoding="utf-8")) == prior
+
+
+def test_capture_pool_metadata_freezes_and_hashes_exact_sample(tmp_path):
+    pool = [{"code": "600000", "name": "样本", "tags": ["动态-沪主板"], "date": "20261216"}]
+    metadata = capture_probe._capture_pool_metadata(pool, "20261216")
+    meta_path = tmp_path / "meta.json"
+    meta_path.write_text(json.dumps(metadata), encoding="utf-8")
+
+    assert capture_probe._load_frozen_capture_pool(str(meta_path)) == pool
+    assert metadata["capture_pool_freshness"] == "current_target_date"
+    assert len(metadata["capture_pool_sha256"]) == 64
+
+
+def test_frozen_pool_rejects_modified_entries(tmp_path):
+    metadata = capture_probe._capture_pool_metadata([{"code": "600000"}], "20261216")
+    metadata["capture_pool"][0]["code"] = "000001"
+    path = tmp_path / "meta.json"
+    path.write_text(json.dumps(metadata), encoding="utf-8")
+    with pytest.raises(ValueError, match="摘要"):
+        capture_probe._load_frozen_capture_pool(str(path))
+
+
+def test_capture_coverage_preserves_stock_identity_in_lists():
+    old = capture_probe._capture_payload_coverage([{"code": "600000", "price": 1}])
+    new = capture_probe._capture_payload_coverage([{"code": "000001", "price": 1}])
+    assert old - new
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_first_capture_and_overwrite_never_request_live_history(tmp_path, monkeypatch, overwrite):
+    from unittest.mock import Mock
+
+    collector = Mock()
+    monkeypatch.setattr(capture_probe, "OUT_BASE", str(tmp_path))
+    monkeypatch.setattr(capture_probe, "load_pool", lambda: [{"code": "600000"}])
+    monkeypatch.setattr(capture_probe, "build_collectors", lambda: {"push2": collector})
+    monkeypatch.setattr(capture_probe, "_beijing_now", lambda: datetime(2026, 12, 16, 10))
+    monkeypatch.setattr(capture_probe, "_refresh_field_evidence_coverage", lambda *_args: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "capture_field_probe.py",
+            "--date",
+            "20261215",
+            "--only",
+            "push2",
+            *(["--overwrite"] if overwrite else []),
+        ],
+    )
+    monkeypatch.setattr(capture_probe, "_zhb_collection_policy", lambda *_: "defer")
+    monkeypatch.setitem(
+        sys.modules, "axdata_daily_validation", ModuleType("axdata_daily_validation")
+    )
+    sys.modules["axdata_daily_validation"].run_axdata_daily_validation = lambda **_: {
+        "status": "not_eligible"
+    }
+    capture_probe.main()
+    collector.assert_not_called()
+    meta = json.loads((tmp_path / "20261215" / "meta.json").read_text(encoding="utf-8"))
+    assert meta["sources"]["push2"]["last_attempt"]["status"] == "deferred_intraday_supplement"
 
 
 def test_dry_run_does_not_probe_network(monkeypatch, capsys):
@@ -2147,6 +2253,7 @@ def test_incomplete_snapshot_sources_only_selects_sources_needing_supplement(tmp
 
 
 def test_selected_market_unit_capture_preserves_levistock_candidate_metadata(tmp_path, monkeypatch):
+    monkeypatch.setattr(capture_probe, "_beijing_now", lambda: datetime(2026, 11, 30, 16))
     out_dir = tmp_path / "20261130"
     out_dir.mkdir()
     candidate = {
@@ -2212,6 +2319,7 @@ def test_selected_market_unit_capture_preserves_levistock_candidate_metadata(tmp
     )
     monkeypatch.setattr(capture_probe, "_is_closed_phase_now", lambda *_args: True)
     monkeypatch.setattr(capture_probe, "_capture_market_phase", lambda *_args: "closed")
+    monkeypatch.setattr(capture_probe, "is_market_capture_blocked", lambda *_args: False)
     monkeypatch.setattr(capture_probe, "_last_trading_day_str", lambda: "20261130")
     monkeypatch.setattr(capture_probe, "_zhb_collection_policy", lambda *_args: "defer")
     monkeypatch.setattr(
@@ -2279,6 +2387,7 @@ def test_kph_snapshot_without_complete_pagination_is_recaptured(tmp_path):
 def test_default_repeat_supplements_missing_source_without_recollecting_complete_sources(
     tmp_path, monkeypatch
 ):
+    monkeypatch.setattr(capture_probe, "_beijing_now", lambda: datetime(2026, 9, 29, 16))
     from types import ModuleType
 
     out_dir = tmp_path / "20260929"
@@ -2313,6 +2422,7 @@ def test_default_repeat_supplements_missing_source_without_recollecting_complete
     )
     monkeypatch.setattr(capture_probe, "_is_closed_phase_now", lambda *_args: True)
     monkeypatch.setattr(capture_probe, "_capture_market_phase", lambda *_args: "closed")
+    monkeypatch.setattr(capture_probe, "is_market_capture_blocked", lambda *_args: False)
     monkeypatch.setattr(capture_probe, "_last_trading_day_str", lambda: "20260929")
     monkeypatch.setattr(capture_probe, "_zhb_collection_policy", lambda *_args: "defer")
 
@@ -2347,6 +2457,7 @@ def test_default_repeat_supplements_missing_source_without_recollecting_complete
 def test_failed_source_refresh_preserves_better_existing_raw_snapshot(
     tmp_path, monkeypatch, selected_only
 ):
+    monkeypatch.setattr(capture_probe, "_beijing_now", lambda: datetime(2026, 9, 29, 16))
     from types import ModuleType
 
     out_dir = tmp_path / "20260929"
@@ -2383,6 +2494,7 @@ def test_failed_source_refresh_preserves_better_existing_raw_snapshot(
     )
     monkeypatch.setattr(capture_probe, "_is_closed_phase_now", lambda *_args: True)
     monkeypatch.setattr(capture_probe, "_capture_market_phase", lambda *_args: "closed")
+    monkeypatch.setattr(capture_probe, "is_market_capture_blocked", lambda *_args: False)
     monkeypatch.setattr(capture_probe, "_last_trading_day_str", lambda: "20260929")
     monkeypatch.setattr(capture_probe, "_zhb_collection_policy", lambda *_args: "defer")
 
@@ -2413,6 +2525,7 @@ def test_failed_source_refresh_preserves_better_existing_raw_snapshot(
 
 
 def test_only_selection_reruns_a_complete_existing_source(tmp_path, monkeypatch):
+    monkeypatch.setattr(capture_probe, "_beijing_now", lambda: datetime(2026, 9, 29, 16))
     out_dir = tmp_path / "20260929"
     out_dir.mkdir()
     (out_dir / "raw_push2.json").write_text(
@@ -2444,6 +2557,7 @@ def test_only_selection_reruns_a_complete_existing_source(tmp_path, monkeypatch)
     )
     monkeypatch.setattr(capture_probe, "_is_closed_phase_now", lambda *_args: True)
     monkeypatch.setattr(capture_probe, "_capture_market_phase", lambda *_args: "closed")
+    monkeypatch.setattr(capture_probe, "is_market_capture_blocked", lambda *_args: False)
     monkeypatch.setattr(capture_probe, "_last_trading_day_str", lambda: "20260929")
     axdata_validation = ModuleType("axdata_daily_validation")
     axdata_validation.run_axdata_daily_validation = lambda **_kwargs: {"status": "not_eligible"}
@@ -2452,7 +2566,7 @@ def test_only_selection_reruns_a_complete_existing_source(tmp_path, monkeypatch)
 
     def fake_push2(pool):
         calls.append([item["code"] for item in pool])
-        return {"stocks": {"600000": {"data": {"f1": "new"}}}}
+        return {"as_of_date": "20260929", "stocks": {"600000": {"data": {"f1": "new"}}}}
 
     monkeypatch.setattr(capture_probe, "collect_push2", fake_push2)
     capture_probe.main()
@@ -2833,7 +2947,7 @@ def test_kph_history_date_uses_trading_calendar_and_stays_before_today(monkeypat
     trading_days = {date(2026, 9, 28)}
     monkeypatch.setattr(
         stock_calendar,
-        "is_workday_with_zhb_supplement",
+        "is_trading_day",
         lambda candidate: candidate in trading_days,
     )
 
@@ -3318,6 +3432,7 @@ def test_ftshare_rest_collector_reports_client_errors(monkeypatch):
 
 
 def test_ftshare_rest_main_dispatch_passes_selected_data_date(monkeypatch, tmp_path):
+    monkeypatch.setattr(capture_probe, "_beijing_now", lambda: datetime(2026, 10, 20, 16))
     import sys
 
     calls = []
@@ -3393,8 +3508,9 @@ def test_tdx_capture_quote_normalization_handles_nullable_wire_values():
         ({"stocks": {"600000": {"data": {"f1": "new"}}}, "as_of_date": "20261208"}, False),
     ],
 )
+@pytest.mark.parametrize("use_overwrite", [True, False])
 def test_overwrite_preserves_better_raw_and_provenance(
-    tmp_path, monkeypatch, payload, expected_rejection
+    tmp_path, monkeypatch, payload, expected_rejection, use_overwrite
 ):
     out_dir = tmp_path / "20261208"
     out_dir.mkdir()
@@ -3438,7 +3554,14 @@ def test_overwrite_preserves_better_raw_and_provenance(
     monkeypatch.setattr(
         sys,
         "argv",
-        ["capture_field_probe.py", "--date", "20261208", "--only", "push2", "--overwrite"],
+        [
+            "capture_field_probe.py",
+            "--date",
+            "20261208",
+            "--only",
+            "push2",
+            *(["--overwrite"] if use_overwrite else []),
+        ],
     )
     validation = ModuleType("axdata_daily_validation")
     validation.run_axdata_daily_validation = lambda **_kwargs: {"status": "not_eligible"}
@@ -3463,3 +3586,59 @@ def test_overwrite_preserves_better_raw_and_provenance(
         assert result["source_capture_started_at"] == "2026-12-09 07:02:00"
         assert "last_attempt" not in result
         assert after["run"]["abnormal"] == []
+
+
+def test_intraday_selected_source_supplement_is_deferred_without_request(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+
+    out_dir = tmp_path / "20261208"
+    out_dir.mkdir()
+    raw = out_dir / "raw_push2.json"
+    raw.write_text(
+        '{"stocks":{"600000":{"data":{"f1":"close"}}},"as_of_date":"20261208"}',
+        encoding="utf-8",
+    )
+    prior = {
+        "scheme": "em.stock_get",
+        "ok": True,
+        "status": "ok",
+        "as_of_date": "20261208",
+        "source_capture_started_at": "2026-12-08 16:00:00",
+        "data_market_phase": "closed",
+        "file": str(raw),
+    }
+    (out_dir / "meta.json").write_text(
+        json.dumps(
+            {
+                "data_date": "20261208",
+                "data_date_domain": "trading",
+                "sources": {"push2": prior},
+                "source_as_of_dates": {"push2": "20261208"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    collector = Mock(return_value={"stocks": {"600000": {"data": {"f1": "intraday"}}}})
+    monkeypatch.setattr(capture_probe, "OUT_BASE", str(tmp_path))
+    monkeypatch.setattr(capture_probe, "load_pool", lambda: [{"code": "600000"}])
+    monkeypatch.setattr(
+        capture_probe, "_beijing_now", lambda: datetime.fromisoformat("2026-12-09T10:00:00+08:00")
+    )
+    monkeypatch.setattr(capture_probe, "build_collectors", lambda: {"push2": collector})
+    monkeypatch.setattr(capture_probe, "_refresh_field_evidence_coverage", lambda *_args: None)
+    monkeypatch.setattr(capture_probe, "_source_required_paths", lambda *_args: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["capture_field_probe.py", "--date", "20261208", "--only", "push2"],
+    )
+    validation = ModuleType("axdata_daily_validation")
+    validation.run_axdata_daily_validation = lambda **_kwargs: {"status": "not_eligible"}
+    monkeypatch.setitem(sys.modules, "axdata_daily_validation", validation)
+
+    capture_probe.main()
+
+    collector.assert_not_called()
+    assert json.loads(raw.read_text(encoding="utf-8"))["stocks"]["600000"]["data"]["f1"] == "close"
+    after = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
+    assert after["sources"]["push2"]["last_attempt"]["status"] == "deferred_intraday_supplement"

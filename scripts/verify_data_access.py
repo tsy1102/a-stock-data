@@ -66,6 +66,14 @@ PRODUCTION_ROOT_FILES = [
     "get_mak_research_report.py",
 ]
 
+# Orchestration and specialist contracts must use public adapters too. They do
+# not need to reference a Tier entrypoint in every file.
+PRODUCTION_ADAPTER_CONSUMERS = [
+    "scripts/capture_field_probe.py",
+    "stock_common/sc_report_runner.py",
+    "stock_common/sc_research_report.py",
+]
+
 # core/*.py 纳入检查, 但 core/tdx_client.py 豁免(原始客户端合法出口)
 CORE_EXEMPT_BASENAMES = {"tdx_client.py"}
 
@@ -95,6 +103,7 @@ RAW_HTTP_LIBS = {
 
 # Tier1/Tier2 入口(用于 ADVISORY: 生产脚本应至少引用其一)
 TIER_ENTRYPOINTS = {
+    "strategy_research_data",
     "research_report_data",
     "market_research_data",
     "data_provider",
@@ -107,7 +116,7 @@ TIER_ENTRYPOINTS = {
 
 def _iter_target_files(repo):
     files = []
-    for rel in PRODUCTION_ROOT_FILES:
+    for rel in PRODUCTION_ROOT_FILES + PRODUCTION_ADAPTER_CONSUMERS:
         p = os.path.join(repo, rel)
         if os.path.isfile(p):
             files.append(p)

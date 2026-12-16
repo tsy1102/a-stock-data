@@ -99,12 +99,26 @@ class BaseReportRunner:
         # （self._gd_per_stock=True），则此处不再二次全量上传，避免重复上传。
         if not getattr(self, "_gd_per_stock", False):
             try:
-                self._handle_gd_upload(get_script_dir(), results)
+                upload_status = self._handle_gd_upload(get_script_dir(), results)
+                self.upload_status = (
+                    upload_status
+                    if isinstance(upload_status, dict)
+                    else self._summarize_upload_status(results)
+                )
             except Exception as e:
+                self.upload_status = {
+                    "status": "failed",
+                    "reason": f"{type(e).__name__}: {e}"[:300],
+                }
                 print(f"  ⚠️ GD 上传异常（不影响报告生成结果）: {e}", flush=True)
                 _debug_log(f"{self.script_name} gd upload error: {e}")
         else:
+            self.upload_status = self._summarize_upload_status(results)
             _debug_log(f"{self.script_name} 已逐股上传 GD，跳过末尾全量上传")
+
+        if isinstance(results, dict):
+            results["upload_status"] = self.upload_status
+        print(f"  ☁️ 云端同步状态: {self.upload_status.get('status', 'unknown')}", flush=True)
 
         return results
 
@@ -198,23 +212,34 @@ class BaseReportRunner:
                         try:
                             await generator_fn(_session, code, result_path, **gen_kwargs)
                             print(f"  ✅ 已保存: {result_path}", flush=True)
-                            if _gd_folder and _gd_drive:
-                                try:
-                                    _nm = (_pre.get(code, {}) or {}).get("name", "") or code
-                                    from core.gd_uploader import upload_stock_report_by_code as _up
-
-                                    _up(_gd_drive, _gd_folder, code, _nm, result_path)
-                                    print(f"  📎 已上传 GD: {code} ({_nm})", flush=True)
-                                except Exception as _e:
-                                    _debug_log(
-                                        f"{self.script_name} per-stock gd upload {code}: {_e}"
-                                    )
-                            return {
+                            report_result = {
                                 "code": code,
                                 "status": "成功",
                                 "error": "",
                                 "path": result_path,
                             }
+                            if _gd_folder and _gd_drive:
+                                try:
+                                    _nm = (_pre.get(code, {}) or {}).get("name", "") or code
+                                    from core.gd_uploader import upload_stock_report_by_code as _up
+
+                                    if _up(_gd_drive, _gd_folder, code, _nm, result_path):
+                                        report_result["upload_status"] = "uploaded"
+                                        print(f"  📎 已上传 GD: {code} ({_nm})", flush=True)
+                                    else:
+                                        report_result["upload_status"] = "failed"
+                                        report_result["upload_error"] = (
+                                            "Drive upload returned false"
+                                        )
+                                except Exception as _e:
+                                    report_result["upload_status"] = "failed"
+                                    report_result["upload_error"] = f"{type(_e).__name__}: {_e}"[
+                                        :200
+                                    ]
+                                    _debug_log(
+                                        f"{self.script_name} per-stock gd upload {code}: {_e}"
+                                    )
+                            return report_result
                         except Exception as e:
                             import traceback as _tb
 
@@ -224,13 +249,13 @@ class BaseReportRunner:
 
                 _gathered = await asyncio.gather(*[_limited(c) for c in codes])
             finally:
-                await _session.close()
                 if _prefetch_task is not None:
                     try:
                         _n = await _prefetch_task
                         print(f"  📡 datacenter 预取流水线: {_n} 项入队完成", flush=True)
                     except Exception as _e:
                         _debug_log(f"{self.script_name} prefetch_async_fn: {_e}")
+                await _session.close()
             return _gathered
 
         _results = asyncio.run(_main_async())
@@ -244,36 +269,78 @@ class BaseReportRunner:
 
         return {"results": _results, "time_str": ts, "report_type": report_type}
 
-    def _handle_gd_upload(self, base_dir: str, results: Any) -> None:
+    @staticmethod
+    def _summarize_upload_status(results: Any) -> dict[str, Any]:
+        rows = results.get("results", []) if isinstance(results, dict) else []
+        failed = [
+            row
+            for row in rows
+            if isinstance(row, dict)
+            and (
+                row.get("upload_status") == "failed"
+                or row.get("status") in {"GD上传失败", "GD上传异常"}
+            )
+        ]
+        uploaded = [
+            row for row in rows if isinstance(row, dict) and row.get("upload_status") == "uploaded"
+        ]
+        if failed:
+            return {
+                "status": "failed",
+                "uploaded_count": len(uploaded),
+                "failed_count": len(failed),
+                "pending_retry": [row.get("path", "") for row in failed],
+            }
+        if uploaded:
+            return {"status": "complete", "uploaded_count": len(uploaded), "failed_count": 0}
+        return {"status": "not_attempted", "uploaded_count": 0, "failed_count": 0}
+
+    def _handle_gd_upload(self, base_dir: str, results: Any) -> dict[str, Any]:
         """统一 GD 上传逻辑。"""
         if self.args and getattr(self.args, 'no_upload', False):
-            return
+            return {"status": "skipped", "reason": "disabled_by_cli"}
 
         if init_gd is None:
-            return
+            return {"status": "failed", "reason": "uploader_unavailable"}
 
         drive, gd_proxy_set, gd_parent_folder_id, skip_upload = init_gd(base_dir)
         try:
             if drive and not skip_upload and gd_parent_folder_id:
-                self.upload_reports(drive, gd_parent_folder_id, results)
+                outcome = self.upload_reports(drive, gd_parent_folder_id, results)
+                if isinstance(outcome, bool):
+                    return {
+                        "status": "complete" if outcome else "failed",
+                        "uploaded_count": int(outcome),
+                        "failed_count": int(not outcome),
+                        "pending_retry": [] if outcome else [str(results)],
+                    }
+                return self._summarize_upload_status(results)
             elif skip_upload or not gd_parent_folder_id:
                 print("  ⚠️ GD 云端同步跳过：未能获取云盘根文件夹「a-stock-data」", flush=True)
+                return {
+                    "status": "pending_retry" if skip_upload else "failed",
+                    "reason": (
+                        "user_or_environment_skipped" if skip_upload else "root_folder_unavailable"
+                    ),
+                }
+            return {"status": "failed", "reason": "drive_service_unavailable"}
         except Exception as e:
             try:
                 print(f"  ⚠️ GD 上传异常: {e}", flush=True)
             except UnicodeEncodeError:
                 print(f"  [WARN] GD 上传异常: {e}", flush=True)
+            return {"status": "failed", "reason": f"{type(e).__name__}: {e}"[:300]}
         finally:
             if cleanup_gd_proxy is not None:
                 cleanup_gd_proxy(gd_proxy_set)
 
-    def upload_reports(self, drive: Any, folder_id: str, results: Any) -> None:
+    def upload_reports(self, drive: Any, folder_id: str, results: Any) -> Any:
         """子类可重写具体 GD 上传方式。
         基类提供两个辅助方法供子类直接调用：
           - upload_single_report: 单文件报告（如 val/mak/ful）
           - upload_multi_reports:  多文件报告（sht/med/lng）
         """
-        pass
+        return None
 
     def upload_single_report(self, drive: Any, folder_id: str, output_file: str) -> bool:
         """上传单文件报告 (val/mak/ful 等)。返回是否成功。"""
@@ -333,13 +400,17 @@ class BaseReportRunner:
                 else:
                     q_name = self._default_resolve_name(code)
                 if not upload_stock_report_by_code(drive, folder_id, code, q_name, path):
+                    r["upload_status"] = "failed"
                     r["status"] = "GD上传失败"
+                else:
+                    r["upload_status"] = "uploaded"
             except Exception as gd_e:
                 try:
                     print(f"  ⚠️ GD 上传异常: {gd_e}", flush=True)
                 except UnicodeEncodeError:
                     print(f"  [WARN] GD upload error: {gd_e}", flush=True)
                 r["status"] = "GD上传异常"
+                r["upload_status"] = "failed"
 
     def _default_resolve_name(self, code: str) -> str:
         """Resolve names from local packages without issuing a quote request."""

@@ -6,6 +6,25 @@ import pytest
 from scripts import collision_dates
 
 
+def test_raw_source_date_precedes_metadata_and_directory_date():
+    meta = {
+        "data_date": "20261216",
+        "sources": {"push2": {"as_of_date": "20261216"}},
+        "source_as_of_dates": {"push2": "20261216"},
+    }
+    assert collision_dates._source_as_of(meta, {"trade_date": "20261215"}, "push2") == (
+        "20261215",
+        "source_as_of",
+    )
+    assert collision_dates._source_as_of({"data_date": "20261216"}, {}, "push2") == (
+        "20261216",
+        "meta_data_date",
+    )
+    assert collision_dates.date_origin_rank("meta_data_date") < collision_dates.date_origin_rank(
+        "source_as_of"
+    )
+
+
 @pytest.fixture(autouse=True)
 def _allow_historical_dates_in_date_normalization_tests(monkeypatch):
     monkeypatch.setattr(collision_dates, "MIN_CAPTURE_DATE", date(2026, 8, 1))

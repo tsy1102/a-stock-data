@@ -3,6 +3,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from stock_common import stock_calendar
 
 from scripts import update_calendar
 
@@ -24,6 +25,17 @@ def test_generated_calendar_keeps_makeup_weekend_closed():
         date(2026, 10, 8),
         date(2026, 9, 30),
     ]
+
+
+def test_calendar_outside_verified_exchange_coverage_fails_closed():
+    unsupported = date(2027, 1, 4)
+
+    with pytest.raises(NotImplementedError, match="only year between"):
+        stock_calendar.is_trading_day(unsupported)
+    with pytest.raises(NotImplementedError, match="only year between"):
+        stock_calendar.latest_market_data_date(unsupported)
+    with pytest.raises(NotImplementedError, match="only year between"):
+        stock_calendar.add_trading_days(date(2026, 12, 31), 1)
 
 
 def test_update_appends_data_without_rewriting_existing_dates_or_logic():

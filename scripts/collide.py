@@ -52,6 +52,7 @@ import argparse
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 if __package__ in (None, ""):
@@ -145,6 +146,7 @@ from scripts.collision_candidate_ranking import (
     select_method_candidate_frontier as _select_method_candidate_frontier,
 )
 from scripts.collision_state import load_state as _load_collision_state
+from scripts.collision_state import partition_historical_findings, publish_report_files
 from scripts.collision_state import save_state as _save_collision_state
 from scripts import collision_reporting as CREP
 from scripts.source_relation_candidates import build_source_relation_review
@@ -635,7 +637,7 @@ def load_field_coverage_index(
 
         refresh_options = {
             "refresh_stale_cache": True,
-            "cache_fingerprint": FEC.coverage_input_fingerprint(),
+            "cache_fingerprint": FEC.coverage_input_fingerprint(DATA_DIR),
             "refresh_coverage": lambda folder, metadata: FEC.refresh_daily_coverage(
                 folder, metadata, data_dir=DATA_DIR
             ),
@@ -1726,6 +1728,8 @@ def run(args):
 
     # 7) 增量状态合并
     st = load_state()
+    if not st.get("read_error"):
+        st = partition_historical_findings(st)
     diagnostics.extend(st.pop("warnings", []))
     state_save_allowed = not st.pop("read_error", False)
     findings = st["findings"]
@@ -1770,18 +1774,14 @@ def run(args):
                 new_count += 1
         else:
             rec["first_seen"] = prev.get("first_seen", today)
-            rec["status"] = (
-                "confirmed"
-                if (prev.get("status") == "confirmed" or rec["in_registry"])
-                else "repeated"
-            )
+            # A historical confirmation cannot establish a current registry mapping.
+            rec["status"] = "confirmed" if rec["in_registry"] else "repeated"
         p["in_registry"] = rec["in_registry"]  # 回写供报告读取
         findings[key] = rec
     st["findings"] = findings
     st["updated"] = today
-    if state_save_allowed:
-        save_state(st)
-    else:
+    collision_state_pending = st if state_save_allowed else None
+    if not state_save_allowed:
         diagnostics.append("collision_state 未写回：原状态文件格式/读取异常，已保留现场")
     diagnostics = list(dict.fromkeys(diagnostics))
 
@@ -2012,29 +2012,26 @@ def run(args):
         rendered = CCR.append_review_summary_report(rendered, candidate_review_summary)
         return append_report_completeness_report(rendered, report_data["report_completeness"])
 
-    def write_report() -> None:
-        report_data["report_completeness"] = build_report_completeness(report_data)
-        with open(md_path, "w", encoding="utf-8") as handle:
-            handle.write(render_report())
-        with open(json_path, "w", encoding="utf-8") as handle:
-            json.dump(report_data, handle, ensure_ascii=False, indent=2)
-
-    write_report()
+    research_payload = None
     if args.exploratory and research_state_writable:
-        try:
-            CRS.save_state(research_state, RESEARCH_STATE_PATH)
-            report_data["research_state"]["persisted"] = True
-        except (OSError, TypeError, ValueError) as exc:
-            warning = f"探索研究台账写入失败；本轮报告已保留，后续可重试：{exc}"
-            report_data["diagnostics"].append(warning)
-            report_data["diagnostics"] = list(dict.fromkeys(report_data["diagnostics"]))
-            diagnostics.append(warning)
-            report_data["research_state"]["persisted"] = False
+        research_payload = CRS.serialize_state(research_state)
+        report_data["research_state"]["persisted"] = True
     elif args.exploratory:
         report_data["research_state"]["persisted"] = False
     else:
         report_data["research_state"]["persisted"] = None
-    write_report()
+    report_data["report_completeness"] = build_report_completeness(report_data)
+    publication = {
+        Path(md_path): render_report(),
+        Path(json_path): json.dumps(report_data, ensure_ascii=False, indent=2),
+    }
+    if collision_state_pending is not None:
+        publication[Path(STATE_PATH)] = json.dumps(
+            collision_state_pending, ensure_ascii=False, indent=2
+        )
+    if research_payload is not None:
+        publication[Path(RESEARCH_STATE_PATH)] = research_payload
+    publish_report_files(publication, publication_root=Path(DATA_DIR))
 
     print(
         f"[collide] L1 候选={len(l1)}，L1-C 契约锚候选={len(l1_contract)}，"

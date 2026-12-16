@@ -13,6 +13,48 @@ def test_coverage_input_fingerprint_is_a_stable_sha256():
     assert re.fullmatch(r"[0-9a-f]{64}", fingerprint)
 
 
+def test_coverage_fingerprint_tracks_capture_changes(tmp_path):
+    folder = tmp_path / "20261201"
+    folder.mkdir()
+    raw = folder / "raw_example.json"
+    raw.write_text("{}", encoding="utf-8")
+    original = coverage.coverage_input_fingerprint(str(tmp_path))
+    raw.write_text('{"value": 1}', encoding="utf-8")
+    assert coverage.coverage_input_fingerprint(str(tmp_path)) != original
+
+
+def test_verified_metadata_work_is_separate_from_unknown_semantics():
+    registry = {
+        "source_fields": [
+            {"source": "SRC", "code": "f1", "status": "unverified"},
+            {"source": "SRC", "code": "f2", "status": "verified", "meaning": "字段释义"},
+            {
+                "source": "SRC",
+                "code": "f3",
+                "status": "verified",
+                "canonical": "part_a/part_b",
+                "meaning": "组合字段",
+            },
+        ]
+    }
+
+    result = coverage.build_field_coverage(
+        [],
+        registry,
+        _lineage(("SRC", "src")),
+        dt.date(2026, 12, 16),
+        trading_window_dates=[],
+    )
+
+    assert result["summary"]["pending_source_fields"] == 3
+    assert result["summary"]["target_queue_counts"] == {
+        "unresolved_semantics": 1,
+        "verified_metadata_gaps": 0,
+        "verified_canonical_name_reviews": 1,
+        "verified_composite_text_reviews": 1,
+    }
+
+
 def _lineage(*sources):
     source_records = {
         source: {
@@ -540,3 +582,23 @@ def test_daily_refresh_merges_tuple_window_warnings_and_writes_local_index(tmp_p
     assert "discovery warning" in saved["diagnostics"]
     assert "window warning" in saved["diagnostics"]
     assert "snapshot warning" in saved["diagnostics"]
+
+
+def test_coverage_fingerprint_ignores_its_own_derived_summary(tmp_path):
+    import json
+    from scripts.field_evidence_coverage import coverage_input_fingerprint
+
+    folder = tmp_path / "20261216"
+    folder.mkdir()
+    meta = folder / "meta.json"
+    meta.write_text(json.dumps({"data_date": "20261216"}), encoding="utf-8")
+    before = coverage_input_fingerprint(str(tmp_path))
+    meta.write_text(
+        json.dumps({"data_date": "20261216", "field_evidence_coverage": {"count": 1}}),
+        encoding="utf-8",
+    )
+    assert coverage_input_fingerprint(str(tmp_path)) == before
+    meta.write_text(
+        json.dumps({"data_date": "20261216", "sources": {"push2": {"ok": True}}}), encoding="utf-8"
+    )
+    assert coverage_input_fingerprint(str(tmp_path)) != before

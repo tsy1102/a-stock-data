@@ -79,6 +79,7 @@ import threading
 import atexit
 import functools
 import logging
+import weakref
 from typing import Any, Callable, Collection, Dict, Optional, Type, TypeVar, cast
 from datetime import datetime, time as dtime
 
@@ -254,7 +255,6 @@ _SOFT_EXPIRY_WINDOW: "Dict[str, int]" = {
     "block_trade": 7 * 86400,
     "lockup_expiry": 7 * 86400,
     "lockup_expiry_shares_v4": 7 * 86400,
-    "announcements": 7 * 86400,
     "northbound": 7 * 86400,
     "northbound_v2": 7 * 86400,
     "reports": 1 * 86400,
@@ -269,25 +269,49 @@ _SOFT_EXPIRY_WINDOW: "Dict[str, int]" = {
 # 软过期命中统计
 _SOFT_STATS = {"soft_hit_count": 0, "hard_miss_count": 0}
 
-# V16.0: 批量提交计数器 — L2 读命中不再每次 UPDATE 后立即 commit，
-# 每 _COMMIT_BATCH 次才 commit 一次，减少万级读命中的 SQLite 写放大
+# L2 命中访问时间先在内存累积，避免每次只读请求都开启一个 SQLite 写事务。
 _COMMIT_BATCH = 50
-_pending_commit_count = 0
+_pending_access_updates: Dict[str, tuple[int, float]] = {}
+_pending_access_count = 0
 # V16.0: 写路径 _enforce_size_limit 节流计数器 — 每 _SIZE_LIMIT_EVERY 次写才全表清理
 _SIZE_LIMIT_EVERY = 100
 _write_count_since_cleanup = 0
 
 
-def _maybe_commit(force: bool = False) -> None:
-    """V16.0: 批量提交：达到阈值或强制时才 commit。"""
-    global _pending_commit_count
-    _pending_commit_count += 1
-    if force or _pending_commit_count >= _COMMIT_BATCH:
+def _maybe_commit(force: bool = False, *, key: str | None = None, now: float | None = None) -> None:
+    """Persist access counters in short batches and commit pending cache writes."""
+    global _pending_access_count
+    if key is not None and now is not None:
+        count, previous_access = _pending_access_updates.get(key, (0, now))
+        _pending_access_updates[key] = (count + 1, max(previous_access, now))
+        _pending_access_count += 1
+    if not force and _pending_access_count < _COMMIT_BATCH:
+        return
+    try:
+        db = _get_db()
+        if force:
+            # Cache value writes call this after their SQL mutation.
+            db.commit()
+        if _pending_access_updates:
+            updates = [
+                (count, accessed_at, cache_key)
+                for cache_key, (count, accessed_at) in _pending_access_updates.items()
+            ]
+            db.executemany(
+                "UPDATE cache_entries SET hit_count=hit_count+?, "
+                "last_accessed=MAX(last_accessed, ?) WHERE key=?",
+                updates,
+            )
+            db.commit()
+            _pending_access_updates.clear()
+            _pending_access_count = 0
+    except Exception as exc:
         try:
-            _get_db().commit()
-        except Exception as _e:
-            _cache_logger.debug(f"_maybe_commit: {_e}")
-        _pending_commit_count = 0
+            if _db is not None and _db.in_transaction:
+                _db.rollback()
+        except Exception:
+            pass
+        _cache_logger.debug(f"_maybe_commit: {exc}")
 
 
 def _soft_expiry_allowed(category: str, expires_at: float, now: float) -> bool:
@@ -330,7 +354,7 @@ TTL: Dict[str, int] = {
     "block_trade": 14 * 86400,  # 大宗交易（历史数据不变，V10.0: 3天→14天）
     "lockup_expiry": 90 * 86400,  # 限售解禁（日期固定，V10.0: 7天→90天）
     "lockup_expiry_shares_v4": 90 * 86400,  # 实际数量来源标记 + 未来日期有效性校验
-    "announcements": 30 * 86400,  # 巨潮公告（发布后不变，V10.0: 7天→30天）
+    "announcements": 1 * 3600,  # 滚动公告列表需及时反映新公告和查询窗口变化
     "kline": 7 * 86400,  # K线行情（历史数据不变，V10.0: 1天→7天）
     "limit_pool": 7 * 86400,  # 打板数据（历史数据不变，V10.0: 1天→7天）
     "fund_flow": 7 * 86400,  # 资金流数据（历史数据不变，V10.0: 1天→7天）
@@ -502,6 +526,7 @@ def _close_db() -> None:
         with _db_lock:
             if _db is not None:
                 try:
+                    _maybe_commit(force=True)
                     _db.commit()
                     _db.execute("PRAGMA wal_checkpoint(FULL)")
                     _db.close()
@@ -525,13 +550,14 @@ def _maybe_enforce_size_limit() -> None:
     if _write_count_since_cleanup >= _SIZE_LIMIT_EVERY:
         _write_count_since_cleanup = 0
         try:
-            _enforce_size_limit()
+            with _db_lock:
+                _enforce_size_limit()
         except Exception as _e:
             _cache_logger.debug(f"_maybe_enforce_size_limit: {_e}")
 
 
 def _enforce_size_limit() -> None:
-    """写入时维护：先清理过期条目，再检查是否超限。"""
+    """清理过期数据，按有效载荷大小限制缓存，避免反复驱逐空闲页。"""
     db = _get_db()
     # 先清理过期条目（替代 _startup_cleanup 的功能）
     try:
@@ -544,8 +570,17 @@ def _enforce_size_limit() -> None:
         _cache_logger.debug(f"enforce_size_limit cleanup: {_e}")
     # 再检查 DB 大小是否超限
     # V16.3 C3: 变量名修正——原 db_path 实际存的是"字节数"（误导）
-    db_size_bytes = os.path.getsize(_CACHE_DB)
-    if db_size_bytes < _MAX_CACHE_SIZE_BYTES:
+    page_count = db.execute("PRAGMA page_count").fetchone()[0]
+    free_pages = db.execute("PRAGMA freelist_count").fetchone()[0]
+    page_size = db.execute("PRAGMA page_size").fetchone()[0]
+    used_bytes = (page_count - free_pages) * page_size
+    if used_bytes < _MAX_CACHE_SIZE_BYTES:
+        return
+    payload_bytes = db.execute(
+        "SELECT COALESCE(SUM(length(key) + length(value) + COALESCE(length(prev_value), 0)), 0) "
+        "FROM cache_entries"
+    ).fetchone()[0]
+    if payload_bytes < _MAX_CACHE_SIZE_BYTES:
         return
     cursor = db.cursor()
     cursor.execute("SELECT COUNT(*) FROM cache_entries")
@@ -565,7 +600,7 @@ def _enforce_size_limit() -> None:
     db.commit()
     _l1_remove_keys(keys)
     print(
-        f"[stock_cache] 缓存超限（{db_size_bytes / 1024 / 1024:.1f}MB），已清理 {delete_count} 条最久未访问条目",
+        f"[stock_cache] 缓存超限（有效载荷 {payload_bytes / 1024 / 1024:.1f}MB），已清理 {delete_count} 条最久未访问条目",
         flush=True,
     )
 
@@ -667,11 +702,7 @@ def get_cache(
         serialized = _serialize_for_cache(value) if expires_at > now else None
         with _db_lock:
             if mutation == _l2_mutation and db is _db:
-                db.execute(
-                    "UPDATE cache_entries SET hit_count=hit_count+1, last_accessed=? WHERE key=?",
-                    (now, key),
-                )
-                _maybe_commit()
+                _maybe_commit(key=key, now=now)
                 if expires_at > now:
                     _l1_store_serialized(key, serialized, expires_at, bool(verified))
         _record_cache_hit(category, True)
@@ -1099,6 +1130,7 @@ def cache_stats() -> Dict[str, Any]:
     """返回缓存统计信息（供调试和 CLI 使用）。"""
     try:
         with _db_lock:
+            _maybe_commit(force=True)
             db = _get_db()
             cursor = db.cursor()
             cursor.execute("SELECT COUNT(*), SUM(hit_count) FROM cache_entries")
@@ -1214,7 +1246,9 @@ def cached(
     """
     _ttl = ttl_seconds if ttl_seconds is not None else TTL.get(category, TTL["default"])
     # V16.2: per-key single-flight —— 同 key 并发 miss 时仅一次上游请求（SQLite 锁不能阻止重复网络请求）
-    _sf_locks: Dict[str, threading.Lock] = {}
+    # Waiters and the active caller hold strong references until they leave.
+    # Unused keys can therefore be reclaimed without breaking single-flight.
+    _sf_locks: weakref.WeakValueDictionary[str, Any] = weakref.WeakValueDictionary()
     _sf_lock_guard = threading.Lock()
 
     def _sf_acquire(sf_key: str) -> threading.Lock:
@@ -1313,50 +1347,65 @@ def cached(
 _QUOTE_BATCH_CACHE_TTL = 60 * 60
 
 
-def persist_quote_batch_l2(
-    batch_map: Dict[str, Dict[str, Any]], ttl_seconds: float = _QUOTE_BATCH_CACHE_TTL
+def _persist_quote_batch_l2(
+    batch_map: Dict[str, Dict[str, Any]],
+    *,
+    category: str,
+    func_name: str,
+    ttl_seconds: float,
 ) -> int:
-    """V17.3.12: 把批量行情字典批量落盘到 SQLite L2（跨进程共享）。
-
-    设计意图：val 全市场预热时写一次（~5000 只），后续 sht/med/lng/mak 经
-    prefetch_quote_batch 读 L2 即零网络。v2 key = quote_batch_v2:prefetch_quote_batch:<code>，
-    与 prefetch_quote_batch 的 L2 读写 key 完全一致，故可跨进程命中。
-
-    批量 INSERT + 单次 commit，避免逐条 set_cache 的写放大（5000 次单写 ≈ 数秒）。
-    key 内已嵌 CACHE_CONTRACT_VERSION 前缀，旧版本自动失效。
-    """
+    """Serialize a complete batch before opening one atomic SQLite transaction."""
     if _DISABLE_CACHE or not batch_map:
         return 0
     try:
+        now = time.time()
+        exp = min(_calc_trading_day_expiry(), now + ttl_seconds)
+        rows = []
+        keys = []
+        for code, data in batch_map.items():
+            if not data or not isinstance(data, dict) or not data.get("price"):
+                continue
+            key = _build_key(category, func_name, code)
+            blob = json.dumps(_serialize_for_cache(data), ensure_ascii=False).encode("utf-8")
+            rows.append((key, blob, now, exp, now))
+            keys.append(key)
+        if not rows:
+            return 0
         with _db_lock:
             db = _get_db()
-            cur = db.cursor()
-            now = time.time()
-            exp = _calc_trading_day_expiry()
-            exp = min(exp, now + ttl_seconds)
-            written: list[str] = []
-            for code, data in batch_map.items():
-                if not data or not isinstance(data, dict) or not data.get("price"):
-                    continue
-                key = _build_key(QUOTE_BATCH_CACHE_CATEGORY, "prefetch_quote_batch", code)
-                blob = json.dumps(_serialize_for_cache(data), ensure_ascii=False).encode("utf-8")
-                cur.execute(
+            try:
+                _maybe_commit(force=True)
+                db.execute("BEGIN IMMEDIATE")
+                db.executemany(
                     "INSERT OR REPLACE INTO cache_entries "
                     "(key, value, created_at, expires_at, hit_count, last_accessed, prev_value, verified) "
                     "VALUES (?, ?, ?, ?, 0, ?, NULL, 0)",
-                    (key, blob, now, exp, now),
+                    rows,
                 )
-                if not written:
-                    _mark_l2_mutation()
-                written.append(key)
-            _l1_remove_keys(written)
-            db.commit()
-            n = len(written)
-        _cache_logger.debug(f"persist_quote_batch_l2: {n} entries -> L2")
-        return n
-    except Exception as _e:
-        _cache_logger.debug(f"persist_quote_batch_l2: {_e}")
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
+            _mark_l2_mutation()
+            _l1_remove_keys(keys)
+        _maybe_enforce_size_limit()
+        _cache_logger.debug(f"persist_quote_batch_l2: {len(keys)} entries -> L2")
+        return len(keys)
+    except Exception as exc:
+        _cache_logger.debug(f"persist_quote_batch_l2: {exc}")
         return 0
+
+
+def persist_quote_batch_l2(
+    batch_map: Dict[str, Dict[str, Any]], ttl_seconds: float = _QUOTE_BATCH_CACHE_TTL
+) -> int:
+    """Persist the normalized quote batch for cross-process report reuse."""
+    return _persist_quote_batch_l2(
+        batch_map,
+        category=QUOTE_BATCH_CACHE_CATEGORY,
+        func_name="prefetch_quote_batch",
+        ttl_seconds=ttl_seconds,
+    )
 
 
 def read_quote_batch_l2(
@@ -1420,38 +1469,12 @@ def persist_tencent_batch_l2(
     与 _tencent_batch_fallback 的 L2 读 key 完全一致，可跨进程命中。`category` 默认服务 VAL/MAK
     全市场缓存；个股报告可传独立分类保存扩展字段结构。批量 INSERT + 单次 commit。
     """
-    if _DISABLE_CACHE or not batch_map:
-        return 0
-    try:
-        with _db_lock:
-            db = _get_db()
-            cur = db.cursor()
-            now = time.time()
-            exp = _calc_trading_day_expiry()
-            exp = min(exp, now + ttl_seconds)
-            written: list[str] = []
-            for code, data in batch_map.items():
-                if not data or not isinstance(data, dict) or not data.get("price"):
-                    continue
-                key = _build_key(category, "tencent_batch_fallback", code)
-                blob = json.dumps(_serialize_for_cache(data), ensure_ascii=False).encode("utf-8")
-                cur.execute(
-                    "INSERT OR REPLACE INTO cache_entries "
-                    "(key, value, created_at, expires_at, hit_count, last_accessed, prev_value, verified) "
-                    "VALUES (?, ?, ?, ?, 0, ?, NULL, 0)",
-                    (key, blob, now, exp, now),
-                )
-                if not written:
-                    _mark_l2_mutation()
-                written.append(key)
-            _l1_remove_keys(written)
-            db.commit()
-            n = len(written)
-        _cache_logger.debug(f"persist_tencent_batch_l2: {n} entries -> L2")
-        return n
-    except Exception as _e:
-        _cache_logger.debug(f"persist_tencent_batch_l2: {_e}")
-        return 0
+    return _persist_quote_batch_l2(
+        batch_map,
+        category=category,
+        func_name="tencent_batch_fallback",
+        ttl_seconds=ttl_seconds,
+    )
 
 
 def read_tencent_batch_l2(

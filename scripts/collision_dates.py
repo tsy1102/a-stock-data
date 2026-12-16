@@ -89,6 +89,21 @@ class FolderWindow:
     warnings: tuple[str, ...] = ()
 
 
+def date_origin_rank(origin: str) -> int:
+    """Rank date evidence before comparing snapshot coverage."""
+    if origin in {
+        "source_as_of",
+        "record_as_of_date",
+        "record.trade_date",
+        "record.as_of_date",
+        "record.timestamp",
+        "response.trade_date",
+        "audited_batch_value_date_witness",
+    }:
+        return 3
+    return {"meta_data_date": 2, "folder_inferred": 1}.get(origin, 0)
+
+
 @dataclass(frozen=True)
 class Snapshot:
     source: str
@@ -115,14 +130,9 @@ class Snapshot:
     def rank(self) -> tuple[int, int, int, int, str, str]:
         status_rank = {"ok": 3, "partial": 2, "unknown": 1}.get(self.status, 0)
         phase_rank = {"closed": 2, "unknown": 1, "intraday": 0, "calendar": 2}.get(self.phase, 1)
-        origin_rank = {
-            "source_as_of": 3,
-            "record_as_of_date": 3,
-            "meta_data_date": 2,
-            "folder_inferred": 1,
-        }.get(self.date_origin, 0)
+        origin_rank = date_origin_rank(self.date_origin)
         captured = self.captured_at.isoformat(timespec="seconds") if self.captured_at else ""
-        return phase_rank, status_rank, self.record_count, origin_rank, captured, self.folder
+        return phase_rank, origin_rank, status_rank, self.record_count, captured, self.folder
 
 
 def parse_date(value: Any) -> date | None:
@@ -301,6 +311,9 @@ def discover_capture_folders(
     for name in names:
         path = os.path.join(data_dir, name)
         if not os.path.isdir(path):
+            continue
+        if (Path(path) / ".capture-publication.json").exists():
+            warnings.append(f"{name}: 采集发布未完成，须检查恢复清单后再使用")
             continue
         if not _FOLDER_RE.fullmatch(name):
             if name.startswith("20") and any(
@@ -602,16 +615,26 @@ def _source_as_of(meta: dict[str, Any], document: dict[str, Any], source: str) -
         return None, "missing_zhb_as_of"
     source_meta = meta.get("sources")
     one_source = source_meta.get(source) if isinstance(source_meta, dict) else None
+    raw_day = next(
+        (
+            document[key]
+            for key in ("as_of_date", "asof_date", "trade_date", "tradeDate")
+            if document.get(key)
+        ),
+        None,
+    )
+    if raw_day is not None:
+        return raw_day, "source_as_of"
     if isinstance(one_source, dict):
-        for key in ("as_of_date", "data_date", "trade_date"):
+        for key in ("as_of_date", "trade_date"):
             if one_source.get(key):
                 return one_source[key], "source_as_of"
     source_dates = meta.get("source_as_of_dates")
     if isinstance(source_dates, dict) and source_dates.get(source):
         return source_dates[source], "source_as_of"
-    for key in ("as_of_date", "asof_date", "data_date", "trade_date", "tradeDate"):
+    for key in ("data_date",):
         if document.get(key):
-            return document[key], "source_as_of"
+            return document[key], "meta_data_date"
     if meta.get("data_date"):
         return meta["data_date"], "meta_data_date"
     return None, "folder_inferred"
@@ -667,7 +690,7 @@ def _phase(
     # made after close. Keep intraday retrievals out of the close-sample path
     # even when they requested an older trading day.
     if captured is not None:
-        if time(9, 30) <= captured.time() < time(15, 0):
+        if time(9, 15) <= captured.time() < time(15, 0):
             try:
                 if session_checker(capture_day):
                     return "intraday"
@@ -791,8 +814,25 @@ def build_snapshot(
                 f"按采集时间判为 {observed_phase}"
             )
     if phase == "intraday":
-        warnings.append(f"{folder.name}/{source}: 采集时刻处于交易时段，排除出收盘碰撞输入")
-        return None, warnings
+        source_map = folder.meta.get("sources")
+        source_entry = source_map.get(source) if isinstance(source_map, dict) else None
+        capture_units = folder.meta.get("capture_units")
+        has_unit_times = isinstance(capture_units, dict) and any(
+            isinstance(unit, dict)
+            and unit.get("collector") == source
+            and unit.get("collector_started_at")
+            for unit in capture_units.values()
+        )
+        if (
+            isinstance(source_entry, dict)
+            and source_entry.get("capture_scope") == "selected_units"
+            and has_unit_times
+        ):
+            warnings.append(f"{folder.name}/{source}: 复合来源按接口单元采集时间逐字段判定交易阶段")
+            phase = "unknown"
+        else:
+            warnings.append(f"{folder.name}/{source}: 采集时刻处于交易时段，排除出收盘碰撞输入")
+            return None, warnings
     if phase == "unknown":
         warnings.append(f"{folder.name}/{source}: 采集时段未知，保留为候选样本但不计入 L1")
 

@@ -25,6 +25,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -86,6 +87,7 @@ def _normalize_matrix_source(source: str) -> str:
 def main(argv=None):
     parser = argparse.ArgumentParser(description="校验逐源字段与历史来源基线 parity")
     parser.add_argument("--registry", default=REGISTRY, help="待核对的 registry JSON")
+    parser.add_argument("--profile", action="store_true", help="输出各主要校验阶段耗时")
     parser.add_argument(
         "--accepted-debt-manifest",
         help="本地治理门禁使用的已接受缺失配对清单；默认仍执行严格 parity",
@@ -96,6 +98,16 @@ def main(argv=None):
         help="历史基线中非当前生产字段的逐项范围处置清单",
     )
     args = parser.parse_args(argv)
+
+    def measured(label, operation, *values):
+        if not args.profile:
+            return operation(*values)
+        started = time.perf_counter()
+        try:
+            return operation(*values)
+        finally:
+            print(f"profile[{label}]: {time.perf_counter() - started:.3f}s", flush=True)
+
     if not os.path.exists(args.registry):
         print(f"FAIL: 未找到 registry: {args.registry}")
         return 1
@@ -120,12 +132,14 @@ def main(argv=None):
     if not source_records:
         print("parity[native]: FAIL — registry 缺少 source_fields")
         return 1
-    e3_pairs, e3_matrix, e3_problems = _validated_addenda(reg, source_records, base_pairs)
-    contract_pairs, contract_matrix, contract_problems = _validated_contract_addenda(
-        reg, source_records, base_pairs
+    e3_pairs, e3_matrix, e3_problems = measured(
+        "E3", _validated_addenda, reg, source_records, base_pairs
     )
-    observation_pairs, observation_matrix, observation_problems = _validated_observation_addenda(
-        reg, source_records, base_pairs
+    contract_pairs, contract_matrix, contract_problems = measured(
+        "contract", _validated_contract_addenda, reg, source_records, base_pairs
+    )
+    observation_pairs, observation_matrix, observation_problems = measured(
+        "observation", _validated_observation_addenda, reg, source_records, base_pairs
     )
     declared_pairs = e3_pairs | contract_pairs | observation_pairs
     (
@@ -133,21 +147,39 @@ def main(argv=None):
         empirical_matrix,
         empirical_matrix_removals,
         empirical_problems,
-    ) = _validated_empirical_source_semantics_adjudications(reg, source_records)
+    ) = measured(
+        "empirical", _validated_empirical_source_semantics_adjudications, reg, source_records
+    )
     declared_pairs |= empirical_pairs
     (
         source_contract_pairs,
         source_contract_matrix,
         source_contract_matrix_removals,
         source_contract_problems,
-    ) = _validated_source_contract_adjudications(reg, source_records, base_pairs, declared_pairs)
-    declared_pairs |= source_contract_pairs
-    adjudication_pairs, adjudication_matrix, adjudication_problems = (
-        _validated_adjudication_addenda(reg, source_records, base_pairs, declared_pairs)
+    ) = measured(
+        "source_contract",
+        _validated_source_contract_adjudications,
+        reg,
+        source_records,
+        base_pairs,
+        declared_pairs,
     )
-    public_web_problems = pwa.validate_registry_adjudications(reg, Path(REPO_ROOT))
+    declared_pairs |= source_contract_pairs
+    adjudication_pairs, adjudication_matrix, adjudication_problems = measured(
+        "adjudication",
+        _validated_adjudication_addenda,
+        reg,
+        source_records,
+        base_pairs,
+        declared_pairs,
+    )
+    public_web_problems = measured(
+        "public_web", pwa.validate_registry_adjudications, reg, Path(REPO_ROOT)
+    )
     public_web_pairs, public_web_matrix = _validated_public_web_addenda(source_records, base_pairs)
-    capture_path_pairs, capture_path_problems = _validated_capture_path_addenda(
+    capture_path_pairs, capture_path_problems = measured(
+        "capture_path",
+        _validated_capture_path_addenda,
         reg,
         source_records,
         base_pairs | declared_pairs | adjudication_pairs | public_web_pairs,
@@ -1232,7 +1264,14 @@ def _validated_source_contract_adjudications(
         if not active_file_rows:
             continue
 
-        replay_registry = copy.deepcopy(reg)
+        # Reset only the rows touched by this decision file. The adjudication
+        # function makes its own full copy before modifying the registry.
+        replay_registry = dict(reg)
+        active_targets = {entry[0] for entry in active_file_rows.values()}
+        replay_registry["source_fields"] = [
+            copy.deepcopy(row) if (row["source"], row["code"]) in active_targets else row
+            for row in fra.source_field_records(reg)
+        ]
         replay_rows = {
             (item["source"], item["code"]): item
             for item in fra.source_field_records(replay_registry)
@@ -1306,7 +1345,7 @@ def _validated_source_contract_adjudications(
             continue
 
         decision_file = next(iter(active_file_rows.values()))[4]
-        replay_document = copy.deepcopy(document)
+        replay_document = dict(document)
         replay_document["decisions"] = [
             decision
             for decision in document.get("decisions", [])
@@ -1516,7 +1555,7 @@ def _source_contract_history_matches_decision(
         return False
     same_source_alias = decision.get("same_source_alias")
     if isinstance(same_source_alias, dict):
-        same_source_alias = copy.deepcopy(same_source_alias)
+        same_source_alias = dict(same_source_alias)
         alias_evidence_path = same_source_alias.get("evidence_path")
         if isinstance(alias_evidence_path, str):
             alias_evidence_path = alias_evidence_path.strip().replace("\\", "/")

@@ -7,7 +7,7 @@ collision and registry write paths.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import gzip
 import hashlib
 import json
@@ -28,6 +28,7 @@ SUMMARY_FILENAME = "reference_repository_capture_summary.json"
 SAMPLE_CODE_LIMIT = 20
 PAGE_LIMIT = 100
 DATE_LOOKBACK_DAYS = 90
+CAPTURE_SCHEMA_VERSION = 2
 
 LIMIT_UP_PROJECT_FIELDS = {
     "symbol": "code",
@@ -116,6 +117,169 @@ def _limit_up_project_coverage(
         "independent_source_evidence": False,
         "date_qualification": "request date only; response does not echo the business date",
     }
+
+
+def _json_sha256(value: Any) -> str:
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _capture_archive_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        while chunk := stream.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _read_capture_archive(path: Path) -> list[dict[str, Any]]:
+    """Read and validate every JSONL row so a truncated archive cannot look complete."""
+    events: list[dict[str, Any]] = []
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, start=1):
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"invalid capture JSONL at line {line_number}") from exc
+            if not isinstance(event, dict):
+                raise ValueError(f"capture row {line_number} is not an object")
+            events.append(event)
+    return events
+
+
+def _archive_matches_manifest(
+    path: Path, summary: Mapping[str, Any], *, pool_codes_sha256: str
+) -> bool:
+    if not path.is_file() or summary.get("schema_version") != CAPTURE_SCHEMA_VERSION:
+        return False
+    try:
+        if summary.get("capture_sha256") != _capture_archive_sha256(path):
+            return False
+        if summary.get("pool_codes_sha256") != pool_codes_sha256:
+            return False
+        events = _read_capture_archive(path)
+    except (OSError, EOFError, gzip.BadGzipFile, UnicodeDecodeError, ValueError):
+        return False
+    return len(events) == summary.get("archive_event_count")
+
+
+def _restore_partial_requests(
+    *,
+    final_path: Path,
+    partial_path: Path,
+    data_date: str,
+    market_phase: str,
+    pool_codes_sha256: str,
+    crosswalk_sha256: str,
+) -> bool:
+    """Prepend reusable final request events without discarding a newer partial run."""
+    if not final_path.is_file():
+        return False
+    try:
+        archive_events = _read_capture_archive(final_path)
+    except (OSError, EOFError, gzip.BadGzipFile, UnicodeDecodeError, ValueError):
+        return False
+
+    def request_identity(event: Mapping[str, Any]) -> str:
+        return json.dumps(
+            [
+                event.get(key)
+                for key in (
+                    "kind",
+                    "interface_id",
+                    "event_id",
+                    "code",
+                    "url",
+                    "method",
+                    "params",
+                    "body",
+                )
+            ],
+            ensure_ascii=True,
+            sort_keys=True,
+            default=str,
+        )
+
+    present = set()
+    if partial_path.is_file():
+        with partial_path.open(encoding="utf-8") as stream:
+            for line in stream:
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(event, dict) and event.get("kind") in {"request", "efinance_request"}:
+                    present.add(request_identity(event))
+    reusable = [
+        event
+        for event in archive_events
+        if event.get("kind") in {"request", "efinance_request"}
+        and event.get("data_date") == data_date
+        and event.get("market_phase") == market_phase
+        and event.get("pool_codes_sha256") == pool_codes_sha256
+        and event.get("crosswalk_sha256", crosswalk_sha256) == crosswalk_sha256
+        and request_identity(event) not in present
+    ]
+    if not reusable:
+        return True
+    partial_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = partial_path.with_name(f".{partial_path.name}.tmp")
+    with temporary.open("wb") as target:
+        for event in reusable:
+            identity = request_identity(event)
+            if identity in present:
+                continue
+            present.add(identity)
+            event = {**event, "crosswalk_sha256": crosswalk_sha256}
+            row = json.dumps(event, ensure_ascii=False, separators=(",", ":"))
+            target.write((row + "\n").encode("utf-8"))
+        if partial_path.is_file():
+            with partial_path.open("rb") as source:
+                while chunk := source.read(1024 * 1024):
+                    target.write(chunk)
+    temporary.replace(partial_path)
+    return True
+
+
+def _quarantine_stale_partial(
+    partial_path: Path,
+    *,
+    data_date: str,
+    market_phase: str,
+    pool_codes_sha256: str,
+    crosswalk_sha256: str,
+) -> None:
+    """Keep only current-scope events active; retain mismatched or malformed rows separately."""
+    if not partial_path.is_file():
+        return
+    active: list[bytes] = []
+    stale: list[bytes] = []
+    with partial_path.open("rb") as stream:
+        for raw_line in stream:
+            try:
+                event = json.loads(raw_line)
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                stale.append(raw_line)
+                continue
+            if (
+                isinstance(event, dict)
+                and event.get("data_date") == data_date
+                and event.get("market_phase") == market_phase
+                and event.get("pool_codes_sha256") == pool_codes_sha256
+                and event.get("crosswalk_sha256") == crosswalk_sha256
+            ):
+                active.append(raw_line)
+            else:
+                stale.append(raw_line)
+    if stale:
+        stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%f%z")
+        stale_path = partial_path.with_name(f"{partial_path.name}.stale-{stamp}")
+        with stale_path.open("xb") as stream:
+            stream.writelines(stale)
+    temporary = partial_path.with_name(f".{partial_path.name}.tmp")
+    with temporary.open("wb") as stream:
+        stream.writelines(active)
+    temporary.replace(partial_path)
 
 
 NON_STOCK_PREFIXES = (
@@ -240,9 +404,10 @@ class _UrllibCompatibleResponse:
 class _ProjectNetworkGateway:
     """Serialize each provider's HTTP calls through the project's limiter."""
 
-    def __init__(self) -> None:
+    def __init__(self, data_date: str | None = None) -> None:
         self._locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
         self.request_counts: Counter[str] = Counter()
+        self.data_date = data_date
 
     @staticmethod
     def _request_parts(request: Any) -> tuple[str, str, dict[str, str], Any]:
@@ -283,22 +448,53 @@ class _ProjectNetworkGateway:
         data: Any = None,
     ) -> Any:
         import stock_common.sc_network as sc_network
+        from scripts.capture_phase import (
+            capture_request_window,
+            daily_capture_eligibility,
+            latest_completed_session,
+        )
+
+        def check_window() -> None:
+            if self.data_date:
+                reason = daily_capture_eligibility(
+                    datetime.now(timezone(timedelta(hours=8))),
+                    self.data_date.replace("-", ""),
+                    latest_completed_session,
+                )
+                if reason:
+                    raise _ReferenceRequestError(f"reference capture deferred: {reason}")
 
         with self._locks[source_code]:
+            check_window()
             if source_code == "kph":
                 sc_network._kph_wait_process_interval()
+                check_window()
             error: dict[str, Any] = {}
-            response = sc_network._quick_request(
-                url,
-                params=dict(params) if params is not None else None,
-                headers=dict(headers) if headers is not None else None,
-                timeout=timeout,
-                max_retries=1,
-                data=data,
-                method=method,
-                verify=True,
-                error_out=error,
-            )
+            token = None
+            if self.data_date:
+                token = capture_request_window.set(
+                    (
+                        self.data_date.replace("-", ""),
+                        False,
+                        False,
+                        lambda: datetime.now(timezone(timedelta(hours=8))),
+                    )
+                )
+            try:
+                response = sc_network._quick_request(
+                    url,
+                    params=dict(params) if params is not None else None,
+                    headers=dict(headers) if headers is not None else None,
+                    timeout=timeout,
+                    max_retries=1,
+                    data=data,
+                    method=method,
+                    verify=True,
+                    error_out=error,
+                )
+            finally:
+                if token is not None:
+                    capture_request_window.reset(token)
             self.request_counts[source_code] += 1
         if response is None:
             message = str(
@@ -566,6 +762,7 @@ class _DailyReferenceCapture:
         only_efinance_routes: set[str] | None = None,
         previous_summary: Mapping[str, Any] | None = None,
         project_capture: Mapping[str, Any] | None = None,
+        pool_codes_sha256: str | None = None,
     ) -> None:
         self.out_dir = out_dir
         self.data_date = data_date
@@ -581,7 +778,8 @@ class _DailyReferenceCapture:
         )
         self.previous_summary = dict(previous_summary or {})
         self.project_capture = project_capture
-        self.gateway = _ProjectNetworkGateway()
+        self.pool_codes_sha256 = pool_codes_sha256
+        self.gateway = _ProjectNetworkGateway(data_date)
         self.crosswalk_sha256 = crosswalk_sha256
         self.pool_codes: list[str] = []
         self.run_id = datetime.now().astimezone().isoformat(timespec="microseconds")
@@ -622,6 +820,13 @@ class _DailyReferenceCapture:
                     if event.get("data_date") != self.data_date:
                         continue
                     if event.get("market_phase") != self.market_phase:
+                        continue
+                    if event.get("crosswalk_sha256") != self.crosswalk_sha256:
+                        continue
+                    if (
+                        self.pool_codes_sha256 is not None
+                        and event.get("pool_codes_sha256") != self.pool_codes_sha256
+                    ):
                         continue
                     if event.get("kind") == "efinance_request":
                         event_id = str(event.get("event_id") or "")
@@ -669,6 +874,11 @@ class _DailyReferenceCapture:
 
     def _append(self, event: dict[str, Any]) -> None:
         self.out_dir.mkdir(parents=True, exist_ok=True)
+        event.setdefault("data_date", self.data_date)
+        event.setdefault("market_phase", self.market_phase)
+        event.setdefault("crosswalk_sha256", self.crosswalk_sha256)
+        if self.pool_codes_sha256 is not None:
+            event.setdefault("pool_codes_sha256", self.pool_codes_sha256)
         with self.partial_path.open("a", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(event, ensure_ascii=False, separators=(",", ":"), default=str))
             stream.write("\n")
@@ -983,6 +1193,7 @@ class _DailyReferenceCapture:
         statuses: list[str] = []
         sampled_codes: list[str] = []
         batch_missing_codes: list[str] = []
+        attempts: list[dict[str, Any]] = []
         missing_parameters: dict[str, int] = Counter()
         for planned_code, params, missing_parameters_for_request, covered_codes in plans:
             missing = ",".join(missing_parameters_for_request)
@@ -1003,10 +1214,12 @@ class _DailyReferenceCapture:
                 }
                 self._append(event)
                 self.interface_events[interface_id].append(event)
+                attempts.append(event)
                 statuses.append(str(event["status"]))
                 missing_parameters[missing] += 1
                 continue
             event = self._execute_request(interface_id, params, planned_code)
+            attempts.append(event)
             statuses.append(str(event.get("status") or "failed"))
             if event.get("status") in {"ok", "ok_empty"}:
                 if interface_id in BATCH_STOCK_CODE_INTERFACES:
@@ -1042,6 +1255,18 @@ class _DailyReferenceCapture:
             status = "failed"
         if batch_missing_codes and status == "collected":
             status = "partial"
+        target_codes = list(self.pool_codes) if has_stock_code or required_dynamic else []
+        successful_codes = set(sampled_codes)
+        prior = next(
+            (
+                item
+                for item in self.previous_summary.get("interfaces", [])
+                if isinstance(item, dict) and item.get("interface_id") == interface_id
+            ),
+            {},
+        )
+        last_success = self.data_date if successful else prior.get("last_success_data_date")
+        attempt_counts = dict(Counter(str(event.get("status") or "unknown") for event in attempts))
         return {
             "interface_id": interface_id,
             "source_code": source_code,
@@ -1049,9 +1274,23 @@ class _DailyReferenceCapture:
             "display_name_zh": interface.get("display_name_zh"),
             "scope": scope,
             "status": status,
-            "planned_codes": list(self.pool_codes) if has_stock_code or required_dynamic else [],
+            "planned_codes": target_codes,
             "sampled_codes": list(dict.fromkeys(sampled_codes)),
-            "missing_codes": list(dict.fromkeys(batch_missing_codes)),
+            "missing_codes": [code for code in target_codes if code not in successful_codes],
+            "attempt_status_counts": attempt_counts,
+            "not_requested_reason": (
+                "provider_or_interface_stopped" if len(attempts) < len(plans) else None
+            ),
+            "last_success_data_date": last_success,
+            "retry_after": next(
+                (
+                    event.get("response_meta", {}).get("retry_after")
+                    for event in reversed(attempts)
+                    if isinstance(event.get("response_meta"), dict)
+                    and event["response_meta"].get("retry_after") is not None
+                ),
+                None,
+            ),
             "sampling_basis": (
                 "batched_stock_code_filter"
                 if interface_id in BATCH_STOCK_CODE_INTERFACES
@@ -1112,10 +1351,9 @@ class _DailyReferenceCapture:
                     )
                 else:
                     interface_summaries.append(self._capture_interface(interface))
-        if (
-            self.only_efinance_routes is not None
-            or self.only_sources is None
-            or "eastmoney" in self.only_sources
+        if self.only_efinance_routes is not None or (
+            self.only_interface_ids is None
+            and (self.only_sources is None or "eastmoney" in self.only_sources)
         ):
             try:
                 from scripts.efinance_reference_capture import capture_efinance_interfaces
@@ -1198,31 +1436,34 @@ class _DailyReferenceCapture:
         }
 
     def _finalize(self, summaries: list[dict[str, Any]]) -> None:
-        with self.partial_path.open("a", encoding="utf-8", newline="\n") as stream:
-            for summary in summaries:
-                stream.write(
-                    json.dumps(
-                        {"kind": "interface_summary", **summary},
-                        ensure_ascii=False,
-                        separators=(",", ":"),
-                    )
-                )
-                stream.write("\n")
-            for summary in self.efinance_summaries:
-                stream.write(
-                    json.dumps(
-                        {"kind": "efinance_summary", **summary},
-                        ensure_ascii=False,
-                        separators=(",", ":"),
-                    )
-                )
-                stream.write("\n")
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        self.partial_path.touch(exist_ok=True)
         temporary = self.final_path.with_name(f".{self.final_path.name}.tmp")
         with self.partial_path.open("rb") as source, temporary.open("wb") as raw_target:
             with gzip.GzipFile(fileobj=raw_target, mode="wb", mtime=0) as compressed:
-                while chunk := source.read(1024 * 1024):
-                    compressed.write(chunk)
-        temporary.replace(self.final_path)
+                for line in source:
+                    event = json.loads(line)
+                    if event.get("kind") not in {"interface_summary", "efinance_summary"}:
+                        compressed.write(line.rstrip(b"\r\n") + b"\n")
+                for kind, rows in (
+                    ("interface_summary", summaries),
+                    ("efinance_summary", self.efinance_summaries),
+                ):
+                    for summary in rows:
+                        event = {
+                            "kind": kind,
+                            **summary,
+                            "data_date": self.data_date,
+                            "market_phase": self.market_phase,
+                            "pool_codes_sha256": self.pool_codes_sha256,
+                            "crosswalk_sha256": self.crosswalk_sha256,
+                        }
+                        compressed.write(
+                            (
+                                json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n"
+                            ).encode("utf-8")
+                        )
+        archive_events = _read_capture_archive(temporary)
         complete = all(
             summary.get("status")
             in {
@@ -1243,7 +1484,7 @@ class _DailyReferenceCapture:
             for summary in self.efinance_summaries
         )
         capture_summary = {
-            "schema_version": 1,
+            "schema_version": CAPTURE_SCHEMA_VERSION,
             "status": "complete" if complete else "partial",
             "data_date": self.data_date,
             "market_phase": self.market_phase,
@@ -1263,6 +1504,9 @@ class _DailyReferenceCapture:
                 sorted(self.only_efinance_routes) if self.only_efinance_routes is not None else []
             ),
             "crosswalk_sha256": self.crosswalk_sha256,
+            "pool_codes_sha256": self.pool_codes_sha256,
+            "capture_sha256": _capture_archive_sha256(temporary),
+            "archive_event_count": len(archive_events),
             "interface_count": len(summaries),
             "interface_status_counts": dict(
                 sorted(Counter(row.get("status", "unknown") for row in summaries).items())
@@ -1290,11 +1534,18 @@ class _DailyReferenceCapture:
                 "or collection suppression without source-date qualification and review."
             ),
         }
-        summary_tmp = self.summary_path.with_name(f".{self.summary_path.name}.tmp")
-        summary_tmp.write_text(
-            json.dumps(capture_summary, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-        summary_tmp.replace(self.summary_path)
+        from scripts.collision_state import publish_report_files
+
+        try:
+            publish_report_files(
+                {
+                    self.final_path: temporary,
+                    self.summary_path: json.dumps(capture_summary, ensure_ascii=False, indent=2),
+                },
+                publication_root=self.out_dir,
+            )
+        finally:
+            temporary.unlink(missing_ok=True)
         self.partial_path.unlink(missing_ok=True)
 
 
@@ -1317,13 +1568,38 @@ def capture_daily_reference_interfaces(
     """
     target_date = _date_key(data_date)
     output_dir = Path(out_dir)
+    if requester is None:
+        from scripts.capture_phase import daily_capture_eligibility, latest_completed_session
+
+        reason = daily_capture_eligibility(
+            datetime.now(timezone(timedelta(hours=8))),
+            target_date.replace("-", ""),
+            latest_completed_session,
+        )
+        if reason:
+            return {"status": "deferred", "reason": reason, "gateway_observed_call_count": 0}
+    if (output_dir / ".collision-publication.json").exists():
+        return {"status": "failed", "reason": "interrupted_publication_requires_recovery"}
     final_path = output_dir / CAPTURE_FILENAME
     summary_path = output_dir / SUMMARY_FILENAME
     try:
         crosswalk, digest, _basis_digest = _load_crosswalk()
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         return {"status": "failed", "reason": f"crosswalk_invalid:{type(exc).__name__}: {exc}"}
+    codes = _pool_codes(pool)
+    if not codes:
+        return {"status": "failed", "reason": "no_valid_six_digit_stock_codes"}
+    pool_digest = _json_sha256(codes)
+    partial_path = output_dir / PARTIAL_FILENAME
+    _quarantine_stale_partial(
+        partial_path,
+        data_date=target_date,
+        market_phase=market_phase,
+        pool_codes_sha256=pool_digest,
+        crosswalk_sha256=digest,
+    )
     previous_summary: dict[str, Any] = {}
+    archive_valid = False
     if final_path.exists() and summary_path.exists():
         try:
             previous = json.loads(summary_path.read_text(encoding="utf-8"))
@@ -1333,13 +1609,19 @@ def capture_daily_reference_interfaces(
             previous.get("data_date") == target_date
             and previous.get("crosswalk_sha256") == digest
             and previous.get("market_phase") == market_phase
+            and previous.get("pool_codes_sha256") == pool_digest
+            and _archive_matches_manifest(final_path, previous, pool_codes_sha256=pool_digest)
         ):
             previous_summary = previous
+            archive_valid = True
         if (
-            previous.get("data_date") == target_date
-            and previous.get("crosswalk_sha256") == digest
-            and previous.get("market_phase") == market_phase
-            and previous.get("status") == "complete"
+            archive_valid
+            and previous_summary.get("data_date") == target_date
+            and previous_summary.get("crosswalk_sha256") == digest
+            and previous_summary.get("market_phase") == market_phase
+            and previous_summary.get("status") == "complete"
+            and previous_summary.get("capture_scope") == "full_inventory"
+            and not (partial_path.is_file() and partial_path.stat().st_size > 0)
             and only_sources is None
             and only_interface_ids is None
             and only_efinance_routes is None
@@ -1348,40 +1630,25 @@ def capture_daily_reference_interfaces(
                 "status": "already_captured",
                 "file": final_path.name,
                 "summary_file": summary_path.name,
-                "inventory_count": previous.get("interface_count", 0),
-                "interface_status_counts": previous.get("interface_status_counts", {}),
-                "efinance_route_count": len(previous.get("efinance_routes", [])),
-                "efinance_status_counts": previous.get("efinance_status_counts", {}),
+                "inventory_count": previous_summary.get("interface_count", 0),
+                "interface_status_counts": previous_summary.get("interface_status_counts", {}),
+                "efinance_route_count": len(previous_summary.get("efinance_routes", [])),
+                "efinance_status_counts": previous_summary.get("efinance_status_counts", {}),
                 "gateway_observed_call_count": 0,
-                "request_count_scope": previous.get("request_count_scope"),
+                "request_count_scope": previous_summary.get("request_count_scope"),
                 "collision_candidate_pairs_added": 0,
                 "registry_changes": 0,
             }
-        if previous.get("data_date") == target_date:
-            try:
-                with gzip.open(final_path, "rt", encoding="utf-8") as source:
-                    with (output_dir / PARTIAL_FILENAME).open(
-                        "w", encoding="utf-8", newline="\n"
-                    ) as target:
-                        for line in source:
-                            try:
-                                event = json.loads(line)
-                            except json.JSONDecodeError:
-                                continue
-                            if isinstance(event, dict) and event.get("kind") in {
-                                "request",
-                                "efinance_request",
-                            }:
-                                target.write(
-                                    json.dumps(event, ensure_ascii=False, separators=(",", ":"))
-                                )
-                                target.write("\n")
-            except (OSError, EOFError):
-                (output_dir / PARTIAL_FILENAME).unlink(missing_ok=True)
+        if archive_valid:
+            _restore_partial_requests(
+                final_path=final_path,
+                partial_path=partial_path,
+                data_date=target_date,
+                market_phase=market_phase,
+                pool_codes_sha256=pool_digest,
+                crosswalk_sha256=digest,
+            )
     interfaces = [item for item in crosswalk.get("interfaces", []) if isinstance(item, dict)]
-    codes = _pool_codes(pool)
-    if not codes:
-        return {"status": "failed", "reason": "no_valid_six_digit_stock_codes"}
     capture = _DailyReferenceCapture(
         out_dir=output_dir,
         data_date=target_date,
@@ -1394,6 +1661,7 @@ def capture_daily_reference_interfaces(
         only_efinance_routes=only_efinance_routes,
         previous_summary=previous_summary,
         project_capture=project_capture,
+        pool_codes_sha256=pool_digest,
     )
     capture.pool_codes = codes
     result = capture.run()

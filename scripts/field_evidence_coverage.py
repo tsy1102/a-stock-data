@@ -23,7 +23,7 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DEFAULT_DATA_DIR = os.path.join(REPO_ROOT, "docs", "field_verification")
 LOCAL_STATE_DIR = os.path.join(REPO_ROOT, ".tmp", "field_evidence_coverage")
 TRADING_WINDOW_DAYS = 7
-COVERAGE_ALGORITHM_VERSION = 5
+COVERAGE_ALGORITHM_VERSION = 6
 ZHB_BRANCH_SOURCES = {
     "stat": "ZHB-tdxstat",
     "stat2": "ZHB-tdxstat2",
@@ -32,8 +32,8 @@ ZHB_BRANCH_SOURCES = {
 COMPOSITE_TEXT = re.compile(r"[/／+＋、;；]|(?:或|兼)")
 
 
-def coverage_input_fingerprint() -> str:
-    """Identify the registry and policies that determine cached field coverage."""
+def coverage_input_fingerprint(data_dir: str = DEFAULT_DATA_DIR) -> str:
+    """Identify policies and local capture revisions used by cached coverage."""
     inputs = (
         "docs/field_verification/field_registry.json",
         "docs/field_verification/source_lineage.json",
@@ -42,6 +42,10 @@ def coverage_input_fingerprint() -> str:
         "scripts/collision_dates.py",
         "scripts/collision_registry_context.py",
         "scripts/collision_snapshots.py",
+        "scripts/field_evidence_coverage.py",
+        "scripts/temporal_policy.py",
+        "scripts/field_registry_api.py",
+        "scripts/source_lineage_api.py",
     )
     digest = hashlib.sha256()
     digest.update(f"coverage-algorithm:{COVERAGE_ALGORITHM_VERSION}\0".encode("ascii"))
@@ -52,6 +56,47 @@ def coverage_input_fingerprint() -> str:
         with open(path, "rb") as handle:
             digest.update(handle.read())
         digest.update(b"\0")
+    # Capture payloads can be gigabytes. File identity, size and nanosecond
+    # modification time invalidate on normal writes without rereading raw data.
+    from pathlib import Path
+    from scripts.raw_capture_store import ARCHIVE_PATH, MIN_CAPTURE_DATE
+
+    root = Path(data_dir)
+    candidates: list[Path] = []
+    if root.is_dir():
+        for folder in sorted(root.iterdir()):
+            if not folder.is_dir() or not re.fullmatch(r"\d{8}", folder.name):
+                continue
+            if folder.name < MIN_CAPTURE_DATE.strftime("%Y%m%d"):
+                continue
+            candidates.extend(
+                p
+                for p in folder.iterdir()
+                if p.is_file()
+                and (
+                    p.name == "meta.json"
+                    or p.name == ".capture-publication.json"
+                    or (p.name.startswith("raw_") and p.suffix == ".json")
+                )
+            )
+    if ARCHIVE_PATH.is_file():
+        candidates.append(ARCHIVE_PATH)
+    for capture_path in sorted(candidates, key=str):
+        if capture_path.name == "meta.json":
+            # The coverage summary is written after the index. Exclude that
+            # derived value so publishing it does not invalidate its own index.
+            metadata = json.loads(capture_path.read_text(encoding="utf-8"))
+            if isinstance(metadata, dict):
+                metadata.pop("field_evidence_coverage", None)
+            digest.update(str(capture_path.relative_to(root)).encode("utf-8") + b"\0")
+            digest.update(json.dumps(metadata, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+            continue
+        stat = capture_path.stat()
+        digest.update(
+            f"{capture_path.relative_to(root) if capture_path.is_relative_to(root) else capture_path.name}:{stat.st_size}:{stat.st_mtime_ns}\0".encode(
+                "utf-8"
+            )
+        )
     return digest.hexdigest()
 
 
@@ -60,6 +105,7 @@ import collision_dates as cdates
 import collide
 import field_registry_api as fra
 import source_lineage_api as sla
+from scripts.collision_snapshots import _field_capture_metadata
 from scripts import temporal_policy as TP
 from scripts.collision_registry_context import _runtime_codes_for_source_identity
 
@@ -202,11 +248,10 @@ def _target_kind(record: dict[str, Any]) -> str | None:
         return "unresolved_status"
     if status != "verified":
         return "unresolved_status"
-    if (
-        not str(record.get("canonical") or "").strip()
-        or not str(record.get("meaning") or "").strip()
-    ):
+    if fra.source_field_semantic_issues(record):
         return "metadata_gap"
+    if not str(record.get("canonical") or "").strip():
+        return "canonical_name_review"
     if COMPOSITE_TEXT.search(
         " ".join(str(record.get(key) or "") for key in ("canonical", "meaning"))
     ):
@@ -225,6 +270,7 @@ def build_field_coverage(
     event_end: dt.date | None = None,
     selection_warnings: list[str] | None = None,
     timestamp_witness_index: dict[str, dict[str, Any]] | None = None,
+    input_fingerprint: str | None = None,
 ) -> dict[str, Any]:
     """Summarize source-specific raw observations without retaining their values."""
     source_fields = fra.source_field_records(registry)
@@ -265,6 +311,7 @@ def build_field_coverage(
     snapshots_seen = 0
     kph_incomplete_pagination_snapshots = 0
     trading_window_set = set(trading_window_dates)
+    field_capture_cache = {}
     for snapshot in snapshots:
         document = snapshot.document
         if not isinstance(document, dict):
@@ -399,8 +446,12 @@ def build_field_coverage(
                     day_key,
                     pairs,
                     include_structured_values=True,
-                    path_prefix=path_prefix,
+                    path_prefix=None if snapshot.source == "push2ex" else path_prefix,
                 )
+                if snapshot.source == "push2ex":
+                    from scripts.collision_snapshots import _push2ex_runtime_pairs
+
+                    pairs = _push2ex_runtime_pairs(pairs, path_prefix)
                 row_timestamp_checked = False
                 if not event_source:
                     witness = timestamp_witness_index.get(snapshot.source)
@@ -442,21 +493,37 @@ def build_field_coverage(
                     target["phases"].add(sample_phase)
                     target["source_statuses"].add(snapshot.status)
                     event_date_is_explicit = event_source
-                    closed_snapshot = event_source or sample_phase == "closed"
+                    capture_key = (id(snapshot), fid, sample_day, sample_phase, path_prefix)
+                    if capture_key not in field_capture_cache:
+                        field_capture_cache[capture_key] = _field_capture_metadata(
+                            snapshot, fid, sample_day, sample_phase, path_prefix
+                        )
+                    _, _, field_phase, field_status, provenance = field_capture_cache[capture_key]
+                    closed_snapshot = event_source or field_phase == "closed"
                     if row_timestamp_checked:
                         source_date_is_explicit = sample_date_origin == "record.timestamp"
                     else:
                         source_date_is_explicit = (
                             snapshot.date_origin == "source_as_of"
-                            or sample_date_origin
-                            in {
-                                "record.trade_date",
-                                "record.as_of_date",
-                                "record.limit_time_unix_seconds",
-                                "record.timestamp",
-                            }
-                        )
-                    status_is_usable = snapshot.status in {"ok", "partial"}
+                            and not provenance.get("capture_unit")
+                        ) or sample_date_origin in {
+                            "record.trade_date",
+                            "record.as_of_date",
+                            "record.limit_time_unix_seconds",
+                            "record.timestamp",
+                            "response.trade_date",
+                        }
+                        if provenance.get("capture_unit"):
+                            unit = snapshot.meta.get("capture_units", {}).get(
+                                provenance["capture_unit"], {}
+                            )
+                            basis = str(unit.get("source_as_of_date_basis") or "")
+                            source_date_is_explicit |= cdates.parse_date(
+                                unit.get("source_as_of_date")
+                            ) == sample_day and basis.startswith(
+                                ("response.", "record.", "validated_response.")
+                            )
+                    status_is_usable = field_status in {"ok", "partial"}
                     if scheme_ok and status_is_usable and event_date_is_explicit:
                         target["event_record_samples"][day_key].add(entity_code)
                     elif (
@@ -503,9 +570,18 @@ def build_field_coverage(
 
     route_counts = Counter(reason for reason, _, _ in path_diagnostics)
     target_counts = Counter(row["identity_status"] for row in field_rows)
+    queue_counts = Counter(row["target_kind"] for row in field_rows)
+    verified_quality = {
+        (record["source"], record["code"])
+        for record in source_fields
+        if record.get("status") == "verified" and fra.source_field_semantic_issues(record)
+    }
+    metadata_queue = {
+        (row["source"], row["code"]) for row in field_rows if row["target_kind"] == "metadata_gap"
+    }
     summary = {
         "status": "ok",
-        "input_fingerprint": coverage_input_fingerprint(),
+        "input_fingerprint": input_fingerprint or coverage_input_fingerprint(),
         "report_date": report_date.isoformat(),
         "date_policy": (
             "same as collision_dates; KPH requires pagination.complete=true; "
@@ -518,6 +594,17 @@ def build_field_coverage(
         "snapshots_seen": snapshots_seen,
         "kph_incomplete_pagination_snapshots_excluded": kph_incomplete_pagination_snapshots,
         "pending_source_fields": len(field_rows),
+        "target_queue_counts": {
+            "unresolved_semantics": queue_counts.get("unresolved_status", 0),
+            "verified_metadata_gaps": queue_counts.get("metadata_gap", 0),
+            "verified_canonical_name_reviews": queue_counts.get("canonical_name_review", 0),
+            "verified_composite_text_reviews": queue_counts.get("composite_text_review", 0),
+        },
+        "metadata_quality_identity_check": {
+            "quality_audit_count": len(verified_quality),
+            "coverage_only": sorted(metadata_queue - verified_quality),
+            "quality_only": sorted(verified_quality - metadata_queue),
+        },
         "mapped_targets": target_counts.get("mapped", 0)
         + target_counts.get("mapped_by_explicit_branch", 0),
         "ambiguous_targets": target_counts.get("ambiguous_runtime_identity", 0),
@@ -637,6 +724,7 @@ def refresh_daily_coverage(
         event_start=folder_window.event_start,
         event_end=folder_window.event_end,
         timestamp_witness_index=timestamp_witness_index,
+        input_fingerprint=coverage_input_fingerprint(data_dir),
         selection_warnings=[
             *discovery_warnings,
             *folder_window.warnings,

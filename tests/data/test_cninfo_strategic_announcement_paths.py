@@ -39,3 +39,105 @@ def test_strategic_announcement_paths_preserve_id_and_pdf_url(monkeypatch):
     assert announcement["announcement_id"] == "1225685351"
     assert announcement["adjunct_url"] == "finalpage/2026-11-25/1225685351.PDF"
     assert "url" not in announcement
+
+
+def test_cninfo_announcement_fetch_reads_reported_pages_with_a_three_page_cap(monkeypatch):
+    responses = [
+        _JsonResponse(
+            {
+                "totalAnnouncement": 2,
+                "announcements": [{"announcementTitle": "公告1"}],
+            }
+        ),
+        _JsonResponse(
+            {
+                "totalAnnouncement": 2,
+                "announcements": [{"announcementTitle": "公告2"}],
+            }
+        ),
+    ]
+    calls = []
+
+    def request(_url, *, data, **_kwargs):
+        calls.append(data["pageNum"])
+        return responses.pop(0)
+
+    monkeypatch.setattr(_holders, "_quick_request", request)
+
+    rows, total, pages, complete, response_valid = _holders._fetch_cninfo_announcement_pages(
+        {"pageSize": "1"}, {}, 1
+    )
+
+    assert [row["announcementTitle"] for row in rows] == ["公告1", "公告2"]
+    assert total == 2
+    assert pages == 2
+    assert complete is True
+    assert response_valid is True
+    assert calls == ["1", "2"]
+
+
+def test_cninfo_announcement_fetch_reports_truncation_at_page_budget(monkeypatch):
+    calls = []
+
+    def request(_url, *, data, **_kwargs):
+        calls.append(data["pageNum"])
+        return _JsonResponse(
+            {
+                "totalAnnouncement": 5,
+                "announcements": [{"announcementTitle": f"公告{data['pageNum']}"}],
+            }
+        )
+
+    monkeypatch.setattr(_holders, "_quick_request", request)
+
+    rows, total, pages, complete, response_valid = _holders._fetch_cninfo_announcement_pages(
+        {"pageSize": "1"}, {}, 1
+    )
+
+    assert len(rows) == 3
+    assert total == 5
+    assert pages == 3
+    assert complete is False
+    assert response_valid is True
+    assert calls == ["1", "2", "3"]
+
+
+def test_tdx_announcement_fallback_uses_requested_window_and_reports_unknown(monkeypatch):
+    from core import tdx_client
+
+    monkeypatch.setattr(
+        _holders,
+        "_quick_request",
+        lambda *_args, **_kwargs: _JsonResponse({"totalAnnouncement": 0, "announcements": []}),
+    )
+    calls = []
+
+    def tdx_fallback(code, *, days):
+        calls.append((code, days))
+        return [{"title": "公司公告标题", "date": "2026-12-15"}]
+
+    monkeypatch.setattr(tdx_client, "tdx_get_latest_announcements", tdx_fallback)
+
+    result = _holders.get_strategic_announcements(
+        "999999", days=45, keywords=["公告"], with_coverage=True
+    )
+
+    assert calls == [("999999", 45)]
+    assert result["coverage"]["source"] == "tdx_f10"
+    assert result["coverage"]["requested_days"] == 45
+    assert result["coverage"]["status"] == "unknown"
+    assert result["rows"][0]["title"] == "公司公告标题"
+
+
+def test_announcement_coverage_distinguishes_failed_requests_from_empty_results(monkeypatch):
+    from core import tdx_client
+
+    monkeypatch.setattr(_holders, "_quick_request", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(tdx_client, "tdx_get_latest_announcements", lambda *_args, **_kwargs: [])
+
+    result = _holders.get_strategic_announcements(
+        "999998", days=7, keywords=["公告"], with_coverage=True
+    )
+
+    assert result["rows"] == []
+    assert result["coverage"]["status"] == "request_failed_or_unavailable"

@@ -5,12 +5,14 @@ import json
 import math
 import re
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from scripts.collision_dates import (
     CALENDAR,
     TRADING,
     CalendarResolutionError,
+    _phase,
+    date_origin_rank,
     event_record_date,
     is_calendar_event_source,
     is_trading_session,
@@ -27,6 +29,147 @@ _EVENT_DC_TRACE_FIELDS = frozenset({"source", "source_url", "fetched_at"})
 _KPH_LADDER_SOURCE_RELATION = CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"][
     "source_relation"
 ]
+_CHINA_TIMEZONE = timezone(timedelta(hours=8))
+
+
+def _push2ex_runtime_pairs(pairs, path_prefix):
+    """Keep the primary pool compatible; isolate other endpoint fields."""
+    if not path_prefix or path_prefix == "limit_up_pool[]":
+        return pairs
+    branch = path_prefix.removesuffix("[]")
+    prefix = "push2ex."
+    result = []
+    for fid, value in pairs:
+        leaf = fid.removeprefix(prefix)
+        # These names are emitted only by the yesterday-pool adapter.
+        if branch == "yesterday_limit_pool" and leaf in {
+            "y_first_seal",
+            "y_limit_count",
+            "yfbt",
+            "ylbc",
+            "amplitude_pct",
+            "speed",
+        }:
+            # Registered adapter aliases documented in 20261127_push2ex_runtime_alias_mapping.
+            result.append((fid, value))
+        else:
+            result.append((f"{prefix}{branch}.{leaf}", value))
+    return result
+
+
+def _capture_unit_for_field(snapshot, field_id, path_prefix=None):
+    """Find the most specific catalogued capture unit that owns one raw path."""
+    prefix = f"{snapshot.source}."
+    if not field_id.startswith(prefix):
+        return None, None
+    field_parts = field_id[len(prefix) :].split(".")
+    if snapshot.source == "push2ex" and path_prefix:
+        branch = path_prefix.removesuffix("[]")
+        if field_parts[0] != branch:
+            field_parts = [branch, *field_parts]
+    if snapshot.source == "fuyao" and field_parts:
+        # Stock records are flattened without the raw stocks/code envelope.
+        if field_parts[0] in {
+            "snapshot",
+            "valuation",
+            "auction_final",
+            "fin_indicators",
+            "fin_report",
+        }:
+            field_parts = ["stocks", "*", *field_parts]
+        elif field_parts[0] == "financials":
+            field_parts = ["stocks", "*", *field_parts]
+    units = snapshot.meta.get("capture_units")
+    if not isinstance(units, dict):
+        return None, None
+    matches = []
+    for unit_id, record in units.items():
+        if not isinstance(record, dict) or record.get("collector") != snapshot.source:
+            continue
+        spec = CAPTURE_UNIT_CATALOG.get(unit_id)
+        if not isinstance(spec, dict):
+            continue
+        for output_path in spec.get("output_paths", []):
+            pattern = tuple(str(part) for part in output_path)
+            if len(field_parts) < len(pattern):
+                continue
+            matches_path = all(
+                expected == "*" or actual.removesuffix("[]") == expected.removesuffix("[]")
+                for actual, expected in zip(field_parts, pattern)
+            )
+            if matches_path:
+                specificity = (sum(part != "*" for part in pattern), len(pattern))
+                matches.append((specificity, unit_id, record))
+    if not matches:
+        return None, None
+    _, unit_id, record = max(matches, key=lambda item: item[0])
+    return unit_id, record
+
+
+def _capture_unit_timestamp(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        # Earlier Windows captures used unpadded slash-separated dates.
+        try:
+            parsed = datetime.strptime(value.strip(), "%Y/%m/%d %H:%M:%S")
+        except ValueError:
+            return None
+    if parsed.tzinfo is not None:
+        return parsed.astimezone(_CHINA_TIMEZONE).replace(tzinfo=None)
+    return parsed
+
+
+def _field_capture_metadata(snapshot, field_id, sample_day, fallback_phase, path_prefix=None):
+    unit_id, unit = _capture_unit_for_field(snapshot, field_id, path_prefix)
+    if unit is None:
+        source_entry = snapshot.meta.get("sources", {}).get(snapshot.source, {})
+        if isinstance(source_entry, dict) and source_entry.get("capture_scope") == "selected_units":
+            # The source timestamp belongs to the last partial refresh. It says
+            # nothing about an unmatched sibling path.
+            return (
+                None,
+                snapshot.capture_date,
+                "unknown",
+                "unknown",
+                {"capture_unit_status": "unmatched_selected_units"},
+            )
+        return snapshot.captured_at, snapshot.capture_date, fallback_phase, snapshot.status, {}
+    captured_at = _capture_unit_timestamp(unit.get("collector_started_at"))
+    if captured_at is not None:
+        capture_day = captured_at.date()
+        phase = _phase(
+            {
+                "sources": {
+                    snapshot.source: {
+                        "source_capture_started_at": captured_at.isoformat(sep=" "),
+                        "source_capture_date": capture_day.strftime("%Y%m%d"),
+                        "data_market_phase": unit.get("market_phase"),
+                    }
+                }
+            },
+            capture_day,
+            sample_day,
+            snapshot.domain == CALENDAR,
+            snapshot.source,
+        )
+    else:
+        capture_day = snapshot.capture_date
+        phase = "calendar" if snapshot.domain == CALENDAR else "unknown"
+    unit_day = parse_date(unit.get("source_as_of_date"))
+    if unit_day is not None and unit_day != sample_day and snapshot.domain != CALENDAR:
+        phase = "unknown"
+    unit_status = unit.get("status")
+    status = (
+        unit_status if unit_status in {"ok", "partial", "failed", "empty", "skipped"} else "unknown"
+    )
+    provenance = {
+        "capture_unit": unit_id,
+        "capture_unit_status": unit_status,
+    }
+    return captured_at, capture_day, phase, status, provenance
 
 
 def _collision_value(value, *, include_structured=False):
@@ -303,6 +446,27 @@ def _record_containers(doc, source=None, include_context=False):
 
 def _record_containers_with_paths(doc, source=None, include_context=False):
     """Return record containers with their top-level collection path when relevant."""
+    if source == "push2ex":
+        branches = ("limit_up_pool", "limit_down_pool", "limit_broken_pool", "yesterday_limit_pool")
+        containers = []
+        for branch in branches:
+            rows = doc.get(branch) if isinstance(doc, dict) else None
+            if isinstance(rows, list):
+                containers.append(
+                    (
+                        branch + "[]",
+                        {
+                            f"__{branch}_{i}": row
+                            for i, row in enumerate(rows)
+                            if isinstance(row, dict)
+                        },
+                    )
+                )
+        residual = {k: v for k, v in doc.items() if k not in branches}
+        containers.extend(
+            (None, item) for item in _record_containers(residual, source, include_context)
+        )
+        return containers
     if source == "event_dc":
         collection_paths = ("ipo_calendar", "convertible_bonds")
         containers = []
@@ -576,6 +740,7 @@ def load_snapshots(
     """Flatten selected source snapshots using domain-qualified sample dates."""
     total = 0
     sample_ranks = {}
+    field_capture_cache = {}
     source_relation_sample_ranks = {}
     duplicate_count = 0
     duplicate_examples = []
@@ -937,7 +1102,7 @@ def load_snapshots(
                     include_structured_values=_is_ftshare_limit_up_record(
                         snapshot.source, container_code
                     ),
-                    path_prefix=path_prefix,
+                    path_prefix=None if snapshot.source == "push2ex" else path_prefix,
                     eligible_ineligible_subpaths=(
                         snapshot.batch_date_witness.get("eligible_subpaths", [])
                         if isinstance(snapshot.batch_date_witness, dict)
@@ -945,6 +1110,8 @@ def load_snapshots(
                         else ()
                     ),
                 )
+                if snapshot.source == "push2ex":
+                    pairs = _push2ex_runtime_pairs(pairs, path_prefix)
                 for fid, value in pairs:
                     field_sample_date_origin = sample_date_origin
                     field_batch_witness = None
@@ -955,12 +1122,36 @@ def load_snapshots(
                                 field_sample_date_origin = "audited_batch_value_date_witness"
                                 field_batch_witness = batch_witness
                                 break
+                    capture_key = (id(snapshot), fid, sample_day, sample_phase, path_prefix)
+                    if capture_key not in field_capture_cache:
+                        field_capture_cache[capture_key] = _field_capture_metadata(
+                            snapshot, fid, sample_day, sample_phase, path_prefix
+                        )
+                    (
+                        field_captured_at,
+                        field_capture_date,
+                        field_phase,
+                        field_status,
+                        capture_unit_provenance,
+                    ) = field_capture_cache[capture_key]
+                    if capture_unit_provenance.get("capture_unit") and snapshot.domain != CALENDAR:
+                        unit = snapshot.meta.get("capture_units", {}).get(
+                            capture_unit_provenance["capture_unit"], {}
+                        )
+                        unit_day = parse_date(unit.get("source_as_of_date"))
+                        basis = str(unit.get("source_as_of_date_basis") or "")
+                        if unit_day == sample_day and basis.startswith(
+                            ("response.", "record.", "validated_response.")
+                        ):
+                            field_sample_date_origin = "source_as_of"
+                        elif field_sample_date_origin == "source_as_of":
+                            field_sample_date_origin = "capture_unit_date_unconfirmed"
                     key = (code, day_key)
                     sample_meta = {
-                        "phase": sample_phase,
+                        "phase": field_phase,
                         "source": snapshot.source,
                         "capture_folder": snapshot.folder,
-                        "capture_date": snapshot.capture_date.strftime("%Y%m%d"),
+                        "capture_date": field_capture_date.strftime("%Y%m%d"),
                         "as_of_date": sample_day.strftime("%Y%m%d"),
                         "as_of_date_origin": field_sample_date_origin,
                         **(
@@ -969,13 +1160,24 @@ def load_snapshots(
                             else {}
                         ),
                         "captured_at": (
-                            snapshot.captured_at.isoformat(timespec="seconds")
-                            if snapshot.captured_at
+                            field_captured_at.isoformat(timespec="seconds")
+                            if field_captured_at
                             else None
                         ),
-                        "status": snapshot.status,
+                        "status": field_status,
                         "domain": snapshot.domain,
+                        **capture_unit_provenance,
                     }
+                    field_rank = (
+                        {"closed": 2, "calendar": 2, "unknown": 1, "intraday": 0}.get(
+                            field_phase, 0
+                        ),
+                        date_origin_rank(field_sample_date_origin),
+                        {"ok": 3, "partial": 2, "unknown": 1}.get(field_status, 0),
+                        snapshot.record_count,
+                        sample_meta["captured_at"] or "",
+                        snapshot.folder,
+                    )
                     if (
                         source_relation_store is not None
                         and snapshot.source == "market_sources"
@@ -987,7 +1189,7 @@ def load_snapshots(
                             route_fid = f"{source_relation_alias}.{fid[len(source_prefix):]}"
                             route_rank_key = (route_fid, key)
                             previous_route_rank = source_relation_sample_ranks.get(route_rank_key)
-                            if previous_route_rank is None or snapshot.rank >= previous_route_rank:
+                            if previous_route_rank is None or field_rank >= previous_route_rank:
                                 route_sample_meta = {
                                     **sample_meta,
                                     "source": source_relation_alias,
@@ -999,7 +1201,7 @@ def load_snapshots(
                                 ] = route_sample_meta
                                 source_relation_store[route_fid]["scheme"] = scheme
                                 source_relation_store[route_fid]["src"] = source_relation_alias
-                                source_relation_sample_ranks[route_rank_key] = snapshot.rank
+                                source_relation_sample_ranks[route_rank_key] = field_rank
                         else:
                             diagnostics.append(
                                 f"{snapshot.folder}/{snapshot.source}/kph_limit_ladder: "
@@ -1007,7 +1209,7 @@ def load_snapshots(
                             )
                     rank_key = (fid, key)
                     previous_rank = sample_ranks.get(rank_key)
-                    if previous_rank is not None and snapshot.rank < previous_rank:
+                    if previous_rank is not None and field_rank < previous_rank:
                         duplicate_count += 1
                         if len(duplicate_examples) < 10:
                             duplicate_examples.append(f"{fid}/{code}/{day_key}")
@@ -1020,7 +1222,7 @@ def load_snapshots(
                     store[fid].setdefault("sample_meta", {})[key] = sample_meta
                     store[fid]["scheme"] = scheme
                     store[fid]["src"] = snapshot.source
-                    sample_ranks[rank_key] = snapshot.rank
+                    sample_ranks[rank_key] = field_rank
                     total += 1
     if duplicate_count:
         diagnostics.append(

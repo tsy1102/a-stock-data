@@ -644,6 +644,83 @@ def test_scoped_invalidation_keeps_unrelated_l1_and_treats_glob_as_literal(tmp_p
     assert sc._l1_get(other) == {"label": "keep sibling"}
 
 
+def test_l2_cache_hit_does_not_hold_a_sqlite_write_transaction(tmp_path, monkeypatch):
+    import core.stock_cache as sc
+
+    database = tmp_path / "short_read_lock.db"
+    monkeypatch.setattr(sc, "_CACHE_DB", str(database))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    category, function = "short_read_lock", "lookup"
+    sc.set_cache(category, function, {"value": 1}, 3600)
+    sc._l1_clear()
+
+    assert sc.get_cache(category, function) == {"value": 1}
+    assert sc._get_db().in_transaction is False
+    competing = sqlite3.connect(database, timeout=0.07)
+    try:
+        competing.execute("BEGIN IMMEDIATE")
+        competing.rollback()
+    finally:
+        competing.close()
+
+
+def test_tencent_batch_cache_serialization_failure_writes_nothing(tmp_path, monkeypatch):
+    import core.stock_cache as sc
+
+    database = tmp_path / "atomic_tencent_batch.db"
+    monkeypatch.setattr(sc, "_CACHE_DB", str(database))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    assert sc.persist_tencent_batch_l2({"600000": {"price": 10.0}}) == 1
+
+    written = sc.persist_tencent_batch_l2(
+        {
+            "600000": {"price": 11.0},
+            "600001": {"price": 12.0, "unserializable": object()},
+        }
+    )
+
+    assert written == 0
+    db = sqlite3.connect(database)
+    try:
+        rows = db.execute(
+            "SELECT value FROM cache_entries WHERE key LIKE '%tencent_batch_v2%' " "ORDER BY key"
+        ).fetchall()
+    finally:
+        db.close()
+    assert len(rows) == 1
+    assert json.loads(rows[0][0])["price"] == 10.0
+
+
+def test_quote_batch_cache_serialization_failure_writes_nothing(tmp_path, monkeypatch):
+    import core.stock_cache as sc
+
+    database = tmp_path / "atomic_quote_batch.db"
+    monkeypatch.setattr(sc, "_CACHE_DB", str(database))
+    monkeypatch.setattr(sc, "_db", None)
+    monkeypatch.setattr(sc, "_DISABLE_CACHE", False)
+    assert sc.persist_quote_batch_l2({"600000": {"price": 10.0}}) == 1
+
+    written = sc.persist_quote_batch_l2(
+        {
+            "600000": {"price": 11.0},
+            "600001": {"price": 12.0, "unserializable": object()},
+        }
+    )
+
+    assert written == 0
+    db = sqlite3.connect(database)
+    try:
+        rows = db.execute(
+            "SELECT value FROM cache_entries WHERE key LIKE '%quote_batch_v2%' " "ORDER BY key"
+        ).fetchall()
+    finally:
+        db.close()
+    assert len(rows) == 1
+    assert json.loads(rows[0][0])["price"] == 10.0
+
+
 def test_clear_expired_retains_fresh_l1(tmp_path, monkeypatch):
     import core.stock_cache as sc
 

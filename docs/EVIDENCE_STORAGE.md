@@ -28,6 +28,12 @@ $base = 'docs/field_verification'
 
 将三行逐一与上表比对。若以后必须改变存储方式，先在隔离目录离线还原到原相对路径，逐字节比对三个哈希，并验证所有引用及续采读取行为。未验证前不移动证据，不改历史快照。删掉工作树中的大文件也不会缩小历史 Git 对象。
 
+### 17.10 本机恢复材料
+
+- `.tmp/capture_artifact_backup/20261206-reference_repository_capture.jsonl.partial` 是未完成的参考采集，尚无对应的完整压缩包。保留供恢复，不作为完整采集或正式碰撞证据。
+- `scratch/_tdxstat_full.json` 和 `scratch/_kline_raw_em.json` 未发现生产代码引用；它们是本机研究原始材料，未证明可完整重采，暂不删除。
+- 旧工作树移除前已逐文件比较；不同的本机忽略文件及哈希保存在 `.tmp/audit1710_preserved_worktree/`。该目录仅供本机恢复，不是当前采集输入。删除前需复核清单及引用。
+
 ### 同批引入的小文件
 
 下列三项均由 `e868de51` 引入，但处理方式不同：

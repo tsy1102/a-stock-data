@@ -161,3 +161,31 @@ def test_publication_rolls_back_raw_and_leaves_old_meta_on_replace_failure(
     assert meta.read_text(encoding="utf-8") == '{"old": true}'
     assert not (folder / "raw_sina.json").exists()
     assert not (folder / store.CAPTURE_PUBLICATION_MARKER).exists()
+
+
+def test_capture_recovery_validates_then_restores(tmp_path):
+    import json
+
+    from scripts import capture_archive
+
+    workspace = tmp_path / ".capture-recovery-test"
+    workspace.mkdir()
+    (workspace / "raw_x.json.previous").write_text("old", encoding="utf-8")
+    (tmp_path / "raw_x.json").write_text("new", encoding="utf-8")
+    (tmp_path / "meta.json").write_text("new", encoding="utf-8")
+    marker = tmp_path / ".capture-publication.json"
+    marker.write_text(
+        json.dumps(
+            {
+                "workspace": workspace.name,
+                "files": ["raw_x.json", "meta.json"],
+                "existing": ["raw_x.json"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert capture_archive.recover_capture_publication(tmp_path) == ["raw_x.json", "meta.json"]
+    capture_archive.recover_capture_publication(tmp_path, apply=True)
+    assert (tmp_path / "raw_x.json").read_text(encoding="utf-8") == "old"
+    assert not (tmp_path / "meta.json").exists()
+    assert not marker.exists()

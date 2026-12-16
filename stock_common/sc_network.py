@@ -1643,6 +1643,14 @@ def _do_request(
 
     for attempt in range(max_retries):
         try:
+            from scripts.capture_phase import current_capture_request_defer_reason
+
+            defer_reason = current_capture_request_defer_reason()
+            if defer_reason:
+                _record_request_failure(
+                    error_out, kind="capture_window_deferred", domain=domain, attempt=attempt
+                )
+                return None
             # 东财全局时隙与 endpoint 风险组时隙在同一文件锁内原子预留，
             # 所有 Eastmoney 域名共享总速率门槛，push2 / push2ex / push2delay 再各自限速。
             if is_em:
@@ -1687,7 +1695,17 @@ def _do_request(
 
             # V17.2.x: DNS 解析阶段硬超时护栏——在 connect/read 之前先把"解析挂起"转换为
             # ConnectionError，使其落入下方 except（重试→return None）的既有 fallback 路径。
+            if current_capture_request_defer_reason():
+                _record_request_failure(
+                    error_out, kind="capture_window_deferred", domain=domain, attempt=attempt
+                )
+                return None
             _resolve_host_with_timeout(domain)
+            if current_capture_request_defer_reason():
+                _record_request_failure(
+                    error_out, kind="capture_window_deferred", domain=domain, attempt=attempt
+                )
+                return None
 
             if method == "POST":
                 r = _HTTP_SESSION.post(

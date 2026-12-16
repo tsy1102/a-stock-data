@@ -38,7 +38,7 @@ def test_effective_concurrency_keeps_google_drive_uploads_serialized():
 def test_task_batches_keep_market_scans_and_first_cache_warmup_serial():
     tasks = [
         ("get_val_research_report.py", [], "out", True, "全市场选股"),
-        ("get_mak_research_report.py", [], "out", True, "异动扫描"),
+        ("get_mak_research_report.py", [], "out", True, "全市场收盘观察"),
         ("get_sht_research_report.py", ["600000"], "out", True, "短线"),
         ("get_med_research_report.py", ["600000"], "out", True, "中线"),
         ("get_lng_research_report.py", ["600000"], "out", True, "长线"),
@@ -56,7 +56,7 @@ def test_task_batches_keep_market_scans_and_first_cache_warmup_serial():
 
 def test_task_batches_warm_a_single_stock_cache_before_parallel_reports():
     tasks = [
-        ("get_mak_research_report.py", [], "out", True, "异动扫描"),
+        ("get_mak_research_report.py", [], "out", True, "全市场收盘观察"),
         ("get_sht_research_report.py", ["600000"], "out", True, "短线"),
         ("get_med_research_report.py", ["600000"], "out", True, "中线"),
         ("get_lng_research_report.py", ["600000"], "out", True, "长线"),

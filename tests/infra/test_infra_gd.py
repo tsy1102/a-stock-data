@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+import time
 from unittest import mock
 
 from core.gd_uploader import (
@@ -112,3 +114,53 @@ def test_upload_or_update_to_drive_happy_path(tmp_path):
         ok = upload_or_update_to_drive(service, str(local), "parent-id", "rpt.txt")
         assert ok is True
         assert service.files()._list_called > 0
+
+
+def test_oauth_timeout_does_not_wait_for_executor_shutdown():
+    from core.gd_uploader import _run_daemon_call_with_timeout
+
+    started = threading.Event()
+    release = threading.Event()
+
+    def blocked_call():
+        started.set()
+        release.wait(2)
+        return "finished"
+
+    start = time.monotonic()
+    completed, result = _run_daemon_call_with_timeout(blocked_call, 0.02)
+    elapsed = time.monotonic() - start
+    try:
+        assert started.wait(1)
+        assert completed is False
+        assert result is None
+        assert elapsed < 0.5
+    finally:
+        release.set()
+
+
+def test_drive_about_failure_is_not_reported_as_success(monkeypatch, capsys):
+    from core import gd_uploader
+
+    class About:
+        def get(self, **_kwargs):
+            return self
+
+        def execute(self):
+            raise TimeoutError("network timeout")
+
+    class Service:
+        def about(self):
+            return About()
+
+    monkeypatch.setattr(gd_uploader, "_get_or_create_credentials", lambda _base: object())
+    monkeypatch.setattr("googleapiclient.discovery.build", lambda *_a, **_k: Service())
+    monkeypatch.setattr(gd_uploader.time, "sleep", lambda _seconds: None)
+    monkeypatch.setenv("HTTP_PROXY", "http://existing-proxy.invalid")
+
+    drive, _ = gd_uploader.init_google_drive("unused")
+
+    output = capsys.readouterr().out
+    assert drive is None
+    assert "云盘连接失败" in output
+    assert "认证及 API 连通性检查成功" not in output

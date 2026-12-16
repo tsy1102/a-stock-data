@@ -92,7 +92,7 @@ def list_child_folders(drive, parent_id):
     return folders
 
 
-def main():
+def main() -> int:
     ap = argparse.ArgumentParser(description="补传 reports/ 未上传文件到 GD")
     ap.add_argument("--dry-run", action="store_true", help="只扫描并输出计划, 不实际上传")
     ap.add_argument("--dir", default=os.path.join(_ROOT, "reports"), help="报告目录")
@@ -110,7 +110,7 @@ def main():
         ap.error(f"无法读取报告目录 {reports_dir}: {exc}")
     if not files:
         print(f"reports 目录无文件: {reports_dir}")
-        return
+        return 0
 
     # 预览只展示本地文件与分类；不访问 ZHB 或 Drive 来解析远端目录。
     name_map = (
@@ -142,7 +142,7 @@ def main():
         print(f"  「{folder}」: {len(fns)} 个")
 
     if not targets:
-        return
+        return 0
 
     if args.dry_run:
         print("\n[dry-run] 本地候选（按股票代码或类别分组，未连接 ZHB 或网盘）:")
@@ -152,18 +152,20 @@ def main():
                 print(f"    📄 本地候选: {fn}")
         total = sum(len(fns) for fns in targets.values())
         print(f"\n[dry-run] 共 {total} 个本地候选；未检查网盘是否已有，未上传")
-        return
+        return 0
 
-    from core.gd_uploader import (
-        init_gd,
-        retry_get_folder_interactive,
-        upload_report_to_drive,
-    )
+    from core.gd_uploader import init_gd
 
     drive, proxy_set, root_id, skip_upload = init_gd(_ROOT)
     if not drive or not root_id or skip_upload:
         print("❌ GD 初始化失败或跳过上传")
-        return
+        if proxy_set:
+            from core.gd_uploader import cleanup_gd_proxy
+
+            cleanup_gd_proxy(proxy_set)
+        return 1
+
+    from core.gd_uploader import upload_report_to_drive
 
     # 根下已有子文件夹(避免名称漂移重复建文件夹)
     existing_folders = list_child_folders(drive, root_id)
@@ -182,6 +184,8 @@ def main():
                 folder_id = match[0]
                 folder = [fname for fname, fid in existing_folders.items() if fid == folder_id][0]
         if folder_id is None:
+            from core.gd_uploader import retry_get_folder_interactive
+
             folder_id = retry_get_folder_interactive(drive, folder, root_id, max_auto_retry=3)
             if folder_id:
                 existing_folders[folder] = folder_id
@@ -219,7 +223,8 @@ def main():
             cleanup_gd_proxy(proxy_set)
         except Exception:
             pass
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

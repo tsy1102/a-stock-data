@@ -8,6 +8,7 @@ record; source adapters and their network state remain owned by ``stock_common``
 from dataclasses import dataclass
 from datetime import datetime, time as dt_time
 from typing import Any, Callable, Dict, List, Optional
+from scripts.capture_phase import eligible_capture_items
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,7 @@ def collect_axdata(
 
     out: Dict[str, Any] = {"stocks": {}}
     deps.attach_identity_validation_suppression(out, identity_policy)
-    for index, p in enumerate(pool):
+    for index, p in eligible_capture_items(enumerate(pool)):
         c = p["code"]
         try:
             result = get_shortline_indicators_result(c)
@@ -260,11 +261,15 @@ def collect_kph_history(
     response_dates = set()
     for row in records:
         raw_date = row.get("trade_date")
+        row_day = None
         if raw_date is not None:
             try:
-                response_dates.add(deps.parse_capture_date(str(raw_date)).isoformat())
+                row_day = deps.parse_capture_date(str(raw_date)).isoformat()
+                response_dates.add(row_day)
             except ValueError:
                 warnings.append(f"unparseable KPH row trade_date: {raw_date!r}")
+        if row_day != trade_date.isoformat():
+            continue
         symbol = deps.six_digit_symbol(row)
         if symbol is None:
             warnings.append("excluded KPH row without a six-digit stock code")
@@ -291,7 +296,7 @@ def collect_kph_history(
             continue
         stocks[symbol] = captured_fields
 
-    if response_dates and response_dates != {trade_date.isoformat()}:
+    if response_dates != {trade_date.isoformat()}:
         return {
             "trade_date": trade_date.isoformat(),
             "stocks": {},
@@ -407,7 +412,7 @@ def collect_fuyao(
     codes = [p["code"] for p in pool]
     if not is_fuyao_enabled():
         out["error"] = "no_key_disabled"
-        for unit_id in sorted(requested_units):
+        for unit_id in eligible_capture_items(sorted(requested_units)):
             unit_name = unit_id.split(".", 1)[1]
             unit_evidence[unit_id] = build_capture_unit_evidence(
                 unit_id,
@@ -448,7 +453,7 @@ def collect_fuyao(
     if "fuyao.snapshot" in requested_units:
         unit_parameters["fuyao.snapshot"] = {"code_count": code_count}
         if "fuyao.snapshot" in unit_times and isinstance(snap, dict):
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 if "__error__" in snap:
                     out["stocks"].setdefault(code, {})["snapshot"] = {
                         "__error__": snap["__error__"]
@@ -467,7 +472,7 @@ def collect_fuyao(
     if "fuyao.valuation" in requested_units:
         unit_parameters["fuyao.valuation"] = {"code_count": code_count}
         if "fuyao.valuation" in unit_times and isinstance(val, dict):
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 if "__error__" in val:
                     out["stocks"].setdefault(code, {})["valuation"] = {
                         "__error__": val["__error__"]
@@ -498,13 +503,13 @@ def collect_fuyao(
             and "__error__" not in auction
         ):
             out["auction_snapshot_meta"] = auction.get("meta")
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 out["stocks"].setdefault(code, {})["auction_final"] = auction.get("items", {}).get(
                     code
                 )
         elif "fuyao.auction_final" in unit_times and isinstance(auction, dict):
             out["auction_snapshot_meta"] = {"__error__": auction["__error__"]}
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 out["stocks"].setdefault(code, {})["auction_final"] = {
                     "__error__": auction["__error__"]
                 }
@@ -518,13 +523,13 @@ def collect_fuyao(
     )
     statement_capture_stopped = False
     statement_stop_reason = None
-    for unit_name, kind, *outputs in statement_units:
+    for unit_name, kind, *outputs in eligible_capture_items(statement_units):
 
         def capture_statement_values(
             _unit_name=unit_name, _kind=kind, _outputs=tuple(outputs)
         ) -> dict:
             result: Dict[str, Dict[str, Any]] = {}
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 result[code] = {}
                 for field, period, limit in _outputs:
                     result[code][field] = (
@@ -563,7 +568,7 @@ def collect_fuyao(
                 "periods": [f"{period}:{limit}" for _, period, limit in outputs],
             }
         if unit_id in unit_times and isinstance(statement_values, dict):
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 values = statement_values.get(code)
                 if not isinstance(values, dict) and statement_values.get("__error__"):
                     values = {
@@ -578,7 +583,7 @@ def collect_fuyao(
 
     def capture_fin_indicators() -> dict:
         result = {}
-        for code in codes:
+        for code in eligible_capture_items(codes):
             indicator = None
             used_report = None
             for report in report_periods:
@@ -595,7 +600,7 @@ def collect_fuyao(
         )
         h1 = {}
         if sentinel:
-            for code in codes:
+            for code in eligible_capture_items(codes):
                 indicator = (
                     call_api("fin_indicators", get_fuyao_fin_indicators, code, year + "-2") or {}
                 )
@@ -621,7 +626,7 @@ def collect_fuyao(
         }
         if "fuyao.fin_indicators" in unit_times and isinstance(indicators, dict):
             if "__error__" in indicators:
-                for code in codes:
+                for code in eligible_capture_items(codes):
                     out["stocks"].setdefault(code, {}).update(
                         {
                             "fin_indicators": {"__error__": indicators["__error__"]},
@@ -631,7 +636,7 @@ def collect_fuyao(
                 out["market"]["h1_indicators_ready"] = False
                 out["market"]["h1_indicators"] = {"__error__": indicators["__error__"]}
             else:
-                for code in codes:
+                for code in eligible_capture_items(codes):
                     out["stocks"].setdefault(code, {}).update(
                         indicators.get("stocks", {}).get(code, {})
                     )

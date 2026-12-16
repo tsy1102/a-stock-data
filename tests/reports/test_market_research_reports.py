@@ -15,7 +15,7 @@ from core import market_research_data as data, stock_cache, tdx_client, zhb_clie
 from core import strategy_research_data as strategy
 from core.research_report_data import SHANGHAI, Statement
 from scripts.upload_reports_to_gd import _TYPE_RE
-from stock_common.sc_research_report import MarketResearchRunner
+from stock_common.sc_research_report import MarketResearchRunner, ResearchDocument
 
 TARGET = date(2026, 11, 30)
 NOW = datetime(2026, 11, 30, 18, tzinfo=SHANGHAI)
@@ -58,6 +58,61 @@ def test_zhb_keeps_tables_separate_and_reports_zero_as_observed(monkeypatch):
     assert snapshot.rows[0].amount == 0
     assert snapshot.rows[0].industry == ""
     assert snapshot.traded == ()
+
+
+@pytest.mark.parametrize(
+    ("code", "expected"),
+    [
+        ("880301", "880301"),
+        ("880492", "880492"),
+        ("881001", "881001"),
+        ("880823", ""),
+        ("８８１００１", ""),
+    ],
+)
+def test_industry_accepts_all_registered_industry_ranges(code, expected):
+    assert data._industry({"industry_code": code}) == expected
+
+
+@pytest.mark.parametrize("valid", [True, False])
+def test_strategy_roe_uses_disclosed_period_and_verified_indicator(monkeypatch, valid):
+    period = date(2026, 9, 30)
+    monkeypatch.setattr(strategy, "is_fuyao_enabled", lambda: True)
+    monkeypatch.setattr(
+        strategy,
+        "financial_series",
+        lambda *a, **k: {period: Statement(period, date(2026, 10, 29), "来源", {"profit": 1})},
+    )
+
+    def indicators(code, report, *, verify_identity):
+        assert (code, report, verify_identity) == ("600000", "2026-3", True)
+        return {"profitability": {"index_deduct_weighted_avg_roe": "-1.72"}} if valid else None
+
+    monkeypatch.setattr(strategy, "get_fuyao_fin_indicators", indicators)
+    result = strategy.lookup_roes(["600000", "600000"], TARGET)
+    assert result == ({"600000": strategy.RoeEvidence(period, -1.72)} if valid else {})
+
+
+def test_fuyao_indicator_rejects_mismatched_identity_when_requested(monkeypatch):
+    from stock_common import sc_fuyao
+
+    payload = {
+        "code": 0,
+        "data": {
+            "thscode": "600001.SH",
+            "report": "2026-3",
+            "abilities": [
+                {
+                    "ability": "profitability",
+                    "indicators": [{"index_id": "index_deduct_weighted_avg_roe", "value": "2.1"}],
+                }
+            ],
+        },
+    }
+    monkeypatch.setattr(sc_fuyao, "_fuyao_raw", lambda *a, **k: payload)
+    assert sc_fuyao.get_fuyao_fin_indicators("600000", "2026-3", verify_identity=True) is None
+    assert sc_fuyao.get_fuyao_fin_indicators("600001", "2026-2", verify_identity=True) is None
+    assert sc_fuyao.get_fuyao_fin_indicators("600001", "2026-3", verify_identity=True)
 
 
 def test_tencent_fallback_replaces_cohort_without_inheriting_older_industry(monkeypatch):
@@ -194,9 +249,19 @@ def test_strategy_excludes_name_risk_and_reports_optional_field_coverage():
     report = val.render_strategy_report(snapshot).markdown("", NOW)
     assert "600100" not in report and "600101" not in report
     assert "| 相对估值 | 12 | 6 | 4 | 1 | 1 |" in report
-    assert "| 相对趋势 | 0 | 0 | 0 | 0 | 0 |" in report
+    assert "| 相对趋势 | 未评价 | 0 | 0 | 0 | 0 |" in report
     assert "600102" not in report.split("## 风险待核")[0]
     assert "| 相对估值 | 600102 |" in report.split("## 风险待核")[1]
+
+
+def test_strategy_marks_zero_evaluable_sample_as_not_evaluated():
+    snapshot = data.MarketSnapshot(TARGET, TARGET, {}, data.ZHB, ())
+
+    report = val.render_strategy_report(snapshot).markdown("", NOW)
+
+    assert "| 异常放量 | 未评价 | 0 |" in report
+    assert "本轮未评价：没有足够的可评价样本或可比基准。" in report
+    assert "本轮无可展示的命中项。" not in report
 
 
 def test_strategy_history_uses_only_prior_complete_trade_dates(monkeypatch):
@@ -367,7 +432,7 @@ def test_strategy_report_bounds_optional_reviews_and_shows_evidence(monkeypatch)
 
     def roes(codes, target):
         calls["roe"] = codes, target
-        return {codes[0]: 2}
+        return {codes[0]: strategy.RoeEvidence(date(2026, 9, 30), 2)}
 
     def earnings(code, target):
         calls.setdefault("earnings", []).append((code, target))
@@ -384,7 +449,7 @@ def test_strategy_report_bounds_optional_reviews_and_shows_evidence(monkeypatch)
     assert calls["roe"] == ([row.code for row in rows[:12]], TARGET)
     assert calls["earnings"] == [(row.code, TARGET) for row in rows[:4]]
     assert calls["limit"] == ({row.code: 2 for row in rows[-4:]}, TARGET)
-    assert "| 2.00% | 正 ROE |" in report and "ROE 待核" in report
+    assert "| 2.00%（2026-09-30） | 正 ROE |" in report and "ROE 待核" in report
     assert "营收与归母利润同比增加，经营现金流为正" in report
     assert "| 5.00% | 3 | 否 | 两源计数有差异 |" in report
 
@@ -414,6 +479,25 @@ def test_market_runner_writes_upload_compatible_report(
     assert match and match.group(1) == kind
     assert path.read_text(encoding="utf-8").startswith(f"# {heading}\n")
     assert upload_roots == [Path(main.__file__).resolve().parent]
+
+
+def test_market_report_keeps_local_file_and_returns_failure_on_drive_upload_error(
+    monkeypatch, tmp_path
+):
+    from stock_common import sc_report_runner
+
+    monkeypatch.setattr("sys.argv", ["get_val_research_report.py", "-o", str(tmp_path)])
+    monkeypatch.setattr(sc_report_runner, "init_gd", lambda _base: (object(), False, "root", False))
+    monkeypatch.setattr(sc_report_runner, "upload_type_reports", lambda *_args: 0)
+    monkeypatch.setattr(sc_report_runner, "cleanup_gd_proxy", lambda _was_set: None)
+    runner = MarketResearchRunner("val", "测试报告", lambda _now: ResearchDocument("测试", [], []))
+
+    with pytest.raises(SystemExit) as result:
+        runner.run()
+
+    assert result.value.code == 2
+    assert list(tmp_path.glob("*.md"))
+    assert runner.upload_status["status"] == "failed"
 
 
 def test_main_research_selects_market_and_stock_routes(monkeypatch, tmp_path):

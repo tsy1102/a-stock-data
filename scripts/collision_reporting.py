@@ -1069,7 +1069,7 @@ def build_report_md(
         "采集时段未知的快照不计入 L1。JSON `daily_sample_counts` 与 `daily_informative_sample_counts`"
         "分别保留每日有效配对数和 L1 信息配对数。"
         "（详见 `COLLISION_RULES.md`）。本引擎只发现、不写字典；"
-        "新定案经 field_dict.md 订正后由 sanctioned 管线 ingest。\n"
+        "新定案须按裁决工作流写入 field_registry.json，再重生成视图并验证 parity；不得编辑生成的 field_dict.md。\n"
     )
     L.append("---\n")
     L.append(f"## 一、L1 / L1-U 新候选 — 异号同义（跨编号，高价值）({len(cross)})\n")

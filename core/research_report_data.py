@@ -81,6 +81,21 @@ def report_stock_names(codes: list[str], cutoff: date) -> dict[str, str]:
     return names
 
 
+def closing_limit_state(row: dict[str, Any]) -> int | None:
+    """Compare a dated closing quote with its own valid price limits."""
+    price, upper, lower = (number(row.get(key)) for key in ("price", "limit_up", "limit_down"))
+    if (
+        price is None
+        or upper is None
+        or lower is None
+        or lower <= 0
+        or not lower <= price <= upper
+        or lower == upper
+    ):
+        return None
+    return 1 if price == upper else -1 if price == lower else 0
+
+
 @dataclass(frozen=True)
 class Bar:
     day: date
@@ -168,15 +183,8 @@ def closed_anomalies(codes: list[str], cutoff: date, now: datetime) -> dict[str,
         batch = codes[start : start + 50]
         payload = get_fuyao_anomaly_snapshot(batch)
         observed = timestamp_ms((payload or {}).get("timestamp"))
-        if (
-            payload is None
-            or observed is None
-            or observed.date() != cutoff
-            or observed.time() < time(15)
-        ):
-            result.update(
-                dict.fromkeys(batch, AnomalyEvidence(None, gap="未取得日期合格的盘后响应"))
-            )
+        if payload is None or observed is None or observed.date() != cutoff:
+            result.update(dict.fromkeys(batch, AnomalyEvidence(None, gap="未取得目标日的异动响应")))
             continue
         if observed > datetime.now(SHANGHAI):
             result.update(dict.fromkeys(batch, AnomalyEvidence(None, gap="来源时间晚于接收时间")))
@@ -362,7 +370,8 @@ def financial_series(
 ) -> dict[date, Statement]:
     if is_fuyao_enabled():
         rows = _fuyao_statements(kind, code, today, annual, limit)
-        if rows:
+        expected_metrics = set(FUYAO_FIELDS[kind])
+        if rows and all(expected_metrics <= set(row.values) for row in rows.values()):
             return rows
     return _sina_statements(kind, code, today, annual, limit)
 
@@ -374,8 +383,26 @@ class Announcement:
     pdf: str
 
 
-def announcements(code: str, today: date, *, days: int, keywords: list[str]) -> list[Announcement]:
-    rows = get_strategic_announcements(code, page_size=30, days=days, keywords=keywords)
+class AnnouncementCollection(list[Announcement]):
+    """List-compatible announcement results with explicit retrieval coverage."""
+
+    def __init__(self, rows: list[Announcement], coverage: dict[str, Any]):
+        super().__init__(rows)
+        self.coverage = coverage
+
+
+def announcements(
+    code: str, today: date, *, days: int, keywords: list[str]
+) -> AnnouncementCollection:
+    result = get_strategic_announcements(
+        code, page_size=30, days=days, keywords=keywords, with_coverage=True
+    )
+    if isinstance(result, dict):
+        rows = result.get("rows", [])
+        coverage = result.get("coverage", {})
+    else:
+        rows = result
+        coverage = {}
     by_key: dict[tuple[date, str], Announcement] = {}
     for row in rows:
         day = parse_day(row.get("date"))
@@ -386,7 +413,8 @@ def announcements(code: str, today: date, *, days: int, keywords: list[str]) -> 
         key = day, title
         if pdf or key not in by_key:
             by_key[key] = Announcement(day, title, pdf)
-    return sorted(by_key.values(), key=lambda item: (item.day, item.title), reverse=True)
+    ordered = sorted(by_key.values(), key=lambda item: (item.day, item.title), reverse=True)
+    return AnnouncementCollection(ordered, coverage if isinstance(coverage, dict) else {})
 
 
 def cash_dividends(code: str, today: date) -> list[tuple[date, float]] | None:

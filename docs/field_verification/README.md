@@ -26,6 +26,9 @@
 
 - 日期目录保存对应批次的 raw、meta 和碰撞产物。目录日期是目标数据日，不自动等于运行日期或每个来源的实际数据日。
 - 完整默认采集另保存 `reference_repository_capture.jsonl.gz` 与 `reference_repository_capture_summary.json`，记录 AxData/efinance 逐接口参考样本；它们不是正式来源 raw，也不自动进入碰撞定案。
+- 参考采集摘要以压缩包 SHA-256、接口交叉表摘要、目标数据日、阶段和股票池摘要共同校验完整状态；只选 AxData 接口时不会隐式请求 efinance。摘要旧版本或压缩包校验失败会进入续采，不作为已完成证据。
+- `field_evidence_coverage` 的 `pending_source_fields` 是队列总量；`target_queue_counts` 分别列出未知释义、语义元数据缺口、规范名和复合文本复核。`metadata_quality_identity_check` 按完整来源路径比较质量审计集合。
+- `collision_state.json` 的 `historical_findings` 保留边界前的发现，不作为当前确认；当前登记关系以主字典为准。
 - research/ 保存按日期或轮次组织的分析报告和审计表；adjudications/ 保存正式裁决及其证据引用。
 - derived_evidence/ 保存可复算的公式关系 CSV。样本必须与裁决一起保留。
 - 当前样本保留边界由仓库根目录 AGENTS.md 和 scripts/capture_retention.py 决定；不得将边界前样本当作当前碰撞输入。

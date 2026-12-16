@@ -1448,10 +1448,6 @@ def tdx_get_security_bars(
     指定 closed_through 时使用独立的收盘缓存，避免当日盘中缓存冒充收盘数据。
     """
     global _TDX_CLIENT, _TDX_AVAILABLE, _TDX_SKIP_BARS  # V17.0.10c: 截断重试置空换台; V17.2.x: 超时降级标志
-    # V17.2.x(2026-09-11): TDX 已降级（bars 超时）→ 直接返回空，由调用方处理缺失数据，
-    # 不再触碰 _TDX_CALL_LOCK / 重建适配器（避免 5s 超时 + 32s 重建 的 per-stock 级联击穿 720s 硬墙）。
-    if _TDX_SKIP_BARS:
-        return [], []
     cache_period, cutoff = "D", None
     if closed_through is not None:
         now = datetime.now(timezone(timedelta(hours=8)))
@@ -1475,6 +1471,9 @@ def tdx_get_security_bars(
             return disk_cached
     except Exception:
         pass
+    # 熔断只停止网络访问；已经校验过的内存或磁盘 K 线仍可读取。
+    if _TDX_SKIP_BARS:
+        return [], []
     with _TDX_CALL_LOCK:
         cached = _TDX_KLINE_CACHE.get(cache_key)
         if cached is not None:
@@ -1488,6 +1487,8 @@ def tdx_get_security_bars(
                 return disk_cached
         except Exception:
             pass
+        if _TDX_SKIP_BARS:
+            return [], []
         for _retry in range(2):
             # V16.2.12: 标的级失败记忆 —— 该代码 5 分钟内已被确认无 K 线（如北交所老段 8/4 开头
             # 在白名单 5 台服务器全部无数据），直接返回空，避免每只重复 6-12s 换台探测
@@ -2124,9 +2125,6 @@ def tdx_get_weekly_bars(code: str, count: int = 100):
     V14.3 P3: 接入跨进程磁盘缓存。
     """
     global _TDX_SKIP_BARS  # V17.2.x(2026-09-11): 超时降级标志（与日线对称）
-    # V17.2.x(2026-09-11): 与日线对称——TDX 降级后直接返回空，由调用方处理缺失数据。
-    if _TDX_SKIP_BARS:
-        return [], []
     cache_key = f"W:{code}:{count}"
     cached = _TDX_WKLINE_CACHE.get(cache_key)
     if cached is not None:
@@ -2141,10 +2139,14 @@ def tdx_get_weekly_bars(code: str, count: int = 100):
             return disk_cached
     except Exception:
         pass
+    if _TDX_SKIP_BARS:
+        return [], []
     with _TDX_CALL_LOCK:
         cached = _TDX_WKLINE_CACHE.get(cache_key)
         if cached is not None:
             return cached
+        if _TDX_SKIP_BARS:
+            return [], []
         client = _get_tdx_client()
         if client is None:
             result: Tuple[List[Any], List[Any]] = ([], [])

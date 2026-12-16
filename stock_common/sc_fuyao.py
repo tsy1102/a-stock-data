@@ -480,7 +480,9 @@ def get_fuyao_anomaly_snapshot(codes: list[str]) -> dict[str, Any] | None:
 
 
 @cached("fuyao_indicators", trading_day=True)
-def get_fuyao_fin_indicators(thscode: str, report: str) -> Optional[Dict[str, Any]]:
+def get_fuyao_fin_indicators(
+    thscode: str, report: str, *, verify_identity: bool = False
+) -> Optional[Dict[str, Any]]:
     """五类财务指标（report=YYYY-N 季报制，盘后可查；trading_day 缓存——报告期数据稳定）。
 
     ⭐ index_weighted_avg_roe(ROE)/index_deduct_weighted_avg_roe(扣非ROE)/total_assets_net_ratio(ROA)
@@ -491,6 +493,12 @@ def get_fuyao_fin_indicators(thscode: str, report: str) -> Optional[Dict[str, An
     if not d or d.get("code") != 0:
         return None
     data = d.get("data") or {}
+    if verify_identity and (
+        not isinstance(data, dict)
+        or data.get("thscode") != fuyao_to_thscode(thscode)
+        or data.get("report") != report
+    ):
+        return None
     out: Dict[str, Dict[str, Any]] = {}
     for ab in data.get("abilities") or []:
         ability = ab.get("ability") or ""

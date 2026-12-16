@@ -199,14 +199,14 @@ def parse_args():
         epilog="""
 示例:
   python main.py --sht 600519 002310 --med 002310 --lng 688088 --val --mak
-      启用: 短线、中线、长线、全市场选股和异动扫描
+      启用: 短线、中线、长线、全市场选股和全市场收盘观察
       注意: 每个脚本内部以 Semaphore(3) 并发 3 只股票 —— 脚本串行避免请求叠加被封
 
   python main.py --all 600519 000858     短线、中线和长线报告共用同一股票列表
   python main.py --sht 111111 --all 555555  短线处理111111+555555，其他类型处理555555（混合模式）
   python main.py --sht 600519            只跑短线
   python main.py --val --no-upload        只跑全市场选股，不上传 GD
-  python main.py --mak                    只跑异动扫描（不需要股票代码）
+  python main.py --mak                    只跑全市场收盘观察（不需要股票代码）
   python main.py --sht 600519 --med 600519 --lng 600519 --no-upload --concurrency 2
       两个单股报告进程并发（VAL/MAK 与首个缓存预热脚本仍串行）
 
@@ -223,7 +223,7 @@ def parse_args():
         help="V16.1 已下线：全维度报告不再生成，请用 --sht/--med/--lng",
     )
     parser.add_argument("--val", action="store_true", help="全市场选股报告（不需要股票代码）")
-    parser.add_argument("--mak", action="store_true", help="异动扫描报告（不需要股票代码）")
+    parser.add_argument("--mak", action="store_true", help="全市场收盘观察报告（不需要股票代码）")
     parser.add_argument(
         "--all",
         nargs="*",

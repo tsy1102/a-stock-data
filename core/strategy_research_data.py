@@ -6,22 +6,39 @@ from dataclasses import dataclass
 from datetime import date
 
 from core.research_report_data import Statement, financial_series, number, timestamp_ms
-from core.tdx_client import tdx_get_tencent_closing_quotes
+from stock_common.sc_fuyao import get_fuyao_fin_indicators, is_fuyao_enabled
 from stock_common.sc_kpl import get_kpl_limit_up_detail
 from stock_common.sc_utils import _debug_log
 
 
-def lookup_roes(codes: list[str], target: date) -> dict[str, float]:
-    try:
-        quotes = tdx_get_tencent_closing_quotes(codes, target)
-    except Exception as exc:
-        _debug_log(f"strategy ROE snapshot: {type(exc).__name__}")
+@dataclass(frozen=True)
+class RoeEvidence:
+    period: date
+    value: float
+
+
+def lookup_roes(codes: list[str], target: date) -> dict[str, RoeEvidence]:
+    """Use the official indicator for a disclosed period, with its period attached."""
+    if not is_fuyao_enabled():
         return {}
-    return {
-        code: value
-        for code, row in quotes.items()
-        if code in codes and (value := number(row.get("roe_deduct_ttm"))) is not None
-    }
+    result: dict[str, RoeEvidence] = {}
+    for code in dict.fromkeys(codes):
+        try:
+            income = financial_series("income", code, target, annual=False, limit=4)
+            if not income:
+                continue
+            period = max(income)
+            quarter = (period.month - 1) // 3 + 1
+            indicators = (
+                get_fuyao_fin_indicators(code, f"{period.year}-{quarter}", verify_identity=True)
+                or {}
+            )
+            value = number(indicators.get("profitability", {}).get("index_deduct_weighted_avg_roe"))
+            if value is not None:
+                result[code] = RoeEvidence(period, value)
+        except Exception as exc:
+            _debug_log(f"strategy ROE {code}: {type(exc).__name__}")
+    return result
 
 
 @dataclass(frozen=True)

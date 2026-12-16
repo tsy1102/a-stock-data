@@ -47,11 +47,50 @@ from __future__ import annotations
 
 import io
 import os
+import queue
+import threading
 import time
 import urllib.request
 from typing import Any, Dict, Optional, Tuple, cast
 
 from stock_common import _debug_log
+
+_OAUTH_TIMEOUT_SECONDS = 90
+_DRIVE_HTTP_TIMEOUT_SECONDS = 30
+
+
+def _build_timed_drive_service(creds: Any) -> Any:
+    """Use a bounded transport for both credential refresh and Drive requests."""
+    import google_auth_httplib2
+    import httplib2
+    from googleapiclient.discovery import build
+
+    transport = google_auth_httplib2.AuthorizedHttp(
+        creds, http=httplib2.Http(timeout=_DRIVE_HTTP_TIMEOUT_SECONDS)
+    )
+    return build("drive", "v3", http=transport, cache_discovery=False)
+
+
+def _run_daemon_call_with_timeout(call: Any, timeout_seconds: float) -> tuple[bool, Any]:
+    """Run an interactive call without an executor context waiting after timeout."""
+    result_queue: queue.Queue[tuple[bool, Any]] = queue.Queue(maxsize=1)
+
+    def worker() -> None:
+        try:
+            result_queue.put((True, call()))
+        except Exception as exc:
+            result_queue.put((False, exc))
+
+    thread = threading.Thread(target=worker, name="gd-oauth", daemon=True)
+    thread.start()
+    try:
+        succeeded, result = result_queue.get(timeout=timeout_seconds)
+    except queue.Empty:
+        return False, None
+    if not succeeded:
+        raise result
+    return True, result
+
 
 # ── Google API SCOPES ───────────────────────────────────────────
 _SCOPES = ["https://www.googleapis.com/auth/drive.file"]
@@ -111,7 +150,9 @@ def _load_saved_credentials(token_path: str):
             from google.auth.transport.requests import Request
 
             try:
-                creds.refresh(Request())
+                from functools import partial
+
+                creds.refresh(partial(Request(), timeout=_DRIVE_HTTP_TIMEOUT_SECONDS))
                 with open(token_path, "w", encoding="utf-8") as f:
                     f.write(creds.to_json())
                 return creds, None
@@ -136,7 +177,6 @@ def _run_oauth_flow(base_dir: str):
     run_local_server 永久阻塞等待授权 → 卡死。超时返回 None(跳过上传, 不阻塞报告)。
     """
     try:
-        import concurrent.futures as _cf
         from google_auth_oauthlib.flow import InstalledAppFlow
 
         secrets_path = os.path.join(base_dir, _CRED_SUBDIR, _CLIENT_SECRETS_FILENAME)
@@ -157,7 +197,7 @@ def _run_oauth_flow(base_dir: str):
 
             for _attempt in range(3):
                 try:
-                    return flow.run_local_server(port=0)
+                    return flow.run_local_server(port=0, timeout_seconds=_OAUTH_TIMEOUT_SECONDS)
                 except Exception as _e:
                     _msg = str(_e)
                     if _attempt < 2 and (
@@ -185,14 +225,14 @@ def _run_oauth_flow(base_dir: str):
                         )
                     raise
 
-        with _cf.ThreadPoolExecutor(max_workers=1) as _ex:
-            _future = _ex.submit(_flow)
-            try:
-                return _future.result(timeout=90)
-            except _cf.TimeoutError:
-                print("  ⏱ OAuth 授权超时(90s)——无人值守环境跳过授权, 本次不上传 GD", flush=True)
-                _future.cancel()
-                return None
+        completed, result = _run_daemon_call_with_timeout(_flow, _OAUTH_TIMEOUT_SECONDS)
+        if not completed:
+            print(
+                f"  ⏱ OAuth 授权超时({_OAUTH_TIMEOUT_SECONDS}s)——跳过本次云端同步，报告保留本地",
+                flush=True,
+            )
+            return None
+        return result
     except Exception as e:
         print(f"  ⚠️ OAuth 流程失败：{e}", flush=True)
         return None
@@ -254,16 +294,10 @@ def init_google_drive(base_dir: str) -> Tuple[Optional[Any], bool]:
         creds = _get_or_create_credentials(base_dir)
         if creds is None:
             return None, proxy_was_set
-        from googleapiclient.discovery import build
-
-        service = build("drive", "v3", credentials=creds, cache_discovery=False)
-        # 健康检查：拿一次 About
-        try:
-            service.about().get(fields="user").execute()
-            print("  ✅ Google Drive 认证成功", flush=True)
-        except Exception as _e:
-            _debug_log(f"gd auth health check error: {_e}")
-            print("  ✅ Google Drive 认证成功（API 可访问）", flush=True)
+        service = _build_timed_drive_service(creds)
+        # 只有 API 健康检查成功才标记连接成功；否则交给外层有限重试。
+        service.about().get(fields="user").execute()
+        print("  ✅ Google Drive 认证及 API 连通性检查成功", flush=True)
         return service, proxy_was_set
     except Exception as e:
         msg = str(e)
@@ -284,7 +318,7 @@ def init_google_drive(base_dir: str) -> Tuple[Optional[Any], bool]:
                 _t.sleep(1.0)
                 print(f"  ⏳ 自动重试 {_attempt}/2（1s 后）…", flush=True)
                 try:
-                    service = build("drive", "v3", credentials=creds, cache_discovery=False)
+                    service = _build_timed_drive_service(creds)
                     service.about().get(fields="user").execute()
                     print("  ✅ Google Drive 认证成功（重试后）", flush=True)
                     return service, proxy_was_set

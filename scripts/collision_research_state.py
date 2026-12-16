@@ -327,6 +327,21 @@ def annotate_report(
     return len(matched)
 
 
+def serialize_state(state: dict[str, Any], *, compressed: bool = True) -> bytes:
+    """Serialize the ledger for a coordinated report publication."""
+    serialized_state = {
+        "schema_version": SCHEMA_VERSION,
+        "updated": state.get("updated", ""),
+        "runs": state.get("runs", {}),
+        "candidates": {
+            key: {name: value for name, value in candidate.items() if name != "latest_evidence"}
+            for key, candidate in state.get("candidates", {}).items()
+        },
+    }
+    payload = (json.dumps(serialized_state, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return gzip.compress(payload, compresslevel=9, mtime=0) if compressed else payload
+
+
 def save_state(state: dict[str, Any], path: str | Path = STATE_PATH) -> None:
     """Atomically write a compact gzip ledger using the repository's ignored .tmp directory."""
     target = Path(path)

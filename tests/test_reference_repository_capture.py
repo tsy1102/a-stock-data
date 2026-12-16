@@ -1,5 +1,6 @@
 import gzip
 import json
+import pytest
 from pathlib import Path
 
 from scripts.reference_repository_capture import (
@@ -155,6 +156,260 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
         events = [json.loads(line) for line in stream]
     assert any(event.get("kind") == "efinance_request" for event in events)
     assert any(event.get("kind") == "request" for event in events)
+
+
+def test_complete_archive_fast_path_checks_checksum_and_capture_scope(tmp_path, monkeypatch):
+    from scripts import reference_repository_capture as module
+    from scripts import efinance_reference_capture
+
+    monkeypatch.setattr(
+        module,
+        "_load_crosswalk",
+        lambda: (
+            {
+                "interfaces": [
+                    {
+                        "interface_id": "cninfo_announcements",
+                        "source_code": "cninfo",
+                        "category": "公告数据",
+                        "parameters": [{"name": "code", "required": True, "type": "string"}],
+                    }
+                ]
+            },
+            "test-crosswalk",
+            "test-basis",
+        ),
+    )
+    monkeypatch.setattr(
+        efinance_reference_capture, "capture_efinance_interfaces", lambda *_a, **_k: []
+    )
+    pool = [{"code": "600519"}]
+    calls = []
+
+    def requester(interface_id, params, source_code):
+        calls.append((interface_id, params, source_code))
+        return [{"code": params["code"]}]
+
+    first = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261216",
+        market_phase="after_close",
+        pool=pool,
+        requester=requester,
+    )
+    assert first["status"] == "complete"
+    saved_calls = len(calls)
+    second = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261216",
+        market_phase="after_close",
+        pool=pool,
+        requester=requester,
+    )
+    assert second["status"] == "already_captured"
+    assert len(calls) == saved_calls
+
+    (tmp_path / "reference_repository_capture.jsonl.gz").write_bytes(b"broken archive")
+    third = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261216",
+        market_phase="after_close",
+        pool=pool,
+        requester=requester,
+    )
+    assert third["status"] == "complete"
+    assert third["status"] != "already_captured"
+    assert len(calls) > saved_calls
+    summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    assert summary["schema_version"] == module.CAPTURE_SCHEMA_VERSION
+    assert summary["capture_sha256"]
+    assert summary["pool_codes_sha256"]
+
+
+def test_resume_keeps_new_partial_request_after_final_archive_events(tmp_path, monkeypatch):
+    from scripts import reference_repository_capture as module
+
+    monkeypatch.setattr(
+        module,
+        "_load_crosswalk",
+        lambda: (
+            {
+                "interfaces": [
+                    {
+                        "interface_id": "cninfo_announcements",
+                        "source_code": "cninfo",
+                        "category": "公告数据",
+                        "parameters": [{"name": "code", "required": True, "type": "string"}],
+                    }
+                ]
+            },
+            "test-crosswalk",
+            "test-basis",
+        ),
+    )
+    pool = [{"code": "600519"}]
+    calls = []
+
+    def requester(interface_id, params, source_code):
+        calls.append(interface_id)
+        return [{"value": "old"}]
+
+    kwargs = {
+        "out_dir": tmp_path,
+        "data_date": "20261216",
+        "market_phase": "after_close",
+        "pool": pool,
+        "only_interface_ids": {"cninfo_announcements"},
+    }
+    first = capture_daily_reference_interfaces(requester=requester, **kwargs)
+    assert first["status"] == "complete"
+    assert calls == ["cninfo_announcements"]
+    with gzip.open(tmp_path / module.CAPTURE_FILENAME, "rt", encoding="utf-8") as stream:
+        events = [json.loads(line) for line in stream]
+    old_request = next(event for event in events if event.get("kind") == "request")
+    newer_request = dict(old_request)
+    newer_request["records"] = [{"value": "new"}]
+    newer_request["run_id"] = "newer-partial-run"
+    with (tmp_path / module.PARTIAL_FILENAME).open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(newer_request) + "\n")
+
+    def unexpected_request(*_args):
+        raise AssertionError("valid resumed success should prevent another network request")
+
+    resumed = capture_daily_reference_interfaces(requester=unexpected_request, **kwargs)
+
+    assert resumed["status"] == "complete"
+    with gzip.open(tmp_path / module.CAPTURE_FILENAME, "rt", encoding="utf-8") as stream:
+        events = [json.loads(line) for line in stream]
+    requests = [event for event in events if event.get("kind") == "request"]
+    assert any(event.get("records") == [{"value": "new"}] for event in requests)
+
+
+def test_reference_restore_deduplicates_and_quarantines_changed_crosswalk(tmp_path):
+    from scripts import reference_repository_capture as module
+
+    final = tmp_path / module.CAPTURE_FILENAME
+    partial = tmp_path / module.PARTIAL_FILENAME
+    event = {
+        "kind": "request",
+        "interface_id": "sample",
+        "params": {"code": "600000"},
+        "data_date": "2026-12-16",
+        "market_phase": "closed",
+        "pool_codes_sha256": "pool",
+        "crosswalk_sha256": "current",
+        "status": "ok",
+    }
+    with gzip.open(final, "wt", encoding="utf-8") as stream:
+        stream.write(json.dumps(event) + "\n")
+    partial.write_text(json.dumps({**event, "records": ["new"]}) + "\n", encoding="utf-8")
+    kwargs = dict(
+        data_date="2026-12-16",
+        market_phase="closed",
+        pool_codes_sha256="pool",
+        crosswalk_sha256="current",
+    )
+    for _ in range(3):
+        assert module._restore_partial_requests(final_path=final, partial_path=partial, **kwargs)
+    assert len(partial.read_text(encoding="utf-8").splitlines()) == 1
+    module._quarantine_stale_partial(partial, **{**kwargs, "crosswalk_sha256": "changed"})
+    assert partial.read_text(encoding="utf-8") == ""
+    assert len(list(tmp_path.glob("*.stale-*"))) == 1
+
+
+def test_reference_restore_does_not_relabel_old_crosswalk_events(tmp_path):
+    from scripts import reference_repository_capture as module
+
+    final = tmp_path / module.CAPTURE_FILENAME
+    partial = tmp_path / module.PARTIAL_FILENAME
+    event = {
+        "kind": "request",
+        "interface_id": "sample",
+        "data_date": "2026-12-16",
+        "market_phase": "closed",
+        "pool_codes_sha256": "pool",
+        "crosswalk_sha256": "old",
+    }
+    with gzip.open(final, "wt", encoding="utf-8") as stream:
+        stream.write(json.dumps(event) + "\n")
+    assert module._restore_partial_requests(
+        final_path=final,
+        partial_path=partial,
+        data_date="2026-12-16",
+        market_phase="closed",
+        pool_codes_sha256="pool",
+        crosswalk_sha256="current",
+    )
+    assert not partial.exists()
+
+
+def test_reference_publication_failure_preserves_previous_pair(tmp_path, monkeypatch):
+    from scripts import collision_state, reference_repository_capture as module
+
+    capture = _DailyReferenceCapture(
+        out_dir=tmp_path,
+        data_date="2026-12-16",
+        market_phase="closed",
+        interfaces=[],
+        crosswalk_sha256="test",
+        requester=None,
+    )
+    capture.final_path.write_bytes(b"old archive")
+    capture.summary_path.write_text("old summary", encoding="utf-8")
+    original_replace = collision_state.os.replace
+
+    def fail_summary(src, dst):
+        if Path(dst) == capture.summary_path:
+            raise OSError("simulated failure")
+        return original_replace(src, dst)
+
+    monkeypatch.setattr(collision_state.os, "replace", fail_summary)
+    with pytest.raises(OSError, match="simulated failure"):
+        capture._finalize([])
+    assert capture.final_path.read_bytes() == b"old archive"
+    assert capture.summary_path.read_text(encoding="utf-8") == "old summary"
+
+
+def test_axdata_interface_selection_does_not_run_efinance(tmp_path, monkeypatch):
+    from scripts import reference_repository_capture as module
+    from scripts import efinance_reference_capture
+
+    monkeypatch.setattr(
+        module,
+        "_load_crosswalk",
+        lambda: (
+            {
+                "interfaces": [
+                    {
+                        "interface_id": "cninfo_announcements",
+                        "source_code": "cninfo",
+                        "category": "公告数据",
+                        "parameters": [{"name": "code", "required": True, "type": "string"}],
+                    }
+                ]
+            },
+            "test-crosswalk",
+            "test-basis",
+        ),
+    )
+    monkeypatch.setattr(
+        efinance_reference_capture,
+        "capture_efinance_interfaces",
+        lambda *_a, **_k: pytest.fail("AxData-only selection must not invoke efinance"),
+    )
+    requester, calls = _fake_reference_requester(["600519"])
+
+    result = capture_daily_reference_interfaces(
+        out_dir=tmp_path,
+        data_date="20261216",
+        market_phase="after_close",
+        pool=[{"code": "600519"}],
+        requester=requester,
+        only_interface_ids={"cninfo_announcements"},
+    )
+
+    assert result["status"] == "complete"
+    assert calls and all(call[0] == "cninfo_announcements" for call in calls)
 
 
 def test_targeted_efinance_route_resume_does_not_probe_other_interfaces(tmp_path):

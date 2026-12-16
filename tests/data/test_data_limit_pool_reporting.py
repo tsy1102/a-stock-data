@@ -13,6 +13,23 @@ import stock_common.sc_network as sc_network
 import time
 
 
+def test_ths_pool_distinguishes_window_from_board_count(monkeypatch):
+    class Response:
+        def json(self):
+            return {
+                "data": {
+                    "info": [
+                        {"code": "600000", "high_days": "4天3板"},
+                        {"code": "600001", "high_days": "首板"},
+                    ]
+                }
+            }
+
+    monkeypatch.setattr(pools, "_quick_request", lambda *args, **kwargs: Response())
+    rows = pools._ths_limit_up_pool_for_date.__wrapped__("20261216")
+    assert [row["limit_count"] for row in rows] == [3, 1]
+
+
 def test_limit_pool_route_evidence_preserves_missing_and_raw_values():
     raw = {"c": "000001", "p": 12340, "m": 0, "ztp": 13580, "zttj": {"days": "3", "ct": 2}}
     plain = pools._parse_limit_pool([raw])[0]

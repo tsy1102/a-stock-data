@@ -6,6 +6,8 @@ publicly patchable from ``capture_field_probe`` tests.
 
 from typing import Any, Callable, Dict, List, Optional
 
+from scripts.capture_phase import eligible_capture_items
+
 __all__ = [
     "collect_zhb",
     "collect_tdx",
@@ -31,7 +33,7 @@ def collect_zhb(pool: list, resolve_name_fn: Callable[[str], Optional[str]]) -> 
     stat = market_stat_snapshot([p["code"] for p in pool]) or {}
     stat2 = market_stat2_snapshot([p["code"] for p in pool]) or {}
     out: Dict[str, Any] = {"zhb_date": zhb_date, "stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         tip = get_tip_info(c)
         out["stocks"][c] = {
@@ -60,7 +62,7 @@ def collect_tdx(
     from core.tdx_client import tdx_get_quote_raw_with_adapter, tdx_get_finance_info
 
     out: Dict[str, Any] = {"stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         rec: Dict[str, Any] = {}
         missing_components = []
@@ -270,7 +272,7 @@ def collect_eltdx(pool: list, failure_marker_fn: Callable[[Any], Any], lite: boo
                             _snap_map[_ec] = {"__error__": "snapshot request returned no record"}
                     except Exception as _single_error:
                         _snap_map[_ec] = {"__error__": str(_single_error)[:200]}
-        for p in pool:
+        for p in eligible_capture_items(pool):
             c = p["code"]
             ec = _ecode(c)
             rec: Dict[str, Any] = {}
@@ -352,7 +354,7 @@ def collect_tdx_f10(pool: list) -> dict:
     )
 
     out: Dict[str, Any] = {"stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         rec: Dict[str, Any] = {}
         for name, fn in [
@@ -376,7 +378,7 @@ def collect_tdx_f10_more(pool: list) -> dict:
     )
 
     out: Dict[str, Any] = {"stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         rec: Dict[str, Any] = {}
         for name, fn in [

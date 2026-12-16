@@ -41,6 +41,65 @@ def require_no_pending_capture_publication(folder: str | Path) -> None:
         raise OSError(f"interrupted capture publication; check recovery manifest {marker}")
 
 
+def recover_capture_publication(folder: str | Path, *, apply: bool = False) -> list[str]:
+    """Preview or restore the previous capture generation, retaining backups."""
+    directory = Path(folder).resolve()
+    marker = directory / CAPTURE_PUBLICATION_MARKER
+    manifest = json.loads(marker.read_text(encoding="utf-8"))
+    workspace_name = manifest.get("workspace")
+    if (
+        not isinstance(workspace_name, str)
+        or Path(workspace_name).name != workspace_name
+        or not workspace_name.startswith(".capture-recovery-")
+    ):
+        raise ValueError("invalid capture recovery workspace")
+    workspace = (directory / workspace_name).resolve()
+    if workspace.parent != directory or not workspace.is_dir():
+        raise ValueError("capture recovery workspace missing or outside folder")
+    if manifest.get("phase") == "preparing":
+        if apply:
+            marker.unlink()
+        return []
+    names, existing = manifest.get("files"), manifest.get("existing")
+    if (
+        not isinstance(names, list)
+        or not isinstance(existing, list)
+        or not all(isinstance(n, str) for n in names + existing)
+    ):
+        raise ValueError("invalid capture recovery manifest")
+    if (
+        len(set(names)) != len(names)
+        or not set(existing) <= set(names)
+        or any(Path(n).name != n or n in (".", "..") for n in names)
+    ):
+        raise ValueError("invalid capture recovery filenames")
+    for name in existing:
+        if not (workspace / f"{name}.previous").is_file():
+            raise ValueError(f"missing capture recovery backup: {name}")
+    if apply:
+        for name in names:
+            if name in existing:
+                staged = workspace / f"{name}.restore"
+                shutil.copy2(workspace / f"{name}.previous", staged)
+                os.replace(staged, directory / name)
+            else:
+                (directory / name).unlink(missing_ok=True)
+        marker.unlink()
+    return names
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Inspect interrupted capture publication")
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--restore", action="store_true")
+    args = parser.parse_args()
+    for filename in recover_capture_publication(args.folder, apply=args.restore):
+        print(filename)
+    print("Restored; backups retained." if args.restore else "Preview only.")
+
+
 def publish_capture_snapshots(folder: str | Path, payloads: dict[str, Any], meta: dict) -> None:
     """Stage raw files, replace them, and publish metadata last.
 

@@ -37,12 +37,12 @@ def _industry_section(snapshot: MarketSnapshot, traded: list[MarketRow]) -> list
     ]
     lines = ["## 行业强弱", ""]
     if not qualified:
-        return lines + ["本轮缺少同日且覆盖足够的 881 行业归属样本。"]
+        return lines + ["本轮缺少同日且覆盖足够的行业归属样本。"]
     ordered = sorted(qualified, key=lambda group: (-group[2], group[0]))
     shown = ordered if len(ordered) <= 10 else ordered[:5] + ordered[-5:]
     lines.extend(
         [
-            f"按同日已成交股票的涨跌幅中位数排序。881 归属覆盖 {sum(map(len, by_industry.values()))}/{len(traded)} 只，单组至少 {MIN_INDUSTRY_ROWS} 只。",
+            f"按同日已成交股票的涨跌幅中位数排序。行业归属覆盖 {sum(map(len, by_industry.values()))}/{len(traded)} 只，单组至少 {MIN_INDUSTRY_ROWS} 只。",
             "",
             *table(
                 ("行业", "样本数", "涨跌幅中位数", "样本成交额（亿元）"),

@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any, Callable, Dict, Optional
 
 from scripts.capture_catalog import EM_FUND_FLOW_FIELDS, EM_ULIST_RESEARCH_FIELDS
+from scripts.capture_phase import eligible_capture_items
 
 
 @dataclass(frozen=True)
@@ -95,7 +96,7 @@ def collect_tencent(pool: list) -> dict:
     from stock_common import _quick_request
 
     out: Dict[str, Any] = {"stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         # V17.0 审查: 原三元 9 先于 92 → 北交所 920 误判 sh(昨日采集 920118/920508 空数据实证);
         # 92 北交所必须先行(与 em_secid_prefix 同口径)
@@ -151,7 +152,7 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
     delay_fail_streak = 0
     delay_circuit_open = False
     out: Dict[str, Any] = {"stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         secid = em_secid_prefix(c) + c  # V17.0 S3: 统一(修复 92 北交所误判 1.)
         r = None
@@ -267,7 +268,7 @@ def collect_sina(pool: list) -> dict:
     from stock_common import _quick_request, UA
 
     out: Dict[str, Any] = {"stocks": {}}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         # M13 修复：原来只把 "6" 判沪市，漏 "5"(沪ETF)/"9"(沪B) → 新浪源误判 sz 污染跨源对照。
         # 与 collect_tencent(:97) 同口径：92/8/4/43/83/87→bj，6/9/5→sh，其余→sz。
@@ -332,7 +333,7 @@ def collect_sina_extended(pool: list, deps: CaptureHttpDependencies) -> dict:
     finance_available = True
     flow_available = True
 
-    for item in pool:
+    for item in eligible_capture_items(pool):
         code = item["code"]
         record: Dict[str, Any] = {"financial_reports": {}}
 
@@ -440,7 +441,7 @@ def collect_baidu(pool: list, deps: CaptureHttpDependencies, probe: bool = False
         "__source_meta__": {"probe_mode": "explicit_only", "request_count": 0},
     }
     stopped = False
-    for item in pool:
+    for item in eligible_capture_items(pool):
         code = item["code"]
         if stopped:
             output["stocks"][code] = {
@@ -646,7 +647,7 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
     domain_blocked = {"push2delay.eastmoney.com": False}
     domain_failures = {"push2delay.eastmoney.com": 0}
     domain_errors: Dict[str, Dict[str, Any]] = {}
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         secid = em_secid_prefix(c) + c
         params = {
@@ -804,7 +805,7 @@ def collect_em_kline_f61(
     out: Dict[str, Any] = {"stocks": {}}
     pause_reason: Optional[str] = None
     consecutive_disconnects = 0
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         if pause_reason:
             out["stocks"][c] = {"__skipped__": f"source paused after {pause_reason}"}
@@ -888,7 +889,7 @@ def collect_em_fund_flow(pool: list, deps: CaptureHttpDependencies) -> dict:
     out: Dict[str, Any] = {"stocks": {}}
     pause_reason: Optional[str] = None
     consecutive_disconnects = 0
-    for p in pool:
+    for p in eligible_capture_items(pool):
         c = p["code"]
         if pause_reason:
             out["stocks"][c] = {"__skipped__": f"source paused after {pause_reason}"}
@@ -1016,7 +1017,7 @@ def collect_push2ex(
     unit_times: Dict[str, tuple[datetime, datetime]] = {}
     unit_parameters: Dict[str, Dict[str, Any]] = {}
 
-    for unit_id in sorted(requested_units):
+    for unit_id in eligible_capture_items(sorted(requested_units)):
         output_name, adapter_name = adapters[unit_id]
         started_at = datetime.now().astimezone()
         unit_parameters[unit_id] = {
@@ -1071,7 +1072,7 @@ def collect_push2ex(
     unit_evidence: Dict[str, Any] = {}
     for unit_id in sorted(requested_units):
         output_name, _adapter_name = adapters[unit_id]
-        started_at, finished_at = unit_times[unit_id]
+        evidence_started_at, finished_at = unit_times.get(unit_id, (None, None))
         payload = (
             {output_name: out[output_name]}
             if output_name in out
@@ -1080,12 +1081,12 @@ def collect_push2ex(
         unit_evidence[unit_id] = build_capture_unit_evidence(
             unit_id,
             payload,
-            collector_started_at=started_at,
+            collector_started_at=evidence_started_at,
             collector_finished_at=finished_at,
             requested_data_date=data_date,
             market_phase=market_phase,
-            collector_invoked=True,
-            logical_call_count=1,
+            collector_invoked=unit_id in unit_times,
+            logical_call_count=int(unit_id in unit_times),
             request_parameters=unit_parameters.get(unit_id),
         )
     out["__capture_units__"] = unit_evidence

@@ -1,5 +1,6 @@
 from collections import defaultdict
 from datetime import date, datetime
+from dataclasses import replace
 
 from scripts.collision_dates import Snapshot, TRADING
 from scripts.collision_snapshots import _flatten, _record_containers_with_paths, load_snapshots
@@ -44,6 +45,96 @@ def _etf_snapshot() -> Snapshot:
         captured_at=datetime(2026, 11, 18, 15, 9),
         date_origin="record_as_of_date",
     )
+
+
+def test_snapshot_rank_prefers_explicit_date_evidence_before_record_count():
+    explicit_date = replace(_etf_snapshot(), date_origin="source_as_of", record_count=20)
+    larger_folder_inference = replace(
+        _etf_snapshot(), date_origin="meta_data_date", record_count=21
+    )
+
+    assert explicit_date.rank > larger_folder_inference.rank
+
+
+def test_selected_composite_fields_keep_their_own_capture_times_and_phases():
+    snapshot = Snapshot(
+        source="market_sources",
+        domain=TRADING,
+        sample_date=date(2026, 12, 8),
+        capture_date=date(2026, 12, 9),
+        folder="20261208",
+        path="raw_market_sources.json",
+        document={
+            "scheme": "market.mixed",
+            "cls_market_emotion": {"market_degree": 1.2},
+            "kpl_sentiment": {"sentiment_score": 2.0},
+        },
+        meta={
+            "sources": {
+                "market_sources": {
+                    "capture_scope": "selected_units",
+                    "source_capture_started_at": "2026-12-09 10:00:00",
+                    "data_market_phase": "intraday",
+                }
+            },
+            "capture_units": {
+                "market_sources.cls_market_emotion": {
+                    "collector": "market_sources",
+                    "collector_started_at": "2026-12-09T10:00:00+08:00",
+                    "market_phase": "intraday",
+                    "status": "ok",
+                },
+                "market_sources.kpl_sentiment": {
+                    "collector": "market_sources",
+                    "collector_started_at": "2026-12-08T16:00:00+08:00",
+                    "market_phase": "closed",
+                    "status": "ok",
+                },
+            },
+        },
+        phase="unknown",
+        status="ok",
+        record_count=2,
+        captured_at=datetime(2026, 12, 9, 10, 0),
+        date_origin="source_as_of",
+    )
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+
+    load_snapshots([snapshot], store, [], allowed_trading_dates={"20261208"})
+
+    kpl_field = "market_sources.kpl_sentiment.sentiment_score"
+    kpl_meta = store[kpl_field]["sample_meta"][("__kpl_sentiment", "T:20261208")]
+    assert kpl_meta["phase"] == "closed"
+    assert kpl_meta["captured_at"] == "2026-12-08T16:00:00"
+    assert kpl_meta["capture_unit"] == "market_sources.kpl_sentiment"
+
+    cls_field = "market_sources.cls_market_emotion.market_degree"
+    cls_meta = store[cls_field]["sample_meta"][("__cls_market_emotion", "T:20261208")]
+    assert cls_meta["phase"] == "intraday"
+    assert cls_meta["captured_at"] == "2026-12-09T10:00:00"
+    assert cls_meta["capture_unit"] == "market_sources.cls_market_emotion"
+
+
+def test_selected_unit_does_not_lend_time_to_unmatched_sibling():
+    from scripts.collision_snapshots import _field_capture_metadata
+
+    snapshot = replace(
+        _etf_snapshot(),
+        source="fuyao",
+        meta={
+            "sources": {"fuyao": {"capture_scope": "selected_units"}},
+            "capture_units": {
+                "fuyao.dragon_tiger": {
+                    "collector": "fuyao",
+                    "collector_started_at": "2026/12/4 18:37:08",
+                }
+            },
+        },
+    )
+    captured, _, phase, status, _ = _field_capture_metadata(
+        snapshot, "fuyao.snapshot.close", date(2026, 12, 4), "closed"
+    )
+    assert captured is None and phase == "unknown" and status == "unknown"
 
 
 def test_etf_rows_use_their_own_market_date_and_reject_ineligible_rows():
@@ -708,3 +799,16 @@ def test_clist_pagination_and_board_type_metadata_are_not_fields():
     assert "clist._board_type" not in store
     assert "clist.n" not in store
     assert "clist.total" not in store
+
+
+def test_push2ex_pool_fields_do_not_merge_across_endpoints():
+    from scripts.collision_snapshots import _push2ex_runtime_pairs
+
+    pairs = [("push2ex.price", 10), ("push2ex.y_first_seal", "093000")]
+    assert _push2ex_runtime_pairs(pairs, "limit_up_pool[]") == pairs
+    assert (
+        _push2ex_runtime_pairs(pairs, "limit_down_pool[]")[0][0] == "push2ex.limit_down_pool.price"
+    )
+    yesterday = _push2ex_runtime_pairs(pairs, "yesterday_limit_pool[]")
+    assert yesterday[0][0] == "push2ex.yesterday_limit_pool.price"
+    assert yesterday[1][0] == "push2ex.y_first_seal"

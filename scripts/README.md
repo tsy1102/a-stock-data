@@ -40,6 +40,8 @@ run_with_system_python.ps1 选择 Python 3.12，并将临时文件指向仓库 .
 
 完整默认采集还会经 `scripts/reference_repository_capture.py` 逐接口采样 AxData 与固定 efinance 参考快照；逐股接口覆盖完整 20 股池，市场和动态依赖接口按自身参数范围取样。该任务会显著延长采集时间，结果单独压缩归档，仅供研究；`--only`、`--only-unit` 和 `--dry-run` 不运行这组额外请求。新参考原包默认不纳入 Git，摘要仍可跟踪；需要共享某批原包作证时按[证据存储清单](../docs/EVIDENCE_STORAGE.md)单独核验与批准。时段、限流和证据边界见[每日运行卡](../docs/field_verification/DAILY_RUNBOOK.md)。
 
+新的交易日采集要求动态股票池日期匹配目标数据日；不匹配时须先加 `--refresh-pool`，刷新失败即停止。每个数据日首次采集的股票名单冻结在 `meta.json`，同日补采复用该名单。历史元数据缺少冻结名单时，股票池日期会单独标为未记录或过期，不能据此声称动态状态覆盖当前数据日。
+
 
 ### 日历更新先检查、再预览
 

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-17",
+  "evidence_file": "docs/field_verification/research/20261217_kpl_max_seal_evidence.md",
+  "evidence_sha256": "710cc09fbd9862ce2c75bc196e14066119855d9010617b814d11ea95ce748885",
+  "decisions": [
+    {
+      "id": "20261217-kpl-limit-max-seal",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "开盘啦(kpl_limit_up_detail)",
+        "code": "max_seal"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "historical_meaning_withdrawn_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "kpl_limit_up_max_seal_amount",
+      "meaning": "KPL DailyLimitPerformance 历史涨停明细的最大封单金额，单位元。具体统计窗口及实时路由等价性未核实。",
+      "unit": "元",
+      "section": "KPL 涨停明细最大封单来源内核验",
+      "rationale": "历史路由与字段位置已实测核实；同提供方 W8 的封单及最大封单单例逐值相同，结合精确路由标签确认字段角色。第三方历史页面存在差异，统计窗口未知。",
+      "sample": {
+        "scope": "32 个保留来源日 2456 条金额大小关系；历史路由 3 日 103 条与保留记录逐值相同；W8 一条最大封单与封单均相同。",
+        "comparison_count": 2456,
+        "matched_count": 2456,
+        "counterexample_count": 0,
+        "stock_count": 1291,
+        "official_report_count": 0,
+        "excluded_count": 704
+      }
+    }
+  ]
+}

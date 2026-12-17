@@ -178,10 +178,8 @@ def test_repository_reviews_cover_runtime_aliases_for_recently_deferred_fields()
 
     assert usable is True
     assert warnings == []
-    assert active == ["kpl.raw_columns.col_14"]
-    assert {row["field_id"] for row in deferred} == {
-        "开盘啦(kpl_limit_up_detail)::max_seal",
-    }
+    assert active == ["kpl.max_seal", "kpl.raw_columns.col_07", "kpl.raw_columns.col_14"]
+    assert deferred == []
 
 
 def test_repository_reviews_defer_retired_and_unattributed_legacy_fields():

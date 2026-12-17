@@ -244,8 +244,8 @@ def test_verified_kph_kpl_anchors_exclude_withdrawn_cross_provider_meanings():
             "seal_amount",
         )
     } <= context["anchors"]
-    assert ("kpl", "max_seal") in context["unverified_targets"]
-    assert ("kpl", "max_seal") not in context["anchors"]
+    assert ("kpl", "max_seal") not in context["unverified_targets"]
+    assert ("kpl", "max_seal") in context["anchors"]
     assert ("kpl", "turnover_real") in context["anchors"]
 
 

@@ -481,7 +481,16 @@ def test_kpl_semantic_withdrawals_restore_unknowns_and_allow_source_local_eviden
     assert rows["turnover_real"]["status"] == "verified"
     assert rows["turnover_real"]["canonical"] == "kpl_limit_up_turnover_rate_pct"
     assert rows["turnover_real"]["unit"] == "%"
-    unresolved_codes = expected_codes - {"main_inflow", "zt_time", "seal_amount", "turnover_real"}
+    assert rows["max_seal"]["status"] == "verified"
+    assert rows["max_seal"]["canonical"] == "kpl_limit_up_max_seal_amount"
+    assert rows["max_seal"]["unit"] == "元"
+    unresolved_codes = expected_codes - {
+        "main_inflow",
+        "zt_time",
+        "seal_amount",
+        "turnover_real",
+        "max_seal",
+    }
     assert all(rows[code]["status"] == "unverified" for code in unresolved_codes)
     assert all(
         rows[code]["status_resolution"] == "historical_meaning_withdrawn_unresolved"

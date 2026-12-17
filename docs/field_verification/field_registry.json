@@ -1,13 +1,13 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "source_of_truth": "field_registry.json",
     "generated_by": "2026-12-13 event_dc source-contract review and retained raw-path registration; see docs/field_verification/adjudications/20261213_eventdc_ipo_recent_field_contracts.md",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 130,
+      "aggregate_status_scope_unresolved": 117,
       "collector_output_container": 23,
       "disproved": 441,
       "empirical_duplicate_alias": 3,
@@ -30,12 +30,12 @@
       "source_scoped_reference_status": 4,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 438,
-      "verified": 2256,
+      "unverified": 425,
+      "verified": 2269,
       "verified_by_empirical_addendum": 511,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 867
+      "verified_by_source_contract": 880
     },
     "updated_at": "2026-12-10"
   },
@@ -15640,16 +15640,15 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅ 跨源",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
+        "canonical_differs",
+        "meaning_incomplete"
       ]
     },
     {
@@ -18201,16 +18200,13 @@
       "status": "conflict",
       "source_statuses": {
         "东财-clist": "verified",
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
       ]
@@ -18870,16 +18866,15 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
+        "canonical_differs",
+        "meaning_differs",
         "unit_incomplete"
       ]
     },
@@ -19535,16 +19530,14 @@
       "status": "conflict",
       "source_statuses": {
         "东财-clist": "verified",
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-slist": "verified",
         "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -19768,16 +19761,13 @@
       "status": "conflict",
       "source_statuses": {
         "东财-clist": "verified",
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
         "unit_differs",
         "unit_incomplete"
       ]
@@ -20465,15 +20455,14 @@
       "status": "conflict",
       "source_statuses": {
         "东财-clist": "verified",
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
+        "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -20529,16 +20518,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "unit_incomplete"
       ]
     },
     {
@@ -20627,15 +20616,14 @@
       "status": "conflict",
       "source_statuses": {
         "东财-clist": "verified",
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
+        "meaning_differs",
         "meaning_incomplete",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -20699,16 +20687,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "unit_incomplete"
       ]
     },
     {
@@ -20820,16 +20808,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅ 跨源",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "unit_incomplete"
       ]
     },
     {
@@ -20868,16 +20856,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "unit_incomplete"
       ]
     },
     {
@@ -21014,16 +21002,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
+        "canonical_differs",
         "meaning_incomplete",
-        "source_statuses_differ"
+        "unit_incomplete"
       ]
     },
     {
@@ -21078,16 +21066,15 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ",
+        "canonical_differs",
+        "meaning_differs",
         "unit_incomplete"
       ]
     },
@@ -49838,6 +49825,45 @@
     ],
     "kpl_limit_up_max_seal_amount": [
       "开盘啦(kpl_limit_up_detail)"
+    ],
+    "eastmoney_stock_get_f2": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f3": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f4": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f8": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f10": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f9": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f23": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f66": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f69": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f72": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f75": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f81": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f87": [
+      "东财-push2(stock/get)"
     ]
   },
   "mappings": [
@@ -204115,13 +204141,15 @@
       "code": "f10",
       "identity": "东财-push2(stock/get)::f10",
       "path": "f10",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f10",
+      "meaning": "东方财富个股行情 stock/get：量比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f10#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f10#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -204132,9 +204160,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f10"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f10"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f10#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f10",
+          "meaning": "东方财富个股行情 stock/get：量比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f10",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f10",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f10",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f10",
+              "meaning": "东方财富个股行情 stock/get：量比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f10",
@@ -204148,7 +204212,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f10",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f10",
+              "meaning": "东方财富个股行情 stock/get：量比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f10",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -213729,13 +213829,15 @@
       "code": "f2",
       "identity": "东财-push2(stock/get)::f2",
       "path": "f2",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f2",
+      "meaning": "东方财富个股行情 stock/get：最新价。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f2#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f2#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -213747,9 +213849,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f2"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f2"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f2#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f2",
+          "meaning": "东方财富个股行情 stock/get：最新价。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f2",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f2",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f2",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f2",
+              "meaning": "东方财富个股行情 stock/get：最新价。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f2",
@@ -213764,7 +213902,43 @@
         "meaning": "现价",
         "unit": "元",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f2",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f2",
+              "meaning": "东方财富个股行情 stock/get：最新价。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f2",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -213811,13 +213985,15 @@
       "code": "f23",
       "identity": "东财-push2(stock/get)::f23",
       "path": "f23",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f23",
+      "meaning": "东方财富个股行情 stock/get：市净率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f23#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f23#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -213828,9 +214004,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f23"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f23"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f23#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f23",
+          "meaning": "东方财富个股行情 stock/get：市净率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f23",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f23",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f23",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f23",
+              "meaning": "东方财富个股行情 stock/get：市净率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f23",
@@ -213844,7 +214056,43 @@
         "meaning": "市净率 PB",
         "unit": "倍",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f23",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f23",
+              "meaning": "东方财富个股行情 stock/get：市净率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f23",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -214188,13 +214436,15 @@
       "code": "f3",
       "identity": "东财-push2(stock/get)::f3",
       "path": "f3",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f3",
+      "meaning": "东方财富个股行情 stock/get：涨跌幅；官网按证券类型亦有 BP 展示，单位依展示上下文。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f3#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f3#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -214207,9 +214457,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f3"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f3"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f3#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f3",
+          "meaning": "东方财富个股行情 stock/get：涨跌幅；官网按证券类型亦有 BP 展示，单位依展示上下文。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f3",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f3",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f3",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f3",
+              "meaning": "东方财富个股行情 stock/get：涨跌幅；官网按证券类型亦有 BP 展示，单位依展示上下文。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f3",
@@ -214225,7 +214511,43 @@
         "meaning": "涨跌幅",
         "unit": "%",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f3",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f3",
+              "meaning": "东方财富个股行情 stock/get：涨跌幅；官网按证券类型亦有 BP 展示，单位依展示上下文。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f3",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -214574,13 +214896,15 @@
       "code": "f4",
       "identity": "东财-push2(stock/get)::f4",
       "path": "f4",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f4",
+      "meaning": "东方财富个股行情 stock/get：涨跌额。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f4#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f4#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -214592,9 +214916,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f4"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f4"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f4#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f4",
+          "meaning": "东方财富个股行情 stock/get：涨跌额。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f4",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f4",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f4",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f4",
+              "meaning": "东方财富个股行情 stock/get：涨跌额。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f4",
@@ -214609,7 +214969,43 @@
         "meaning": "涨跌额",
         "unit": "元",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f4",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f4",
+              "meaning": "东方财富个股行情 stock/get：涨跌额。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f4",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -216266,13 +216662,15 @@
       "code": "f66",
       "identity": "东财-push2(stock/get)::f66",
       "path": "f66",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f66",
+      "meaning": "东方财富个股行情 stock/get：超大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f66#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f66#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -216285,9 +216683,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f66"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f66"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f66#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f66",
+          "meaning": "东方财富个股行情 stock/get：超大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f66",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f66",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f66",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f66",
+              "meaning": "东方财富个股行情 stock/get：超大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f66",
@@ -216303,20 +216737,58 @@
         "meaning": "超大/大/中/小单净额",
         "unit": "元",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f66",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f66",
+              "meaning": "东方财富个股行情 stock/get：超大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f66",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
       "code": "f69",
       "identity": "东财-push2(stock/get)::f69",
       "path": "f69",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f69",
+      "meaning": "东方财富个股行情 stock/get：超大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+      "unit": "%",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f69#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f69#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -216328,9 +216800,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f69"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f69"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f69#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f69",
+          "meaning": "东方财富个股行情 stock/get：超大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f69",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f69",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f69",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f69",
+              "meaning": "东方财富个股行情 stock/get：超大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f69",
@@ -216345,7 +216853,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f69",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f69",
+              "meaning": "东方财富个股行情 stock/get：超大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f69",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -216487,13 +217031,15 @@
       "code": "f72",
       "identity": "东财-push2(stock/get)::f72",
       "path": "f72",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f72",
+      "meaning": "东方财富个股行情 stock/get：大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f72#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f72#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -216506,9 +217052,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f72"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f72"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f72#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f72",
+          "meaning": "东方财富个股行情 stock/get：大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f72",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f72",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f72",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f72",
+              "meaning": "东方财富个股行情 stock/get：大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f72",
@@ -216524,7 +217106,43 @@
         "meaning": "超大/大/中/小单净额",
         "unit": "元",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f72",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f72",
+              "meaning": "东方财富个股行情 stock/get：大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f72",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -216611,13 +217229,15 @@
       "code": "f75",
       "identity": "东财-push2(stock/get)::f75",
       "path": "f75",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f75",
+      "meaning": "东方财富个股行情 stock/get：大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+      "unit": "%",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f75#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f75#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -216629,9 +217249,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f75"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f75"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f75#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f75",
+          "meaning": "东方财富个股行情 stock/get：大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f75",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f75",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f75",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f75",
+              "meaning": "东方财富个股行情 stock/get：大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f75",
@@ -216646,7 +217302,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f75",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f75",
+              "meaning": "东方财富个股行情 stock/get：大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f75",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -216792,13 +217484,15 @@
       "code": "f8",
       "identity": "东财-push2(stock/get)::f8",
       "path": "f8",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f8",
+      "meaning": "东方财富个股行情 stock/get：换手率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+      "unit": "%",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f8#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f8#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -216809,9 +217503,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f8"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f8"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f8#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f8",
+          "meaning": "东方财富个股行情 stock/get：换手率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f8",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f8",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f8",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f8",
+              "meaning": "东方财富个股行情 stock/get：换手率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f8",
@@ -216825,7 +217555,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f8",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f8",
+              "meaning": "东方财富个股行情 stock/get：换手率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f8",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -216969,13 +217735,15 @@
       "code": "f81",
       "identity": "东财-push2(stock/get)::f81",
       "path": "f81",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f81",
+      "meaning": "东方财富个股行情 stock/get：中单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+      "unit": "%",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f81#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f81#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -216986,9 +217754,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f81"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f81"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f81#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f81",
+          "meaning": "东方财富个股行情 stock/get：中单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f81",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f81",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f81",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f81",
+              "meaning": "东方财富个股行情 stock/get：中单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f81",
@@ -217002,7 +217806,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f81",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f81",
+              "meaning": "东方财富个股行情 stock/get：中单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f81",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -217279,13 +218119,15 @@
       "code": "f87",
       "identity": "东财-push2(stock/get)::f87",
       "path": "f87",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f87",
+      "meaning": "东方财富个股行情 stock/get：小单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+      "unit": "%",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f87#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f87#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -217296,9 +218138,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f87"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f87"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f87#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f87",
+          "meaning": "东方财富个股行情 stock/get：小单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f87",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f87",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f87",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f87",
+              "meaning": "东方财富个股行情 stock/get：小单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f87",
@@ -217312,20 +218190,58 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f87",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f87",
+              "meaning": "东方财富个股行情 stock/get：小单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f87",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
       "code": "f9",
       "identity": "东财-push2(stock/get)::f9",
       "path": "f9",
-      "canonical": "",
-      "meaning": "",
+      "canonical": "eastmoney_stock_get_f9",
+      "meaning": "东方财富个股行情 stock/get：市盈率；官方前端分别提供动态市盈率和市盈率 TTM 展示，适用市场规则未确认。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f9#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f9#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -217336,9 +218252,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-get-f9"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-get-f9"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网个股行情官方前端脚本 · /api/qt/stock/get response field f9#vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射 @ vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f9",
+          "meaning": "东方财富个股行情 stock/get：市盈率；官方前端分别提供动态市盈率和市盈率 TTM 展示，适用市场规则未确认。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-get-f9",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-get-f9",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f9",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f9",
+              "meaning": "东方财富个股行情 stock/get：市盈率；官方前端分别提供动态市盈率和市盈率 TTM 展示，适用市场规则未确认。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f9",
@@ -217352,7 +218304,43 @@
         "meaning": "市盈率（动态/最新报告期年化）",
         "unit": "倍",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-get-f9",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_get_quote_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f9",
+              "meaning": "东方财富个股行情 stock/get：市盈率；官方前端分别提供动态市盈率和市盈率 TTM 展示，适用市场规则未确认。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 的 Yi 字段标签与 fid、格式化实参绑定，模块 3317 从该映射生成 stock/get fields 并读取同一响应键。项目 collect_push2 原样保存 data；请求 fltt=2，官方脚本 fltt=1，数值缩放与覆盖不据此等同。保留样本中该键可能缺失，缺失不表示零。",
+          "source_contract": {
+            "authority": "东方财富网个股行情官方前端脚本",
+            "revision": "vendor.js retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f9",
+            "locator": "vendor.js module 3144 Yi 标签、fid 与格式化实参；模块 3317 stock/get 请求和响应映射",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",

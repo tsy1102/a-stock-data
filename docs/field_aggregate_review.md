@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 929 条逐源记录。
+> 聚合歧义 190 个 code；聚合定义不完整 90 个 code；疑似合并文本 942 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -708,13 +708,13 @@
 | 东财-push2(stock/get) · `f1` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f1` | quote_price_precision_digits | 该证券实时行情报价的显示小数位数；在 fltt=1 响应中用于将价格整数还原为 fltt=2 报价。 | 位（小数位数） | `verified` |
 
-### `f10` — incomplete
+### `f10` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f10` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f10` | eastmoney_stock_get_f10 | 东方财富个股行情 stock/get：量比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f10` | f10 | — | — | `verified` |
 
 ### `f100` — incomplete
@@ -1618,12 +1618,12 @@
 
 ### `f2` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f2` | clist_board_current_index_value | 东方财富板块排行记录的当前板块指数值。 | 点 | `verified` |
-| 东财-push2(stock/get) · `f2` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f2` | eastmoney_stock_get_f2 | 东方财富个股行情 stock/get：最新价。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f2` | f2 | 现价 | 元 | `verified` |
 
 ### `f207` — ambiguous
@@ -1662,13 +1662,13 @@
 | 东财-push2(stock/get) · `f216` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f216` | f216 | — | — | `unverified` |
 
-### `f23` — incomplete
+### `f23` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f23` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f23` | eastmoney_stock_get_f23 | 东方财富个股行情 stock/get：市净率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f23` | f23 | 市净率 PB | 倍 | `verified` |
 
 ### `f24` — incomplete
@@ -1727,12 +1727,12 @@
 
 ### `f3` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f3` | f3 | 涨跌幅 | — | `verified` |
-| 东财-push2(stock/get) · `f3` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f3` | eastmoney_stock_get_f3 | 东方财富个股行情 stock/get：涨跌幅；官网按证券类型亦有 BP 展示，单位依展示上下文。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-slist · `f3` | f3 | 板块当日涨跌幅 | — | `verified` |
 | 东财-ulist239(np/get) · `f3` | f3 | 涨跌幅 | % | `verified` |
 
@@ -1765,12 +1765,12 @@
 
 ### `f4` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f4` | clist_board_change_amount | 东方财富板块指数相对前收的涨跌额。 | 点 | `verified` |
-| 东财-push2(stock/get) · `f4` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f4` | eastmoney_stock_get_f4 | 东方财富个股行情 stock/get：涨跌额。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f4` | f4 | 涨跌额 | 元 | `verified` |
 
 ### `f40` — incomplete
@@ -2002,21 +2002,21 @@
 
 ### `f66` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f66` | f66 / f72 / f78 / f84 | 超大/大/中/小单净额 | 元 | `verified` |
-| 东财-push2(stock/get) · `f66` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f66` | eastmoney_stock_get_f66 | 东方财富个股行情 stock/get：超大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f66` | f66 | — | — | `verified` |
 
-### `f69` — incomplete
+### `f69` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f69` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f69` | eastmoney_stock_get_f69 | 东方财富个股行情 stock/get：超大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | % | `verified` |
 | 东财-ulist239(np/get) · `f69` | f69 | — | — | `verified` |
 
 ### `f7` — incomplete
@@ -2048,12 +2048,12 @@
 
 ### `f72` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f72` | f66 / f72 / f78 / f84 | 超大/大/中/小单净额 | 元 | `verified` |
-| 东财-push2(stock/get) · `f72` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f72` | eastmoney_stock_get_f72 | 东方财富个股行情 stock/get：大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f72` | f72 | — | — | `verified` |
 
 ### `f73` — incomplete
@@ -2074,13 +2074,13 @@
 | 东财-push2(stock/get) · `f74` | — | — | — | `unverified` |
 | 东财-ulist239(np/get) · `f74` | f74 | — | — | `verified` |
 
-### `f75` — incomplete
+### `f75` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f75` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f75` | eastmoney_stock_get_f75 | 东方财富个股行情 stock/get：大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | % | `verified` |
 | 东财-ulist239(np/get) · `f75` | f75 | — | — | `verified` |
 
 ### `f76` — incomplete
@@ -2111,13 +2111,13 @@
 | 东财-push2(stock/get) · `f78` | f78 | — | — | `verified` |
 | 东财-ulist239(np/get) · `f78` | fund_mid_today | 东方财富个股资金流分类口径下，当日中单净流入金额，等于中单流入减中单流出；此分类不表示投资者账户身份。 | 元 | `verified` |
 
-### `f8` — incomplete
+### `f8` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f8` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f8` | eastmoney_stock_get_f8 | 东方财富个股行情 stock/get：换手率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | % | `verified` |
 | 东财-ulist239(np/get) · `f8` | f8 | — | — | `verified` |
 
 ### `f80` — ambiguous
@@ -2129,13 +2129,13 @@
 | 东财-push2(stock/get) · `f80` | stock_trading_session_intervals | 该证券当日宽泛交易时段区间列表。源值为 JSON 数组，每项 `b` / `e` 是北京时间 YYYYMMDDHHmm；区间覆盖交易会话，下午区间包含收盘集合竞价，不等同于连续竞价分段。 | 数组；时间戳格式 YYYYMMDDHHmm（北京时间） | `verified` |
 | 东财-ulist239(np/get) · `f80` | f80 | — | — | `verified` |
 
-### `f81` — incomplete
+### `f81` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f81` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f81` | eastmoney_stock_get_f81 | 东方财富个股行情 stock/get：中单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | % | `verified` |
 | 东财-ulist239(np/get) · `f81` | f81 | — | — | `verified` |
 
 ### `f82` — incomplete
@@ -2184,22 +2184,22 @@
 | 东财-push2(stock/get) · `f86` | f86 | 当日收盘/最后行情时间戳 | Unix 秒 | `verified` |
 | 东财-ulist239(np/get) · `f86` | f86 | — | — | `verified` |
 
-### `f87` — incomplete
+### `f87` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f87` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f87` | eastmoney_stock_get_f87 | 东方财富个股行情 stock/get：小单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | % | `verified` |
 | 东财-ulist239(np/get) · `f87` | f87 | — | — | `verified` |
 
-### `f9` — incomplete
+### `f9` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f9` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f9` | eastmoney_stock_get_f9 | 东方财富个股行情 stock/get：市盈率；官方前端分别提供动态市盈率和市盈率 TTM 展示，适用市场规则未确认。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | — | `verified` |
 | 东财-ulist239(np/get) · `f9` | f9 | 市盈率（动态/最新报告期年化） | 倍 | `verified` |
 
 ### `f92` — incomplete
@@ -3210,6 +3210,7 @@
 | 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_START_DATE` | convertible_bond_conversion_start_date | 可转债进入转股期的开始日期；不是发行日或起息日。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].TRANSFER_VALUE` | convertible_bond_conversion_value | 东方财富可转债详情页显示的转股价值。当前样本中与100×正股价/当前转股价按4位小数计算相符；该公式是样本观察，未认定为官网发布的统一算法。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].VALUE_DATE` | convertible_bond_issue_interest_start_date | 债券计息起始日；与本批样本中同值的申购日期语义不同。 | `verified` |
+| 东财-push2(stock/get) | `f10` | eastmoney_stock_get_f10 | 东方财富个股行情 stock/get：量比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f103` | ocf_ttm(f103) | 经营活动现金流量净额 TTM：上年全年 + 本年最新报告期年初至今 − 上年同期年初至今；合并现金流口径。 | `verified` |
 | 东财-push2(stock/get) | `f107` | f107 | 市场标记（布尔 0/1，北交=0） | `verified` |
 | 东财-push2(stock/get) | `f108` | eps_ttm(f108) | 归母净利润 TTM 按当前总股本折算的每股收益；TTM 归母净利润 = 上年度全年归母净利润 + 本年度最新报告期年初至今归母净利润 - 上年度同期年初至今归母净利润，分母为 Push2 f84 当前总股本。不是扣非 EPS，也不推断法定基本/稀释 EPS 的加权平均股数口径。 | `verified` |
@@ -3239,13 +3240,25 @@
 | 东财-push2(stock/get) | `f176` | f176 | 按最新报告期年初至期末累计营收年化的市销率；在已观察到的季度中，按 f116 总市值 ÷ (f183 × 4 / q) 计算，q 为最新报告期季度序号。当前实证覆盖 Q2、Q3，不等同市销率 TTM，也不外推 Q1、Q4。发行人报告样本确认了 f183 对应的报告期累计营收，但本定义不统一各行业财报中的具体行项目名称。 | `verified` |
 | 东财-push2(stock/get) | `f178` | fund_main_flow_daily_history_5d | Push2 stock/get 返回的 5 条带日期主力资金净流入日记录数组；每项 date（YYYY-MM-DD）为该项数据日期，mainNetAmt 为对应日期的主力资金净流入金额（元）。数组日期按新到旧排列。保留样本中最新日期均早于同记录 f86 响应日期；576 条可与同证券同日期 Push2 f137 对照的记录全部精确相等（214 个去重证券-日期对，0 反例）。 | `verified` |
 | 东财-push2(stock/get) | `f19` | f19 | 买入价或买一价 | `verified` |
+| 东财-push2(stock/get) | `f2` | eastmoney_stock_get_f2 | 东方财富个股行情 stock/get：最新价。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
+| 东财-push2(stock/get) | `f23` | eastmoney_stock_get_f23 | 东方财富个股行情 stock/get：市净率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f250` | H 股上一香港交易日收盘价 | 该 A 股记录关联 H 股证券的上一香港交易日正式收盘价。此字段所指价格日期早于同一记录行的行情观测日期；同一行的已验证 Push2 f86 只确认观测日期。 | `verified` |
+| 东财-push2(stock/get) | `f3` | eastmoney_stock_get_f3 | 东方财富个股行情 stock/get：涨跌幅；官网按证券类型亦有 BP 展示，单位依展示上下文。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f39` | f39 | 卖出价或卖一价 | `verified` |
+| 东财-push2(stock/get) | `f4` | eastmoney_stock_get_f4 | 东方财富个股行情 stock/get：涨跌额。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f55` | f55 | 基本每股收益计算值（最新报告期归母净利润/最新总股本） | `verified` |
 | 东财-push2(stock/get) | `f59` | quote_price_precision_digits | 该证券实时行情报价的显示小数位数；在 fltt=1 响应中用于将价格整数还原为 fltt=2 报价。 | `verified` |
 | 东财-push2(stock/get) | `f62` | f62 | 最新已发布报告期的季度序号（如 2=中报、3=三季报；不含年份） | `verified` |
+| 东财-push2(stock/get) | `f66` | eastmoney_stock_get_f66 | 东方财富个股行情 stock/get：超大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
+| 东财-push2(stock/get) | `f69` | eastmoney_stock_get_f69 | 东方财富个股行情 stock/get：超大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
+| 东财-push2(stock/get) | `f72` | eastmoney_stock_get_f72 | 东方财富个股行情 stock/get：大单净流入。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
+| 东财-push2(stock/get) | `f75` | eastmoney_stock_get_f75 | 东方财富个股行情 stock/get：大单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
+| 东财-push2(stock/get) | `f8` | eastmoney_stock_get_f8 | 东方财富个股行情 stock/get：换手率。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f80` | stock_trading_session_intervals | 该证券当日宽泛交易时段区间列表。源值为 JSON 数组，每项 `b` / `e` 是北京时间 YYYYMMDDHHmm；区间覆盖交易会话，下午区间包含收盘集合竞价，不等同于连续竞价分段。 | `verified` |
+| 东财-push2(stock/get) | `f81` | eastmoney_stock_get_f81 | 东方财富个股行情 stock/get：中单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f86` | f86 | 当日收盘/最后行情时间戳 | `verified` |
+| 东财-push2(stock/get) | `f87` | eastmoney_stock_get_f87 | 东方财富个股行情 stock/get：小单净占比。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
+| 东财-push2(stock/get) | `f9` | eastmoney_stock_get_f9 | 东方财富个股行情 stock/get：市盈率；官方前端分别提供动态市盈率和市盈率 TTM 展示，适用市场规则未确认。仅确认官方前端字段角色，未据此推定所有市场的刷新时点或原始缩放。 | `verified` |
 | 东财-push2(stock/get) | `f92` | f92 | 每股净资产计算值（最新公告归母股东权益剔除其他权益工具后/最新总股本） | `verified` |
 | 东财-push2ex | `amplitude_pct` | amplitude_pct | 振幅；项目适配器输出键，对应 Eastmoney Push2EX 响应字段 zf。 | `verified` |
 | 东财-push2ex | `change_pct` | change_pct | 当日涨跌幅（百分比）；接口原始值保留比 KPL col_22 更多的小数位，三个有效日期 271 组对照均在 0.02 个百分点内，按两位小数四舍五入后相等。 | `verified` |

@@ -90,6 +90,19 @@ def test_kpl_detail_capture_preserves_raw_columns_and_pid_type() -> None:
     assert result[0]["__raw_row__"] == row
 
 
+@pytest.mark.parametrize(
+    ("day", "host", "controller"),
+    [(None, "hwhq", "HomeDingPan"), ("2026-12-04", "his", "HisHomeDingPan")],
+)
+def test_kpl_detail_routes_live_and_historical_requests(day, host, controller) -> None:
+    with patch.object(sc_kpl, "_post", return_value={"errcode": "0", "info": []}) as post:
+        assert sc_kpl.get_kpl_limit_up_detail(date=day) == []
+    actual_host, params = post.call_args.args
+    assert actual_host == host
+    assert params["c"] == controller
+    assert params.get("Day") == day
+
+
 def test_kpl_plate_strength_capture_preserves_source_columns() -> None:
     row = ["BK0001", "AI", 1, 2, 3, 4, 5, 6, 7, 8, 9, "skip", 10, 11, 12, 13, 14]
     with patch.object(sc_kpl, "_post", return_value={"errcode": "0", "list": [row]}) as post:

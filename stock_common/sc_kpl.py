@@ -312,6 +312,7 @@ def get_kpl_limit_up_detail(
     """KPL 连板梯队（DailyLimitPerformance）——涨停股明细（涨停原因/封单/主力）。
 
     字典 §12.17：PidType=1 首板 / 2 二板 / 3 三板 / 4 四板 / 5 更高
+    历史查询使用 HisHomeDingPan，实时查询使用 HomeDingPan。
     当前归一化字段使用 row[0:2]、row[4:13]、row[14]、row[17]、row[19]；其余位置仅在
     capture_raw=True 时保留于 raw_columns，不应按旧注释中的常量或字段猜测写入业务输出。
     2026-11-06 的历史实证裁决已将 raw_columns.col_15（当前连续涨停板数）、col_21（现价）
@@ -331,7 +332,7 @@ def get_kpl_limit_up_detail(
             "a": "DailyLimitPerformance",
             "Order": 0,
             "st": 2000,
-            "c": "HomeDingPan",
+            "c": "HisHomeDingPan" if date else "HomeDingPan",
             "Index": 0,
             "PidType": pid_type,
             "Type": 4,

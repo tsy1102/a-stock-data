@@ -1,0 +1,61 @@
+{
+  "request": {
+    "host": "apphis.longhuvip.com",
+    "a": "DailyLimitPerformance",
+    "PidType": 1,
+    "Type": 4
+  },
+  "summary": [
+    {
+      "date": "20261204",
+      "controller": "HomeDingPan",
+      "errcode": 1020
+    },
+    {
+      "date": "20261204",
+      "controller": "HisHomeDingPan",
+      "errcode": "0",
+      "raw_sha256": "c83c3377e8e2f0dcb5a0b85d51136b92bef1712886574b41544aecccd69729df",
+      "meta_sha256": "73611918e49971e749a11f6b5bd5909da824a40590cce77b3e01a02059842c8c",
+      "source_trade_date": "2026-12-04",
+      "capture_date": "2026-12-04"
+    },
+    {
+      "date": "20261126",
+      "controller": "HomeDingPan",
+      "errcode": 1020
+    },
+    {
+      "date": "20261126",
+      "controller": "HisHomeDingPan",
+      "errcode": "0",
+      "raw_sha256": "a064357fb67ea33b6e20c4fc70c7e006ff93453fa05684a95b70e6766e82d346",
+      "meta_sha256": "0786d0bb5a34ce7d0f1420e3e7ca033b2d450198cef6aca32c6583a4ca4f0827",
+      "source_trade_date": "2026-11-26",
+      "capture_date": "2026-11-26"
+    },
+    {
+      "date": "20261124",
+      "controller": "HomeDingPan",
+      "errcode": 1020
+    },
+    {
+      "date": "20261124",
+      "controller": "HisHomeDingPan",
+      "errcode": "0",
+      "raw_sha256": "ac77febe48d53334fab1abf2cc194ace615d9b28f9b045ff3ec17a367ceb77e0",
+      "meta_sha256": "01b70b731c686be722703dd6e198502c34178069436307e5ce26b637af02eaf4",
+      "source_trade_date": "2026-11-24",
+      "capture_date": "2026-11-24"
+    }
+  ],
+  "matching_rows": 103,
+  "fields": [
+    "zt_time",
+    "seal_amount",
+    "max_seal",
+    "main_inflow",
+    "amount",
+    "turnover_real"
+  ]
+}

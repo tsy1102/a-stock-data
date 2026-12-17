@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-17",
+  "evidence_file": "docs/field_verification/research/20261217_eventdc_ipo_oneword_numeric_evidence.md",
+  "evidence_sha256": "83a604046ebf4fb4c13d6224a32bbb479e8b19a7c210fdef9a98d6f2bb90f7e4",
+  "decisions": [
+    {
+      "id": "20261217-eastmoney-ipo-oneword-numeric",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].CONTINUOUS_ONEWORD_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_consecutive_one_word_board_count_numeric",
+      "meaning": "东财 IPO 连续一字板数量的数值型字段。非空样本与官网展示的数量一致；缺失不代表零，完整计数规则未确认。",
+      "unit": "板",
+      "section": "东财 IPO 连续一字板数值字段来源内核验",
+      "rationale": "同报告 3845 条数量有值的记录中，目标字段非空 1527 条与官方展示数量全部相同，2318 条为空。只确认已观察到的数值型数量角色。",
+      "sample": {
+        "scope": "RPTA_APP_IPOAPPLY 连续一字板数量非零的 3845 个证券，目标非空 1527 条全部一致，2318 条空值排除。",
+        "comparison_count": 1527,
+        "matched_count": 1527,
+        "counterexample_count": 0,
+        "stock_count": 1527,
+        "official_report_count": 0,
+        "excluded_count": 2318
+      }
+    }
+  ]
+}

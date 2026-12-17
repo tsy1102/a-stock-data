@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 927 条逐源记录。
+> 聚合歧义 182 个 code；聚合定义不完整 98 个 code；疑似合并文本 928 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3072,6 +3072,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CHANGE_RATE` | ipo_latest_quote_change_rate_pct | IPO 列表所列的最新报价涨跌幅；5 条同股同日可比样本与官方最新报价涨幅值一致。 对未核明的来源实际报价日不外推为采集目标数据日。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CLOSE_PRICE` | ipo_record_first_day_close_price | 该证券上市首日收盘价；不是当前最新价或发行价。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].CONTINUOUS_1WORD_NUM` | ipo_consecutive_one_word_board_count | 该 IPO 记录对应股票连续一字板数；东方财富页面不对注册制 IPO 统计此指标，空值不得解释为零。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].CONTINUOUS_ONEWORD_NUM` | eastmoney_ipo_consecutive_one_word_board_count_numeric | 东财 IPO 连续一字板数量的数值型字段。非空样本与官网展示的数量一致；缺失不代表零，完整计数规则未确认。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].DEC_SUMFINA` | ipo_gross_funds_raised_native_unit | IPO 募集资金总额。两份发行人正式文件与接口值经单位换算后吻合；另有 420/500 条记录与 ISSUE_PRICE × ISSUE_NUM（万股）按市场原生单位折算相符。其余 80 条差异未逐项归因，不视为公式反例。沪深以亿元计，北交所以元计。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].EACHBALLOT_SHARES` | ipo_lottery_lot_shares | 中一签对应的获配股数；与 MZYQ_PAY_FUND / ISSUE_PRICE 的反算在 343 条可比记录中一致。按发行板块/时期保留实际股数，不假设所有历史签号都固定为 500 股。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].FREECAP_AVG_LOWER` | eastmoney_ipo_offline_min_market_value | 网下申购需配市值门槛金额；目标原始单位为元，页面以万元展示。 | `verified` |

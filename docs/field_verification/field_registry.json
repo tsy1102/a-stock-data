@@ -26,13 +26,13 @@
       "registry_status_only_single_source": 238,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
-      "runtime_path_unregistered": 43,
+      "runtime_path_unregistered": 42,
       "source_scoped_reference_status": 4,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 443,
-      "verified": 2251,
-      "verified_by_empirical_addendum": 506,
+      "unverified": 442,
+      "verified": 2252,
+      "verified_by_empirical_addendum": 507,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
       "verified_by_source_contract": 867
@@ -25724,20 +25724,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "东财 IPO 老股转让数量来源内核验",
+      "canonical": "eastmoney_ipo_existing_shares_transferred",
+      "meaning": "东财 IPO 记录中的老股转让数量。与同提供方新股详情报告同名字段一致，发行人披露的万股换算后与原值吻合；空值不等于零。",
+      "unit": "股",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].PAGE_PREDICT_PE1",
@@ -49837,6 +49834,9 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ipo_consecutive_one_word_board_count_sort_key": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "eastmoney_ipo_existing_shares_transferred": [
       "东财-event_dc(IPO发行记录)"
     ]
   },
@@ -368717,23 +368717,76 @@
       "code": "ipo_calendar[].ORIG_TRANSFER_NUM",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].ORIG_TRANSFER_NUM",
       "path": "ipo_calendar[].ORIG_TRANSFER_NUM",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "eastmoney_ipo_existing_shares_transferred",
+      "meaning": "东财 IPO 记录中的老股转让数量。与同提供方新股详情报告同名字段一致，发行人披露的万股换算后与原值吻合；空值不等于零。",
+      "unit": "股",
+      "section": "东财 IPO 老股转让数量来源内核验",
+      "sections": [
+        "东财 IPO 老股转让数量来源内核验"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_empirical_addendum",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
         "registry_aggregate_status": null,
         "registry_aggregate_sources": [],
         "values": [
-          "runtime_path_unregistered"
-        ]
+          "verified"
+        ],
+        "adjudication_ids": [
+          "20261217-eastmoney-ipo-old-shares"
+        ],
+        "evidence_basis": "empirical_source_field_semantics",
+        "evidence_level": "E3",
+        "evidence_file": "research/20261217_eventdc_ipo_old_shares_evidence.md",
+        "evidence_sha256": "111a5b63ce36e25e3b17c04d30d54f2939b8abbf243507c04ed96207105ebe28",
+        "sample": {
+          "scope": "东财两报告全部 62 个非零证券；其中 3 个发行人披露核验，59 个无本次发行人文件对照。",
+          "comparison_count": 62,
+          "matched_count": 62,
+          "counterexample_count": 0,
+          "stock_count": 62,
+          "official_report_count": 3,
+          "excluded_count": 0
+        }
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "东财 IPO 老股转让数量来源内核验",
+          "canonical": "eastmoney_ipo_existing_shares_transferred",
+          "meaning": "东财 IPO 记录中的老股转让数量。与同提供方新股详情报告同名字段一致，发行人披露的万股换算后与原值吻合；空值不等于零。",
+          "unit": "股",
+          "status_raw": "E3 empirical source-field semantic adjudication 2026-12-17",
+          "status": "verified",
+          "adjudication_id": "20261217-eastmoney-ipo-old-shares",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "evidence_file": "research/20261217_eventdc_ipo_old_shares_evidence.md",
+          "evidence_sha256": "111a5b63ce36e25e3b17c04d30d54f2939b8abbf243507c04ed96207105ebe28",
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_existing_shares_transferred",
+              "meaning": "东财 IPO 记录中的老股转让数量。与同提供方新股详情报告同名字段一致，发行人披露的万股换算后与原值吻合；空值不等于零。",
+              "unit": "股"
+            }
+          },
+          "sample": {
+            "scope": "东财两报告全部 62 个非零证券；其中 3 个发行人披露核验，59 个无本次发行人文件对照。",
+            "comparison_count": 62,
+            "matched_count": 62,
+            "counterexample_count": 0,
+            "stock_count": 62,
+            "official_report_count": 3,
+            "excluded_count": 0
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -368743,7 +368796,50 @@
           "path": "ipo_calendar[].ORIG_TRANSFER_NUM"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261217-eastmoney-ipo-old-shares",
+          "action": "verify_empirical_source_semantics",
+          "status": "verified",
+          "reviewer": "Codex source-semantic audit",
+          "reviewed_on": "2026-12-17",
+          "decision_file": "adjudications/20261217_eventdc_ipo_old_shares.json",
+          "evidence_file": "research/20261217_eventdc_ipo_old_shares_evidence.md",
+          "evidence_sha256": "111a5b63ce36e25e3b17c04d30d54f2939b8abbf243507c04ed96207105ebe28",
+          "evidence_basis": "empirical_source_field_semantics",
+          "evidence_level": "E3",
+          "previous_status": "unverified",
+          "previous_status_resolution": "runtime_path_unregistered",
+          "previous_metadata": {
+            "canonical": "",
+            "meaning": "",
+            "unit": ""
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_existing_shares_transferred",
+              "meaning": "东财 IPO 记录中的老股转让数量。与同提供方新股详情报告同名字段一致，发行人披露的万股换算后与原值吻合；空值不等于零。",
+              "unit": "股"
+            }
+          },
+          "previous_attribute_conflicts": null,
+          "rationale": "62 个非空证券的 IPO 与详情报告同值，官方详情脚本明确标注老股转让数量，三份发行人披露验证单位及业务口径。",
+          "sample": {
+            "scope": "东财两报告全部 62 个非零证券；其中 3 个发行人披露核验，59 个无本次发行人文件对照。",
+            "comparison_count": 62,
+            "matched_count": 62,
+            "counterexample_count": 0,
+            "stock_count": 62,
+            "official_report_count": 3,
+            "excluded_count": 0
+          }
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",

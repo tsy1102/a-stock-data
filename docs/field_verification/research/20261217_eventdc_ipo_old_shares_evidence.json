@@ -1,0 +1,773 @@
+{
+  "date": "2026-12-17",
+  "endpoint": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "queries": {
+    "ipo": {
+      "reportName": "RPTA_APP_IPOAPPLY",
+      "columns": "SECURITY_CODE,SECURITY_NAME,ORIG_TRANSFER_NUM,ISSUE_NUM,ONLINE_ISSUE_NUM,LISTING_DATE",
+      "filter": "(ORIG_TRANSFER_NUM>0)",
+      "pageSize": 20,
+      "pageNumber": 1,
+      "sortColumns": "SECURITY_CODE",
+      "sortTypes": "1",
+      "source": "WEB",
+      "client": "WEB"
+    },
+    "detail_report": "RPT_IPO_OTHERDETAILS",
+    "detail_columns": "SECURITY_CODE,ORIG_TRANSFER_NUM",
+    "detail_filter": "SECURITY_CODE in (the 62 listed codes)"
+  },
+  "ipo": [
+    {
+      "SECURITY_CODE": "002707",
+      "SECURITY_NAME": "众信旅游",
+      "ORIG_TRANSFER_NUM": 7285000,
+      "ISSUE_NUM": 1457.5,
+      "ONLINE_ISSUE_NUM": 10202500,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002708",
+      "SECURITY_NAME": "光洋股份",
+      "ORIG_TRANSFER_NUM": 370000,
+      "ISSUE_NUM": 3320,
+      "ONLINE_ISSUE_NUM": 26480000,
+      "LISTING_DATE": "2014-01-21 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002709",
+      "SECURITY_NAME": "天赐材料",
+      "ORIG_TRANSFER_NUM": 8491800,
+      "ISSUE_NUM": 3010.5,
+      "ONLINE_ISSUE_NUM": 24042000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002712",
+      "SECURITY_NAME": "思美传媒",
+      "ORIG_TRANSFER_NUM": 8978369,
+      "ISSUE_NUM": 2132.9878,
+      "ONLINE_ISSUE_NUM": 17032000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002713",
+      "SECURITY_NAME": "东易日盛",
+      "ORIG_TRANSFER_NUM": 7089643,
+      "ISSUE_NUM": 3121.0119,
+      "ONLINE_ISSUE_NUM": 24484500,
+      "LISTING_DATE": "2014-02-19 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002714",
+      "SECURITY_NAME": "牧原股份",
+      "ORIG_TRANSFER_NUM": 30500000,
+      "ISSUE_NUM": 6050,
+      "ONLINE_ISSUE_NUM": 24200000,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002716",
+      "SECURITY_NAME": "湖南白银",
+      "ORIG_TRANSFER_NUM": 4623654,
+      "ISSUE_NUM": 5719.2116,
+      "ONLINE_ISSUE_NUM": 22876500,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002718",
+      "SECURITY_NAME": "友邦吊顶",
+      "ORIG_TRANSFER_NUM": 6500000,
+      "ISSUE_NUM": 1310,
+      "ONLINE_ISSUE_NUM": 6550000,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002719",
+      "SECURITY_NAME": "ST麦趣",
+      "ORIG_TRANSFER_NUM": 9790000,
+      "ISSUE_NUM": 2290,
+      "ONLINE_ISSUE_NUM": 13740000,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002721",
+      "SECURITY_NAME": "金一文化",
+      "ORIG_TRANSFER_NUM": 16562500,
+      "ISSUE_NUM": 4181.25,
+      "ONLINE_ISSUE_NUM": 25087500,
+      "LISTING_DATE": "2014-01-27 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002722",
+      "SECURITY_NAME": "物产金轮",
+      "ORIG_TRANSFER_NUM": 3000000,
+      "ISSUE_NUM": 3360,
+      "ONLINE_ISSUE_NUM": 26440000,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002749",
+      "SECURITY_NAME": "国光股份",
+      "ORIG_TRANSFER_NUM": 3750000,
+      "ISSUE_NUM": 1875,
+      "ONLINE_ISSUE_NUM": 13500000,
+      "LISTING_DATE": "2015-03-20 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002791",
+      "SECURITY_NAME": "坚朗五金",
+      "ORIG_TRANSFER_NUM": 9230000,
+      "ISSUE_NUM": 5359,
+      "ONLINE_ISSUE_NUM": 39924000,
+      "LISTING_DATE": "2016-03-29 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002792",
+      "SECURITY_NAME": "通宇通讯",
+      "ORIG_TRANSFER_NUM": 7500000,
+      "ISSUE_NUM": 3750,
+      "ONLINE_ISSUE_NUM": 27000000,
+      "LISTING_DATE": "2016-03-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002821",
+      "SECURITY_NAME": "凯莱英",
+      "ORIG_TRANSFER_NUM": 5352375,
+      "ISSUE_NUM": 2821.5875,
+      "ONLINE_ISSUE_NUM": 20577500,
+      "LISTING_DATE": "2016-11-18 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002859",
+      "SECURITY_NAME": "洁美科技",
+      "ORIG_TRANSFER_NUM": 2290000,
+      "ISSUE_NUM": 2557,
+      "ONLINE_ISSUE_NUM": 20952000,
+      "LISTING_DATE": "2017-04-07 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002860",
+      "SECURITY_NAME": "星帅尔",
+      "ORIG_TRANSFER_NUM": 3794670,
+      "ISSUE_NUM": 1899.467,
+      "ONLINE_ISSUE_NUM": 13680000,
+      "LISTING_DATE": "2017-04-12 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002892",
+      "SECURITY_NAME": "科力尔",
+      "ORIG_TRANSFER_NUM": 3300000,
+      "ISSUE_NUM": 2090,
+      "ONLINE_ISSUE_NUM": 15840000,
+      "LISTING_DATE": "2017-08-17 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "002952",
+      "SECURITY_NAME": "亚世光电",
+      "ORIG_TRANSFER_NUM": 3020000,
+      "ISSUE_NUM": 1826,
+      "ONLINE_ISSUE_NUM": 13716000,
+      "LISTING_DATE": "2019-03-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300357",
+      "SECURITY_NAME": "我武生物",
+      "ORIG_TRANSFER_NUM": 14250000,
+      "ISSUE_NUM": 2525,
+      "ONLINE_ISSUE_NUM": 20200000,
+      "LISTING_DATE": "2014-01-21 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300358",
+      "SECURITY_NAME": "楚天科技",
+      "ORIG_TRANSFER_NUM": 11250563,
+      "ISSUE_NUM": 1824.9813,
+      "ONLINE_ISSUE_NUM": 10950000,
+      "LISTING_DATE": "2014-01-21 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300359",
+      "SECURITY_NAME": "全通教育",
+      "ORIG_TRANSFER_NUM": 11500000,
+      "ISSUE_NUM": 1630,
+      "ONLINE_ISSUE_NUM": 9780000,
+      "LISTING_DATE": "2014-01-21 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300360",
+      "SECURITY_NAME": "炬华科技",
+      "ORIG_TRANSFER_NUM": 15600000,
+      "ISSUE_NUM": 1988,
+      "ONLINE_ISSUE_NUM": 11928000,
+      "LISTING_DATE": "2014-01-21 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300363",
+      "SECURITY_NAME": "博腾股份",
+      "ORIG_TRANSFER_NUM": 15000000,
+      "ISSUE_NUM": 2725,
+      "ONLINE_ISSUE_NUM": 21800000,
+      "LISTING_DATE": "2014-01-29 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300365",
+      "SECURITY_NAME": "恒华科技",
+      "ORIG_TRANSFER_NUM": 5760000,
+      "ISSUE_NUM": 1208,
+      "ONLINE_ISSUE_NUM": 6036000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300366",
+      "SECURITY_NAME": "创意信息",
+      "ORIG_TRANSFER_NUM": 7137500,
+      "ISSUE_NUM": 1428.75,
+      "ONLINE_ISSUE_NUM": 8572500,
+      "LISTING_DATE": "2014-01-27 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300368",
+      "SECURITY_NAME": "汇金股份",
+      "ORIG_TRANSFER_NUM": 3575000,
+      "ISSUE_NUM": 1547.5,
+      "ONLINE_ISSUE_NUM": 12380000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300369",
+      "SECURITY_NAME": "绿盟科技",
+      "ORIG_TRANSFER_NUM": 11550000,
+      "ISSUE_NUM": 2115,
+      "ONLINE_ISSUE_NUM": 8460000,
+      "LISTING_DATE": "2014-01-29 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300370",
+      "SECURITY_NAME": "安控科技",
+      "ORIG_TRANSFER_NUM": 8494300,
+      "ISSUE_NUM": 1345,
+      "ONLINE_ISSUE_NUM": 7640000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300371",
+      "SECURITY_NAME": "汇中股份",
+      "ORIG_TRANSFER_NUM": 6000000,
+      "ISSUE_NUM": 1200,
+      "ONLINE_ISSUE_NUM": 7200000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300373",
+      "SECURITY_NAME": "扬杰科技",
+      "ORIG_TRANSFER_NUM": 7200000,
+      "ISSUE_NUM": 2060,
+      "ONLINE_ISSUE_NUM": 16480000,
+      "LISTING_DATE": "2014-01-23 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300375",
+      "SECURITY_NAME": "鹏翎股份",
+      "ORIG_TRANSFER_NUM": 10500000,
+      "ISSUE_NUM": 2220,
+      "ONLINE_ISSUE_NUM": 11140000,
+      "LISTING_DATE": "2014-01-27 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300376",
+      "SECURITY_NAME": "易事特",
+      "ORIG_TRANSFER_NUM": 11000000,
+      "ISSUE_NUM": 2239,
+      "ONLINE_ISSUE_NUM": 17912000,
+      "LISTING_DATE": "2014-01-27 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300377",
+      "SECURITY_NAME": "赢时胜",
+      "ORIG_TRANSFER_NUM": 3500000,
+      "ISSUE_NUM": 1385,
+      "ONLINE_ISSUE_NUM": 6925000,
+      "LISTING_DATE": "2014-01-27 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300378",
+      "SECURITY_NAME": "鼎捷数智",
+      "ORIG_TRANSFER_NUM": 1215319,
+      "ISSUE_NUM": 3000,
+      "ONLINE_ISSUE_NUM": 18000000,
+      "LISTING_DATE": "2014-01-27 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300380",
+      "SECURITY_NAME": "安硕信息",
+      "ORIG_TRANSFER_NUM": 8460000,
+      "ISSUE_NUM": 1718,
+      "ONLINE_ISSUE_NUM": 10308000,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300381",
+      "SECURITY_NAME": "溢多利",
+      "ORIG_TRANSFER_NUM": 4650000,
+      "ISSUE_NUM": 1145,
+      "ONLINE_ISSUE_NUM": 6870000,
+      "LISTING_DATE": "2014-01-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300382",
+      "SECURITY_NAME": "斯莱克",
+      "ORIG_TRANSFER_NUM": 6072259,
+      "ISSUE_NUM": 1330.9247,
+      "ONLINE_ISSUE_NUM": 7985500,
+      "LISTING_DATE": "2014-01-29 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300383",
+      "SECURITY_NAME": "光环新网",
+      "ORIG_TRANSFER_NUM": 4865000,
+      "ISSUE_NUM": 1364.5,
+      "ONLINE_ISSUE_NUM": 8187000,
+      "LISTING_DATE": "2014-01-29 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300386",
+      "SECURITY_NAME": "飞天诚信",
+      "ORIG_TRANSFER_NUM": 3750000,
+      "ISSUE_NUM": 2376,
+      "ONLINE_ISSUE_NUM": 18009000,
+      "LISTING_DATE": "2014-06-26 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300387",
+      "SECURITY_NAME": "富邦科技",
+      "ORIG_TRANSFER_NUM": 2260000,
+      "ISSUE_NUM": 1525,
+      "ONLINE_ISSUE_NUM": 11691000,
+      "LISTING_DATE": "2014-07-02 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300389",
+      "SECURITY_NAME": "艾比森",
+      "ORIG_TRANSFER_NUM": 4190000,
+      "ISSUE_NUM": 1966,
+      "ONLINE_ISSUE_NUM": 13923000,
+      "LISTING_DATE": "2014-08-01 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300390",
+      "SECURITY_NAME": "天华新能",
+      "ORIG_TRANSFER_NUM": 3920000,
+      "ISSUE_NUM": 1950,
+      "ONLINE_ISSUE_NUM": 14022000,
+      "LISTING_DATE": "2014-07-31 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300393",
+      "SECURITY_NAME": "中来股份",
+      "ORIG_TRANSFER_NUM": 6390000,
+      "ISSUE_NUM": 2988,
+      "ONLINE_ISSUE_NUM": 21141000,
+      "LISTING_DATE": "2014-09-12 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300394",
+      "SECURITY_NAME": "天孚通信",
+      "ORIG_TRANSFER_NUM": 3350000,
+      "ISSUE_NUM": 1859,
+      "ONLINE_ISSUE_NUM": 13716000,
+      "LISTING_DATE": "2015-02-17 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300406",
+      "SECURITY_NAME": "九强生物",
+      "ORIG_TRANSFER_NUM": 6680000,
+      "ISSUE_NUM": 3111,
+      "ONLINE_ISSUE_NUM": 21987000,
+      "LISTING_DATE": "2014-10-30 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300436",
+      "SECURITY_NAME": "广生堂",
+      "ORIG_TRANSFER_NUM": 3500000,
+      "ISSUE_NUM": 1750,
+      "ONLINE_ISSUE_NUM": 12600000,
+      "LISTING_DATE": "2015-04-22 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300443",
+      "SECURITY_NAME": "金雷股份",
+      "ORIG_TRANSFER_NUM": 2810000,
+      "ISSUE_NUM": 1407,
+      "ONLINE_ISSUE_NUM": 10134000,
+      "LISTING_DATE": "2015-04-22 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300463",
+      "SECURITY_NAME": "迈克生物",
+      "ORIG_TRANSFER_NUM": 9000000,
+      "ISSUE_NUM": 4650,
+      "ONLINE_ISSUE_NUM": 33750000,
+      "LISTING_DATE": "2015-05-28 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300471",
+      "SECURITY_NAME": "厚普股份",
+      "ORIG_TRANSFER_NUM": 3000000,
+      "ISSUE_NUM": 1780,
+      "ONLINE_ISSUE_NUM": 13320000,
+      "LISTING_DATE": "2015-06-11 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300477",
+      "SECURITY_NAME": "ST合纵",
+      "ORIG_TRANSFER_NUM": 1045000,
+      "ISSUE_NUM": 2704.5,
+      "ONLINE_ISSUE_NUM": 23400000,
+      "LISTING_DATE": "2015-06-10 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300488",
+      "SECURITY_NAME": "恒锋工具",
+      "ORIG_TRANSFER_NUM": 3120000,
+      "ISSUE_NUM": 1563,
+      "ONLINE_ISSUE_NUM": 11259000,
+      "LISTING_DATE": "2015-07-01 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300508",
+      "SECURITY_NAME": "维宏股份",
+      "ORIG_TRANSFER_NUM": 2390000,
+      "ISSUE_NUM": 1421,
+      "ONLINE_ISSUE_NUM": 10638000,
+      "LISTING_DATE": "2016-04-19 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "300713",
+      "SECURITY_NAME": "英可瑞",
+      "ORIG_TRANSFER_NUM": 2656250,
+      "ISSUE_NUM": 1328.125,
+      "ONLINE_ISSUE_NUM": 9562500,
+      "LISTING_DATE": "2017-11-01 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603005",
+      "SECURITY_NAME": "晶方科技",
+      "ORIG_TRANSFER_NUM": 19477284,
+      "ISSUE_NUM": 5667.4239,
+      "ONLINE_ISSUE_NUM": 45330000,
+      "LISTING_DATE": "2014-02-10 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603156",
+      "SECURITY_NAME": "养元饮品",
+      "ORIG_TRANSFER_NUM": 10755000,
+      "ISSUE_NUM": 5380.5,
+      "ONLINE_ISSUE_NUM": 38745000,
+      "LISTING_DATE": "2018-02-12 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603288",
+      "SECURITY_NAME": "海天味业",
+      "ORIG_TRANSFER_NUM": 37350000,
+      "ISSUE_NUM": 7485,
+      "ONLINE_ISSUE_NUM": 44910000,
+      "LISTING_DATE": "2014-02-11 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603368",
+      "SECURITY_NAME": "柳药集团",
+      "ORIG_TRANSFER_NUM": 5625000,
+      "ISSUE_NUM": 2812.5,
+      "ONLINE_ISSUE_NUM": 20250000,
+      "LISTING_DATE": "2014-12-04 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603606",
+      "SECURITY_NAME": "东方电缆",
+      "ORIG_TRANSFER_NUM": 4000000,
+      "ISSUE_NUM": 3535,
+      "ONLINE_ISSUE_NUM": 28215000,
+      "LISTING_DATE": "2014-10-15 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603660",
+      "SECURITY_NAME": "苏州科达",
+      "ORIG_TRANSFER_NUM": 12500000,
+      "ISSUE_NUM": 6250,
+      "ONLINE_ISSUE_NUM": 45000000,
+      "LISTING_DATE": "2016-12-01 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603699",
+      "SECURITY_NAME": "纽威股份",
+      "ORIG_TRANSFER_NUM": 32500000,
+      "ISSUE_NUM": 8250,
+      "ONLINE_ISSUE_NUM": 41250000,
+      "LISTING_DATE": "2014-01-17 00:00:00"
+    },
+    {
+      "SECURITY_CODE": "603823",
+      "SECURITY_NAME": "百合花",
+      "ORIG_TRANSFER_NUM": 11250000,
+      "ISSUE_NUM": 5625,
+      "ONLINE_ISSUE_NUM": 40500000,
+      "LISTING_DATE": "2016-12-20 00:00:00"
+    }
+  ],
+  "detail": [
+    {
+      "SECURITY_CODE": "002791",
+      "ORIG_TRANSFER_NUM": 9230000
+    },
+    {
+      "SECURITY_CODE": "002709",
+      "ORIG_TRANSFER_NUM": 8491800
+    },
+    {
+      "SECURITY_CODE": "002860",
+      "ORIG_TRANSFER_NUM": 3794670
+    },
+    {
+      "SECURITY_CODE": "002859",
+      "ORIG_TRANSFER_NUM": 2290000
+    },
+    {
+      "SECURITY_CODE": "002892",
+      "ORIG_TRANSFER_NUM": 3300000
+    },
+    {
+      "SECURITY_CODE": "002952",
+      "ORIG_TRANSFER_NUM": 3020000
+    },
+    {
+      "SECURITY_CODE": "002714",
+      "ORIG_TRANSFER_NUM": 30500000
+    },
+    {
+      "SECURITY_CODE": "002749",
+      "ORIG_TRANSFER_NUM": 3750000
+    },
+    {
+      "SECURITY_CODE": "002821",
+      "ORIG_TRANSFER_NUM": 5352375
+    },
+    {
+      "SECURITY_CODE": "002722",
+      "ORIG_TRANSFER_NUM": 3000000
+    },
+    {
+      "SECURITY_CODE": "002712",
+      "ORIG_TRANSFER_NUM": 8978369
+    },
+    {
+      "SECURITY_CODE": "002718",
+      "ORIG_TRANSFER_NUM": 6500000
+    },
+    {
+      "SECURITY_CODE": "002721",
+      "ORIG_TRANSFER_NUM": 16562500
+    },
+    {
+      "SECURITY_CODE": "002716",
+      "ORIG_TRANSFER_NUM": 4623654
+    },
+    {
+      "SECURITY_CODE": "002707",
+      "ORIG_TRANSFER_NUM": 7285000
+    },
+    {
+      "SECURITY_CODE": "300357",
+      "ORIG_TRANSFER_NUM": 14250000
+    },
+    {
+      "SECURITY_CODE": "002792",
+      "ORIG_TRANSFER_NUM": 7500000
+    },
+    {
+      "SECURITY_CODE": "002708",
+      "ORIG_TRANSFER_NUM": 370000
+    },
+    {
+      "SECURITY_CODE": "002719",
+      "ORIG_TRANSFER_NUM": 9790000
+    },
+    {
+      "SECURITY_CODE": "002713",
+      "ORIG_TRANSFER_NUM": 7089643
+    },
+    {
+      "SECURITY_CODE": "300369",
+      "ORIG_TRANSFER_NUM": 11550000
+    },
+    {
+      "SECURITY_CODE": "300371",
+      "ORIG_TRANSFER_NUM": 6000000
+    },
+    {
+      "SECURITY_CODE": "300375",
+      "ORIG_TRANSFER_NUM": 10500000
+    },
+    {
+      "SECURITY_CODE": "300382",
+      "ORIG_TRANSFER_NUM": 6072259
+    },
+    {
+      "SECURITY_CODE": "300365",
+      "ORIG_TRANSFER_NUM": 5760000
+    },
+    {
+      "SECURITY_CODE": "300368",
+      "ORIG_TRANSFER_NUM": 3575000
+    },
+    {
+      "SECURITY_CODE": "300370",
+      "ORIG_TRANSFER_NUM": 8494300
+    },
+    {
+      "SECURITY_CODE": "300360",
+      "ORIG_TRANSFER_NUM": 15600000
+    },
+    {
+      "SECURITY_CODE": "300373",
+      "ORIG_TRANSFER_NUM": 7200000
+    },
+    {
+      "SECURITY_CODE": "300381",
+      "ORIG_TRANSFER_NUM": 4650000
+    },
+    {
+      "SECURITY_CODE": "300378",
+      "ORIG_TRANSFER_NUM": 1215319
+    },
+    {
+      "SECURITY_CODE": "300383",
+      "ORIG_TRANSFER_NUM": 4865000
+    },
+    {
+      "SECURITY_CODE": "300377",
+      "ORIG_TRANSFER_NUM": 3500000
+    },
+    {
+      "SECURITY_CODE": "300386",
+      "ORIG_TRANSFER_NUM": 3750000
+    },
+    {
+      "SECURITY_CODE": "300380",
+      "ORIG_TRANSFER_NUM": 8460000
+    },
+    {
+      "SECURITY_CODE": "300359",
+      "ORIG_TRANSFER_NUM": 11500000
+    },
+    {
+      "SECURITY_CODE": "300363",
+      "ORIG_TRANSFER_NUM": 15000000
+    },
+    {
+      "SECURITY_CODE": "300358",
+      "ORIG_TRANSFER_NUM": 11250563
+    },
+    {
+      "SECURITY_CODE": "300376",
+      "ORIG_TRANSFER_NUM": 11000000
+    },
+    {
+      "SECURITY_CODE": "300366",
+      "ORIG_TRANSFER_NUM": 7137500
+    },
+    {
+      "SECURITY_CODE": "300387",
+      "ORIG_TRANSFER_NUM": 2260000
+    },
+    {
+      "SECURITY_CODE": "300488",
+      "ORIG_TRANSFER_NUM": 3120000
+    },
+    {
+      "SECURITY_CODE": "603660",
+      "ORIG_TRANSFER_NUM": 12500000
+    },
+    {
+      "SECURITY_CODE": "300393",
+      "ORIG_TRANSFER_NUM": 6390000
+    },
+    {
+      "SECURITY_CODE": "300443",
+      "ORIG_TRANSFER_NUM": 2810000
+    },
+    {
+      "SECURITY_CODE": "603368",
+      "ORIG_TRANSFER_NUM": 5625000
+    },
+    {
+      "SECURITY_CODE": "300436",
+      "ORIG_TRANSFER_NUM": 3500000
+    },
+    {
+      "SECURITY_CODE": "300713",
+      "ORIG_TRANSFER_NUM": 2656250
+    },
+    {
+      "SECURITY_CODE": "603156",
+      "ORIG_TRANSFER_NUM": 10755000
+    },
+    {
+      "SECURITY_CODE": "300389",
+      "ORIG_TRANSFER_NUM": 4190000
+    },
+    {
+      "SECURITY_CODE": "300390",
+      "ORIG_TRANSFER_NUM": 3920000
+    },
+    {
+      "SECURITY_CODE": "603288",
+      "ORIG_TRANSFER_NUM": 37350000
+    },
+    {
+      "SECURITY_CODE": "300406",
+      "ORIG_TRANSFER_NUM": 6680000
+    },
+    {
+      "SECURITY_CODE": "300471",
+      "ORIG_TRANSFER_NUM": 3000000
+    },
+    {
+      "SECURITY_CODE": "603005",
+      "ORIG_TRANSFER_NUM": 19477284
+    },
+    {
+      "SECURITY_CODE": "300508",
+      "ORIG_TRANSFER_NUM": 2390000
+    },
+    {
+      "SECURITY_CODE": "300394",
+      "ORIG_TRANSFER_NUM": 3350000
+    },
+    {
+      "SECURITY_CODE": "300463",
+      "ORIG_TRANSFER_NUM": 9000000
+    },
+    {
+      "SECURITY_CODE": "603606",
+      "ORIG_TRANSFER_NUM": 4000000
+    },
+    {
+      "SECURITY_CODE": "300477",
+      "ORIG_TRANSFER_NUM": 1045000
+    },
+    {
+      "SECURITY_CODE": "603823",
+      "ORIG_TRANSFER_NUM": 11250000
+    },
+    {
+      "SECURITY_CODE": "603699",
+      "ORIG_TRANSFER_NUM": 32500000
+    }
+  ],
+  "issuer_documents": {
+    "002952": "https://static.cninfo.com.cn/finalpage/2020-04-27/1207605422.PDF",
+    "603156": "https://static.cninfo.com.cn/finalpage/2024-04-24/1219766073.PDF",
+    "002860": "https://static.cninfo.com.cn/finalpage/2023-07-11/1217265267.PDF"
+  }
+}

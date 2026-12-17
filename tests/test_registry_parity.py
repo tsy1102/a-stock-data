@@ -2111,12 +2111,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more,
     # Rounds 209 and 210 verified SECURITY_INNER_CODE and ORG_CODE.
     # The 2026-12-17 source contract verifies CONTINUOUS_1WORD_PX.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 16
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 15
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 176
+    assert len(captured) - len(unregistered_paths) == 177
     ipo_inner_code = next(
         row
         for row in captured
@@ -2361,6 +2361,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].CONTINUOUS_1WORD_PX"),
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ORIG_TRANSFER_NUM"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].SECURITY_INNER_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ORG_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR"),
@@ -2562,6 +2563,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         )
     }
     for code, canonical, adjudication_id, comparison_count in (
+        (
+            "ipo_calendar[].ORIG_TRANSFER_NUM",
+            "eastmoney_ipo_existing_shares_transferred",
+            "20261217-eastmoney-ipo-old-shares",
+            62,
+        ),
         (
             "ipo_calendar[].BOARD_CODE",
             "eastmoney_board_code_suffix",

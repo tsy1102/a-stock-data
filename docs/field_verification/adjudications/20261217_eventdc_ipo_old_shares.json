@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-17",
+  "evidence_file": "docs/field_verification/research/20261217_eventdc_ipo_old_shares_evidence.md",
+  "evidence_sha256": "111a5b63ce36e25e3b17c04d30d54f2939b8abbf243507c04ed96207105ebe28",
+  "decisions": [
+    {
+      "id": "20261217-eastmoney-ipo-old-shares",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].ORIG_TRANSFER_NUM"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_existing_shares_transferred",
+      "meaning": "东财 IPO 记录中的老股转让数量。与同提供方新股详情报告同名字段一致，发行人披露的万股换算后与原值吻合；空值不等于零。",
+      "unit": "股",
+      "section": "东财 IPO 老股转让数量来源内核验",
+      "rationale": "62 个非空证券的 IPO 与详情报告同值，官方详情脚本明确标注老股转让数量，三份发行人披露验证单位及业务口径。",
+      "sample": {
+        "scope": "东财两报告全部 62 个非零证券；其中 3 个发行人披露核验，59 个无本次发行人文件对照。",
+        "comparison_count": 62,
+        "matched_count": 62,
+        "counterexample_count": 0,
+        "stock_count": 62,
+        "official_report_count": 3,
+        "excluded_count": 0
+      }
+    }
+  ]
+}

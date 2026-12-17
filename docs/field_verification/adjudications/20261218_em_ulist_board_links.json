@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-em-ulist-board-f128",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f128"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f128",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f128",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块领涨股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f128",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f140",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f140"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "source_scoped_reference_status",
+      "previous": {
+        "canonical": "f140",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f140",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块领涨股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f140",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f141",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f141"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "source_scoped_reference_status",
+      "previous": {
+        "canonical": "f141",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f141",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块领涨股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f141",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f204",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f204"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f204",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f204",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块资金流入最大股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f204",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f205",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f205"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f205",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f205",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块资金流入最大股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f205",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f206",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f206"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f206",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f206",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块资金流入最大股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f206",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f207",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f207"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f207",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f207",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块领跌股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f207",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f208",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f208"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f208",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f208",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块领跌股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f208",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-board-f209",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f209"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f209",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_board_f209",
+      "meaning": "东方财富 ulist.np/get 板块行情中的板块领跌股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。",
+      "unit": "",
+      "rationale": "官方行情中心脚本 getListQuoteNPList 使用 ListItemConfig 的 fid 请求 ulist.np/get；板块领涨股、资金流入最大股、领跌股配置将名称作为链接文字，将另外两键按市场.代码组成证券链接。该展示使用 fltt=1，项目为 fltt=2，字段角色不证明数值时效。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f209",
+        "locator": "center index ListItemConfig 板块领涨股、板块资金流入最大股、板块领跌股 fid 与 href 的市场.代码拼接；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    }
+  ]
+}

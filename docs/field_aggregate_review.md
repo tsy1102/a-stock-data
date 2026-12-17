@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 191 个 code；聚合定义不完整 89 个 code；疑似合并文本 945 条逐源记录。
+> 聚合歧义 191 个 code；聚合定义不完整 89 个 code；疑似合并文本 954 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -976,14 +976,14 @@
 
 ### `f128` — ambiguous
 
-聚合问题：meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f128` | f128 | 板块领涨股名称 | - | `verified` |
 | 东财-push2(stock/get) · `f128` | f128 | 地域板块名称 | - | `verified` |
 | 东财-slist · `f128` | f128 | 板块龙头股名 | — | `verified` |
-| 东财-ulist239(np/get) · `f128` | f128 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f128` | eastmoney_ulist_board_f128 | 东方财富 ulist.np/get 板块行情中的板块领涨股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | — | `verified` |
 
 ### `f129` — ambiguous
 
@@ -1103,26 +1103,26 @@
 
 ### `f140` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f140` | f140 | 板块领涨股代码 | - | `verified` |
 | 东财-push2(stock/get) · `f140` | fund_super_today | 东方财富“超大单”类别资金净流入金额（当日；不表示账户身份）。 | 元 | `verified` |
 | 东财-slist · `f140` | f140 | 板块龙头股代码 | — | `verified` |
-| 东财-ulist239(np/get) · `f140` | f140 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f140` | eastmoney_ulist_board_f140 | 东方财富 ulist.np/get 板块行情中的板块领涨股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | — | `verified` |
 | 东财-资金流(em_fund_flow) · `f140` | fund_super_today | 东方财富“超大单”类别资金净流入金额（当日；不表示账户身份）。 | 元 | `verified` |
 
 ### `f141` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f141` | clist_leader_stock_market_id | 领涨股票的市场编号；与 f140 股票代码组合成东方财富 unify/r/{market}.{code} 行情路由。 | 市场编号 | `verified` |
 | 东财-push2(stock/get) · `f141` | fund_large_buy | 东方财富“大单”类别资金流入金额（当日，按该页面的资金流分类口径；不代表账户身份）。 | 元 | `verified` |
 | 东财-slist · `f141` | f141 | 板块龙头股的东财 secid 市场前缀，与同记录 f140 龙头股代码配套；0 表示深市或北交所，1 表示沪市；无龙头代码时返回 -。 | — | `verified` |
-| 东财-ulist239(np/get) · `f141` | f141 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f141` | eastmoney_ulist_board_f141 | 东方财富 ulist.np/get 板块行情中的板块领涨股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | — | `verified` |
 | 东财-资金流(em_fund_flow) · `f141` | fund_large_buy | 东方财富“大单”类别资金流入金额（当日，按该页面的资金流分类口径；不代表账户身份）。 | 元 | `verified` |
 
 ### `f142` — ambiguous
@@ -1628,30 +1628,30 @@
 
 ### `f207` — ambiguous
 
-聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f207` | clist_loser_stock_name | 东方财富板块排行中领跌股票简称。 | — | `verified` |
-| 东财-ulist239(np/get) · `f207` | f207 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f207` | eastmoney_ulist_board_f207 | 东方财富 ulist.np/get 板块行情中的板块领跌股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | — | `verified` |
 
 ### `f208` — ambiguous
 
-聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f208` | clist_loser_stock_code | 领跌股票的证券代码；与 f207 名称和 f209 市场编号组成同一领跌股票链接。 | 证券代码 | `verified` |
-| 东财-ulist239(np/get) · `f208` | f208 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f208` | eastmoney_ulist_board_f208 | 东方财富 ulist.np/get 板块行情中的板块领跌股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | — | `verified` |
 
 ### `f209` — ambiguous
 
-聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f209` | clist_loser_stock_market_id | 领跌股票的市场编号；与 f208 股票代码组合成东方财富 unify/r/{market}.{code} 行情路由。 | 市场编号 | `verified` |
-| 东财-ulist239(np/get) · `f209` | f209 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f209` | eastmoney_ulist_board_f209 | 东方财富 ulist.np/get 板块行情中的板块领跌股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | — | `verified` |
 
 ### `f216` — incomplete
 
@@ -3288,10 +3288,13 @@
 | 东财-ulist239(np/get) | `f11` | 5分钟涨跌幅 | 东方财富行情中心官方字段映射定义的5分钟涨跌幅，按百分比展示。精确计算公式、窗口边界及复权细节未由本证据确认。 | `verified` |
 | 东财-ulist239(np/get) | `f111` | registration_system_listing_bitmask | 东方财富 ulist.np/get 返回的证券上市制度标记位掩码。保留样本支持 bit17（131072）表示注册制试点/注册制板块上市批次，bit19（524288）表示注册制改革前进入当前上市板块的存量批次。该定义描述 Eastmoney 当前证券分类中的上市批次标记，不等同于发行人最早一次公开发行所经历的审批方式；920508 殷图网联先在新三板精选层挂牌、后平移至北交所，是此边界的实例。bit10、bit21、bit3、bit6、bit11、bit18 等其他观察位含义未定。未观察 2023-04 全面注册制后沪深主板新 IPO，不外推 bit17 在该类证券中的编码。 | `verified` |
 | 东财-ulist239(np/get) | `f114` | f114 | 市盈率(静态/年报 LYR) | `verified` |
+| 东财-ulist239(np/get) | `f128` | eastmoney_ulist_board_f128 | 东方财富 ulist.np/get 板块行情中的板块领涨股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f13` | f13 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；保留期样本与 f27 同值。 | `verified` |
 | 东财-ulist239(np/get) | `f131` | f131 | 市现率 PCF_TTM（总市值 / 经营现金流 TTM） | `verified` |
 | 东财-ulist239(np/get) | `f133` | dividend_yield_lfy_observed | 股息率（%）；在本次保留的善水科技、万华化学、贵州茅台样本中，数值符合最近已实施完整年度现金分红/当日价格的 LFY-like 口径。东方财富整体算法会按分红期切换 TTM/LFY 并可含预案；特别股利及切换条件未由本字段样本充分确认。 | `verified` |
 | 东财-ulist239(np/get) | `f139` | listing_board_type | 证券上市板块类型代码；本次日期合格 A 股样本中 2=主板、5=创业板、32=科创板、80=北交所。仅确认四种已观测枚举，不声称完整码表；该值不代表交易所市场号。 | `verified` |
+| 东财-ulist239(np/get) | `f140` | eastmoney_ulist_board_f140 | 东方财富 ulist.np/get 板块行情中的板块领涨股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f141` | eastmoney_ulist_board_f141 | 东方财富 ulist.np/get 板块行情中的板块领涨股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f144` | f144 | 最新价/现价 | `verified` |
 | 东财-ulist239(np/get) | `f148` | security_eligibility_bitmask | 东方财富 ulist.np/get 返回的证券资格标志位掩码。当前证据确认 bit6（64）表示交易所融资融券标的资格，bit9（512）表示沪股通下一北向交易日可买可卖资格，bit10（1024）表示深股通下一北向交易日可买可卖资格。bit0 与未观察到的其他位含义未定；这些资格标记不代表特定券商或投资者账户的实际可交易性。 | `verified` |
 | 东财-ulist239(np/get) | `f149` | ulist239_change_6_intervals_pct | 相对前第六个交易日收盘价的累计涨跌幅（六个交易间隔）；观测值以百分数表示。 | `verified` |
@@ -3304,6 +3307,12 @@
 | 东财-ulist239(np/get) | `f191` | h_share_code | A 股记录所关联 H 股证券的代码。当前经核对样本为 601288 对应 01288；结论仅适用于东财 Ulist239 该完整来源路径。 | `verified` |
 | 东财-ulist239(np/get) | `f192` | h_share_market_code | A 股记录所关联 H 股证券的东方财富 secid 市场编号。当前经核对样本为 116，对应 secid 116.01288 中的港股市场前缀；该字段是市场编号，不是 A+H 布尔标记。结论仅适用于东财 Ulist239 该完整来源路径及已观察到的编号。 | `verified` |
 | 东财-ulist239(np/get) | `f193` | h_share_name | A 股记录所关联 H 股证券的简称。当前经核对样本为农业银行；结论仅适用于东财 Ulist239 该完整来源路径。 | `verified` |
+| 东财-ulist239(np/get) | `f204` | eastmoney_ulist_board_f204 | 东方财富 ulist.np/get 板块行情中的板块资金流入最大股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f205` | eastmoney_ulist_board_f205 | 东方财富 ulist.np/get 板块行情中的板块资金流入最大股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f206` | eastmoney_ulist_board_f206 | 东方财富 ulist.np/get 板块行情中的板块资金流入最大股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f207` | eastmoney_ulist_board_f207 | 东方财富 ulist.np/get 板块行情中的板块领跌股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f208` | eastmoney_ulist_board_f208 | 东方财富 ulist.np/get 板块行情中的板块领跌股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f209` | eastmoney_ulist_board_f209 | 东方财富 ulist.np/get 板块行情中的板块领跌股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f22` | 3分钟涨速 | 东方财富金融终端默认行情列表涨速字段对应的3分钟涨速，按百分比展示。精确计算公式、窗口边界及复权细节未由本证据确认。 | `verified` |
 | 东财-ulist239(np/get) | `f221` | report_period_end_date | 财务报告截止日期（报告期末日期），原始值采用 YYYYMMDD；不表示公告日期或采集/行情快照日期。 | `verified` |
 | 东财-ulist239(np/get) | `f231` | f231 | 有转债标志（0=无/3=有） | `verified` |

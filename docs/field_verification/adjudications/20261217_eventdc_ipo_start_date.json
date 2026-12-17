@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-17",
+  "evidence_file": "docs/field_verification/research/20261217_eventdc_ipo_start_date_evidence.md",
+  "evidence_sha256": "3e84a5538ea66744764dd14e727509768e2820c3821806643c74a225ea4bcc33",
+  "decisions": [
+    {
+      "id": "20261217-eastmoney-ipo-start-date",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].START_DATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_online_subscription_payment_date",
+      "meaning": "东财 IPO 日程记录的网上申购缴款日期，具体适用历史发行制度；不等同于中签结果公告日。",
+      "unit": "日期",
+      "section": "东财 IPO 日程缴款日来源内核验",
+      "rationale": "3,469 条同源 IPO 记录均与缴款日期相同；829 条可区分中签结果日期的记录也与日程接口明确标注的网上申购缴款日一致。",
+      "sample": {
+        "scope": "2010 年起有 START_DATE 的 3,469 条；其中 829 条缴款日与中签结果公告日不同。",
+        "comparison_count": 3469,
+        "matched_count": 3469,
+        "counterexample_count": 0,
+        "stock_count": 3469,
+        "official_report_count": 0,
+        "excluded_count": 0
+      }
+    }
+  ]
+}

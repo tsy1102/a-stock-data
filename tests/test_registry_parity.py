@@ -2111,12 +2111,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more,
     # Rounds 209 and 210 verified SECURITY_INNER_CODE and ORG_CODE.
     # The 2026-12-17 source contract verifies CONTINUOUS_1WORD_PX.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 13
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 12
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 179
+    assert len(captured) - len(unregistered_paths) == 180
     ipo_inner_code = next(
         row
         for row in captured
@@ -2364,6 +2364,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ORIG_TRANSFER_NUM"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].CONTINUOUS_ONEWORD_NUM"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].OPEN_CHANGERATE"),
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].START_DATE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].SECURITY_INNER_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ORG_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR"),
@@ -2565,6 +2566,12 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
         )
     }
     for code, canonical, adjudication_id, comparison_count in (
+        (
+            "ipo_calendar[].START_DATE",
+            "eastmoney_ipo_online_subscription_payment_date",
+            "20261217-eastmoney-ipo-start-date",
+            3469,
+        ),
         (
             "ipo_calendar[].OPEN_CHANGERATE",
             "eastmoney_ipo_pre_open_board_cumulative_return",

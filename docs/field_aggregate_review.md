@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 190 个 code；聚合定义不完整 90 个 code；疑似合并文本 942 条逐源记录。
+> 聚合歧义 191 个 code；聚合定义不完整 89 个 code；疑似合并文本 945 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -746,32 +746,32 @@
 
 ### `f104` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f104` | f104 / f105 | 上涨 / 下跌家数 | — | `verified` |
 | 东财-push2(stock/get) · `f104` | — | 营业总收入 TTM | 元 | `verified` |
-| 东财-ulist239(np/get) · `f104` | f104 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f104` | eastmoney_ulist_f104 | 东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | 家 | `verified` |
 
 ### `f105` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；canonical_incomplete；meaning_differs；unit_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f105` | f104 / f105 | 上涨 / 下跌家数 | — | `verified` |
 | 东财-push2(stock/get) · `f105` | — | 归母净利润 最新报告期 | 元 | `verified` |
-| 东财-ulist239(np/get) · `f105` | f105 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f105` | eastmoney_ulist_f105 | 东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | 家 | `verified` |
 
-### `f106` — incomplete
+### `f106` — ambiguous
 
-聚合问题：meaning_incomplete；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f106` | f106 | 待破解 | - | `unverified` |
-| 东财-ulist239(np/get) · `f106` | f106 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f106` | eastmoney_ulist_f106 | 东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | 家 | `verified` |
 
 ### `f107` — incomplete
 
@@ -3282,6 +3282,9 @@
 | 东财-push2ex | `zttj.days` | zttj.days / zttj.ct | N天M板 | `verified` |
 | 东财-slist | `f141` | f141 | 板块龙头股的东财 secid 市场前缀，与同记录 f140 龙头股代码配套；0 表示深市或北交所，1 表示沪市；无龙头代码时返回 -。 | `verified` |
 | 东财-ulist239(np/get) | `f1` | quote_price_precision_digits | 该证券实时行情报价的显示小数位数；在 fltt=1 响应中用于将价格整数还原为 fltt=2 报价。 | `verified` |
+| 东财-ulist239(np/get) | `f104` | eastmoney_ulist_f104 | 东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | `verified` |
+| 东财-ulist239(np/get) | `f105` | eastmoney_ulist_f105 | 东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | `verified` |
+| 东财-ulist239(np/get) | `f106` | eastmoney_ulist_f106 | 东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | `verified` |
 | 东财-ulist239(np/get) | `f11` | 5分钟涨跌幅 | 东方财富行情中心官方字段映射定义的5分钟涨跌幅，按百分比展示。精确计算公式、窗口边界及复权细节未由本证据确认。 | `verified` |
 | 东财-ulist239(np/get) | `f111` | registration_system_listing_bitmask | 东方财富 ulist.np/get 返回的证券上市制度标记位掩码。保留样本支持 bit17（131072）表示注册制试点/注册制板块上市批次，bit19（524288）表示注册制改革前进入当前上市板块的存量批次。该定义描述 Eastmoney 当前证券分类中的上市批次标记，不等同于发行人最早一次公开发行所经历的审批方式；920508 殷图网联先在新三板精选层挂牌、后平移至北交所，是此边界的实例。bit10、bit21、bit3、bit6、bit11、bit18 等其他观察位含义未定。未观察 2023-04 全面注册制后沪深主板新 IPO，不外推 bit17 在该类证券中的编码。 | `verified` |
 | 东财-ulist239(np/get) | `f114` | f114 | 市盈率(静态/年报 LYR) | `verified` |

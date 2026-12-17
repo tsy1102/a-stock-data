@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 117,
+      "aggregate_status_scope_unresolved": 114,
       "collector_output_container": 23,
       "disproved": 441,
       "empirical_duplicate_alias": 3,
@@ -30,12 +30,12 @@
       "source_scoped_reference_status": 4,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 425,
-      "verified": 2269,
+      "unverified": 422,
+      "verified": 2272,
       "verified_by_empirical_addendum": 511,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 880
+      "verified_by_source_contract": 883
     },
     "updated_at": "2026-12-10"
   },
@@ -15758,15 +15758,14 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
         "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
+        "unit_differs",
         "unit_incomplete"
       ]
     },
@@ -15787,15 +15786,14 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
         "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
+        "unit_differs",
         "unit_incomplete"
       ]
     },
@@ -15807,19 +15805,21 @@
         "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "f106",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "meaning_incomplete",
-        "unit_incomplete"
+        "canonical_differs",
+        "meaning_differs",
+        "source_statuses_differ",
+        "unit_differs"
       ]
     },
     {
@@ -49864,6 +49864,15 @@
     ],
     "eastmoney_stock_get_f87": [
       "东财-push2(stock/get)"
+    ],
+    "eastmoney_ulist_f104": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_f105": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_f106": [
+      "东财-ulist239(np/get)"
     ]
   },
   "mappings": [
@@ -233171,15 +233180,16 @@
       "code": "f104",
       "identity": "东财-ulist239(np/get)::f104",
       "path": "f104",
-      "canonical": "f104",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_f104",
+      "meaning": "东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+      "unit": "家",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富板块资金页面官方脚本 · /api/qt/ulist.np/get response field f104#eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平 @ retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -233191,6 +233201,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-f104"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-f104"
         ]
       },
       "reference_evidence": [
@@ -233201,6 +233217,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富板块资金页面官方脚本 · /api/qt/ulist.np/get response field f104#eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平 @ retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+          "canonical": "eastmoney_ulist_f104",
+          "meaning": "东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+          "unit": "家",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-f104",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-f104",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富板块资金页面官方脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+            "path": "/api/qt/ulist.np/get response field f104",
+            "locator": "eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平",
+            "url": "https://data.eastmoney.com/bkzj/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f104",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f104",
+              "meaning": "东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+              "unit": "家"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -233217,22 +233262,59 @@
         "meaning": "上涨 / 下跌家数",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-f104",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_breadth.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f104",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f104",
+              "meaning": "东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+              "unit": "家"
+            }
+          },
+          "rationale": "东方财富板块资金页面以 ulist.np/get、fltt=2 请求指数及 f104/f105/f106，并将三键分别显示在涨、跌、平标签旁。项目保留 data.diff 原键；个股样本常为占位符，不能当作指数家数。",
+          "source_contract": {
+            "authority": "东方财富板块资金页面官方脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+            "path": "/api/qt/ulist.np/get response field f104",
+            "locator": "eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平",
+            "url": "https://data.eastmoney.com/bkzj/"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f105",
       "identity": "东财-ulist239(np/get)::f105",
       "path": "f105",
-      "canonical": "f105",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_f105",
+      "meaning": "东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+      "unit": "家",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富板块资金页面官方脚本 · /api/qt/ulist.np/get response field f105#eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平 @ retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -233244,6 +233326,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-f105"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-f105"
         ]
       },
       "reference_evidence": [
@@ -233254,6 +233342,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富板块资金页面官方脚本 · /api/qt/ulist.np/get response field f105#eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平 @ retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+          "canonical": "eastmoney_ulist_f105",
+          "meaning": "东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+          "unit": "家",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-f105",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-f105",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富板块资金页面官方脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+            "path": "/api/qt/ulist.np/get response field f105",
+            "locator": "eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平",
+            "url": "https://data.eastmoney.com/bkzj/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f105",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f105",
+              "meaning": "东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+              "unit": "家"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -233270,22 +233387,59 @@
         "meaning": "上涨 / 下跌家数",
         "unit": "元",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-f105",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_breadth.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f105",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f105",
+              "meaning": "东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+              "unit": "家"
+            }
+          },
+          "rationale": "东方财富板块资金页面以 ulist.np/get、fltt=2 请求指数及 f104/f105/f106，并将三键分别显示在涨、跌、平标签旁。项目保留 data.diff 原键；个股样本常为占位符，不能当作指数家数。",
+          "source_contract": {
+            "authority": "东方财富板块资金页面官方脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+            "path": "/api/qt/ulist.np/get response field f105",
+            "locator": "eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平",
+            "url": "https://data.eastmoney.com/bkzj/"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f106",
       "identity": "东财-ulist239(np/get)::f106",
       "path": "f106",
-      "canonical": "f106",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_f106",
+      "meaning": "东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+      "unit": "家",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富板块资金页面官方脚本 · /api/qt/ulist.np/get response field f106#eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平 @ retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -233296,6 +233450,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-f106"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-f106"
         ]
       },
       "reference_evidence": [
@@ -233306,6 +233466,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富板块资金页面官方脚本 · /api/qt/ulist.np/get response field f106#eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平 @ retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+          "canonical": "eastmoney_ulist_f106",
+          "meaning": "东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+          "unit": "家",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-f106",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-f106",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富板块资金页面官方脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+            "path": "/api/qt/ulist.np/get response field f106",
+            "locator": "eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平",
+            "url": "https://data.eastmoney.com/bkzj/"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f106",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f106",
+              "meaning": "东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+              "unit": "家"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -233321,7 +233510,43 @@
         "meaning": "待破解",
         "unit": "-",
         "section": "12.3.1 单股行情 `stock/get`（已由 get_em_quote_full 验证）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-f106",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_breadth.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f106",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f106",
+              "meaning": "东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。",
+              "unit": "家"
+            }
+          },
+          "rationale": "东方财富板块资金页面以 ulist.np/get、fltt=2 请求指数及 f104/f105/f106，并将三键分别显示在涨、跌、平标签旁。项目保留 data.diff 原键；个股样本常为占位符，不能当作指数家数。",
+          "source_contract": {
+            "authority": "东方财富板块资金页面官方脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 a380cdc8a93515cab3b55fa79300c0f3ec1f116384ebb1f5203284f145dd74d7",
+            "path": "/api/qt/ulist.np/get response field f106",
+            "locator": "eastmoney_bkzj_list.js tophqnum: fltt=2, index secids, f104/f105/f106 rendered next to 涨/跌/平",
+            "url": "https://data.eastmoney.com/bkzj/"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

@@ -1377,7 +1377,8 @@ def test_source_contract_adjudications_are_validated_and_counted_separately():
     # The 2026-12-08 CNInfo contract review verifies the announcement type-name path.
     # The 2026-12-11 CLS sector-route review adds nine exact paths beyond the baseline.
     # Rounds 181-183 add three IPO classification paths and one market-qualified identity path.
-    assert len(pairs) == 398
+    assert len(pairs) == 399
+    assert ("东财-event_dc(IPO发行记录)", "ipo_calendar[].CONTINUOUS_1WORD_PX") in pairs
     assert matrix_removals["catalyst"] == {"财联社"}
     assert {
         ("TDX-eltdx(适配层)", "quote_snapshot.buy_levels[].volume"),
@@ -2109,12 +2110,13 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     }
     # Rounds 181-185 registered five IPO paths; rounds 186-194 registered ten more,
     # Rounds 209 and 210 verified SECURITY_INNER_CODE and ORG_CODE.
-    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 17
+    # The 2026-12-17 source contract verifies CONTINUOUS_1WORD_PX.
+    assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 16
     assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 175
+    assert len(captured) - len(unregistered_paths) == 176
     ipo_inner_code = next(
         row
         for row in captured
@@ -2358,6 +2360,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert top_color["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
+        ("东财-event_dc(IPO发行记录)", "ipo_calendar[].CONTINUOUS_1WORD_PX"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].SECURITY_INNER_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].ORG_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].IS_1YEAR"),

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-15",
+    "updated": "2026-12-17",
     "source_of_truth": "field_registry.json",
     "generated_by": "2026-12-13 event_dc source-contract review and retained raw-path registration; see docs/field_verification/adjudications/20261213_eventdc_ipo_recent_field_contracts.md",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
@@ -26,16 +26,16 @@
       "registry_status_only_single_source": 238,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
-      "runtime_path_unregistered": 44,
+      "runtime_path_unregistered": 43,
       "source_scoped_reference_status": 4,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 444,
-      "verified": 2250,
+      "unverified": 443,
+      "verified": 2251,
       "verified_by_empirical_addendum": 506,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 866
+      "verified_by_source_contract": 867
     },
     "updated_at": "2026-12-10"
   },
@@ -24197,20 +24197,17 @@
       "sources": [
         "东财-event_dc(IPO发行记录)"
       ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
+      "section": "source contract: 东方财富新股数据中心第一方页面及表格组件 · stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY -> raw_event_dc.ipo_calendar[].CONTINUOUS_1WORD_PX#新股页面连续一字板数量表头 data-field=CONTINUOUS_1WORD_NUM，data-sortname=CONTINUOUS_1WORD_PX,SECURITY_CODE；emdataview.js 读取 data-sortname @ 2026-12-17 HTML SHA-256 d1a98f96e83a28bdeafd623b5cacb32ea480df9e504aa9c94306962a2fc302ed；emdataview.js SHA-256 0e936f9b3de2bf9771c89071dd893a57919c59d7901a986b19d065d9f54cfa32",
+      "canonical": "eastmoney_ipo_consecutive_one_word_board_count_sort_key",
+      "meaning": "东财 IPO 列表中连续一字板数量列的排序键。保留样本中非空值与同记录数量一致，空值不等同于零。未确认连续板计算细节。",
+      "unit": "板",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-event_dc(IPO发行记录)": "unverified"
+        "东财-event_dc(IPO发行记录)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "ipo_calendar[].CONTINUOUS_N1WORD_NUM",
@@ -49837,6 +49834,9 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ipo_organization_code": [
+      "东财-event_dc(IPO发行记录)"
+    ],
+    "eastmoney_ipo_consecutive_one_word_board_count_sort_key": [
       "东财-event_dc(IPO发行记录)"
     ]
   },
@@ -363570,13 +363570,15 @@
       "code": "ipo_calendar[].CONTINUOUS_1WORD_PX",
       "identity": "东财-event_dc(IPO发行记录)::ipo_calendar[].CONTINUOUS_1WORD_PX",
       "path": "ipo_calendar[].CONTINUOUS_1WORD_PX",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "runtime_path_unregistered",
+      "canonical": "eastmoney_ipo_consecutive_one_word_board_count_sort_key",
+      "meaning": "东财 IPO 列表中连续一字板数量列的排序键。保留样本中非空值与同记录数量一致，空值不等同于零。未确认连续板计算细节。",
+      "unit": "板",
+      "section": "source contract: 东方财富新股数据中心第一方页面及表格组件 · stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY -> raw_event_dc.ipo_calendar[].CONTINUOUS_1WORD_PX#新股页面连续一字板数量表头 data-field=CONTINUOUS_1WORD_NUM，data-sortname=CONTINUOUS_1WORD_PX,SECURITY_CODE；emdataview.js 读取 data-sortname @ 2026-12-17 HTML SHA-256 d1a98f96e83a28bdeafd623b5cacb32ea480df9e504aa9c94306962a2fc302ed；emdataview.js SHA-256 0e936f9b3de2bf9771c89071dd893a57919c59d7901a986b19d065d9f54cfa32",
+      "sections": [
+        "source contract: 东方财富新股数据中心第一方页面及表格组件 · stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY -> raw_event_dc.ipo_calendar[].CONTINUOUS_1WORD_PX#新股页面连续一字板数量表头 data-field=CONTINUOUS_1WORD_NUM，data-sortname=CONTINUOUS_1WORD_PX,SECURITY_CODE；emdataview.js 读取 data-sortname @ 2026-12-17 HTML SHA-256 d1a98f96e83a28bdeafd623b5cacb32ea480df9e504aa9c94306962a2fc302ed；emdataview.js SHA-256 0e936f9b3de2bf9771c89071dd893a57919c59d7901a986b19d065d9f54cfa32"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -363584,9 +363586,45 @@
         "registry_aggregate_sources": [],
         "values": [
           "runtime_path_unregistered"
+        ],
+        "adjudication_ids": [
+          "20261217-eventdc-ipo-oneword-sort-key"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261217-eventdc-ipo-oneword-sort-key"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富新股数据中心第一方页面及表格组件 · stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY -> raw_event_dc.ipo_calendar[].CONTINUOUS_1WORD_PX#新股页面连续一字板数量表头 data-field=CONTINUOUS_1WORD_NUM，data-sortname=CONTINUOUS_1WORD_PX,SECURITY_CODE；emdataview.js 读取 data-sortname @ 2026-12-17 HTML SHA-256 d1a98f96e83a28bdeafd623b5cacb32ea480df9e504aa9c94306962a2fc302ed；emdataview.js SHA-256 0e936f9b3de2bf9771c89071dd893a57919c59d7901a986b19d065d9f54cfa32",
+          "canonical": "eastmoney_ipo_consecutive_one_word_board_count_sort_key",
+          "meaning": "东财 IPO 列表中连续一字板数量列的排序键。保留样本中非空值与同记录数量一致，空值不等同于零。未确认连续板计算细节。",
+          "unit": "板",
+          "status_raw": "人工核验上游契约 2026-12-17：20261217-eventdc-ipo-oneword-sort-key",
+          "status": "verified",
+          "adjudication_id": "20261217-eventdc-ipo-oneword-sort-key",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富新股数据中心第一方页面及表格组件",
+            "revision": "2026-12-17 HTML SHA-256 d1a98f96e83a28bdeafd623b5cacb32ea480df9e504aa9c94306962a2fc302ed；emdataview.js SHA-256 0e936f9b3de2bf9771c89071dd893a57919c59d7901a986b19d065d9f54cfa32",
+            "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY -> raw_event_dc.ipo_calendar[].CONTINUOUS_1WORD_PX",
+            "locator": "新股页面连续一字板数量表头 data-field=CONTINUOUS_1WORD_NUM，data-sortname=CONTINUOUS_1WORD_PX,SECURITY_CODE；emdataview.js 读取 data-sortname",
+            "url": "https://data.eastmoney.com/xg/xg/default.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_consecutive_one_word_board_count_sort_key",
+              "meaning": "东财 IPO 列表中连续一字板数量列的排序键。保留样本中非空值与同记录数量一致，空值不等同于零。未确认连续板计算细节。",
+              "unit": "板"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "attribute_ambiguities": {},
       "registry_aggregate": null,
@@ -363596,7 +363634,42 @@
           "path": "ipo_calendar[].CONTINUOUS_1WORD_PX"
         }
       ],
-      "adjudications": []
+      "adjudications": [
+        {
+          "id": "20261217-eventdc-ipo-oneword-sort-key",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract review",
+          "reviewed_on": "2026-12-17",
+          "decision_file": "adjudications/20261217_eventdc_ipo_oneword_sort_key.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "runtime_path_unregistered",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ipo_consecutive_one_word_board_count_sort_key",
+              "meaning": "东财 IPO 列表中连续一字板数量列的排序键。保留样本中非空值与同记录数量一致，空值不等同于零。未确认连续板计算细节。",
+              "unit": "板"
+            }
+          },
+          "rationale": "官方新股页面的数量表头明确指定该键和证券代码作为排序键；官方表格组件消费 data-sortname。项目透传同报告原始键，保留样本的非空值与数量一致。只确认排序角色。详见 20261217_eventdc_ipo_oneword_sort_key.md。",
+          "source_contract": {
+            "authority": "东方财富新股数据中心第一方页面及表格组件",
+            "revision": "2026-12-17 HTML SHA-256 d1a98f96e83a28bdeafd623b5cacb32ea480df9e504aa9c94306962a2fc302ed；emdataview.js SHA-256 0e936f9b3de2bf9771c89071dd893a57919c59d7901a986b19d065d9f54cfa32",
+            "path": "stock_common/sc_datasource/_events.py::ipo_calendar_recent() -> RPTA_APP_IPOAPPLY -> raw_event_dc.ipo_calendar[].CONTINUOUS_1WORD_PX",
+            "locator": "新股页面连续一字板数量表头 data-field=CONTINUOUS_1WORD_NUM，data-sortname=CONTINUOUS_1WORD_PX,SECURITY_CODE；emdataview.js 读取 data-sortname",
+            "url": "https://data.eastmoney.com/xg/xg/default.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-event_dc(IPO发行记录)",

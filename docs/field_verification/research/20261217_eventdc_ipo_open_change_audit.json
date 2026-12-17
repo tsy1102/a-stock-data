@@ -1,0 +1,135 @@
+{
+  "scope": "8 non-registration IPOs with retained dated daily K-lines",
+  "ipo_report": "RPTA_APP_IPOAPPLY",
+  "kline_evidence": "20261214_eventdc_n1word_kline_audit_round200.csv",
+  "rows": [
+    {
+      "code": "001256",
+      "open_date": "2022-12-09",
+      "prior_trade_date": "2022-12-08",
+      "prior_close": "26.14",
+      "issue_price": 13.64,
+      "raw_rate": 0.91642228739,
+      "expected": "0.916422287390029325513196481",
+      "absolute_error": "2.9325513196481E-14",
+      "prior_ohlc": [
+        "26.14",
+        "26.14",
+        "26.14",
+        "26.14"
+      ]
+    },
+    {
+      "code": "001299",
+      "open_date": "2022-11-03",
+      "prior_trade_date": "2022-11-02",
+      "prior_close": "18.62",
+      "issue_price": 10.69,
+      "raw_rate": 0.741814780168,
+      "expected": "0.741814780168381665107577175",
+      "absolute_error": "3.81665107577175E-13",
+      "prior_ohlc": [
+        "18.62",
+        "18.62",
+        "18.62",
+        "18.62"
+      ]
+    },
+    {
+      "code": "001301",
+      "open_date": "2023-01-04",
+      "prior_trade_date": "2023-01-03",
+      "prior_close": "64.94",
+      "issue_price": 33.88,
+      "raw_rate": 0.916765053129,
+      "expected": "0.916765053128689492325855962",
+      "absolute_error": "3.10507674144038E-13",
+      "prior_ohlc": [
+        "64.94",
+        "64.94",
+        "64.94",
+        "64.94"
+      ]
+    },
+    {
+      "code": "001333",
+      "open_date": "2022-12-09",
+      "prior_trade_date": "2022-12-08",
+      "prior_close": "39.97",
+      "issue_price": 27.76,
+      "raw_rate": 0.439841498559,
+      "expected": "0.439841498559077809798270893",
+      "absolute_error": "7.7809798270893E-14",
+      "prior_ohlc": [
+        "33.31",
+        "39.97",
+        "33.31",
+        "39.97"
+      ]
+    },
+    {
+      "code": "001338",
+      "open_date": "2022-11-25",
+      "prior_trade_date": "2022-11-24",
+      "prior_close": "17.40",
+      "issue_price": 6.82,
+      "raw_rate": 1.551319648094,
+      "expected": "1.551319648093841642228739003",
+      "absolute_error": "1.58357771260997E-13",
+      "prior_ohlc": [
+        "17.40",
+        "17.40",
+        "17.40",
+        "17.40"
+      ]
+    },
+    {
+      "code": "601022",
+      "open_date": "2022-12-14",
+      "prior_trade_date": "2022-12-13",
+      "prior_close": "15.75",
+      "issue_price": 8.22,
+      "raw_rate": 0.916058394161,
+      "expected": "0.916058394160583941605839416",
+      "absolute_error": "4.16058394160584E-13",
+      "prior_ohlc": [
+        "15.75",
+        "15.75",
+        "15.75",
+        "15.75"
+      ]
+    },
+    {
+      "code": "603130",
+      "open_date": "2022-11-21",
+      "prior_trade_date": "2022-11-18",
+      "prior_close": "28.40",
+      "issue_price": 19.72,
+      "raw_rate": 0.440162271805,
+      "expected": "0.440162271805273833671399594",
+      "absolute_error": "2.73833671399594E-13",
+      "prior_ohlc": [
+        "23.66",
+        "28.40",
+        "23.66",
+        "28.40"
+      ]
+    },
+    {
+      "code": "603280",
+      "open_date": "2022-11-09",
+      "prior_trade_date": "2022-11-08",
+      "prior_close": "34.20",
+      "issue_price": 23.75,
+      "raw_rate": 0.44,
+      "expected": "0.44",
+      "absolute_error": "0.00",
+      "prior_ohlc": [
+        "28.50",
+        "34.20",
+        "28.50",
+        "34.20"
+      ]
+    }
+  ]
+}

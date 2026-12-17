@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-17",
+  "evidence_file": "docs/field_verification/research/20261217_eventdc_ipo_open_change_evidence.md",
+  "evidence_sha256": "4c7e504f4080deea9f4cf7fbad53b3be9ef1aff475f339c314a153795168ed7e",
+  "decisions": [
+    {
+      "id": "20261217-eastmoney-ipo-open-change",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].OPEN_CHANGERATE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_pre_open_board_cumulative_return",
+      "meaning": "东财 IPO 非注册制样本中，开板前一交易日收盘价相对发行价的累计涨幅，原值为比例。注册制及完整计算口径未核实。",
+      "unit": "比例（乘 100 为百分数）",
+      "section": "东财 IPO 开板前涨幅来源内核验",
+      "rationale": "8 个非注册制证券的开板日期与同源历史日线对齐，前一交易日收盘价相对发行价的涨幅全部吻合。官网其他展示口径不能直接移用。",
+      "sample": {
+        "scope": "8 个非注册制证券，按 OPEN_DATE 取前一交易日原始收盘价；注册制 435 条未获得日线验证。",
+        "comparison_count": 8,
+        "matched_count": 8,
+        "counterexample_count": 0,
+        "stock_count": 8,
+        "official_report_count": 0,
+        "excluded_count": 1971
+      }
+    }
+  ]
+}

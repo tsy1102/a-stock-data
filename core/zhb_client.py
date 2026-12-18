@@ -193,39 +193,25 @@ def _release_file_lock() -> None:
 
 
 def _check_disk_space() -> bool:
-    """检查磁盘空间是否充足。
-
-    Returns:
-        True if space is sufficient, False otherwise
-    """
+    """检查磁盘空间；保留归档由项目维护流程管理。"""
     try:
         import shutil
 
-        stat = shutil.disk_usage(_ZHB_CACHE_DIR)
-        free_mb = stat.free / (1024 * 1024)
+        # 首次运行时缓存目录可能尚未创建，检查最近的已存在父目录。
+        path = _ZHB_CACHE_DIR
+        while not os.path.exists(path):
+            parent = os.path.dirname(path)
+            if parent == path:
+                break
+            path = parent
+        free_mb = shutil.disk_usage(path).free / (1024 * 1024)
         if free_mb < _MIN_DISK_SPACE_MB:
-            _debug_log(
-                f"zhb: disk space low ({free_mb:.1f}MB < {_MIN_DISK_SPACE_MB}MB), cleaning..."
-            )
-            # 紧急清理：保留最新的一个文件
-            try:
-                files = sorted(
-                    [f for f in os.listdir(_ZHB_CACHE_DIR) if f.endswith(".zip")],
-                    key=lambda x: os.path.getmtime(os.path.join(_ZHB_CACHE_DIR, x)),
-                    reverse=True,
-                )
-                for f in files[1:]:  # 保留最新的一个
-                    try:
-                        os.remove(os.path.join(_ZHB_CACHE_DIR, f))
-                    except OSError:
-                        pass
-            except OSError:
-                pass
-            return free_mb >= _MIN_DISK_SPACE_MB
+            _debug_log(f"zhb: disk space low ({free_mb:.1f}MB < {_MIN_DISK_SPACE_MB}MB)")
+            return False
         return True
-    except Exception as e:
-        _debug_log(f"zhb: disk space check error: {e}")
-        return True  # 检查失败时继续执行
+    except OSError as exc:
+        _debug_log(f"zhb: disk space check error: {exc}")
+        return False
 
 
 def _safe_cast(parts: list, idx: int, cast: type = float) -> Any:
@@ -2052,7 +2038,7 @@ def get_zhb() -> Optional[ZhbData]:
 
     V10.0 新增：
         - 进程安全文件锁（防止多进程同时下载）
-        - 磁盘空间保护（空间不足时紧急清理）
+        - 磁盘空间保护（空间不足时只读取已有缓存）
     """
     global _zhb_memory_cache
 
@@ -2062,9 +2048,9 @@ def get_zhb() -> Optional[ZhbData]:
             return _zhb_memory_cache
 
     # 检查磁盘空间
-    if not _check_disk_space():
-        _debug_log("zhb: disk space insufficient after cleanup")
-        # 即使空间不足也尝试加载缓存
+    can_write_cache = _check_disk_space()
+    if not can_write_cache:
+        _debug_log("zhb: disk space unavailable; loading existing cache only")
 
     # V16.4.0: 本地最新 zip 优先（启动 24s→秒开）——下载降为"本地无/过期"兜底
     # V16.4.1: 加日期新鲜度检查(_zhb_needs_download),过期则走下载分支
@@ -2088,7 +2074,9 @@ def get_zhb() -> Optional[ZhbData]:
         pass
 
     # 获取文件锁（进程安全）
-    if not _acquire_file_lock(timeout=30.0):
+    if not can_write_cache:
+        pass  # Fall through to the cached archive without downloading.
+    elif not _acquire_file_lock(timeout=30.0):
         _debug_log("zhb: failed to acquire file lock, loading from cache")
     else:
         try:

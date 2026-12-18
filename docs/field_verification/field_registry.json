@@ -63834,6 +63834,13 @@
         "meaning": "现价 / 涨跌幅",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_em",
+        "endpoint": "/api/v1/market/data/stock-comment/index",
+        "document": "ftshare-market-data/sub-skills/stock-comment-index/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -64282,6 +64289,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_score_em",
+        "endpoint": "/api/v1/market/data/stock-comment/score",
+        "document": "ftshare-market-data/sub-skills/stock-comment-score/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -64762,6 +64776,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stk_premarket",
+        "endpoint": "/api/v2/market/data/stk-premarket",
+        "document": "ftshare-market-data/sub-skills/stk-premarket/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -64800,6 +64821,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_goodwill_stock_detail",
+        "endpoint": "/api/v1/market/data/goodwill/stock-detail",
+        "document": "ftshare-market-data/sub-skills/stock-goodwill-detail/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -64838,6 +64866,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_goodwill_stock_detail",
+        "endpoint": "/api/v1/market/data/goodwill/stock-detail",
+        "document": "ftshare-market-data/sub-skills/stock-goodwill-detail/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -64876,6 +64911,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -64914,6 +64956,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65005,6 +65054,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65043,6 +65099,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65361,6 +65424,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65399,6 +65469,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65684,6 +65761,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_focus_em",
+        "endpoint": "/api/v1/market/data/stock-comment/focus",
+        "document": "ftshare-market-data/sub-skills/stock-comment-focus/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65722,6 +65806,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_focus_em",
+        "endpoint": "/api/v1/market/data/stock-comment/focus",
+        "document": "ftshare-market-data/sub-skills/stock-comment-focus/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65760,6 +65851,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_focus_em",
+        "endpoint": "/api/v1/market/data/stock-comment/focus",
+        "document": "ftshare-market-data/sub-skills/stock-comment-focus/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -65998,6 +66096,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66036,6 +66141,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66090,6 +66202,13 @@
         "meaning": "代码 / 名称",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66128,6 +66247,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_goodwill_stock_detail",
+        "endpoint": "/api/v1/market/data/goodwill/stock-detail",
+        "document": "ftshare-market-data/sub-skills/stock-goodwill-detail/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66166,6 +66292,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_goodwill_stock_detail",
+        "endpoint": "/api/v1/market/data/goodwill/stock-detail",
+        "document": "ftshare-market-data/sub-skills/stock-goodwill-detail/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66314,6 +66447,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_em",
+        "endpoint": "/api/v1/market/data/stock-comment/index",
+        "document": "ftshare-market-data/sub-skills/stock-comment-index/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66352,6 +66492,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_desire_em",
+        "endpoint": "/api/v1/market/data/stock-comment/desire",
+        "document": "ftshare-market-data/sub-skills/stock-comment-desire/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66390,6 +66537,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_desire_em",
+        "endpoint": "/api/v1/market/data/stock-comment/desire",
+        "document": "ftshare-market-data/sub-skills/stock-comment-desire/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66428,6 +66582,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_desire_em",
+        "endpoint": "/api/v1/market/data/stock-comment/desire",
+        "document": "ftshare-market-data/sub-skills/stock-comment-desire/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66466,6 +66627,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_desire_em",
+        "endpoint": "/api/v1/market/data/stock-comment/desire",
+        "document": "ftshare-market-data/sub-skills/stock-comment-desire/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66548,6 +66716,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_em",
+        "endpoint": "/api/v1/market/data/stock-comment/index",
+        "document": "ftshare-market-data/sub-skills/stock-comment-index/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66718,6 +66893,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66756,6 +66938,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66832,6 +67021,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66870,6 +67066,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -66908,6 +67111,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_pledge_summary",
+        "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+        "document": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -67040,6 +67250,13 @@
         "meaning": "现价",
         "unit": "元",
         "section": "12.8.12h 东财人气榜 em_hot_rank 原始字段补录（V17.1.1 全量登记）"
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stk_premarket",
+        "endpoint": "/api/v2/market/data/stk-premarket",
+        "document": "ftshare-market-data/sub-skills/stk-premarket/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -67118,6 +67335,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_suspension_list",
+        "endpoint": "/api/v1/market/data/suspension-list",
+        "document": "ftshare-market-data/sub-skills/suspension-list/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -67747,6 +67971,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -67785,6 +68016,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -67863,6 +68101,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -67901,6 +68146,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -68468,6 +68720,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_suspension_list",
+        "endpoint": "/api/v1/market/data/suspension-list",
+        "document": "ftshare-market-data/sub-skills/suspension-list/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -68544,6 +68803,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_suspension_list",
+        "endpoint": "/api/v1/market/data/suspension-list",
+        "document": "ftshare-market-data/sub-skills/suspension-list/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -68582,6 +68848,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -68620,6 +68893,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -68752,6 +69032,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stock_comment_focus_em",
+        "endpoint": "/api/v1/market/data/stock-comment/focus",
+        "document": "ftshare-market-data/sub-skills/stock-comment-focus/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -68792,6 +69079,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_stk_premarket",
+        "endpoint": "/api/v2/market/data/stk-premarket",
+        "document": "ftshare-market-data/sub-skills/stk-premarket/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -69565,6 +69859,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {
@@ -69603,6 +69904,13 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_ftshare_contract_candidate": {
+        "method": "ft_get_eastmoney_dapan_flow",
+        "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+        "document": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+        "scope": "documentary_candidate",
+        "evidence_file": "research/20261218_interface_attribution/ftshare_documentary_evidence.json"
       }
     },
     {

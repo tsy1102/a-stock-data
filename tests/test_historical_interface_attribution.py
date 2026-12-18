@@ -5,6 +5,7 @@ from scripts.build_historical_interface_attribution import (
     classify,
     corroborated_kpl_bindings,
     corroborated_eastmoney_pool_bindings,
+    corroborated_ftshare_documentary_bindings,
 )
 import csv
 import json
@@ -95,3 +96,26 @@ def test_eastmoney_pool_bindings_preserve_exact_upstream_keys():
     for row in bindings.values():
         source, code = row["project_identity"].split("::")
         assert by_id[source, code]["status"] == "verified"
+
+
+def test_ftshare_documentary_candidates_do_not_verify_or_identify_upstream():
+    bindings = corroborated_ftshare_documentary_bindings()
+    assert bindings['hs300_index']['endpoint'] == '/api/v1/market/data/pledge/pledge-summary'
+    assert bindings['mid_net']['method'] == 'ft_get_eastmoney_dapan_flow'
+    assert bindings['participation_wish']['method'] == 'ft_stock_comment_desire_em'
+    registry = json.loads((RESEARCH.parent / 'field_registry.json').read_text('utf-8'))
+    rows = {
+        row['code']: row
+        for row in registry['source_fields']
+        if row['source'] == 'Levistock历史未归属' and 'historical_ftshare_contract_candidate' in row
+    }
+    assert rows.keys() == bindings.keys()
+    for code, row in rows.items():
+        assert row['status'] == 'unverified'
+        candidate = row['historical_ftshare_contract_candidate']
+        assert candidate['scope'] == 'documentary_candidate'
+        assert all(candidate[key] == value for key, value in bindings[code].items())
+    with (EVIDENCE.parent / 'ftshare_documented_bindings.csv').open(
+        encoding='utf-8', newline=''
+    ) as stream:
+        assert {row['code'] for row in csv.DictReader(stream)} == bindings.keys()

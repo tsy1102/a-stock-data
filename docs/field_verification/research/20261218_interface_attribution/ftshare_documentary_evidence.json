@@ -1,0 +1,146 @@
+{
+  "commit": "ad4d684bc5486d257fe4263bf9b1aaadf9bddf0f",
+  "repository": "https://github.com/FTShare-Lab/FTShare-skill",
+  "methods": {
+    "ft_get_eastmoney_dapan_flow": {
+      "path": "ftshare-market-data/sub-skills/eastmoney-dapan-flow/SKILL.md",
+      "endpoint": "/api/v1/market/data/eastmoney-dapan-flow",
+      "sha256_normalized_utf8": "734b7155a24f8738592df88d54afced18ef49ca84c7bed9f0af7911035638ce7",
+      "fields": [
+        "large_net",
+        "large_pct",
+        "main_net",
+        "main_pct",
+        "mid_net",
+        "mid_pct",
+        "name",
+        "sh_change_pct",
+        "sh_close",
+        "small_net",
+        "small_pct",
+        "sz_change_pct",
+        "sz_close",
+        "trade_date",
+        "xlarge_net",
+        "xlarge_pct"
+      ]
+    },
+    "ft_stock_pledge_summary": {
+      "path": "ftshare-market-data/sub-skills/pledge-summary/SKILL.md",
+      "endpoint": "/api/v1/market/data/pledge/pledge-summary",
+      "sha256_normalized_utf8": "3cfae27ee71da8b948019cfcba9dc646c1ffc890e2226113f6adf89cb568d82e",
+      "fields": [
+        "hs300_index",
+        "hs300_week_change_ratio",
+        "pledge_company_count",
+        "pledge_deal_count",
+        "pledge_total_market_value",
+        "pledge_total_ratio",
+        "pledge_total_shares",
+        "trade_date"
+      ]
+    },
+    "ft_stk_premarket": {
+      "path": "ftshare-market-data/sub-skills/stk-premarket/SKILL.md",
+      "endpoint": "/api/v2/market/data/stk-premarket",
+      "sha256_normalized_utf8": "8ddc30a537c896abf13e2e0a6e6a7414383a86d35ad8b7e668e688508d773da8",
+      "fields": [
+        "ashare_circ_num",
+        "float_mv",
+        "price",
+        "stock_code",
+        "total_mv",
+        "totshare_num",
+        "trade_date"
+      ]
+    },
+    "ft_stock_comment_focus_em": {
+      "path": "ftshare-market-data/sub-skills/stock-comment-focus/SKILL.md",
+      "endpoint": "/api/v1/market/data/stock-comment/focus",
+      "sha256_normalized_utf8": "c8423c6551c8611ce0b76e32cca7c45a74512db7cfbd2f58bef5df3ffbe2edb7",
+      "fields": [
+        "close_price",
+        "market_focus",
+        "market_focus_change",
+        "market_focus_rank",
+        "symbol",
+        "total_market",
+        "trade_date"
+      ]
+    },
+    "ft_stock_comment_desire_em": {
+      "path": "ftshare-market-data/sub-skills/stock-comment-desire/SKILL.md",
+      "endpoint": "/api/v1/market/data/stock-comment/desire",
+      "sha256_normalized_utf8": "7662e05fa3680c40268115d0cbdd723dc45a9a9544e8c171c302e62dc1a4f5e7",
+      "fields": [
+        "participation_wish",
+        "participation_wish_5days",
+        "participation_wish_5days_change",
+        "participation_wish_change",
+        "security_code",
+        "symbol",
+        "trade_date"
+      ]
+    },
+    "ft_stock_comment_score_em": {
+      "path": "ftshare-market-data/sub-skills/stock-comment-score/SKILL.md",
+      "endpoint": "/api/v1/market/data/stock-comment/score",
+      "sha256_normalized_utf8": "f29fc5360d6280387d518587b7cf77a4e6124af8ee75030c93b5603a193156fe",
+      "fields": [
+        "diagnose_date",
+        "symbol",
+        "total_score"
+      ]
+    },
+    "ft_stock_comment_em": {
+      "path": "ftshare-market-data/sub-skills/stock-comment-index/SKILL.md",
+      "endpoint": "/api/v1/market/data/stock-comment/index",
+      "sha256_normalized_utf8": "8efb8e23f37e59818ea1c872aa5ad84197338e7ae742f771f410e058f96509b4",
+      "fields": [
+        "change_rate",
+        "close_price",
+        "focus",
+        "org_participate",
+        "pe_dynamic",
+        "prime_cost",
+        "rank",
+        "security_code",
+        "security_name_abbr",
+        "seq",
+        "total_score",
+        "trade_date",
+        "turnover_rate"
+      ]
+    },
+    "ft_suspension_list": {
+      "path": "ftshare-market-data/sub-skills/suspension-list/SKILL.md",
+      "endpoint": "/api/v1/market/data/suspension-list",
+      "sha256_normalized_utf8": "78c6a2470df55662cd7bbc9a8775bac11a881b17009f038ea7241dc126687a3e",
+      "fields": [
+        "reason",
+        "resume_time",
+        "suspend_time",
+        "suspension_type",
+        "symbol"
+      ]
+    },
+    "ft_goodwill_stock_detail": {
+      "path": "ftshare-market-data/sub-skills/stock-goodwill-detail/SKILL.md",
+      "endpoint": "/api/v1/market/data/goodwill/stock-detail",
+      "sha256_normalized_utf8": "a6036e0f20f8fc2d077d48796e91cf0fdc2831e653f7a24a90c56eda859608ad",
+      "fields": [
+        "date",
+        "goodwill_previous",
+        "goodwill_scale",
+        "goodwill_to_net_assets_ratio",
+        "net_profit_scale",
+        "net_profit_yoy_ratio",
+        "notice_date",
+        "security_code",
+        "security_name",
+        "seq",
+        "trade_board"
+      ]
+    }
+  }
+}

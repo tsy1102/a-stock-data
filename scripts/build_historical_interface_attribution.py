@@ -170,11 +170,47 @@ def corroborated_eastmoney_pool_bindings() -> dict[str, dict[str, str]]:
     return result
 
 
+def corroborated_ftshare_documentary_bindings() -> dict[str, dict[str, str]]:
+    """Match historical FTShare labels with the provider's pinned API documentation.
+
+    This establishes a service contract candidate, not the underlying provider or
+    the provenance of a historical project record.
+    """
+    evidence = json.loads(
+        (EVIDENCE.parent / "ftshare_documentary_evidence.json").read_text("utf-8")
+    )
+    with (INVENTORY / "document_candidates.csv").open(encoding="utf-8", newline="") as stream:
+        candidates = list(csv.DictReader(stream))
+    methods: dict[str, set[str]] = collections.defaultdict(set)
+    for row in candidates:
+        if (
+            row["historical_source"] == "Levistock历史未归属"
+            and row["document_section"] == "FTShare mirror"
+        ):
+            methods[row["code"]].add(row["candidate_method"])
+    result = {}
+    for code, names in methods.items():
+        # This legacy identity was already retired after a separate ambiguity review.
+        if code == "turnover_rate":
+            continue
+        matches = [
+            name
+            for name in names
+            if name in evidence["methods"] and code in evidence["methods"][name]["fields"]
+        ]
+        if len(matches) == 1:
+            name = matches[0]
+            spec = evidence["methods"][name]
+            result[code] = {"method": name, "endpoint": spec["endpoint"], "document": spec["path"]}
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bindings-output", type=Path)
     parser.add_argument("--eastmoney-bindings-output", type=Path)
+    parser.add_argument("--ftshare-bindings-output", type=Path)
     args = parser.parse_args()
     rows = build()
     with args.output.open("w", encoding="utf-8", newline="") as stream:
@@ -205,6 +241,16 @@ def main() -> None:
             )
             writer.writeheader()
             for code, binding in sorted(corroborated_eastmoney_pool_bindings().items()):
+                writer.writerow({"source": "Levistock历史未归属", "code": code, **binding})
+    if args.ftshare_bindings_output:
+        with args.ftshare_bindings_output.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(
+                stream,
+                fieldnames=["source", "code", "method", "endpoint", "document"],
+                lineterminator="\n",
+            )
+            writer.writeheader()
+            for code, binding in sorted(corroborated_ftshare_documentary_bindings().items()):
                 writer.writerow({"source": "Levistock历史未归属", "code": code, **binding})
 
 

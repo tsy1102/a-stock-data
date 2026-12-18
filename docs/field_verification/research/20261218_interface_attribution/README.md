@@ -35,3 +35,9 @@ Levistock 固定版本为 [808d8187](https://github.com/fleetinglife/levistock/t
 ## 东财涨停池旧别名
 
 使用 `--eastmoney-bindings-output <文件>` 生成[三条东财路径对照](eastmoney_pool_documented_bindings.csv)。固定版本 Levistock 源码与项目解析器均从 `getTopicZTPool` 的 `fbt`、`lbt`、`zbc` 读取对应字段。处理与采集保护见[裁决记录](../../adjudications/20261218_levistock_eastmoney_pool_aliases.md)。
+
+## FTShare 服务契约线索
+
+新增[44 条候选](ftshare_documented_bindings.csv)，按历史镜像的方法与 [FTShare 官方 Skill 固定版本](https://github.com/FTShare-Lab/FTShare-skill/tree/ad4d684bc5486d257fe4263bf9b1aaadf9bddf0f/ftshare-market-data/sub-skills)的接口及返回字段表交叉检查。[证据索引](ftshare_documentary_evidence.json)记录文档路径和内容哈希。运行 `--ftshare-bindings-output <文件>` 可重建清单。
+
+项目三个旧 FTShare 归档均为采集失败，相关市场响应为空。候选仅标识服务契约，底层是否来自东财等提供方尚未确认，字段保持未验证。`pledge_total_ratio` 文档指出当前固定返回零，不能用作数值碰撞依据。

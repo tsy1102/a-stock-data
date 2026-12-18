@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex source-semantic audit",
+  "reviewed_on": "2026-12-18",
+  "evidence_file": "docs/field_verification/research/20261218_eastmoney_bond_identifier.md",
+  "evidence_sha256": "a35a30d462a0b82c5432333ef747d43c0eb8d989175f3fe450b16f745fe75720",
+  "decisions": [
+    {
+      "id": "20261218-eastmoney-bond-combine-code",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(可转债列表)",
+        "code": "convertible_bonds[].BOND_COMBINE_CODE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_convertible_bond_combine_code",
+      "meaning": "东财可转债列表中债券记录携带的组合标识文本。保留期 505 个不同证券与该标识一一对应；编码构造规则及跨接口稳定性未确认。",
+      "unit": "代码文本",
+      "section": "东财可转债组合标识来源内核验",
+      "rationale": "原始响应键与公开客户端字段说明相符，全部保留样本中组合标识与 SECUCODE 双向唯一；只确认债券记录的组合标识角色，不推断编码规则。",
+      "sample": {
+        "scope": "34 个非空归档共 17000 行，505 个不同证券；按证券去重后双向一一对应。",
+        "comparison_count": 505,
+        "matched_count": 505,
+        "counterexample_count": 0,
+        "stock_count": 505,
+        "official_report_count": 0,
+        "excluded_count": 0
+      }
+    }
+  ]
+}

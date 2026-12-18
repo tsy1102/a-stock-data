@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 205 个 code；聚合定义不完整 74 个 code；疑似合并文本 995 条逐源记录。
+> 聚合歧义 205 个 code；聚合定义不完整 74 个 code；疑似合并文本 996 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3152,6 +3152,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TYPE` | eastmoney_ipo_market_group_code | 东方财富 RPTA_APP_IPOAPPLY IPO 记录中的市场组代码。在第 191 轮 100 条唯一证券记录中，001 对应上海或深圳证券交易所，002 对应北京证券交易所；该字段不区分沪深、板块或具体上市地点。仅确认已观察的两个编码，不推断完整枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].UNDERWRITER_ORG` | ipo_underwriter_org_list | IPO 承销机构名称列表；可包含主承销商与联席主承销商，不保证等于单一保荐人。两份发行人招股书锚点一致，保留多机构列表和机构更名沿革。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].ACTUAL_ISSUE_SCALE` | convertible_bond_issue_scale | 可转债初始发行规模/债券发行总额（发行面值合计）；不是当前剩余规模，也不表示扣除发行费用后的净募集资金。 | `verified` |
+| 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_COMBINE_CODE` | eastmoney_convertible_bond_combine_code | 东财可转债列表中债券记录携带的组合标识文本。保留期 505 个不同证券与该标识一一对应；编码构造规则及跨接口稳定性未确认。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_EXPIRE` | convertible_bond_term_years | 东方财富详情页标注的可转债存续期限（年）。提前终止或赎回后，该值可短于募集说明书原始约定期限；蓝思转债样本为2.1671年，正式募集说明书原始约定为6年。该字段不是剩余期限或到期日期。保留样本显示其与起息日至有效终止期间接近，但统一年化和终止日取值规则未公开。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].BOND_START_DATE` | convertible_bond_lottery_number_publication_date | 东方财富可转债申购列表中以 `BOND_START_DATE` 绑定到“中签号发布日”的日期字段。该页面定义它为中签号码发布日；它不同于申购日期、股权登记日和上市时间。 | `verified` |
 | 东财-event_dc(可转债列表) | `convertible_bonds[].CASHFLOW_DATE` | convertible_bond_next_coupon_payment_date | 下一计划付息日期，不是实际付款到账日；实际支付可在付息日之后。 | `verified` |

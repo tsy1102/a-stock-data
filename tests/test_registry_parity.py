@@ -2122,11 +2122,21 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     # The 2026-12-17 source contract verifies CONTINUOUS_1WORD_PX;
     # The 2026-12-18 empirical reviews verify STAR_SIGN and NEWEST_PRICE.
     assert sum(source == "东财-event_dc(IPO发行记录)" for source, _ in event_dc_unregistered) == 10
-    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 3
+    # BOND_COMBINE_CODE was verified from the retained convertible records.
+    assert sum(source == "东财-event_dc(可转债列表)" for source, _ in event_dc_unregistered) == 2
+    bond_identifier = next(
+        row
+        for row in captured
+        if row["source"] == "东财-event_dc(可转债列表)"
+        and row["code"] == "convertible_bonds[].BOND_COMBINE_CODE"
+    )
+    assert bond_identifier["status"] == "verified"
+    assert bond_identifier["canonical"] == "eastmoney_convertible_bond_combine_code"
+    assert bond_identifier["status_resolution"] == "verified_by_empirical_addendum"
     raw_event_dc_path = "docs/field_verification/20261208/raw_event_dc.json"
     expected_all_unregistered_paths = set(expected_unregistered_paths) | event_dc_unregistered
     assert unregistered_paths == expected_all_unregistered_paths
-    assert len(captured) - len(unregistered_paths) == 182
+    assert len(captured) - len(unregistered_paths) == 183
     ipo_latest_price = next(
         row
         for row in captured
@@ -2378,6 +2388,7 @@ def test_capture_evidence_preserves_adjudicated_status_and_traceability():
     assert top_color["capture_evidence"]
     verified = [row for row in captured if row["status"] == "verified"]
     assert {(row["source"], row["code"]) for row in verified} == {
+        ("东财-event_dc(可转债列表)", "convertible_bonds[].BOND_COMBINE_CODE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].NEWEST_PRICE"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].STAR_SIGN"),
         ("东财-event_dc(IPO发行记录)", "ipo_calendar[].CONTINUOUS_1WORD_PX"),

@@ -1,4 +1,12 @@
-from scripts.build_historical_interface_attribution import build, classify
+from scripts.build_historical_interface_attribution import (
+    EVIDENCE,
+    RESEARCH,
+    build,
+    classify,
+    corroborated_kpl_bindings,
+)
+import csv
+import json
 
 
 def test_classify_preserves_multiple_providers():
@@ -40,5 +48,35 @@ def test_ledger_covers_frozen_inventory_without_duplicates():
     rows = build()
     assert len(rows) == len({(r['source'], r['code']) for r in rows}) == 214
     by_id = {(r['source'], r['code']): r for r in rows}
-    assert by_id['开盘啦(kpl)', 'TTMPeRate']['state'] == 'documented_raw_path_candidate'
+    assert by_id['开盘啦(kpl)', 'TTMPeRate']['state'] == 'historical_document_and_response_agree'
     assert by_id['Levistock历史未归属', 'market_cap']['state'] == 'multiple_documented_interfaces'
+
+
+def test_corroborated_kpl_bindings_require_historical_endpoint_and_response_agreement():
+    bindings = corroborated_kpl_bindings()
+    assert len(bindings) == 24
+    assert bindings["TTMPeRate"]["response_path"] == "real.TTMPeRate"
+    assert bindings["stateZT"]["response_path"] == "stateZT"
+    assert bindings["last_px"]["response_path"] == "real.last_px"
+    assert "total_turnover" not in bindings and "px_change_rate" not in bindings
+
+
+def test_registry_keeps_documentary_scope_separate_from_verified_semantics():
+    registry = json.loads((RESEARCH.parent / "field_registry.json").read_text("utf-8"))
+    bindings = corroborated_kpl_bindings()
+    rows = {
+        row["code"]: row
+        for row in registry["source_fields"]
+        if row["source"] == "开盘啦(kpl)" and "historical_interface_evidence" in row
+    }
+    assert rows.keys() == bindings.keys()
+    for code, row in rows.items():
+        evidence = row["historical_interface_evidence"]
+        assert row["status"] == "unverified"
+        assert evidence["scope"] == "documentary_candidate"
+        assert all(evidence[key] == value for key, value in bindings[code].items())
+    with (EVIDENCE.parent / "kpl_documented_bindings.csv").open(
+        encoding="utf-8", newline=""
+    ) as stream:
+        ledger = {row["code"]: row for row in csv.DictReader(stream)}
+    assert ledger.keys() == bindings.keys()

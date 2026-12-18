@@ -115,7 +115,7 @@ Levistock历史未归属,zt_days,multiple_documented_interfaces,"eastmoney:stock
 开盘啦(kpl),BoomReason,historical_table_candidate,historical_table:GetBaseFaceListZDEvnArtNew,historical_table:GetBaseFaceListZDEvnArtNew
 开盘啦(kpl),Boom_ZS,historical_table_candidate,historical_table:GetKLineZhangTing,historical_table:GetKLineZhangTing
 开盘啦(kpl),BuyIn,no_direct_documented_candidate,,
-开盘啦(kpl),CQ,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:CQ,
+开盘啦(kpl),CQ,historical_document_and_response_agree,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:CQ,
 开盘啦(kpl),CYWWZS,historical_table_candidate,historical_table:GlobalCommon,historical_table:GlobalCommon
 开盘啦(kpl),D3,no_direct_documented_candidate,,
 开盘啦(kpl),DJI,historical_table_candidate,historical_table:GlobalCommon,historical_table:GlobalCommon
@@ -143,7 +143,7 @@ Levistock历史未归属,zt_days,multiple_documented_interfaces,"eastmoney:stock
 开盘啦(kpl),SCLT,historical_table_candidate,historical_table:GetKLineZhangTing,historical_table:GetKLineZhangTing
 开盘啦(kpl),ST,no_direct_documented_candidate,,
 开盘啦(kpl),Special,historical_table_candidate,historical_table:Theme/InfoBKR,historical_table:Theme/InfoBKR
-开盘啦(kpl),TTMPeRate,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.TTMPeRate,
+开盘啦(kpl),TTMPeRate,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.TTMPeRate,
 开盘啦(kpl),Theme,historical_table_candidate,historical_table:Index/NewGetList,historical_table:Index/NewGetList
 开盘啦(kpl),Time,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:Time,
 开盘啦(kpl),Title,historical_table_candidate,historical_table:GetBaseFaceListZDEvnArtNew,historical_table:GetBaseFaceListZDEvnArtNew
@@ -154,61 +154,61 @@ Levistock历史未归属,zt_days,multiple_documented_interfaces,"eastmoney:stock
 开盘啦(kpl),ZBL,historical_table_candidate,historical_table:GetPlateInfo_w38,historical_table:GetPlateInfo_w38
 开盘啦(kpl),ZT,historical_table_candidate,historical_table:GetPlateInfo_w38,historical_table:GetPlateInfo_w38
 开盘啦(kpl),ZTNum,historical_table_candidate,historical_table:GetBaseFaceListZDEvnArtNew,historical_table:GetBaseFaceListZDEvnArtNew
-开盘啦(kpl),actualcirculation_value,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.actualcirculation_value,
-开盘啦(kpl),amount_in,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.amount_in,
+开盘啦(kpl),actualcirculation_value,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.actualcirculation_value,
+开盘啦(kpl),amount_in,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.amount_in,
 开盘啦(kpl),apiv,no_direct_documented_candidate,,
-开盘啦(kpl),avg_px,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.avg_px,
-开盘啦(kpl),bal,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:bal,
+开盘啦(kpl),avg_px,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.avg_px,
+开盘啦(kpl),bal,historical_document_and_response_agree,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:bal,
 开盘啦(kpl),bid,historical_table_candidate,historical_table:GetStockBid,historical_table:GetStockBid
 开盘啦(kpl),break_limit_up_times,no_direct_documented_candidate,,
 开盘啦(kpl),buy_lock_volume_ratio,no_direct_documented_candidate,,
 开盘啦(kpl),change_percent,no_direct_documented_candidate,,
-开盘啦(kpl),circulation_amount,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.circulation_amount,
+开盘啦(kpl),circulation_amount,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.circulation_amount,
 开盘啦(kpl),content,historical_table_candidate,historical_table:Radar,historical_table:Radar
 开盘啦(kpl),content2,historical_table_candidate,historical_table:Radar,historical_table:Radar
 开盘啦(kpl),cur_price,historical_table_candidate,xuangubao:surge_stock/stocks+plates,xuangubao:surge_stock/stocks+plates
 开盘啦(kpl),data,no_direct_documented_candidate,,
 开盘啦(kpl),description,historical_table_candidate,xuangubao:surge_stock/stocks+plates,xuangubao:surge_stock/stocks+plates
-开盘啦(kpl),down_px,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.down_px,
-开盘啦(kpl),dyn_pb_rate,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.dyn_pb_rate,
-开盘啦(kpl),entrust_rate,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.entrust_rate,
+开盘啦(kpl),down_px,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.down_px,
+开盘啦(kpl),dyn_pb_rate,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.dyn_pb_rate,
+开盘啦(kpl),entrust_rate,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.entrust_rate,
 开盘啦(kpl),fall_count,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
 开盘啦(kpl),fields,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
 开盘啦(kpl),hprice,historical_table_candidate,historical_table:GetStockTrendIncremental,historical_table:GetStockTrendIncremental
 开盘啦(kpl),institutionIncrease,no_direct_documented_candidate,,
-开盘啦(kpl),jtPeRate,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.jtPeRate,
-开盘啦(kpl),last_px,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.last_px,
+开盘啦(kpl),jtPeRate,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.jtPeRate,
+开盘啦(kpl),last_px,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.last_px,
 开盘啦(kpl),limit_down_count,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
 开盘啦(kpl),limit_up_broken_count,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
 开盘啦(kpl),limit_up_count,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
 开盘啦(kpl),lprice,historical_table_candidate,historical_table:GetStockTrendIncremental,historical_table:GetStockTrendIncremental
 开盘啦(kpl),market_temperature,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
-开盘啦(kpl),market_value,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.market_value,
+开盘啦(kpl),market_value,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.market_value,
 开盘啦(kpl),nums,historical_table_candidate,historical_table:GetPlateInfo_w38,historical_table:GetPlateInfo_w38
 开盘啦(kpl),out,historical_table_candidate,historical_table:GetStockPanKou,historical_table:GetStockPanKou
 开盘啦(kpl),pankou,no_direct_documented_candidate,,
-开盘啦(kpl),pe_rate,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.pe_rate,
-开盘啦(kpl),phcj_volume,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.phcj_volume,
+开盘啦(kpl),pe_rate,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.pe_rate,
+开盘啦(kpl),phcj_volume,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.phcj_volume,
 开盘啦(kpl),plate_type,historical_table_candidate,historical_table:Radar,historical_table:Radar
 开盘啦(kpl),preclose,historical_table_candidate,historical_table:GetStockTrendIncremental,historical_table:GetStockTrendIncremental
 开盘啦(kpl),prod_name,historical_table_candidate,xuangubao:surge_stock/stocks+plates,xuangubao:surge_stock/stocks+plates
-开盘啦(kpl),px_change,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.px_change,
+开盘啦(kpl),px_change,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.px_change,
 开盘啦(kpl),px_change_rate,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.px_change_rate,historical_table:GetStockTrendIncremental | xuangubao:surge_stock/stocks+plates
 开盘啦(kpl),real,historical_table_candidate,historical_table:GetStockPanKou,historical_table:GetStockPanKou
 开盘啦(kpl),rise_count,historical_table_candidate,xuangubao:market_indicator/line,xuangubao:market_indicator/line
-开盘啦(kpl),state,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:state,
-开盘啦(kpl),state1,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:state1,
-开盘啦(kpl),stateZT,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:stateZT,
+开盘啦(kpl),state,historical_document_and_response_agree,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:state,
+开盘啦(kpl),state1,historical_document_and_response_agree,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:state1,
+开盘啦(kpl),stateZT,historical_document_and_response_agree,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:stateZT,
 开盘啦(kpl),status_color,historical_table_candidate,historical_table:Radar,historical_table:Radar
 开盘啦(kpl),stock_name,historical_table_candidate,historical_table:Radar,historical_table:Radar
 开盘啦(kpl),stockid,historical_table_candidate,historical_table:Radar,historical_table:Radar
-开盘啦(kpl),total_amount,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.total_amount,
-开盘啦(kpl),total_shares,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.total_shares,
+开盘啦(kpl),total_amount,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.total_amount,
+开盘啦(kpl),total_shares,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.total_shares,
 开盘啦(kpl),total_turnover,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.total_turnover,historical_table:GetStockTrendIncremental
 开盘啦(kpl),trend,historical_table_candidate,historical_table:GetStockTrendIncremental,historical_table:GetStockTrendIncremental
-开盘啦(kpl),turnover_ratio,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.turnover_ratio,
-开盘啦(kpl),up_px,documented_raw_path_candidate,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.up_px,
-开盘啦(kpl),vol,documented_raw_path_candidate,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:vol,
+开盘啦(kpl),turnover_ratio,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.turnover_ratio,
+开盘啦(kpl),up_px,historical_document_and_response_agree,kpl:GetStockPanKou / StockL2Data / apphwhq.longhuvip.com:real.up_px,
+开盘啦(kpl),vol,historical_document_and_response_agree,kpl:GetKLineDay_W14 / StockLineData / apphis.longhuvip.com:vol,
 开盘啦(kpl),volRatio,no_direct_documented_candidate,,
 开盘啦(kpl),weituo,historical_table_candidate,historical_table:GetStockPanKou,historical_table:GetStockPanKou
 开盘啦(kpl),yestRase,historical_table_candidate,historical_table:GetPlateInfo_w38,historical_table:GetPlateInfo_w38

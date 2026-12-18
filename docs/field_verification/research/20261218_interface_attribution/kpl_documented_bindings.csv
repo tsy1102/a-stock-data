@@ -1,0 +1,25 @@
+source,code,endpoint,response_path
+开盘啦(kpl),CQ,GetKLineDay_W14 / StockLineData / apphis.longhuvip.com,CQ
+开盘啦(kpl),TTMPeRate,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.TTMPeRate
+开盘啦(kpl),actualcirculation_value,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.actualcirculation_value
+开盘啦(kpl),amount_in,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.amount_in
+开盘啦(kpl),avg_px,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.avg_px
+开盘啦(kpl),bal,GetKLineDay_W14 / StockLineData / apphis.longhuvip.com,bal
+开盘啦(kpl),circulation_amount,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.circulation_amount
+开盘啦(kpl),down_px,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.down_px
+开盘啦(kpl),dyn_pb_rate,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.dyn_pb_rate
+开盘啦(kpl),entrust_rate,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.entrust_rate
+开盘啦(kpl),jtPeRate,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.jtPeRate
+开盘啦(kpl),last_px,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.last_px
+开盘啦(kpl),market_value,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.market_value
+开盘啦(kpl),pe_rate,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.pe_rate
+开盘啦(kpl),phcj_volume,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.phcj_volume
+开盘啦(kpl),px_change,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.px_change
+开盘啦(kpl),state,GetKLineDay_W14 / StockLineData / apphis.longhuvip.com,state
+开盘啦(kpl),state1,GetKLineDay_W14 / StockLineData / apphis.longhuvip.com,state1
+开盘啦(kpl),stateZT,GetKLineDay_W14 / StockLineData / apphis.longhuvip.com,stateZT
+开盘啦(kpl),total_amount,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.total_amount
+开盘啦(kpl),total_shares,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.total_shares
+开盘啦(kpl),turnover_ratio,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.turnover_ratio
+开盘啦(kpl),up_px,GetStockPanKou / StockL2Data / apphwhq.longhuvip.com,real.up_px
+开盘啦(kpl),vol,GetKLineDay_W14 / StockLineData / apphis.longhuvip.com,vol

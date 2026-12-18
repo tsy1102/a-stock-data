@@ -7,7 +7,8 @@
 | Levistock | 多个已记载接口 | 50 |
 | Levistock | 单个已记载接口候选 | 35 |
 | Levistock | 无直接文档候选 | 26 |
-| 开盘啦 | 固定响应示例含同名路径 | 27 |
+| 开盘啦 | 历史接口表与固定响应示例一致 | 24 |
+| 开盘啦 | 固定响应示例含同名路径，历史接口不唯一或未对应 | 3 |
 | 开盘啦 | 历史表候选 | 55 |
 | 开盘啦 | 多个历史表候选 | 3 |
 | 开盘啦 | 无直接文档候选 | 18 |
@@ -22,3 +23,11 @@
 Levistock 固定版本为 [808d8187](https://github.com/fleetinglife/levistock/tree/808d8187a6dd2a781dc51efeb1581f35d68e66c7)，KPL 第三方资料固定版本为 [f6338a0a](https://github.com/LowellLee/kpl/tree/f6338a0aa0c0743c0a4f696f75bec452ccbff647)。源码表达式可能是客户端派生或映射，须结合固定版本源码核实。历史表线索与实际响应样例分列，多个接口并列保留。样本缺席和名称相同都不能证明旧身份唯一归属。
 
 运行 `scripts/build_historical_interface_attribution.py --output <文件>` 可从冻结的[历史文档清单](../20261218_source_provenance/document_candidates.csv)和[路径清单](../20261218_source_provenance/paths.csv)重建结果。该过程不请求行情，不改注册表、采集或碰撞规则。
+
+## 开盘啦接口归属复核
+
+[24 条一致线索](kpl_documented_bindings.csv)同时满足历史 §12.17 仅列一个接口、固定版本响应示例含对应路径。18 条属于盘口，6 条属于日 K 线。这里确认的是文档所指的接口范围，项目历史裸身份没有保存请求绑定，尚不能证明项目实际采集过这些路径。示例里 `CQ` 为空、`state` 等为零，路径存在不足以判断业务含义。
+
+`px_change_rate`、`total_turnover` 另有同名 KPL 接口线索，保留多个候选。`last_px` 的其他提供方同名字段仍独立保留。`Time` 在示例中出现，但历史 §12.17 没有将该键绑定到同一接口。其余字段继续按原证据审查。项目内的 KPL 复合容器不能代替这些接口的原始响应。
+
+用 `--bindings-output <文件>` 同时生成一致线索清单。源文档路径和固定版本链接见上文。此清单不修改主字典状态或建立运行时映射。

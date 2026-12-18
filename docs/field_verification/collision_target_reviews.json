@@ -3659,7 +3659,7 @@
       "field_id": "开盘啦(kpl)::CQ",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -3672,6 +3672,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4331,7 +4339,7 @@
       "field_id": "开盘啦(kpl)::TTMPeRate",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4344,6 +4352,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4571,7 +4587,7 @@
       "field_id": "开盘啦(kpl)::actualcirculation_value",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4584,6 +4600,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4595,7 +4619,7 @@
       "field_id": "开盘啦(kpl)::amount_in",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4608,6 +4632,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4643,7 +4675,7 @@
       "field_id": "开盘啦(kpl)::avg_px",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4656,6 +4688,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4667,7 +4707,7 @@
       "field_id": "开盘啦(kpl)::bal",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4680,6 +4720,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4787,7 +4835,7 @@
       "field_id": "开盘啦(kpl)::circulation_amount",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4800,6 +4848,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4931,7 +4987,7 @@
       "field_id": "开盘啦(kpl)::down_px",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4944,6 +5000,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4955,7 +5019,7 @@
       "field_id": "开盘啦(kpl)::dyn_pb_rate",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4968,6 +5032,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -4979,7 +5051,7 @@
       "field_id": "开盘啦(kpl)::entrust_rate",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -4992,6 +5064,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5099,7 +5179,7 @@
       "field_id": "开盘啦(kpl)::jtPeRate",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5112,6 +5192,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5123,7 +5211,7 @@
       "field_id": "开盘啦(kpl)::last_px",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5136,6 +5224,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5267,7 +5363,7 @@
       "field_id": "开盘啦(kpl)::market_value",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5280,6 +5376,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5363,7 +5467,7 @@
       "field_id": "开盘啦(kpl)::pe_rate",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5376,6 +5480,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5387,7 +5499,7 @@
       "field_id": "开盘啦(kpl)::phcj_volume",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5400,6 +5512,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5483,7 +5603,7 @@
       "field_id": "开盘啦(kpl)::px_change",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5496,6 +5616,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5579,7 +5707,7 @@
       "field_id": "开盘啦(kpl)::state",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5592,6 +5720,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5603,7 +5739,7 @@
       "field_id": "开盘啦(kpl)::state1",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5616,6 +5752,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5627,7 +5771,7 @@
       "field_id": "开盘啦(kpl)::stateZT",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5640,6 +5784,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5723,7 +5875,7 @@
       "field_id": "开盘啦(kpl)::total_amount",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5736,6 +5888,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5747,7 +5907,7 @@
       "field_id": "开盘啦(kpl)::total_shares",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5760,6 +5920,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5819,7 +5987,7 @@
       "field_id": "开盘啦(kpl)::turnover_ratio",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5832,6 +6000,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5843,7 +6019,7 @@
       "field_id": "开盘啦(kpl)::up_px",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5856,6 +6032,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -5867,7 +6051,7 @@
       "field_id": "开盘啦(kpl)::vol",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
+      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run. Historical endpoint labels agree with the pinned third-party response path; this is documentary scope only, without a project capture binding or verified semantics.",
       "evidence_refs": [
         {
           "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
@@ -5880,6 +6064,14 @@
         {
           "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
           "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "sha256": "6211f946549f25562da0f4dc4798192520403a3e4ba784bad09295add697cb90"
+        },
+        {
+          "path": "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "sha256": "6f8e9441f7e0fcbfcc8e569ab68061a79b781432f2720255233e5b8bfa28018e"
         }
       ],
       "reopen_when": [
@@ -6619,7 +6811,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "b8d388c556820d81557b6b436e119ab5c8944df26c001e1f38cf994505498ade"
+          "sha256": "6484fbbcfc60aa3ae2d64a4680447a432c6305ece3b90461c43fb28fb8e37cc3"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6643,7 +6835,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "b8d388c556820d81557b6b436e119ab5c8944df26c001e1f38cf994505498ade"
+          "sha256": "6484fbbcfc60aa3ae2d64a4680447a432c6305ece3b90461c43fb28fb8e37cc3"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

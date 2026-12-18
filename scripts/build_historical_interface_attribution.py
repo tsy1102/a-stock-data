@@ -52,7 +52,21 @@ def classify(source: str, code: str, candidates: list[dict], evidence: dict) -> 
                 if not any(method in endpoint for endpoint in endpoints):
                     provider = OTHER_PROVIDERS.get(method, "historical_table")
                     alternatives.append(f"{provider}:{method}")
-        if endpoints:
+        historical_methods = {
+            candidate["candidate_method"]
+            for candidate in candidates
+            if candidate["document_section"] == "12.17"
+        }
+        corroborated = {
+            f"kpl:{sample['endpoint']}:{path}"
+            for sample in evidence["kpl_samples"].values()
+            if sample["endpoint"].split(" / ", 1)[0] in historical_methods
+            for path in sample["paths"]
+            if path.rsplit(".", 1)[-1] == code
+        }
+        if endpoints and len(historical_methods) == 1 and len(corroborated) == 1:
+            state = "historical_document_and_response_agree"
+        elif endpoints:
             state = "documented_raw_path_candidate"
         else:
             for candidate in candidates:
@@ -92,9 +106,38 @@ def build() -> list[dict]:
     ]
 
 
+def corroborated_kpl_bindings() -> dict[str, dict[str, str]]:
+    """Return matching historical endpoint labels and pinned response paths.
+
+    This establishes documentary scope only. No project capture or field semantics
+    are implied by a third-party example.
+    """
+    evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    with (INVENTORY / "document_candidates.csv").open(encoding="utf-8", newline="") as stream:
+        candidates = list(csv.DictReader(stream))
+    methods: dict[str, set[str]] = collections.defaultdict(set)
+    for row in candidates:
+        if row["historical_source"] == "开盘啦(kpl)" and row["document_section"] == "12.17":
+            methods[row["code"]].add(row["candidate_method"])
+    result = {}
+    for code, names in methods.items():
+        matches = [
+            (sample["endpoint"], path)
+            for sample in evidence["kpl_samples"].values()
+            if sample["endpoint"].split(" / ", 1)[0] in names
+            for path in sample["paths"]
+            if path.rsplit(".", 1)[-1] == code
+        ]
+        if len(names) == len(matches) == 1:
+            endpoint, path = matches[0]
+            result[code] = {"endpoint": endpoint, "response_path": path}
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--bindings-output", type=Path)
     args = parser.parse_args()
     rows = build()
     with args.output.open("w", encoding="utf-8", newline="") as stream:
@@ -106,6 +149,16 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
     print(dict(collections.Counter(row["state"] for row in rows)))
+    if args.bindings_output:
+        with args.bindings_output.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(
+                stream,
+                fieldnames=["source", "code", "endpoint", "response_path"],
+                lineterminator="\n",
+            )
+            writer.writeheader()
+            for code, binding in sorted(corroborated_kpl_bindings().items()):
+                writer.writerow({"source": "开盘啦(kpl)", "code": code, **binding})
 
 
 if __name__ == "__main__":

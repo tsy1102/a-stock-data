@@ -315513,6 +315513,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+        "response_path": "CQ",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -317025,6 +317035,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.TTMPeRate",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -317813,6 +317833,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.actualcirculation_value",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -317851,6 +317881,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.amount_in",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -318151,6 +318191,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.avg_px",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -318189,6 +318239,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+        "response_path": "bal",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -318519,6 +318579,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.circulation_amount",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -319483,6 +319553,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.down_px",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -319521,6 +319601,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.dyn_pb_rate",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -319559,6 +319649,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.entrust_rate",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -319995,6 +320095,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.jtPeRate",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -320035,6 +320145,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.last_px",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -320539,6 +320659,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.market_value",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -320691,6 +320821,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.pe_rate",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -320729,6 +320869,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.phcj_volume",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -320881,6 +321031,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.px_change",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -321327,6 +321487,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+        "response_path": "state",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -321365,6 +321535,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+        "response_path": "state1",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -321403,6 +321583,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+        "response_path": "stateZT",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -322117,6 +322307,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.total_amount",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -322157,6 +322357,16 @@
         "meaning": "待破解",
         "unit": "股",
         "section": "12.13.2 财务批量（get_finance_batch，0x0010）文档确认"
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.total_shares",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -322406,6 +322616,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.turnover_ratio",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -322444,6 +322664,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+        "response_path": "real.up_px",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {
@@ -322615,6 +322845,16 @@
         "meaning": "",
         "unit": "",
         "section": ""
+      },
+      "historical_interface_evidence": {
+        "scope": "documentary_candidate",
+        "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+        "response_path": "vol",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_interface_attribution/kpl_documented_bindings.csv",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json"
+        ],
+        "limitations": "历史接口表与第三方响应示例一致；缺少项目原始请求绑定，业务语义未验证。"
       }
     },
     {

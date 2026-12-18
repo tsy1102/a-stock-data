@@ -9,6 +9,51 @@ from stock_common import sc_network
 from stock_common.sc_datasource import _kph
 
 
+@pytest.mark.parametrize(
+    ("code", "exchange", "suffix"),
+    [
+        ("920118", "BSE", "BJ"),
+        ("830001", "BSE", "BJ"),
+        ("900901", "SSE", "SH"),
+        ("600519", "SSE", "SH"),
+        ("000001", "SZSE", "SZ"),
+    ],
+)
+def test_kph_identity_distinguishes_beijing_92_from_shanghai_b_shares(code, exchange, suffix):
+    identity = _kph._identity_from_symbol(code)
+    assert identity == {"symbol": code, "exchange": exchange, "instrument_id": f"{code}.{suffix}"}
+
+
+def test_axdata_kph_corrects_beijing_identity(monkeypatch):
+    from types import SimpleNamespace
+    from stock_common.sc_datasource._axdata import get_axdata_records
+
+    def request_interface(*_args, **_kwargs):
+        return SimpleNamespace(
+            records=[
+                {
+                    "symbol": "920118",
+                    "exchange": "SSE",
+                    "instrument_id": "920118.SH",
+                    "name": "sample",
+                },
+                {"symbol": "900901", "exchange": "SSE", "instrument_id": "900901.SH"},
+            ]
+        )
+
+    import axdata_core
+
+    monkeypatch.setattr(axdata_core, "request_interface", request_interface)
+    rows = get_axdata_records("kph_limit_up_history", params={"trade_date": "20261202"})
+    assert rows[0] == {
+        "symbol": "920118",
+        "exchange": "BSE",
+        "instrument_id": "920118.BJ",
+        "name": "sample",
+    }
+    assert rows[1]["instrument_id"] == "900901.SH"
+
+
 def _row(code: str, *, industry_count: int = 3) -> list[Any]:
     row: list[Any] = [None] * 28
     row[0] = code

@@ -169,10 +169,10 @@ def _identity_from_symbol(symbol: str | None) -> dict[str, Any]:
     clean = re.sub(r"\D", "", str(symbol or ""))
     if len(clean) != 6:
         return {"instrument_id": None, "symbol": None, "exchange": None}
-    if clean.startswith(("6", "5", "9")):
-        exchange, suffix = "SSE", "SH"
-    elif clean.startswith(("4", "8", "92")):
+    if clean.startswith(("4", "8", "92")):
         exchange, suffix = "BSE", "BJ"
+    elif clean.startswith(("6", "5", "9")):
+        exchange, suffix = "SSE", "SH"
     else:
         exchange, suffix = "SZSE", "SZ"
     return {"instrument_id": f"{clean}.{suffix}", "symbol": clean, "exchange": exchange}

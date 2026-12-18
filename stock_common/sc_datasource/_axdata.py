@@ -50,6 +50,25 @@ def get_axdata_records(
         raise TypeError(f"AxData {interface} response records must be a list")
     if any(not isinstance(record, dict) for record in records):
         raise TypeError(f"AxData {interface} response contains a non-object record")
+    if interface in {
+        "kph_sector_constituents_history",
+        "kph_limit_up_history",
+        "kph_limit_down_history",
+        "kph_wind_vane_history",
+        "kph_limit_ladder",
+        "kph_limit_resumption_history",
+    }:
+        # AxData's prefix parser can classify 920xxx as Shanghai before checking BSE.
+        from ._kph import _identity_from_symbol
+
+        records = [
+            (
+                {**record, **_identity_from_symbol(str(record["symbol"]))}
+                if isinstance(record.get("symbol"), str) and record["symbol"].startswith("92")
+                else record
+            )
+            for record in records
+        ]
     return records
 
 

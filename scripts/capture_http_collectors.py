@@ -6,6 +6,7 @@ HTTP sessions, throttles, ban state, and retries remain in stock_common.
 
 from dataclasses import dataclass
 from datetime import datetime
+import re
 from typing import Any, Callable, Dict, Optional
 
 from scripts.capture_catalog import EM_FUND_FLOW_FIELDS, EM_ULIST_RESEARCH_FIELDS
@@ -65,6 +66,32 @@ def _alternate_host_not_attempted(domain: str) -> Dict[str, Any]:
     }
 
 
+def _quote_fields(text: str, variable: str, separator: str, code: str) -> list[str]:
+    """Accept only the requested security's complete quote response."""
+    match = re.fullmatch(
+        r'\s*(?:var\s+)?' + re.escape(variable) + r'\s*=\s*"([^"\r\n]*)"\s*;?\s*',
+        text.lstrip("\ufeff"),
+    )
+    if not match:
+        raise ValueError("quote response identity or syntax mismatch")
+    fields = match.group(1).split(separator)
+    if len(fields) <= 30:
+        raise ValueError("empty or incomplete quote response")
+    if separator == "~":
+        if not fields[1].strip() or fields[2].strip() != code:
+            raise ValueError("Tencent quote security mismatch")
+        timestamp_format = "%Y%m%d%H%M%S"
+    else:
+        if not fields[0].strip():
+            raise ValueError("empty Sina quote name")
+        timestamp_format = "%Y-%m-%d"
+    try:
+        datetime.strptime(fields[30].strip(), timestamp_format)
+    except ValueError as exc:
+        raise ValueError("invalid quote source timestamp") from exc
+    return fields
+
+
 def _is_dns_preflight_failure(detail: Dict[str, Any]) -> bool:
     """Only allow host fallback when DNS preflight proves no HTTP request was sent."""
     if str(detail.get("attempts")) != "0":
@@ -111,12 +138,7 @@ def collect_tencent(pool: list) -> dict:
             if r is None:
                 out["stocks"][c] = {"__error__": "request failed"}
                 continue
-            line = r.text.strip()
-            if "=" not in line or '"' not in line:
-                out["stocks"][c] = {"__error__": f"parse failed: {line[:100]}"}
-                continue
-            body = line.split('"')[1]
-            fields = body.split("~")
+            fields = _quote_fields(r.text, f"v_{market}{c}", "~", c)
             out["stocks"][c] = {
                 "url": url,
                 "n_fields": len(fields),
@@ -286,12 +308,7 @@ def collect_sina(pool: list) -> dict:
             if r is None:
                 out["stocks"][c] = {"__error__": "request failed"}
                 continue
-            text = r.text.strip()
-            if "=" not in text:
-                out["stocks"][c] = {"__error__": f"parse failed: {text[:80]}"}
-                continue
-            payload = text.split('"')[1] if '"' in text else ""
-            fields = payload.split(",")
+            fields = _quote_fields(r.text, f"hq_str_{pre}{c}", ",", c)
             out["stocks"][c] = {"n_fields": len(fields), "fields": fields}
         except Exception as e:
             out["stocks"][c] = {"__error__": str(e)[:200]}

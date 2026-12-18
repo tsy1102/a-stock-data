@@ -295,6 +295,13 @@ def test_round164_kpl_legacy_unhit_fields_are_deferred_exactly():
             "prod_name",
             "rise_count",
             "yesterday_limit_up_avg_pcp",
+            "FAIL",
+            "Money",
+            "PidType",
+            "PlateID",
+            "Tur",
+            "Vol",
+            "apiv",
         )
     }
     assert all(row["current_status"] == "unverified" for row in rows)

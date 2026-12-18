@@ -236,6 +236,18 @@ def xuangubao_query_parameter_conflicts() -> dict[str, str]:
     )
 
 
+def kpl_request_role_conflicts() -> dict[str, str]:
+    """Return reviewed historical request parameters and non-response text."""
+    evidence = json.loads((EVIDENCE.parent / "kpl_request_roles.json").read_text("utf-8"))
+    return {
+        **{
+            code: "请求参数，见固定版本接口 URL：" + ", ".join(names)
+            for code, names in evidence["roles"].items()
+        },
+        **evidence["non_field_text"],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)

@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/LowellLee/kpl",
+  "commit": "f6338a0aa0c0743c0a4f696f75bec452ccbff647",
+  "path": "KPL接口.md",
+  "roles": {
+    "PidType": ["DailyLimitPerformance", "DailyLimitPerformance2", "MorningBiddingList"],
+    "Money": ["GetMainMonitor_w30"],
+    "Tur": ["GetWeiTuo_W14"],
+    "Vol": ["GetWeiTuo_W14"],
+    "PlateID": ["GetPlate_Info_QJ", "ZhiShuStockList_W8"],
+    "apiv": ["multiple request URLs"]
+  },
+  "non_field_text": {
+    "FAIL": "历史 §12.17.1 中 GetDayBaseFaceListZDEvnArt 的请求失败说明"
+  }
+}

@@ -8,6 +8,7 @@ from scripts.build_historical_interface_attribution import (
     corroborated_ftshare_documentary_bindings,
     xuangubao_legacy_scope_conflicts,
     xuangubao_query_parameter_conflicts,
+    kpl_request_role_conflicts,
 )
 import csv
 import json
@@ -134,3 +135,11 @@ def test_xuangubao_historical_scopes_are_not_kpl_fields():
     rows = {row['code']: row for row in registry['source_fields'] if row['source'] == '开盘啦(kpl)'}
     for code in conflicts.keys() | xuangubao_query_parameter_conflicts().keys():
         assert rows[code]['status_resolution'] == 'retired_legacy_path'
+
+
+def test_kpl_request_parameters_are_not_response_fields():
+    conflicts = kpl_request_role_conflicts()
+    assert set(conflicts) == {'PidType', 'Money', 'Tur', 'Vol', 'PlateID', 'apiv', 'FAIL'}
+    registry = json.loads((RESEARCH.parent / 'field_registry.json').read_text('utf-8'))
+    rows = {row['code']: row for row in registry['source_fields'] if row['source'] == '开盘啦(kpl)'}
+    assert all(rows[code]['status_resolution'] == 'retired_legacy_path' for code in conflicts)

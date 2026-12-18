@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-18",
+  "evidence_file": "docs/field_verification/adjudications/20261218_eventdc_ipo_star_sign.md",
+  "evidence_sha256": "eefab8af56b4f95444dade1d608eb8f4be32679e35c415eb528efdd5733d0838",
+  "decisions": [
+    {
+      "id": "20261218-eventdc-ipo-star-sign",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].STAR_SIGN"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_star_growth_layer_category",
+      "meaning": "东财 IPO 记录中的科创成长层分类标志。已核对的存量成长层样本为 1，新注册成长层样本为 2，已调出样本为 3。3 也见于其他板块，不代表该证券曾进入成长层；空值表示未提供。未确认服务端刷新时点。",
+      "unit": "分类编码",
+      "section": "东财 IPO 科创成长层分类来源实证",
+      "rationale": "32 家存量名单中 27 家为 1，5 家有调出公告者为 3；10 家新注册成长层为 2，另核对北芯生命调出后为 3、中芯国际早期摘 U 后为 3。仅确认所列分类角色，详见证据文件。",
+      "sample": {
+        "scope": "2026-12-17 东财 RPTA_APP_IPOAPPLY 研究响应中，核对 32 家原存量、10 家新注册及 2 家已摘 U 的证券；全响应 5645 行，其他 3 值与空值不作入层历史推断。",
+        "comparison_count": 44,
+        "matched_count": 44,
+        "counterexample_count": 0,
+        "official_report_count": 14,
+        "excluded_count": 5601,
+        "stock_count": 44
+      }
+    }
+  ]
+}

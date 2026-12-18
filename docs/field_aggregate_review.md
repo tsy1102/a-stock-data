@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 980 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 981 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3139,6 +3139,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SECURITY_TYPE_CODE` | eastmoney_ipo_security_type_code | 东财 IPO 记录中的证券类型/类别代码。东方财富新股页第一方 xglist.js 用该字段筛选证券类别；本批留存样本 20/20 为 058001001。此定义确认字段角色和已观察取值，不扩展未观察代码的完整枚举。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].SELECT_LISTING_DATE` | eastmoney_ipo_selected_listing_date | 东方财富新股页用于北交所 IPO 展示的选定上市日期；第一方前端在北交所记录中以该字段替代 LISTING_DATE 显示。其选择规则未公开。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].START_DATE` | eastmoney_ipo_online_subscription_payment_date | 东财 IPO 日程记录的网上申购缴款日期，具体适用历史发行制度；不等同于中签结果公告日。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].STAR_SIGN` | eastmoney_ipo_star_growth_layer_category | 东财 IPO 记录中的科创成长层分类标志。已核对的存量成长层样本为 1，新注册成长层样本为 2，已调出样本为 3。3 也见于其他板块，不代表该证券曾进入成长层；空值表示未提供。未确认服务端刷新时点。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TCHANGE_RATE` | ipo_issue_price_to_latest_price_change_pct | 接口最新价 TNEW_PRICE 相对发行价 ISSUE_PRICE 的涨幅，按 `(TNEW_PRICE / ISSUE_PRICE - 1) × 100`。接口没有在此字段内明确最新价自身的来源实际日期；未核日期时不得将其作为目标日行情。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TNEW_PRICE` | ipo_latest_price_yuan | 东方财富 IPO 列表所列的该证券最新价；6 股逐股核验均与截至 2026-11-20 的最新日 K 收盘价一致。响应的更新日期不等于价格来源日期；仍按最新报价字段保留日期资格限制。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].TOTAL_CHANGE` | ipo_record_total_gain_pct | 东方财富新股页定义的 IPO 涨幅：注册制个股按上市首日成交均价相对发行价计算；审批制个股按上市日期以外第一个非一字板交易日的成交均价相对发行价计算。参照交易日依发行制度而异，不等同于统一的首日收盘涨幅。 | `verified` |

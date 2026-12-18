@@ -735,3 +735,13 @@ def test_round184_eventdc_constant_ipo_fields_reopen_only_when_values_change():
         - resolved_ipo_reviews
         - round199_deferred
     )
+
+
+def test_evidence_accepts_text_line_endings_but_reopens_on_content_change(tmp_path):
+    evidence = tmp_path / "evidence.md"
+    evidence.write_bytes(b"first\nsecond\n")
+    reference = {"path": "evidence.md", "sha256": hashlib.sha256(evidence.read_bytes()).hexdigest()}
+    evidence.write_bytes(b"first\r\nsecond\r\n")
+    assert target_reviews._evidence_is_current(reference, tmp_path)
+    evidence.write_bytes(b"first\r\nchanged\r\n")
+    assert not target_reviews._evidence_is_current(reference, tmp_path)

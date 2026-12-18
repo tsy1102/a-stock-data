@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from datetime import date
@@ -12,6 +11,7 @@ from typing import Any
 
 from scripts import field_registry_api as FRA
 from scripts import source_lineage_api as SLA
+from scripts.evidence_hash import text_file_sha256_candidates
 from scripts.collision_registry_context import (
     MARKET_SCOPED_PREFIXES,
     _runtime_codes_for_source_identity,
@@ -167,10 +167,10 @@ def _evidence_is_current(reference: dict[str, str], repository_root: Path) -> bo
     evidence_path = root.joinpath(*relative.parts).resolve()
     try:
         evidence_path.relative_to(root)
-        digest = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
+        digests = text_file_sha256_candidates(evidence_path)
     except (OSError, ValueError):
         return False
-    return digest == reference["sha256"]
+    return reference["sha256"] in digests
 
 
 def load_reviews(

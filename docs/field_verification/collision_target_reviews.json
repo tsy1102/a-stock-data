@@ -6379,7 +6379,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "2647bee027d5c3f97f88b3715ce24e7502d945bee6a1a3432cc26125cb8e1094"
+          "sha256": "e481961949570bcdcf3d2d1d6ef6fa6706520f4991c77769dd23de8b05267f0c"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6403,7 +6403,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "2647bee027d5c3f97f88b3715ce24e7502d945bee6a1a3432cc26125cb8e1094"
+          "sha256": "e481961949570bcdcf3d2d1d6ef6fa6706520f4991c77769dd23de8b05267f0c"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",

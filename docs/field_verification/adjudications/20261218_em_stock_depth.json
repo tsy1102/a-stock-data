@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-em-stock-depth-f1",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f1"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f1",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：买十价。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f1",
+        "locator": "vendor.js module 3144 Yi 买十价 label 71; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-depth-f7",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f7"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f7",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：买七价。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f7",
+        "locator": "vendor.js module 3144 Yi 买七价 label 80; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-depth-f24",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f24"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f24",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：卖九量。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f24",
+        "locator": "vendor.js module 3144 Yi 卖九量 label 55; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-depth-f25",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f25"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f25",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：卖八价。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f25",
+        "locator": "vendor.js module 3144 Yi 卖八价 label 57; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-depth-f26",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f26"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f26",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：卖八量。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f26",
+        "locator": "vendor.js module 3144 Yi 卖八量 label 58; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-depth-f27",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f27"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f27",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：卖七价。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f27",
+        "locator": "vendor.js module 3144 Yi 卖七价 label 60; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-depth-f29",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f29"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f29",
+      "meaning": "东方财富 stock/get 官方前端盘口展示字段：卖六价。仅适用于提供相应深度的行情；响应缺失不代表零。",
+      "unit": "",
+      "rationale": "官方个股前端 vendor.js 模块 3144 Yi 标签和 fid 主显示值直接绑定，模块 3317 从 Yi 生成 stock/get 请求并读取响应。保留期 680 条原始个股记录均未返回此字段，无法据样本确定深度覆盖、数量单位或缩放；仅确认官方展示角色。",
+      "source_contract": {
+        "authority": "东方财富个股行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f29",
+        "locator": "vendor.js module 3144 Yi 卖六价 label 63; module 3317 stock/get request and response mapping",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    }
+  ]
+}

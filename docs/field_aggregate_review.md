@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 191 个 code；聚合定义不完整 89 个 code；疑似合并文本 954 条逐源记录。
+> 聚合歧义 191 个 code；聚合定义不完整 89 个 code；疑似合并文本 973 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -784,12 +784,12 @@
 
 ### `f108` — ambiguous
 
-聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f108` | eps_ttm(f108) | 归母净利润 TTM 按当前总股本折算的每股收益；TTM 归母净利润 = 上年度全年归母净利润 + 本年度最新报告期年初至今归母净利润 - 上年度同期年初至今归母净利润，分母为 Push2 f84 当前总股本。不是扣非 EPS，也不推断法定基本/稀释 EPS 的加权平均股数口径。 | 元/股 | `verified` |
-| 东财-ulist239(np/get) · `f108` | f108 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f108` | eastmoney_ulist_instrument_f108 | 东方财富 ulist.np/get 官方行情中心展示的持仓量。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | — | `verified` |
 
 ### `f109` — ambiguous
 
@@ -1691,12 +1691,12 @@
 
 ### `f250` — ambiguous
 
-聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f250` | H 股上一香港交易日收盘价 | 该 A 股记录关联 H 股证券的上一香港交易日正式收盘价。此字段所指价格日期早于同一记录行的行情观测日期；同一行的已验证 Push2 f86 只确认观测日期。 | HKD/股 | `verified` |
-| 东财-ulist239(np/get) · `f250` | f250 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f250` | eastmoney_ulist_instrument_f250 | 东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | % | `verified` |
 
 ### `f26` — incomplete
 
@@ -3285,6 +3285,7 @@
 | 东财-ulist239(np/get) | `f104` | eastmoney_ulist_f104 | 东方财富 ulist.np/get 指数行情展示的上涨家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | `verified` |
 | 东财-ulist239(np/get) | `f105` | eastmoney_ulist_f105 | 东方财富 ulist.np/get 指数行情展示的下跌家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | `verified` |
 | 东财-ulist239(np/get) | `f106` | eastmoney_ulist_f106 | 东方财富 ulist.np/get 指数行情展示的平盘家数。该标签适用于市场广度记录；个股响应中的缺省或占位值不代表该股家数。 | `verified` |
+| 东财-ulist239(np/get) | `f108` | eastmoney_ulist_instrument_f108 | 东方财富 ulist.np/get 官方行情中心展示的持仓量。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f11` | 5分钟涨跌幅 | 东方财富行情中心官方字段映射定义的5分钟涨跌幅，按百分比展示。精确计算公式、窗口边界及复权细节未由本证据确认。 | `verified` |
 | 东财-ulist239(np/get) | `f111` | registration_system_listing_bitmask | 东方财富 ulist.np/get 返回的证券上市制度标记位掩码。保留样本支持 bit17（131072）表示注册制试点/注册制板块上市批次，bit19（524288）表示注册制改革前进入当前上市板块的存量批次。该定义描述 Eastmoney 当前证券分类中的上市批次标记，不等同于发行人最早一次公开发行所经历的审批方式；920508 殷图网联先在新三板精选层挂牌、后平移至北交所，是此边界的实例。bit10、bit21、bit3、bit6、bit11、bit18 等其他观察位含义未定。未观察 2023-04 全面注册制后沪深主板新 IPO，不外推 bit17 在该类证券中的编码。 | `verified` |
 | 东财-ulist239(np/get) | `f114` | f114 | 市盈率(静态/年报 LYR) | `verified` |
@@ -3313,9 +3314,27 @@
 | 东财-ulist239(np/get) | `f207` | eastmoney_ulist_board_f207 | 东方财富 ulist.np/get 板块行情中的板块领跌股名称。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f208` | eastmoney_ulist_board_f208 | 东方财富 ulist.np/get 板块行情中的板块领跌股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f209` | eastmoney_ulist_board_f209 | 东方财富 ulist.np/get 板块行情中的板块领跌股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
+| 东财-ulist239(np/get) | `f213` | eastmoney_ulist_instrument_f213 | 东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f217` | eastmoney_ulist_instrument_f217 | 东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f218` | eastmoney_ulist_instrument_f218 | 东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f219` | eastmoney_ulist_instrument_f219 | 东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f22` | 3分钟涨速 | 东方财富金融终端默认行情列表涨速字段对应的3分钟涨速，按百分比展示。精确计算公式、窗口边界及复权细节未由本证据确认。 | `verified` |
+| 东财-ulist239(np/get) | `f220` | eastmoney_ulist_instrument_f220 | 东方财富 ulist.np/get 官方行情中心展示的ADR 折合每股港元。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f221` | report_period_end_date | 财务报告截止日期（报告期末日期），原始值采用 YYYYMMDD；不表示公告日期或采集/行情快照日期。 | `verified` |
+| 东财-ulist239(np/get) | `f222` | eastmoney_ulist_instrument_f222 | 东方财富 ulist.np/get 官方行情中心展示的板块领跌股涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f227` | eastmoney_ulist_instrument_f227 | 东方财富 ulist.np/get 官方行情中心展示的可转债纯债价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f231` | f231 | 有转债标志（0=无/3=有） | `verified` |
+| 东财-ulist239(np/get) | `f235` | eastmoney_ulist_instrument_f235 | 东方财富 ulist.np/get 官方行情中心展示的可转债转股价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f236` | eastmoney_ulist_instrument_f236 | 东方财富 ulist.np/get 官方行情中心展示的可转债转股价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f237` | eastmoney_ulist_instrument_f237 | 东方财富 ulist.np/get 官方行情中心展示的可转债转股溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f238` | eastmoney_ulist_instrument_f238 | 东方财富 ulist.np/get 官方行情中心展示的可转债纯债溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f239` | eastmoney_ulist_instrument_f239 | 东方财富 ulist.np/get 官方行情中心展示的可转债回售触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f240` | eastmoney_ulist_instrument_f240 | 东方财富 ulist.np/get 官方行情中心展示的可转债强赎触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f241` | eastmoney_ulist_instrument_f241 | 东方财富 ulist.np/get 官方行情中心展示的可转债到期赎回价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f242` | eastmoney_ulist_instrument_f242 | 东方财富 ulist.np/get 官方行情中心展示的可转债开始转股日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f243` | eastmoney_ulist_instrument_f243 | 东方财富 ulist.np/get 官方行情中心展示的可转债申购日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f249` | eastmoney_ulist_instrument_f249 | 东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f250` | eastmoney_ulist_instrument_f250 | 东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f27` | f27 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；与同源 f13 为实证别名。 | `verified` |
 | 东财-ulist239(np/get) | `f30` | current_trade_hand_count | 最近一笔成交的手数；实测绝对值对应已验证的现手量，原始正负号编码含义未确认。 | `verified` |
 | 东财-ulist239(np/get) | `f46` | ulist239_parent_net_profit_yoy_growth_pct | 归属于母公司股东的净利润同比增长率（东方财富财报展示口径；亏损基期算法另行保留） | `verified` |

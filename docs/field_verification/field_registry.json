@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 112,
+      "aggregate_status_scope_unresolved": 110,
       "collector_output_container": 23,
       "disproved": 441,
       "empirical_duplicate_alias": 3,
@@ -23,19 +23,19 @@
       "project_derived_capture_output": 38,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 4,
-      "registry_status_only_single_source": 233,
+      "registry_status_only_single_source": 216,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
       "runtime_path_unregistered": 39,
       "source_scoped_reference_status": 2,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 413,
-      "verified": 2281,
+      "unverified": 394,
+      "verified": 2300,
       "verified_by_empirical_addendum": 511,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 892
+      "verified_by_source_contract": 911
     },
     "updated_at": "2026-12-10"
   },
@@ -15861,13 +15861,12 @@
       "status": "conflict",
       "source_statuses": {
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
+        "meaning_differs",
         "unit_incomplete"
       ]
     },
@@ -18508,18 +18507,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f213",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f213",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f214",
@@ -18591,18 +18588,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f217",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f217",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f218",
@@ -18611,18 +18606,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f218",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f218",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f219",
@@ -18631,18 +18624,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f219",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f219",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f22",
@@ -18669,18 +18660,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f220",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f220",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 折合每股港元。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "港元",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f221",
@@ -18707,18 +18696,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f222",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f222",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的板块领跌股涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f223",
@@ -18787,18 +18774,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f227",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f227",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f228",
@@ -18969,18 +18954,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f235",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f235",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f236",
@@ -18989,18 +18972,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f236",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f236",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f237",
@@ -19009,18 +18990,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f237",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f237",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f238",
@@ -19029,18 +19008,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f238",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f238",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f239",
@@ -19049,18 +19026,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f239",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f239",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债回售触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f24",
@@ -19093,18 +19068,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f240",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f240",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债强赎触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f241",
@@ -19113,18 +19086,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f241",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f241",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债到期赎回价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f242",
@@ -19133,18 +19104,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f242",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f242",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债开始转股日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f243",
@@ -19153,18 +19122,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f243",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f243",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债申购日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f244",
@@ -19273,18 +19240,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f249",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f249",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f25",
@@ -19325,14 +19290,13 @@
       "status": "conflict",
       "source_statuses": {
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
+        "meaning_differs",
+        "unit_differs"
       ]
     },
     {
@@ -49885,6 +49849,63 @@
       "东财-ulist239(np/get)"
     ],
     "eastmoney_ulist_board_f209": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f108": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f213": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f217": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f218": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f219": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f220": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f222": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f227": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f235": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f236": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f237": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f238": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f239": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f240": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f241": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f242": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f243": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f249": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_instrument_f250": [
       "东财-ulist239(np/get)"
     ]
   },
@@ -233617,15 +233638,16 @@
       "code": "f108",
       "identity": "东财-ulist239(np/get)::f108",
       "path": "f108",
-      "canonical": "f108",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f108",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的持仓量。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f108#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -233636,6 +233658,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f108"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f108"
         ]
       },
       "reference_evidence": [
@@ -233646,6 +233674,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f108#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f108",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的持仓量。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f108",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f108",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f108",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f108",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f108",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的持仓量。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -233661,7 +233718,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f108",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f108",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f108",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的持仓量。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f108",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -243433,15 +243526,16 @@
       "code": "f213",
       "identity": "东财-ulist239(np/get)::f213",
       "path": "f213",
-      "canonical": "f213",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f213",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f213#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -243451,6 +243545,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f213"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f213"
         ]
       },
       "reference_evidence": [
@@ -243461,6 +243561,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f213#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f213",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f213",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f213",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f213",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f213",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f213",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -243475,7 +243604,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f213",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f213",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f213",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f213",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -243631,15 +243796,16 @@
       "code": "f217",
       "identity": "东财-ulist239(np/get)::f217",
       "path": "f217",
-      "canonical": "f217",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f217",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f217#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -243649,6 +243815,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f217"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f217"
         ]
       },
       "reference_evidence": [
@@ -243659,6 +243831,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f217#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f217",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f217",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f217",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f217",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f217",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f217",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -243673,22 +243874,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f217",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f217",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f217",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f217",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f218",
       "identity": "东财-ulist239(np/get)::f218",
       "path": "f218",
-      "canonical": "f218",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f218",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f218#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -243698,6 +243936,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f218"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f218"
         ]
       },
       "reference_evidence": [
@@ -243708,6 +243952,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f218#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f218",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f218",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f218",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f218",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f218",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f218",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -243722,22 +243995,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f218",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f218",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f218",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f218",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f219",
       "identity": "东财-ulist239(np/get)::f219",
       "path": "f219",
-      "canonical": "f219",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f219",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f219#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -243747,6 +244057,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f219"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f219"
         ]
       },
       "reference_evidence": [
@@ -243757,6 +244073,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f219#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f219",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f219",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f219",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f219",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f219",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f219",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -243771,7 +244116,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f219",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f219",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f219",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f219",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -243899,15 +244280,16 @@
       "code": "f220",
       "identity": "东财-ulist239(np/get)::f220",
       "path": "f220",
-      "canonical": "f220",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f220",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 折合每股港元。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "港元",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f220#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -243917,6 +244299,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f220"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f220"
         ]
       },
       "reference_evidence": [
@@ -243927,6 +244315,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f220#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f220",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 折合每股港元。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "港元",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f220",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f220",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f220",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f220",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f220",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 折合每股港元。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "港元"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -243941,7 +244358,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f220",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f220",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f220",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的ADR 折合每股港元。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "港元"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f220",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -244096,15 +244549,16 @@
       "code": "f222",
       "identity": "东财-ulist239(np/get)::f222",
       "path": "f222",
-      "canonical": "f222",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f222",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的板块领跌股涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f222#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -244114,6 +244568,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f222"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f222"
         ]
       },
       "reference_evidence": [
@@ -244124,6 +244584,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f222#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f222",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的板块领跌股涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f222",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f222",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f222",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f222",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f222",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的板块领跌股涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -244138,7 +244627,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f222",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f222",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f222",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的板块领跌股涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f222",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -244300,15 +244825,16 @@
       "code": "f227",
       "identity": "东财-ulist239(np/get)::f227",
       "path": "f227",
-      "canonical": "f227",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f227",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f227#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -244318,6 +244844,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f227"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f227"
         ]
       },
       "reference_evidence": [
@@ -244328,6 +244860,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f227#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f227",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f227",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f227",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f227",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f227",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f227",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -244342,7 +244903,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f227",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f227",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f227",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f227",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -244801,15 +245398,16 @@
       "code": "f235",
       "identity": "东财-ulist239(np/get)::f235",
       "path": "f235",
-      "canonical": "f235",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f235",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f235#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -244819,6 +245417,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f235"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f235"
         ]
       },
       "reference_evidence": [
@@ -244829,6 +245433,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f235#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f235",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f235",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f235",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f235",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f235",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f235",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -244843,22 +245476,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f235",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f235",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f235",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f235",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f236",
       "identity": "东财-ulist239(np/get)::f236",
       "path": "f236",
-      "canonical": "f236",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f236",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f236#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -244868,6 +245538,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f236"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f236"
         ]
       },
       "reference_evidence": [
@@ -244878,6 +245554,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f236#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f236",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f236",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f236",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f236",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f236",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f236",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -244892,22 +245597,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f236",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f236",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f236",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股价值。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f236",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f237",
       "identity": "东财-ulist239(np/get)::f237",
       "path": "f237",
-      "canonical": "f237",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f237",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f237#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -244917,6 +245659,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f237"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f237"
         ]
       },
       "reference_evidence": [
@@ -244927,6 +245675,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f237#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f237",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f237",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f237",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f237",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f237",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f237",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -244941,22 +245718,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f237",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f237",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f237",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债转股溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f237",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f238",
       "identity": "东财-ulist239(np/get)::f238",
       "path": "f238",
-      "canonical": "f238",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f238",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f238#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -244966,6 +245780,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f238"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f238"
         ]
       },
       "reference_evidence": [
@@ -244976,6 +245796,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f238#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f238",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f238",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f238",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f238",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f238",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f238",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -244990,22 +245839,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f238",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f238",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f238",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债纯债溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f238",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f239",
       "identity": "东财-ulist239(np/get)::f239",
       "path": "f239",
-      "canonical": "f239",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f239",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债回售触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f239#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245015,6 +245901,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f239"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f239"
         ]
       },
       "reference_evidence": [
@@ -245025,6 +245917,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f239#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f239",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债回售触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f239",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f239",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f239",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f239",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f239",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债回售触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245039,7 +245960,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f239",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f239",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f239",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债回售触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f239",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -245101,15 +246058,16 @@
       "code": "f240",
       "identity": "东财-ulist239(np/get)::f240",
       "path": "f240",
-      "canonical": "f240",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f240",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债强赎触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f240#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245119,6 +246077,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f240"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f240"
         ]
       },
       "reference_evidence": [
@@ -245129,6 +246093,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f240#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f240",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债强赎触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f240",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f240",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f240",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f240",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f240",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债强赎触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245143,22 +246136,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f240",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f240",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f240",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债强赎触发价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f240",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f241",
       "identity": "东财-ulist239(np/get)::f241",
       "path": "f241",
-      "canonical": "f241",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f241",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债到期赎回价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f241#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245168,6 +246198,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f241"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f241"
         ]
       },
       "reference_evidence": [
@@ -245178,6 +246214,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f241#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f241",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债到期赎回价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f241",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f241",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f241",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f241",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f241",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债到期赎回价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245192,22 +246257,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f241",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f241",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f241",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债到期赎回价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f241",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f242",
       "identity": "东财-ulist239(np/get)::f242",
       "path": "f242",
-      "canonical": "f242",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f242",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债开始转股日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f242#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245217,6 +246319,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f242"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f242"
         ]
       },
       "reference_evidence": [
@@ -245227,6 +246335,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f242#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f242",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债开始转股日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f242",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f242",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f242",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f242",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f242",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债开始转股日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245241,22 +246378,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f242",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f242",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f242",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债开始转股日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f242",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
       "code": "f243",
       "identity": "东财-ulist239(np/get)::f243",
       "path": "f243",
-      "canonical": "f243",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_instrument_f243",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债申购日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f243#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245266,6 +246440,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f243"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f243"
         ]
       },
       "reference_evidence": [
@@ -245276,6 +246456,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f243#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f243",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债申购日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f243",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f243",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f243",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f243",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f243",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债申购日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245290,7 +246499,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f243",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f243",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f243",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的可转债申购日。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f243",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -245542,15 +246787,16 @@
       "code": "f249",
       "identity": "东财-ulist239(np/get)::f249",
       "path": "f249",
-      "canonical": "f249",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f249",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f249#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245560,6 +246806,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f249"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f249"
         ]
       },
       "reference_evidence": [
@@ -245570,6 +246822,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f249#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f249",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f249",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f249",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f249",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f249",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f249",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245584,7 +246865,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f249",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f249",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f249",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f249",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -245646,15 +246963,16 @@
       "code": "f250",
       "identity": "东财-ulist239(np/get)::f250",
       "path": "f250",
-      "canonical": "f250",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_instrument_f250",
+      "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+      "unit": "%",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f250#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245665,6 +246983,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-instrument-f250"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-instrument-f250"
         ]
       },
       "reference_evidence": [
@@ -245675,6 +246999,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f250#center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_instrument_f250",
+          "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-instrument-f250",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-instrument-f250",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f250",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f250",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f250",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245690,7 +247043,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-instrument-f250",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_instrument_fields.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f250",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_instrument_f250",
+              "meaning": "东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将该 fid 绑定中文标签及展示函数，getListQuoteNPList 按 fid 请求 ulist.np/get。项目使用 fltt=2，官方前端 fltt=1；本裁决确认字段展示角色，不推定原始值缩放或个股覆盖。日期字段保留官方展示语义，未认定采集日期。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f250",
+            "locator": "center index ListItemConfig 中文标签、fid、sort、value；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

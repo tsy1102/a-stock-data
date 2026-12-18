@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 198 个 code；聚合定义不完整 82 个 code；疑似合并文本 980 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 980 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -2305,15 +2305,6 @@
 | 市场源(market_sources) · `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | Unix 秒 | `verified` |
 | 开盘红 · `limit_time` | limit_time | 开盘红 KPH HisDaBanList 涨停时间，原始值为 Unix 秒；不区分首次封板、末次封板或其他展示口径。 | Unix 秒 | `verified` |
 | 开盘红(Levistock适配) · `limit_time` | limit_time | 涨停时间；值为 Unix 秒时间戳。首次封板或末次封板口径未由本证据单独确认。 | Unix 秒 | `verified` |
-
-### `limit_up_count` — incomplete
-
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
-
-| 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
-|:--|:--|:--|:--|:--|
-| TDX-eltdx(适配层) · `limit_up_count` | limit_up_count | Helper 返回的目标交易日内，本次请求股票池中已封涨停且关联该题材的股票数；不含仅触板股票，也不是全市场计数。 | 只 | `verified` |
-| 开盘啦(kpl) · `limit_up_count` | — | — | — | `unverified` |
 
 ### `low` — ambiguous
 

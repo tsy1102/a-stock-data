@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 3135；日常来源路径 2991：unverified 265、candidate 0、conflict 0、disproved 442；历史来源路径 144。
+> 注册字段路径 3135；日常来源路径 2991：unverified 254、candidate 0、conflict 0、disproved 453；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,18 +15,18 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 236 |
+| 含义栏为空/占位 | 225 |
 | 含义栏有文本（仍未验证） | 29 |
 
 ### 历史状态证据的解析结果
 
 | 状态判定 | 数量 | 说明 |
 |:--|--:|:--|
-| `aggregate_status_scope_unresolved` | 63 | 历史聚合状态尚不能可靠映射到逐源身份 |
+| `aggregate_status_scope_unresolved` | 62 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `historical_meaning_withdrawn_unresolved` | 2 | 按注册表原始状态判定代码保留 |
 | `matched` | 19 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
-| `registry_status_only_single_source` | 134 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
+| `registry_status_only_single_source` | 124 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 39 | 按注册表原始状态判定代码保留 |
 | `source_scoped_reference_status` | 2 | 精确来源路径状态优先于多来源汇总状态；字段语义仍未验证 |
 | `status_missing` | 2 | 缺少可用的历史状态记录 |
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（265）
+## 三、待破解字段（254）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -206,23 +206,15 @@ _无记录。_
 | 开盘啦(kpl) | `circulation_amount` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `content` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 开盘啦(kpl) | `content2` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `cur_price` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `data` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `description` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `down_px` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `dyn_pb_rate` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `entrust_rate` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `fall_count` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `fields` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `hprice` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `institutionIncrease` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `jtPeRate` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `last_px` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
-| 开盘啦(kpl) | `limit_down_count` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `limit_up_broken_count` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `limit_up_count` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 开盘啦(kpl) | `lprice` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `market_temperature` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `market_value` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `nums` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `out` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -231,11 +223,9 @@ _无记录。_
 | 开盘啦(kpl) | `phcj_volume` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `plate_type` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `preclose` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `prod_name` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `px_change` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `px_change_rate` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `real` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `rise_count` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `state` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `state1` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `stateZT` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
@@ -252,7 +242,6 @@ _无记录。_
 | 开盘啦(kpl) | `volRatio` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `weituo` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl) | `yestRase` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
-| 开盘啦(kpl) | `yesterday_limit_up_avg_pcp` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 开盘啦(kpl_w8) | `big_order_net_3m` | big_order_net_3m | 300万以上大单净额 | 元 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
 | 开盘啦(kpl_w8) | `inst_increase_q1` | inst_increase_q1 | 机构增仓Q1金额 | 元 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
 | 开盘啦(kpl_w8) | `lead_count` | lead_count | 领涨次数 | 次 | 含义栏有文本（仍未验证） | registry_status_only_single_source | 12.21.1 ZhiShuStockList_W8 第三方字段位置映射（索引截至 [62]） |
@@ -309,7 +298,7 @@ _无记录。_
 | 财联社(cls) | `int` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 | 财联社(cls) | `list` | — | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | — |
 
-## 四、已证伪（默认不重复破解）（442）
+## 四、已证伪（默认不重复破解）（453）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -720,16 +709,27 @@ _无记录。_
 | 开盘啦(kpl) | `circulation_value` | 市场源(market_sources)::circulation_value | 已退役的未限定历史来源身份：开盘啦(kpl) 运行时只映射到复合 market_sources，保留期完整响应将该键唯一定位到 市场源(market_sources)::circulation_value；当前精确记录已在 市场源(market_sources)::circulation_value 管理，规范语义为 kpl_sector_circulation_value。该旧标签不是独立采集路径，不新增 mappings，也不改变目标精确记录。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 旧字段身份与复合采集路径收敛 |
 | 开盘啦(kpl) | `code` | — | 已退役的歧义历史身份：开盘啦(kpl) 是映射到 market_sources 的聚合标签；其 code 叶值分散在五条完整响应路径，并含 KPH 路径。当前 DailyLimitPerformance 与 W8 身份均独立，不是该旧路径的唯一承接项。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 历史歧义路径身份退役 |
 | 开盘啦(kpl) | `color` | — | 已退役的歧义历史身份：保留期成功归档中 color 出现在 KPL 涨跌统计、板块轮动矩阵和由矩阵生成的 Top 投影三条完整路径；不选择单一接口或字段语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 未限定旧字段身份路径审计 |
+| 开盘啦(kpl) | `cur_price` | — | 历史 §12.17 将此字段列在选股宝 surge_stock/stocks+plates，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
+| 开盘啦(kpl) | `description` | — | 历史 §12.17 将此字段列在选股宝 surge_stock/stocks+plates，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
 | 开盘啦(kpl) | `errcode` | — | 已退役的歧义历史身份：裸 errcode 出现在 kpl_up_down、kpl_sentiment、kpl_broken_ratio 三个 KPL 响应封套；具体端点身份未限定，既有市场源精确路径裁决保持不变。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 未限定旧字段身份路径审计 |
+| 开盘啦(kpl) | `fall_count` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
+| 开盘啦(kpl) | `fields` | — | fields 为选股宝 market_indicator/line 的查询参数，非响应字段。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
 | 开盘啦(kpl) | `info` | — | 已退役的歧义历史身份：裸 info 出现在 kpl_sentiment 与 kpl_broken_ratio 两个不同 KPL 响应封套；无法由旧身份确定载荷路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 未限定旧字段身份路径审计 |
+| 开盘啦(kpl) | `limit_down_count` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
+| 开盘啦(kpl) | `limit_up_broken_count` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
+| 开盘啦(kpl) | `limit_up_count` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
 | 开盘啦(kpl) | `list` | — | 已退役的历史容器身份：MoodNumCount 响应中的 list 是 kpl_up_down.__raw_response__.list 对象，不是独立标量指标；子键逐项登记并保持各自状态。该旧身份不创建别名或字段映射。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 旧字段身份与复合采集路径收敛 |
+| 开盘啦(kpl) | `market_temperature` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
+| 开盘啦(kpl) | `prod_name` | — | 历史 §12.17 将此字段列在选股宝 surge_stock/stocks+plates，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
 | 开盘啦(kpl) | `q_zrcs` | 市场源(market_sources)::q_zrcs | 已退役的未限定历史来源身份：开盘啦(kpl) 运行时只映射到复合 market_sources，保留期完整响应将该键唯一定位到 市场源(market_sources)::q_zrcs；当前精确记录已在 市场源(market_sources)::q_zrcs 管理，规范语义为 kpl_previous_session_market_total_turnover_amount。该旧标签不是独立采集路径，不新增 mappings，也不改变目标精确记录。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 旧字段身份与复合采集路径收敛 |
 | 开盘啦(kpl) | `qscln` | 市场源(market_sources)::qscln | 已退役的未限定历史来源身份：开盘啦(kpl) 运行时只映射到复合 market_sources，保留期完整响应将该键唯一定位到 市场源(market_sources)::qscln；当前精确记录已在 市场源(market_sources)::qscln 管理，规范语义为 kpl_market_total_turnover_amount。该旧标签不是独立采集路径，不新增 mappings，也不改变目标精确记录。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 旧字段身份与复合采集路径收敛 |
+| 开盘啦(kpl) | `rise_count` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
 | 开盘啦(kpl) | `status` | — | 已退役的歧义历史身份：成功归档中的 status 分别是项目生成的 KPH 探测元数据和 CLS 响应字段；没有唯一 KPL 业务路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 未限定旧字段身份路径审计 |
 | 开盘啦(kpl) | `time` | — | 已退役的错误 KPL 来源身份：time 仅定位到 market_sources.stock_changes_8201[].time；采集代码直接请求 Eastmoney Push2EX getAllStockChanges 并把 tm 归一为 time。它不是 KPL 字段；不创建跨来源映射。项目生成的 date 仍非来源日期证据。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 旧字段身份与复合采集路径收敛 |
 | 开盘啦(kpl) | `turnover` | — | 已退役的歧义历史身份：完整路径审计仅在独立 raw_kph.json 的 KPH 个股记录中观察到 turnover；KPL 与 market_sources 成功归档没有该字段，不将 KPH 同名值映射给 KPL。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 未限定旧字段身份路径审计 |
 | 开盘啦(kpl) | `value` | — | 已退役的歧义历史身份：裸 value 出现在板块轮动矩阵单元和采集器从矩阵生成的 Top 投影；旧身份无法唯一指向具体路径。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 未限定旧字段身份路径审计 |
 | 开盘啦(kpl) | `vol_ratio` | — | 已退役的歧义历史身份：开盘啦(kpl) 是映射到 market_sources 的聚合标签；vol_ratio 可能对应已单独定案的精选板块路径，也可能被误用于独立的 W8 个股路径。两者范围不同；不选择任何承接路径，也不否定其各自语义。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-10 KPL 历史歧义路径身份退役 |
+| 开盘啦(kpl) | `yesterday_limit_up_avg_pcp` | — | 历史 §12.17 将此字段列在选股宝 market_indicator/line，不能归属开盘啦。项目未采集该选股宝接口。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 2026-12-18 选股宝与开盘啦历史身份复核 |
 | 开盘红(Levistock适配) | `net_inflow` | — | 已退役的歧义裸路径；KPH HisLimitResumption 的 net_inflow 与 market_cap 分别位于 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][12] 和 [][15]。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `open_time` | — | 已退役的歧义裸路径；不能区分 KPH HisLimitResumption 的 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][6] 与 [][7]。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |
 | 开盘红(Levistock适配) | `reason` | — | 已退役的歧义裸路径；KPH GetPlateInfo_w38/HisLimitResumption 的涨停原因拆分为 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][16]（reason_short）和 GetPlateInfo_w38.HisLimitResumption.list[].StockList[][17]（reason_detail）。 | — | 已退役路径身份（不进入默认破解） | retired_legacy_path | 12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕 |

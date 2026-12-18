@@ -6,6 +6,8 @@ from scripts.build_historical_interface_attribution import (
     corroborated_kpl_bindings,
     corroborated_eastmoney_pool_bindings,
     corroborated_ftshare_documentary_bindings,
+    xuangubao_legacy_scope_conflicts,
+    xuangubao_query_parameter_conflicts,
 )
 import csv
 import json
@@ -119,3 +121,16 @@ def test_ftshare_documentary_candidates_do_not_verify_or_identify_upstream():
         encoding='utf-8', newline=''
     ) as stream:
         assert {row['code'] for row in csv.DictReader(stream)} == bindings.keys()
+
+
+def test_xuangubao_historical_scopes_are_not_kpl_fields():
+    conflicts = xuangubao_legacy_scope_conflicts()
+    assert len(conflicts) == 10
+    assert conflicts['rise_count'] == 'market_indicator/line'
+    assert conflicts['cur_price'] == 'surge_stock/stocks+plates'
+    assert 'px_change_rate' not in conflicts
+    assert xuangubao_query_parameter_conflicts() == {'fields': 'market_indicator/line'}
+    registry = json.loads((RESEARCH.parent / 'field_registry.json').read_text('utf-8'))
+    rows = {row['code']: row for row in registry['source_fields'] if row['source'] == '开盘啦(kpl)'}
+    for code in conflicts.keys() | xuangubao_query_parameter_conflicts().keys():
+        assert rows[code]['status_resolution'] == 'retired_legacy_path'

@@ -205,6 +205,37 @@ def corroborated_ftshare_documentary_bindings() -> dict[str, dict[str, str]]:
     return result
 
 
+def xuangubao_legacy_scope_conflicts() -> dict[str, str]:
+    """Identify historical KPL identities whose explicit table names another provider.
+
+    Require a single historical interface and an explicit Xuangubao row in the
+    frozen section. A third-party table does not establish a runtime mapping.
+    """
+    with (INVENTORY / "document_candidates.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    methods: dict[str, set[str]] = collections.defaultdict(set)
+    for row in rows:
+        if row["historical_source"] == "开盘啦(kpl)" and row["document_section"] == "12.17":
+            methods[row["code"]].add(row["candidate_method"])
+    return {
+        code: next(iter(names))
+        for code, names in methods.items()
+        if code != "fields"
+        and len(names) == 1
+        and next(iter(names)) in OTHER_PROVIDERS
+        and OTHER_PROVIDERS[next(iter(names))] == "xuangubao"
+    }
+
+
+def xuangubao_query_parameter_conflicts() -> dict[str, str]:
+    """Return parameters mistakenly extracted from the Xuangubao URL table."""
+    return (
+        {"fields": "market_indicator/line"}
+        if xuangubao_legacy_scope_conflicts().get("rise_count") == "market_indicator/line"
+        else {}
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)

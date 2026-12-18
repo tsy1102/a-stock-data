@@ -280,7 +280,23 @@ def test_round164_kpl_legacy_unhit_fields_are_deferred_exactly():
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
     assert len(historical_ids) == len(set(historical_ids)) == 103
-    assert set(historical_ids) - set(field_ids) == {"开盘啦(kpl)::Theme"}
+    assert set(historical_ids) - set(field_ids) == {
+        "开盘啦(kpl)::" + code
+        for code in (
+            "Theme",
+            "cur_price",
+            "description",
+            "fall_count",
+            "fields",
+            "limit_down_count",
+            "limit_up_broken_count",
+            "limit_up_count",
+            "market_temperature",
+            "prod_name",
+            "rise_count",
+            "yesterday_limit_up_avg_pcp",
+        )
+    }
     assert all(row["current_status"] == "unverified" for row in rows)
     assert all(
         row["prior_scan_disposition"] == "no_retained_raw_hit_keep_unverified" for row in rows

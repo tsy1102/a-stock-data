@@ -51,43 +51,55 @@ import zlib
 _ZHB_PARSE_SCHEMA = 5  # V17.2.7(2026-09-12): 补抽 tdxstat 8 个遗漏列(Col[2]/[11]/[16]/[22]/[23]/[25]/[26]/[34],含 Col[22]=shape_value 官方L1)——解析缓存失效重解析
 
 
-def _zhb_parse_cache_path(name: str, date: str) -> str:
-    # V17.0 包化说明: 双 dirname 在模块移入 core/ 后恰好解析到 仓库根/cache/zhb_parsed（原在根时解析到 C:\cache 属历史 bug）; 勿改为单 dirname
-    d = os.path.join(
+def _zhb_parse_cache_path(name: str, date: str, content: bytes) -> str:
+    """Bind parsed results to the actual source member, including same-day revisions."""
+    import hashlib
+
+    digest = hashlib.sha256(content).hexdigest()
+    directory = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cache", "zhb_parsed"
     )
-    os.makedirs(d, exist_ok=True)
-    return os.path.join(d, f"{name}_{date}_v{_ZHB_PARSE_SCHEMA}.bin")
+    os.makedirs(directory, exist_ok=True)
+    return os.path.join(directory, f"{name}_{date}_v{_ZHB_PARSE_SCHEMA}_{digest}.bin")
 
 
-def _zhb_parse_load(name: str, date: str):
-    if not date:
+def _zhb_parse_load(name: str, date: str, content: bytes):
+    if not date or not content:
         return None
     try:
         import marshal
 
-        fp = _zhb_parse_cache_path(name, date)
-        if os.path.exists(fp) and os.path.getsize(fp) > 0:
-            with open(fp, "rb") as f:
-                return marshal.load(f)
-    except Exception:
-        pass
-    return None
+        fp = _zhb_parse_cache_path(name, date, content)
+        with open(fp, "rb") as f:
+            result = marshal.load(f)
+        return result if isinstance(result, dict) else None
+    except (OSError, EOFError, ValueError, TypeError):
+        return None
 
 
-def _zhb_parse_save(name: str, date: str, data) -> None:
-    if not date or data is None:
+def _zhb_parse_save(name: str, date: str, content: bytes, data) -> None:
+    if not date or not content or data is None:
         return
+    tmp = None
     try:
         import marshal
+        import tempfile
 
-        fp = _zhb_parse_cache_path(name, date)
-        tmp = fp + ".tmp"
-        with open(tmp, "wb") as f:
+        fp = _zhb_parse_cache_path(name, date, content)
+        # Concurrent processes must not share a temporary output path.
+        with tempfile.NamedTemporaryFile(dir=os.path.dirname(fp), delete=False) as f:
+            tmp = f.name
             marshal.dump(data, f)
         os.replace(tmp, fp)
-    except Exception:
-        pass
+        tmp = None
+    except (OSError, ValueError, TypeError) as exc:
+        _debug_log(f"zhb: parsed cache save failed: {exc}")
+    finally:
+        if tmp is not None:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
 
 
 import time
@@ -841,10 +853,11 @@ class ZhbData:
     def stock_stats(self) -> Dict[str, Dict[str, Any]]:
         """全市场个股统计快照 {code: {字段名: 值}}。"""
         if self._stock_stats is None:
-            self._stock_stats = _zhb_parse_load("tdxstat", self.date)
+            content = self.raw_files.get("tdxstat.cfg", b"")
+            self._stock_stats = _zhb_parse_load("tdxstat", self.date, content)
             if self._stock_stats is None:
                 self._stock_stats = self._parse_tdxstat()
-                _zhb_parse_save("tdxstat", self.date, self._stock_stats)
+                _zhb_parse_save("tdxstat", self.date, content, self._stock_stats)
         return self._stock_stats
 
     def _parse_tdxstat(self) -> Dict[str, Dict[str, Any]]:
@@ -1010,10 +1023,11 @@ class ZhbData:
     def stock_stats2(self) -> Dict[str, Dict[str, Any]]:
         """全市场资金流向+板块归属 {code: {字段名: 值}}。"""
         if self._stock_stats2 is None:
-            self._stock_stats2 = _zhb_parse_load("tdxstat2", self.date)
+            content = self.raw_files.get("tdxstat2.cfg", b"")
+            self._stock_stats2 = _zhb_parse_load("tdxstat2", self.date, content)
             if self._stock_stats2 is None:
                 self._stock_stats2 = self._parse_tdxstat2()
-                _zhb_parse_save("tdxstat2", self.date, self._stock_stats2)
+                _zhb_parse_save("tdxstat2", self.date, content, self._stock_stats2)
         return self._stock_stats2
 
     def _parse_tdxstat2(self) -> Dict[str, Dict[str, Any]]:

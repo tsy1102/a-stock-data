@@ -761,4 +761,4 @@ _无记录。_
 | 来源 | 路径数 | verified | unverified | candidate | conflict | disproved |
 |:--|--:|--:|--:|--:|--:|--:|
 | FTShare | 15 | 6 | 9 | 0 | 0 | 0 |
-| Levistock历史未归属 | 129 | 18 | 105 | 0 | 0 | 6 |
+| Levistock历史未归属 | 129 | 18 | 102 | 0 | 0 | 9 |

@@ -4,6 +4,7 @@ from scripts.build_historical_interface_attribution import (
     build,
     classify,
     corroborated_kpl_bindings,
+    corroborated_eastmoney_pool_bindings,
 )
 import csv
 import json
@@ -80,3 +81,17 @@ def test_registry_keeps_documentary_scope_separate_from_verified_semantics():
     ) as stream:
         ledger = {row["code"]: row for row in csv.DictReader(stream)}
     assert ledger.keys() == bindings.keys()
+
+
+def test_eastmoney_pool_bindings_preserve_exact_upstream_keys():
+    bindings = corroborated_eastmoney_pool_bindings()
+    assert {code: row["upstream_key"] for code, row in bindings.items()} == {
+        "first_zt_time": "fbt",
+        "last_zt_time": "lbt",
+        "open_times": "zbc",
+    }
+    registry = json.loads((RESEARCH.parent / "field_registry.json").read_text("utf-8"))
+    by_id = {(row["source"], row["code"]): row for row in registry["source_fields"]}
+    for row in bindings.values():
+        source, code = row["project_identity"].split("::")
+        assert by_id[source, code]["status"] == "verified"

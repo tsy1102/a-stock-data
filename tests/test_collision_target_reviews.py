@@ -197,7 +197,7 @@ def test_repository_reviews_defer_retired_and_unattributed_legacy_fields():
 
     assert usable is True
     assert warnings == []
-    assert len(targets) == 114
+    assert len(targets) == 111
     assert active == []
     assert {row["field_id"] for row in deferred} == set(targets)
     assert all(

@@ -1,0 +1,4 @@
+source,code,endpoint,upstream_key,project_identity
+Levistock历史未归属,first_zt_time,push2ex.eastmoney.com/getTopicZTPool,fbt,东财-push2ex::first_limit_time
+Levistock历史未归属,last_zt_time,push2ex.eastmoney.com/getTopicZTPool,lbt,东财-push2ex::last_limit_time
+Levistock历史未归属,open_times,push2ex.eastmoney.com/getTopicZTPool,zbc,东财-push2ex::broken_count

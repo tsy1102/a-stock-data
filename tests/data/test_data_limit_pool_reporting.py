@@ -42,6 +42,37 @@ def test_limit_pool_route_evidence_preserves_missing_and_raw_values():
     assert "fund" in evidence["missing_route_fields"]
 
 
+def test_capture_limit_pool_does_not_turn_missing_or_invalid_values_into_zero():
+    raw = {
+        "c": "000001",
+        "p": 12000,
+        "zdp": 0,
+        "amount": "nan",
+        "ltsz": 0,
+        "tshare": None,
+        "hs": 1.2,
+        "lbc": 1,
+        "zbc": 0,
+        "fund": "-",
+        "fbt": "93001",
+        "lbt": "256199",
+    }
+    row = pools._parse_limit_pool([raw], include_route_evidence=True)[0]
+    assert row["amount"] is None
+    assert row["total_value"] is None
+    assert row["limit_fund"] is None
+    assert row["last_limit_time"] is None
+    assert row["circulating_value"] == row["broken_count"] == row["change_pct"] == 0
+    assert row["first_limit_time"] == "93001"
+    assert {"amount", "tshare", "fund", "lbt"} <= set(
+        row["__source_meta__"]["missing_route_fields"]
+    )
+    report = pools._pool_report_rows([row])[0]
+    assert "__source_meta__" not in report
+    assert report["amount"] == report["total_value"] == report["limit_fund"] == 0
+    assert report["last_limit_time"] == ""
+
+
 def test_limit_up_pool_uses_declared_total_and_large_page(monkeypatch):
     calls = []
 

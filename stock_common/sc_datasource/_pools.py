@@ -79,8 +79,40 @@ def _parse_limit_pool(data: list, *, include_route_evidence: bool = False) -> Li
                 if not valid and key not in missing:
                     missing.append(key)
             for key in ("fbt", "lbt"):
-                if not re.fullmatch(r"\d{1,6}", str(item.get(key) or "")) and key not in missing:
+                value = str(item.get(key) or "")
+                padded = value.zfill(6)
+                valid = bool(re.fullmatch(r"\d{1,6}", value)) and (
+                    int(padded[:2]) < 24 and int(padded[2:4]) < 60 and int(padded[4:]) < 60
+                )
+                if not valid and key not in missing:
                     missing.append(key)
+            # Capture evidence must distinguish missing values from genuine zeroes.
+            # The public report adapter retains its historical numeric defaults.
+            numeric_fields = {
+                "p": "price",
+                "zdp": "change_pct",
+                "amount": "amount",
+                "ltsz": "circulating_value",
+                "tshare": "total_value",
+                "hs": "turnover_rate",
+                "lbc": "limit_count",
+                "zbc": "broken_count",
+                "fund": "limit_fund",
+            }
+            for upstream, output in numeric_fields.items():
+                try:
+                    valid = not isinstance(item.get(upstream), bool) and math.isfinite(
+                        float(item[upstream])
+                    )
+                except (KeyError, TypeError, ValueError, OverflowError):
+                    valid = False
+                if not valid:
+                    result[-1][output] = None
+                    if upstream not in missing:
+                        missing.append(upstream)
+            for upstream, output in (("fbt", "first_limit_time"), ("lbt", "last_limit_time")):
+                if upstream in missing:
+                    result[-1][output] = None
             result[-1]["__source_meta__"] = {
                 "limit_price_raw": item.get("ztp") or item.get("dtp"),
                 "limit_price_scale": 1000,
@@ -247,7 +279,7 @@ def _fetch_limit_up_pool_snapshot(date_str: str) -> Dict[str, Any]:
 
 
 @cached(
-    category="limit_up_pool_v4",
+    category="limit_up_pool_v5",
     ttl_seconds=TTL["limit_pool"],
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
@@ -285,9 +317,33 @@ def get_limit_up_pool(
     rows = snapshot.get("rows")
     if not isinstance(rows, list):
         return []
-    if evidence_out is not None:
-        return rows
-    return [{key: value for key, value in row.items() if key != "__source_meta__"} for row in rows]
+    return rows if evidence_out is not None else _pool_report_rows(rows)
+
+
+def _pool_report_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Remove capture metadata and retain the public adapter's missing-value defaults."""
+    numeric = {
+        "price",
+        "change_pct",
+        "amount",
+        "circulating_value",
+        "total_value",
+        "turnover_rate",
+        "limit_count",
+        "broken_count",
+        "limit_fund",
+    }
+    result = []
+    for row in rows:
+        clean = {key: value for key, value in row.items() if key != "__source_meta__"}
+        for key in numeric:
+            if key in clean and clean[key] is None:
+                clean[key] = 0.0
+        for key in ("first_limit_time", "last_limit_time"):
+            if key in clean and clean[key] is None:
+                clean[key] = ""
+        result.append(clean)
+    return result
 
 
 def _fetch_simple_limit_pool_snapshot(url: str, date_str: str) -> Dict[str, Any]:
@@ -379,7 +435,7 @@ def _fetch_simple_limit_pool_snapshot(url: str, date_str: str) -> Dict[str, Any]
 
             if len(raw_rows) == declared_total:
                 snapshot = {
-                    "rows": _parse_limit_pool(raw_rows),
+                    "rows": _parse_limit_pool(raw_rows, include_route_evidence=True),
                     "declared_total": declared_total,
                     "returned_total": len(raw_rows),
                     "pages_fetched": page_index + 1,
@@ -462,7 +518,11 @@ def _limit_pool_snapshot_rows(
         )
         return []
     rows = snapshot.get("rows")
-    return rows if isinstance(rows, list) else []
+    if not isinstance(rows, list):
+        return []
+    if evidence_out is not None:
+        return rows
+    return _pool_report_rows(rows)
 
 
 def _fetch_limit_broken_pool_snapshot(date_str: str) -> Dict[str, Any]:
@@ -478,7 +538,7 @@ def _fetch_limit_down_pool_snapshot(date_str: str) -> Dict[str, Any]:
 
 
 @cached(
-    category="limit_broken_pool_v3",
+    category="limit_broken_pool_v4",
     ttl_seconds=TTL["limit_pool"],
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,
@@ -498,7 +558,7 @@ def get_limit_broken_pool(
 
 
 @cached(
-    category="limit_down_pool_v3",
+    category="limit_down_pool_v4",
     ttl_seconds=TTL["limit_pool"],
     trading_day=True,
     valid_if=lambda snapshot: isinstance(snapshot, dict) and snapshot.get("complete") is True,

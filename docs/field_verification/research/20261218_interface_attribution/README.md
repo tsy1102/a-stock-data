@@ -31,3 +31,7 @@ Levistock 固定版本为 [808d8187](https://github.com/fleetinglife/levistock/t
 `px_change_rate`、`total_turnover` 另有同名 KPL 接口线索，保留多个候选。`last_px` 的其他提供方同名字段仍独立保留。`Time` 在示例中出现，但历史 §12.17 没有将该键绑定到同一接口。其余字段继续按原证据审查。项目内的 KPL 复合容器不能代替这些接口的原始响应。
 
 用 `--bindings-output <文件>` 同时生成一致线索清单。源文档路径和固定版本链接见上文。此清单不修改主字典状态或建立运行时映射。
+
+## 东财涨停池旧别名
+
+使用 `--eastmoney-bindings-output <文件>` 生成[三条东财路径对照](eastmoney_pool_documented_bindings.csv)。固定版本 Levistock 源码与项目解析器均从 `getTopicZTPool` 的 `fbt`、`lbt`、`zbc` 读取对应字段。处理与采集保护见[裁决记录](../../adjudications/20261218_levistock_eastmoney_pool_aliases.md)。

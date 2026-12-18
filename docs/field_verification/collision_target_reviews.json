@@ -6811,7 +6811,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "6484fbbcfc60aa3ae2d64a4680447a432c6305ece3b90461c43fb28fb8e37cc3"
+          "sha256": "eb206bdf706c23e5ca7a0175b9d7d65d2ca8af3e859a700d8148d8785c8b4cd4"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6835,7 +6835,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "6484fbbcfc60aa3ae2d64a4680447a432c6305ece3b90461c43fb28fb8e37cc3"
+          "sha256": "eb206bdf706c23e5ca7a0175b9d7d65d2ca8af3e859a700d8148d8785c8b4cd4"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -7908,22 +7908,6 @@
       ]
     },
     {
-      "field_id": "Levistock历史未归属::first_zt_time",
-      "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round202.md",
-          "sha256": "0380486a2a12feb76ba877b38d0a29a29610db877faf534d9f60c9a7450ec063"
-        }
-      ],
-      "reopen_when": [
-        "找回该字段对应的原始客户端方法、endpoint、参数及底层提供方映射。",
-        "取得与该精确路径一致、来源日期合格的原始记录；包装仓库通用字段表或同名字段不足以重开。"
-      ]
-    },
-    {
       "field_id": "Levistock历史未归属::float_mv",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
@@ -8037,22 +8021,6 @@
     },
     {
       "field_id": "Levistock历史未归属::last_px",
-      "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round202.md",
-          "sha256": "0380486a2a12feb76ba877b38d0a29a29610db877faf534d9f60c9a7450ec063"
-        }
-      ],
-      "reopen_when": [
-        "找回该字段对应的原始客户端方法、endpoint、参数及底层提供方映射。",
-        "取得与该精确路径一致、来源日期合格的原始记录；包装仓库通用字段表或同名字段不足以重开。"
-      ]
-    },
-    {
-      "field_id": "Levistock历史未归属::last_zt_time",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
       "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",
@@ -8261,22 +8229,6 @@
     },
     {
       "field_id": "Levistock历史未归属::net_profit_yoy_ratio",
-      "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round202.md",
-          "sha256": "0380486a2a12feb76ba877b38d0a29a29610db877faf534d9f60c9a7450ec063"
-        }
-      ],
-      "reopen_when": [
-        "找回该字段对应的原始客户端方法、endpoint、参数及底层提供方映射。",
-        "取得与该精确路径一致、来源日期合格的原始记录；包装仓库通用字段表或同名字段不足以重开。"
-      ]
-    },
-    {
-      "field_id": "Levistock历史未归属::open_times",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
       "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",

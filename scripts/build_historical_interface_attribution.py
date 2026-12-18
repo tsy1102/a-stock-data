@@ -134,10 +134,47 @@ def corroborated_kpl_bindings() -> dict[str, dict[str, str]]:
     return result
 
 
+def corroborated_eastmoney_pool_bindings() -> dict[str, dict[str, str]]:
+    """Match pinned Levistock expressions to the project's dated pool parser."""
+    evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    method = evidence["levistock_methods"]["stock_zt_pool_em"]
+    expected = {
+        "first_zt_time": ("str(item.get('fbt', ''))", "fbt", "first_limit_time"),
+        "last_zt_time": ("str(item.get('lbt', ''))", "lbt", "last_limit_time"),
+        "open_times": ("item.get('zbc', '-')", "zbc", "broken_count"),
+    }
+    with (INVENTORY / "document_candidates.csv").open(encoding="utf-8", newline="") as stream:
+        candidates = list(csv.DictReader(stream))
+    result = {}
+    for code, (expression, upstream_key, project_field) in expected.items():
+        matching = [
+            row
+            for row in candidates
+            if row["historical_source"] == "Levistock历史未归属"
+            and row["code"] == code
+            and row["document_section"] == "Levistock method table"
+        ]
+        if (
+            method["provider"] != "eastmoney"
+            or method["endpoint"] != "push2ex.eastmoney.com/getTopicZTPool"
+            or method["client_field_expressions"].get(code) != expression
+            or len(matching) != 1
+            or matching[0]["candidate_method"] != "stock_zt_pool_em"
+        ):
+            raise ValueError(f"unconfirmed Eastmoney pool binding: {code}")
+        result[code] = {
+            "endpoint": method["endpoint"],
+            "upstream_key": upstream_key,
+            "project_identity": f"东财-push2ex::{project_field}",
+        }
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bindings-output", type=Path)
+    parser.add_argument("--eastmoney-bindings-output", type=Path)
     args = parser.parse_args()
     rows = build()
     with args.output.open("w", encoding="utf-8", newline="") as stream:
@@ -159,6 +196,16 @@ def main() -> None:
             writer.writeheader()
             for code, binding in sorted(corroborated_kpl_bindings().items()):
                 writer.writerow({"source": "开盘啦(kpl)", "code": code, **binding})
+    if args.eastmoney_bindings_output:
+        with args.eastmoney_bindings_output.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(
+                stream,
+                fieldnames=["source", "code", "endpoint", "upstream_key", "project_identity"],
+                lineterminator="\n",
+            )
+            writer.writeheader()
+            for code, binding in sorted(corroborated_eastmoney_pool_bindings().items()):
+                writer.writerow({"source": "Levistock历史未归属", "code": code, **binding})
 
 
 if __name__ == "__main__":

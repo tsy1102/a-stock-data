@@ -19,6 +19,7 @@ from typing import Any, Callable, Mapping
 from urllib.error import URLError
 
 from scripts.axdata_crosswalk_summary import read_summary
+from stock_common.levistock_contracts import QUARANTINED_AXDATA_INTERFACES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CROSSWALK_PATH = PROJECT_ROOT / "docs" / "axdata_interface_crosswalk.json"
@@ -229,6 +230,7 @@ def _restore_partial_requests(
         event
         for event in archive_events
         if event.get("kind") in {"request", "efinance_request"}
+        and str(event.get("interface_id") or "") not in QUARANTINED_AXDATA_INTERFACES
         and event.get("data_date") == data_date
         and event.get("market_phase") == market_phase
         and event.get("pool_codes_sha256") == pool_codes_sha256
@@ -278,6 +280,7 @@ def _quarantine_stale_partial(
                 continue
             if (
                 isinstance(event, dict)
+                and str(event.get("interface_id") or "") not in QUARANTINED_AXDATA_INTERFACES
                 and event.get("data_date") == data_date
                 and event.get("market_phase") == market_phase
                 and event.get("pool_codes_sha256") == pool_codes_sha256
@@ -354,6 +357,8 @@ BATCH_STOCK_CODE_FIELDS: dict[str, tuple[str, ...]] = {
     "eastmoney_stock_realtime_snapshot": ("symbol", "instrument_id"),
 }
 BATCH_STOCK_CODE_INTERFACES = frozenset(BATCH_STOCK_CODE_FIELDS)
+
+KPH_SECTOR_IDS_ROUTE = "kph_sector_ranking_ids_only"
 
 _RATE_LIMIT_MARKERS = (
     "403",
@@ -783,6 +788,12 @@ class _DailyReferenceCapture:
         self.data_date = data_date
         self.market_phase = market_phase
         self.interfaces = {str(item["interface_id"]): item for item in interfaces}
+        # The quarantined ranking may still provide its documented plate ID.
+        if "kph_sector_ranking" in self.interfaces:
+            self.interfaces[KPH_SECTOR_IDS_ROUTE] = {
+                "interface_id": KPH_SECTOR_IDS_ROUTE,
+                "source_code": "kph",
+            }
         self.requester = requester
         self.only_sources = only_sources
         self.only_efinance_routes = only_efinance_routes
@@ -867,6 +878,8 @@ class _DailyReferenceCapture:
                     if event.get("kind") != "request":
                         continue
                     interface_id = str(event.get("interface_id") or "")
+                    if interface_id in QUARANTINED_AXDATA_INTERFACES:
+                        continue
                     params = event.get("params")
                     if not interface_id or not isinstance(params, dict):
                         continue
@@ -987,8 +1000,15 @@ class _DailyReferenceCapture:
         records: list[dict[str, Any]] = []
         response_meta: dict[str, Any] = {}
         try:
+            if interface_id in QUARANTINED_AXDATA_INTERFACES:
+                from stock_common.sc_datasource._axdata import SourceRequestValidationError
+
+                raise SourceRequestValidationError(QUARANTINED_AXDATA_INTERFACES[interface_id])
             if self.requester is not None:
-                records = self.requester(interface_id, params, source_code)
+                upstream_id = (
+                    "kph_sector_ranking" if interface_id == KPH_SECTOR_IDS_ROUTE else interface_id
+                )
+                records = self.requester(upstream_id, params, source_code)
             else:
                 if source_code == "tdx":
                     import stock_common.sc_network as sc_network
@@ -998,10 +1018,22 @@ class _DailyReferenceCapture:
                 from stock_common.sc_datasource._axdata import get_axdata_records
 
                 provider_adapter = self._provider_adapter(source_code)
-                records = get_axdata_records(interface_id, params=params, adapter=provider_adapter)
+                if interface_id == KPH_SECTOR_IDS_ROUTE:
+                    records = provider_adapter.request("kph_sector_ranking", params)
+                else:
+                    records = get_axdata_records(
+                        interface_id, params=params, adapter=provider_adapter
+                    )
                 meta = getattr(provider_adapter, "last_meta", None)
                 if isinstance(meta, dict):
                     response_meta = dict(meta)
+            if interface_id == KPH_SECTOR_IDS_ROUTE:
+                records = [
+                    {"plate_id": str(row["plate_id"])}
+                    for row in records
+                    if isinstance(row, Mapping)
+                    and re.fullmatch(r"\d{6}", str(row.get("plate_id") or ""))
+                ]
             status = "ok" if records else "ok_empty"
             self.interface_fail_streak[interface_stop_key] = 0
             self.source_fail_streak[source_code] = 0
@@ -1064,13 +1096,22 @@ class _DailyReferenceCapture:
         if spec is None:
             return []
         producer_id, candidate_keys = spec
+        if parameter == "plate_id" and producer_id == "kph_sector_ranking":
+            producer_id = KPH_SECTOR_IDS_ROUTE
         producer = self.interfaces.get(producer_id)
         if producer is None:
             return []
         producer_source = str(producer.get("source_code") or "")
         if producer_source in self.stopped_sources:
             return []
-        producer_params, unresolved = _base_params(producer, code, self.data_date)
+        if producer_id == KPH_SECTOR_IDS_ROUTE:
+            unresolved: list[str]
+            producer_params, unresolved = {
+                "trade_date": self.data_date,
+                "sector_type": "selected",
+            }, []
+        else:
+            producer_params, unresolved = _base_params(producer, code, self.data_date)
         if unresolved:
             return []
         event = self._execute_request(
@@ -1099,6 +1140,15 @@ class _DailyReferenceCapture:
     def _capture_interface(self, interface: dict[str, Any]) -> dict[str, Any]:
         interface_id = str(interface.get("interface_id") or "")
         source_code = str(interface.get("source_code") or "unknown")
+        if interface_id in QUARANTINED_AXDATA_INTERFACES:
+            return {
+                "interface_id": interface_id,
+                "source_code": source_code,
+                "status": "quarantined",
+                "reason": QUARANTINED_AXDATA_INTERFACES[interface_id],
+                "requests_added": 0,
+                "sampled_codes": [],
+            }
         scope, reason = _scope(interface)
         if scope != "stock_pool" and scope != "market_scope":
             return {
@@ -1326,7 +1376,11 @@ class _DailyReferenceCapture:
 
     def run(self) -> dict[str, Any]:
         self.out_dir.mkdir(parents=True, exist_ok=True)
-        interfaces = [item for item in self.interfaces.values() if isinstance(item, dict)]
+        interfaces = [
+            item
+            for key, item in self.interfaces.items()
+            if isinstance(item, dict) and key != KPH_SECTOR_IDS_ROUTE
+        ]
         previous_interfaces = {
             str(item.get("interface_id")): item
             for item in self.previous_summary.get("interfaces", [])
@@ -1400,6 +1454,7 @@ class _DailyReferenceCapture:
                     "covered_by_project_raw",
                     "not_applicable_to_stock_pool",
                     "unsupported_stream",
+                    "quarantined",
                 }
                 for row in interface_summaries
             )
@@ -1486,6 +1541,7 @@ class _DailyReferenceCapture:
                 "covered_by_project_raw",
                 "not_applicable_to_stock_pool",
                 "unsupported_stream",
+                "quarantined",
             }
             for summary in summaries
         ) and all(
@@ -1636,6 +1692,12 @@ def capture_daily_reference_interfaces(
             and previous_summary.get("market_phase") == market_phase
             and previous_summary.get("status") == "complete"
             and previous_summary.get("capture_scope") == "full_inventory"
+            and all(
+                item.get("status") == "quarantined"
+                for item in previous_summary.get("interfaces", [])
+                if isinstance(item, dict)
+                and str(item.get("interface_id") or "") in QUARANTINED_AXDATA_INTERFACES
+            )
             and not (partial_path.is_file() and partial_path.stat().st_size > 0)
             and only_sources is None
             and only_interface_ids is None

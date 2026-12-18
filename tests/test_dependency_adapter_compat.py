@@ -414,14 +414,6 @@ def test_shortline_legacy_function_still_returns_field_dict(
             {},
         ),
         (
-            "kph_sector_ranking",
-            "kph",
-            "levistock.sector.sector_ranking_kph",
-            "sector_ranking_kph",
-            None,
-            {"date": "2026-10-09", "zs_type": "7", "fetch_all": False},
-        ),
-        (
             "cls_sector_rotation",
             "cls",
             "levistock.sector.sector_rotation_cls",

@@ -16,6 +16,8 @@ from importlib import import_module, metadata
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from stock_common.levistock_contracts import QUARANTINED_CANDIDATES
+
 _date_utils_module = import_module(f"{__package__}.date_utils" if __package__ else "date_utils")
 _date_key = _date_utils_module.normalize_date_key
 _capture_phase_module = import_module(
@@ -364,6 +366,9 @@ def run_levistock_daily_probe(
             index = (start_index + offset) % len(CANDIDATES)
             candidate = CANDIDATES[index]
             family = str(candidate["provider_family"])
+            if candidate["id"] in QUARANTINED_CANDIDATES:
+                skip_reasons.append(f"{candidate['id']}_quarantined")
+                continue
             if family in blocked:
                 skip_reasons.append(f"{family}_blocked_until_manual_review")
                 continue

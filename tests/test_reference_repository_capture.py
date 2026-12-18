@@ -55,7 +55,7 @@ def _fake_reference_requester(stock_codes):
         dynamic_fields = {
             "cls_sector_industry": {"plate_code": "BK001"},
             "eastmoney_stock_sector_belong": {"sector_code": "BK001"},
-            "kph_sector_ranking": {"plate_id": "PLATE001"},
+            "kph_sector_ranking": {"plate_id": "801807", "amount": -130, "stock_count": -130},
             "concept_related_boards_tdx": {"concept_code": f"C{params.get('code', '000001')}"},
             "cninfo_announcements": {
                 "url": f"https://example.invalid/{params.get('code', '000001')}.pdf"
@@ -123,6 +123,12 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
     assert calls
 
     summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
+    quarantined = next(
+        item for item in summary["interfaces"] if item["interface_id"] == "kph_sector_ranking"
+    )
+    assert quarantined["status"] == "quarantined"
+    assert quarantined["requests_added"] == 0
+    assert sum(call[0] == "kph_sector_ranking" for call in calls) == 1
     stock_routes = [item for item in summary["interfaces"] if item.get("scope") == "stock_pool"]
     batched_route = next(
         item for item in stock_routes if item["interface_id"] == "stock_basic_info_exchange"

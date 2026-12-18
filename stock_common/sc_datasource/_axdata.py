@@ -9,6 +9,12 @@ from __future__ import annotations
 
 from typing import Any, Mapping, Sequence
 
+from stock_common.levistock_contracts import QUARANTINED_AXDATA_INTERFACES
+
+
+class SourceRequestValidationError(ValueError):
+    """An interface cannot safely be requested under its current contract."""
+
 
 def get_axdata_records(
     interface: str,
@@ -25,6 +31,10 @@ def get_axdata_records(
     """
     if not isinstance(interface, str) or not interface.strip():
         raise ValueError("AxData interface must be a non-empty string")
+    if interface in QUARANTINED_AXDATA_INTERFACES:
+        raise SourceRequestValidationError(
+            f"quarantined AxData interface {interface}: {QUARANTINED_AXDATA_INTERFACES[interface]}"
+        )
 
     from axdata_core import request_interface
 

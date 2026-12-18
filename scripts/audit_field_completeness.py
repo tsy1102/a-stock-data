@@ -488,12 +488,15 @@ def raw_field_sets():
     # Levistock candidate probes are stored separately from source captures. Keep
     # observed candidate payload fields visible without assigning them to the
     # CLS registry identity or treating the wrapper as an independent anchor.
+    from stock_common.levistock_contracts import QUARANTINED_CANDIDATES
+
     candidate_doc = loadjson("levistock_candidate_raw.json")
     candidate_probe = candidate_doc.get("probe") if isinstance(candidate_doc, dict) else None
     if (
         isinstance(candidate_probe, dict)
         and candidate_probe.get("status") == "observed"
-        and candidate_probe.get("candidate_id")
+        and isinstance(candidate_probe.get("candidate_id"), str)
+        and candidate_probe.get("candidate_id") not in QUARANTINED_CANDIDATES
     ):
         candidate_id = str(candidate_probe["candidate_id"])
         candidate_family = str(candidate_probe.get("provider_family") or "unknown").strip()

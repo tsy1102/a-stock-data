@@ -8,7 +8,13 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from stock_common.levistock_contracts import QUARANTINED_CANDIDATES
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFY = ROOT / "docs/field_verification"
@@ -135,6 +141,9 @@ def main() -> None:
             if filename == "levistock_candidate_raw.json":
                 probe = raw.get("probe") or {}
                 if probe.get("status") != "observed":
+                    continue
+                candidate_id = probe.get("candidate_id")
+                if isinstance(candidate_id, str) and candidate_id in QUARANTINED_CANDIDATES:
                     continue
                 scope = f"levistock:{probe.get('provider_family', '?')}:{probe.get('adapter', '?')}"
                 phase = "probe_observation"

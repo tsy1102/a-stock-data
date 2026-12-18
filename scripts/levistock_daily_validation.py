@@ -11,6 +11,8 @@ from importlib import import_module, metadata
 from pathlib import Path
 from typing import Any
 
+from stock_common.levistock_contracts import QUARANTINED_CANDIDATES
+
 _date_utils_module = import_module(f"{__package__}.date_utils" if __package__ else "date_utils")
 _date_key = _date_utils_module.normalize_date_key
 _unix_seconds_date = _date_utils_module.normalize_unix_seconds_date
@@ -277,6 +279,10 @@ def _candidate_evidence(
         version_matches_requirement=probe.get("version_matches_requirement"),
         request_params=request_params if isinstance(request_params, dict) else {},
     )
+    candidate_id = evidence.get("candidate_id")
+    if isinstance(candidate_id, str) and candidate_id in QUARANTINED_CANDIDATES:
+        evidence.update(status="quarantined", reason=QUARANTINED_CANDIDATES[candidate_id])
+        return evidence
     if isinstance(payload, dict) and "__error__" in payload:
         evidence["error"] = str(payload["__error__"])[:200]
         return evidence

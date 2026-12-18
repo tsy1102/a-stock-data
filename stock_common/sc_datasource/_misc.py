@@ -269,7 +269,11 @@ def get_levistock_candidate_sample(
     production collision sources. The adapter owns the upstream route and the
     corresponding CLS/KPH process limiter.
     """
+    from stock_common.levistock_contracts import QUARANTINED_CANDIDATES
     from importlib import import_module
+
+    if candidate_id in QUARANTINED_CANDIDATES:
+        raise ValueError(f"quarantined Levistock candidate: {candidate_id}")
 
     routes = {
         "cls_sector_industry": (

@@ -393,6 +393,7 @@ def test_event_dc_top_level_collections_keep_full_field_paths():
                 {
                     "SECURITY_CODE": "600000",
                     "CHANGE": "申购",
+                    "NEWEST_PRICE": 12.34,
                     "source": "ipo_calendar",
                     "source_url": "https://example.invalid/ipo_calendar",
                     "fetched_at": 1795129149.85995,
@@ -421,6 +422,7 @@ def test_event_dc_top_level_collections_keep_full_field_paths():
     assert store["event_dc.ipo_calendar[].CHANGE"]["vals"] == {
         ("600000", "T:20261119"): "申购",
     }
+    assert "event_dc.ipo_calendar[].NEWEST_PRICE" not in store
     for collection in ("convertible_bonds[]", "ipo_calendar[]"):
         for field in ("source", "source_url", "fetched_at"):
             assert f"event_dc.{collection}.{field}" not in store

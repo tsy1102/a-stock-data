@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "empirical_source_field_semantics",
+  "reviewer": "Codex",
+  "reviewed_on": "2026-12-18",
+  "evidence_file": "docs/field_verification/adjudications/20261218_eventdc_ipo_newest_price.md",
+  "evidence_sha256": "00efb89ac30536641dd0b1a33fbc1438a90a67828853d727adf8f58829a68ba8",
+  "decisions": [
+    {
+      "id": "20261218-eventdc-ipo-newest-price",
+      "action": "verify_empirical_source_semantics",
+      "target": {
+        "source": "东财-event_dc(IPO发行记录)",
+        "code": "ipo_calendar[].NEWEST_PRICE"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "runtime_path_unregistered",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ipo_latest_price",
+      "meaning": "东财 IPO 记录中由行情 f2 补充的证券最新价。官网北交所最新价列使用该字段，无行情可为空或短横线；未确认报价的独立交易日期。",
+      "unit": "元/股",
+      "section": "东财 IPO 行情报价来源实证",
+      "rationale": "官网脚本明确绑定 f2 至 NEWEST_PRICE 并用于北交所最新价展示；本次 40 行中 36 个数值均与 LATELY_PRICE 相同，4 行缺失。报价日期未获证实。",
+      "sample": {
+        "scope": "2026-12-18 东财 IPO 近期列表首 40 行，同响应比较 NEWEST_PRICE 与 LATELY_PRICE；4 行缺失排除。",
+        "comparison_count": 36,
+        "matched_count": 36,
+        "counterexample_count": 0,
+        "excluded_count": 4,
+        "stock_count": 36
+      }
+    }
+  ]
+}

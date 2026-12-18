@@ -27,6 +27,7 @@ from scripts.date_utils import normalize_unix_seconds_date
 from scripts.zhb_record_dates import zhb_field_date_qualified
 
 _EVENT_DC_TRACE_FIELDS = frozenset({"source", "source_url", "fetched_at"})
+_UNQUALIFIED_QUOTE_FIELDS = frozenset({"event_dc.ipo_calendar[].NEWEST_PRICE"})
 _KPH_LADDER_SOURCE_RELATION = CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"][
     "source_relation"
 ]
@@ -1114,6 +1115,9 @@ def load_snapshots(
                 if snapshot.source == "push2ex":
                     pairs = _push2ex_runtime_pairs(pairs, path_prefix)
                 for fid, value in pairs:
+                    if fid in _UNQUALIFIED_QUOTE_FIELDS:
+                        # Quote enrichment has no verified per-row trade date.
+                        continue
                     if snapshot.source == "zhb" and not zhb_field_date_qualified(
                         rec, fid, doc.get("zhb_date")
                     ):

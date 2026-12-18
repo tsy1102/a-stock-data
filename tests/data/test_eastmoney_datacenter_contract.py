@@ -193,6 +193,8 @@ def test_recent_ipo_calendar_records_datacenter_source_url(monkeypatch):
     assert kwargs["page_size"] == 1
     assert kwargs["sort_columns"] == "APPLY_DATE"
     assert kwargs["sort_types"] == "-1"
+    assert kwargs["quote_columns"] == "f2~01~SECURITY_CODE~NEWEST_PRICE"
+    assert kwargs["quote_type"] == "0"
     assert rows[0]["source"] == "ipo_calendar_recent"
     assert rows[0]["source_url"] == _events.DATACENTER_URL
 
@@ -275,3 +277,17 @@ def test_legacy_northbound_csv_does_not_treat_ambiguous_zero_as_real(monkeypatch
     assert result[0]["change_ratio"] is None
     assert result[1]["change_shares"] == 12
     assert result[1]["change_ratio"] == -0.5
+
+
+def test_ipo_calendar_requests_official_quote_enrichment(monkeypatch):
+    calls = []
+
+    def fake_datacenter(*args, **kwargs):
+        calls.append((args, kwargs))
+        return [{"SECURITY_CODE": "600519", "NEWEST_PRICE": 123.45}]
+
+    monkeypatch.setattr(_events, "eastmoney_datacenter", fake_datacenter)
+    rows = _events.ipo_calendar(limit=1)
+    assert rows[0]["NEWEST_PRICE"] == 123.45
+    assert calls[0][1]["quote_columns"] == "f2~01~SECURITY_CODE~NEWEST_PRICE"
+    assert calls[0][1]["quote_type"] == "0"

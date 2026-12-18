@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 981 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 982 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3096,6 +3096,7 @@
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].MZYQ_PAY_FUND` | ipo_lottery_payment_amount_yuan | IPO 中签后每签应缴金额；等于发行价乘以每签获配股数，343/343 复算吻合。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETFLOWIN` | eastmoney_ipo_listing_day_main_net_inflow_yuan | 东方财富 IPO 记录对应证券在上市日的主力资金净流入金额，原始单位人民币元。事件日期应与同记录 LISTING_DATE 对齐；不是采集运行日或当前行情值。已核样本显示，东方财富历史资金流页面以 0.01 亿元精度展示该值。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].NETSUMFINA` | ipo_net_funds_raised_native_unit | IPO 募集资金净额。两份发行人正式招股说明书金额与接口值经单位换算后吻合；单位随市场：沪深亿元、北交所元。 | `verified` |
+| 东财-event_dc(IPO发行记录) | `ipo_calendar[].NEWEST_PRICE` | eastmoney_ipo_latest_price | 东财 IPO 记录中由行情 f2 补充的证券最新价。官网北交所最新价列使用该字段，无行情可为空或短横线；未确认报价的独立交易日期。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OD_HIGH_CHANGE` | ipo_first_day_high_change_pct | 同一 IPO 发行记录中的首日最高涨幅历史字段；20 条历史记录中与官方页面已标注的 LD_HIGH_CHANG 20/20 一致。该同路径关系限于现有历史记录，未见现代记录，不外推字段版本。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING_UPPER` | eastmoney_ipo_pre_adjustment_offline_initial_shares | 东方财富 IPO 记录中的网下初始发行股数，单位股。现有官方发行公告对照表明，该值保留依据初始战略配售方案形成的网下初始量；若最终战略配售低于初始计划，回拨至网下的差额不会反映在此字段中。因此它不等于战略配售调整后的网下初始发行量，也不等于网上网下回拨后的最终网下配售量。 | `verified` |
 | 东财-event_dc(IPO发行记录) | `ipo_calendar[].OFFLINE_PLACING__DATE` | eastmoney_ipo_offline_placement_date | 网下配售日期；保留来源路径中的双下划线。 | `verified` |

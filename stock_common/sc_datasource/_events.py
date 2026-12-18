@@ -32,6 +32,9 @@ _SOURCE_URLS: Dict[str, str] = {
     **{k: DATACENTER_URL for k in _EM_REPORTS},
     "ipo_calendar_recent": DATACENTER_URL,
 }
+# The official IPO page binds quote f2 to NEWEST_PRICE. Without quoteColumns
+# the datacenter report returns null for this quote-only field.
+_IPO_QUOTE_COLUMNS = "f2~01~SECURITY_CODE~NEWEST_PRICE"
 _VERIFIED = True  # 常量取自上游权威仓库; 字段语义待本项目 collide 终检
 
 
@@ -95,7 +98,14 @@ def equity_pledge(code: str, limit: int = 10) -> List[Dict[str, Any]]:
 def ipo_calendar(limit: int = 20) -> List[Dict[str, Any]]:
     """新股申购记录。请求未指定排序，不保证返回近期 IPO。"""
     try:
-        rows = eastmoney_datacenter("", _EM_REPORTS["ipo_calendar"], filter_str="", page_size=limit)
+        rows = eastmoney_datacenter(
+            "",
+            _EM_REPORTS["ipo_calendar"],
+            filter_str="",
+            page_size=limit,
+            quote_columns=_IPO_QUOTE_COLUMNS,
+            quote_type="0",
+        )
     except Exception as _e:
         _debug_log(f"ipo_calendar: 取值失败(待对撞验证) -> {_e}")
         return []
@@ -122,6 +132,8 @@ def ipo_calendar_recent(limit: int = 40) -> List[Dict[str, Any]]:
             page_size=limit,
             sort_columns="APPLY_DATE",
             sort_types="-1",
+            quote_columns=_IPO_QUOTE_COLUMNS,
+            quote_type="0",
         )
     except Exception as _e:
         _debug_log(f"ipo_calendar_recent: 取值失败 -> {_e}")

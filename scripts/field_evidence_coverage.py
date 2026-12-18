@@ -108,7 +108,7 @@ import collision_dates as cdates
 import collide
 import field_registry_api as fra
 import source_lineage_api as sla
-from scripts.collision_snapshots import _field_capture_metadata
+from scripts.collision_snapshots import _UNQUALIFIED_QUOTE_FIELDS, _field_capture_metadata
 from scripts import temporal_policy as TP
 from scripts.collision_registry_context import _runtime_codes_for_source_identity
 
@@ -475,6 +475,9 @@ def build_field_coverage(
                                 else "timestamp_mismatch"
                             )
                 for fid, value in pairs:
+                    if fid in _UNQUALIFIED_QUOTE_FIELDS:
+                        # Quote enrichment has no verified per-row trade date.
+                        continue
                     if snapshot.source == "zhb" and not zhb_field_date_qualified(
                         record, fid, document.get("zhb_date")
                     ):

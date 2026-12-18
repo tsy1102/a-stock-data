@@ -1,13 +1,13 @@
 {
   "meta": {
     "version": 2,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "source_of_truth": "field_registry.json",
     "generated_by": "2026-12-13 event_dc source-contract review and retained raw-path registration; see docs/field_verification/adjudications/20261213_eventdc_ipo_recent_field_contracts.md",
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 91,
+      "aggregate_status_scope_unresolved": 90,
       "collector_output_container": 23,
       "disproved": 469,
       "empirical_duplicate_alias": 3,
@@ -23,19 +23,19 @@
       "project_derived_capture_output": 38,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 4,
-      "registry_status_only_single_source": 191,
+      "registry_status_only_single_source": 190,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 265,
       "runtime_path_unregistered": 37,
       "source_scoped_reference_status": 2,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 347,
-      "verified": 2319,
+      "unverified": 345,
+      "verified": 2321,
       "verified_by_empirical_addendum": 513,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 928
+      "verified_by_source_contract": 930
     },
     "updated_at": "2026-12-10"
   },
@@ -18317,18 +18317,16 @@
         "东财-ulist239(np/get)"
       ],
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
-      "canonical": "f214",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_adr_f214",
+      "meaning": "东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "verified",
       "source_statuses": {
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
+      "aggregation_status": "consistent",
+      "aggregation_issues": []
     },
     {
       "code": "f215",
@@ -18365,12 +18363,14 @@
       "status": "unverified",
       "source_statuses": {
         "东财-push2(stock/get)": "unverified",
-        "东财-ulist239(np/get)": "unverified"
+        "东财-ulist239(np/get)": "verified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
         "canonical_incomplete",
-        "meaning_incomplete"
+        "meaning_incomplete",
+        "source_statuses_differ",
+        "unit_incomplete"
       ]
     },
     {
@@ -49425,6 +49425,12 @@
     ],
     "eastmoney_stock_get_f29": [
       "东财-push2(stock/get)"
+    ],
+    "eastmoney_ulist_adr_f214": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_adr_f216": [
+      "东财-ulist239(np/get)"
     ]
   },
   "mappings": [
@@ -245421,15 +245427,16 @@
       "code": "f214",
       "identity": "东财-ulist239(np/get)::f214",
       "path": "f214",
-      "canonical": "f214",
-      "meaning": "",
+      "canonical": "eastmoney_ulist_adr_f214",
+      "meaning": "东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。",
       "unit": "",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f214#ListItemConfig ADR代码带链接；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245439,6 +245446,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-adr-f214"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-adr-f214"
         ]
       },
       "reference_evidence": [
@@ -245449,6 +245462,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f214#ListItemConfig ADR代码带链接；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_adr_f214",
+          "meaning": "东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。",
+          "unit": "",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-adr-f214",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-adr-f214",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f214",
+            "locator": "ListItemConfig ADR代码带链接；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f214",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_adr_f214",
+              "meaning": "东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。",
+              "unit": ""
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245463,7 +245505,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-adr-f214",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_adr_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "registry_status_only_single_source",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f214",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_adr_f214",
+              "meaning": "东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。",
+              "unit": ""
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 的 ADR代码带链接 显式引用该键；请求由 getListQuoteNPList 按字段配置生成。项目 fltt=2 的普通股票记录为缺失或占位，官方 fltt=1；不据此确认其他证券的有效值、日期或跨接口等价。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f214",
+            "locator": "ListItemConfig ADR代码带链接；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",
@@ -245519,15 +245597,16 @@
       "code": "f216",
       "identity": "东财-ulist239(np/get)::f216",
       "path": "f216",
-      "canonical": "f216",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_ulist_adr_f216",
+      "meaning": "东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。",
+      "unit": "位小数",
       "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
       "sections": [
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f216#ListItemConfig ADR收市价 / ADR涨跌额 / ADR折合每股港元；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -245538,6 +245617,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-adr-f216"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-adr-f216"
         ]
       },
       "reference_evidence": [
@@ -245548,6 +245633,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f216#ListItemConfig ADR收市价 / ADR涨跌额 / ADR折合每股港元；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_adr_f216",
+          "meaning": "东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。",
+          "unit": "位小数",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-adr-f216",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-adr-f216",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f216",
+            "locator": "ListItemConfig ADR收市价 / ADR涨跌额 / ADR折合每股港元；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f216",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_adr_f216",
+              "meaning": "东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。",
+              "unit": "位小数"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -245563,7 +245677,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-adr-f216",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_adr_contract.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f216",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_adr_f216",
+              "meaning": "东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。",
+              "unit": "位小数"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 的 ADR收市价 / ADR涨跌额 / ADR折合每股港元 显式引用该键；请求由 getListQuoteNPList 按字段配置生成。项目 fltt=2 的普通股票记录为缺失或占位，官方 fltt=1；不据此确认其他证券的有效值、日期或跨接口等价。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f216",
+            "locator": "ListItemConfig ADR收市价 / ADR涨跌额 / ADR折合每股港元；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

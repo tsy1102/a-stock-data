@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-em-ulist-adr-f214",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f214"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f214",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_adr_f214",
+      "meaning": "东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。",
+      "unit": "",
+      "rationale": "官方行情中心 ListItemConfig 的 ADR代码带链接 显式引用该键；请求由 getListQuoteNPList 按字段配置生成。项目 fltt=2 的普通股票记录为缺失或占位，官方 fltt=1；不据此确认其他证券的有效值、日期或跨接口等价。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f214",
+        "locator": "ListItemConfig ADR代码带链接；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    },
+    {
+      "id": "20261218-em-ulist-adr-f216",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f216"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f216",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_adr_f216",
+      "meaning": "东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。",
+      "unit": "位小数",
+      "rationale": "官方行情中心 ListItemConfig 的 ADR收市价 / ADR涨跌额 / ADR折合每股港元 显式引用该键；请求由 getListQuoteNPList 按字段配置生成。项目 fltt=2 的普通股票记录为缺失或占位，官方 fltt=1；不据此确认其他证券的有效值、日期或跨接口等价。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f216",
+        "locator": "ListItemConfig ADR收市价 / ADR涨跌额 / ADR折合每股港元；getListQuoteNPList 字段请求；价格格式器按 10^精度缩放",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    }
+  ]
+}

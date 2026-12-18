@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 205 个 code；聚合定义不完整 74 个 code；疑似合并文本 991 条逐源记录。
+> 聚合歧义 205 个 code；聚合定义不完整 74 个 code；疑似合并文本 993 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1655,12 +1655,12 @@
 
 ### `f216` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-push2(stock/get) · `f216` | — | — | — | `unverified` |
-| 东财-ulist239(np/get) · `f216` | f216 | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f216` | eastmoney_ulist_adr_f216 | 东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。 | 位小数 | `verified` |
 
 ### `f23` — ambiguous
 
@@ -3324,6 +3324,8 @@
 | 东财-ulist239(np/get) | `f208` | eastmoney_ulist_board_f208 | 东方财富 ulist.np/get 板块行情中的板块领跌股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f209` | eastmoney_ulist_board_f209 | 东方财富 ulist.np/get 板块行情中的板块领跌股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f213` | eastmoney_ulist_instrument_f213 | 东方财富 ulist.np/get 官方行情中心展示的ADR 代码。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
+| 东财-ulist239(np/get) | `f214` | eastmoney_ulist_adr_f214 | 东方财富 ulist.np/get 行情中心构造 ADR 代码链接时使用的市场标识，和 f213 代码组成 market.code。普通 A 股记录的 -1 或缺失不能解释为有效市场。 | `verified` |
+| 东财-ulist239(np/get) | `f216` | eastmoney_ulist_adr_f216 | 东方财富 ulist.np/get 行情中心展示 ADR 相关价格时使用的十进制缩放位数，作为 f219、f217、f220 的格式化参数。仅确认该展示用途，普通个股的 0 或缺失不能据此认定 ADR 价格。 | `verified` |
 | 东财-ulist239(np/get) | `f217` | eastmoney_ulist_instrument_f217 | 东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌额。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f218` | eastmoney_ulist_instrument_f218 | 东方财富 ulist.np/get 官方行情中心展示的ADR 涨跌幅。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f219` | eastmoney_ulist_instrument_f219 | 东方财富 ulist.np/get 官方行情中心展示的ADR 收市价。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 198 个 code；聚合定义不完整 82 个 code；疑似合并文本 981 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 82 个 code；疑似合并文本 980 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3575,7 +3575,6 @@
 | 市场源(market_sources) | `zt_natural` | kpl_rise_fall_natural_limit_up_count | KPL RiseFallAnalysis 市场情绪当日股票列表中“自然涨停（非一字板）”类别的股票数；不定义类别的服务端筛选算法。 | `verified` |
 | 市场源(market_sources) | `zt_num` | kpl_market_limit_up_count | 开盘啦 MoodNumCount.list.ZTJS 涨停股票家数的整数归一化输出。项目适配器路径为 kpl_up_down.zt_num；不据此确认证券全集、特殊证券处理、精确刷新时点或来源实际数据日期。 | `verified` |
 | 开盘啦(kpl) | `Day` | kpl_market_sentiment_response_date | ChangeStatistics 响应附带的统计日期标签（YYYY-MM-DD）。它只确认该端点返回的日期文本，不单独证明来源实际数据日或可用作日期继承锚。 | `verified` |
-| 开盘啦(kpl) | `Theme` | Theme/InfoBKR | — | `unverified` |
 | 开盘啦(kpl) | `ZTJS` | kpl_market_limit_up_count | MoodNumCount.list.ZTJS 对应的市场当日涨停股票家数；项目归一化字段为 kpl_up_down.zt_num。 | `verified` |
 | 开盘啦(kpl) | `date` | kpl_market_broken_ratio_response_date | RiseFallAnalysis 响应附带的统计日期标签（YYYY-MM-DD）；不单独证明该来源的实际数据日契约。 | `verified` |
 | 开盘啦(kpl) | `df_num` | kpl_market_large_drawdown_stock_count | 开盘啦市场情绪功能中的大幅回撤个股数，用于观察追涨后的亏钱效应。它不是跌停家数；大幅回撤的具体阈值和证券范围未公开。 | `verified` |

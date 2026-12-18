@@ -7,9 +7,9 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 102,
+      "aggregate_status_scope_unresolved": 100,
       "collector_output_container": 23,
-      "disproved": 445,
+      "disproved": 448,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 2,
       "identity_reclassified_pending": 9,
@@ -23,14 +23,14 @@
       "project_derived_capture_output": 38,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 4,
-      "registry_status_only_single_source": 212,
+      "registry_status_only_single_source": 211,
       "resolved_by_multiday_independent_cross_source_l1": 8,
-      "retired_legacy_path": 241,
+      "retired_legacy_path": 244,
       "runtime_path_unregistered": 39,
       "source_scoped_reference_status": 2,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 382,
+      "unverified": 379,
       "verified": 2308,
       "verified_by_empirical_addendum": 511,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -4051,26 +4051,6 @@
       },
       "aggregation_status": "consistent",
       "aggregation_issues": []
-    },
-    {
-      "code": "Theme",
-      "source": "开盘啦(kpl)",
-      "sources": [
-        "开盘啦(kpl)"
-      ],
-      "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕",
-      "canonical": "Theme/InfoBKR",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "开盘啦(kpl)": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
     },
     {
       "code": "TickDiff",
@@ -29925,28 +29905,22 @@
       "source": null,
       "sources": [
         "FTShare REST",
-        "Levistock历史未归属",
         "开盘红"
       ],
       "section": "",
       "canonical": "",
       "meaning": "",
-      "unit": "",
+      "unit": "元",
       "status_raw": "",
       "status": "conflict",
       "source_statuses": {
         "FTShare REST": "verified",
-        "Levistock历史未归属": "unverified",
         "开盘红": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
-        "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
+        "meaning_differs"
       ]
     },
     {
@@ -40357,7 +40331,6 @@
       "source": null,
       "sources": [
         "FTShare REST",
-        "Levistock历史未归属",
         "东财-push2ex",
         "东财-热榜(em_hot)",
         "开盘红"
@@ -40370,7 +40343,6 @@
       "status": "conflict",
       "source_statuses": {
         "FTShare REST": "verified",
-        "Levistock历史未归属": "unverified",
         "东财-push2ex": "verified",
         "东财-热榜(em_hot)": "verified",
         "开盘红": "verified"
@@ -40378,10 +40350,7 @@
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
         "unit_incomplete"
       ]
     },
@@ -65349,25 +65318,25 @@
       "identity": "Levistock历史未归属::market_cap",
       "path": "market_cap",
       "canonical": "",
-      "meaning": "",
+      "meaning": "旧标签同时覆盖开盘红涨停复盘与板块排行的不同市值字段，不能唯一绑定接口。",
       "unit": "",
-      "section": "",
+      "section": "2026-12-18 历史裸字段接口范围复核",
       "sections": [
-        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
-        "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
+        "2026-12-18 历史裸字段接口范围复核"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "evidence_basis": "historical_interface_scope_review",
+        "evidence_file": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "Levistock历史未归属",
-          "东财-datacenter(英文键)"
+          "Levistock历史未归属"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -65410,7 +65379,132 @@
         "meaning": "待破解",
         "unit": "",
         "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+          "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "东财-datacenter(英文键)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "net_inflow / market_cap",
+            "meaning": "待破解",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          },
+          {
+            "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段",
+            "canonical": "turnover_rate / market_cap",
+            "meaning": "换手率% / 总市值",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {
+          "canonical": [
+            "net_inflow / market_cap",
+            "turnover_rate / market_cap"
+          ],
+          "meaning": [
+            "待破解",
+            "换手率% / 总市值"
+          ]
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+        "reason": "旧标签同时覆盖开盘红涨停复盘与板块排行的不同市值字段，不能唯一绑定接口。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+          "docs/field_source_reference.md",
+          "scripts/audit_ambiguous_legacy_interfaces.py",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "docs/field_verification/research/20261218_source_provenance/paths.csv"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-ambiguous-Levistock历史未归属-market_cap",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "aggregate_status_scope_unresolved",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [
+              "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+              "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
+            ],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "Levistock历史未归属",
+                "东财-datacenter(英文键)"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "reference_evidence": [
+              {
+                "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+                "canonical": "net_inflow / market_cap",
+                "meaning": "待破解",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              },
+              {
+                "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段",
+                "canonical": "turnover_rate / market_cap",
+                "meaning": "换手率% / 总市值",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {
+              "canonical": [
+                "net_inflow / market_cap",
+                "turnover_rate / market_cap"
+              ],
+              "meaning": [
+                "待破解",
+                "换手率% / 总市值"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "source": "Levistock历史未归属",
@@ -68665,26 +68759,25 @@
       "identity": "Levistock历史未归属::turnover_rate",
       "path": "turnover_rate",
       "canonical": "",
-      "meaning": "",
+      "meaning": "旧标签同时覆盖开盘红涨停复盘与板块排行的换手字段，不能唯一绑定接口。",
       "unit": "",
-      "section": "",
+      "section": "2026-12-18 历史裸字段接口范围复核",
       "sections": [
-        "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
-        "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
+        "2026-12-18 历史裸字段接口范围复核"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "evidence_basis": "historical_interface_scope_review",
+        "evidence_file": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "verified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
-          "Levistock历史未归属",
-          "东财-push2ex",
-          "东财-热榜(em_hot)"
+          "Levistock历史未归属"
         ],
         "values": [
-          "verified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -68728,7 +68821,134 @@
         "meaning": "换手率%",
         "unit": "",
         "section": "12.8.12 同花顺（热点/北向/涨停揭秘/热榜/EPS）✅"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "aggregate_status_scope_unresolved",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [
+          "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+          "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "verified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属",
+            "东财-push2ex",
+            "东财-热榜(em_hot)"
+          ],
+          "values": [
+            "verified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+            "canonical": "turnover / turnover_rate",
+            "meaning": "成交额 / 换手率%",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          },
+          {
+            "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段",
+            "canonical": "turnover_rate / market_cap",
+            "meaning": "换手率% / 总市值",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {
+          "canonical": [
+            "turnover / turnover_rate",
+            "turnover_rate / market_cap"
+          ],
+          "meaning": [
+            "成交额 / 换手率%",
+            "换手率% / 总市值"
+          ]
+        }
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+        "reason": "旧标签同时覆盖开盘红涨停复盘与板块排行的换手字段，不能唯一绑定接口。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+          "docs/field_source_reference.md",
+          "scripts/audit_ambiguous_legacy_interfaces.py",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "docs/field_verification/research/20261218_source_provenance/paths.csv"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-ambiguous-Levistock历史未归属-turnover_rate",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "aggregate_status_scope_unresolved",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [
+              "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+              "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段"
+            ],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "verified",
+              "registry_aggregate_sources": [
+                "Levistock历史未归属",
+                "东财-push2ex",
+                "东财-热榜(em_hot)"
+              ],
+              "values": [
+                "verified"
+              ]
+            },
+            "reference_evidence": [
+              {
+                "section": "12.10.4 开盘红复盘（get_zttt 涨停天梯 / get_pmsl 盘面梳理 / get_his_limit_resumption 历史涨停复盘）🆕",
+                "canonical": "turnover / turnover_rate",
+                "meaning": "成交额 / 换手率%",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              },
+              {
+                "section": "12.10.7 开盘红板块排行（sector_ranking_kph）补充字段",
+                "canonical": "turnover_rate / market_cap",
+                "meaning": "换手率% / 总市值",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {
+              "canonical": [
+                "turnover / turnover_rate",
+                "turnover_rate / market_cap"
+              ],
+              "meaning": [
+                "成交额 / 换手率%",
+                "换手率% / 总市值"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "source": "Levistock历史未归属",
@@ -316812,24 +317032,26 @@
       "code": "Theme",
       "identity": "开盘啦(kpl)::Theme",
       "path": "Theme",
-      "canonical": "Theme/InfoBKR",
-      "meaning": "",
+      "canonical": "",
+      "meaning": "历史标签混用了题材接口控制器名与首页响应键，无法指定唯一字段身份。",
       "unit": "",
-      "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕",
+      "section": "2026-12-18 历史裸字段接口范围复核",
       "sections": [
-        "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕"
+        "2026-12-18 历史裸字段接口范围复核"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "retired_legacy_path",
       "status_evidence": {
+        "evidence_basis": "historical_interface_scope_review",
+        "evidence_file": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "开盘啦(kpl)"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -316854,7 +317076,94 @@
         "meaning": "",
         "unit": "",
         "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "Theme/InfoBKR",
+        "meaning": "",
+        "unit": "",
+        "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕",
+        "sections": [
+          "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "开盘啦(kpl)"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕",
+            "canonical": "Theme/InfoBKR",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+        "reason": "历史标签混用了题材接口控制器名与首页响应键，无法指定唯一字段身份。",
+        "evidence_files": [
+          "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+          "docs/field_source_reference.md",
+          "scripts/audit_ambiguous_legacy_interfaces.py",
+          "docs/field_verification/research/20261218_interface_attribution/upstream_evidence.json",
+          "docs/field_verification/research/20261218_source_provenance/paths.csv"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-ambiguous-开盘啦(kpl)-Theme",
+          "action": "retire_ambiguous_legacy_source_path",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/adjudications/20261218_ambiguous_legacy_interface_scopes.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "Theme/InfoBKR",
+            "meaning": "",
+            "unit": "",
+            "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕",
+            "sections": [
+              "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕"
+            ],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "开盘啦(kpl)"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "reference_evidence": [
+              {
+                "section": "12.17.1 kaipanla-data-parser 补充（2026-08-09 实测 10 接口 + 63 字段映射验证）🆕",
+                "canonical": "Theme/InfoBKR",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {}
+          }
+        }
+      ]
     },
     {
       "source": "开盘啦(kpl)",

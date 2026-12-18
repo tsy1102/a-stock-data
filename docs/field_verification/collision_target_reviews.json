@@ -4352,30 +4352,6 @@
       ]
     },
     {
-      "field_id": "开盘啦(kpl)::Theme",
-      "status": "deferred",
-      "reviewed_on": "2026-12-12",
-      "rationale": "The retained-period per-field scan found no raw path hit for this legacy bare identity; the exact current 103-field set matches the scan's no-hit set. The source label is a composite market_sources runtime alias, not an endpoint-specific KPL route. Absence does not disprove the field, so keep it unverified and defer repeated guessing until a precise endpoint path or official field contract supplies discriminating evidence. No capture or supplement was run.",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261212_unknown_field_rotation_round164.md",
-          "sha256": "af105e7925160102a94f00b5792d944ac0d90e2f52b70b6aba65be05bccc2e49"
-        },
-        {
-          "path": "docs/field_verification/research/20261212_kpl_legacy_unhit_reconciliation_round164.csv",
-          "sha256": "e405e85e3c7fa9db15b59d1b0d7db8de461a4b84d365fa734da71fbedcc0b5dd"
-        },
-        {
-          "path": "docs/field_verification/research/20261210_kpl_legacy_alias_scan.csv",
-          "sha256": "f1b6934993432a344faf371dd6fe2e913df47115dca2b7cfa6a034d2cb9cfae6"
-        }
-      ],
-      "reopen_when": [
-        "A subsequent eligible KPL raw archive contains this exact field under a resolvable endpoint path, with its actual data date verified under the source rules.",
-        "An official Kaipanla API contract or official page maps this exact field to an endpoint, path, and meaning."
-      ]
-    },
-    {
       "field_id": "开盘啦(kpl)::Time",
       "status": "deferred",
       "reviewed_on": "2026-12-12",
@@ -6643,7 +6619,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "12b5ebc9386ca877ec832360e19696e73abe8636b830f57ad8a3c7c75f35550b"
+          "sha256": "b8d388c556820d81557b6b436e119ab5c8944df26c001e1f38cf994505498ade"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -6667,7 +6643,7 @@
       "evidence_refs": [
         {
           "path": "docs/field_verification/field_registry.json",
-          "sha256": "12b5ebc9386ca877ec832360e19696e73abe8636b830f57ad8a3c7c75f35550b"
+          "sha256": "b8d388c556820d81557b6b436e119ab5c8944df26c001e1f38cf994505498ade"
         },
         {
           "path": "docs/field_verification/research/20261213_cls_schema_token_scan_round172.csv",
@@ -7964,22 +7940,6 @@
       ]
     },
     {
-      "field_id": "Levistock历史未归属::market_cap",
-      "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round202.md",
-          "sha256": "0380486a2a12feb76ba877b38d0a29a29610db877faf534d9f60c9a7450ec063"
-        }
-      ],
-      "reopen_when": [
-        "找回该字段对应的原始客户端方法、endpoint、参数及底层提供方映射。",
-        "取得与该精确路径一致、来源日期合格的原始记录；包装仓库通用字段表或同名字段不足以重开。"
-      ]
-    },
-    {
       "field_id": "Levistock历史未归属::market_focus",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
@@ -8861,22 +8821,6 @@
     },
     {
       "field_id": "Levistock历史未归属::turnover_pct",
-      "status": "deferred",
-      "reviewed_on": "2026-12-14",
-      "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",
-      "evidence_refs": [
-        {
-          "path": "docs/field_verification/research/20261214_unknown_field_rotation_round202.md",
-          "sha256": "0380486a2a12feb76ba877b38d0a29a29610db877faf534d9f60c9a7450ec063"
-        }
-      ],
-      "reopen_when": [
-        "找回该字段对应的原始客户端方法、endpoint、参数及底层提供方映射。",
-        "取得与该精确路径一致、来源日期合格的原始记录；包装仓库通用字段表或同名字段不足以重开。"
-      ]
-    },
-    {
-      "field_id": "Levistock历史未归属::turnover_rate",
       "status": "deferred",
       "reviewed_on": "2026-12-14",
       "rationale": "Levistock 是多源客户端包装库；该历史身份缺少方法、endpoint、参数和可定位 raw 路径，不能归属到 KPH、CLS 或其他底层提供方。保持未知并暂缓。",

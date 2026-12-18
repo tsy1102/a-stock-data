@@ -197,7 +197,7 @@ def test_repository_reviews_defer_retired_and_unattributed_legacy_fields():
 
     assert usable is True
     assert warnings == []
-    assert len(targets) == 116
+    assert len(targets) == 114
     assert active == []
     assert {row["field_id"] for row in deferred} == set(targets)
     assert all(
@@ -268,12 +268,19 @@ def test_round164_kpl_legacy_unhit_fields_are_deferred_exactly():
     with reconciliation_path.open("r", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
 
-    field_ids = [row["field_id"] for row in rows]
+    historical_ids = [row["field_id"] for row in rows]
+    registry = json.loads((target_reviews.VERIFY_DIR / "field_registry.json").read_text("utf-8"))
+    retired = {
+        row["identity"]
+        for row in registry["source_fields"]
+        if row.get("status_resolution") == "retired_legacy_path"
+    }
+    field_ids = [field_id for field_id in historical_ids if field_id not in retired]
     loaded, warnings, usable = target_reviews.load_reviews()
     active, deferred = target_reviews.filter_targets(field_ids, loaded)
 
-    assert len(field_ids) == 103
-    assert len(set(field_ids)) == 103
+    assert len(historical_ids) == len(set(historical_ids)) == 103
+    assert set(historical_ids) - set(field_ids) == {"开盘啦(kpl)::Theme"}
     assert all(row["current_status"] == "unverified" for row in rows)
     assert all(
         row["prior_scan_disposition"] == "no_retained_raw_hit_keep_unverified" for row in rows

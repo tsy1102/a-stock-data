@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 983 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 984 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -1052,13 +1052,13 @@
 
 ### `f136` — ambiguous
 
-聚合问题：canonical_differs；canonical_incomplete；meaning_differs；meaning_incomplete；source_statuses_differ；unit_differs；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 东财-clist · `f136` | f136 | 板块领涨股涨跌幅 | % | `verified` |
 | 东财-push2(stock/get) · `f136` | fund_main_sell | 东方财富个股资金流分类口径下，当日主力类别卖出金额；留存可比较样本均满足 f136 = 超大单卖出 f139 + 大单卖出 f142。该值描述东方财富分类结果，不代表特定账户或真实机构身份。 | 元 | `verified` |
-| 东财-ulist239(np/get) · `f136` | — | — | — | `unverified` |
+| 东财-ulist239(np/get) · `f136` | eastmoney_ulist_f136 | 东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。 | % | `verified` |
 | 东财-资金流(em_fund_flow) · `f136` | fund_main_sell | 东方财富个股资金流分类口径下，当日主力类别卖出金额；留存可比较样本均满足 f136 = 超大单卖出 f139 + 大单卖出 f142。该值描述东方财富分类结果，不代表特定账户或真实机构身份。 | 元 | `verified` |
 
 ### `f137` — ambiguous
@@ -3294,6 +3294,7 @@
 | 东财-ulist239(np/get) | `f13` | f13 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；保留期样本与 f27 同值。 | `verified` |
 | 东财-ulist239(np/get) | `f131` | f131 | 市现率 PCF_TTM（总市值 / 经营现金流 TTM） | `verified` |
 | 东财-ulist239(np/get) | `f133` | dividend_yield_lfy_observed | 股息率（%）；在本次保留的善水科技、万华化学、贵州茅台样本中，数值符合最近已实施完整年度现金分红/当日价格的 LFY-like 口径。东方财富整体算法会按分红期切换 TTM/LFY 并可含预案；特别股利及切换条件未由本字段样本充分确认。 | `verified` |
+| 东财-ulist239(np/get) | `f136` | eastmoney_ulist_f136 | 东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。 | `verified` |
 | 东财-ulist239(np/get) | `f139` | listing_board_type | 证券上市板块类型代码；本次日期合格 A 股样本中 2=主板、5=创业板、32=科创板、80=北交所。仅确认四种已观测枚举，不声称完整码表；该值不代表交易所市场号。 | `verified` |
 | 东财-ulist239(np/get) | `f140` | eastmoney_ulist_board_f140 | 东方财富 ulist.np/get 板块行情中的板块领涨股证券代码。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |
 | 东财-ulist239(np/get) | `f141` | eastmoney_ulist_board_f141 | 东方财富 ulist.np/get 板块行情中的板块领涨股市场标识。该角色仅适用于板块记录；个股记录的空值或占位符不表示股票身份。 | `verified` |

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-em-ulist-f136",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f136"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "previous_attribute_conflicts": {
+        "canonical": [
+          "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+          "f136"
+        ]
+      },
+      "canonical": "eastmoney_ulist_f136",
+      "meaning": "东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。",
+      "unit": "%",
+      "rationale": "官方行情中心 ListItemConfig 将板块领涨股涨跌幅的显示值绑定 f136，并按该 fid 请求 ulist.np/get。旧 canonical 冲突为多个 fid 合写的机械标签；保留原快照。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f136",
+        "locator": "center index ListItemConfig 板块领涨股涨跌幅；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    }
+  ]
+}

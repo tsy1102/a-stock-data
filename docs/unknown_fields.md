@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 3135；日常来源路径 2991：unverified 244、candidate 0、conflict 0、disproved 460；历史来源路径 144。
+> 注册字段路径 3135；日常来源路径 2991：unverified 243、candidate 0、conflict 0、disproved 460；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -15,7 +15,7 @@
 
 | 分类 | 数量 |
 |:--|--:|
-| 含义栏为空/占位 | 215 |
+| 含义栏为空/占位 | 214 |
 | 含义栏有文本（仍未验证） | 29 |
 
 ### 历史状态证据的解析结果
@@ -24,7 +24,7 @@
 |:--|--:|:--|
 | `aggregate_status_scope_unresolved` | 62 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `historical_meaning_withdrawn_unresolved` | 2 | 按注册表原始状态判定代码保留 |
-| `matched` | 19 | 历史逐源状态与聚合状态一致，但仍未定案 |
+| `matched` | 18 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 116 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 37 | 按注册表原始状态判定代码保留 |
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（244）
+## 三、待破解字段（243）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -106,7 +106,6 @@ _无记录。_
 | 东财-ulist239(np/get) | `f125` | f125 | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f126` | f126 | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f134` | f134 | — | — | 含义栏为空/占位 | aggregate_status_scope_unresolved | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
-| 东财-ulist239(np/get) | `f136` | — | — | — | 含义栏为空/占位 | matched | 12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）；12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f137` | f137 | — | — | 含义栏为空/占位 | source_scoped_reference_status | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f138` | — | — | — | 含义栏为空/占位 | matched | 12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）；12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |
 | 东财-ulist239(np/get) | `f145` | f145 | — | — | 含义栏为空/占位 | source_scoped_reference_status | 12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记） |

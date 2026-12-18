@@ -330,6 +330,10 @@ $decisions = 'docs\field_verification\adjudications\YYYYMMDD_review.json'
 
 `field_matrix.md` 表达当前有效的字段/来源覆盖关系，是 registry 派生视图。普通状态或释义更新不改变覆盖；若裁决新增或撤回了仅由该裁决支持的矩阵投影，则须运行 `scripts/gen_field_matrix.py` 重建视图。应用后仍应运行 `registry_parity.py`、`verify_sync_check.py` 和对应测试。
 
+### 东财行情中心历史合写标签
+
+仅对 `东财-ulist239(np/get)` 中尚未验证、元数据为空且冲突仅由同一 fid 的合写标签与单独 fid 构成的字段，允许用官方契约核验。决策须附 `previous_attribute_conflicts` 精确快照；原冲突保存在裁决记录中。其他属性冲突或含义冲突仍需单独核实。
+
 ### 同源别名导致的历史状态冲突
 
 少量历史字段可能因“本字段仍留有候选标记、同源注册表聚合已验证”而显示 `status_conflict`。只有当裁决显式提供 `same_source_alias`，并满足以下全部条件时，来源契约流程才允许收敛：别名身份与目标来源相同且路径不同；锚字段已验证、无属性冲突；裁决后的含义和单位与锚字段完全一致；证据文件位于 `docs/field_verification/` 内并存在；证据记录至少一个同日样本配对且差异数为零。决策会保存别名身份、证据路径与样本计数，不会创建跨源映射。

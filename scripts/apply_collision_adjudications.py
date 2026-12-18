@@ -940,9 +940,12 @@ def apply_source_contract_adjudications(
                         "decision.previous_attribute_conflicts must preserve at least two "
                         "distinct values per attribute"
                     )
-        if previous_attribute_conflicts is not None and action != "correct_verified_metadata":
+        if previous_attribute_conflicts is not None and action not in {
+            "correct_verified_metadata",
+            "verify_source_contract",
+        }:
             raise ValueError(
-                "previous_attribute_conflicts is only valid for correct_verified_metadata"
+                "previous_attribute_conflicts requires metadata correction or source verification"
             )
         if action == "correct_verified_metadata":
             if metadata_correction is None:
@@ -1040,6 +1043,41 @@ def apply_source_contract_adjudications(
             continue
 
         attribute_conflicts = target_record.get("attribute_conflicts", {})
+        if action == "verify_source_contract" and (
+            previous_attribute_conflicts is not None
+            or (
+                previous_status == "unverified"
+                and target[0] == "东财-ulist239(np/get)"
+                and attribute_conflicts not in (None, {}, [])
+            )
+        ):
+            if previous_attribute_conflicts != attribute_conflicts:
+                raise ValueError(
+                    "source verification requires an exact previous_attribute_conflicts snapshot"
+                )
+            # Historical imports sometimes joined several Eastmoney fid labels into one
+            # canonical value. Only resolve that mechanical shape with blank prior metadata.
+            code = target[1]
+            values = (
+                attribute_conflicts.get("canonical", [])
+                if isinstance(attribute_conflicts, dict)
+                else []
+            )
+            composite = re.compile(r"f\d+(?:/f\d+)+(?: \(\+f\d+\))?")
+            if not (
+                previous_status == "unverified"
+                and target[0] == "东财-ulist239(np/get)"
+                and re.fullmatch(r"f\d+", code)
+                and all(not value for value in previous_metadata.values())
+                and set(attribute_conflicts) == {"canonical"}
+                and code in values
+                and all(
+                    value == code
+                    or (composite.fullmatch(value) and code in re.findall(r"f\d+", value))
+                    for value in values
+                )
+            ):
+                raise ValueError("source verification cannot resolve semantic attribute conflicts")
         if action == "correct_verified_metadata":
             if attribute_conflicts not in (None, {}, []):
                 if previous_attribute_conflicts != attribute_conflicts:

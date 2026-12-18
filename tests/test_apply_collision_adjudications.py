@@ -1293,6 +1293,33 @@ def test_source_contract_metadata_correction_rejects_mismatched_conflict_snapsho
         )
 
 
+def test_source_contract_resolves_only_exact_composite_ulist_labels():
+    registry, document = _source_contract_inputs()
+    target = registry["source_fields"][0]
+    target.update(source="东财-ulist239(np/get)", code="f136", canonical="", meaning="", unit="")
+    registry["fields"][0].update(code="f136", source=target["source"], sources=[target["source"]])
+    conflicts = {"canonical": ["f135/f136/f137 (+f149)", "f136"]}
+    target["attribute_conflicts"] = conflicts
+    decision = document["decisions"][0]
+    decision["target"] = {"source": target["source"], "code": target["code"]}
+    decision["previous"] = {"canonical": "", "meaning": "", "unit": ""}
+    decision["previous_attribute_conflicts"] = copy.deepcopy(conflicts)
+    updated, _ = apply_source_contract_adjudications(registry, document, "adjudications/test.json")
+    assert updated["source_fields"][0]["attribute_conflicts"] == {}
+    assert (
+        updated["source_fields"][0]["adjudications"][0]["resolved_attribute_conflicts"] == conflicts
+    )
+    repeated, stats = apply_source_contract_adjudications(
+        updated, document, "adjudications/test.json"
+    )
+    assert repeated == updated and stats["already_applied"] == 1
+
+    target["attribute_conflicts"] = {"canonical": ["other_semantics", "f136"]}
+    decision["previous_attribute_conflicts"] = copy.deepcopy(target["attribute_conflicts"])
+    with pytest.raises(ValueError, match="semantic attribute conflicts"):
+        apply_source_contract_adjudications(registry, document, "adjudications/test.json")
+
+
 def test_source_contract_conflict_resolution_can_fill_blank_metadata():
     registry, document = _verified_metadata_correction_inputs()
     target = registry["source_fields"][0]

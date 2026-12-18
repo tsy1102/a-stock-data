@@ -16,7 +16,7 @@
       "manual_collision_adjudication": 28,
       "manual_public_data_semantic_adjudication": 114,
       "manual_semantic_retraction": 4,
-      "matched": 663,
+      "matched": 662,
       "mixed_source_capture_passthrough": 19,
       "not_field_schema_token": 117,
       "official_contract": 31,
@@ -30,12 +30,12 @@
       "source_scoped_reference_status": 2,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 355,
-      "verified": 2311,
+      "unverified": 354,
+      "verified": 2312,
       "verified_by_empirical_addendum": 513,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 920
+      "verified_by_source_contract": 921
     },
     "updated_at": "2026-12-10"
   },
@@ -16397,18 +16397,14 @@
       "source_statuses": {
         "东财-clist": "verified",
         "东财-push2(stock/get)": "verified",
-        "东财-ulist239(np/get)": "unverified",
+        "东财-ulist239(np/get)": "verified",
         "东财-资金流(em_fund_flow)": "verified"
       },
       "aggregation_status": "ambiguous",
       "aggregation_issues": [
         "canonical_differs",
-        "canonical_incomplete",
         "meaning_differs",
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_differs",
-        "unit_incomplete"
+        "unit_differs"
       ]
     },
     {
@@ -49411,6 +49407,9 @@
       "东财-event_dc(IPO发行记录)"
     ],
     "eastmoney_ulist_f28": [
+      "东财-ulist239(np/get)"
+    ],
+    "eastmoney_ulist_f136": [
       "东财-ulist239(np/get)"
     ]
   },
@@ -237388,16 +237387,17 @@
       "code": "f136",
       "identity": "东财-ulist239(np/get)::f136",
       "path": "f136",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
+      "canonical": "eastmoney_ulist_f136",
+      "meaning": "东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。",
+      "unit": "%",
+      "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f136#center index ListItemConfig 板块领涨股涨跌幅；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
       "sections": [
         "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）",
-        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）"
+        "12.3.2.3 ulist239 全字段清单（np/get 真实返回 239 字段，V17.1.1 全量登记）",
+        "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f136#center index ListItemConfig 板块领涨股涨跌幅；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b"
       ],
-      "status": "unverified",
-      "status_resolution": "matched",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [
           "unverified"
@@ -237414,6 +237414,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-ulist-f136"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-ulist-f136"
         ]
       },
       "reference_evidence": [
@@ -237432,14 +237438,38 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富行情中心官方前端脚本 · /api/qt/ulist.np/get response field f136#center index ListItemConfig 板块领涨股涨跌幅；getListQuoteNPList 请求映射 @ retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+          "canonical": "eastmoney_ulist_f136",
+          "meaning": "东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-ulist-f136",
+          "status": "verified",
+          "adjudication_id": "20261218-em-ulist-f136",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f136",
+            "locator": "center index ListItemConfig 板块领涨股涨跌幅；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f136",
+              "meaning": "东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。",
+              "unit": "%"
+            }
+          }
         }
       ],
-      "attribute_conflicts": {
-        "canonical": [
-          "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
-          "f136"
-        ]
-      },
+      "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f136",
         "sources": [
@@ -237454,7 +237484,49 @@
         "meaning": "领涨股名称 / 领涨涨跌幅",
         "unit": "元",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-ulist-f136",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_ulist_leader_change.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "matched",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_ulist_f136",
+              "meaning": "东方财富 ulist.np/get 行情中心板块领涨股涨跌幅。仅适用于板块展示记录，普通个股为空时不解释为个股涨跌幅。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方行情中心 ListItemConfig 将板块领涨股涨跌幅的显示值绑定 f136，并按该 fid 请求 ulist.np/get。旧 canonical 冲突为多个 fid 合写的机械标签；保留原快照。",
+          "source_contract": {
+            "authority": "东方财富行情中心官方前端脚本",
+            "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+            "path": "/api/qt/ulist.np/get response field f136",
+            "locator": "center index ListItemConfig 板块领涨股涨跌幅；getListQuoteNPList 请求映射",
+            "url": "https://quote.eastmoney.com/center/list.html"
+          },
+          "resolved_attribute_conflicts": {
+            "canonical": [
+              "f135/f136/f137/f138/f139/f140/f141/f142/f143/f144/f145/f146 (+f149)",
+              "f136"
+            ]
+          }
+        }
+      ]
     },
     {
       "source": "东财-ulist239(np/get)",

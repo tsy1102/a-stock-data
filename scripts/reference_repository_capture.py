@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import threading
@@ -88,6 +89,20 @@ def _limit_up_project_coverage(
             or evidence.get("missing_route_fields") != []
         ):
             return None
+        # A metadata key can exist with a null or malformed value in old archives.
+        # Such rows cannot cover an additional route that needs those fields.
+        for key in ("limit_price_raw", "market_code_raw", "zt_days_raw", "zt_count_raw"):
+            value = evidence[key]
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError):
+                return None
+            if isinstance(value, bool) or not math.isfinite(number) or number < 0:
+                return None
+            if key == "limit_price_raw" and number <= 0:
+                return None
+            if key != "limit_price_raw" and not number.is_integer():
+                return None
         code = row.get("code")
         if not isinstance(code, str) or not re.fullmatch(r"\d{6}", code) or code in codes:
             return None

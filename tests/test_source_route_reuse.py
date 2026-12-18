@@ -38,11 +38,11 @@ def test_limit_up_reuse_requires_complete_same_date_and_phase():
     row = {key: 0 for key in LIMIT_UP_PROJECT_FIELDS.values()}
     row["code"] = "000001"
     row["__source_meta__"] = {
-        "limit_price_raw": None,
+        "limit_price_raw": 12340,
         "limit_price_scale": 1000,
         "market_code_raw": 0,
-        "zt_days_raw": None,
-        "zt_count_raw": None,
+        "zt_days_raw": 3,
+        "zt_count_raw": 2,
         "missing_route_fields": [],
     }
     unit = {
@@ -66,6 +66,12 @@ def test_limit_up_reuse_requires_complete_same_date_and_phase():
     assert result["requests_added"] == 0
     assert _limit_up_project_coverage("2026-12-11", "closed", project) is None
     assert _limit_up_project_coverage("2026-12-14", "intraday", project) is None
+    for key in ("limit_price_raw", "market_code_raw", "zt_days_raw", "zt_count_raw"):
+        original = row["__source_meta__"][key]
+        for invalid in (None, "", "nan", True, -1):
+            row["__source_meta__"][key] = invalid
+            assert _limit_up_project_coverage("2026-12-14", "closed", project) is None
+        row["__source_meta__"][key] = original
     row["__source_meta__"]["missing_route_fields"] = ["fund"]
     assert _limit_up_project_coverage("2026-12-14", "closed", project) is None
     row["__source_meta__"]["missing_route_fields"] = []

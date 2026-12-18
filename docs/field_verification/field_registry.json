@@ -9,7 +9,7 @@
     "source_field_stats": {
       "aggregate_status_scope_unresolved": 102,
       "collector_output_container": 23,
-      "disproved": 441,
+      "disproved": 445,
       "empirical_duplicate_alias": 3,
       "historical_meaning_withdrawn_unresolved": 2,
       "identity_reclassified_pending": 9,
@@ -18,19 +18,19 @@
       "manual_semantic_retraction": 4,
       "matched": 663,
       "mixed_source_capture_passthrough": 19,
-      "not_field_schema_token": 113,
+      "not_field_schema_token": 117,
       "official_contract": 31,
       "project_derived_capture_output": 38,
       "reference_scope_reconciled": 3,
       "reference_status_missing": 4,
-      "registry_status_only_single_source": 216,
+      "registry_status_only_single_source": 212,
       "resolved_by_multiday_independent_cross_source_l1": 8,
       "retired_legacy_path": 241,
       "runtime_path_unregistered": 39,
       "source_scoped_reference_status": 2,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 386,
+      "unverified": 382,
       "verified": 2308,
       "verified_by_empirical_addendum": 511,
       "verified_by_manual_public_data_semantic_adjudication": 6,
@@ -21470,27 +21470,6 @@
       ]
     },
     {
-      "code": "filter_st",
-      "source": "Levistock历史未归属",
-      "sources": [
-        "Levistock历史未归属"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "finance_batch[].fa_qi_ren_fa_ren_gu_raw_float",
       "source": "TDX-eltdx(适配层)",
       "sources": [
@@ -30072,27 +30051,6 @@
       ]
     },
     {
-      "code": "market_index_all_em",
-      "source": "Levistock历史未归属",
-      "sources": [
-        "Levistock历史未归属"
-      ],
-      "section": "",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "market_index_em",
       "source": "Levistock历史未归属",
       "sources": [
@@ -35463,26 +35421,6 @@
       ]
     },
     {
-      "code": "sector_ranking_kph",
-      "source": "Levistock历史未归属",
-      "sources": [
-        "Levistock历史未归属"
-      ],
-      "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
-      "canonical": "sector_ranking_kph",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "Levistock历史未归属": "unverified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
-    },
-    {
       "code": "sector_stocks_em",
       "source": "Levistock历史未归属",
       "sources": [
@@ -35496,26 +35434,6 @@
       "status": "unverified",
       "source_statuses": {
         "Levistock历史未归属": "verified"
-      },
-      "aggregation_status": "incomplete",
-      "aggregation_issues": [
-        "meaning_incomplete"
-      ]
-    },
-    {
-      "code": "sector_stocks_his_kph",
-      "source": "Levistock历史未归属",
-      "sources": [
-        "Levistock历史未归属"
-      ],
-      "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
-      "canonical": "sector_stocks_his_kph",
-      "meaning": "",
-      "unit": "",
-      "status_raw": "",
-      "status": "unverified",
-      "source_statuses": {
-        "Levistock历史未归属": "unverified"
       },
       "aggregation_status": "incomplete",
       "aggregation_issues": [
@@ -64680,21 +64598,25 @@
       "identity": "Levistock历史未归属::filter_st",
       "path": "filter_st",
       "canonical": "",
-      "meaning": "",
+      "meaning": "历史名是东财列表方法的输入过滤参数，控制 ST 筛选，不是响应字段。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-18 Levistock 历史方法与参数身份核查",
+      "sections": [
+        "2026-12-18 Levistock 历史方法与参数身份核查"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
+        "evidence_basis": "historical_method_signature_review",
+        "evidence_file": "docs/field_verification/research/20261218_source_provenance/README.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "Levistock历史未归属"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -64710,7 +64632,72 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+        "reason": "历史名是东财列表方法的输入过滤参数，控制 ST 筛选，不是响应字段。仅排除旧字段身份，不否定方法返回的实际字段。",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_source_provenance/README.md",
+          "docs/field_source_reference.md",
+          "docs/verify/levistock_field_verify.md",
+          "docs/field_verification/source_identity_reclassifications.json",
+          "scripts/levistock_daily_probe.py"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-levistock-nonfield-filter_st",
+          "action": "exclude_non_field_schema_token",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "Levistock历史未归属"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "reference_evidence": [],
+            "attribute_conflicts": {}
+          }
+        }
+      ]
     },
     {
       "source": "Levistock历史未归属",
@@ -65598,21 +65585,25 @@
       "identity": "Levistock历史未归属::market_index_all_em",
       "path": "market_index_all_em",
       "canonical": "",
-      "meaning": "",
+      "meaning": "历史名是 Levistock 东财指数列表方法，请求 push2delay.eastmoney.com 的 clist/get。",
       "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "section": "2026-12-18 Levistock 历史方法与参数身份核查",
+      "sections": [
+        "2026-12-18 Levistock 历史方法与参数身份核查"
+      ],
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
+        "evidence_basis": "historical_method_signature_review",
+        "evidence_file": "docs/field_verification/research/20261218_source_provenance/README.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "Levistock历史未归属"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [],
@@ -65628,7 +65619,72 @@
         "meaning": "",
         "unit": "",
         "section": ""
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "",
+        "meaning": "",
+        "unit": "",
+        "section": "",
+        "sections": [],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+        "reason": "历史名是 Levistock 东财指数列表方法，请求 push2delay.eastmoney.com 的 clist/get。仅排除旧字段身份，不否定方法返回的实际字段。",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_source_provenance/README.md",
+          "docs/field_source_reference.md",
+          "docs/verify/levistock_field_verify.md",
+          "docs/field_verification/source_identity_reclassifications.json",
+          "scripts/levistock_daily_probe.py"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-levistock-nonfield-market_index_all_em",
+          "action": "exclude_non_field_schema_token",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "",
+            "meaning": "",
+            "unit": "",
+            "section": "",
+            "sections": [],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "Levistock历史未归属"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "reference_evidence": [],
+            "attribute_conflicts": {}
+          }
+        }
+      ]
     },
     {
       "source": "Levistock历史未归属",
@@ -66964,24 +67020,26 @@
       "code": "sector_ranking_kph",
       "identity": "Levistock历史未归属::sector_ranking_kph",
       "path": "sector_ranking_kph",
-      "canonical": "sector_ranking_kph",
-      "meaning": "",
+      "canonical": "",
+      "meaning": "历史名是 Levistock 开盘红板块排行方法，请求 RealRankingInfo / ZhiShuRanking。",
       "unit": "",
-      "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+      "section": "2026-12-18 Levistock 历史方法与参数身份核查",
       "sections": [
-        "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
+        "2026-12-18 Levistock 历史方法与参数身份核查"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
+        "evidence_basis": "historical_method_signature_review",
+        "evidence_file": "docs/field_verification/research/20261218_source_provenance/README.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "Levistock历史未归属"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -67006,7 +67064,94 @@
         "meaning": "",
         "unit": "",
         "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "sector_ranking_kph",
+        "meaning": "",
+        "unit": "",
+        "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+        "sections": [
+          "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+            "canonical": "sector_ranking_kph",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+        "reason": "历史名是 Levistock 开盘红板块排行方法，请求 RealRankingInfo / ZhiShuRanking。仅排除旧字段身份，不否定方法返回的实际字段。",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_source_provenance/README.md",
+          "docs/field_source_reference.md",
+          "docs/verify/levistock_field_verify.md",
+          "docs/field_verification/source_identity_reclassifications.json",
+          "scripts/levistock_daily_probe.py"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-levistock-nonfield-sector_ranking_kph",
+          "action": "exclude_non_field_schema_token",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "sector_ranking_kph",
+            "meaning": "",
+            "unit": "",
+            "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+            "sections": [
+              "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
+            ],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "Levistock历史未归属"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "reference_evidence": [
+              {
+                "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+                "canonical": "sector_ranking_kph",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {}
+          }
+        }
+      ]
     },
     {
       "source": "Levistock历史未归属",
@@ -67066,24 +67211,26 @@
       "code": "sector_stocks_his_kph",
       "identity": "Levistock历史未归属::sector_stocks_his_kph",
       "path": "sector_stocks_his_kph",
-      "canonical": "sector_stocks_his_kph",
-      "meaning": "",
+      "canonical": "",
+      "meaning": "历史名是 Levistock 开盘红历史成分方法，请求 ZhiShuStockList_W8 / ZhiShuRanking。",
       "unit": "",
-      "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+      "section": "2026-12-18 Levistock 历史方法与参数身份核查",
       "sections": [
-        "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
+        "2026-12-18 Levistock 历史方法与参数身份核查"
       ],
-      "status": "unverified",
-      "status_resolution": "registry_status_only_single_source",
+      "status": "disproved",
+      "status_resolution": "not_field_schema_token",
       "status_evidence": {
+        "evidence_basis": "historical_method_signature_review",
+        "evidence_file": "docs/field_verification/research/20261218_source_provenance/README.md",
         "reference_statuses": [],
         "reference_status_raw": [],
-        "registry_aggregate_status": "unverified",
+        "registry_aggregate_status": "disproved",
         "registry_aggregate_sources": [
           "Levistock历史未归属"
         ],
         "values": [
-          "unverified"
+          "disproved"
         ]
       },
       "reference_evidence": [
@@ -67108,7 +67255,94 @@
         "meaning": "",
         "unit": "",
         "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
-      }
+      },
+      "superseded_status_evidence": {
+        "status": "unverified",
+        "status_resolution": "registry_status_only_single_source",
+        "canonical": "sector_stocks_his_kph",
+        "meaning": "",
+        "unit": "",
+        "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+        "sections": [
+          "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
+        ],
+        "status_evidence": {
+          "reference_statuses": [],
+          "reference_status_raw": [],
+          "registry_aggregate_status": "unverified",
+          "registry_aggregate_sources": [
+            "Levistock历史未归属"
+          ],
+          "values": [
+            "unverified"
+          ]
+        },
+        "reference_evidence": [
+          {
+            "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+            "canonical": "sector_stocks_his_kph",
+            "meaning": "",
+            "unit": "",
+            "status_raw": "",
+            "status": ""
+          }
+        ],
+        "attribute_conflicts": {}
+      },
+      "adjudication_evidence": {
+        "decision": "disproved",
+        "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+        "reason": "历史名是 Levistock 开盘红历史成分方法，请求 ZhiShuStockList_W8 / ZhiShuRanking。仅排除旧字段身份，不否定方法返回的实际字段。",
+        "evidence_files": [
+          "docs/field_verification/research/20261218_source_provenance/README.md",
+          "docs/field_source_reference.md",
+          "docs/verify/levistock_field_verify.md",
+          "docs/field_verification/source_identity_reclassifications.json",
+          "scripts/levistock_daily_probe.py"
+        ]
+      },
+      "adjudications": [
+        {
+          "id": "20261218-levistock-nonfield-sector_stocks_his_kph",
+          "action": "exclude_non_field_schema_token",
+          "status": "disproved",
+          "reviewed_on": "2026-12-18",
+          "decision_note": "docs/field_verification/research/20261218_source_provenance/README.md",
+          "previous_status_snapshot": {
+            "status": "unverified",
+            "status_resolution": "registry_status_only_single_source",
+            "canonical": "sector_stocks_his_kph",
+            "meaning": "",
+            "unit": "",
+            "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+            "sections": [
+              "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕"
+            ],
+            "status_evidence": {
+              "reference_statuses": [],
+              "reference_status_raw": [],
+              "registry_aggregate_status": "unverified",
+              "registry_aggregate_sources": [
+                "Levistock历史未归属"
+              ],
+              "values": [
+                "unverified"
+              ]
+            },
+            "reference_evidence": [
+              {
+                "section": "12.10.9 levistock 全接口字段核实（2026-08-09 复测，**38/38 全部实测**）🆕",
+                "canonical": "sector_stocks_his_kph",
+                "meaning": "",
+                "unit": "",
+                "status_raw": "",
+                "status": ""
+              }
+            ],
+            "attribute_conflicts": {}
+          }
+        }
+      ]
     },
     {
       "source": "Levistock历史未归属",

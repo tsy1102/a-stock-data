@@ -1,0 +1,472 @@
+historical_source,code,document_section,candidate_method,line
+Levistock历史未归属,amount,12.21.1,ZhiShuStockList_W8[7],5182
+Levistock历史未归属,amount,Levistock method table,market_index_em,16
+Levistock历史未归属,amount,Levistock method table,sector_em,21
+Levistock历史未归属,amount,Levistock method table,sector_ranking_kph,23
+Levistock历史未归属,amount,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,amount,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,amount,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,amount,Levistock method table,stocks_em,36
+Levistock历史未归属,amount,FTShare mirror,ft_auction_results,32
+Levistock历史未归属,amount,FTShare mirror,ft_eastmoney_us_stock_list,156
+Levistock历史未归属,amount,FTShare mirror,ft_get_hk_valuatnanalyd,304
+Levistock历史未归属,amplitude,12.21.1,ZhiShuStockList_W8[33],5197
+Levistock历史未归属,amplitude,12.17,GetStockPanKou,6083
+Levistock历史未归属,amplitude,Levistock method table,sector_em,21
+Levistock历史未归属,amplitude,Levistock method table,sector_ranking_kph,23
+Levistock历史未归属,amplitude,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,amplitude,Levistock method table,stocks_em,36
+Levistock历史未归属,amplitude,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,amplitude,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,amplitude,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,amplitude,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,amplitude,FTShare mirror,ft_eastmoney_board_latest_kline,126
+Levistock历史未归属,amplitude,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,amplitude,FTShare mirror,ft_stock_filter,624
+Levistock历史未归属,change,Levistock method table,market_wind_stocks_cls,19
+Levistock历史未归属,change,Levistock method table,sector_industry_cls,22
+Levistock历史未归属,change,Levistock method table,stock_kline_cls,30
+Levistock历史未归属,change,Levistock method table,stock_zt_pool_cls,34
+Levistock历史未归属,change,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,change,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,change,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,change,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,change,FTShare mirror,ft_eastmoney_board_latest_kline,126
+Levistock历史未归属,change,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,change,FTShare mirror,ft_stock_filter,624
+Levistock历史未归属,change_pct,12.21.1,ZhiShuStockList_W8[6],5181
+Levistock历史未归属,change_pct,Levistock method table,market_index_em,16
+Levistock历史未归属,change_pct,Levistock method table,sector_em,21
+Levistock历史未归属,change_pct,Levistock method table,sector_ranking_kph,23
+Levistock历史未归属,change_pct,Levistock method table,stock_changes_em,27
+Levistock历史未归属,change_pct,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,change_pct,Levistock method table,stock_hot_rank_ths,29
+Levistock历史未归属,change_pct,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,change_pct,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,change_pct,Levistock method table,stocks_em,36
+Levistock历史未归属,change_pct,FTShare mirror,ft_eastmoney_rank,142
+Levistock历史未归属,change_pct,FTShare mirror,ft_eastmoney_us_stock_list,156
+Levistock历史未归属,change_pct,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,change_rate,FTShare mirror,ft_abnormal_trading_details,20
+Levistock历史未归属,change_rate,FTShare mirror,ft_daec_market_snapshot,70
+Levistock历史未归属,change_rate,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,change_rate,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,change_rate,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,change_rate,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,change_rate,FTShare mirror,ft_eastmoney_board_latest_kline,126
+Levistock历史未归属,change_rate,FTShare mirror,ft_get_eastmoney_market_valuation,260
+Levistock历史未归属,change_rate,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,change_rate,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,change_rate,FTShare mirror,ft_stock_filter,624
+Levistock历史未归属,change_type,Levistock method table,stock_changes_em,27
+Levistock历史未归属,change_type,FTShare mirror,ft_get_stk_status_change,346
+Levistock历史未归属,circ_market,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,circ_market,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,circ_market,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,circ_market,Levistock method table,stocks_em,36
+Levistock历史未归属,circ_mv,12.21.1,ZhiShuStockList_W8[38],5199
+Levistock历史未归属,circ_share,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,circ_share,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,close_price,FTShare mirror,ft_get_eastmoney_market_valuation,260
+Levistock历史未归属,close_price,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,close_price,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,close_price,FTShare mirror,ft_stock_comment_focus_em,606
+Levistock历史未归属,close_price,FTShare mirror,ft_stock_ggmx_handler,646
+Levistock历史未归属,close_price,FTShare mirror,ft_stock_signal_latest_snapshot,706
+Levistock历史未归属,close_seal_amount,12.21.1,ZhiShuStockList_W8[28],5195
+Levistock历史未归属,content,12.17,Radar,6090
+Levistock历史未归属,content,Levistock method table,news_telegraph_cls,20
+Levistock历史未归属,continuous,Levistock method table,market_wind_stocks_cls,19
+Levistock历史未归属,continuous,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,date,12.17.1,BKFenShiZhiBo,6123
+Levistock历史未归属,date,Levistock method table,get_pmsl,10
+Levistock历史未归属,date,Levistock method table,get_zttt,13
+Levistock历史未归属,date,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,date,Levistock method table,stock_kline_cls,30
+Levistock历史未归属,date,Levistock method table,stock_timeline_cls,32
+Levistock历史未归属,date,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,date,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,date,FTShare mirror,ft_block_trades,46
+Levistock历史未归属,date,FTShare mirror,ft_eastmoney_board_latest_kline,126
+Levistock历史未归属,date,FTShare mirror,ft_lpr_monthly,474
+Levistock历史未归属,date,FTShare mirror,ft_margin_trading_details,494
+Levistock历史未归属,date,FTShare mirror,ft_northbound,508
+Levistock历史未归属,date,FTShare mirror,ft_reserve_ratio_monthly,518
+Levistock历史未归属,date,FTShare mirror,ft_southbound,552
+Levistock历史未归属,date,FTShare mirror,ft_ths_all_board_kline,752
+Levistock历史未归属,diagnose_date,FTShare mirror,ft_stock_comment_score_em,618
+Levistock历史未归属,down_limit,FTShare mirror,ft_stk_limit,558
+Levistock历史未归属,down_limit,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,down_limited,FTShare mirror,ft_daec_distribution_history,64
+Levistock历史未归属,down_limited,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,first_zt_time,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,float_mv,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,goodwill_scale,FTShare mirror,ft_goodwill_industry,384
+Levistock历史未归属,goodwill_scale,FTShare mirror,ft_goodwill_market_overview,390
+Levistock历史未归属,goodwill_scale,FTShare mirror,ft_goodwill_stock_detail,400
+Levistock历史未归属,goodwill_scale,FTShare mirror,ft_goodwill_stock_impairment,406
+Levistock历史未归属,goodwill_to_net_assets_ratio,FTShare mirror,ft_goodwill_industry,384
+Levistock历史未归属,goodwill_to_net_assets_ratio,FTShare mirror,ft_goodwill_market_overview,390
+Levistock历史未归属,goodwill_to_net_assets_ratio,FTShare mirror,ft_goodwill_stock_detail,400
+Levistock历史未归属,goodwill_to_net_assets_ratio,FTShare mirror,ft_goodwill_stock_impairment,406
+Levistock历史未归属,hs300_index,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,hs300_week_change_ratio,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,large_net,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,large_net,FTShare mirror,ft_get_eastmoney_sector_flow,266
+Levistock历史未归属,large_net,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,large_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,large_pct,FTShare mirror,ft_get_eastmoney_sector_flow,266
+Levistock历史未归属,large_pct,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,last_px,12.17,GetStockPanKou,6083
+Levistock历史未归属,last_px,Levistock method table,market_wind_stocks_cls,19
+Levistock历史未归属,last_px,Levistock method table,stock_timeline_cls,32
+Levistock历史未归属,last_px,Levistock method table,stock_zt_pool_cls,34
+Levistock历史未归属,last_zt_time,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,main_inflow,Levistock method table,sector_em,21
+Levistock历史未归属,main_inflow,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,main_inflow,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,main_net,12.21.1,ZhiShuStockList_W8[13],5188
+Levistock历史未归属,main_net,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,main_net,FTShare mirror,ft_get_eastmoney_sector_flow,266
+Levistock历史未归属,main_net,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,main_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,main_pct,FTShare mirror,ft_get_eastmoney_sector_flow,266
+Levistock历史未归属,main_pct,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,market_cap,Levistock method table,sector_ranking_kph,23
+Levistock历史未归属,market_cap,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,market_cap,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,market_cap,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,market_cap,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,market_cap,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,market_focus,FTShare mirror,ft_stock_comment_focus_em,606
+Levistock历史未归属,market_focus_change,FTShare mirror,ft_stock_comment_focus_em,606
+Levistock历史未归属,market_focus_rank,FTShare mirror,ft_stock_comment_focus_em,606
+Levistock历史未归属,mid_net,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,mid_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,name,12.21.1,ZhiShuStockList_W8[1],5178
+Levistock历史未归属,name,Levistock method table,market_index_em,16
+Levistock历史未归属,name,Levistock method table,stock_hot_rank_ths,29
+Levistock历史未归属,name,FTShare mirror,ft_block_trades,46
+Levistock历史未归属,name,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,name,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,name,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,name,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,name,FTShare mirror,ft_eastmoney_concept_boards,132
+Levistock历史未归属,name,FTShare mirror,ft_eastmoney_us_stock_list,156
+Levistock历史未归属,name,FTShare mirror,ft_etf_description_all,182
+Levistock历史未归属,name,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,name,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,name,FTShare mirror,ft_get_stk_status_change,346
+Levistock历史未归属,name,FTShare mirror,ft_index_description_all,424
+Levistock历史未归属,name,FTShare mirror,ft_ths_board_list,762
+Levistock历史未归属,net_profit_scale,FTShare mirror,ft_goodwill_industry,384
+Levistock历史未归属,net_profit_scale,FTShare mirror,ft_goodwill_market_overview,390
+Levistock历史未归属,net_profit_scale,FTShare mirror,ft_goodwill_stock_detail,400
+Levistock历史未归属,net_profit_scale,FTShare mirror,ft_goodwill_stock_impairment,406
+Levistock历史未归属,net_profit_yoy_ratio,FTShare mirror,ft_goodwill_stock_detail,400
+Levistock历史未归属,open_times,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,org_participate,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,org_participate,FTShare mirror,ft_stock_comment_org_participate_em,612
+Levistock历史未归属,participation_wish,FTShare mirror,ft_stock_comment_desire_em,594
+Levistock历史未归属,participation_wish_5days,FTShare mirror,ft_stock_comment_desire_em,594
+Levistock历史未归属,participation_wish_5days_change,FTShare mirror,ft_stock_comment_desire_em,594
+Levistock历史未归属,participation_wish_change,FTShare mirror,ft_stock_comment_desire_em,594
+Levistock历史未归属,pb,12.21.1,ZhiShuStockList_W8[53],5203
+Levistock历史未归属,pb,Levistock method table,stocks_em,36
+Levistock历史未归属,pb,FTShare mirror,ft_get_company_list,242
+Levistock历史未归属,pb,FTShare mirror,ft_get_hk_valuatnanalyd,304
+Levistock历史未归属,pb,FTShare mirror,ft_index_description_all,424
+Levistock历史未归属,pe_dynamic,12.21.1,ZhiShuStockList_W8[60],5206
+Levistock历史未归属,pe_dynamic,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,pe_static,12.21.1,ZhiShuStockList_W8[62],5208
+Levistock历史未归属,pe_ttm,12.21.1,ZhiShuStockList_W8[61],5207
+Levistock历史未归属,pe_ttm,Levistock method table,stocks_em,36
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_eastmoney_us_stock_list,156
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_get_eastmoney_market_valuation,260
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_get_hk_valuatnanalyd,304
+Levistock历史未归属,pe_ttm,FTShare mirror,ft_index_description_all,424
+Levistock历史未归属,plate_code,Levistock method table,get_sector_heat,11
+Levistock历史未归属,plate_code,Levistock method table,market_wind_cls,18
+Levistock历史未归属,pledge_company_count,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,pledge_deal_count,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,pledge_total_market_value,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,pledge_total_ratio,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,pledge_total_shares,FTShare mirror,ft_stock_pledge_summary,688
+Levistock历史未归属,pre_close,Levistock method table,market_index_em,16
+Levistock历史未归属,pre_close,Levistock method table,stocks_em,36
+Levistock历史未归属,pre_close,FTShare mirror,ft_stk_limit,558
+Levistock历史未归属,pre_close,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,prev_turnover,FTShare mirror,ft_daec_market_snapshot,70
+Levistock历史未归属,price,12.21.1,ZhiShuStockList_W8[5],5180
+Levistock历史未归属,price,Levistock method table,market_index_em,16
+Levistock历史未归属,price,Levistock method table,sector_em,21
+Levistock历史未归属,price,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,price,Levistock method table,stock_hot_rank_ths,29
+Levistock历史未归属,price,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,price,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,price,Levistock method table,stocks_em,36
+Levistock历史未归属,price,FTShare mirror,ft_block_trades,46
+Levistock历史未归属,price,FTShare mirror,ft_daec_prices,84
+Levistock历史未归属,price,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,price,FTShare mirror,ft_stock_ipos,678
+Levistock历史未归属,resume_time,FTShare mirror,ft_suspension_list,722
+Levistock历史未归属,sector,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,sector,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,sector,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,secu_code,Levistock method table,market_wind_stocks_cls,19
+Levistock历史未归属,secu_code,Levistock method table,sector_industry_cls,22
+Levistock历史未归属,secu_code,Levistock method table,stock_kline_cls,30
+Levistock历史未归属,secu_code,Levistock method table,stock_zt_pool_cls,34
+Levistock历史未归属,secu_name,Levistock method table,market_wind_stocks_cls,19
+Levistock历史未归属,secu_name,Levistock method table,sector_industry_cls,22
+Levistock历史未归属,secu_name,Levistock method table,stock_zt_pool_cls,34
+Levistock历史未归属,security_code,FTShare mirror,ft_etf_fund_export,188
+Levistock历史未归属,security_code,FTShare mirror,ft_goodwill_stock_detail,400
+Levistock历史未归属,security_code,FTShare mirror,ft_goodwill_stock_impairment,406
+Levistock历史未归属,security_code,FTShare mirror,ft_major_contract_summary,488
+Levistock历史未归属,security_code,FTShare mirror,ft_shareholders_meeting,546
+Levistock历史未归属,security_code,FTShare mirror,ft_stock_comment_desire_em,594
+Levistock历史未归属,security_code,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,sh_change_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,sh_close,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,shares,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,shares,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,shares,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,shares,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,shares,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,shares,FTShare mirror,ft_stock_ipos,678
+Levistock历史未归属,small_net,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,small_net,FTShare mirror,ft_get_eastmoney_sector_flow,266
+Levistock历史未归属,small_net,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,small_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,small_pct,FTShare mirror,ft_get_eastmoney_sector_flow,266
+Levistock历史未归属,small_pct,FTShare mirror,ft_get_eastmoney_stock_flow,272
+Levistock历史未归属,speed,12.21.1,ZhiShuStockList_W8[9],5184
+Levistock历史未归属,stock_code,Levistock method table,sector_stock_belong_em,24
+Levistock历史未归属,stock_code,Levistock method table,sector_stocks_em,25
+Levistock历史未归属,stock_code,Levistock method table,stock_changes_em,27
+Levistock历史未归属,stock_code,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,stock_code,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,stock_code,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,stock_code,Levistock method table,stocks_em,36
+Levistock历史未归属,stock_code,FTShare mirror,ft_get_cashflow_stock_code,214
+Levistock历史未归属,stock_code,FTShare mirror,ft_get_company_list,242
+Levistock历史未归属,stock_code,FTShare mirror,ft_get_stock_list,364
+Levistock历史未归属,stock_code,FTShare mirror,ft_get_stock_share_handler,370
+Levistock历史未归属,stock_code,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,stock_code,FTShare mirror,ft_risk_warning_stocks,530
+Levistock历史未归属,stock_code,FTShare mirror,ft_stock_ggcg_em_handler,634
+Levistock历史未归属,stock_code,FTShare mirror,ft_stock_ggmx_handler,646
+Levistock历史未归属,stock_name,12.17,Radar,6090
+Levistock历史未归属,stock_name,Levistock method table,sector_stock_belong_em,24
+Levistock历史未归属,stock_name,Levistock method table,sector_stocks_em,25
+Levistock历史未归属,stock_name,Levistock method table,stock_changes_em,27
+Levistock历史未归属,stock_name,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,stock_name,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,stock_name,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,stock_name,Levistock method table,stocks_em,36
+Levistock历史未归属,stock_name,FTShare mirror,ft_eastmoney_rank,142
+Levistock历史未归属,stock_name,FTShare mirror,ft_get_bse_mapping,198
+Levistock历史未归属,stock_name,FTShare mirror,ft_get_cashflow_stock_code,214
+Levistock历史未归属,stock_name,FTShare mirror,ft_get_company_list,242
+Levistock历史未归属,stock_name,FTShare mirror,ft_get_stock_list,364
+Levistock历史未归属,stock_name,FTShare mirror,ft_get_stock_share_handler,370
+Levistock历史未归属,stock_name,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,stock_name,FTShare mirror,ft_risk_warning_stocks,530
+Levistock历史未归属,stock_name,FTShare mirror,ft_stock_ggcg_em_handler,634
+Levistock历史未归属,stock_name,FTShare mirror,ft_stock_ggmx_handler,646
+Levistock历史未归属,stock_name,FTShare mirror,ft_xueqiu_rank,776
+Levistock历史未归属,suspend_time,FTShare mirror,ft_suspension_list,722
+Levistock历史未归属,suspension_type,FTShare mirror,ft_suspension_list,722
+Levistock历史未归属,sz_change_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,sz_close,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,time,12.17,Radar,6090
+Levistock历史未归属,time,Levistock method table,news_telegraph_cls,20
+Levistock历史未归属,time,Levistock method table,stock_changes_em,27
+Levistock历史未归属,title,Levistock method table,news_telegraph_cls,20
+Levistock历史未归属,title,Levistock method table,stock_strategy_wencai,31
+Levistock历史未归属,total_market,Levistock method table,sector_em,21
+Levistock历史未归属,total_market,Levistock method table,stocks_em,36
+Levistock历史未归属,total_market,FTShare mirror,ft_stock_comment_focus_em,606
+Levistock历史未归属,total_mv,12.21.1,ZhiShuStockList_W8[37],5198
+Levistock历史未归属,total_mv,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,total_score,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,total_score,FTShare mirror,ft_stock_comment_score_em,618
+Levistock历史未归属,ts_code,FTShare mirror,ft_stk_limit,558
+Levistock历史未归属,ts_code,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,turnover_pct,12.21.1,ZhiShuStockList_W8[25],5194
+Levistock历史未归属,turnover_rate,Levistock method table,sector_em,21
+Levistock历史未归属,turnover_rate,Levistock method table,sector_ranking_kph,23
+Levistock历史未归属,turnover_rate,Levistock method table,stock_dt_pool_em,28
+Levistock历史未归属,turnover_rate,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,turnover_rate,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,turnover_rate,Levistock method table,stocks_em,36
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_eastmoney_board_latest_kline,126
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,turnover_rate,FTShare mirror,ft_stock_comment_em,600
+Levistock历史未归属,up_limit,FTShare mirror,ft_stk_limit,558
+Levistock历史未归属,up_limit,FTShare mirror,ft_stk_premarket,564
+Levistock历史未归属,up_limited,FTShare mirror,ft_daec_distribution_history,64
+Levistock历史未归属,up_limited,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,vol_ratio,12.21.1,ZhiShuStockList_W8[21],5192
+Levistock历史未归属,vol_ratio,12.17,GetStockPanKou,6083
+Levistock历史未归属,volume,Levistock method table,market_index_em,16
+Levistock历史未归属,volume,Levistock method table,sector_em,21
+Levistock历史未归属,volume,Levistock method table,stocks_em,36
+Levistock历史未归属,volume,FTShare mirror,ft_auction_results,32
+Levistock历史未归属,volume,FTShare mirror,ft_block_trades,46
+Levistock历史未归属,volume,FTShare mirror,ft_daec_market_snapshot,70
+Levistock历史未归属,volume,FTShare mirror,ft_daec_prices,84
+Levistock历史未归属,volume,FTShare mirror,ft_daec_stocks_all,90
+Levistock历史未归属,volume,FTShare mirror,ft_daec_stocks_bjse,96
+Levistock历史未归属,volume,FTShare mirror,ft_daec_stocks_xshe,102
+Levistock历史未归属,volume,FTShare mirror,ft_daec_stocks_xshg,108
+Levistock历史未归属,volume,FTShare mirror,ft_eastmoney_board_latest_kline,126
+Levistock历史未归属,volume,FTShare mirror,ft_eastmoney_us_stock_list,156
+Levistock历史未归属,volume,FTShare mirror,ft_get_eastmoney_futures_position,254
+Levistock历史未归属,volume,FTShare mirror,ft_get_hk_valuatnanalyd,304
+Levistock历史未归属,volume,FTShare mirror,ft_risk_warning_stock_quotes,524
+Levistock历史未归属,volume,FTShare mirror,ft_stock_filter,624
+Levistock历史未归属,volume,FTShare mirror,ft_stock_intraday_auction_volume_symbol,672
+Levistock历史未归属,volume,FTShare mirror,ft_stock_signal_latest_snapshot,706
+Levistock历史未归属,volume,FTShare mirror,ft_ths_all_board_kline,752
+Levistock历史未归属,xlarge_net,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,xlarge_pct,FTShare mirror,ft_get_eastmoney_dapan_flow,248
+Levistock历史未归属,zt_count,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,zt_count,Levistock method table,stock_zt_pool_em,35
+Levistock历史未归属,zt_days,Levistock method table,stock_yesterday_zt_em,33
+Levistock历史未归属,zt_days,Levistock method table,stock_zt_pool_em,35
+开盘啦(kpl),Ad_x,12.17.1,Index/NewGetList,6129
+开盘啦(kpl),BoomReason,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),Boom_ZS,12.17,GetKLineZhangTing,6084
+开盘啦(kpl),CQ,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),CYWWZS,12.17,GlobalCommon,6092
+开盘啦(kpl),DJI,12.17,GlobalCommon,6092
+开盘啦(kpl),DT,12.17,GetPlateInfo_w38,6078
+开盘啦(kpl),Date,12.17,GetKLineZhangTing,6084
+开盘啦(kpl),Date,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),Date,Levistock method table,get_zttt,13
+开盘啦(kpl),DongXiang,12.17.1,Index/NewGetList,6129
+开盘啦(kpl),GNSM,12.17,GetKLineZhangTing,6084
+开盘啦(kpl),ID,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),IsBoom,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),LBstatus,12.17,Radar,6090
+开盘啦(kpl),LZInfo,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),List,12.17,GetPlate_Info_QJ,6077
+开盘啦(kpl),List,12.17,GetKLineZhangTing,6084
+开盘啦(kpl),List,12.17,GetMainMonitor_w30,6087
+开盘啦(kpl),List,12.17,GetWeiTuo_W14,6088
+开盘啦(kpl),List,12.17,GroupCount_w28,6089
+开盘啦(kpl),List,12.17,GetHotPHB,6091
+开盘啦(kpl),List,12.17.1,Theme/InfoBKR,6127
+开盘啦(kpl),List,12.17.1,Index/NewGetList,6129
+开盘啦(kpl),List,Levistock method table,get_pmsl,10
+开盘啦(kpl),List_Special,12.17.1,Theme/InfoBKR,6127
+开盘啦(kpl),Money,12.17,GetMainMonitor_w30,6087
+开盘啦(kpl),OHLC,12.17,GetStockPanKou,6083
+开盘啦(kpl),OHLC,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),PidType,12.17,DailyLimitPerformance,6079
+开盘啦(kpl),PlateID,12.17,GetPlate_Info_QJ,6077
+开盘啦(kpl),QD,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),Reason,12.17,GetKLineZhangTing,6084
+开盘啦(kpl),SCLT,12.17,GetKLineZhangTing,6084
+开盘啦(kpl),Special,12.17.1,Theme/InfoBKR,6127
+开盘啦(kpl),TTMPeRate,12.17,GetStockPanKou,6083
+开盘啦(kpl),Theme,12.17.1,Index/NewGetList,6129
+开盘啦(kpl),Time,Levistock method table,get_pmsl,10
+开盘啦(kpl),Title,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),Topic,12.17.1,Index/NewGetList,6129
+开盘啦(kpl),Tur,12.17,GetWeiTuo_W14,6088
+开盘啦(kpl),Vol,12.17,GetWeiTuo_W14,6088
+开盘啦(kpl),ZBL,12.17,GetPlateInfo_w38,6078
+开盘啦(kpl),ZT,12.17,GetPlateInfo_w38,6078
+开盘啦(kpl),ZTNum,12.17.1,GetBaseFaceListZDEvnArtNew,6122
+开盘啦(kpl),actualcirculation_value,12.17,GetStockPanKou,6083
+开盘啦(kpl),amount_in,12.17,GetStockPanKou,6083
+开盘啦(kpl),avg_px,12.17,GetStockPanKou,6083
+开盘啦(kpl),bal,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),bid,12.17,GetStockBid,6082
+开盘啦(kpl),change_percent,FTShare mirror,ft_get_company_list,242
+开盘啦(kpl),circulation_amount,12.17,GetStockPanKou,6083
+开盘啦(kpl),content,12.17,Radar,6090
+开盘啦(kpl),content,Levistock method table,news_telegraph_cls,20
+开盘啦(kpl),content2,12.17,Radar,6090
+开盘啦(kpl),cur_price,12.17,surge_stock/stocks+plates,6098
+开盘啦(kpl),description,12.17,surge_stock/stocks+plates,6098
+开盘啦(kpl),down_px,12.17,GetStockPanKou,6083
+开盘啦(kpl),dyn_pb_rate,12.17,GetStockPanKou,6083
+开盘啦(kpl),entrust_rate,12.17,GetStockPanKou,6083
+开盘啦(kpl),fall_count,12.17,market_indicator/line,6097
+开盘啦(kpl),fields,12.17,market_indicator/line,6097
+开盘啦(kpl),hprice,12.17,GetStockTrendIncremental,6094
+开盘啦(kpl),jtPeRate,12.17,GetStockPanKou,6083
+开盘啦(kpl),last_px,12.17,GetStockPanKou,6083
+开盘啦(kpl),last_px,Levistock method table,market_wind_stocks_cls,19
+开盘啦(kpl),last_px,Levistock method table,stock_timeline_cls,32
+开盘啦(kpl),last_px,Levistock method table,stock_zt_pool_cls,34
+开盘啦(kpl),limit_down_count,12.17,market_indicator/line,6097
+开盘啦(kpl),limit_up_broken_count,12.17,market_indicator/line,6097
+开盘啦(kpl),limit_up_count,12.17,market_indicator/line,6097
+开盘啦(kpl),lprice,12.17,GetStockTrendIncremental,6094
+开盘啦(kpl),market_temperature,12.17,market_indicator/line,6097
+开盘啦(kpl),market_value,12.17,GetStockPanKou,6083
+开盘啦(kpl),nums,12.17,GetPlateInfo_w38,6078
+开盘啦(kpl),out,12.17,GetStockPanKou,6083
+开盘啦(kpl),pe_rate,12.17,GetStockPanKou,6083
+开盘啦(kpl),phcj_volume,12.17,GetStockPanKou,6083
+开盘啦(kpl),plate_type,12.17,Radar,6090
+开盘啦(kpl),preclose,12.17,GetStockTrendIncremental,6094
+开盘啦(kpl),prod_name,12.17,surge_stock/stocks+plates,6098
+开盘啦(kpl),px_change,12.17,GetStockPanKou,6083
+开盘啦(kpl),px_change_rate,12.17,GetStockPanKou,6083
+开盘啦(kpl),px_change_rate,12.17,GetStockTrendIncremental,6094
+开盘啦(kpl),px_change_rate,12.17,surge_stock/stocks+plates,6098
+开盘啦(kpl),real,12.17,GetStockPanKou,6083
+开盘啦(kpl),rise_count,12.17,market_indicator/line,6097
+开盘啦(kpl),state,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),state1,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),stateZT,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),status_color,12.17,Radar,6090
+开盘啦(kpl),stock_name,12.17,Radar,6090
+开盘啦(kpl),stock_name,Levistock method table,sector_stock_belong_em,24
+开盘啦(kpl),stock_name,Levistock method table,sector_stocks_em,25
+开盘啦(kpl),stock_name,Levistock method table,stock_changes_em,27
+开盘啦(kpl),stock_name,Levistock method table,stock_dt_pool_em,28
+开盘啦(kpl),stock_name,Levistock method table,stock_yesterday_zt_em,33
+开盘啦(kpl),stock_name,Levistock method table,stock_zt_pool_em,35
+开盘啦(kpl),stock_name,Levistock method table,stocks_em,36
+开盘啦(kpl),stock_name,FTShare mirror,ft_eastmoney_rank,142
+开盘啦(kpl),stock_name,FTShare mirror,ft_get_bse_mapping,198
+开盘啦(kpl),stock_name,FTShare mirror,ft_get_cashflow_stock_code,214
+开盘啦(kpl),stock_name,FTShare mirror,ft_get_company_list,242
+开盘啦(kpl),stock_name,FTShare mirror,ft_get_stock_list,364
+开盘啦(kpl),stock_name,FTShare mirror,ft_get_stock_share_handler,370
+开盘啦(kpl),stock_name,FTShare mirror,ft_risk_warning_stock_quotes,524
+开盘啦(kpl),stock_name,FTShare mirror,ft_risk_warning_stocks,530
+开盘啦(kpl),stock_name,FTShare mirror,ft_stock_ggcg_em_handler,634
+开盘啦(kpl),stock_name,FTShare mirror,ft_stock_ggmx_handler,646
+开盘啦(kpl),stock_name,FTShare mirror,ft_xueqiu_rank,776
+开盘啦(kpl),stockid,12.17,Radar,6090
+开盘啦(kpl),total_amount,12.17,GetStockPanKou,6083
+开盘啦(kpl),total_amount,FTShare mirror,ft_major_contract_summary,488
+开盘啦(kpl),total_amount,FTShare mirror,ft_northbound,508
+开盘啦(kpl),total_shares,12.17,GetStockPanKou,6083
+开盘啦(kpl),total_shares,FTShare mirror,ft_get_eastmoney_market_valuation,260
+开盘啦(kpl),total_turnover,12.17,GetStockPanKou,6083
+开盘啦(kpl),total_turnover,12.17,GetStockTrendIncremental,6094
+开盘啦(kpl),trend,12.17,GetStockTrendIncremental,6094
+开盘啦(kpl),turnover_ratio,12.17,GetStockPanKou,6083
+开盘啦(kpl),turnover_ratio,FTShare mirror,ft_stock_intraday_auction_volume_symbol,672
+开盘啦(kpl),up_px,12.17,GetStockPanKou,6083
+开盘啦(kpl),vol,12.17,GetKLineDay_W14,6093
+开盘啦(kpl),weituo,12.17,GetStockPanKou,6083
+开盘啦(kpl),yestRase,12.17,GetPlateInfo_w38,6078
+开盘啦(kpl),yesterday_limit_up_avg_pcp,12.17,market_indicator/line,6097

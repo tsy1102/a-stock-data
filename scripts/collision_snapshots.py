@@ -24,6 +24,7 @@ from scripts.collision_dates import (
 from scripts.capture_catalog import CAPTURE_UNIT_CATALOG
 from scripts.context_policy import CONTEXT_ONLY_SOURCES, CONTEXT_RECORD_PATHS
 from scripts.date_utils import normalize_unix_seconds_date
+from scripts.zhb_record_dates import zhb_field_date_qualified
 
 _EVENT_DC_TRACE_FIELDS = frozenset({"source", "source_url", "fetched_at"})
 _KPH_LADDER_SOURCE_RELATION = CAPTURE_UNIT_CATALOG["market_sources.kph_limit_ladder"][
@@ -1113,6 +1114,10 @@ def load_snapshots(
                 if snapshot.source == "push2ex":
                     pairs = _push2ex_runtime_pairs(pairs, path_prefix)
                 for fid, value in pairs:
+                    if snapshot.source == "zhb" and not zhb_field_date_qualified(
+                        rec, fid, doc.get("zhb_date")
+                    ):
+                        continue
                     field_sample_date_origin = sample_date_origin
                     field_batch_witness = None
                     batch_witness = snapshot.batch_date_witness

@@ -14,6 +14,8 @@ import tempfile
 from collections import Counter, defaultdict
 from typing import Any
 
+from scripts.zhb_record_dates import zhb_field_date_qualified
+
 for stream in (sys.stdout, sys.stderr):
     if stream is not None and hasattr(stream, "reconfigure"):
         stream.reconfigure(encoding="utf-8", errors="replace")
@@ -42,6 +44,7 @@ def coverage_input_fingerprint(data_dir: str = DEFAULT_DATA_DIR) -> str:
         "scripts/collision_dates.py",
         "scripts/collision_registry_context.py",
         "scripts/collision_snapshots.py",
+        "scripts/zhb_record_dates.py",
         "scripts/field_evidence_coverage.py",
         "scripts/temporal_policy.py",
         "scripts/field_registry_api.py",
@@ -472,6 +475,10 @@ def build_field_coverage(
                                 else "timestamp_mismatch"
                             )
                 for fid, value in pairs:
+                    if snapshot.source == "zhb" and not zhb_field_date_qualified(
+                        record, fid, document.get("zhb_date")
+                    ):
+                        continue
                     if not _has_value(value):
                         continue
                     runtime_identity, route_reason = _resolve_runtime_identity(

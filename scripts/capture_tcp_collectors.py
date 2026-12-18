@@ -7,6 +7,7 @@ publicly patchable from ``capture_field_probe`` tests.
 from typing import Any, Callable, Dict, List, Optional
 
 from scripts.capture_phase import eligible_capture_items
+from scripts.zhb_record_dates import zhb_branch_date_qualified
 
 __all__ = [
     "collect_zhb",
@@ -36,13 +37,27 @@ def collect_zhb(pool: list, resolve_name_fn: Callable[[str], Optional[str]]) -> 
     for p in eligible_capture_items(pool):
         c = p["code"]
         tip = get_tip_info(c)
-        out["stocks"][c] = {
+        record = {
             "name": resolve_name_fn(c),
             "full": full.get(c),
             "stat": stat.get(c),
             "stat2": stat2.get(c),
             "tipinfo": tip,
         }
+        # Preserve raw values while preventing stale rows from entering collisions.
+        for branch in ("stat", "stat2", "full"):
+            branch_data = record.get(branch)
+            if isinstance(branch_data, dict) and not zhb_branch_date_qualified(
+                record, branch, zhb_date
+            ):
+                record[branch] = {
+                    **branch_data,
+                    "__source_meta__": {
+                        "collision_eligible": False,
+                        "collision_exclusion_reason": "ZHB row date missing or differs from package date",
+                    },
+                }
+        out["stocks"][c] = record
     return out
 
 

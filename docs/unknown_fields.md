@@ -5,7 +5,7 @@
 > 碰撞候选须人工复核后使用 `apply_collision_adjudications.py` 同步状态；流程见 `field_verification/ADJUDICATION_WORKFLOW.md`。
 > 聚合层的同码异义与定义缺口见 [`field_aggregate_review.md`](field_aggregate_review.md)，不代表逐源记录状态冲突。
 
-> 注册字段路径 3135；日常来源路径 2991：unverified 234、candidate 0、conflict 0、disproved 460；历史来源路径 144。
+> 注册字段路径 3135；日常来源路径 2991：unverified 217、candidate 0、conflict 0、disproved 460；历史来源路径 144。
 > 另有 137 条虽标 verified、但含义/单位元数据未达到碰撞锚条件；这些记录保留在元数据复核视图，不进入默认破解目标，详见 [字段元数据复核](field_metadata_gaps.md)。
 > 以下两组未验证字段统计是不同维度，不能相加：含义栏文本只表示存在文字，不代表语义正确；状态判定反映旧字典状态证据能否映射到逐源身份。
 
@@ -16,7 +16,7 @@
 | 分类 | 数量 |
 |:--|--:|
 | 含义栏为空/占位 | 205 |
-| 含义栏有文本（仍未验证） | 29 |
+| 含义栏有文本（仍未验证） | 12 |
 
 ### 历史状态证据的解析结果
 
@@ -24,7 +24,7 @@
 |:--|--:|:--|
 | `aggregate_status_scope_unresolved` | 54 | 历史聚合状态尚不能可靠映射到逐源身份 |
 | `historical_meaning_withdrawn_unresolved` | 2 | 按注册表原始状态判定代码保留 |
-| `matched` | 18 | 历史逐源状态与聚合状态一致，但仍未定案 |
+| `matched` | 1 | 历史逐源状态与聚合状态一致，但仍未定案 |
 | `reference_status_missing` | 4 | 按注册表原始状态判定代码保留 |
 | `registry_status_only_single_source` | 115 | 只有来源自身状态，历史聚合信息不足以进一步归属 |
 | `runtime_path_unregistered` | 37 | 按注册表原始状态判定代码保留 |
@@ -39,7 +39,7 @@ _无记录。_
 
 _无记录。_
 
-## 三、待破解字段（234）
+## 三、待破解字段（217）
 
 | 来源 | 完整 code path | 规范名 | 含义 | 单位 | 含义栏提示 | 状态判定 | 证据章节 |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -254,23 +254,6 @@ _无记录。_
 | 新浪(hq.sinajs) | `[36]` | [36] | 待破解 | - | 含义栏为空/占位 | runtime_path_unregistered | 12.2 新浪 hq.sinajs.cn 行情字段（沪深常规槽与北交所扩展槽） |
 | 新浪(hq.sinajs) | `[37]` | [37] | 待破解 | - | 含义栏为空/占位 | runtime_path_unregistered | 12.2 新浪 hq.sinajs.cn 行情字段（沪深常规槽与北交所扩展槽） |
 | 新浪(hq.sinajs) | `[38]` | [38] | 待破解 | - | 含义栏为空/占位 | runtime_path_unregistered | 12.2 新浪 hq.sinajs.cn 行情字段（沪深常规槽与北交所扩展槽） |
-| 新浪(扩展API) | `ask` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `ask_vol` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `bid` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `bid_vol` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `delta` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `gamma` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `iv` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `last` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `limit_down` | limit_up / limit_down | 涨跌停价 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `limit_up` | limit_up / limit_down | 涨跌停价 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `open` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `open_interest` | open_interest | 持仓量 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `prev_close` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `strike` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `theory` | theory | 理论价值 | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `theta` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
-| 新浪(扩展API) | `vega` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | — | 含义栏有文本（仍未验证） | matched | 12.8.14 新浪（行情/三表/期权/资金流备胎）✅/⏸️ |
 | 腾讯(qt.gtimg) | `[29]` | — | 最近逐笔成交 | - | 含义栏有文本（仍未验证） | aggregate_status_scope_unresolved | 12.1 腾讯 qt.gtimg.cn 完整字段字典（88 字段） |
 | 腾讯(qt.gtimg) | `[55]` | — | — | — | 含义栏为空/占位 | registry_status_only_single_source | — |
 | 财联社(cls) | `get_sector_heat[].is_new` | — | — | — | 含义栏为空/占位 | runtime_path_unregistered | 12.10.5 板块轮动、热度与风口（财联社） |

@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 205 个 code；聚合定义不完整 74 个 code；疑似合并文本 993 条逐源记录。
+> 聚合歧义 205 个 code；聚合定义不完整 74 个 code；疑似合并文本 995 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -546,12 +546,12 @@
 
 ### `bid` — incomplete
 
-聚合问题：canonical_incomplete；meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | 开盘啦(kpl) · `bid` | — | — | — | `unverified` |
-| 新浪(扩展API) · `bid` | bid_vol/bid/last/ask/ask_vol | 五档价量 | — | `unverified` |
+| 新浪(扩展API) · `bid` | sina_option_bid | 新浪期权 CON_OP 原始响应第 1 列（从 0 开始）对应买一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | — | `verified` |
 
 ### `bid1` — ambiguous
 
@@ -2401,7 +2401,7 @@
 | TDX(双命名源) · `open` | open | 开盘价 | 元 | `verified` |
 | TDX-eltdx(适配层) · `open` | open | 日K开盘价 | 元 | `verified` |
 | 同花顺-fuyao · `open` | — | — | — | `unverified` |
-| 新浪(扩展API) · `open` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | — | `unverified` |
+| 新浪(扩展API) · `open` | sina_option_open | 新浪期权 CON_OP 原始响应第 9 列（从 0 开始）对应开盘价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | — | `verified` |
 
 ### `open_amount` — ambiguous
 
@@ -2443,12 +2443,12 @@
 
 ### `prev_close` — ambiguous
 
-聚合问题：canonical_differs；meaning_differs；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
 | FTShare REST · `prev_close` | prev_close | 前收盘价 | 元/股 | `verified` |
-| 新浪(扩展API) · `prev_close` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | — | `unverified` |
+| 新浪(扩展API) · `prev_close` | sina_option_prev_close | 新浪期权 CON_OP 原始响应第 8 列（从 0 开始）对应昨收价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | — | `verified` |
 
 ### `price` — ambiguous
 
@@ -3652,26 +3652,28 @@
 | 新浪(hq.sinajs) | `[12]` | [12] | 买二档委托数量；是单一数量槽，不含买二报价。 | `verified` |
 | 新浪(hq.sinajs) | `[2]` | [2] | 新浪即时报价的前收基准价；普通交易日为上一交易日收盘，已核现金分红除息日为除息参考价，并非上一交易日实际收盘。 | `verified` |
 | 新浪(hq.sinajs) | `[32]` | quote_trading_status_code | 新浪实时行情交易状态码。本次保留样本中 00 表示常规交易状态（439/439 条均有正成交量）；03 表示停牌（唯一样本与发行人停牌公告、独立行情标记一致）。只确认已观察的 00、03，不外推未观察代码。 | `verified` |
-| 新浪(扩展API) | `ask` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
-| 新浪(扩展API) | `ask_vol` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
-| 新浪(扩展API) | `bid` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
-| 新浪(扩展API) | `bid_vol` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
-| 新浪(扩展API) | `delta` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | `unverified` |
-| 新浪(扩展API) | `gamma` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | `unverified` |
+| 新浪(扩展API) | `ask` | sina_option_ask | 新浪期权 CON_OP 原始响应第 3 列（从 0 开始）对应卖一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `ask_vol` | sina_option_ask_vol | 新浪期权 CON_OP 原始响应第 4 列（从 0 开始）对应卖一量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `bid` | sina_option_bid | 新浪期权 CON_OP 原始响应第 1 列（从 0 开始）对应买一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `bid_vol` | sina_option_bid_vol | 新浪期权 CON_OP 原始响应第 0 列（从 0 开始）对应买一量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `delta` | sina_option_delta | 新浪期权 CON_SO 原始响应第 5 列（从 0 开始）对应Delta。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `gamma` | sina_option_gamma | 新浪期权 CON_SO 原始响应第 6 列（从 0 开始）对应Gamma。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
 | 新浪(扩展API) | `item_tongbi` | item_tongbi | 同一报表项目相对上年同期的变动率，以小数比例表示；例如 0.01959 表示增长 1.959%。空字符串表示没有可用同比值，数值 0 表示同比变化为 0。 | `verified` |
 | 新浪(扩展API) | `item_value` | item_value | 指定报表类别、报告期及主体口径下的财务报表科目值，与同一行的 item_field / item_title 绑定；不同科目的量纲不统一。已核实金额项目以人民币元存档，基本每股收益以元/股存档。空字符串用于无科目代码的分组行，null 表示缺值，均不是数值 0。 | `verified` |
-| 新浪(扩展API) | `iv` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | `unverified` |
-| 新浪(扩展API) | `last` | bid_vol/bid/last/ask/ask_vol | 五档价量 | `unverified` |
-| 新浪(扩展API) | `limit_down` | limit_up / limit_down | 涨跌停价 | `unverified` |
-| 新浪(扩展API) | `limit_up` | limit_up / limit_down | 涨跌停价 | `unverified` |
+| 新浪(扩展API) | `iv` | sina_option_iv | 新浪期权 CON_SO 原始响应第 9 列（从 0 开始）对应隐含波动率。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `last` | sina_option_last | 新浪期权 CON_OP 原始响应第 2 列（从 0 开始）对应最新价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `limit_down` | sina_option_limit_down | 新浪期权 CON_OP 原始响应第 11 列（从 0 开始）对应跌停价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `limit_up` | sina_option_limit_up | 新浪期权 CON_OP 原始响应第 10 列（从 0 开始）对应涨停价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
 | 新浪(扩展API) | `netamount` | netamount | 个股资金流记录中的净流入金额原始值（元；新浪帮助页展示单位为万元） | `verified` |
-| 新浪(扩展API) | `open` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | `unverified` |
-| 新浪(扩展API) | `prev_close` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | `unverified` |
-| 新浪(扩展API) | `strike` | strike / prev_close / open | 行权价 / 昨收盘 / 开盘 | `unverified` |
-| 新浪(扩展API) | `theta` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | `unverified` |
+| 新浪(扩展API) | `open` | sina_option_open | 新浪期权 CON_OP 原始响应第 9 列（从 0 开始）对应开盘价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `open_interest` | sina_option_open_interest | 新浪期权 CON_OP 原始响应第 5 列（从 0 开始）对应持仓量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `prev_close` | sina_option_prev_close | 新浪期权 CON_OP 原始响应第 8 列（从 0 开始）对应昨收价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `strike` | sina_option_strike | 新浪期权 CON_OP 原始响应第 7 列（从 0 开始）对应行权价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `theory` | sina_option_theory | 新浪期权 CON_SO 原始响应第 15 列（从 0 开始）对应理论价值。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
+| 新浪(扩展API) | `theta` | sina_option_theta | 新浪期权 CON_SO 原始响应第 7 列（从 0 开始）对应Theta。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
 | 新浪(扩展API) | `trade` | trade | 个股资金流记录中 opendate 对应行的行情价格快照（元/股）；不能默认视为官方收盘价 | `verified` |
 | 新浪(扩展API) | `turnover` | turnover | 换手率原始值（万分比；换算为百分数时原值除以100） | `verified` |
-| 新浪(扩展API) | `vega` | delta/gamma/theta/vega/iv | 希腊字母 + 隐含波动率（小数） | `unverified` |
+| 新浪(扩展API) | `vega` | sina_option_vega | 新浪期权 CON_SO 原始响应第 8 列（从 0 开始）对应Vega。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。 | `verified` |
 | 新浪(研报列表) | `date` | sina_research_report_publication_date | 新浪财经机构研报列表记录中标为“发布日期”的日期。它表示研报发布日期，不等同于财报报告期、报告正文所述事件日或本次列表响应的更新时间。 | `verified` |
 | 新浪(研报列表) | `report_id` | sina_research_report_id | 新浪研报详情页 URL `/rptid/{id}/` 中的数字报告标识。 | `verified` |
 | 沪深交易所 | `etf_sh.date` | sse_etf_scale_statistics_date | 上交所 ETF 规模统计记录中对应的统计日期（接口原始字段 STAT_DATE）。它是来源数据日期，不是目录目标数据日或采集运行日。 | `verified` |

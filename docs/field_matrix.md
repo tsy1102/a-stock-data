@@ -6,7 +6,7 @@
 
 ### 零·B 字段×源总表（自动生成，勿手改）
 
-> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2369 个字段 / 2646 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
+> 生成：`scripts/gen_field_matrix.py`（Phase 2 起从 field_registry.json 单一真相源读取，不再解析 field_dict.md 体积）。共 2386 个字段 / 2663 条字段×源记录（去重配对口径，取代旧版按行出现的 1412 重复计数）。
 
 > 来源展示顺序为易→难的风险参考，不代表运行时调用优先级；TDX-0x0010/F10 与 TDX-eltdx 属同一来源族，不能按独立来源计证据。（V17.0.7 层级定案；2026-09-07 thsdk 已退役，不再列为活体源）：ZHB（离线零网络）→ TDX TCP（0x0010/F10/eltdx）→ 腾讯（不封 IP）→ **同花顺-fuyao（官方 REST，盘后可查+独立风控域，V17.0.7 升为财务 TTM 族主源）** → 新浪 → 巨潮 → 东财（限流最严）→ 其他。
 
@@ -231,7 +231,7 @@
 | 返回 | 2 | 腾讯、新浪 |
 | 连板天数 | 2 | 同花顺-fuyao、东财 |
 
-**B.2 单来源关系字段（2155 个；仅登记一个来源标签）**
+**B.2 单来源关系字段（2172 个；仅登记一个来源标签）**
 
 - **ZHB（77）**：A 实时、B 准实时、C 日频、D 静态、PE TTM、shareholder_change_date、shareholder_change_shares_wan、stat.board_count、stat.change_10d、stat.change_10k_bar、stat.change_20d、stat.change_30d、stat.change_30k_bar、stat.change_5d、stat.change_5k_bar、stat.change_60d、stat.change_ytd、stat.code、stat.date、stat.dividend_yield、stat.employee_count、stat.free_ltgb、stat.market、stat.pe_dynamic、stat.pe_ttm、stat.shape_value、stat.streak_days、stat.unknown_2、stat.unknown_26、stat.unseal_date、stat.zt_count、stat.zt_lianban、stat.zt_streak_cycle、stat.zt_type_code、stat2.amount、stat2.amount_1d、stat2.amount_2d、stat2.change_250k_bar、stat2.change_30k_bar、stat2.change_30k_bar_ref、stat2.change_mtd、stat2.code、stat2.date、stat2.industry_code、stat2.ipo_price、stat2.low_52w、stat2.main_net_buy_amount、stat2.main_net_buy_amount_1d、stat2.main_net_buy_hands、stat2.main_net_buy_hands_1d、stat2.market、stat2.zt_seal_amount、stat2.zt_seal_amount_1d、stat2.zt_seal_amount_2d、tipinfo.code、tipinfo.disclose_date、tipinfo.div_amount、tipinfo.div_date、tipinfo.eps、tipinfo.equity_incentive_date
   - … 其余 17 个见正文
@@ -280,6 +280,7 @@
 - **开盘啦(kpl_limit_up_detail)（9）**：has_intraday_limit_up_break、kpl_category_limit_up_stock_count、kpl_limit_up_event_time、kpl_limit_up_max_seal_amount、kpl_limit_up_seal_amount、kpl_limit_up_sequence_label、kpl_limit_up_stock_net_inflow、kpl_limit_up_turnover_rate_pct、sector_code
 - **开盘红(Levistock适配)（18）**：kph_market_fall_interval_stock_count_distribution、kph_market_fall_stock_count、kph_market_flat_stock_count、kph_market_limit_down_stock_count、kph_market_limit_up_stock_count、kph_market_non_st_limit_down_stock_count、kph_market_non_st_limit_up_stock_count、kph_market_popularity_assessment_text、kph_market_rise_interval_stock_count_distribution、kph_market_rise_stock_count、kph_market_st_limit_down_stock_count、kph_market_st_limit_up_stock_count、reason_detail、reason_short、前一交易日沪市成交额、前一交易日沪深两市合计成交额、沪市成交额、沪深两市合计成交额
 - **新浪(hq.sinajs)（4）**：[12]、[18]、[2]、quote_trading_status_code
+- **新浪(扩展API)（17）**：sina_option_ask、sina_option_ask_vol、sina_option_bid、sina_option_bid_vol、sina_option_delta、sina_option_gamma、sina_option_iv、sina_option_last、sina_option_limit_down、sina_option_limit_up、sina_option_open、sina_option_open_interest、sina_option_prev_close、sina_option_strike、sina_option_theory、sina_option_theta、sina_option_vega
 - **新浪(研报列表)（3）**：sina_research_report_category、sina_research_report_id、sina_research_report_publication_date
 - **百度(baidu)（3）**：close_sma_10d、close_sma_20d、close_sma_5d
 - **财联社(cls)（21）**：cls_telegraph_display_level_code、cls_telegraph_publish_time、cls_telegraph_related_security_change_pct、cls_telegraph_related_stock_code、cls_telegraph_related_stock_name、cls_telegraph_related_stocks、cls_telegraph_subject_id、cls_telegraph_subject_name、cls_telegraph_subjects、get_sector_heat[].cur_heat、get_sector_heat[].plate_code、get_sector_heat[].plate_name、get_sector_heat[].rank、get_sector_rotation[].plates、get_sector_rotation[].plates[].change、get_sector_rotation[].plates[].plate_code、get_sector_rotation[].plates[].plate_name、get_sector_rotation[].trade_date、market_wind_cls[].catalyst、market_wind_cls[].plate_code、market_wind_cls[].plate_name

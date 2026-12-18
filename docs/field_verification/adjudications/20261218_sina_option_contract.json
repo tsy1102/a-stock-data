@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-sina-option-bid_vol",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "bid_vol"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "bid_vol/bid/last/ask/ask_vol",
+        "meaning": "五档价量",
+        "unit": ""
+      },
+      "canonical": "sina_option_bid_vol",
+      "meaning": "新浪期权 CON_OP 原始响应第 0 列（从 0 开始）对应买一量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 bid_vol 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[0]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，bid_vol",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "bid_vol/bid/last/ask/ask_vol",
+          "meaning": "五档价量",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_bid_vol",
+          "meaning": "新浪期权 CON_OP 原始响应第 0 列（从 0 开始）对应买一量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-bid",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "bid"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "bid_vol/bid/last/ask/ask_vol",
+        "meaning": "五档价量",
+        "unit": ""
+      },
+      "canonical": "sina_option_bid",
+      "meaning": "新浪期权 CON_OP 原始响应第 1 列（从 0 开始）对应买一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 bid 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[1]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，bid",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "bid_vol/bid/last/ask/ask_vol",
+          "meaning": "五档价量",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_bid",
+          "meaning": "新浪期权 CON_OP 原始响应第 1 列（从 0 开始）对应买一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-last",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "last"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "bid_vol/bid/last/ask/ask_vol",
+        "meaning": "五档价量",
+        "unit": ""
+      },
+      "canonical": "sina_option_last",
+      "meaning": "新浪期权 CON_OP 原始响应第 2 列（从 0 开始）对应最新价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 last 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[2]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，last",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "bid_vol/bid/last/ask/ask_vol",
+          "meaning": "五档价量",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_last",
+          "meaning": "新浪期权 CON_OP 原始响应第 2 列（从 0 开始）对应最新价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-ask",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "ask"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "bid_vol/bid/last/ask/ask_vol",
+        "meaning": "五档价量",
+        "unit": ""
+      },
+      "canonical": "sina_option_ask",
+      "meaning": "新浪期权 CON_OP 原始响应第 3 列（从 0 开始）对应卖一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 ask 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[3]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，ask",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "bid_vol/bid/last/ask/ask_vol",
+          "meaning": "五档价量",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_ask",
+          "meaning": "新浪期权 CON_OP 原始响应第 3 列（从 0 开始）对应卖一价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-ask_vol",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "ask_vol"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "bid_vol/bid/last/ask/ask_vol",
+        "meaning": "五档价量",
+        "unit": ""
+      },
+      "canonical": "sina_option_ask_vol",
+      "meaning": "新浪期权 CON_OP 原始响应第 4 列（从 0 开始）对应卖一量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 ask_vol 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[4]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，ask_vol",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "bid_vol/bid/last/ask/ask_vol",
+          "meaning": "五档价量",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_ask_vol",
+          "meaning": "新浪期权 CON_OP 原始响应第 4 列（从 0 开始）对应卖一量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-open_interest",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "open_interest"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "open_interest",
+        "meaning": "持仓量",
+        "unit": ""
+      },
+      "canonical": "sina_option_open_interest",
+      "meaning": "新浪期权 CON_OP 原始响应第 5 列（从 0 开始）对应持仓量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 open_interest 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[5]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，open_interest",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "open_interest",
+          "meaning": "持仓量",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_open_interest",
+          "meaning": "新浪期权 CON_OP 原始响应第 5 列（从 0 开始）对应持仓量。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-strike",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "strike"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "strike / prev_close / open",
+        "meaning": "行权价 / 昨收盘 / 开盘",
+        "unit": ""
+      },
+      "canonical": "sina_option_strike",
+      "meaning": "新浪期权 CON_OP 原始响应第 7 列（从 0 开始）对应行权价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 strike 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[7]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，strike",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "strike / prev_close / open",
+          "meaning": "行权价 / 昨收盘 / 开盘",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_strike",
+          "meaning": "新浪期权 CON_OP 原始响应第 7 列（从 0 开始）对应行权价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-prev_close",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "prev_close"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "strike / prev_close / open",
+        "meaning": "行权价 / 昨收盘 / 开盘",
+        "unit": ""
+      },
+      "canonical": "sina_option_prev_close",
+      "meaning": "新浪期权 CON_OP 原始响应第 8 列（从 0 开始）对应昨收价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 prev_close 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[8]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，prev_close",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "strike / prev_close / open",
+          "meaning": "行权价 / 昨收盘 / 开盘",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_prev_close",
+          "meaning": "新浪期权 CON_OP 原始响应第 8 列（从 0 开始）对应昨收价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-open",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "open"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "strike / prev_close / open",
+        "meaning": "行权价 / 昨收盘 / 开盘",
+        "unit": ""
+      },
+      "canonical": "sina_option_open",
+      "meaning": "新浪期权 CON_OP 原始响应第 9 列（从 0 开始）对应开盘价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 open 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[9]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，open",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "strike / prev_close / open",
+          "meaning": "行权价 / 昨收盘 / 开盘",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_open",
+          "meaning": "新浪期权 CON_OP 原始响应第 9 列（从 0 开始）对应开盘价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-limit_up",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "limit_up"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "limit_up / limit_down",
+        "meaning": "涨跌停价",
+        "unit": ""
+      },
+      "canonical": "sina_option_limit_up",
+      "meaning": "新浪期权 CON_OP 原始响应第 10 列（从 0 开始）对应涨停价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 limit_up 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[10]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，limit_up",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "limit_up / limit_down",
+          "meaning": "涨跌停价",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_limit_up",
+          "meaning": "新浪期权 CON_OP 原始响应第 10 列（从 0 开始）对应涨停价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-limit_down",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "limit_down"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "limit_up / limit_down",
+        "meaning": "涨跌停价",
+        "unit": ""
+      },
+      "canonical": "sina_option_limit_down",
+      "meaning": "新浪期权 CON_OP 原始响应第 11 列（从 0 开始）对应跌停价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 limit_down 映射到 CON_OP 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_OP[11]",
+        "locator": "hand_hq_data.main_tab_l 使用 CON_OP 行；five_exchange_dom 展示盘口和昨收/开盘/涨跌停，列序注释列明前 12 列；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，limit_down",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "limit_up / limit_down",
+          "meaning": "涨跌停价",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_limit_down",
+          "meaning": "新浪期权 CON_OP 原始响应第 11 列（从 0 开始）对应跌停价。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-delta",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "delta"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "delta/gamma/theta/vega/iv",
+        "meaning": "希腊字母 + 隐含波动率（小数）",
+        "unit": ""
+      },
+      "canonical": "sina_option_delta",
+      "meaning": "新浪期权 CON_SO 原始响应第 5 列（从 0 开始）对应Delta。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 delta 映射到 CON_SO 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_SO[5]",
+        "locator": "r01_table 请求 CON_SO；r01_table_dom 直接解析并展示对应数组下标；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，delta",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "delta/gamma/theta/vega/iv",
+          "meaning": "希腊字母 + 隐含波动率（小数）",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_delta",
+          "meaning": "新浪期权 CON_SO 原始响应第 5 列（从 0 开始）对应Delta。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-gamma",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "gamma"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "delta/gamma/theta/vega/iv",
+        "meaning": "希腊字母 + 隐含波动率（小数）",
+        "unit": ""
+      },
+      "canonical": "sina_option_gamma",
+      "meaning": "新浪期权 CON_SO 原始响应第 6 列（从 0 开始）对应Gamma。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 gamma 映射到 CON_SO 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_SO[6]",
+        "locator": "r01_table 请求 CON_SO；r01_table_dom 直接解析并展示对应数组下标；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，gamma",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "delta/gamma/theta/vega/iv",
+          "meaning": "希腊字母 + 隐含波动率（小数）",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_gamma",
+          "meaning": "新浪期权 CON_SO 原始响应第 6 列（从 0 开始）对应Gamma。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-theta",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "theta"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "delta/gamma/theta/vega/iv",
+        "meaning": "希腊字母 + 隐含波动率（小数）",
+        "unit": ""
+      },
+      "canonical": "sina_option_theta",
+      "meaning": "新浪期权 CON_SO 原始响应第 7 列（从 0 开始）对应Theta。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 theta 映射到 CON_SO 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_SO[7]",
+        "locator": "r01_table 请求 CON_SO；r01_table_dom 直接解析并展示对应数组下标；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，theta",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "delta/gamma/theta/vega/iv",
+          "meaning": "希腊字母 + 隐含波动率（小数）",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_theta",
+          "meaning": "新浪期权 CON_SO 原始响应第 7 列（从 0 开始）对应Theta。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-vega",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "vega"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "delta/gamma/theta/vega/iv",
+        "meaning": "希腊字母 + 隐含波动率（小数）",
+        "unit": ""
+      },
+      "canonical": "sina_option_vega",
+      "meaning": "新浪期权 CON_SO 原始响应第 8 列（从 0 开始）对应Vega。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 vega 映射到 CON_SO 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_SO[8]",
+        "locator": "r01_table 请求 CON_SO；r01_table_dom 直接解析并展示对应数组下标；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，vega",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "delta/gamma/theta/vega/iv",
+          "meaning": "希腊字母 + 隐含波动率（小数）",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_vega",
+          "meaning": "新浪期权 CON_SO 原始响应第 8 列（从 0 开始）对应Vega。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-iv",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "iv"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "delta/gamma/theta/vega/iv",
+        "meaning": "希腊字母 + 隐含波动率（小数）",
+        "unit": ""
+      },
+      "canonical": "sina_option_iv",
+      "meaning": "新浪期权 CON_SO 原始响应第 9 列（从 0 开始）对应隐含波动率。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 iv 映射到 CON_SO 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_SO[9]",
+        "locator": "r01_table 请求 CON_SO；r01_table_dom 直接解析并展示对应数组下标；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，iv",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "delta/gamma/theta/vega/iv",
+          "meaning": "希腊字母 + 隐含波动率（小数）",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_iv",
+          "meaning": "新浪期权 CON_SO 原始响应第 9 列（从 0 开始）对应隐含波动率。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    },
+    {
+      "id": "20261218-sina-option-theory",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "新浪(扩展API)",
+        "code": "theory"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "matched",
+      "previous": {
+        "canonical": "theory",
+        "meaning": "理论价值",
+        "unit": ""
+      },
+      "canonical": "sina_option_theory",
+      "meaning": "新浪期权 CON_SO 原始响应第 15 列（从 0 开始）对应理论价值。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+      "unit": "",
+      "rationale": "项目保存的新浪期权参考解析将 theory 映射到 CON_SO 原始列；新浪官网脚本的数组下标、展示标签及请求前缀相互核对。当前生产采集未接入期权，不声称已有 raw 样本或日期资格。",
+      "source_contract": {
+        "authority": "新浪财经期权行情官方页面脚本",
+        "revision": "2026-12-18 SHA-256 17c16f9abe8d5eea30294c2b7b6f229641a0a7b95fe5ab7070ee707658d15019",
+        "path": "optionCommon20191223.js: CON_SO[15]",
+        "locator": "r01_table 请求 CON_SO；r01_table_dom 直接解析并展示对应数组下标；参考字段映射见 docs/field_verification/_upstream_SKILL_v310.md §9.1，theory",
+        "url": "https://n.sinaimg.cn/finance/20161129zhaiquan/optionCommon20191223.js"
+      },
+      "metadata_correction": {
+        "previous": {
+          "canonical": "theory",
+          "meaning": "理论价值",
+          "unit": ""
+        },
+        "updated": {
+          "canonical": "sina_option_theory",
+          "meaning": "新浪期权 CON_SO 原始响应第 15 列（从 0 开始）对应理论价值。仅确认期权参考字段角色，项目股票池未采集期权；不推定原始单位或比例。",
+          "unit": ""
+        },
+        "rationale": "原记录把多个参考字段合写为一组说明；根据参考解析与新浪官方脚本的原始列序，拆分并限定该字段的角色。"
+      }
+    }
+  ]
+}

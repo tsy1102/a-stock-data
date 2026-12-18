@@ -344,7 +344,7 @@ def test_round165_sina_slot36_stays_deferred_after_candidate_comparison():
     )
 
 
-def test_round166_sina_option_quote_paths_stay_deferred_without_raw_mapping():
+def test_round166_sina_option_quote_paths_resolve_from_official_contract():
     expected_labels = {
         "新浪(扩展API)::bid_vol": ("买量", "1"),
         "新浪(扩展API)::bid": ("买价", "0.2592"),
@@ -374,18 +374,19 @@ def test_round166_sina_option_quote_paths_stay_deferred_without_raw_mapping():
 
     assert usable is True
     assert warnings == []
-    assert active == []
-    assert {row["field_id"] for row in deferred} == set(field_ids)
-    assert all(row["reviewed_on"] == "2026-12-12" for row in deferred)
-    assert all("不能绑定到注册表精确路径" in row["rationale"] for row in deferred)
-    assert all(
-        any(
-            reference["path"]
-            == "docs/field_verification/research/20261212_unknown_field_rotation_round166.md"
-            for reference in row["evidence_refs"]
+    assert active == field_ids
+    assert deferred == []
+    registry = json.loads((target_reviews.VERIFY_DIR / "field_registry.json").read_text("utf-8"))
+    records = {r["code"]: r for r in registry["source_fields"] if r["source"] == "新浪(扩展API)"}
+    for index, code in enumerate(("bid_vol", "bid", "last", "ask", "ask_vol")):
+        record = records[code]
+        assert record["status"] == "verified"
+        assert record["status_resolution"] == "verified_by_source_contract"
+        decision = next(
+            a for a in record["adjudications"] if a["id"] == f"20261218-sina-option-{code}"
         )
-        for row in deferred
-    )
+        assert decision["source_contract"]["path"] == f"optionCommon20191223.js: CON_OP[{index}]"
+        assert "未采集期权" in record["meaning"]
 
 
 def test_round167_zhb_tipinfo_empty_columns_stay_deferred_until_new_evidence():

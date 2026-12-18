@@ -1,0 +1,492 @@
+{
+  "levistock_commit": "808d8187a6dd2a781dc51efeb1581f35d68e66c7",
+  "levistock_methods": {
+    "market_index_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2delay.eastmoney.com/api/qt/clist/get; fs=b:MK0010",
+      "file": "levistock/market/market_index_em.py",
+      "line": 94,
+      "sha256_normalized_utf8": "0722554427fe933486007a83df4415d8a805d2b42179fa5203ea1930c929cdfe",
+      "client_field_expressions": {
+        "code": "str(item.get('f12', ''))",
+        "price": "parse(item.get('f2'))",
+        "change_pct": "parse(item.get('f3'))",
+        "change_amt": "parse(item.get('f4'))",
+        "volume": "item.get('f5', '-')",
+        "amount": "item.get('f6', '-')",
+        "high": "parse(item.get('f15'))",
+        "low": "parse(item.get('f16'))",
+        "open": "parse(item.get('f17'))",
+        "pre_close": "parse(item.get('f18'))"
+      }
+    },
+    "market_index_all_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2delay.eastmoney.com/api/qt/clist/get; fs=b:MK0010",
+      "file": "levistock/market/market_index_em.py",
+      "line": 137,
+      "sha256_normalized_utf8": "0722554427fe933486007a83df4415d8a805d2b42179fa5203ea1930c929cdfe",
+      "client_field_expressions": {
+        "code": "str(item.get('f12', ''))",
+        "price": "parse(item.get('f2'))",
+        "change_pct": "parse(item.get('f3'))",
+        "change_amt": "parse(item.get('f4'))",
+        "volume": "item.get('f5', '-')",
+        "amount": "item.get('f6', '-')",
+        "high": "parse(item.get('f15'))",
+        "low": "parse(item.get('f16'))",
+        "open": "parse(item.get('f17'))",
+        "pre_close": "parse(item.get('f18'))"
+      }
+    },
+    "sector_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2delay.eastmoney.com/api/qt/clist/get",
+      "file": "levistock/sector/sector_em.py",
+      "line": 40,
+      "sha256_normalized_utf8": "3da089cb2867beeae7bab8cf4a607a0987cbed5e14c299899e5171feb93d2e7b",
+      "client_field_expressions": {
+        "sector_code": "item.get('f12', '-')",
+        "sector_name": "item.get('f14', '-')",
+        "price": "item.get('f2', '-')",
+        "change_pct": "item.get('f3', '-')",
+        "change_amt": "item.get('f4', '-')",
+        "volume": "item.get('f5', '-')",
+        "amount": "item.get('f6', '-')",
+        "amplitude": "item.get('f7', '-')",
+        "turnover_rate": "item.get('f8', '-')",
+        "total_market": "item.get('f20', '-')",
+        "main_inflow": "item.get('f62', '-')",
+        "lead_stock_name": "item.get('f128', '-')",
+        "lead_stock_code": "item.get('f140', '-')",
+        "lead_stock_chg": "item.get('f136', '-')",
+        "up_count": "item.get('f104', '-')",
+        "down_count": "item.get('f105', '-')",
+        "top_drop_name": "item.get('f207', '-')",
+        "top_drop_code": "item.get('f208', '-')"
+      }
+    },
+    "sector_stocks_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2delay.eastmoney.com/api/qt/clist/get",
+      "file": "levistock/sector/sector_em.py",
+      "line": 160,
+      "sha256_normalized_utf8": "3da089cb2867beeae7bab8cf4a607a0987cbed5e14c299899e5171feb93d2e7b",
+      "client_field_expressions": {
+        "stock_code": "item.get('f12', '-')",
+        "stock_name": "item.get('f14', '-')"
+      }
+    },
+    "sector_stock_belong_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2delay.eastmoney.com/api/qt/ulist.np/get",
+      "file": "levistock/sector/sector_em.py",
+      "line": 245,
+      "sha256_normalized_utf8": "3da089cb2867beeae7bab8cf4a607a0987cbed5e14c299899e5171feb93d2e7b",
+      "client_field_expressions": {
+        "stock_code": "str(item.get('f12', ''))",
+        "stock_name": "str(item.get('f14', ''))",
+        "sector_name": "str(item.get('f100', '-'))"
+      }
+    },
+    "stocks_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2delay.eastmoney.com/api/qt/ulist.np/get",
+      "file": "levistock/stock/stock_em.py",
+      "line": 198,
+      "sha256_normalized_utf8": "fe24a18a4444e7b198d134df05c1a1ebdcd5dc4220433eb77315739551fa538f",
+      "client_field_expressions": {
+        "stock_code": "str(item.get('f12', ''))",
+        "stock_name": "str(item.get('f14', ''))",
+        "price": "item.get('f2', '-')",
+        "change_pct": "item.get('f3', '-')",
+        "change_amt": "item.get('f4', '-')",
+        "volume": "item.get('f5', '-')",
+        "amount": "item.get('f6', '-')",
+        "amplitude": "item.get('f7', '-')",
+        "turnover_rate": "item.get('f8', '-')",
+        "pe_ttm": "item.get('f9', '-')",
+        "volume_ratio": "item.get('f10', '-')",
+        "high": "item.get('f15', '-')",
+        "low": "item.get('f16', '-')",
+        "open": "item.get('f17', '-')",
+        "pre_close": "item.get('f18', '-')",
+        "total_market": "item.get('f20', '-')",
+        "circ_market": "item.get('f21', '-')",
+        "pb": "item.get('f23', '-')"
+      }
+    },
+    "stock_changes_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2ex.eastmoney.com/getAllStockChanges",
+      "file": "levistock/stock/stock_changes_em.py",
+      "line": 48,
+      "sha256_normalized_utf8": "9cbcb689dee3fd0f21c72a16b36651ba625e3dd6c67cb3b8c07410282eefb5b5",
+      "client_field_expressions": {
+        "market": "str(item.get('m', ''))",
+        "change_pct": "item.get('i', '-')"
+      }
+    },
+    "stock_dt_pool_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2ex.eastmoney.com/getTopicDTPool",
+      "file": "levistock/stock/stock_ztdt_em.py",
+      "line": 134,
+      "sha256_normalized_utf8": "750e0a6a6b70caed19a97b666c757d548de051678f097db955afcd7a1193027f",
+      "client_field_expressions": {
+        "stock_code": "str(item.get('c', ''))",
+        "stock_name": "str(item.get('n', ''))",
+        "market": "str(item.get('m', ''))",
+        "change_pct": "item.get('zdp', '-')",
+        "amount": "item.get('amount', '-')",
+        "circ_market": "item.get('ltsz', '-')",
+        "circ_share": "item.get('tshare', '-')",
+        "turnover_rate": "item.get('hs', '-')",
+        "days": "item.get('days', '-')",
+        "last_dt_time": "str(item.get('lbt', ''))",
+        "seal_amount": "item.get('fba', '-')",
+        "main_inflow": "item.get('fund', '-')",
+        "sector": "str(item.get('hybk', ''))"
+      }
+    },
+    "stock_yesterday_zt_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2ex.eastmoney.com/getYesterdayZTPool",
+      "file": "levistock/stock/stock_ztdt_em.py",
+      "line": 231,
+      "sha256_normalized_utf8": "750e0a6a6b70caed19a97b666c757d548de051678f097db955afcd7a1193027f",
+      "client_field_expressions": {
+        "stock_code": "str(item.get('c', ''))",
+        "stock_name": "str(item.get('n', ''))",
+        "market": "str(item.get('m', ''))",
+        "change_pct": "item.get('zdp', '-')",
+        "amount": "item.get('amount', '-')",
+        "circ_market": "item.get('ltsz', '-')",
+        "turnover_rate": "item.get('hs', '-')",
+        "amplitude": "item.get('zf', '-')",
+        "open_ratio": "item.get('zs', '-')",
+        "yesterday_time": "str(item.get('yfbt', ''))",
+        "yesterday_cont": "item.get('ylbc', '-')",
+        "sector": "str(item.get('hybk', ''))",
+        "zt_days": "zttj.get('days', '-')",
+        "zt_count": "zttj.get('ct', '-')"
+      }
+    },
+    "stock_zt_pool_em": {
+      "provider": "eastmoney",
+      "endpoint": "push2ex.eastmoney.com/getTopicZTPool",
+      "file": "levistock/stock/stock_ztdt_em.py",
+      "line": 33,
+      "sha256_normalized_utf8": "750e0a6a6b70caed19a97b666c757d548de051678f097db955afcd7a1193027f",
+      "client_field_expressions": {
+        "stock_code": "str(item.get('c', ''))",
+        "stock_name": "str(item.get('n', ''))",
+        "market": "str(item.get('m', ''))",
+        "change_pct": "item.get('zdp', '-')",
+        "amount": "item.get('amount', '-')",
+        "circ_market": "item.get('ltsz', '-')",
+        "circ_share": "item.get('tshare', '-')",
+        "turnover_rate": "item.get('hs', '-')",
+        "continuous": "item.get('lbc', '-')",
+        "first_zt_time": "str(item.get('fbt', ''))",
+        "last_zt_time": "str(item.get('lbt', ''))",
+        "main_inflow": "item.get('fund', '-')",
+        "open_times": "item.get('zbc', '-')",
+        "sector": "str(item.get('hybk', ''))",
+        "zt_days": "item.get('zttj', {}).get('days', '-')",
+        "zt_count": "item.get('zttj', {}).get('ct', '-')"
+      }
+    },
+    "sector_ranking_kph": {
+      "provider": "kph",
+      "endpoint": "RealRankingInfo / ZhiShuRanking",
+      "file": "levistock/sector/sector_ranking_kph.py",
+      "line": 62,
+      "sha256_normalized_utf8": "7f76664501129ad4792f5bdefc1578f14fce02bf252ab7af90dd1a1322947ad3",
+      "client_field_expressions": {
+        "plate_id": "row[0] (client mapping)",
+        "plate_name": "row[1] (client mapping)",
+        "amount": "row[2] (client mapping)",
+        "change_pct": "row[3] (client mapping)",
+        "amplitude": "row[4] (client mapping)",
+        "net_inflow": "row[5] (client mapping)",
+        "net_inflow_5d": "row[6] (client mapping)",
+        "buy_amount": "row[7] (client mapping)",
+        "sell_amount": "row[8] (client mapping)",
+        "turnover_rate": "row[9] (client mapping)",
+        "market_cap": "row[10] (client mapping)",
+        "avg_change": "row[11] (client mapping)",
+        "stock_count": "row[17] (client mapping)",
+        "change_pct2": "row[18] (client mapping)"
+      }
+    },
+    "sector_stocks_his_kph": {
+      "provider": "kph",
+      "endpoint": "ZhiShuStockList_W8 / ZhiShuRanking",
+      "file": "levistock/sector/sector_stocks_his_kph.py",
+      "line": 61,
+      "sha256_normalized_utf8": "9d238c186d163e02b2175ffe3ef5e37b60e9c0711435dedc6413fdd0ef1887c6",
+      "client_field_expressions": {
+        "code": "row[0] (client mapping)",
+        "name": "row[1] (client mapping)",
+        "tags": "row[4] (client mapping)",
+        "price": "row[5] (client mapping)",
+        "change_pct": "row[6] (client mapping)",
+        "amount": "row[7] (client mapping)",
+        "turnover_rate": "row[8] (client mapping)",
+        "float_amount": "row[10] (client mapping)",
+        "main_buy": "row[11] (client mapping)",
+        "main_sell": "row[12] (client mapping)",
+        "main_net": "row[13] (client mapping)",
+        "buy_ratio": "row[14] (client mapping)",
+        "sell_ratio": "row[15] (client mapping)",
+        "net_ratio": "row[16] (client mapping)",
+        "limit_tag": "row[23] (client mapping)",
+        "rank_tag": "row[24] (client mapping)",
+        "recent_chg": "row[33] (client mapping)",
+        "limit_count": "row[40] (client mapping)",
+        "chg_1d": "row[62] (client mapping)",
+        "chg_5d": "row[63] (client mapping)",
+        "chg_20d": "row[64] (client mapping)"
+      }
+    },
+    "get_zttt": {
+      "provider": "kph",
+      "endpoint": "GetZhangTingTianTi / FuPanLa",
+      "file": "levistock/stock/stock_fupanla_kph.py",
+      "line": 48,
+      "sha256_normalized_utf8": "507da265eb9f45a94b179f28e8b31482bddc15f1c34af783127c4b25a3204375",
+      "client_field_expressions": {}
+    },
+    "get_pmsl": {
+      "provider": "kph",
+      "endpoint": "GetPMSL_PMLD / FuPanLa",
+      "file": "levistock/stock/stock_fupanla_kph.py",
+      "line": 81,
+      "sha256_normalized_utf8": "507da265eb9f45a94b179f28e8b31482bddc15f1c34af783127c4b25a3204375",
+      "client_field_expressions": {}
+    },
+    "sector_industry_cls": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/web_quote/plate/plate_list",
+      "file": "levistock/sector/sector_cls.py",
+      "line": 19,
+      "sha256_normalized_utf8": "a8deef324b204c868324359ab954208f162a839ea7343b81c88ba092cda6303f",
+      "client_field_expressions": {
+        "secu_name": "item.get('secu_name', '')",
+        "secu_code": "item.get('secu_code', '')",
+        "change": "item.get('change', 0)",
+        "main_fund_diff": "item.get('main_fund_diff', 0)",
+        "limit_up": "item.get('limit_up', 0)",
+        "limit_down": "item.get('limit_down', 0)",
+        "limit_up_num": "item.get('limit_up_num', 0)",
+        "limit_down_num": "item.get('limit_down_num', 0)",
+        "trade_status": "item.get('trade_status', '')",
+        "first_stock": "item.get('first_stock', {})"
+      }
+    },
+    "get_sector_heat": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/v2/quote/a/plate/plate_heat_list",
+      "file": "levistock/sector/sector_heat_cls.py",
+      "line": 37,
+      "sha256_normalized_utf8": "12fe336e3cdc5b8f8030593317f6a33ba1bf9a3f350873726710c0805bcea78c",
+      "client_field_expressions": {}
+    },
+    "get_sector_rotation": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/v2/quote/a/plate/rotation",
+      "file": "levistock/sector/sector_rotation_cls.py",
+      "line": 37,
+      "sha256_normalized_utf8": "130f10271ec7c6bd45f92494a68cfe3df104b940267b0e3999b1deda545dd77c",
+      "client_field_expressions": {}
+    },
+    "market_wind_cls": {
+      "provider": "cls",
+      "endpoint": "api3.cls.cn/v2/todayTuyere",
+      "file": "levistock/market/market_wind_cls.py",
+      "line": 49,
+      "sha256_normalized_utf8": "2ba5284d5fbd5d9efb4e9e8877954a3d08092685f2ac28c66a46f9983de51252",
+      "client_field_expressions": {
+        "plate_code": "item.get('plate_code', '')",
+        "plate_name": "item.get('title', '')",
+        "catalyst": "item.get('interpret', '')"
+      }
+    },
+    "market_wind_stocks_cls": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/v2/quote/a/plate/tuyere/stocks",
+      "file": "levistock/market/market_wind_cls.py",
+      "line": 103,
+      "sha256_normalized_utf8": "2ba5284d5fbd5d9efb4e9e8877954a3d08092685f2ac28c66a46f9983de51252",
+      "client_field_expressions": {
+        "secu_code": "item.get('secu_code', '')",
+        "secu_name": "item.get('secu_name', '')",
+        "last_px": "item.get('last_px', '-')",
+        "change": "item.get('change', '-')",
+        "continuous": "item.get('continuous', '-')"
+      }
+    },
+    "market_mainline_cls": {
+      "provider": "cls",
+      "endpoint": "api3.cls.cn/v2/dingPan/mainline",
+      "file": "levistock/market/market_wind_cls.py",
+      "line": 171,
+      "sha256_normalized_utf8": "2ba5284d5fbd5d9efb4e9e8877954a3d08092685f2ac28c66a46f9983de51252",
+      "client_field_expressions": {}
+    },
+    "stock_kline_cls": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/quote/stock/kline",
+      "file": "levistock/stock/stock_kline_cls.py",
+      "line": 130,
+      "sha256_normalized_utf8": "b062c6b26732a5e29f9b21928c319aa255dc33792963a8012b0f54d4435c43aa",
+      "client_field_expressions": {}
+    },
+    "stock_timeline_cls": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/quote/stock/tline",
+      "file": "levistock/stock/stock_kline_cls.py",
+      "line": 56,
+      "sha256_normalized_utf8": "b062c6b26732a5e29f9b21928c319aa255dc33792963a8012b0f54d4435c43aa",
+      "client_field_expressions": {}
+    },
+    "stock_zt_pool_cls": {
+      "provider": "cls",
+      "endpoint": "x-quote.cls.cn/quote/index/up_down_analysis",
+      "file": "levistock/stock/stock_zt_cls.py",
+      "line": 21,
+      "sha256_normalized_utf8": "f43ffd9f74b7dcd29229574f6140bcb554ffa8b1f6598d1f1042c64716fd3e1c",
+      "client_field_expressions": {
+        "secu_code": "item.get('secu_code', '')",
+        "secu_name": "item.get('secu_name', '')",
+        "last_px": "item.get('last_px', '-')",
+        "change": "item.get('change', '-')",
+        "up_reason": "item.get('up_reason', '')"
+      }
+    },
+    "news_telegraph_cls": {
+      "provider": "cls",
+      "endpoint": "api3.cls.cn/v1/roll/get_roll_list",
+      "file": "levistock/news/news_cls.py",
+      "line": 81,
+      "sha256_normalized_utf8": "d3edd5ac46bc753c37deb9eb929970e5bf26dcf983c3bd9c3549cd1e7595980f",
+      "client_field_expressions": {}
+    },
+    "stock_hot_rank_ths": {
+      "provider": "ths+eastmoney",
+      "endpoint": "THS hot_list; price/change enrichment via Eastmoney ulist",
+      "file": "levistock/stock/stock_hot_ths.py",
+      "line": 108,
+      "sha256_normalized_utf8": "cbe5703911231db04d6bd23452cd69e8bac3fd874b7c85d8cc7b1effd78c833d",
+      "client_field_expressions": {
+        "code": "item.get('code', '')",
+        "name": "item.get('name', '')",
+        "tag": "item.get('tag', {})"
+      }
+    },
+    "stock_strategy_wencai": {
+      "provider": "wencai",
+      "endpoint": "www.iwencai.com/stockpick/load-data",
+      "file": "levistock/stock/stock_strategy_wencai.py",
+      "line": 38,
+      "sha256_normalized_utf8": "71d07b5ac155e2c94f3a34ba942f68f68850119a37ec1bc1083f726b6e90f5b2",
+      "client_field_expressions": {
+        "title": "result_map.get('title', [])",
+        "result": "result_map.get('result', [])"
+      }
+    }
+  },
+  "kpl_reference_commit": "f6338a0aa0c0743c0a4f696f75bec452ccbff647",
+  "kpl_document_url": "https://github.com/LowellLee/kpl/blob/f6338a0aa0c0743c0a4f696f75bec452ccbff647/KPL接口.md",
+  "kpl_document_sha256_normalized_utf8": "c6e739f18fe8a1605a6e40e0a117a8b3fe7be309e3cf17beca30778c32fbb071",
+  "kpl_samples": {
+    "28": {
+      "endpoint": "GetStockPanKou / StockL2Data / apphwhq.longhuvip.com",
+      "paths": [
+        "code",
+        "day",
+        "errcode",
+        "name",
+        "preclose_px",
+        "real.TTMPeRate",
+        "real.actualcirculation_value",
+        "real.amount_in",
+        "real.amount_out",
+        "real.amplitude",
+        "real.avg_px",
+        "real.circulation_amount",
+        "real.circulation_value",
+        "real.down_px",
+        "real.dyn_pb_rate",
+        "real.entrust_rate",
+        "real.high_px",
+        "real.jtPeRate",
+        "real.last_px",
+        "real.low_px",
+        "real.market_value",
+        "real.open_px",
+        "real.pe_rate",
+        "real.phcj_turnover",
+        "real.phcj_volume",
+        "real.px_change",
+        "real.px_change_rate",
+        "real.time",
+        "real.total_amount",
+        "real.total_shares",
+        "real.total_turnover",
+        "real.turnover_ratio",
+        "real.up_px",
+        "real.vol_ratio",
+        "sourcetype",
+        "status",
+        "ts",
+        "ttag",
+        "weituo.avg_askpx",
+        "weituo.avg_bidpx",
+        "weituo.b1",
+        "weituo.b10",
+        "weituo.b2",
+        "weituo.b3",
+        "weituo.b4",
+        "weituo.b5",
+        "weituo.b6",
+        "weituo.b7",
+        "weituo.b8",
+        "weituo.b9",
+        "weituo.s1",
+        "weituo.s10",
+        "weituo.s2",
+        "weituo.s3",
+        "weituo.s4",
+        "weituo.s5",
+        "weituo.s6",
+        "weituo.s7",
+        "weituo.s8",
+        "weituo.s9",
+        "weituo.totalb",
+        "weituo.totals"
+      ]
+    },
+    "10": {
+      "endpoint": "GetKLineDay_W14 / StockLineData / apphis.longhuvip.com",
+      "paths": [
+        "CQ",
+        "StockID",
+        "Time",
+        "bal",
+        "errcode",
+        "firstPre",
+        "name",
+        "state",
+        "state1",
+        "stateZT",
+        "ttag",
+        "turnover",
+        "vol",
+        "x",
+        "y"
+      ]
+    }
+  }
+}

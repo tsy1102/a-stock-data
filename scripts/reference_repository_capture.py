@@ -19,6 +19,7 @@ from typing import Any, Callable, Mapping
 from urllib.error import URLError
 
 from scripts.axdata_crosswalk_summary import read_summary
+from scripts.reference_field_semantics import reference_semantic_warnings
 from stock_common.levistock_contracts import QUARANTINED_AXDATA_INTERFACES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -1078,6 +1079,7 @@ class _DailyReferenceCapture:
             "record_count": len(records),
             "records": records,
             "response_meta": response_meta,
+            "semantic_warnings": reference_semantic_warnings(interface_id),
             "request_started_at": started,
             "request_finished_at": finished,
             "requests_added": self.gateway.request_counts[source_code] - request_count_before,

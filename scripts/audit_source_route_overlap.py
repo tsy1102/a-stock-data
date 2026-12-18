@@ -17,6 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.raw_capture_store import FIELD_VERIFICATION_ROOT, read_capture_json
+from scripts.reference_field_semantics import reference_semantic_warnings
 from scripts.reference_repository_capture import LIMIT_UP_PROJECT_FIELDS
 
 DEFAULT_DATES = ("20261203", "20261204", "20261208", "20261214")
@@ -67,11 +68,20 @@ def _raw(folder: Path, source: str) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def _compare(counts: dict[str, Counter], field: str, left: Any, right: Any) -> None:
+def _compare(
+    counts: dict[str, Counter],
+    field: str,
+    left: Any,
+    right: Any,
+    *,
+    semantic_conflict: bool = False,
+) -> None:
     if left is None or right is None:
         status = "both_null" if left is None and right is None else "one_null"
     else:
         status = "equal" if _same(left, right) else "different"
+        if semantic_conflict:
+            status += "_with_semantic_conflict"
     counts[field][status] += 1
 
 
@@ -268,7 +278,13 @@ def audit_day(folder: Path, *, include_reference: bool = True) -> dict[str, Any]
                             numeric = _number(value)
                             if field == "amount" and numeric is not None:
                                 value = numeric / 10000
-                            _compare(counts["axdata_tencent"], field, value, raw[index])
+                            _compare(
+                                counts["axdata_tencent"],
+                                field,
+                                value,
+                                raw[index],
+                                semantic_conflict=field in reference_semantic_warnings(interface),
+                            )
                 elif interface == "eastmoney_stock_realtime_snapshot":
                     mapping = {
                         "symbol": "f12",
@@ -301,6 +317,7 @@ def audit_day(folder: Path, *, include_reference: bool = True) -> dict[str, Any]
                                 field,
                                 row.get(field),
                                 other.get(raw_field),
+                                semantic_conflict=field in reference_semantic_warnings(interface),
                             )
                 elif interface == "eastmoney_research_reports":
                     mapping = {

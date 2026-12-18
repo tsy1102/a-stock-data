@@ -237,24 +237,31 @@ def collect_eltdx(pool: list, failure_marker_fn: Callable[[Any], Any], lite: boo
                 if not isinstance(snapshot_result, list)
                 else snapshot_result
             )
+            _entries: list[tuple[Any, Any]]
             if isinstance(_batch_snaps, dict):
-                for _key, _value in _batch_snaps.items():
-                    _snap_map[_ecode(str(_key))] = _value
+                _entries = list(_batch_snaps.items())
             elif isinstance(_batch_snaps, (list, tuple)):
-                for _index, _entry in enumerate(_batch_snaps):
-                    _reported_code = (
-                        getattr(_entry, "full_code", None)
-                        or getattr(_entry, "code", None)
-                        or (
-                            _entry.get("full_code") or _entry.get("code")
-                            if isinstance(_entry, dict)
-                            else None
-                        )
+                _entries = [(None, entry) for entry in _batch_snaps]
+            else:
+                return
+            for _key, _entry in _entries:
+                _reported_code = (
+                    getattr(_entry, "full_code", None)
+                    or getattr(_entry, "code", None)
+                    or (
+                        _entry.get("full_code") or _entry.get("code")
+                        if isinstance(_entry, dict)
+                        else None
                     )
-                    if _reported_code:
-                        _snap_map[_ecode(str(_reported_code))] = _entry
-                    elif _index < len(requested_codes):
-                        _snap_map[requested_codes[_index]] = _entry
+                )
+                # A partial batch may omit rows. Position cannot identify a security.
+                _key_code = _ecode(str(_key)) if _key is not None else None
+                _entry_code = _ecode(str(_reported_code)) if _reported_code else None
+                if _key_code and _entry_code and _key_code != _entry_code:
+                    continue
+                _identity = _entry_code or _key_code
+                if _identity in requested_codes:
+                    _snap_map[_identity] = _entry
 
         if _a:
             try:

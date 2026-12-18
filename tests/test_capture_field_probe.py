@@ -2038,6 +2038,44 @@ def test_eltdx_capture_keeps_partial_snapshot_batch_and_retries_only_missing_cod
     )
 
 
+def test_eltdx_partial_snapshot_without_identity_never_uses_position(monkeypatch):
+    class FakeHelpers:
+        def limit_ladder(self, **_kwargs):
+            return SimpleNamespace(rows=[])
+
+        def theme_strength_rank(self, **_kwargs):
+            return SimpleNamespace(rows=[])
+
+        def realtime_rank(self):
+            return []
+
+        def shortline_indicators(self, codes):
+            return SimpleNamespace(rows=[{"full_code": code} for code in codes])
+
+    calls = []
+
+    def snapshots(codes, *, on_missing="raise"):
+        calls.append(list(codes))
+        if len(codes) > 1:
+            return [{"last_price": 99.0}, {"full_code": "sz000001", "last_price": 20.0}]
+        return [{"full_code": codes[0], "last_price": 10.0}]
+
+    client = SimpleNamespace(
+        helpers=FakeHelpers(),
+        quotes=SimpleNamespace(get_snapshots=snapshots),
+        close=lambda: None,
+    )
+    fake_eltdx = ModuleType("eltdx")
+    fake_eltdx.TdxClient = lambda **_kwargs: client
+    monkeypatch.setitem(sys.modules, "eltdx", fake_eltdx)
+
+    result = capture_probe.collect_eltdx([{"code": "600000"}, {"code": "000001"}], lite=True)
+
+    assert calls == [["sh600000", "sz000001"], ["sh600000"]]
+    assert result["stocks"]["600000"]["quote_snapshot"]["last_price"] == 10.0
+    assert result["stocks"]["000001"]["quote_snapshot"]["last_price"] == 20.0
+
+
 def test_eltdx_capture_does_not_request_unused_f10_news(monkeypatch):
     class FakeHelpers:
         def limit_ladder(self, **_kwargs):

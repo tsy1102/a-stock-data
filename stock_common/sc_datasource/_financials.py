@@ -130,8 +130,22 @@ async def get_stock_info_async(session: Any, code: str) -> Dict[str, Any]:
     return await asyncio.to_thread(get_stock_info, code)
 
 
+def _reports_for_security(rows: Any, code: str) -> List[Dict[str, Any]]:
+    """Keep only report rows whose upstream stockCode matches the request."""
+    if not isinstance(rows, list):
+        return []
+    expected = str(code).strip()
+    if not re.fullmatch(r"[0-9]{6}", expected):
+        return []
+    return [
+        row
+        for row in rows
+        if isinstance(row, dict) and str(row.get("stockCode") or "").strip() == expected
+    ]
+
+
 @cached(category="reports", ttl_seconds=TTL["reports"])
-def get_reports(code: str, max_pages: int = 3) -> List[Dict[str, Any]]:
+def _get_reports_cached(code: str, max_pages: int = 3) -> List[Dict[str, Any]]:
     """东财研报列表查询（个股研报，qType=0）。
 
     Args:
@@ -165,11 +179,16 @@ def get_reports(code: str, max_pages: int = 3) -> List[Dict[str, Any]]:
             rows = r.json().get("data") or []
             if not rows:
                 break
-            all_records.extend(rows)
+            all_records.extend(_reports_for_security(rows, code))
         except Exception as _e:
             _debug_log(f"datasource get_reports page {page} ({code}): {_e}")
             break
     return all_records
+
+
+def get_reports(code: str, max_pages: int = 3) -> List[Dict[str, Any]]:
+    """Return individual reports for the requested security only."""
+    return _reports_for_security(_get_reports_cached(code, max_pages), code)
 
 
 def extract_report_valuation(reports: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -263,7 +282,7 @@ async def get_reports_async(session: Any, code: str, max_pages: int = 3) -> List
             rows = d.get("data") or []
             if not isinstance(rows, list) or not rows:
                 break
-            all_records.extend(row for row in rows if isinstance(row, dict))
+            all_records.extend(_reports_for_security(rows, code))
         except Exception as _e:
             _debug_log(f"datasource get_reports_async page {page} ({code}): {_e}")
             break

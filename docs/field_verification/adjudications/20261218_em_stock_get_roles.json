@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-em-stock-role-f106",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f106"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f106",
+        "meaning": "待破解",
+        "unit": "-"
+      },
+      "canonical": "eastmoney_stock_get_f106",
+      "meaning": "东方财富 stock/get 展示的平盘家数。仅适用于相应证券或指数类型，普通个股的占位值不表示零。",
+      "unit": "家",
+      "rationale": "官方 vendor.js 模块 3144 将中文展示标签绑定该 fid，模块 3317 使用同一映射请求 stock/get 并读取响应。项目使用 fltt=2，官方为 fltt=1；不据此推定原始缩放和数据日。",
+      "source_contract": {
+        "authority": "东方财富网行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f106",
+        "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-role-f134",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f134"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "f134",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f134",
+      "meaning": "东方财富 stock/get 展示的行业板块的成分股数。仅适用于相应证券或指数类型，普通个股的占位值不表示零。",
+      "unit": "只",
+      "rationale": "官方 vendor.js 模块 3144 将中文展示标签绑定该 fid，模块 3317 使用同一映射请求 stock/get 并读取响应。项目使用 fltt=2，官方为 fltt=1；不据此推定原始缩放和数据日。",
+      "source_contract": {
+        "authority": "东方财富网行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f134",
+        "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    },
+    {
+      "id": "20261218-em-stock-role-f199",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-push2(stock/get)",
+        "code": "f199"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "aggregate_status_scope_unresolved",
+      "previous": {
+        "canonical": "",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_stock_get_f199",
+      "meaning": "东方财富 stock/get 展示的AB股比价。仅适用于相应证券或指数类型，普通个股的占位值不表示零。",
+      "unit": "",
+      "rationale": "官方 vendor.js 模块 3144 将中文展示标签绑定该 fid，模块 3317 使用同一映射请求 stock/get 并读取响应。项目使用 fltt=2，官方为 fltt=1；不据此推定原始缩放和数据日。",
+      "source_contract": {
+        "authority": "东方财富网行情官方前端脚本",
+        "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+        "path": "/api/qt/stock/get response field f199",
+        "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+        "url": "https://quote.eastmoney.com/sh600000.html"
+      }
+    }
+  ]
+}

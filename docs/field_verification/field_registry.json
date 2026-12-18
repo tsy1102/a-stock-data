@@ -7,7 +7,7 @@
     "note": "source_fields 是逐源完整路径权威记录；fields 是兼容聚合视图。Levistock 历史混合身份的 175 条结构化记录已按逐字段映射重分类。历史原文中额外解析到的 56 个 token 不在迁移前的结构化注册表中，继续保留在只读档案，不提升为当前字段记录。状态冲突与历史证据保存在 source_fields。source_field_addenda 只允许有 E3 文件证据且经 parity 校验的增补，不覆盖 field_source_reference.md 历史原文。",
     "format_note": "JSON（YAML 严格子集，零依赖）。原计划 YAML 因环境无 pyyaml/ruamel 改 JSON。",
     "source_field_stats": {
-      "aggregate_status_scope_unresolved": 107,
+      "aggregate_status_scope_unresolved": 102,
       "collector_output_container": 23,
       "disproved": 441,
       "empirical_duplicate_alias": 3,
@@ -30,12 +30,12 @@
       "source_scoped_reference_status": 2,
       "status_missing": 2,
       "unresolved": 6,
-      "unverified": 391,
-      "verified": 2303,
+      "unverified": 386,
+      "verified": 2308,
       "verified_by_empirical_addendum": 511,
       "verified_by_manual_public_data_semantic_adjudication": 6,
       "verified_by_public_web_observation": 29,
-      "verified_by_source_contract": 914
+      "verified_by_source_contract": 919
     },
     "updated_at": "2026-12-10"
   },
@@ -16018,16 +16018,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
+        "canonical_differs",
+        "meaning_differs",
+        "unit_incomplete"
       ]
     },
     {
@@ -16042,16 +16042,16 @@
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "canonical_incomplete",
-        "meaning_incomplete",
-        "source_statuses_differ"
+        "canonical_differs",
+        "meaning_differs",
+        "unit_incomplete"
       ]
     },
     {
@@ -16257,18 +16257,21 @@
         "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "f123",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "unverified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "meaning_incomplete"
+        "canonical_differs",
+        "meaning_incomplete",
+        "source_statuses_differ",
+        "unit_incomplete"
       ]
     },
     {
@@ -16279,20 +16282,20 @@
         "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "f124",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "✅",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "verified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "meaning_incomplete",
-        "source_statuses_differ",
-        "unit_incomplete"
+        "canonical_differs",
+        "meaning_differs",
+        "unit_differs"
       ]
     },
     {
@@ -16303,18 +16306,21 @@
         "东财-ulist239(np/get)"
       ],
       "section": "",
-      "canonical": "f125",
+      "canonical": "",
       "meaning": "",
       "unit": "",
       "status_raw": "",
-      "status": "unverified",
+      "status": "conflict",
       "source_statuses": {
-        "东财-push2(stock/get)": "unverified",
+        "东财-push2(stock/get)": "verified",
         "东财-ulist239(np/get)": "unverified"
       },
-      "aggregation_status": "incomplete",
+      "aggregation_status": "ambiguous",
       "aggregation_issues": [
-        "meaning_incomplete"
+        "canonical_differs",
+        "meaning_incomplete",
+        "source_statuses_differ",
+        "unit_incomplete"
       ]
     },
     {
@@ -49915,6 +49921,21 @@
       "东财-push2(stock/get)"
     ],
     "eastmoney_stock_get_f199": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f114": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f115": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f123": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f124": [
+      "东财-push2(stock/get)"
+    ],
+    "eastmoney_stock_get_f125": [
       "东财-push2(stock/get)"
     ]
   },
@@ -205449,13 +205470,15 @@
       "code": "f114",
       "identity": "东财-push2(stock/get)::f114",
       "path": "f114",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f114",
+      "meaning": "东方财富 stock/get 官方前端展示的下跌家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+      "unit": "家",
+      "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f114#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f114#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -205466,9 +205489,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-relative-f114"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-relative-f114"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f114#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f114",
+          "meaning": "东方财富 stock/get 官方前端展示的下跌家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+          "unit": "家",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-relative-f114",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-relative-f114",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f114",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f114",
+              "meaning": "东方财富 stock/get 官方前端展示的下跌家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+              "unit": "家"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f114",
@@ -205482,20 +205541,58 @@
         "meaning": "市盈率(静态/年报 LYR)",
         "unit": "",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-relative-f114",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_relative.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f114",
+              "meaning": "东方财富 stock/get 官方前端展示的下跌家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+              "unit": "家"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 Yi 标签、fid 与格式化实参直接绑定；模块 3317 stock/get 请求使用该映射。项目 fltt=2，官方前端 fltt=1；裁决仅确认展示角色和单位，不推定缺值、日期或缩放。",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f114",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
       "code": "f115",
       "identity": "东财-push2(stock/get)::f115",
       "path": "f115",
-      "canonical": "",
-      "meaning": "",
-      "unit": "",
-      "section": "",
-      "sections": [],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "canonical": "eastmoney_stock_get_f115",
+      "meaning": "东方财富 stock/get 官方前端展示的平盘家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+      "unit": "家",
+      "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f115#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+      "sections": [
+        "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f115#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
+      ],
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -205506,9 +205603,45 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-relative-f115"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-relative-f115"
         ]
       },
-      "reference_evidence": [],
+      "reference_evidence": [
+        {
+          "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f115#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f115",
+          "meaning": "东方财富 stock/get 官方前端展示的平盘家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+          "unit": "家",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-relative-f115",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-relative-f115",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f115",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f115",
+              "meaning": "东方财富 stock/get 官方前端展示的平盘家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+              "unit": "家"
+            }
+          }
+        }
+      ],
       "attribute_conflicts": {},
       "registry_aggregate": {
         "code": "f115",
@@ -205522,7 +205655,43 @@
         "meaning": "市盈率（TTM）",
         "unit": "",
         "section": "12.3.2 板块/排行 `ulist.np/get`（本次联网新发现）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-relative-f115",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_relative.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f115",
+              "meaning": "东方财富 stock/get 官方前端展示的平盘家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。",
+              "unit": "家"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 Yi 标签、fid 与格式化实参直接绑定；模块 3317 stock/get 请求使用该映射。项目 fltt=2，官方前端 fltt=1；裁决仅确认展示角色和单位，不推定缺值、日期或缩放。",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f115",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
@@ -206052,15 +206221,16 @@
       "code": "f123",
       "identity": "东财-push2(stock/get)::f123",
       "path": "f123",
-      "canonical": "f123",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_stock_get_f123",
+      "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数1月涨跌幅。具体比较指数及窗口计算规则未确认。",
+      "unit": "%",
       "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
       "sections": [
-        "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
+        "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
+        "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f123#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -206071,6 +206241,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-relative-f123"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-relative-f123"
         ]
       },
       "reference_evidence": [
@@ -206081,6 +206257,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f123#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f123",
+          "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数1月涨跌幅。具体比较指数及窗口计算规则未确认。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-relative-f123",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-relative-f123",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f123",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f123",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f123",
+              "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数1月涨跌幅。具体比较指数及窗口计算规则未确认。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -206096,22 +206301,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-relative-f123",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_relative.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f123",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f123",
+              "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数1月涨跌幅。具体比较指数及窗口计算规则未确认。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 Yi 标签、fid 与格式化实参直接绑定；模块 3317 stock/get 请求使用该映射。项目 fltt=2，官方前端 fltt=1；裁决仅确认展示角色和单位，不推定缺值、日期或缩放。",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f123",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
       "code": "f124",
       "identity": "东财-push2(stock/get)::f124",
       "path": "f124",
-      "canonical": "f124",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_stock_get_f124",
+      "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数3月涨跌幅。具体比较指数及窗口计算规则未确认。",
+      "unit": "%",
       "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
       "sections": [
-        "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
+        "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
+        "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f124#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -206122,6 +206364,12 @@
         ],
         "values": [
           "verified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-relative-f124"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-relative-f124"
         ]
       },
       "reference_evidence": [
@@ -206132,6 +206380,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f124#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f124",
+          "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数3月涨跌幅。具体比较指数及窗口计算规则未确认。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-relative-f124",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-relative-f124",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f124",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f124",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f124",
+              "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数3月涨跌幅。具体比较指数及窗口计算规则未确认。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -206147,22 +206424,59 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-relative-f124",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_relative.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f124",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f124",
+              "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数3月涨跌幅。具体比较指数及窗口计算规则未确认。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 Yi 标签、fid 与格式化实参直接绑定；模块 3317 stock/get 请求使用该映射。项目 fltt=2，官方前端 fltt=1；裁决仅确认展示角色和单位，不推定缺值、日期或缩放。",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f124",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",
       "code": "f125",
       "identity": "东财-push2(stock/get)::f125",
       "path": "f125",
-      "canonical": "f125",
-      "meaning": "",
-      "unit": "",
+      "canonical": "eastmoney_stock_get_f125",
+      "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数52周涨跌幅。具体比较指数及窗口计算规则未确认。",
+      "unit": "%",
       "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
       "sections": [
-        "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
+        "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）",
+        "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f125#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683"
       ],
-      "status": "unverified",
-      "status_resolution": "aggregate_status_scope_unresolved",
+      "status": "verified",
+      "status_resolution": "verified_by_source_contract",
       "status_evidence": {
         "reference_statuses": [],
         "reference_status_raw": [],
@@ -206173,6 +206487,12 @@
         ],
         "values": [
           "unverified"
+        ],
+        "adjudication_ids": [
+          "20261218-em-stock-relative-f125"
+        ],
+        "source_contract_adjudication_ids": [
+          "20261218-em-stock-relative-f125"
         ]
       },
       "reference_evidence": [
@@ -206183,6 +206503,35 @@
           "unit": "",
           "status_raw": "",
           "status": ""
+        },
+        {
+          "section": "source contract: 东方财富网行情官方前端脚本 · /api/qt/stock/get response field f125#vendor.js module 3144 Yi label and fid; module 3317 stock/get request @ retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+          "canonical": "eastmoney_stock_get_f125",
+          "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数52周涨跌幅。具体比较指数及窗口计算规则未确认。",
+          "unit": "%",
+          "status_raw": "人工核验上游契约 2026-12-18：20261218-em-stock-relative-f125",
+          "status": "verified",
+          "adjudication_id": "20261218-em-stock-relative-f125",
+          "evidence_basis": "authoritative_source_contract",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f125",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f125",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f125",
+              "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数52周涨跌幅。具体比较指数及窗口计算规则未确认。",
+              "unit": "%"
+            }
+          }
         }
       ],
       "attribute_conflicts": {},
@@ -206198,7 +206547,43 @@
         "meaning": "",
         "unit": "",
         "section": "12.3.1.2 push2 × ulist/tencent 全量对撞再确认（2026-09-04，修复锚池）"
-      }
+      },
+      "adjudications": [
+        {
+          "id": "20261218-em-stock-relative-f125",
+          "action": "verify_source_contract",
+          "status": "verified",
+          "reviewer": "Codex source-contract audit",
+          "reviewed_on": "2026-12-18",
+          "decision_file": "adjudications/20261218_em_stock_relative.json",
+          "evidence_basis": "authoritative_source_contract",
+          "previous_status": "unverified",
+          "status_resolution_change": {
+            "before": "aggregate_status_scope_unresolved",
+            "after": "verified_by_source_contract"
+          },
+          "metadata_change": {
+            "before": {
+              "canonical": "f125",
+              "meaning": "",
+              "unit": ""
+            },
+            "after": {
+              "canonical": "eastmoney_stock_get_f125",
+              "meaning": "东方财富 stock/get 官方前端展示的相对大盘指数52周涨跌幅。具体比较指数及窗口计算规则未确认。",
+              "unit": "%"
+            }
+          },
+          "rationale": "官方 vendor.js 模块 3144 Yi 标签、fid 与格式化实参直接绑定；模块 3317 stock/get 请求使用该映射。项目 fltt=2，官方前端 fltt=1；裁决仅确认展示角色和单位，不推定缺值、日期或缩放。",
+          "source_contract": {
+            "authority": "东方财富网行情官方前端脚本",
+            "revision": "retrieved 2026-11-26; SHA-256 504cabef35a0f41ceb8ab4905c911ad317f47e36eabf82e3775bed30acc6d683",
+            "path": "/api/qt/stock/get response field f125",
+            "locator": "vendor.js module 3144 Yi label and fid; module 3317 stock/get request",
+            "url": "https://quote.eastmoney.com/sh600000.html"
+          }
+        }
+      ]
     },
     {
       "source": "东财-push2(stock/get)",

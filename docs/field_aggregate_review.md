@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 193 个 code；聚合定义不完整 87 个 code；疑似合并文本 976 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 82 个 code；疑似合并文本 981 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -837,22 +837,22 @@
 | 东财-push2(stock/get) · `f113` | net_assets_per_share | 每股净资产（官方行情字段标签；本轮没有有效数值样本，单位与数值口径未核） | — | `verified` |
 | 东财-ulist239(np/get) · `f113` | f113 | 每股净资产 BPS | — | `verified` |
 
-### `f114` — incomplete
+### `f114` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f114` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f114` | eastmoney_stock_get_f114 | 东方财富 stock/get 官方前端展示的下跌家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。 | 家 | `verified` |
 | 东财-ulist239(np/get) · `f114` | f114 | 市盈率(静态/年报 LYR) | — | `verified` |
 
-### `f115` — incomplete
+### `f115` — ambiguous
 
-聚合问题：canonical_incomplete；meaning_incomplete；source_statuses_differ；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f115` | — | — | — | `unverified` |
+| 东财-push2(stock/get) · `f115` | eastmoney_stock_get_f115 | 东方财富 stock/get 官方前端展示的平盘家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。 | 家 | `verified` |
 | 东财-ulist239(np/get) · `f115` | f115 | 市盈率（TTM） | — | `verified` |
 
 ### `f116` — incomplete
@@ -929,31 +929,31 @@
 | 东财-push2(stock/get) · `f122` | f122 | 年初至今涨跌幅(%)（YTD, 前复权） | % | `verified` |
 | 东财-ulist239(np/get) · `f122` | — | — | — | `unverified` |
 
-### `f123` — incomplete
+### `f123` — ambiguous
 
-聚合问题：meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f123` | f123 | — | — | `unverified` |
+| 东财-push2(stock/get) · `f123` | eastmoney_stock_get_f123 | 东方财富 stock/get 官方前端展示的相对大盘指数1月涨跌幅。具体比较指数及窗口计算规则未确认。 | % | `verified` |
 | 东财-ulist239(np/get) · `f123` | f123 | — | — | `unverified` |
 
-### `f124` — incomplete
+### `f124` — ambiguous
 
-聚合问题：meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_differs；unit_differs；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f124` | f124 | — | — | `unverified` |
+| 东财-push2(stock/get) · `f124` | eastmoney_stock_get_f124 | 东方财富 stock/get 官方前端展示的相对大盘指数3月涨跌幅。具体比较指数及窗口计算规则未确认。 | % | `verified` |
 | 东财-ulist239(np/get) · `f124` | f124 | 行情更新时间戳 | Unix 秒 | `verified` |
 
-### `f125` — incomplete
+### `f125` — ambiguous
 
-聚合问题：meaning_incomplete；聚合状态：`unverified`。
+聚合问题：canonical_differs；meaning_incomplete；source_statuses_differ；unit_incomplete；聚合状态：`conflict`。
 
 | 来源身份 | 规范名 | 含义 | 单位 | 逐源状态 |
 |:--|:--|:--|:--|:--|
-| 东财-push2(stock/get) · `f125` | f125 | — | — | `unverified` |
+| 东财-push2(stock/get) · `f125` | eastmoney_stock_get_f125 | 东方财富 stock/get 官方前端展示的相对大盘指数52周涨跌幅。具体比较指数及窗口计算规则未确认。 | % | `verified` |
 | 东财-ulist239(np/get) · `f125` | f125 | — | — | `unverified` |
 
 ### `f126` — ambiguous
@@ -3217,7 +3217,12 @@
 | 东财-push2(stock/get) | `f108` | eps_ttm(f108) | 归母净利润 TTM 按当前总股本折算的每股收益；TTM 归母净利润 = 上年度全年归母净利润 + 本年度最新报告期年初至今归母净利润 - 上年度同期年初至今归母净利润，分母为 Push2 f84 当前总股本。不是扣非 EPS，也不推断法定基本/稀释 EPS 的加权平均股数口径。 | `verified` |
 | 东财-push2(stock/get) | `f110` | f110 | 市场标记（布尔 0/1，北交=0） | `verified` |
 | 东财-push2(stock/get) | `f113` | net_assets_per_share | 每股净资产（官方行情字段标签；本轮没有有效数值样本，单位与数值口径未核） | `verified` |
+| 东财-push2(stock/get) | `f114` | eastmoney_stock_get_f114 | 东方财富 stock/get 官方前端展示的下跌家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。 | `verified` |
+| 东财-push2(stock/get) | `f115` | eastmoney_stock_get_f115 | 东方财富 stock/get 官方前端展示的平盘家数。家数适用于市场或板块广度记录，个股占位不代表家数；相对涨跌幅的比较指数选择规则未确认。 | `verified` |
 | 东财-push2(stock/get) | `f118` | f118 | 市场/板块状态标记（≡ ulist:f107） | `verified` |
+| 东财-push2(stock/get) | `f123` | eastmoney_stock_get_f123 | 东方财富 stock/get 官方前端展示的相对大盘指数1月涨跌幅。具体比较指数及窗口计算规则未确认。 | `verified` |
+| 东财-push2(stock/get) | `f124` | eastmoney_stock_get_f124 | 东方财富 stock/get 官方前端展示的相对大盘指数3月涨跌幅。具体比较指数及窗口计算规则未确认。 | `verified` |
+| 东财-push2(stock/get) | `f125` | eastmoney_stock_get_f125 | 东方财富 stock/get 官方前端展示的相对大盘指数52周涨跌幅。具体比较指数及窗口计算规则未确认。 | `verified` |
 | 东财-push2(stock/get) | `f129` | eastmoney_quote_concept_theme_labels | 逗号分隔的个股概念 / 题材标签列表；是 `stock/get` 路径含义，不套用 `ulist239::f129` 的净利率释义。 | `verified` |
 | 东财-push2(stock/get) | `f130` | price_to_sales_ttm | 市销率 TTM（官方行情字段标签；分母组成和计算时点未由本轮数值样本验证） | `verified` |
 | 东财-push2(stock/get) | `f131` | f131 | 市现率 PCF_TTM（总市值 / 经营现金流 TTM） | `verified` |

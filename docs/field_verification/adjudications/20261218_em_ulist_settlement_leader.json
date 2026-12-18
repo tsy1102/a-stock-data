@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_basis": "source_contract",
+  "reviewer": "Codex source-contract audit",
+  "reviewed_on": "2026-12-18",
+  "decisions": [
+    {
+      "id": "20261218-em-ulist-final-f28",
+      "action": "verify_source_contract",
+      "target": {
+        "source": "东财-ulist239(np/get)",
+        "code": "f28"
+      },
+      "previous_status": "unverified",
+      "previous_status_resolution": "registry_status_only_single_source",
+      "previous": {
+        "canonical": "f28",
+        "meaning": "",
+        "unit": ""
+      },
+      "canonical": "eastmoney_ulist_f28",
+      "meaning": "东方财富 ulist.np/get 行情中心展示的期货昨结算价。官方行情中心“昨结”列以 f28 为主显示值，另在期货今开价用昨结计算中作为比较基准。普通股票样本为空，不赋予股票昨收价含义。",
+      "unit": "",
+      "rationale": "官方行情中心 ListItemConfig 明确将主显示值和该 fid 绑定，getListQuoteNPList 按 fid 请求 ulist.np/get。确认展示角色，不推定不适用证券的数值或所有市场的更新时间。",
+      "source_contract": {
+        "authority": "东方财富行情中心官方前端脚本",
+        "revision": "retrieved 2026-11-18; SHA-256 1224df21d3aa5cef8659acd9293b1f44047e0398080e6bce72fe881d755dc59b",
+        "path": "/api/qt/ulist.np/get response field f28",
+        "locator": "center index ListItemConfig 昨结及板块领涨股涨跌幅配置；getListQuoteNPList 请求映射",
+        "url": "https://quote.eastmoney.com/center/list.html"
+      }
+    }
+  ]
+}

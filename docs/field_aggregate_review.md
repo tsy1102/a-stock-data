@@ -4,7 +4,7 @@
 > `aggregation_status` 只描述兼容聚合视图，不会改写逐源 `status`。疑似合并文本由分隔符启发式识别，仅供人工检查，不自动拆字段或定案。
 > 本文统计的定义缺口仅限列出的复核组；单来源或全空的定义缺口仍见 [元数据缺口](field_metadata_gaps.md) 与 [未知字段队列](unknown_fields.md)。
 
-> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 982 条逐源记录。
+> 聚合歧义 198 个 code；聚合定义不完整 81 个 code；疑似合并文本 983 条逐源记录。
 
 ## 同码聚合存在差异或定义缺口
 
@@ -3337,6 +3337,7 @@
 | 东财-ulist239(np/get) | `f249` | eastmoney_ulist_instrument_f249 | 东方财富 ulist.np/get 官方行情中心展示的期权隐含波动率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f250` | eastmoney_ulist_instrument_f250 | 东方财富 ulist.np/get 官方行情中心展示的期权折溢价率。仅适用于对应证券或板块类型；普通个股样本缺失或占位不表示零。 | `verified` |
 | 东财-ulist239(np/get) | `f27` | f27 | 市场标志：本项目 A 股样本中沪市=1，非沪市=0（含深市、北交）；与同源 f13 为实证别名。 | `verified` |
+| 东财-ulist239(np/get) | `f28` | eastmoney_ulist_f28 | 东方财富 ulist.np/get 行情中心展示的期货昨结算价。官方行情中心“昨结”列以 f28 为主显示值，另在期货今开价用昨结计算中作为比较基准。普通股票样本为空，不赋予股票昨收价含义。 | `verified` |
 | 东财-ulist239(np/get) | `f30` | current_trade_hand_count | 最近一笔成交的手数；实测绝对值对应已验证的现手量，原始正负号编码含义未确认。 | `verified` |
 | 东财-ulist239(np/get) | `f46` | ulist239_parent_net_profit_yoy_growth_pct | 归属于母公司股东的净利润同比增长率（东方财富财报展示口径；亏损基期算法另行保留） | `verified` |
 | 东财-ulist239(np/get) | `f49` | ulist239_sales_gross_margin_report_period_pct | 报告期销售毛利率（东方财富财报展示口径；单位为%；本次 2026-09-30 样本对应年初至 9 月累计报告期） | `verified` |

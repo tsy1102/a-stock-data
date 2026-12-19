@@ -13,11 +13,12 @@ from core.tdx_client import tdx_get_tencent_closing_quotes
 from core.zhb_client import is_industry_code
 from stock_common.sc_datasource import (
     get_zhb_data_date,
+    get_zhb_ipo_list,
     get_zhb_industry_map,
     get_zhb_local_stat_tables,
     get_zhb_market_snapshot,
     get_zhb_market_stat2_snapshot,
-    get_zhb_stock_names,
+    get_zhb_report_names,
 )
 from stock_common.stock_calendar import is_trading_day, previous_trading_day
 
@@ -49,6 +50,7 @@ class MarketRow:
     streak: int | None = None
     industry: str = ""
     seal_amount: float | None = None
+    listing_date: date | None = None
 
 
 @dataclass(frozen=True)
@@ -111,12 +113,23 @@ def _same_stat(row: dict[str, Any], code: str, market: Any, target: date) -> boo
     )
 
 
+def _listing_dates(target: date) -> dict[str, date]:
+    """Use disclosed IPO listing dates only; subscription dates are not listing dates."""
+    dates: dict[str, set[date]] = {}
+    for row in get_zhb_ipo_list():
+        code, day = row.get("code"), parse_day(row.get("listing_date"))
+        if isinstance(code, str) and day is not None and day <= target:
+            dates.setdefault(code, set()).add(day)
+    return {code: next(iter(days)) for code, days in dates.items() if len(days) == 1}
+
+
 def _zhb_rows(
     universe: dict[str, str],
     stats: dict[str, dict[str, Any]],
     activity: dict[str, dict[str, Any]],
     names: dict[str, str],
     target: date,
+    listing_dates: dict[str, date] | None = None,
 ) -> tuple[MarketRow, ...]:
     rows = []
     for code, board in universe.items():
@@ -146,6 +159,7 @@ def _zhb_rows(
                 streak=_streak(stats_row.get("zt_lianban")),
                 industry=_industry(activity_row),
                 seal_amount=number(seal_wan * 10_000) if seal_wan is not None else None,
+                listing_date=(listing_dates or {}).get(code),
             )
         )
     return tuple(rows)
@@ -196,7 +210,13 @@ def load_market_snapshot(now: datetime) -> MarketSnapshot:
             )
     stats = get_zhb_market_snapshot()
     activity = get_zhb_market_stat2_snapshot() if package_day == target else {}
-    names = get_zhb_stock_names() if package_day == target else {}
+    names = get_zhb_report_names() if package_day == target else {}
+    listing_dates = _listing_dates(target) if package_day == target else {}
+    if package_day == target:
+        for row in get_zhb_ipo_list():
+            code, name = row.get("code"), row.get("name")
+            if code in listing_dates and isinstance(name, str) and name.strip():
+                names[code] = name.strip()
     industry_names = get_zhb_industry_map() if activity else {}
     if parse_day(get_zhb_data_date()) != package_day:
         return MarketSnapshot(target, None, {}, diagnostics=("读取时 ZHB 数据包日期发生变化。",))
@@ -212,7 +232,9 @@ def load_market_snapshot(now: datetime) -> MarketSnapshot:
             target, package_day, counts, diagnostics=("ZHB 中没有可确认市场身份的股票。",)
         )
 
-    zhb_rows = _zhb_rows(universe, stats, activity, names, target) if activity else ()
+    zhb_rows = (
+        _zhb_rows(universe, stats, activity, names, target, listing_dates) if activity else ()
+    )
     if len(zhb_rows) / len(universe) >= ZHB_REQUIRED_COVERAGE:
         return MarketSnapshot(target, package_day, counts, ZHB, zhb_rows, industry_names)
     print(

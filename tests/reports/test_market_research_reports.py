@@ -26,10 +26,12 @@ def _stat(code, day, **fields):
 
 
 def test_zhb_compatibility_name_map_and_batch_adapter(monkeypatch):
+    from stock_common.sc_datasource import get_zhb_stock_names
+
     archive = zhb_client.ZhbData()
     monkeypatch.setattr(archive, "_build_unified_name_map", lambda: {"600519": "贵州茅台"})
     monkeypatch.setattr(zhb_client, "get_zhb", lambda: archive)
-    names = data.get_zhb_stock_names()
+    names = get_zhb_stock_names()
     assert archive.unified_name_map == archive.stock_name_map == names
     names.clear()
     assert archive.get_stock_name("600519") == "贵州茅台"
@@ -48,7 +50,8 @@ def test_zhb_keeps_tables_separate_and_reports_zero_as_observed(monkeypatch):
     monkeypatch.setattr(data, "get_zhb_data_date", lambda: "20261130")
     monkeypatch.setattr(data, "get_zhb_market_snapshot", lambda: stats)
     monkeypatch.setattr(data, "get_zhb_market_stat2_snapshot", lambda: activity)
-    monkeypatch.setattr(data, "get_zhb_stock_names", lambda: {"600000": "测试"})
+    monkeypatch.setattr(data, "get_zhb_report_names", lambda: {"600000": "测试"})
+    monkeypatch.setattr(data, "get_zhb_ipo_list", lambda: [])
     monkeypatch.setattr(data, "get_zhb_industry_map", lambda: {})
     monkeypatch.setattr(data, "tdx_get_tencent_closing_quotes", lambda *a: {})
     snapshot = data.load_market_snapshot(NOW)
@@ -88,7 +91,7 @@ def test_strategy_roe_uses_disclosed_period_and_verified_indicator(monkeypatch, 
         assert (code, report, verify_identity) == ("600000", "2026-3", True)
         return {"profitability": {"index_deduct_weighted_avg_roe": "-1.72"}} if valid else None
 
-    monkeypatch.setattr(strategy, "get_fuyao_fin_indicators", indicators)
+    monkeypatch.setattr("core.research_report_data.get_fuyao_fin_indicators", indicators)
     result = strategy.lookup_roes(["600000", "600000"], TARGET)
     assert result == ({"600000": strategy.RoeEvidence(period, -1.72)} if valid else {})
 
@@ -207,7 +210,7 @@ def test_close_quotes_reject_intraday_missing_turnover_and_unrequested_rows(monk
     assert result["600000"]["amount_wan"] == 0
     assert result["600000"]["dividend_yield"] is None
     assert result["600000"]["roe_deduct_ttm"] == -2.34
-    assert writes == [(result, "tencent_close_v2")]
+    assert writes == [(result, "tencent_close_v3_20261130")]
     monkeypatch.setattr(stock_cache, "read_tencent_batch_l2", lambda *a, **k: result)
     monkeypatch.setattr(
         tdx_client, "_http_get", lambda *a, **k: pytest.fail("cache hit requested HTTP")
@@ -309,6 +312,34 @@ def test_amount_and_trend_screen_out_marketwide_volume_and_keep_intraday_pullbac
     assert [s.row.code for s in val._amount_screen(rows, normal_amounts).hits] == [leader.code]
     assert val._amount_screen(rows, broad_activity).hits == []
     assert [s.row.code for s in val._trend_screen(rows).hits] == [pullback.code, leader.code]
+
+
+def test_trend_excludes_known_short_listing_history(monkeypatch):
+    target = date(2026, 11, 30)
+    first = val.recent_trading_dates(20, target)[-1]
+    peers = tuple(
+        data.MarketRow(f"600{i:03d}", "样本", "沪市主板", 1, 100, change_5k=1, change_20k=2)
+        for i in range(10)
+    )
+    recent = replace(peers[0], code="600010", change_20k=100, listing_date=target)
+    boundary = replace(recent, code="600011", listing_date=first)
+    result = val._trend_screen(peers + (recent, boundary), target)
+    assert [signal.row.code for signal in result.hits] == [boundary.code]
+
+
+def test_listing_dates_use_listing_not_subscription_and_reject_conflicts(monkeypatch):
+    monkeypatch.setattr(
+        data,
+        "get_zhb_ipo_list",
+        lambda: [
+            {"code": "600001", "date": "20261101", "listing_date": "20261120"},
+            {"code": "600002", "date": "20261101", "listing_date": ""},
+            {"code": "600003", "listing_date": "20261120"},
+            {"code": "600003", "listing_date": "20261123"},
+            {"code": "600004", "listing_date": "20261201"},
+        ],
+    )
+    assert data._listing_dates(TARGET) == {"600001": date(2026, 11, 20)}
 
 
 def test_value_screen_changes_are_same_comparison_group_and_weekly_board():

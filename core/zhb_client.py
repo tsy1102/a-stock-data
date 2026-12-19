@@ -379,7 +379,11 @@ class ZhbData:
             self._unified_name_map = self._build_unified_name_map()
         return self._unified_name_map
 
-    def _build_unified_name_map(self) -> Dict[str, str]:
+    def report_name_map(self) -> Dict[str, str]:
+        """Names excluding the potentially obsolete profile.dat fallback."""
+        return self._build_unified_name_map(include_profile=False)
+
+    def _build_unified_name_map(self, *, include_profile: bool = True) -> Dict[str, str]:
         """V17.3.2 合并 ALL 可用 ZHB 名称源的个股简称字典（降网主线）。
 
         覆盖度实测（zhb_20260918, 8055 全市场 / 5831 纯A股）:
@@ -407,7 +411,7 @@ class ZhbData:
             return bool(s) and _re.search(r"[\u4e00-\u9fff]", s) is not None and 1 < len(s) <= 12
 
         # ---- 低优先: profile.dat（沪市老股，含旧名，仅补缺） ----
-        for code, name in self.stock_profile.items():
+        for code, name in (self.stock_profile.items() if include_profile else ()):
             n = _norm(name)
             if n:
                 result.setdefault(code, n)
@@ -474,14 +478,14 @@ class ZhbData:
 
         # ---- pttab.dat（已退市老股，0% 落于当前宇宙，仅兜底不覆盖） ----
         data = self.raw_files.get("pttab.dat", b"")
-        if data:
+        if data and include_profile:
             try:
                 for ln in data.decode("gbk", errors="ignore").splitlines():
                     parts = ln.split(",")
                     if len(parts) >= 3 and len(parts[1]) == 6 and parts[1].isdigit():
                         nm = _norm(parts[2])
                         if nm:
-                            result[parts[1]] = nm  # 直接赋值，退市老名仅作兜底
+                            result.setdefault(parts[1], nm)  # 退市老名仅作兜底
             except Exception as _e:
                 _debug_log(f"_parse_pttab error: {_e}")
 
@@ -1246,6 +1250,7 @@ class ZhbData:
             [3]  issue_price     发行价
             [4]  issue_volume    发行量(万股)
             [5]  online_volume   上网发行量(万股)
+            [8]  listing_date    上市日期（有披露时）
             [14] name            股票名称
             [15] buy_price       申购价
             [16] list_price      上市价
@@ -1268,6 +1273,7 @@ class ZhbData:
                     "issue_price": _safe_cast(parts, 3, float),
                     "issue_volume": _safe_cast(parts, 4, float),
                     "online_volume": _safe_cast(parts, 5, float),
+                    "listing_date": parts[8].strip() if len(parts) > 8 else "",
                     "name": parts[14].strip() if len(parts) > 14 else "",
                     "buy_price": _safe_cast(parts, 15, float),
                     "list_price": _safe_cast(parts, 16, float),

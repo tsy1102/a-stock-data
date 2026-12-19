@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from statistics import median, quantiles
 
 from core.market_research_data import (
@@ -33,7 +33,7 @@ from stock_common.sc_research_report import (
     text,
     yuan_yi,
 )
-from stock_common.stock_calendar import add_trading_days
+from stock_common.stock_calendar import add_trading_days, recent_trading_dates
 
 MIN_PEERS = 10
 MAX_LIST_ROWS = 12
@@ -123,7 +123,12 @@ def _amount_screen(rows: tuple[MarketRow, ...], history: StrategyHistory) -> Scr
     return Screen("异常放量", len(eligible), _rank(hits))
 
 
-def _trend_screen(rows: tuple[MarketRow, ...]) -> Screen:
+def _trend_screen(rows: tuple[MarketRow, ...], target: date | None = None) -> Screen:
+    if target is not None:
+        first_required = recent_trading_dates(20, target)[-1]
+        rows = tuple(
+            row for row in rows if row.listing_date is None or row.listing_date <= first_required
+        )
     peers = _groups(rows, "board")
     medians = {}
     for board, records in peers.items():
@@ -286,7 +291,9 @@ def _fundamentals_lines(
         code = signal.row.code
         item = reviews.get(code)
         if item is None:
-            rows.append((code, MISSING, MISSING, MISSING, MISSING, MISSING, "报表证据待核"))
+            rows.append(
+                (code, MISSING, MISSING, MISSING, MISSING, MISSING, MISSING, "报表证据待核")
+            )
             continue
         income, prior, cashflow = item.income, item.prior_income, item.cashflow
         revenue = income.values.get("revenue")
@@ -314,6 +321,8 @@ def _fundamentals_lines(
                 + (f" / {cashflow.published} {cashflow.source}" if cashflow else ""),
                 f"{yuan_yi(revenue)} / {yuan_yi(old_revenue)}",
                 f"{yuan_yi(profit)} / {yuan_yi(old_profit)}",
+                f"{yuan_yi(income.values.get('operating_profit'))} / "
+                f"{yuan_yi(prior.values.get('operating_profit') if prior else None)}",
                 yuan_yi(cfo),
                 result,
             )
@@ -328,6 +337,7 @@ def _fundamentals_lines(
                     "利润表 / 现金流表标注日及来源",
                     "营业收入本期 / 同期（亿元）",
                     "归母利润本期 / 同期（亿元）",
+                    "营业利润本期 / 同期（亿元）",
                     "经营现金流（亿元）",
                     "复核",
                 ),
@@ -386,7 +396,7 @@ def render_strategy_report(
     rows = snapshot.traded
     amount, trend, value = (
         _amount_screen(rows, history),
-        _trend_screen(rows),
+        _trend_screen(rows, snapshot.target),
         _value_screen(snapshot, history),
     )
     screens = (amount, trend, value.screen)
@@ -427,7 +437,8 @@ def render_strategy_report(
         (
             trend,
             _named(trend.hits),
-            "近 5 根、20 根 K 线涨幅均为正，按 20 根 K 线涨幅超过板块中位数的幅度排序。",
+            "近 5 根、20 根 K 线涨幅均为正，按 20 根 K 线涨幅超过板块中位数的幅度排序。"
+            "已知上市日期不足 20 个交易日的股票排除；上市日期未知时采用来源的周期读数。",
             " 个百分点",
             None,
         ),

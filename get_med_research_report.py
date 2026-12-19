@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from core.research_report_data import Statement, announcements, financial_series
+from core.research_report_data import Statement, announcements, financial_series, period_indicators
 from stock_common.sc_research_report import (
     MISSING,
     ResearchDocument,
@@ -44,6 +44,12 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
             f"最新可用利润表截至 {latest.period}，来源标注日 {latest.published}。"
             f"累计营业收入同比 {_yoy(latest, previous, 'revenue')}，归母净利润同比 {_yoy(latest, previous, 'profit')}。"
         )
+        indicators = period_indicators(code, latest)
+        if indicators:
+            summary.append(
+                f"同花顺 {indicators.period} 毛利率 {fmt(indicators.values.get('gross_margin'), suffix='%')}，"
+                f"扣非加权 ROE {fmt(indicators.values.get('deducted_roe'), suffix='%')}。"
+            )
     else:
         summary.append("未取得有报告期和披露日期的合格利润表，业绩判断暂缓。")
     current_cash = cash.get(period) if period else None
@@ -73,6 +79,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
                     "收入同比",
                     "归母净利润（亿元）",
                     "利润同比",
+                    "营业利润（亿元）",
                     "来源",
                 ),
                 (
@@ -83,6 +90,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
                         _yoy(row, _prior_year(income, row), "revenue"),
                         yuan_yi(row.values.get("profit")),
                         _yoy(row, _prior_year(income, row), "profit"),
+                        yuan_yi(row.values.get("operating_profit")),
                         row.source,
                     )
                     for _, row in sorted(income.items(), reverse=True)[:4]

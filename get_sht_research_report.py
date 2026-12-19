@@ -46,6 +46,11 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
     current = bars.get(cutoff)
     previous = bars.get(previous_trading_day(cutoff, include_current=False))
     dates = recent_trading_dates(21, cutoff)[1:]
+
+    def period_change(days: int) -> float | None:
+        base = bars.get(dates[days - 1])
+        return (current.close / base.close - 1) * 100 if current and base else None
+
     amounts = [bars[day].amount for day in dates if day in bars]
     positive = [value for value in amounts if value is not None and value > 0]
     rel_amount = (
@@ -102,6 +107,8 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
                 ),
                 ("开盘价较昨收", fmt(gap, suffix="%")),
                 ("收盘价较昨收", fmt(change, suffix="%")),
+                ("较前 5 交易日收盘价", fmt(period_change(5), suffix="%")),
+                ("较前 20 交易日收盘价", fmt(period_change(20), suffix="%")),
                 ("收盘在日内区间的位置", fmt(range_position, suffix="%")),
                 ("成交额（亿元）", yuan_yi(current.amount if current else None)),
                 (
@@ -116,6 +123,10 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
         f"- ZHB 包数据日 {limit.day or '未确认'}。连板 {limit.streak if limit.streak is not None else MISSING}，"
         f"涨跌停封单额 {fmt(limit.seal_wan, suffix=' 万元')}（涨停正、跌停负）。",
     ]
+    if current and current.amount and limit.seal_wan is not None:
+        lines.append(
+            f"- 涨跌停封单额 / 当日成交额 {fmt(limit.seal_wan * 1_000_000 / current.amount, suffix='%')}。"
+        )
     if code in run.closing_limits:
         state = {1: "收于涨停价", -1: "收于跌停价", 0: "未收于涨跌停价"}[run.closing_limits[code]]
         lines.append(f"- 腾讯目标日收盘价对照：{state}。连板数和封单额仍需 ZHB 证据。")

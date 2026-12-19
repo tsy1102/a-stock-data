@@ -479,7 +479,7 @@ def get_fuyao_anomaly_snapshot(codes: list[str]) -> dict[str, Any] | None:
     return data if isinstance(data, dict) and isinstance(data.get("item"), list) else None
 
 
-@cached("fuyao_indicators", trading_day=True)
+@cached("fuyao_indicators", ttl_seconds=21600, trading_day=True)
 def get_fuyao_fin_indicators(
     thscode: str, report: str, *, verify_identity: bool = False
 ) -> Optional[Dict[str, Any]]:
@@ -510,7 +510,7 @@ def get_fuyao_fin_indicators(
     return out
 
 
-@cached("fuyao_financials", trading_day=True, valid_if=make_valid_if())
+@cached("fuyao_financials", ttl_seconds=21600, trading_day=True, valid_if=make_valid_if())
 def get_fuyao_financials(
     kind: str,
     thscode: str,

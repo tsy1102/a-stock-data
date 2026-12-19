@@ -17,12 +17,31 @@ from stock_common import sc_kline_cache
 from stock_common.sc_research_report import ResearchReportRunner
 
 
+def test_zhb_limit_state_validates_each_table_independently(monkeypatch):
+    cutoff = date(2026, 11, 30)
+    monkeypatch.setattr(data, "get_zhb_data_date", lambda: "20261130")
+    monkeypatch.setattr(
+        data,
+        "get_zhb_market_snapshot",
+        lambda codes: {
+            codes[0]: {"code": codes[0], "market": 1, "date": "20261130", "zt_lianban": 2}
+        },
+    )
+    monkeypatch.setattr(
+        data,
+        "get_zhb_market_stat2_snapshot",
+        lambda codes: {
+            codes[0]: {"code": codes[0], "market": 1, "date": "20261127", "zt_seal_amount": 10}
+        },
+    )
+    result = data.zhb_limit_state("600001", cutoff)
+    assert result.streak == 2 and result.seal_wan is None
+
+
 def test_report_names_prefer_dated_quotes_and_mark_local_fallback(monkeypatch):
     cutoff = date(2026, 11, 30)
     calls = []
-    monkeypatch.setattr(
-        data, "get_zhb_stock_name", lambda code: "本地名称" if code == "600001" else ""
-    )
+    monkeypatch.setattr(data, "get_zhb_report_names", lambda: {"600001": "本地名称"})
 
     def quotes(codes, day):
         calls.append((codes, day))
@@ -195,6 +214,58 @@ def test_partial_fuyao_periods_fall_back_as_one_sina_series(monkeypatch):
     rows = data.financial_series("income", "600519", date(2026, 12, 2), annual=False, limit=8)
 
     assert rows == {period: complete}
+
+
+def test_statement_fallback_keeps_complete_periods_without_mixing_sources(monkeypatch):
+    latest, prior = date(2026, 9, 30), date(2025, 9, 30)
+    primary = data.Statement(
+        latest,
+        date(2026, 10, 30),
+        "同花顺 Fuyao",
+        {
+            "revenue": 150,
+            "profit": 20,
+            "eps": 1,
+            "operating_profit": 30,
+        },
+    )
+    partial = data.Statement(prior, date(2025, 10, 30), "同花顺 Fuyao", {"revenue": 100})
+    alternate = data.Statement(
+        prior,
+        date(2025, 10, 30),
+        "新浪合并财报",
+        {
+            "revenue": 100,
+            "profit": 10,
+            "eps": 0.5,
+        },
+    )
+    monkeypatch.setattr(data, "is_fuyao_enabled", lambda: True)
+    monkeypatch.setattr(
+        data, "_fuyao_statements", lambda *a, **k: {latest: primary, prior: partial}
+    )
+    monkeypatch.setattr(data, "_sina_statements", lambda *a, **k: {prior: alternate})
+    rows = data.financial_series("income", "600519", date(2026, 12, 2), annual=False, limit=2)
+    assert rows == {latest: primary, prior: alternate}
+    assert medium_report._yoy(primary, alternate, "profit") == "—"
+
+
+def test_period_indicators_require_exact_security_and_period(monkeypatch):
+    statement = data.Statement(date(2026, 6, 30), date(2026, 8, 1), "新浪合并财报", {})
+    calls = []
+    monkeypatch.setattr(data, "is_fuyao_enabled", lambda: True)
+    monkeypatch.setattr(
+        data,
+        "get_fuyao_fin_indicators",
+        lambda *a, **k: (
+            calls.append((a, k))
+            or {"profitability": {"sale_gross_margin": 25, "index_deduct_weighted_avg_roe": 4}}
+        ),
+    )
+    result = data.period_indicators("600519", statement)
+    assert result and result.period == statement.period
+    assert result.values == {"gross_margin": 25, "deducted_roe": 4}
+    assert calls == [(("600519", "2026-2"), {"verify_identity": True})]
 
 
 def test_announcement_cache_policy_refreshes_rolling_lists_hourly():

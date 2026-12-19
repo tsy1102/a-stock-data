@@ -5,8 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from core.research_report_data import Statement, financial_series, number, timestamp_ms
-from stock_common.sc_fuyao import get_fuyao_fin_indicators, is_fuyao_enabled
+from core.research_report_data import (
+    Statement,
+    financial_series,
+    number,
+    period_indicators,
+    timestamp_ms,
+)
+from stock_common.sc_fuyao import is_fuyao_enabled
 from stock_common.sc_kpl import get_kpl_limit_up_detail
 from stock_common.sc_utils import _debug_log
 
@@ -28,12 +34,8 @@ def lookup_roes(codes: list[str], target: date) -> dict[str, RoeEvidence]:
             if not income:
                 continue
             period = max(income)
-            quarter = (period.month - 1) // 3 + 1
-            indicators = (
-                get_fuyao_fin_indicators(code, f"{period.year}-{quarter}", verify_identity=True)
-                or {}
-            )
-            value = number(indicators.get("profitability", {}).get("index_deduct_weighted_avg_roe"))
+            indicators = period_indicators(code, income[period])
+            value = indicators.values.get("deducted_roe") if indicators else None
             if value is not None:
                 result[code] = RoeEvidence(period, value)
         except Exception as exc:

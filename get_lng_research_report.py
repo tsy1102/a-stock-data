@@ -2,7 +2,13 @@
 
 from datetime import date
 
-from core.research_report_data import Statement, announcements, cash_dividends, financial_series
+from core.research_report_data import (
+    Statement,
+    announcements,
+    cash_dividends,
+    financial_series,
+    period_indicators,
+)
 from stock_common.sc_research_report import (
     MISSING,
     ResearchDocument,
@@ -64,6 +70,13 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
         summary.append(
             f"最近可用年报期末 {recent}。经营现金流减资本开支 {surplus}，资产负债率 {debt}。"
         )
+        if recent in income:
+            indicators = period_indicators(code, income[recent])
+            if indicators:
+                summary.append(
+                    f"同花顺 {indicators.period} 年报毛利率 {fmt(indicators.values.get('gross_margin'), suffix='%')}，"
+                    f"扣非加权 ROE {fmt(indicators.values.get('deducted_roe'), suffix='%')}。"
+                )
     else:
         summary.append("未取得合格年报，现金创造和资产负债判断暂缓。")
     if dividends:
@@ -81,6 +94,8 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
                 str(period),
                 yuan_yi(i.values.get("revenue") if i else None),
                 yuan_yi(i.values.get("profit") if i else None),
+                yuan_yi(i.values.get("operating_profit") if i else None),
+                yuan_yi(i.values.get("research_expense") if i else None),
                 fmt(i.values.get("eps") if i else None, digits=4),
                 yuan_yi(c.values.get("cfo") if c else None),
                 yuan_yi(c.values.get("capex") if c else None),
@@ -96,6 +111,8 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
                     "财年末",
                     "营收（亿元）",
                     "归母净利润（亿元）",
+                    "营业利润（亿元）",
+                    "研发费用（亿元）",
                     "基本 EPS（元/股）",
                     "经营现金流（亿元）",
                     "购建支出（亿元）",
@@ -109,7 +126,7 @@ def build_report(code: str, run: ResearchRun) -> ResearchDocument:
         lines.extend(
             [
                 "",
-                "来源标注日可能对应后续披露或重述。现金差额比较同一份现金流表的经营净流量和购建支付额。金融机构需按行业口径解读。",
+                "来源标注日可能对应后续披露或重述。研发费用不等于全部研发投入。现金差额比较同一份现金流表的经营净流量和购建支付额。金融机构需按行业口径解读。",
             ]
         )
     else:

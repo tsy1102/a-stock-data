@@ -8,7 +8,7 @@
 
 from __future__ import annotations
 from typing import Any, Dict, List, Optional, cast
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 import asyncio
 import code
 import re
@@ -405,7 +405,6 @@ def _cninfo_get_orgid(code: str) -> str:
     return fallback
 
 
-@cached(category="announcements", ttl_seconds=TTL["announcements"])
 def get_strategic_announcements(
     code: str,
     page_size: int = 50,
@@ -413,6 +412,34 @@ def get_strategic_announcements(
     importance_filter: bool = False,
     keywords: Optional[List[str]] = None,
     with_coverage: bool = False,
+    *,
+    query_day: date | None = None,
+) -> Any:
+    day = query_day or datetime.now(timezone(timedelta(hours=8))).date()
+    return _cached_strategic_announcements(
+        code, page_size, days, importance_filter, keywords, with_coverage, day
+    )
+
+
+@cached(
+    category="announcements",
+    ttl_seconds=TTL["announcements"],
+    valid_if=lambda r: (
+        bool(r)
+        and (
+            not isinstance(r, dict)
+            or r.get("coverage", {}).get("status") in {"complete", "truncated_or_unknown"}
+        )
+    ),
+)
+def _cached_strategic_announcements(
+    code: str,
+    page_size: int,
+    days: Optional[int],
+    importance_filter: bool,
+    keywords: Optional[List[str]],
+    with_coverage: bool,
+    query_day: date,
 ) -> Any:
     """巨潮公告查询 → orgId → searchkey → TDX F10 三层兜底（SKILL.md V3.2.2 增强：动态orgId查询）。
 
@@ -428,8 +455,8 @@ def get_strategic_announcements(
     # 计算日期范围
     sd_str = ""
     if days:
-        sd_str = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
-        td_str = datetime.now().strftime("%Y-%m-%d")
+        sd_str = (query_day - timedelta(days=max(days - 1, 0))).strftime("%Y-%m-%d")
+        td_str = query_day.strftime("%Y-%m-%d")
         se_date = f"{sd_str}~{td_str}"
     else:
         se_date = ""
@@ -525,7 +552,7 @@ def get_strategic_announcements(
                 pages_fetched = pages2
                 pagination_complete = complete2
                 source = "cninfo_searchkey"
-        if not anns:
+        if not anns and query_day == datetime.now(timezone(timedelta(hours=8))).date():
             # 巨潮双路径均失败 → TDX F10 兜底
             try:
                 from core.tdx_client import tdx_get_latest_announcements
@@ -559,7 +586,9 @@ def get_strategic_announcements(
             if any(k in title for k in keywords) and not any(noise in title for noise in _noise):
                 ts = item.get("announcementTime", 0)
                 if isinstance(ts, (int, float)) and ts > 1000000000000:
-                    date_str = datetime.fromtimestamp(ts / 1000).strftime("%Y-%m-%d")
+                    date_str = datetime.fromtimestamp(
+                        ts / 1000, timezone(timedelta(hours=8))
+                    ).strftime("%Y-%m-%d")
                 else:
                     date_str = str(ts)[:10]
                 # V7.5新增：重要等级标记

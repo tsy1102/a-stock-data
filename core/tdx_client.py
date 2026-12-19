@@ -1332,7 +1332,9 @@ def tdx_get_tencent_closing_quotes(codes: List[str], target: date) -> Dict[str, 
     if target > now.date() or (target == now.date() and now.time() < clock_time(15)):
         return {}
     return _tencent_batch_fallback(
-        list(dict.fromkeys(codes)), cache_category="tencent_close_v2", closed_through=target
+        list(dict.fromkeys(codes)),
+        cache_category=f"tencent_close_v3_{target:%Y%m%d}",
+        closed_through=target,
     )
 
 

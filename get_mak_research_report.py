@@ -30,34 +30,45 @@ def _industry_section(snapshot: MarketSnapshot, traded: list[MarketRow]) -> list
     for row in traded:
         if row.industry:
             by_industry[row.industry].append(row)
-    qualified = [
-        (code, rows, median(row.change_pct for row in rows))
-        for code, rows in by_industry.items()
-        if len(rows) >= MIN_INDUSTRY_ROWS
-    ]
     lines = ["## 行业强弱", ""]
-    if not qualified:
-        return lines + ["本轮缺少同日且覆盖足够的行业归属样本。"]
-    ordered = sorted(qualified, key=lambda group: (-group[2], group[0]))
-    shown = ordered if len(ordered) <= 10 else ordered[:5] + ordered[-5:]
-    lines.extend(
-        [
-            f"按同日已成交股票的涨跌幅中位数排序。行业归属覆盖 {sum(map(len, by_industry.values()))}/{len(traded)} 只，单组至少 {MIN_INDUSTRY_ROWS} 只。",
-            "",
-            *table(
-                ("行业", "样本数", "涨跌幅中位数", "样本成交额（亿元）"),
-                (
-                    (
-                        text(snapshot.industry_names.get(code) or code),
-                        str(len(rows)),
-                        fmt(change, suffix="%"),
-                        yuan_yi(sum(x.amount for x in rows)),
-                    )
-                    for code, rows, change in shown
-                ),
-            ),
-        ]
+    groups = (
+        ("申万行业", ("881",)),
+        ("通达信自建行业", ("8803", "8804")),
     )
+    for label, prefixes in groups:
+        members = {code: rows for code, rows in by_industry.items() if code.startswith(prefixes)}
+        qualified = [
+            (code, rows, median(row.change_pct for row in rows))
+            for code, rows in members.items()
+            if len(rows) >= MIN_INDUSTRY_ROWS
+        ]
+        if not qualified:
+            continue
+        ordered = sorted(qualified, key=lambda group: (-group[2], group[0]))
+        shown = ordered if len(ordered) <= 10 else ordered[:5] + ordered[-5:]
+        lines.extend(
+            [
+                f"### {label}",
+                "",
+                f"按同日已成交股票涨跌幅中位数排序。归属覆盖 {sum(map(len, members.values()))}/{len(traded)} 只，单组至少 {MIN_INDUSTRY_ROWS} 只。",
+                "",
+                *table(
+                    ("行业", "样本数", "涨跌幅中位数", "样本成交额（亿元）"),
+                    (
+                        (
+                            text(snapshot.industry_names.get(code) or code),
+                            str(len(rows)),
+                            fmt(change, suffix="%"),
+                            yuan_yi(sum(x.amount for x in rows)),
+                        )
+                        for code, rows, change in shown
+                    ),
+                ),
+                "",
+            ]
+        )
+    if len(lines) == 2:
+        return lines + ["本轮缺少同日且覆盖足够的行业归属样本。"]
     return lines
 
 
@@ -159,6 +170,12 @@ def render_market_report(snapshot: MarketSnapshot) -> ResearchDocument:
         else:
             lines.append("本轮缺少有效的收盘涨跌停价对照。")
     elif snapshot.source == ZHB:
+        seals = [row.seal_amount for row in traded if row.seal_amount is not None]
+        if seals:
+            lines.append(
+                f"涨跌停封单额覆盖 {len(seals)}/{len(traded)} 只，涨停方向 {sum(x > 0 for x in seals)} 只、"
+                f"跌停方向 {sum(x < 0 for x in seals)} 只；封单方向统计仅限有值样本。"
+            )
         streaks = [row for row in traded if row.streak is not None]
         if streaks:
             limits = [row for row in streaks if row.streak is not None and row.streak > 0]

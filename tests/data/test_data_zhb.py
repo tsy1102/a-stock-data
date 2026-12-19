@@ -209,6 +209,31 @@ def test_zhb_ipo_list():
     assert isinstance(ipo_list, list)
 
 
+def test_report_names_exclude_profile_and_delisted_fallbacks():
+    from core.zhb_client import ZhbData
+
+    archive = ZhbData()
+    profile = bytearray(64)
+    profile[1:7] = b"300475"
+    profile[8:16] = "聚隆科技".encode("gbk")
+    archive.raw_files = {
+        "profile.dat": bytes(profile),
+        "pttab.dat": "0,300475,聚隆科技\n".encode("gbk"),
+    }
+    assert archive.stock_name_map["300475"] == "聚隆科技"
+    assert "300475" not in archive.report_name_map()
+
+
+def test_ipo_parser_keeps_listing_date_separate_from_subscription():
+    from core.zhb_client import ZhbData
+
+    archive = ZhbData()
+    archive.raw_files = {"xgsg.cfg": b"0|301661|20261126||||||20261208|\n"}
+    row = archive.ipo_list[0]
+    assert row["date"] == "20261126"
+    assert row["listing_date"] == "20261208"
+
+
 def test_zhb_ah_and_brokers():
     ah = get_ah_stocks()
     assert isinstance(ah, list)

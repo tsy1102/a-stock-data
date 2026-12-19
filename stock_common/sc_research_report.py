@@ -154,8 +154,7 @@ class ResearchReportRunner(BaseReportRunner):
             self.stock_names = report_stock_names(codes, last_closed_day(now))
             if prepare_run is not None:
                 run = prepare_run(codes, now)
-                return {code: row for code, row in run.anomalies.items() if row.observed_at}
-            return {}
+            return {code: {"name": name} for code, name in self.stock_names.items() if name}
 
         async def generate(_session: Any, code: str, output: str) -> None:
             if run is None:
@@ -171,7 +170,7 @@ class ResearchReportRunner(BaseReportRunner):
             self.report_type,
             generate,
             prefetch_fn=prepare,
-            prefetch_label="股票名称与报告证据",
+            prefetch_label="股票名称预取",
         )
 
     def upload_reports(self, drive: Any, folder_id: str, results: Any) -> None:

@@ -40,6 +40,20 @@ def get_zhb_stock_names() -> Dict[str, str]:
     return dict(archive.stock_name_map) if archive is not None else {}
 
 
+def get_zhb_report_names() -> Dict[str, str]:
+    """Exclude profile.dat's potentially obsolete names from market risk screening."""
+    from core.zhb_client import get_zhb
+
+    archive = get_zhb()
+    return archive.report_name_map() if archive is not None else {}
+
+
+def get_zhb_ipo_list() -> List[Dict[str, Any]]:
+    from core.zhb_client import get_ipo_list
+
+    return get_ipo_list()
+
+
 def get_zhb_stock_name(code: str) -> str:
     """Read a stock name from retained local packages without a network request."""
     from core.zhb_client import get_stock_name_from_zhb_offline_only
@@ -333,6 +347,8 @@ __all__ = [
     'get_zhb_industry_map',
     'get_zhb_local_stat_tables',
     'get_zhb_stock_names',
+    'get_zhb_report_names',
+    'get_zhb_ipo_list',
     'get_zhb_stock_name',
     'get_zhb_main_net_buy',
     'get_zhb_market_snapshot',

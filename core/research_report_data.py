@@ -9,21 +9,25 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Literal
 
 from core.tdx_client import tdx_get_security_bars, tdx_get_tencent_closing_quotes
+from core.stock_cache import cached
 from stock_common.enrich_helpers import cninfo_announcement_pdf_markdown
 from stock_common.sc_datasource import get_sina_financial_report_raw, get_strategic_announcements
 from stock_common.sc_datasource import (
     get_zhb_data_date,
-    get_zhb_single_stock_data,
-    get_zhb_stock_name,
+    get_zhb_market_snapshot,
+    get_zhb_market_stat2_snapshot,
+    get_zhb_report_names,
 )
 from stock_common.sc_fuyao import (
     fuyao_to_thscode,
     get_fuyao_adjustment_factors,
     get_fuyao_anomaly_snapshot,
     get_fuyao_financials,
+    get_fuyao_fin_indicators,
     is_fuyao_enabled,
 )
 from stock_common.stock_calendar import is_trading_day, previous_trading_day
+from stock_common.sc_utils import _debug_log
 
 SHANGHAI = timezone(timedelta(hours=8))
 StatementKind = Literal["income", "cashflow", "balance"]
@@ -70,12 +74,17 @@ def report_stock_names(codes: list[str], cutoff: date) -> dict[str, str]:
         quotes = tdx_get_tencent_closing_quotes(codes, cutoff)
     except Exception:
         quotes = {}
+    local_names = (
+        get_zhb_report_names()
+        if any(not quotes.get(code, {}).get("name") for code in codes)
+        else {}
+    )
     names = {}
     for code in codes:
         name = quotes.get(code, {}).get("name")
         clean = "".join(name.split()) if isinstance(name, str) else ""
         if not clean:
-            local = "".join(get_zhb_stock_name(code).split())
+            local = "".join(local_names.get(code, "").split())
             clean = f"{local}（简称待核）" if local else ""
         names[code] = clean
     return names
@@ -154,13 +163,23 @@ def zhb_limit_state(code: str, cutoff: date) -> LimitState:
     before = parse_day(get_zhb_data_date())
     if before != cutoff:
         return LimitState(before, "", None, None)
-    row = get_zhb_single_stock_data(code) or {}
+    stats = get_zhb_market_snapshot([code]).get(code, {})
+    activity = get_zhb_market_stat2_snapshot([code]).get(code, {})
     after = parse_day(get_zhb_data_date())
-    if before != after or (row.get("date") and parse_day(row["date"]) != cutoff):
+    if before != after:
         return LimitState(None, "", None, None)
-    streak = number(row.get("zt_lianban"))
+    if stats.get("code") != code or parse_day(stats.get("date")) != cutoff:
+        stats = {}
+    if (
+        activity.get("code") != code
+        or parse_day(activity.get("date")) != cutoff
+        or not stats
+        or activity.get("market") != stats.get("market")
+    ):
+        activity = {}
+    streak = number(stats.get("zt_lianban"))
     count = int(streak) if streak is not None and streak >= 0 and streak.is_integer() else None
-    return LimitState(after, str(row.get("name") or ""), count, number(row.get("zt_seal_amount")))
+    return LimitState(after, "", count, number(activity.get("zt_seal_amount")))
 
 
 @dataclass(frozen=True)
@@ -232,6 +251,16 @@ FUYAO_FIELDS: dict[StatementKind, dict[str, str]] = {
     },
     "cashflow": {"cfo": "act_cash_flow_net", "capex": "pay_fixed_assets_etc_cash"},
     "balance": {"assets": "assets_total", "liabilities": "total_debt", "cash": "cash"},
+}
+
+# Optional metrics never determine whether a statement is usable.
+FUYAO_OPTIONAL_FIELDS: dict[StatementKind, dict[str, str]] = {
+    "income": {
+        "operating_profit": "operating_profit",
+        "research_expense": "research_and_development_expenses",
+    },
+    "cashflow": {},
+    "balance": {},
 }
 
 SINA_FIELDS: dict[StatementKind, tuple[str, dict[str, tuple[str, str]]]] = {
@@ -309,20 +338,34 @@ def _fuyao_statements(
             continue
         values = {
             metric: value
-            for metric, key in FUYAO_FIELDS[kind].items()
+            for metric, key in (FUYAO_FIELDS[kind] | FUYAO_OPTIONAL_FIELDS[kind]).items()
             if (value := number(row.get(key))) is not None
         }
         records.append(Statement(period, published, "同花顺 Fuyao", values))
     return _latest_statements(records, limit)
 
 
+def _valid_sina_payload(payload: Any) -> bool:
+    return (
+        isinstance(payload, dict)
+        and isinstance(payload.get("report_list"), dict)
+        and bool(payload["report_list"])
+    )
+
+
+@cached("research_sina_statements", ttl_seconds=3600, valid_if=_valid_sina_payload)
+def _cached_sina_statements(
+    code: str, category: str, num_periods: int, observed_day: date
+) -> dict[str, Any] | None:
+    # The observation day bounds the cache even when the requested periods are unchanged.
+    return get_sina_financial_report_raw(code, category, num_periods=num_periods)
+
+
 def _sina_statements(
     kind: StatementKind, code: str, today: date, annual: bool, limit: int
 ) -> dict[date, Statement]:
     category, fields = SINA_FIELDS[kind]
-    payload = get_sina_financial_report_raw(
-        code, category, num_periods=limit * 4 if annual else limit
-    )
+    payload = _cached_sina_statements(code, category, limit * 4 if annual else limit, today)
     report_list = (payload or {}).get("report_list")
     if not isinstance(report_list, dict):
         return {}
@@ -368,12 +411,55 @@ def _sina_statements(
 def financial_series(
     kind: StatementKind, code: str, today: date, *, annual: bool, limit: int
 ) -> dict[date, Statement]:
-    if is_fuyao_enabled():
-        rows = _fuyao_statements(kind, code, today, annual, limit)
-        expected_metrics = set(FUYAO_FIELDS[kind])
-        if rows and all(expected_metrics <= set(row.values) for row in rows.values()):
-            return rows
-    return _sina_statements(kind, code, today, annual, limit)
+    if not is_fuyao_enabled():
+        return _sina_statements(kind, code, today, annual, limit)
+    rows = _fuyao_statements(kind, code, today, annual, limit)
+    required = set(FUYAO_FIELDS[kind])
+    if len(rows) >= limit and all(required <= row.values.keys() for row in rows.values()):
+        return rows
+    fallback = _sina_statements(kind, code, today, annual, limit)
+    # Select whole statements per period. Never splice values from different sources.
+    result = dict(rows)
+    for period, alternative in fallback.items():
+        current = result.get(period)
+        if current is None or len(required & alternative.values.keys()) > len(
+            required & current.values.keys()
+        ):
+            result[period] = alternative
+    return dict(sorted(result.items(), reverse=True)[:limit])
+
+
+@dataclass(frozen=True)
+class PeriodIndicators:
+    period: date
+    values: dict[str, float]
+    source: str = "同花顺 Fuyao"
+
+
+def period_indicators(code: str, statement: Statement) -> PeriodIndicators | None:
+    """Fetch optional indicators for the exact disclosed statement period."""
+    if not is_fuyao_enabled():
+        return None
+    period = statement.period
+    quarter = (period.month - 1) // 3 + 1
+    try:
+        payload = (
+            get_fuyao_fin_indicators(code, f"{period.year}-{quarter}", verify_identity=True) or {}
+        )
+    except Exception as exc:
+        _debug_log(f"report indicators {code} {period}: {type(exc).__name__}")
+        return None
+    paths = {
+        "gross_margin": ("profitability", "sale_gross_margin"),
+        "deducted_roe": ("profitability", "index_deduct_weighted_avg_roe"),
+    }
+    values = {}
+    for name, (group, key) in paths.items():
+        entries = payload.get(group)
+        value = number(entries.get(key)) if isinstance(entries, dict) else None
+        if value is not None:
+            values[name] = value
+    return PeriodIndicators(period, values) if values else None
 
 
 @dataclass(frozen=True)
@@ -395,7 +481,7 @@ def announcements(
     code: str, today: date, *, days: int, keywords: list[str]
 ) -> AnnouncementCollection:
     result = get_strategic_announcements(
-        code, page_size=30, days=days, keywords=keywords, with_coverage=True
+        code, page_size=30, days=days, keywords=keywords, with_coverage=True, query_day=today
     )
     if isinstance(result, dict):
         rows = result.get("rows", [])

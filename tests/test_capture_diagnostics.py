@@ -50,3 +50,13 @@ def test_quote_record_timestamp_layout_is_source_specific() -> None:
 
     assert _source_as_of_date("push2", payload) is None
     assert _source_as_of_date("sina", {"stocks": {}}) is None
+
+
+@pytest.mark.parametrize("source", ["fuyao", "market_sources"])
+def test_composite_query_date_does_not_date_sibling_endpoints(source: str) -> None:
+    payload = {
+        "probe_trading_day": "2026-12-18",
+        "trade_date": "2026-12-18",
+        "market": {"data_date": "2026-12-18"},
+    }
+    assert _source_as_of_date(source, payload) is None

@@ -7,6 +7,47 @@ from scripts.collision_snapshots import _flatten, _record_containers_with_paths,
 from scripts.field_evidence_coverage import build_field_coverage
 
 
+def test_fuyao_benchmark_requires_its_own_response_date() -> None:
+    snapshot = Snapshot(
+        source="fuyao",
+        domain=TRADING,
+        sample_date=date(2026, 12, 18),
+        capture_date=date(2026, 12, 19),
+        folder="20261218",
+        path="raw_fuyao.json",
+        document={"market": {"short_term_benchmark": [{"ticker": "600519", "name": "茅台"}]}},
+        meta={
+            "capture_units": {
+                "fuyao.short_term_benchmark": {
+                    "collector": "fuyao",
+                    "status": "ok",
+                    "source_as_of_date": "2026-12-18",
+                    "source_as_of_date_basis": "response.data.date",
+                    "collector_started_at": "2026-12-19T09:35:00+08:00",
+                }
+            }
+        },
+        phase="closed",
+        status="ok",
+        record_count=1,
+        captured_at=datetime(2026, 12, 19, 9, 35),
+        date_origin="meta_data_date",
+    )
+    field = "fuyao.market.short_term_benchmark[].name"
+    store = defaultdict(lambda: {"vals": {}, "sample_meta": {}})
+    load_snapshots([snapshot], store, [], allowed_trading_dates={"20261218"})
+    assert store[field]["vals"] == {("600519", "T:20261218"): "茅台"}
+    assert (
+        store[field]["sample_meta"][("600519", "T:20261218")]["as_of_date_origin"] == "source_as_of"
+    )
+    snapshot.meta["capture_units"]["fuyao.short_term_benchmark"][
+        "source_as_of_date_basis"
+    ] = "request.date"
+    store.clear()
+    load_snapshots([snapshot], store, [], allowed_trading_dates={"20261218"})
+    assert field not in store
+
+
 def _etf_snapshot() -> Snapshot:
     return Snapshot(
         source="etf",

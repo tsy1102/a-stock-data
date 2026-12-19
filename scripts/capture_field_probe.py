@@ -680,6 +680,7 @@ def _request_is_rate_limited(detail: dict) -> bool:
             "provider_cooldown",
             "http_403",
             "http_429",
+            "http_567",
             "rate_limited",
             "circuit_open",
             "suppressed_after_failures",
@@ -688,6 +689,7 @@ def _request_is_rate_limited(detail: dict) -> bool:
         in (
             403,
             429,
+            567,
         )
         or bool(
             re.search(
@@ -2754,8 +2756,13 @@ def main() -> None:
                             "file": None,
                             **source_capture_meta,
                             **_info,
-                            "as_of_date": candidate_as_of_date,
                             "raw_write_rejected": True,
+                            "last_attempt": {
+                                **source_capture_meta,
+                                "as_of_date": candidate_as_of_date,
+                                "status": _info.get("status", "partial"),
+                                "rejection": payload_issue or "unqualified_response",
+                            },
                         }
                     for unit_id in unit_records:
                         if unit_id in prior_capture_unit_records:
@@ -3057,6 +3064,7 @@ def main() -> None:
                 data_date=args.date,
                 market_phase=meta.get("market_phase", "unknown"),
                 pool=pool,
+                progress=lambda message: print(f"  {message}", flush=True),
                 project_capture={
                     "push2ex": collected_data.get("push2ex"),
                     "capture_units": meta.get("capture_units", {}),

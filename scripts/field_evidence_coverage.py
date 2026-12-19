@@ -382,7 +382,47 @@ def build_field_coverage(
                     kph_ladder_trade_day = collide._kph_ladder_record_date(
                         snapshot.source, path_prefix, record
                     )
-                    if snapshot.source == "market_sources" and path_prefix == "kph_limit_ladder":
+                    if snapshot.source == "fuyao" and (
+                        path_prefix == "market.short_term_benchmark[]"
+                        or isinstance(path_prefix, str)
+                        and path_prefix.startswith("market.dragon_tiger.")
+                    ):
+                        units = snapshot.meta.get("capture_units", {})
+                        benchmark = path_prefix == "market.short_term_benchmark[]"
+                        if benchmark:
+                            unit = (
+                                units.get("fuyao.short_term_benchmark", {})
+                                if isinstance(units, dict)
+                                else {}
+                            )
+                            sample_day = (
+                                cdates.parse_date(unit.get("source_as_of_date"))
+                                if isinstance(unit, dict)
+                                and unit.get("source_as_of_date_basis") == "response.data.date"
+                                else None
+                            )
+                        else:
+                            market = document.get("market")
+                            dragon = (
+                                market.get("dragon_tiger") if isinstance(market, dict) else None
+                            )
+                            sample_day = (
+                                cdates.parse_date(dragon.get("trade_date"))
+                                if isinstance(dragon, dict)
+                                else None
+                            )
+                        if sample_day is None:
+                            missing_market_dates += 1
+                            continue
+                        if sample_day not in trading_window_set or sample_day > min(
+                            report_date, snapshot.capture_date
+                        ):
+                            out_of_window_market_dates += 1
+                            continue
+                        sample_date_origin = "source_as_of" if benchmark else "response.trade_date"
+                        if sample_day < snapshot.capture_date:
+                            sample_phase = "closed"
+                    elif snapshot.source == "market_sources" and path_prefix == "kph_limit_ladder":
                         if kph_ladder_trade_day is None:
                             missing_market_dates += 1
                             continue

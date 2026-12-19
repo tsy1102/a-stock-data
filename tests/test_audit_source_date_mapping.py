@@ -6,6 +6,14 @@ import pytest
 from scripts import audit_source_date_mapping as audit
 
 
+@pytest.mark.parametrize("source", ["fuyao", "market_sources"])
+def test_composite_source_dates_are_not_endpoint_evidence(source):
+    assert audit._source_date({"as_of_date": "20261218"}, {source: "20261218"}, source) == (
+        None,
+        "composite_unit_date_required",
+    )
+
+
 def _write_meta(folder, *, capture_date, data_date, source_dates, source_capture_dates=None):
     folder.mkdir()
     meta = {

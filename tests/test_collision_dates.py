@@ -25,6 +25,17 @@ def test_raw_source_date_precedes_metadata_and_directory_date():
     )
 
 
+@pytest.mark.parametrize("source", ["fuyao", "market_sources"])
+def test_composite_query_dates_do_not_confirm_sibling_fields(source):
+    meta = {
+        "data_date": "20261218",
+        "sources": {source: {"as_of_date": "20261218"}},
+        "source_as_of_dates": {source: "20261218"},
+    }
+    document = {"trade_date": "20261218", "probe_trading_day": "20261218"}
+    assert collision_dates._source_as_of(meta, document, source) == ("20261218", "meta_data_date")
+
+
 @pytest.fixture(autouse=True)
 def _allow_historical_dates_in_date_normalization_tests(monkeypatch):
     monkeypatch.setattr(collision_dates, "MIN_CAPTURE_DATE", date(2026, 8, 1))
@@ -152,7 +163,7 @@ def test_fuyao_sina_batch_date_witness_is_not_used_across_provider_families():
     assert snapshot is not None
     assert not warnings
     assert snapshot.sample_date == date(2026, 11, 19)
-    assert snapshot.date_origin == "source_as_of"
+    assert snapshot.date_origin == "meta_data_date"
     assert snapshot.batch_date_witness is None
 
     unpinned_path = Path(folder.path) / "raw_sina.json"

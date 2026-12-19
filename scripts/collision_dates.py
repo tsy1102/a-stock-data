@@ -613,6 +613,12 @@ def _source_as_of(meta: dict[str, Any], document: dict[str, Any], source: str) -
         if document.get("zhb_date"):
             return document["zhb_date"], "source_as_of"
         return None, "missing_zhb_as_of"
+    if source in {"fuyao", "market_sources"}:
+        # The top-level probe/query date and legacy source as_of_date may belong
+        # to only one endpoint. Individual units or records must supply proof.
+        if meta.get("data_date"):
+            return meta["data_date"], "meta_data_date"
+        return None, "folder_inferred"
     source_meta = meta.get("sources")
     one_source = source_meta.get(source) if isinstance(source_meta, dict) else None
     raw_day = next(

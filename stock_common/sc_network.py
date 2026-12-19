@@ -332,6 +332,9 @@ _EM_PUSH2_LEGACY_SHARED_HOSTS = frozenset(
 _EM_BANNED_UNTIL: Dict[str, float] = {}  # 归一化域 → 封禁解除时间戳
 _EM_BAN_THRESHOLD = 3  # 连续 HTTP 403 的暂停阈值
 _EM_COOLDOWN_BASE = 5 * 60
+# A peer-close has no HTTP status. Keep its local pause short and separate
+# from explicit server throttling and Retry-After.
+_EM_DISCONNECT_PAUSE = 15.0
 _EM_COOLDOWN_MULTIPLIER = 3
 _EM_COOLDOWN_MAX = 20 * 3600
 _EM_COOLDOWN_ESCALATION_WINDOW = 24 * 3600
@@ -473,6 +476,12 @@ def _read_banned_file_unlocked() -> Dict[str, Dict[str, Any]]:
                 entry["last_incident"] = 0.0
                 entry["reason"] = "legacy_remote_disconnect_grace"
                 migrated = True
+            elif reason == "remote_disconnect" and float(last_incident_number) > 0:
+                bounded_until = float(last_incident_number) + _EM_DISCONNECT_PAUSE
+                if float(until_number) > bounded_until:
+                    entry["until"] = bounded_until
+                    entry["level"] = 1
+                    migrated = True
         previous = data.get(scope)
         if previous is None or float(cast(Union[int, float], entry["until"])) > float(
             previous["until"]
@@ -578,7 +587,25 @@ def _mark_em_banned(
                 # advertises a later Retry-After deadline.
                 until = float(previous["until"])
                 level = int(previous["level"])
-                if retry_after_seconds is not None:
+                if previous.get("reason") == "remote_disconnect" and reason in {
+                    "http_429",
+                    "http_403",
+                    "http_567",
+                    "three_consecutive_http_403",
+                }:
+                    until = now + (
+                        retry_after_seconds
+                        if retry_after_seconds is not None
+                        else _EM_COOLDOWN_BASE
+                    )
+                    data[scope] = {
+                        "until": until,
+                        "level": 1,
+                        "last_incident": now,
+                        "reason": reason,
+                    }
+                    _write_banned_file_unlocked(data)
+                elif retry_after_seconds is not None:
                     until = max(until, now + retry_after_seconds)
                     if until > float(previous["until"]):
                         previous["until"] = until
@@ -594,7 +621,9 @@ def _mark_em_banned(
                     and now - last_incident <= _EM_COOLDOWN_ESCALATION_WINDOW
                 ):
                     level = int(previous["level"]) + 1
-                duration = float(_EM_COOLDOWN_BASE)
+                duration = float(
+                    _EM_DISCONNECT_PAUSE if reason == "remote_disconnect" else _EM_COOLDOWN_BASE
+                )
                 for _ in range(level - 1):
                     duration = min(
                         duration * _EM_COOLDOWN_MULTIPLIER,
@@ -679,6 +708,46 @@ def _em_is_banned(ft_domain: str) -> bool:
             _EM_BANNED_UNTIL[scope] = until
             return True
     return False
+
+
+def _em_disconnect_recovery_wait(domain: str) -> Optional[float]:
+    """Return the remaining local peer-close pause, or None for other cooldowns.
+
+    Callers must still pass the normal admission and rate gates after waiting.
+    Legacy and explicit HTTP cooldowns are never shortened.
+    """
+    try:
+        state = _load_banned_file()
+        now = _em_now()
+        active = [
+            (scope, state[scope])
+            for scope in _em_cooldown_scopes(domain)
+            if scope in state and float(state[scope]["until"]) > now
+        ]
+    except Exception:
+        return None
+    if not active:
+        return 0.0
+    if any(
+        scope == _EM_PUSH2_LEGACY_SHARED_SCOPE or entry.get("reason") != "remote_disconnect"
+        for scope, entry in active
+    ):
+        return None
+    remaining = max(float(entry["until"]) - now for _, entry in active)
+    return remaining if remaining <= _EM_DISCONNECT_PAUSE else None
+
+
+def _em_wait_disconnect_recovery(domain: str) -> bool:
+    """Wait out only a short local peer-close pause; return whether still blocked."""
+    if not _em_is_banned(domain):
+        return False
+    remaining = _em_disconnect_recovery_wait(domain)
+    if remaining is None:
+        return True
+    if remaining > 0:
+        time.sleep(remaining)
+    # Another process may have observed an explicit throttle while we waited.
+    return _em_is_banned(domain)
 
 
 def _normalize_em_domain(domain: str) -> str:
@@ -827,7 +896,7 @@ def em_get(
     _ft_domain, _cfg_rps = _em_rate_limit_policy(_domain)
 
     # Respect this endpoint group's cooldown and any still-valid legacy shared state.
-    if _em_is_banned(_ft_domain):
+    if _em_wait_disconnect_recovery(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
         _debug_log(f"em_get: Eastmoney endpoint/legacy cooldown active; skip {url[:80]}")
         return None
@@ -886,7 +955,7 @@ def em_get(
     except Exception as _e:
         _debug_log(f"em_get: process interval: {_e}")
         return None
-    if _em_is_banned(_ft_domain):
+    if _em_wait_disconnect_recovery(_ft_domain):
         _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
         _debug_log("em_get: Eastmoney endpoint/legacy cooldown opened while waiting; skip request")
         return None
@@ -914,7 +983,7 @@ def em_get(
         # 明确远端断连直接触发 Push2 冷却，不重试；403/429 也不重试。
         _response = None
         for _attempt in range(2):
-            if _em_is_banned(_ft_domain):
+            if _em_wait_disconnect_recovery(_ft_domain):
                 _debug_log(f"em_get: provider cooldown opened before retry; skip {url[:80]}")
                 return None
             try:
@@ -980,6 +1049,12 @@ def em_get(
             except Exception:
                 pass
             if _status == 403:
+                _mark_em_banned(
+                    _ft_domain,
+                    reason="http_403",
+                    use_risk_group_scope=True,
+                    retry_after=_response.headers.get("Retry-After"),
+                )
                 _consecutive_403 = _record_em_403(_domain)
                 if _consecutive_403 >= 3:
                     raise RateLimitBlockedError(
@@ -1001,6 +1076,14 @@ def em_get(
                 pass
             return None  # V16.2: 明确失败语义（对齐调用方 `if r is None` 约定），不再当成功返回
 
+        if _response.status_code == 567:
+            _mark_em_banned(
+                _ft_domain,
+                reason="http_567",
+                use_risk_group_scope=True,
+                retry_after=_response.headers.get("Retry-After"),
+            )
+            return None
         if _response.status_code >= 400:
             try:
                 get_domain_circuit_breaker(_ft_domain)._on_failure()
@@ -1020,7 +1103,7 @@ def em_get(
     except Exception as _e:
         # V12.1: 失败则记录到熔断器
         _dns_failure = _is_dns_resolution_error(_e)
-        if not _dns_failure:
+        if not _dns_failure and not _is_remote_disconnect(_e):
             try:
                 _circuit_breaker = get_domain_circuit_breaker(_ft_domain)
                 _circuit_breaker._on_failure()
@@ -1357,7 +1440,7 @@ def _quick_request(
     if is_em:
         # Honor this host group's cooldown and any still-valid legacy shared state.
         _ft_domain = _normalize_em_domain(domain)
-        if _em_is_banned(_ft_domain):
+        if _em_wait_disconnect_recovery(_ft_domain):
             _RL_STATS["em_rate_limit_count"] = _RL_STATS.get("em_rate_limit_count", 0) + 1
             _debug_log(f"quick_request: Eastmoney endpoint/legacy cooldown active; skip {url[:80]}")
             _record_em_cooldown_failure(error_out, domain=_ft_domain, attempt=0)
@@ -1631,8 +1714,8 @@ def _do_request(
     Ordinary transient connection/timeouts and HTTP 408/5xx receive bounded backoff retries.
     A peer disconnect and an explicit HTTP 429 cool only their normalized endpoint group.
     Primary Push2 aliases share a group; Push2Delay and Push2EX remain independent.
-    HTTP 429 honors Retry-After; a peer disconnect uses the short base cooldown.
-    HTTP 403/429 are not retried.
+    HTTP 429 honors Retry-After; peer disconnects use a short local pause.
+    HTTP 403/429/567 are not retried.
     V9.3.2 新增：禁用系统代理（数据获取全部直连）+ 捕获 ProxyError 和兜底 Exception。
     V11.5 新增：随机UA/Referer + 指数退避 + 熔断器模式
     """
@@ -1655,7 +1738,7 @@ def _do_request(
             # 所有 Eastmoney 域名共享总速率门槛，push2 / push2ex / push2delay 再各自限速。
             if is_em:
                 _ft_domain = _normalize_em_domain(domain)
-                if _em_is_banned(_ft_domain):
+                if _em_wait_disconnect_recovery(_ft_domain):
                     _record_em_cooldown_failure(error_out, domain=domain, attempt=attempt)
                     return None
                 if attempt > 0:
@@ -1751,6 +1834,12 @@ def _do_request(
             if r.status_code == 403:
                 # Eastmoney 403 counts only within its normalized risk group.
                 if is_em:
+                    _mark_em_banned(
+                        _normalize_em_domain(domain),
+                        reason="http_403",
+                        use_risk_group_scope=True,
+                        retry_after=r.headers.get("Retry-After"),
+                    )
                     _RL_STATS["em_403_count"] += 1
                     try:
                         _biz_logger.warning(f"EM 403 rate-limited: {domain} {url[:120]}")
@@ -1802,6 +1891,17 @@ def _do_request(
                     status_code=429,
                 )
                 return None
+            if is_em and r.status_code == 567:
+                _mark_em_banned(
+                    _normalize_em_domain(domain),
+                    reason="http_567",
+                    use_risk_group_scope=True,
+                    retry_after=r.headers.get("Retry-After"),
+                )
+                _record_request_failure(
+                    error_out, kind="http_567", domain=domain, attempt=attempt + 1, status_code=567
+                )
+                return None
             if r.status_code == 408 or 500 <= r.status_code < 600:
                 if attempt < max_retries - 1:
                     r.close()
@@ -1838,7 +1938,7 @@ def _do_request(
         ) as _e:
             _dns_failure = _is_dns_resolution_error(_e)
             _peer_disconnect = _is_remote_disconnect(_e) and not _dns_failure
-            if is_em and _HAS_FAULT_TOLERANCE and not _dns_failure:
+            if is_em and _HAS_FAULT_TOLERANCE and not _dns_failure and not _peer_disconnect:
                 try:
                     get_domain_circuit_breaker(_normalize_em_domain(domain))._on_failure()
                 except Exception:
@@ -1846,9 +1946,15 @@ def _do_request(
             if is_em and _peer_disconnect:
                 _ft_domain = _normalize_em_domain(domain)
                 _record_em_disconnect(_ft_domain)
-                _record_em_cooldown_failure(
-                    error_out, domain=_ft_domain, attempt=attempt + 1, error=_e
+                _record_request_failure(
+                    error_out,
+                    kind="connection_error",
+                    domain=_ft_domain,
+                    attempt=attempt + 1,
+                    error=_e,
                 )
+                if error_out is not None:
+                    error_out["transport_reason"] = "remote_disconnect"
                 return None
             if attempt < max_retries - 1:
                 if _HAS_FAULT_TOLERANCE:
@@ -2275,6 +2381,7 @@ async def _async_quick_request(
         _result: Optional[Union[Dict[str, Any], List[Any], str]] = None
         _got_403 = False
         _got_429 = False
+        _got_567 = False
         _retry_after_header: Optional[str] = None
         _cooldown_skipped = False
         _last_transport_error: Optional[BaseException] = None
@@ -2297,9 +2404,14 @@ async def _async_quick_request(
                             break
                         if response.status == 403:
                             _got_403 = True
+                            _retry_after_header = response.headers.get("Retry-After")
                             break
                         if response.status == 429:
                             _got_429 = True
+                            _retry_after_header = response.headers.get("Retry-After")
+                            break
+                        if is_em and response.status == 567:
+                            _got_567 = True
                             _retry_after_header = response.headers.get("Retry-After")
                             break
                         if (
@@ -2323,9 +2435,14 @@ async def _async_quick_request(
                             break
                         if response.status == 403:
                             _got_403 = True
+                            _retry_after_header = response.headers.get("Retry-After")
                             break
                         if response.status == 429:
                             _got_429 = True
+                            _retry_after_header = response.headers.get("Retry-After")
+                            break
+                        if is_em and response.status == 567:
+                            _got_567 = True
                             _retry_after_header = response.headers.get("Retry-After")
                             break
                         if (
@@ -2363,6 +2480,12 @@ async def _async_quick_request(
                 break
 
         if _got_403 and is_em:
+            _mark_em_banned(
+                _ft_domain,
+                reason="http_403",
+                use_risk_group_scope=True,
+                retry_after=_retry_after_header,
+            )
             _RL_STATS["em_403_count"] = _RL_STATS.get("em_403_count", 0) + 1
             _consecutive_403 = _record_em_403(domain)
             if _consecutive_403 >= 3:
@@ -2370,6 +2493,13 @@ async def _async_quick_request(
                     f"Async quick stopped Eastmoney risk group {_ft_domain} "
                     f"after {_consecutive_403} consecutive 403 responses"
                 )
+        elif _got_567 and is_em:
+            _mark_em_banned(
+                _ft_domain,
+                reason="http_567",
+                use_risk_group_scope=True,
+                retry_after=_retry_after_header,
+            )
         elif _got_429 and is_em:
             _RL_STATS["em_429_count"] = _RL_STATS.get("em_429_count", 0) + 1
             _mark_em_banned(
@@ -2389,7 +2519,10 @@ async def _async_quick_request(
                 elif not _cooldown_skipped and not (
                     is_em
                     and _last_transport_error is not None
-                    and _is_dns_resolution_error(_last_transport_error)
+                    and (
+                        _is_dns_resolution_error(_last_transport_error)
+                        or _is_remote_disconnect(_last_transport_error)
+                    )
                 ):
                     _cb._on_failure()
             except Exception as _e:

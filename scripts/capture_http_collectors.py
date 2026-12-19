@@ -11,6 +11,7 @@ from typing import Any, Callable, Dict, Optional
 
 from scripts.capture_catalog import EM_FUND_FLOW_FIELDS, EM_ULIST_RESEARCH_FIELDS
 from scripts.capture_phase import eligible_capture_items
+from scripts.capture_em_recovery import EastmoneyCaptureRecovery
 
 
 @dataclass(frozen=True)
@@ -154,8 +155,7 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
 
     V16.4.1 实测: 不指定 fields 时服务端仅返回 58 字段基础子集(缺 f162/f167 等估值字段),
     故此处显式请求全字段, 与主字典登记口径对齐, 采集不遗漏。2026-08-12 实测: push2 半恢复状态——
-    连接级风控仍在,首次连接约 50%
-    概率 RemoteDisconnected(健康探测单次连接恰好成功)。失败不对同一请求自动重试；
+    无状态断连可能间歇发生。采集器按有界恢复策略继续后续股票；
     DNS/TLS/超时与明确远端断连分开记录。Push2 主域/历史/编号别名共组，Push2Delay
     与 Push2EX 独立；本采集器优先走 push2delay。仅当 DNS 预检明确失败且 HTTP 请求未发出时，
     才允许向未冷却的 push2 主域回退一次；断连、限流和本地冷却不跨组探测。
@@ -165,14 +165,11 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
     _request_is_rate_limited = deps.request_is_rate_limited
     em_secid_prefix = deps.em_secid_prefix
     from stock_common import _quick_request
-    from stock_common.sc_network import (
-        _em_is_banned,
-    )  # V17.4.10 修复: _em_is_banned 定义在 sc_network, 未由 stock_common 包 __init__ 重导出
+    from stock_common.sc_network import _em_wait_disconnect_recovery as _em_is_banned
 
     # push2delay 是首选路由；仅未发出 HTTP 请求的 DNS 预检失败允许尝试主域一次。
     fields = EM_FULL_FIELDS  # f1-f250 显式全字段(与主字典口径对齐)
-    delay_fail_streak = 0
-    delay_circuit_open = False
+    recovery = EastmoneyCaptureRecovery(_request_is_rate_limited)
     out: Dict[str, Any] = {"stocks": {}}
     for p in eligible_capture_items(pool):
         c = p["code"]
@@ -183,7 +180,11 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
         primary_domain = "push2.eastmoney.com"
         delay_error: Dict[str, Any] = {}
         primary_error: Dict[str, Any] = {}
-        delay_banned = delay_circuit_open or _em_is_banned(delay_domain)
+        stopped = recovery.before_request()
+        if stopped:
+            out["stocks"][c] = {"__skipped__": stopped}
+            continue
+        delay_banned = _em_is_banned(delay_domain)
         # 首选 push2delay；断连和 HTTP 429 均按规范化主机组冷却。
         # Push2Delay 不与主域/Push2EX 共组。
         if not delay_banned:
@@ -204,13 +205,10 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
                 )
                 if r is not None:
                     used_host = "push2delay"
-                    delay_fail_streak = 0
+                    recovery.observe({}, success=True)
                 elif not _is_dns_preflight_failure(delay_error):
-                    delay_fail_streak += 1
-                    if _request_is_rate_limited(delay_error) or delay_fail_streak >= 3:
-                        delay_circuit_open = True
+                    recovery.observe(delay_error)
             except Exception as exc:
-                delay_fail_streak += 1
                 r = None
                 delay_error = {
                     "kind": "request_exception",
@@ -218,10 +216,10 @@ def collect_push2(pool: list, deps: CaptureHttpDependencies) -> dict:
                     "error_type": type(exc).__name__,
                     "message": str(exc).split("?", 1)[0][:160],
                 }
-                if delay_fail_streak >= 3:
-                    delay_circuit_open = True
+                recovery.observe(delay_error)
         elif _em_is_banned(delay_domain):
             delay_error = _provider_cooldown_error(delay_domain)
+            recovery.observe(delay_error)
         else:
             delay_error = {
                 "kind": "suppressed_after_failures",
@@ -511,7 +509,7 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     _request_failure_summary = deps.request_failure_summary
     _request_is_rate_limited = deps.request_is_rate_limited
     from stock_common import _quick_request, UA
-    from stock_common.sc_network import _em_is_banned
+    from stock_common.sc_network import _em_wait_disconnect_recovery as _em_is_banned
 
     # §12.8.6 登记字段全集: 排名(f2/f3/f4/f12/f13/f14/f104/f105/f128/f136/f140/f141/f207)
     # + 资金流今日(f62/f184/f66/f72/f78/f84)/5日(f164/f165/f109)/10日(f174/f175/f160)
@@ -522,9 +520,7 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
     )
     TYPES = [("industry", "m:90+t:2"), ("concept", "m:90+t:3"), ("area", "m:90+t:1")]
     out: Dict[str, Any] = {"records": [], "by_type": {}}
-    domain_blocked = {"push2delay.eastmoney.com": False}
-    domain_failures = {"push2delay.eastmoney.com": 0}
-    domain_errors: Dict[str, Dict[str, Any]] = {}
+    recovery = EastmoneyCaptureRecovery(_request_is_rate_limited)
     for label, fs in TYPES:
         # V17.2.13 稳健分页: 以服务端 data.total 为权威总数驱动翻页, 避免「单页未满即误判末页」
         # 导致的概念板(400+ 只)被截断为 100 的问题; 另设 50 页硬上限防异常死循环。
@@ -549,13 +545,17 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
             try:
                 delay_domain = "push2delay.eastmoney.com"
                 primary_domain = "push2.eastmoney.com"
-                if domain_blocked[delay_domain]:
-                    delay_error = dict(domain_errors.get(delay_domain) or {})
-                    delay_error.update({"domain": delay_domain, "attempts": 0})
-                    delay_error.setdefault("kind", "suppressed_after_failures")
+                stopped = recovery.before_request()
+                if stopped:
+                    delay_error = {
+                        "kind": "suppressed_after_failures",
+                        "message": stopped,
+                        "attempts": 0,
+                    }
                     r = None
                 elif _em_is_banned(delay_domain):
                     delay_error = _provider_cooldown_error(delay_domain)
+                    recovery.observe(delay_error)
                     r = None
                 else:
                     r = _quick_request(
@@ -568,15 +568,9 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
                     )
                     if r is None:
                         if not _is_dns_preflight_failure(delay_error):
-                            domain_failures[delay_domain] += 1
-                            domain_errors[delay_domain] = dict(delay_error)
-                            if (
-                                _request_is_rate_limited(delay_error)
-                                or domain_failures[delay_domain] >= 3
-                            ):
-                                domain_blocked[delay_domain] = True
+                            recovery.observe(delay_error)
                     else:
-                        domain_failures[delay_domain] = 0
+                        recovery.observe({}, success=True)
                 if r is None:
                     if _is_dns_preflight_failure(delay_error):
                         if _em_is_banned(primary_domain):
@@ -626,7 +620,8 @@ def collect_clist(pool: list, deps: CaptureHttpDependencies) -> dict:
                 break
         out["records"].extend(all_recs)
         if all_recs:
-            out["by_type"][label] = {"n": len(all_recs), "total": total}
+            previous = out["by_type"].get(label, {})
+            out["by_type"][label] = {"n": len(all_recs), "total": total, **previous}
         else:
             # 请求成功但 0 条(板块榜恒有数据)→ 空载荷异常, 显式标错以免 assess_result
             # 误判 ok(公理 A8 禁止静默迁就)。
@@ -657,13 +652,11 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
     _request_is_rate_limited = deps.request_is_rate_limited
     em_secid_prefix = deps.em_secid_prefix
     from stock_common import _quick_request, UA
-    from stock_common.sc_network import _em_is_banned
+    from stock_common.sc_network import _em_wait_disconnect_recovery as _em_is_banned
 
     FIELDS = "f12,f14,f3,f128,f140,f141"  # 板块代码/名/涨跌幅/龙头名/代码/市场前缀
     out: Dict[str, Any] = {"stocks": {}}
-    domain_blocked = {"push2delay.eastmoney.com": False}
-    domain_failures = {"push2delay.eastmoney.com": 0}
-    domain_errors: Dict[str, Dict[str, Any]] = {}
+    recovery = EastmoneyCaptureRecovery(_request_is_rate_limited)
     for p in eligible_capture_items(pool):
         c = p["code"]
         secid = em_secid_prefix(c) + c
@@ -684,13 +677,13 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
         try:
             delay_domain = "push2delay.eastmoney.com"
             primary_domain = "push2.eastmoney.com"
-            if domain_blocked[delay_domain]:
-                delay_error = dict(domain_errors.get(delay_domain) or {})
-                delay_error.update({"domain": delay_domain, "attempts": 0})
-                delay_error.setdefault("kind", "suppressed_after_failures")
-                r = None
+            stopped = recovery.before_request()
+            if stopped:
+                out["stocks"][c] = {"__skipped__": f"source paused after {stopped}"}
+                continue
             elif _em_is_banned(delay_domain):
                 delay_error = _provider_cooldown_error(delay_domain)
+                recovery.observe(delay_error)
                 r = None
             else:
                 r = _quick_request(
@@ -703,15 +696,9 @@ def collect_slist(pool: list, deps: CaptureHttpDependencies) -> dict:
                 )
                 if r is None:
                     if not _is_dns_preflight_failure(delay_error):
-                        domain_failures[delay_domain] += 1
-                        domain_errors[delay_domain] = dict(delay_error)
-                        if (
-                            _request_is_rate_limited(delay_error)
-                            or domain_failures[delay_domain] >= 3
-                        ):
-                            domain_blocked[delay_domain] = True
+                        recovery.observe(delay_error)
                 else:
-                    domain_failures[delay_domain] = 0
+                    recovery.observe({}, success=True)
             if r is None:
                 if _is_dns_preflight_failure(delay_error):
                     if _em_is_banned(primary_domain):
@@ -807,8 +794,8 @@ def collect_em_kline_f61(
     失败仅记 error、不杀域; **仅 dktotal>0 才收**, 杜绝空数据误存。远端 IP 级封禁冷却后
     本采集器不再自伤、自动恢复(东财 push2 族风控面极敏感, 需采集间留足冷却)。
     """
-    _em_capture_pause_reason = deps.em_capture_pause_reason
     _request_failure_summary = deps.request_failure_summary
+    recovery = EastmoneyCaptureRecovery(deps.request_is_rate_limited)
     em_secid_prefix = deps.em_secid_prefix
     from stock_common import _quick_request
 
@@ -820,10 +807,9 @@ def collect_em_kline_f61(
         except (TypeError, ValueError) as exc:
             raise ValueError(f"data_date must be YYYYMMDD, got {data_date!r}") from exc
     out: Dict[str, Any] = {"stocks": {}}
-    pause_reason: Optional[str] = None
-    consecutive_disconnects = 0
     for p in eligible_capture_items(pool):
         c = p["code"]
+        pause_reason = recovery.before_request()
         if pause_reason:
             out["stocks"][c] = {"__skipped__": f"source paused after {pause_reason}"}
             continue
@@ -857,15 +843,9 @@ def collect_em_kline_f61(
             }
         if r is None:
             out["stocks"][c] = {"__error__": _request_failure_summary("push2his", request_error)}
-            _kind = str(request_error.get("kind") or "").lower()
-            consecutive_disconnects = (
-                consecutive_disconnects + 1 if _kind in {"connection_error", "timeout"} else 0
-            )
-            pause_reason = _em_capture_pause_reason(
-                "push2his", request_error, consecutive_disconnects
-            )
+            recovery.observe(request_error)
             continue
-        consecutive_disconnects = 0
+        recovery.observe({}, success=True)
         try:
             payload = r.json() or {}
             data = payload.get("data") or {}
@@ -897,17 +877,16 @@ def collect_em_fund_flow(pool: list, deps: CaptureHttpDependencies) -> dict:
     f144/145/146=中单、f149=小单净。铁证 f137=f140+f143(169/169); ulist f62==f137(96.6%)。
     全走 push2delay 镜像域(本地分组上限 1.0rps，另受东财全局节流), 不碰 push2 主域。
     """
-    _em_capture_pause_reason = deps.em_capture_pause_reason
     _request_failure_summary = deps.request_failure_summary
+    recovery = EastmoneyCaptureRecovery(deps.request_is_rate_limited)
     em_secid_prefix = deps.em_secid_prefix
     from stock_common import _quick_request
 
     ff_fields = ",".join(EM_FUND_FLOW_FIELDS)
     out: Dict[str, Any] = {"stocks": {}}
-    pause_reason: Optional[str] = None
-    consecutive_disconnects = 0
     for p in eligible_capture_items(pool):
         c = p["code"]
+        pause_reason = recovery.before_request()
         if pause_reason:
             out["stocks"][c] = {"__skipped__": f"source paused after {pause_reason}"}
             continue
@@ -932,15 +911,9 @@ def collect_em_fund_flow(pool: list, deps: CaptureHttpDependencies) -> dict:
                 out["stocks"][c] = {
                     "__error__": _request_failure_summary("push2delay", request_error)
                 }
-                _kind = str(request_error.get("kind") or "").lower()
-                consecutive_disconnects = (
-                    consecutive_disconnects + 1 if _kind in {"connection_error", "timeout"} else 0
-                )
-                pause_reason = _em_capture_pause_reason(
-                    "push2delay", request_error, consecutive_disconnects
-                )
+                recovery.observe(request_error)
                 continue
-            consecutive_disconnects = 0
+            recovery.observe({}, success=True)
             payload = r.json() or {}
             data = payload.get("data") or {}
             if not isinstance(data, dict) or not data:

@@ -386,7 +386,7 @@ def test_cooldown_escalation_does_not_cross_signal_types(monkeypatch, tmp_path):
     assert state["push2.eastmoney.com"]["level"] == 1
     assert state["push2.eastmoney.com"]["until"] == 1_300.0
     assert state["push2delay.eastmoney.com"]["reason"] == "remote_disconnect"
-    assert state["push2delay.eastmoney.com"]["until"] - now[0] == sc_network._EM_COOLDOWN_BASE
+    assert state["push2delay.eastmoney.com"]["until"] - now[0] == sc_network._EM_DISCONNECT_PAUSE
 
 
 def test_remote_disconnects_only_cool_their_normalized_host_group(monkeypatch, tmp_path):
@@ -406,8 +406,8 @@ def test_remote_disconnects_only_cool_their_normalized_host_group(monkeypatch, t
     assert set(state) == {"push2.eastmoney.com", "push2delay.eastmoney.com"}
     assert state["push2.eastmoney.com"]["reason"] == "remote_disconnect"
     assert state["push2delay.eastmoney.com"]["reason"] == "remote_disconnect"
-    assert state["push2.eastmoney.com"]["until"] - now[0] == 200.0
-    assert state["push2delay.eastmoney.com"]["until"] - now[0] == sc_network._EM_COOLDOWN_BASE
+    assert state["push2.eastmoney.com"]["until"] < now[0]
+    assert state["push2delay.eastmoney.com"]["until"] - now[0] == sc_network._EM_DISCONNECT_PAUSE
 
 
 def test_persisted_long_disconnect_family_state_is_migrated_to_fixed_short_pause(
@@ -673,7 +673,7 @@ async def test_async_remote_disconnect_stops_retries(monkeypatch):
     assert result is None
     assert session.calls == 1
     record_disconnect.assert_called_once_with("push2delay.eastmoney.com")
-    circuit._on_failure.assert_called_once_with()
+    circuit._on_failure.assert_not_called()
 
 
 @pytest.mark.asyncio
@@ -747,3 +747,19 @@ def test_peer_disconnect_log_does_not_claim_provider_ban(monkeypatch, tmp_path):
     assert "本地保护性冷却" in message
     assert "上游风控冷却" not in message
     assert "IP 封禁" not in message
+
+
+def test_disconnect_wait_does_not_shorten_explicit_rejection(monkeypatch, tmp_path):
+    monkeypatch.setattr(sc_network, "_EM_BANNED_FILE", str(tmp_path / "ban"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_LOCK_FILE", str(tmp_path / "lock"))
+    monkeypatch.setattr(sc_network, "_EM_BANNED_CACHE", {"ts": 0.0, "data": {}, "signature": None})
+    monkeypatch.setattr(sc_network, "_EM_BANNED_UNTIL", {})
+    monkeypatch.setattr(sc_network, "_em_now", lambda: 1000.0)
+    host = "push2delay.eastmoney.com"
+    sc_network._record_em_disconnect(host)
+    assert sc_network._em_disconnect_recovery_wait(host) == sc_network._EM_DISCONNECT_PAUSE
+    sc_network._mark_em_banned(
+        host, reason="http_429", use_risk_group_scope=True, retry_after="600"
+    )
+    assert sc_network._em_disconnect_recovery_wait(host) is None
+    assert sc_network._load_banned_file()[host]["until"] == 1600.0

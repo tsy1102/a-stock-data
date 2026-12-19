@@ -345,7 +345,7 @@ def collect_fuyao(
     """fuyao 官方 REST 全景采集（V17.0.5 新源——字典 §12.8.12c，全量契约见 verify/fuyao_api_full.md）。
 
     个股级: 行情快照 / 估值(ps_ttm·pcf_ttm 新维度) / 集合竞价终态 /
-            五类财务指标(ROE·扣非ROE·ROA 官方口径——tx65/tx66 对撞终判源)
+            财务指标（ROE、扣非 ROE、ROA，保留报告期和来源）
     市场级: 短线风向标基准 / 涨跌停炸板池(date_ms 任意交易日回查) / 异动原因
     龙虎榜与热股榜仅在 include_context=True 时请求。
     无 Key 时自动禁用(meta 标记 no_key)；~35 请求 @2rps(sc_network 域限流)。
@@ -644,8 +644,8 @@ def collect_fuyao(
                 out["market"]["h1_indicators"] = indicators.get("h1_indicators", {})
                 if indicators.get("h1_indicators_ready"):
                     print(
-                        f"  ⭐ 中报指标已入库({len(indicators.get('h1_indicators', {}))} 只)——"
-                        "tx65/tx66 L1 终判条件达成"
+                        f"  ✔ 中报指标样本已采集({len(indicators.get('h1_indicators', {}))} 只)，"
+                        "字段对应关系须另行核验"
                     )
 
     benchmark_response_date = None

@@ -1,0 +1,217 @@
+{
+  "run_date": "20261219",
+  "target_data_date": "20261218",
+  "market_phase": "closed",
+  "scope": "one-time Eastmoney supplement, plus isolated AxData Eastmoney and efinance reference samples",
+  "local_policy": "peer-disconnect cooldown temporarily bypassed in this process; normal pacing retained; groups stopped after repeated disconnects or explicit 403/429",
+  "source_attempts": {
+    "push2": {
+      "status": "failed",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:24:39",
+      "data_market_phase": "closed",
+      "replacement_rejection": "empty_replacement_payload",
+      "rejection": null,
+      "n_error": 20,
+      "n_skipped": null,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {
+        "peer_disconnect": 1,
+        "suppressed_before_request": 19
+      }
+    },
+    "em_fund_flow": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:24:41",
+      "data_market_phase": "closed",
+      "replacement_rejection": "empty_replacement_payload",
+      "rejection": null,
+      "n_error": 1,
+      "n_skipped": 19,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {
+        "peer_disconnect": 1
+      }
+    },
+    "em_kline_f61": {
+      "status": "partial",
+      "ok": null,
+      "source_capture_started_at": "2026-12-19 11:24:40",
+      "data_market_phase": "closed",
+      "replacement_rejection": null,
+      "rejection": "historical_target_not_in_response",
+      "n_error": null,
+      "n_skipped": null,
+      "n_received": null,
+      "n_expected": null,
+      "error_categories": {}
+    },
+    "ulist239": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:24:42",
+      "data_market_phase": "closed",
+      "replacement_rejection": "replacement_date_or_phase_not_qualified",
+      "rejection": null,
+      "n_error": 0,
+      "n_skipped": null,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {}
+    },
+    "push2ex": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:24:43",
+      "data_market_phase": "closed",
+      "replacement_rejection": "replacement_date_or_phase_not_qualified",
+      "rejection": null,
+      "n_error": 1,
+      "n_skipped": null,
+      "n_received": null,
+      "n_expected": null,
+      "error_categories": {
+        "other_failure": 1
+      }
+    },
+    "em_hot": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:24:44",
+      "data_market_phase": "closed",
+      "replacement_rejection": "replacement_date_or_phase_not_qualified",
+      "rejection": null,
+      "n_error": 0,
+      "n_skipped": null,
+      "n_received": null,
+      "n_expected": null,
+      "error_categories": {}
+    },
+    "datacenter": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:24:46",
+      "data_market_phase": "closed",
+      "replacement_rejection": "replacement_date_or_phase_not_qualified",
+      "rejection": null,
+      "n_error": 0,
+      "n_skipped": null,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {}
+    },
+    "reports": {
+      "status": "ok",
+      "ok": true,
+      "source_capture_started_at": "2026-12-19 11:25:42",
+      "data_market_phase": "closed",
+      "replacement_rejection": null,
+      "rejection": null,
+      "n_error": 0,
+      "n_skipped": null,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {}
+    },
+    "clist": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:25:48",
+      "data_market_phase": "closed",
+      "replacement_rejection": "empty_replacement_payload",
+      "rejection": null,
+      "n_error": 3,
+      "n_skipped": null,
+      "n_received": null,
+      "n_expected": null,
+      "error_categories": {
+        "peer_disconnect": 1,
+        "suppressed_before_request": 2
+      }
+    },
+    "slist": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:25:50",
+      "data_market_phase": "closed",
+      "replacement_rejection": "replacement_date_or_phase_not_qualified",
+      "rejection": null,
+      "n_error": 0,
+      "n_skipped": null,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {}
+    },
+    "event_dc": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:26:13",
+      "data_market_phase": "closed",
+      "replacement_rejection": "replacement_date_or_phase_not_qualified",
+      "rejection": null,
+      "n_error": 0,
+      "n_skipped": null,
+      "n_received": 20,
+      "n_expected": 20,
+      "error_categories": {}
+    },
+    "st_list": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:27:52",
+      "data_market_phase": "closed",
+      "replacement_rejection": "empty_replacement_payload",
+      "rejection": null,
+      "n_error": 1,
+      "n_skipped": null,
+      "n_received": null,
+      "n_expected": null,
+      "error_categories": {
+        "other_failure": 1
+      }
+    },
+    "market_sources": {
+      "status": "partial",
+      "ok": false,
+      "source_capture_started_at": "2026-12-19 11:28:20",
+      "data_market_phase": "closed",
+      "replacement_rejection": null,
+      "rejection": null,
+      "n_error": 2,
+      "n_skipped": null,
+      "n_received": null,
+      "n_expected": null,
+      "error_categories": {
+        "rate_limited_response": 2
+      }
+    }
+  },
+  "http_responses": {
+    "200": 307,
+    "567": 1
+  },
+  "transport_errors_by_host": {
+    "push2delay.eastmoney.com": 7,
+    "push2his.eastmoney.com": 1,
+    "push2.eastmoney.com": 2,
+    "emh5.eastmoney.com": 1
+  },
+  "reference_eastmoney_status_counts": {
+    "collected": 7,
+    "not_applicable_to_stock_pool": 1,
+    "blocked_missing_parameters": 1,
+    "blocked_interface": 2,
+    "partial": 2
+  },
+  "efinance_status_counts": {
+    "failed": 1,
+    "provider_cooldown": 8,
+    "partial": 1,
+    "sampled": 8
+  },
+  "reference_gateway_calls": 177,
+  "publication": "Existing canonical raw files unchanged; diagnostic reference and LPR kept separately. No unqualified snapshot promoted."
+}

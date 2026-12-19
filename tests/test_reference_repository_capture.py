@@ -108,12 +108,14 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
         "920001",
     ]
     requester, calls = _fake_reference_requester(stock_codes)
+    progress = []
     result = capture_daily_reference_interfaces(
         out_dir=tmp_path,
         data_date="20261202",
         market_phase="after_close",
         pool=[{"code": code} for code in stock_codes],
         requester=requester,
+        progress=progress.append,
     )
 
     assert result["status"] == "complete"
@@ -121,6 +123,9 @@ def test_daily_reference_capture_covers_full_axdata_and_efinance_inventory_witho
     assert result["efinance_route_count"] == 18
     assert result["gateway_observed_call_count"] == 0
     assert calls
+    assert any("10/257" in message for message in progress)
+    assert any("257/257" in message for message in progress)
+    assert any("efinance" in message for message in progress)
 
     summary = json.loads((tmp_path / "reference_repository_capture_summary.json").read_text())
     quarantined = next(

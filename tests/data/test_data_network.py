@@ -131,7 +131,8 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         self.assertFalse(self.sn._em_is_banned("push2ex.eastmoney.com"))
         self.assertGreaterEqual(
-            self.sn._EM_BANNED_UNTIL["push2delay.eastmoney.com"] - time.time(), 299
+            self.sn._EM_BANNED_UNTIL["push2delay.eastmoney.com"] - time.time(),
+            self.sn._EM_DISCONNECT_PAUSE - 1,
         )
 
     def test_disconnects_from_two_push2_endpoint_groups_remain_host_local(self):
@@ -153,7 +154,7 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertFalse(self.sn._em_is_banned("push2.eastmoney.com"))
         entry = self._ban_state["push2delay.eastmoney.com"]
         self.assertEqual(entry["level"], 1)
-        self.assertGreaterEqual(entry["until"] - time.time(), 299)
+        self.assertGreaterEqual(entry["until"] - time.time(), self.sn._EM_DISCONNECT_PAUSE - 1)
 
     def test_legacy_family_disconnect_cooldown_is_migrated_to_short_grace(self):
         import json
@@ -218,9 +219,10 @@ class TestEmBanCooldown(unittest.TestCase):
         self.assertEqual(request.call_count, 1)
         self.assertTrue(self.sn._em_is_banned("push2.eastmoney.com"))
         self.assertFalse(self.sn._em_is_banned("push2delay.eastmoney.com"))
-        self.assertEqual(error["kind"], "provider_cooldown")
-        self.assertEqual(error["cooldown_scope"], "push2.eastmoney.com")
-        self.assertEqual(circuit._on_failure.call_count, 1)
+        self.assertEqual(error["kind"], "connection_error")
+        self.assertEqual(error["transport_reason"], "remote_disconnect")
+        self.assertEqual(error["domain"], "push2.eastmoney.com")
+        self.assertEqual(circuit._on_failure.call_count, 0)
 
     def test_generic_tls_failure_is_not_an_ip_cooldown(self):
         import requests

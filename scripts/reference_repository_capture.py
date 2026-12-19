@@ -784,6 +784,7 @@ class _DailyReferenceCapture:
         previous_summary: Mapping[str, Any] | None = None,
         project_capture: Mapping[str, Any] | None = None,
         pool_codes_sha256: str | None = None,
+        progress: Callable[[str], None] | None = None,
     ) -> None:
         self.out_dir = out_dir
         self.data_date = data_date
@@ -806,6 +807,7 @@ class _DailyReferenceCapture:
         self.previous_summary = dict(previous_summary or {})
         self.project_capture = project_capture
         self.pool_codes_sha256 = pool_codes_sha256
+        self.progress = progress
         self.gateway = _ProjectNetworkGateway(data_date)
         self.crosswalk_sha256 = crosswalk_sha256
         self.pool_codes: list[str] = []
@@ -1389,7 +1391,7 @@ class _DailyReferenceCapture:
             if isinstance(item, dict) and item.get("interface_id")
         }
         interface_summaries: list[dict[str, Any]] = []
-        for interface in interfaces:
+        for index, interface in enumerate(interfaces, start=1):
             interface_id = str(interface.get("interface_id") or "")
             source_code = str(interface.get("source_code") or "unknown")
             if (
@@ -1422,6 +1424,8 @@ class _DailyReferenceCapture:
                     )
                 else:
                     interface_summaries.append(self._capture_interface(interface))
+            if self.progress is not None and (index % 10 == 0 or index == len(interfaces)):
+                self.progress(f"参考接口采样 {index}/{len(interfaces)}，最近接口 {interface_id}")
         if self.only_efinance_routes is not None or (
             self.only_interface_ids is None
             and (self.only_sources is None or "eastmoney" in self.only_sources)
@@ -1429,6 +1433,8 @@ class _DailyReferenceCapture:
             try:
                 from scripts.efinance_reference_capture import capture_efinance_interfaces
 
+                if self.progress is not None:
+                    self.progress("参考接口采样进入 efinance 阶段")
                 self.efinance_summaries = capture_efinance_interfaces(
                     self, only_functions=self.only_efinance_routes
                 )
@@ -1633,6 +1639,7 @@ def capture_daily_reference_interfaces(
     only_interface_ids: set[str] | None = None,
     only_efinance_routes: set[str] | None = None,
     project_capture: Mapping[str, Any] | None = None,
+    progress: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """Capture each applicable AxData interface for the complete A-share pool.
 
@@ -1741,6 +1748,7 @@ def capture_daily_reference_interfaces(
         previous_summary=previous_summary,
         project_capture=project_capture,
         pool_codes_sha256=pool_digest,
+        progress=progress,
     )
     capture.pool_codes = codes
     result = capture.run()

@@ -98,6 +98,10 @@ def _source_as_of_date(source: str, data: Any) -> Optional[str]:
     """Return only an explicit source date; never substitute the folder target date."""
     if not isinstance(data, dict):
         return None
+    # These collectors combine independent endpoints. Their top-level dates
+    # select a query window and cannot date sibling responses.
+    if source in {"fuyao", "market_sources"}:
+        return None
     keys = (
         "zhb_date",
         "as_of_date",
@@ -188,6 +192,16 @@ def _apply_zhb_freshness(
     return ok, result
 
 
+def _capture_http_status(text: str) -> Optional[int]:
+    """Recognize status markers emitted by requests and urllib HTTPError."""
+    match = re.search(
+        r"\b(?:http(?:/\d(?:\.\d)?)?(?:\s+error)?\s*[_:=]?\s*|status(?:_code)?\s*[=:]?\s*)([1-5]\d{2})\b",
+        text,
+        flags=re.IGNORECASE,
+    )
+    return int(match.group(1)) if match else None
+
+
 def _classify_capture_error(error: Any) -> tuple[str, str]:
     """Classify an error marker without treating a local skip as a remote failure.
 
@@ -218,8 +232,7 @@ def _classify_capture_error(error: Any) -> tuple[str, str]:
         # issued for this record, even when the context contains a disconnect.
         return "suppressed_before_request", "not_attempted"
 
-    status_match = re.search(r"(?:http\s*|status\s*[=:]?\s*|http_)(\d{3})", normalized)
-    status_code = int(status_match.group(1)) if status_match else None
+    status_code = _capture_http_status(normalized)
     if status_code in (403, 429):
         return "rate_limited_response", "client_attempted"
     if status_code is not None and status_code >= 400:
@@ -293,8 +306,7 @@ def _capture_error_diagnostic(error: Any, path: tuple) -> Dict[str, Any]:
     category, attempt_state = _classify_capture_error(error)
     text = " ".join(str(error or "").split())
     normalized = text.lower()
-    status_match = re.search(r"(?:http\s*|status\s*[=:]?\s*|http_)(\d{3})", normalized)
-    status_code = int(status_match.group(1)) if status_match else None
+    status_code = _capture_http_status(normalized)
     host_match = re.search(r"https?://([^/:?#\s]+)", text, flags=re.IGNORECASE)
     domain_match = re.search(r"\b(?:domain|host)\s*[=:]\s*([a-z0-9.-]+)", text, flags=re.IGNORECASE)
     if host_match:

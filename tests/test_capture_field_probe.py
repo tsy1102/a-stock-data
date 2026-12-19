@@ -721,6 +721,15 @@ def test_provider_cooldown_diagnostics_distinguish_local_skip_from_remote_attemp
     assert detail["retryable_hint"] is False
 
 
+@pytest.mark.parametrize("error", ["HTTP Error 403: Forbidden", "HTTP/1.1 403 Forbidden"])
+def test_urllib_and_http_status_errors_preserve_rate_limit_evidence(error):
+    detail = capture_probe._capture_error_diagnostic(error, ("market_sources",))
+    assert detail["code"] == "rate_limited_response"
+    assert detail["http_status"] == 403
+    assert detail["risk_family"] == "rate_limit"
+    assert detail["retryable_hint"] is False
+
+
 def test_peer_disconnect_is_not_mislabeled_as_a_provider_response_or_ip_ban():
     error = (
         "provider_cooldown, domain=push2delay.eastmoney.com, ConnectionError, "
@@ -1695,7 +1704,8 @@ def test_push2_delay_cooldown_does_not_probe_primary_host(monkeypatch):
     assert delay_calls == []
     assert primary_calls == []
     assert calls == []
-    assert all("__error__" in result["stocks"][code] for code in ("600000", "000001"))
+    assert "__error__" in result["stocks"]["600000"]
+    assert "__skipped__" in result["stocks"]["000001"]
 
 
 @pytest.mark.parametrize(
@@ -1781,12 +1791,11 @@ def test_clist_disconnect_does_not_immediately_probe_primary_host(monkeypatch):
     requested_fields = calls[0][1]["params"]["fields"].split(",")
     assert {"f257", "f258", "f259"}.issubset(requested_fields)
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
-    for label in ("industry", "concept", "area"):
-        error = result["by_type"][label]["__error__"]
-        assert "push2delay.eastmoney.com" in error
-        assert "push2.eastmoney.com" in error
-        assert "alternate_host_not_attempted" in error
-    assert "RemoteDisconnected" in result["by_type"]["industry"]["__error__"]
+    error = result["by_type"]["industry"]["__error__"]
+    assert "RemoteDisconnected" in error
+    assert "alternate_host_not_attempted" in error
+    for label in ("concept", "area"):
+        assert "suppressed_after_failures" in result["by_type"][label]["__error__"]
 
 
 def test_slist_preserves_transport_details_and_stops_after_ban(monkeypatch):
@@ -1808,12 +1817,10 @@ def test_slist_preserves_transport_details_and_stops_after_ban(monkeypatch):
     requested_fields = calls[0][1]["params"]["fields"].split(",")
     assert "f141" in requested_fields
     assert all(kwargs["max_retries"] == 1 for _, kwargs in calls)
-    for code in ("600000", "000001"):
-        error = result["stocks"][code]["__error__"]
-        assert "push2delay.eastmoney.com" in error
-        assert "push2.eastmoney.com" in error
-        assert "status=403" in error
-        assert "alternate_host_not_attempted" in error
+    error = result["stocks"]["600000"]["__error__"]
+    assert "status=403" in error
+    assert "alternate_host_not_attempted" in error
+    assert "source paused after" in result["stocks"]["000001"]["__skipped__"]
 
 
 def test_slist_requests_and_preserves_leader_market_prefix(monkeypatch):
@@ -2146,8 +2153,18 @@ def test_eastmoney_collector_stops_after_rate_limit(monkeypatch, collector, fail
 @pytest.mark.parametrize(
     "collector", [capture_probe.collect_em_kline_f61, capture_probe.collect_em_fund_flow]
 )
-def test_eastmoney_collector_stops_after_three_disconnects(monkeypatch, collector):
+def test_eastmoney_collector_stops_after_failed_recovery(monkeypatch, collector):
+    from scripts.capture_em_recovery import EastmoneyCaptureRecovery
+
     calls = []
+    sleeps = []
+    before_request = EastmoneyCaptureRecovery.before_request
+
+    def without_sleep(self):
+        self.sleep = sleeps.append
+        return before_request(self)
+
+    monkeypatch.setattr(EastmoneyCaptureRecovery, "before_request", without_sleep)
 
     def fake_request(url, **kwargs):
         calls.append(url)
@@ -2157,14 +2174,15 @@ def test_eastmoney_collector_stops_after_three_disconnects(monkeypatch, collecto
         return None
 
     monkeypatch.setattr(stock_common, "_quick_request", fake_request)
-    pool = [{"code": f"60000{index}"} for index in range(4)]
+    pool = [{"code": f"60000{index}"} for index in range(8)]
 
     result = collector(pool)
 
-    assert len(calls) == 3
+    assert len(calls) == 6
+    assert sleeps == [45.0]
     assert "connection_error" in result["stocks"]["600000"]["__error__"]
     assert "connection_error" in result["stocks"]["600002"]["__error__"]
-    assert "consecutive connection_error failures" in result["stocks"]["600003"]["__skipped__"]
+    assert "repeated transport failures" in result["stocks"]["600006"]["__skipped__"]
 
 
 def test_kline_and_fund_flow_failures_keep_transport_details(monkeypatch):
@@ -2837,6 +2855,42 @@ def test_non_eastmoney_403_does_not_touch_eastmoney_ban_counter(monkeypatch):
     assert result is None
     assert detail["kind"] == "http_403"
     assert sc_network._CONSECUTIVE_403 == {}
+
+
+@pytest.mark.parametrize("status", [403, 567])
+def test_eastmoney_explicit_rejection_stops_and_preserves_retry_after(monkeypatch, status):
+    calls = []
+    bans = []
+
+    class DeniedSession:
+        def get(self, url, **kwargs):
+            calls.append(url)
+            return SimpleNamespace(status_code=status, headers={"Retry-After": "120"})
+
+    monkeypatch.setattr(sc_network, "_HTTP_SESSION", DeniedSession())
+    monkeypatch.setattr(sc_network, "_resolve_host_with_timeout", lambda _domain: None)
+    monkeypatch.setattr(sc_network, "_em_wait_process_interval", lambda _domain=None: None)
+    monkeypatch.setattr(sc_network, "_em_wait_disconnect_recovery", lambda _domain: False)
+    monkeypatch.setattr(sc_network, "_HAS_FAULT_TOLERANCE", False)
+    monkeypatch.setattr(sc_network, "_record_em_403", lambda _domain: 1)
+    monkeypatch.setattr(sc_network, "_mark_em_banned", lambda *args, **kwargs: bans.append(kwargs))
+    detail = {}
+    result = sc_network._do_request(
+        "https://push2delay.eastmoney.com/api/qt/stock/get",
+        params=None,
+        headers=None,
+        timeout=1,
+        max_retries=3,
+        data=None,
+        method="GET",
+        verify=True,
+        error_out=detail,
+    )
+    assert result is None
+    assert len(calls) == 1
+    assert detail["status_code"] == status
+    assert bans[0]["reason"] == f"http_{status}"
+    assert bans[0]["retry_after"] == "120"
 
 
 def test_quick_request_reports_preexisting_ban_without_request(monkeypatch):

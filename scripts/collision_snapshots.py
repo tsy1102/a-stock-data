@@ -608,9 +608,21 @@ def _record_containers_with_paths(doc, source=None, include_context=False):
             (None, container)
             for container in _record_containers(residual, source, include_context=False)
         ]
+        market = doc.get("market") if isinstance(doc, dict) else None
+        benchmark = market.get("short_term_benchmark") if isinstance(market, dict) else None
+        if isinstance(benchmark, list):
+            containers.append(
+                (
+                    "market.short_term_benchmark[]",
+                    {
+                        f"__short_term_benchmark_{index}": record
+                        for index, record in enumerate(benchmark)
+                        if isinstance(record, dict)
+                    },
+                )
+            )
         if not include_context:
             return containers
-        market = doc.get("market") if isinstance(doc, dict) else None
         if not isinstance(market, dict):
             return containers
         dragon = market.get("dragon_tiger")
@@ -1038,15 +1050,34 @@ def load_snapshots(
                     elif (
                         snapshot.source == "fuyao"
                         and isinstance(path_prefix, str)
-                        and path_prefix.startswith("market.dragon_tiger.")
-                    ):
-                        market = snapshot.document.get("market")
-                        dragon = market.get("dragon_tiger") if isinstance(market, dict) else None
-                        response_trade_day = (
-                            parse_date(dragon.get("trade_date"))
-                            if isinstance(dragon, dict)
-                            else None
+                        and (
+                            path_prefix.startswith("market.dragon_tiger.")
+                            or path_prefix == "market.short_term_benchmark[]"
                         )
+                    ):
+                        if path_prefix == "market.short_term_benchmark[]":
+                            units = snapshot.meta.get("capture_units", {})
+                            unit = (
+                                units.get("fuyao.short_term_benchmark", {})
+                                if isinstance(units, dict)
+                                else {}
+                            )
+                            response_trade_day = (
+                                parse_date(unit.get("source_as_of_date"))
+                                if isinstance(unit, dict)
+                                and unit.get("source_as_of_date_basis") == "response.data.date"
+                                else None
+                            )
+                        else:
+                            market = snapshot.document.get("market")
+                            dragon = (
+                                market.get("dragon_tiger") if isinstance(market, dict) else None
+                            )
+                            response_trade_day = (
+                                parse_date(dragon.get("trade_date"))
+                                if isinstance(dragon, dict)
+                                else None
+                            )
                         if response_trade_day is None:
                             undated_market_counts[(snapshot.folder, snapshot.source)] += 1
                             continue
@@ -1069,7 +1100,11 @@ def load_snapshots(
                                 continue
                         sample_day = response_trade_day
                         day_key = sample_date_key(TRADING, response_trade_day)
-                        sample_date_origin = "response.trade_date"
+                        sample_date_origin = (
+                            "source_as_of"
+                            if path_prefix == "market.short_term_benchmark[]"
+                            else "response.trade_date"
+                        )
                         if response_trade_day < snapshot.capture_date:
                             sample_phase = "closed"
 

@@ -31,6 +31,10 @@ RETENTION_START = MIN_CAPTURE_DATE
 
 
 def _source_date(entry: dict[str, Any], source_dates: Any, source: str):
+    # Composite collector dates can describe a single queried endpoint.
+    # Per-unit evidence is audited separately and cannot date its siblings.
+    if source in {"fuyao", "market_sources"}:
+        return None, "composite_unit_date_required"
     for key in ("as_of_date", "data_date", "trade_date"):
         parsed = parse_date(entry.get(key))
         if parsed is not None:
